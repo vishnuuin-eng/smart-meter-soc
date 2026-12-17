@@ -1,0 +1,66 @@
+* Double-tail dynamic latch comparator for GF180MCU sigma-delta ADC
+* (3.3V devices). Two separately-tailed stages, no static current
+* when the enables are off:
+*   Stage 1 (preamp): PMOS input pair + NMOS diode-connected loads
+*     (gate=drain, to vss). PMOS tail (bias pb_t1 + clk1n switch),
+*     ~25uA at pb_t1=2.15V tt. Outputs va/vb CM ~1.0V.
+*   Stage 2 (latch): NMOS pair driven by va/vb + cross-coupled PMOS
+*     pair; own small tail (pb_t2 + clk2 switch, ~15uA at
+*     pb_t2=0.95V tt). Because va/vb CM is ~1.0V (not ~2.4V as with
+*     PMOS loads), the stage-2 tail node nt2 sits at ~0.3V and the
+*     latch reaches full rails natively -- no output buffers
+*     (plain buffers drew ~500uA crowbar with the latch LOW parked
+*     at 1.3V; Schmitt buffers did not fix it either).
+*   PMOS precharge of latch outputs to vdd while clk2=0.
+* Polarity: inp > inn  =>  va falls  =>  MnB (gate=va) off  =>
+* outp HIGH, outb LOW.
+*
+* Timing: clk1n (stage-1 enable, active low) asserts FIRST; clk2
+* (stage-2 tail + precharge release) rises ~20ns later, after
+* va/vb have developed their differential. Simultaneous clocking
+* (first double-tail iteration) let stage 2 plunge on the common-
+* mode transient and latch to the wrong rail at tt/ss.
+*
+* Why double-tail (measured single-tail failures): v1 rail tail ->
+* mA clamp, no regeneration. v2 weak precharge -> latch held old
+* state through reset. v3 bias tail + nt reset -> 5.1mA reset fight
+* (pair conducts from precharged nodes through nt-reset device)
+* and 561uA eval bypass path (winner device -> nt -> loser device
+* reversed -> latch NMOS) circumventing the tail. Double-tail has
+* neither path: input drains never touch latch nodes.
+*
+* Sizing (w*m fingers, 10u base unit per PDK bin quirk):
+*   stage1 tail PMOS W10u L2u gate=pb_t1 + switch PMOS W20u L1u gate=clk1n
+*   stage1 input PMOS W40u L2u each; loads NMOS diode W10u L4u each
+*   stage2 tail NMOS W10u L2u gate=pb_t2 + switch NMOS W20u L1u gate=clk2
+*   stage2 NMOS W40u L1u each; PMOS W30u L1u each; precharge W20u L1u
+* Intended use: clk1n/clk2 = evaluate pulse (~100ns) late in phi2;
+* a hold latch in the modulator top keeps the bit through phi1.
+* Input CM: PMOS pair at Vcm=1.65V; TB also checks 1.2V / 2.1V.
+
+.subckt comp_latch inp inn outp outb clk1n clk2 pb_t1 pb_t2 vdd vss
+* ---- stage 1: preamp (PMOS tail, enable = clk1n active low) ----
+XmT1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u m=1
+XmS1 nsw1 clk1n vdd vdd pfet_03v3 w=10u l=1u m=2
+* PMOS input pair: inp side drain=va, inn side drain=vb, common src nt1
+XmInP va inp nt1 vdd pfet_03v3 w=10u l=2u m=4
+XmInN vb inn nt1 vdd pfet_03v3 w=10u l=2u m=4
+* NMOS diode-connected loads (gate=drain=node, source=vss)
+XmLP va va vss vss nfet_03v3 w=10u l=4u m=1
+XmLN vb vb vss vss nfet_03v3 w=10u l=4u m=1
+* ---- stage 2: latch ----
+* tail2: bias device + clk2 switch, common source nt2
+XmT2 nt2 pb_t2 nsw2 nsw2 nfet_03v3 w=10u l=2u m=1
+XmS2 nsw2 clk2 vss vss nfet_03v3 w=10u l=1u m=2
+* NMOS pair driven by stage-1 outputs: MnB gate=va (drain=outp),
+* MnA gate=vb (drain=outb)
+XmNB outp va nt2 nt2 nfet_03v3 w=10u l=1u m=4
+XmNA outb vb nt2 nt2 nfet_03v3 w=10u l=1u m=4
+* cross-coupled PMOS pair: MpA gate=outp (drain=outb),
+* MpB gate=outb (drain=outp)
+XmPA outb outp vdd vdd pfet_03v3 w=10u l=1u m=3
+XmPB outp outb vdd vdd pfet_03v3 w=10u l=1u m=3
+* precharge outputs to vdd while clk2=0 (PMOS gate=clk2)
+XmPreP outp clk2 vdd vdd pfet_03v3 w=10u l=1u m=2
+XmPreN outb clk2 vdd vdd pfet_03v3 w=10u l=1u m=2
+.ends comp_latch

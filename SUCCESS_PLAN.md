@@ -142,10 +142,27 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        integrator operation fine), OTA offset 6-10mV systematic.
        adc/SC_RESULTS.md. Next: comparator + non-overlap clocks,
        bandgap Ibias, modulator top sim.
+5j. [x] Comparator + non-overlap clocks (2026-12-17, scheduled
+       step 11): double-tail dynamic latch comparator
+       (comp_latch.spice; PMOS-input preamp + NMOS/PMOS latch,
+       clk2 delayed 20ns after clk1n) + NOR-based two-phase
+       non-overlap clock gen with RC-delayed feedback
+       (clkgen_no.spice). Comparator: polarity correct tt/ss/ff
+       at Vid +/-200mV/+/-20mV/+/-5mV and CM 1.2-2.1V; rails
+       3.29-3.30/0.00-0.13V; decision 75-111ns tt, 148-226ns ss,
+       50-69ns ff (from clk1n); systematic offset <1mV (tt sweep);
+       eval ~27uA tt (~22pJ/decision at 250ns pulse). Clock gen:
+       phi widths 567-573ns, dead time 39-41ns all corners, zero
+       overlap, 11.6-23.1uA. Five measured comparator iterations
+       documented in adc/COMP_RESULTS.md (single-tail clamp,
+       reset-state hold, 5.1mA reset fight, 561uA bypass path,
+       buffer crowbar). PPA: comp ~0.002mm2 (est), clkgen
+       ~0.006-0.008mm2 (est, poly R dominates); AFE running total
+       ~0.62mW. Next: bandgap Ibias, modulator top sim.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA + SC integrator
-       + bias generator done (5h/5i); comparator/bandgap/modulator
-       top next
+       + bias generator + comparator + clocks done (5h-5j);
+       bandgap/modulator top next
 7. [ ] wafer.space tapeout, eval board, accuracy bench
 8. [ ] BIS IS 16444 type testing with meter-manufacturer partner
 9. [ ] Pilot orders -> production (GF180 / TSMC 180 port)

@@ -1,0 +1,67 @@
+* Two-phase non-overlapping clock generator for the SC modulator
+* (GF180MCU 3.3V devices, transistor level).
+* Master clk at fs = 819.2 kHz (T = 1.2207 us). NOR-based topology:
+*   clkb = INV(clk)
+*   phi1 = NOR(clkb, phi2 delayed) = clk  AND NOT(phi2d)
+*   phi2 = NOR(clk,  phi1 delayed) = clkb AND NOT(phi1d)
+* Each phase falls immediately with its clock edge and can only rise
+* after the other phase has fallen AND propagated through its delay
+* network, so phi1/phi2 can never overlap. Dead time is set by the
+* RC delay in each feedback path: R=80k (poly resistor) + C=400fF
+* (MIM cap to vss), tau=32ns, followed by two sharpening inverters.
+* (Inverter-only chains were measured first: 4 strong inverters ->
+* ~0.5ns dead time, 8 weak inverters -> ~2ns; far too small vs the
+* >=30ns target. The RC network sets dead time predictably; poly/
+* MIM corner spread moves it roughly +-30%, still >>15ns.)
+* A NAND+INV version also deadlocked at startup (both phases 0 feed
+* 0 into both NANDs forever). The NOR version starts cleanly:
+* clk=1 gives phi1=NOR(0,0)=1.
+* Gates hand-built from pfet_03v3/nfet_03v3 (w*m, 10u base):
+*   INV:  PMOS W20u / NMOS W10u, L0.5u
+*   NOR2: PMOS W20u each (series), NMOS W10u each (parallel), L0.5u
+* Outputs drive switch gates in the modulator top (a few 10s of fF
+* each); size up the NORs if fan-out grows.
+
+.subckt clkgen_no clk phi1 phi2 vdd vss
+* clkb = INV(clk)
+Xinv0 clkb clk vdd vss inv_g
+* phi1 = NOR(clkb, phi2d)
+Xnor1 phi1 clkb phi2d vdd vss nor2_g
+* phi2 = NOR(clk, phi1d)
+Xnor2 phi2 clk phi1d vdd vss nor2_g
+* RC delay + 2 sharpening inverters: phi1 -> phi1d. Sharpeners are
+* WEAK inverters (inv_w): with strong inverters the slow RC edge
+* (~32ns through the threshold region) caused ~150pJ/cycle of
+* crowbar current (41uA avg measured); weak inverters cut the
+* crowbar peak ~4x at the cost of ~1ns extra delay (negligible
+* against the 32ns RC).
+Rd1 phi1 d1 80k
+Cd1 d1 vss 400f
+Xid1a t1a d1 vdd vss inv_w
+Xid1b phi1d t1a vdd vss inv_w
+* RC delay + 2 sharpening inverters: phi2 -> phi2d
+Rd2 phi2 d2 80k
+Cd2 d2 vss 400f
+Xid2a t2a d2 vdd vss inv_w
+Xid2b phi2d t2a vdd vss inv_w
+.ends clkgen_no
+
+.subckt inv_g out in vdd vss
+Xmp out in vdd vdd pfet_03v3 w=10u l=0.5u m=2
+Xmn out in vss vss nfet_03v3 w=10u l=0.5u m=1
+.ends inv_g
+
+.subckt inv_w out in vdd vss
+* weak inverter for slow-RC-edge sharpening (low crowbar)
+Xmp out in vdd vdd pfet_03v3 w=10u l=1u m=1
+Xmn out in vss vss nfet_03v3 w=10u l=1u m=1
+.ends inv_w
+
+.subckt nor2_g out a b vdd vss
+* PMOS pull-ups in series (internal node pmid)
+Xmp1 out a pmid pmid pfet_03v3 w=10u l=0.5u m=2
+Xmp2 pmid b vdd vdd pfet_03v3 w=10u l=0.5u m=2
+* NMOS pull-downs in parallel
+Xmn1 out a vss vss nfet_03v3 w=10u l=0.5u m=1
+Xmn2 out b vss vss nfet_03v3 w=10u l=0.5u m=1
+.ends nor2_g
