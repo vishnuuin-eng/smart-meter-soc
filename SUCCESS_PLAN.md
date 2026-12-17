@@ -51,3 +51,5 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
 8-9 GF180 PnR/PPA; 10 docs + tapeout checklist. Analog ADC in parallel:
 2nd-order sigma-delta behavioral model verified <0.07% amplitude error
 (amp 0.01-0.8), sinc3 CIC decimator RTL 1,092 cells.
+- GF180MCU synthesis (tt 25C 3.3V, mcu7t5v0): metrology_v4 0.275 mm2,
+  meter_post_serial 0.077 mm2, cic_decimator 0.027 mm2; chain 0.379 mm2.
