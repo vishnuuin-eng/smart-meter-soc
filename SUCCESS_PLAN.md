@@ -159,10 +159,26 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        buffer crowbar). PPA: comp ~0.002mm2 (est), clkgen
        ~0.006-0.008mm2 (est, poly R dominates); AFE running total
        ~0.62mW. Next: bandgap Ibias, modulator top sim.
+5k. [x] Bandgap + bias distribution (2026-12-17, scheduled
+       step 12): opamp-servoed Brokaw bandgap (bandgap.spice;
+       ota_fc_v2 servo forces nt1=nt2, Q1x1 vs Q2x8 parallel —
+       par= does not scale Is in this PDK). Vref 1.143V tt,
+       TC within +-76 ppm/K over -40..85C all corners (125C
+       servo degrades tt/ss — outside -10..60C meter range);
+       line -48mV/V. Outputs: 12uA sinks/sources to bias_gen
+       pb_tail/pb_fold + 24uA/18uA comparator tail refs.
+       Integration: bias points match step-10 ideal-source
+       values (tt pb_tail 2.115 vs 2.122); bandgap-fed SC
+       integrator +102.1mV/cycle tt (ideal 100mV). Servo OTA
+       systematic offset (+9.5mV) inflates Icore +16% — R1
+       trimmed for it. Startup: 2M seed resistor, locks <30us.
+       PPA: 256uA/0.84mW tt (servo OTA at full bias dominates;
+       scale-down is the next iteration), ~0.075mm2 est.
+       adc/BANDGAP_RESULTS.md. Next: 1st-order modulator top.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA + SC integrator
-       + bias generator + comparator + clocks done (5h-5j);
-       bandgap/modulator top next
+       + bias generator + comparator + clocks + bandgap done
+       (5h-5k); modulator top next
 7. [ ] wafer.space tapeout, eval board, accuracy bench
 8. [ ] BIS IS 16444 type testing with meter-manufacturer partner
 9. [ ] Pilot orders -> production (GF180 / TSMC 180 port)
