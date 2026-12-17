@@ -115,8 +115,21 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        GF180MCU logic unchanged: 27,085 cells / 0.730 mm2.
        synth/PPA_SOC_FULL_FW.md. Next: OTA + ngspice, SC
        integrator/bandgap, RTC/UART/SPI/LCD/relay, PnR.
+5h. [x] OTA design + ngspice AC sim (2026-12-17, scheduled step 9):
+       folded-cascode OTA (ota_fc.spice), PMOS input, GF180MCU 3.3V,
+       ngspice-42 sm141064 tt: gain 95.4dB single-ended (spec >60dB),
+       GBW 27.6MHz (spec >10MHz), phase@GBW -131deg, supply 128.9uA /
+       0.43mW @3.3V, ~0.002mm2 active (est ~0.006mm2 laid out).
+       Follower (100mV step, CL=1pF): 0.1% settle 62ns PASS;
+       100ppm tail 918ns FAIL vs 610ns SC half-period — next iter:
+       raise GBW + PM (target <300ns). ss/ff collapse with fixed
+       tt voltage biases (expected) — corners re-verify with the
+       mirrored bias generator. PDK quirks found: BSIM4 bins cap
+       single-device W (~100um) -> use w*m fingers; nf does not
+       scale width. adc/OTA_RESULTS.md.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
-6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
+6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA done (5h); SC
+       integrator/comparator/bandgap + bias generator next
 7. [ ] wafer.space tapeout, eval board, accuracy bench
 8. [ ] BIS IS 16444 type testing with meter-manufacturer partner
 9. [ ] Pilot orders -> production (GF180 / TSMC 180 port)
