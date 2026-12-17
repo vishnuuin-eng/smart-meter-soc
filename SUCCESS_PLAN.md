@@ -36,6 +36,15 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        meter_post_serial 3,088 cells (v1 8,276, -63%).
        SOC_PLAN.md + fw/ skeleton (meter_regs.h, dlms_model, main.c)
        written; firmware compiles -fsyntax-only clean.
+5b. [x] GF180MCU PDK synthesis of metrology core (2026-12-17, scheduled
+       step 3): yosys synth + dfflibmap + abc -liberty on
+       gf180mcu_fd_sc_mcu7t5v0 (tt 1.80V). metrology_v4 9,602 cells /
+       0.275 mm2, meter_post_serial 2,939 / 0.077 mm2, cic_decimator
+       919 / 0.027 mm2; chain total 13,460 cells / 0.379 mm2 cell
+       area (~0.6 mm2 at 55-65% utilisation, est). No STA/PnR yet —
+       required metrology clock is only 38.4 kHz (6.4k x 6 phases);
+       power numbers pending post-PnR analysis. Details:
+       project/meter/synth/PPA_GF180MCU.md. Next: PnR, then RV32IMC top.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
 7. [ ] wafer.space tapeout, eval board, accuracy bench
