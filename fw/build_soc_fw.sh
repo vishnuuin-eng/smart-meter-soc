@@ -1,0 +1,27 @@
+#!/bin/bash
+# Build the gcc rv32imc smart-meter firmware (milestone 5g) and emit
+# tb/soc_fw.hex ($readmemh word image for soc_full imem_rom, 4 KB).
+# Run from project/meter/:  bash fw/build_soc_fw.sh
+set -euo pipefail
+cd "$(dirname "$0")/.."
+CC=${CC:-riscv64-unknown-elf-gcc}
+OBJCOPY=${OBJCOPY:-riscv64-unknown-elf-objcopy}
+SIZE=${SIZE:-riscv64-unknown-elf-size}
+
+$CC -march=rv32imc_zicsr -mabi=ilp32 -Os -ffreestanding -nostdlib -nostartfiles \
+    -T fw/soc_fw.ld \
+    fw/boot.S fw/main.c fw/dlms_model.c fw/lib.c \
+    -lgcc -o fw/soc_fw.elf
+$SIZE fw/soc_fw.elf
+$OBJCOPY -O binary fw/soc_fw.elf fw/soc_fw.bin
+
+python3 - <<'EOF'
+data = open("fw/soc_fw.bin", "rb").read()
+assert len(data) <= 4096, f"firmware {len(data)} B exceeds 4 KB ROM"
+data += b"\x13\x00\x00\x00" * ((4096 - len(data)) // 4)  # pad with nop words
+with open("tb/soc_fw.hex", "w") as f:
+    for i in range(0, 4096, 4):
+        f.write(f"{int.from_bytes(data[i:i+4], 'little'):08x}\n")
+print(f"soc_fw.hex: {len(data)} bytes image ({len(data)//4} words), "
+      f"code+rodata+data-load = {len(open('fw/soc_fw.bin','rb').read())} B")
+EOF

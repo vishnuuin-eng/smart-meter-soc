@@ -117,6 +117,11 @@ module soc_top #(
                 st_done <= 1;
                 st_first <= first_pending;   // this window was the first?
                 first_pending <= 0;
+                fl_valid <= 0;               // new measurement cycle; the
+                                             // post result re-sets it ~17
+                                             // cycles later (fw/main.c
+                                             // clears STATUS before
+                                             // spinning on FLAGS.valid)
             end
             if (result_valid_w) begin
                 fl_valid <= 1;
@@ -127,7 +132,7 @@ module soc_top #(
             if (bus_req && bus_we) begin
                 case (bus_addr)
                     8'h00: begin ctrl_enable <= bus_wdata[0]; ctrl_hpf_en <= bus_wdata[1]; end
-                    8'h04: begin st_done <= 0; st_first <= 0; fl_valid <= 0; end // fw writes 0 to clear
+                    8'h04: begin st_done <= 0; st_first <= 0; end // fw writes 0 to clear done only; FLAGS.valid is cleared by the next window_done
                     8'h48: gain_q14 <= bus_wdata[15:0];
                     8'h4C: creep_thresh[31:0] <= bus_wdata;
                     8'h50: creep_thresh[63:32] <= bus_wdata;

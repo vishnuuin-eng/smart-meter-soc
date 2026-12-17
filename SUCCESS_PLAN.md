@@ -98,6 +98,23 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        not yet booted on the core. Next: PnR, then gcc rv32imc
        firmware boot, OTA design + ngspice, SC integrator/bandgap,
        RTC/UART/SPI/LCD/relay peripherals.
+5g. [x] gcc rv32imc firmware boot (2026-12-17, scheduled step 8):
+       fw/boot.S + fw/soc_fw.ld + fw/main.c + fw/lib.c build with
+       riscv64-unknown-elf-gcc (-march=rv32imc_zicsr -Os -nostdlib):
+       2,572 B text in the 4 KB ROM (62.5%), 153 B bss. tb_soc_fw
+       PASS: _start -> main enables metrology, WFI sleeps, window
+       IRQ (mip16) -> ISR drops window 1 (HPF settling), processes
+       window 2 (P_CAL=23,044,588,601,665 @PF0.8, Q_COUNT=12800),
+       mirrors DLMS state to SRAM mailbox @0x1000, CPU back in WFI.
+       dlms_model energy converted double -> fixed point
+       ((sum>>8)*57960 in 1e-2 kWh*2^56, remainder carried; also
+       fixed a missing 1/N normalisation) — no soft-float in ROM,
+       only libgcc __divdi3. soc_top fix: STATUS write clears
+       done/first only, FLAGS.valid cleared by next window_done.
+       Regressions PASS (soc_top/soc_full/soc_irq/cpu_c/cpu_m).
+       GF180MCU logic unchanged: 27,085 cells / 0.730 mm2.
+       synth/PPA_SOC_FULL_FW.md. Next: OTA + ngspice, SC
+       integrator/bandgap, RTC/UART/SPI/LCD/relay, PnR.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
 7. [ ] wafer.space tapeout, eval board, accuracy bench

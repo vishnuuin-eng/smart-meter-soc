@@ -19,6 +19,13 @@ typedef struct {
     bool     tamper;           /* event log entry on rising edge */
     uint32_t tamper_count;
     uint32_t window_seq;
+    /* Fixed-point energy accumulators (units: 1e-2 kWh * 2^56). The
+     * fractional remainder is carried here so sub-unit windows
+     * (0.07 x 1e-2 kWh at 1840 W) are not truncated away. */
+    int64_t  p_acc_imp;
+    int64_t  p_acc_exp;
+    int64_t  q_acc_imp;
+    int64_t  q_acc_exp;
 } dlms_objects_t;
 
 void dlms_init(dlms_objects_t *o);
