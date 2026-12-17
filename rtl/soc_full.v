@@ -1,5 +1,5 @@
-// Full smart-meter SoC top (milestone 5d, CPU upgraded 5e): RV32IM CPU
-// (cpu_rv32im: iterative M extension + machine interrupts + WFI) +
+// Full smart-meter SoC top (5d, CPU 5e RV32IM, 5f RV32IMC): RV32IMC CPU
+// (cpu_rv32imc: iterative M + machine IRQ/WFI + C expansion front-end) +
 // bus bridge + soc_top metrology MMIO + imem ROM + dmem SRAM.
 // soc_top irq_window/irq_result feed cpu mip[16]/mip[17]; cpu_sleeping
 // (WFI) is exported for SoC-level clock gating (PPA).
@@ -86,7 +86,7 @@ module soc_full #(
     assign bus_rdata = is_mmio ? mmio_rdata :
                        is_dmem ? dmem_rdata : 32'hDEADBEEF;
 
-    cpu_rv32im u_cpu (
+    cpu_rv32imc u_cpu (
         .clk(clk), .rst_n(rst_n),
         .imem_addr(imem_addr), .imem_rdata(imem_rdata),
         .bus_addr(bus_addr), .bus_we(bus_we), .bus_be(bus_be),

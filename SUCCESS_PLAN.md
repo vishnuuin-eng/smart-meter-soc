@@ -79,6 +79,25 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        next area lever). synth/PPA_SOC_FULL_IM.md. Limits: no C decoder
        yet (RV32IM), no STA/PnR. Next: PnR of soc_full, then C decoder
        or NEORV32-class core swap evaluated on PPA.
+5f. [x] C (compressed) decoder — RV32IMC complete (2026-12-17,
+       scheduled step 7): new rtl/cpu_rv32imc.v = cpu_rv32im + fetch
+       expansion front-end (all quadrants; 32-bit instr at pc[1]=1
+       spans two ROM words via S_FETCH2; reserved/FP -> illegal).
+       soc_full now instantiates cpu_rv32imc. tb_cpu_c PASS (21 cases
+       from GAS-assembled fw/cpu_c_prog.S -march=rv32imc: shifts,
+       prime-reg ops incl. hand-encoded Q0 c.sub, addi16sp/swsp/lwsp,
+       addi4spn, sw/lw, bnez loop, jal/jalr calls, spanning fetch,
+       mul, c.ebreak); tb_soc_full + tb_soc_irq regressions PASS
+       (P_SUM bit-identical 460,867,252,858). Also fixed a latent
+       inherited bug: SRAI `>>>` in a signed/unsigned ternary made
+       iverilog shift logically (cpu_rv32i lineage, never tested) —
+       fixed in cpu_rv32im.v + cpu_rv32imc.v. GF180MCU: 27,025 cells
+       / 0.730 mm2 (+481 cells / +0.009 mm2 over 5e — C decode is
+       ~1.3% area for ~25-30% denser firmware). synth/PPA_SOC_FULL_IMC.md.
+       Limits: no STA/PnR yet (no OpenROAD in VM), gcc DLMS firmware
+       not yet booted on the core. Next: PnR, then gcc rv32imc
+       firmware boot, OTA design + ngspice, SC integrator/bandgap,
+       RTC/UART/SPI/LCD/relay peripherals.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
 7. [ ] wafer.space tapeout, eval board, accuracy bench

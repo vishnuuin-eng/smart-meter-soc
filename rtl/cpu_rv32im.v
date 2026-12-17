@@ -103,8 +103,10 @@ module cpu_rv32im (
             3'b010: alu_result = ($signed(rs1_val) < $signed(alu_b)) ? 32'd1 : 32'd0;
             3'b011: alu_result = (rs1_val < alu_b) ? 32'd1 : 32'd0;
             3'b100: alu_result = rs1_val ^ alu_b;
-            3'b101: alu_result = funct7[5] ? $signed(rs1_val) >>> alu_b[4:0]
-                                           : rs1_val >> alu_b[4:0];
+            3'b101: begin // shift right: ternary would unsign the >>> (iverilog)
+                if (funct7[5]) alu_result = $signed(rs1_val) >>> alu_b[4:0];
+                else           alu_result = rs1_val >> alu_b[4:0];
+            end
             3'b110: alu_result = rs1_val | alu_b;
             3'b111: alu_result = rs1_val & alu_b;
             default: alu_result = 32'd0;
