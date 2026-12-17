@@ -1,0 +1,12 @@
+GF180MCU NMOS test
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vgs g 0 1.8
+Vds d 0 1.8
+X1 d g 0 0 nfet_03v3 w=10u l=0.28u
+.op
+.control
+run
+print i(Vds)
+.endc
+.end
