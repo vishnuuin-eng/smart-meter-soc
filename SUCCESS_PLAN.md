@@ -23,7 +23,20 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        it at window rate in the SoC step. PPA: metrology_v3 9,335 cells,
        meter_post 8,276 cells; ~38.4 MHz internal FSM clock at 6.4 kHz
        sampling; est. 0.15-0.30 mm2 in GF180MCU, few mW dynamic (estimate).
-5. [ ] RV32IMC SoC + DLMS/COSEM firmware, RTC/LCD/UART/relay
+5a. [x] v4 robustness fixes + SoC integration start (2026-12-17):
+       metrology_v4 adds DC-blocking HPF x3 (alpha=4095/4096, no
+       multiplier) and Q warm-up gating with q_count output;
+       meter_post_serial replaces the 64x16 combinational multiplier
+       with a 16-cycle bit-serial FSM. Robustness suite v4: RTL exact
+       vs fixed-point model, all 7 scenarios pass (robustness_v4.py);
+       DC-offset P bias eliminated (was +0.92W); Q @PF0.1 error
+       -0.27% -> +0.02%. Known limit: fixed 32-sample Q delay gives
+       +0.35% Q error at 49.8 Hz (quarter-cycle only at 50.0 Hz).
+       PPA (yosys generic): metrology_v4 11,349 cells (v3 9,335),
+       meter_post_serial 3,088 cells (v1 8,276, -63%).
+       SOC_PLAN.md + fw/ skeleton (meter_regs.h, dlms_model, main.c)
+       written; firmware compiles -fsyntax-only clean.
+5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
 7. [ ] wafer.space tapeout, eval board, accuracy bench
 8. [ ] BIS IS 16444 type testing with meter-manufacturer partner
