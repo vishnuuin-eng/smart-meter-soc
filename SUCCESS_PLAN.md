@@ -45,6 +45,15 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        required metrology clock is only 38.4 kHz (6.4k x 6 phases);
        power numbers pending post-PnR analysis. Details:
        project/meter/synth/PPA_GF180MCU.md. Next: PnR, then RV32IMC top.
+5c. [x] SoC top RTL (2026-12-17, scheduled step 4): rtl/soc_top.v wraps
+       metrology_v4 + meter_post_serial behind the meter_regs.h MMIO
+       map (zero-wait-state bus, STATUS.first/done, FLAGS latch,
+       irq_window/irq_result, DSP clock gating, optional 3x CIC for
+       bitstreams). tb_soc_top PASS (20 checks: first-window
+       Q_COUNT=225 warm-up gating, P_CAL==P_SUM @gain1.0, steady
+       Q_COUNT=256, bus-programmed creep zeroing); tb_soc_cic PASS.
+       GF180MCU: 13,440 cells / 0.385 mm2 (glue ~0.006 mm2 over chain);
+       synth/PPA_SOC.md. Next: RV32IMC core + bus bridge, PnR.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
 7. [ ] wafer.space tapeout, eval board, accuracy bench

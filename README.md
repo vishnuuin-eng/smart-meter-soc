@@ -10,7 +10,10 @@ is the top design priority.
 - Calibration gain, creep suppression, tamper flag (meter_post).
 - Sigma-delta ADC: 2nd-order behavioural model (<0.07% error),
   sinc3 CIC decimator RTL (1,092 cells), GF180 ngspice flow verified.
-- Next: OTA/SC integrator analog design, RV32IMC SoC, DLMS firmware.
+- SoC top RTL (soc_top.v): metrology chain behind the MMIO register
+  map with clock gating + IRQs, verified end-to-end (tb_soc_top,
+  tb_soc_cic); GF180MCU 13,440 cells / 0.385 mm2 (synth/PPA_SOC.md).
+- Next: RV32IMC core + bus bridge, PnR, OTA/SC integrator analog.
 
 ## Layout
 - `rtl/` metrology engine, post-processing, CIC decimator

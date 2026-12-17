@@ -72,9 +72,26 @@ Power (est): metrology active only 38.4k cycles/s → sub-mW dynamic;
 CPU bursts at 16 MHz for DLMS comms; sleep (RTC only) uA class.
 All estimates to be replaced by PDK synthesis + power analysis.
 
+## SoC top RTL (milestone 5c, 2026-12-17)
+
+`rtl/soc_top.v` wraps metrology_v4 + meter_post_serial behind the
+fw/meter_regs.h register map: zero-wait-state MMIO bus (byte offsets
+identical to the header, so fw/main.c runs unchanged), STATUS.done /
+STATUS.first sticky bits (write-to-clear, as firmware does), FLAGS
+valid/creep/tamper latched from meter_post_serial, irq_window /
+irq_result outputs, and DSP clock gating (`clk & ctrl_enable`).
+Optional USE_CIC=1 instantiates 3x cic_decimator for sigma-delta
+bitstreams (819.2 kHz -> 6.4 kHz). Verified: tb_soc_top.v PASS
+(20 checks incl. Q_COUNT=225 first-window warm-up gating and
+bus-programmed creep zeroing); tb_soc_cic.v PASS (10 decimated
+samples / 1400 clocks). GF180MCU synthesis: 13,440 cells /
+0.385 mm2 (glue ~0.006 mm2 over the bare chain); details in
+synth/PPA_SOC.md. Remaining for the full SoC: RV32IMC core + bus
+bridge behind this same MMIO interface.
+
 ## Next steps (in order)
 
-1. GF180MCU PDK synthesis of metrology_v4 + meter_post_serial (PPA numbers).
+1. GF180MCU PDK synthesis of metrology_v4 + meter_post_serial (PPA numbers). [done, 5b]
 2. DLMS firmware: real COSEM object model + HDLC/COSEM APDU skeleton.
-3. RV32IMC core selection + SoC RTL top (bus, MMIO, IRQ).
+3. RV32IMC core selection + SoC RTL top (bus, MMIO, IRQ). [MMIO top done, 5c; core + bridge next]
 4. Sigma-delta ADC AFE (analog workstream, already started).
