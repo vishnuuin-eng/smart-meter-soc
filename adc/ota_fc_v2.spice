@@ -1,0 +1,30 @@
+* Folded-cascode OTA v2 for GF180MCU sigma-delta ADC (3.3V devices).
+* Same topology as ota_fc.spice, re-ratioed for the mirrored bias
+* generator (bias_gen.spice): pb_tail and pb_out are the SAME PMOS
+* reference node, so currents are set by W ratios at Ibias=12uA:
+*   tail    m8 (W80u)  = 96uA  (48uA/side into the input pair)
+*   fold    m5 (W50u)  = 60uA/side sunk at nd1/nd2
+*   out br. m1 (W10u)  = 12uA  cascode current = fold - input = 12uA
+* Input pair W120u L2u, cascodes W40u L4u (unchanged from v1).
+* Single-ended output from the mp2 side; follower feedback ties to
+* inn, inp is the reference input (see tb_ota_follow.spice).
+
+.subckt ota_fc_v2 inp inn out vdd vss pb_tail pb_fold nb_cascn pb_cascp pb_out
+* tail current source (PMOS), eff W=80u, 8x Ibias
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8
+* PMOS input pair, eff W=120u each, ~48uA each at Ibias=12u
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=2u m=12
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=2u m=12
+* NMOS fold current sources, eff W=50u, 60uA each (5x Ibias)
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=2u m=5
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=2u m=5
+* NMOS cascodes, eff W=40u, 12uA each
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4
+* PMOS output-branch current sources (mirror pair), eff W=10u, 12uA
+Xmpref nb pb_out vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmpout no pb_out vdd vdd pfet_03v3 w=10u l=2u m=1
+* PMOS cascodes, eff W=40u
+Xmpc1 na pb_cascp nb nb pfet_03v3 w=10u l=4u m=4
+Xmpc2 out pb_cascp no no pfet_03v3 w=10u l=4u m=4
+.ends ota_fc_v2

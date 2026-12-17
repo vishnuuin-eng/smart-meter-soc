@@ -1,0 +1,47 @@
+* Mirrored bias generator for ota_fc_v2 (GF180MCU 3.3V devices).
+* Two reference branches, each carrying Ibias (in production both are
+* mirrors of the single bandgap Ibias; the TBs use ideal current
+* sources injected at pb_tail / pb_fold):
+*   PMOS ref diode (W10u L2u m1) at pb_tail -> all PMOS current
+*     sources in the OTA share this gate voltage (pb_tail = pb_out,
+*     tied externally / internally by the caller). Currents scale
+*     with mirror W: tail m8 = 8x Ibias, output branch m1 = 1x Ibias,
+*     replica stacks m1 = 1x Ibias.
+*   NMOS ref diode (W10u L2u m1) at pb_fold -> fold sources m5 = 5x
+*     Ibias per side, replica current sources m1 = 1x Ibias.
+*   nb_cascn: replica stack = NMOS cs (1x) in series with a
+*     diode-connected NMOS cascode identical to the OTA cascodes
+*     (W40u L4u m4, or L2u in ota_fc_v2b). Gate voltage tracks
+*     Vgs_casc + Vdsat_cs over PVT.
+*   pb_cascp: replica stack = PMOS cs (1x) in series with a
+*     diode-connected PMOS cascode identical to the OTA cascodes.
+*
+* At Ibias=12uA tt: tail 96uA (48u/side input), fold 60uA/side,
+* cascode/output branch 12uA - same operating point as the tt-tuned
+* ota_fc (105u / 64u / 11.8u), but now PVT-tracking.
+* Widths are w*m, w=10u base (PDK bins cap W ~100u; nf does not
+* scale width in ngspice).
+
+.subckt bias_gen vdd vss pb_tail pb_fold nb_cascn pb_cascp
+* PMOS reference diode: drain=gate=pb_tail, source=vdd. Ibias pulled
+* out of the pb_tail node by the caller (bandgap mirror).
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1
+* NMOS reference diode: drain=gate=pb_fold, source=vss. Ibias pushed
+* into the pb_fold node by the caller.
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+* NMOS cascode replica: resistor from vdd sets the stack current
+* (12uA x 111k = 1.33V drop -> nb_cascn ~1.97V tt); diode cascode
+* gate=drain=nb_cascn source=nx bulk=vss; NMOS cs mirror (1x)
+* nx->vss. The resistor anchors the node (two current sources in
+* series would leave it under-determined); cascode bias tolerance
+* is loose (+/-150mV keeps every device saturated).
+Rnb nb_cascn vdd 111k
+Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4
+Xmbnref nx pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+* PMOS cascode replica: PMOS cs mirror (1x) vdd->px, diode cascode
+* source=px bulk=vdd gate=drain=pb_cascp, resistor to vss sets the
+* stack current (12uA x 162k = 1.95V -> pb_cascp ~1.95V tt).
+Xmbpref px pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmbpcs pb_cascp pb_cascp px vdd pfet_03v3 w=10u l=4u m=4
+Rpb pb_cascp vss 162k
+.ends bias_gen

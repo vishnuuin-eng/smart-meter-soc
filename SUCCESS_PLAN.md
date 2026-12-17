@@ -127,9 +127,25 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        mirrored bias generator. PDK quirks found: BSIM4 bins cap
        single-device W (~100um) -> use w*m fingers; nf does not
        scale width. adc/OTA_RESULTS.md.
+5i. [x] SC integrator + mirrored bias generator (2026-12-17,
+       scheduled step 10): bias_gen.spice (diode refs at Ibias=12uA,
+       resistor-anchored cascode replicas) + ota_fc_v2 re-ratioed
+       for common PMOS gate. All corners tt/ss/ff: gain ~65dB
+       (spec >60), GBW 29-31MHz (spec >10), follower 100ppm settle
+       63-85ns (v1 was 918ns + corner collapse), supply 154uA /
+       0.51mW incl. generator. SC integrator (Cs 0.5p/Cf 1p,
+       bottom-plate, fs 819.2kHz): step +97.1mV vs 100mV ideal
+       (-2.9% coefficient error from OTA systematic offset;
+       realised 0.486 vs 0.5, absorbed by SD loop), settling
+       residual <=60ppm at phi2 end all corners. Known items:
+       PM ~38deg at beta=1 (~14% follower overshoot; beta~0.4
+       integrator operation fine), OTA offset 6-10mV systematic.
+       adc/SC_RESULTS.md. Next: comparator + non-overlap clocks,
+       bandgap Ibias, modulator top sim.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
-6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA done (5h); SC
-       integrator/comparator/bandgap + bias generator next
+6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA + SC integrator
+       + bias generator done (5h/5i); comparator/bandgap/modulator
+       top next
 7. [ ] wafer.space tapeout, eval board, accuracy bench
 8. [ ] BIS IS 16444 type testing with meter-manufacturer partner
 9. [ ] Pilot orders -> production (GF180 / TSMC 180 port)
