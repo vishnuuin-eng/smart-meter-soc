@@ -12,6 +12,17 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
 3. [ ] TT prototype hardening pass + submission (flow proof)
 4. [x] Reactive power (Q err -0.046% first window, delay-buffer fill), frequency 50.0Hz exact, neutral-current anti-tamper sums; v3 = 9,335 cells — 2026-12-17
 4b. [x] Calibration gain, creep suppression, tamper flag (meter_post, verified) — 2026-12-17
+4c. [x] Robustness tests: harmonics (3rd/5th/7th), DC offset, PF 0.1 lag/lead,
+       49.8 Hz — RTL exact (0.00000%) vs quantised model, all 7 scenarios
+       pass (project/meter/robustness.py + tb/tb_robust.v) — 2026-12-17.
+       Findings: (a) Q zero-fill of the 32-sample delay buffer biases Q by
+       -0.05% @PF0.8 to -0.27% @PF0.1 — fix in firmware/SoC step;
+       (b) DC offset adds DCv*DCi bias (+0.92 W, +0.05% in test) — needs
+       DC-blocking HPF ahead of the sums; (c) meter_post synthesises to
+       8,276 generic cells (wide combinational gain multiplier) — serialise
+       it at window rate in the SoC step. PPA: metrology_v3 9,335 cells,
+       meter_post 8,276 cells; ~38.4 MHz internal FSM clock at 6.4 kHz
+       sampling; est. 0.15-0.30 mm2 in GF180MCU, few mW dynamic (estimate).
 5. [ ] RV32IMC SoC + DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
 7. [ ] wafer.space tapeout, eval board, accuracy bench
