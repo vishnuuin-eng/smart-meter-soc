@@ -1,0 +1,162 @@
+* 1st-order switched-capacitor sigma-delta modulator top (GF180MCU
+* 3.3V devices) -- milestone 5l. Closes the loop around the blocks
+* verified in steps 9-12:
+*   bandgap.spice    -> regulated bias currents (ibp/ibn 12uA to
+*                       bias_gen pb_tail/pb_fold; icp1 sink 24uA /
+*                       icn2 source 18uA to comparator pb_t1/pb_t2)
+*   bias_gen.spice   -> ota_fc_v2 cascode/tail biases
+*   ota_fc_v2.spice  -> SC integrator amplifier (inp=Vcm, inn=n1)
+*   comp_latch.spice -> double-tail comparator (inp=out, inn=Vcm)
+*   clkgen_no.spice  -> phi1/phi2 non-overlap clocks at fs=819.2kHz
+*   hold_latch (below, this file) -> TG latch holding the decision
+*                       bit through phi1 for the delayed DAC
+* Loop: x[n] = x[n-1] + a*u[n-1] - b*v[n-1], a = Cs/Cf = 0.5,
+* b = Cd/Cf = 0.5, u = Vin-Vcm, v = DAC level (Vcm +/- Vdac).
+* The comparator decides late in phi2; the TG latch (transparent
+* only in the last ~270ns of phi2, after the worst-case ss decision
+* time of 226ns) captures the bit and holds it through the next
+* phi1, where Cd samples the DAC level -- one-cycle delayed
+* feedback, the standard SC modulator timing.
+*
+* SC network (bottom-plate sampling, ideal switches ron=20ohm as
+* in step 10; transistor switches are a later iteration):
+*   phi1: Cs top <- Vin, Cd top <- VdacP/VdacN (bit), common bottom
+*         plate nb <- Vcm
+*   phi2: both top plates <- Vcm, nb <- n1 (summing node); charge
+*         packets transfer to Cf; comparator evaluates (clk1n at
+*         phi2 rise, clk2 +20ns, latch enable at phi2+300ns)
+* DAC switches are phi1-gated in series with the bit switches so
+* the DAC levels never contend with the phi2 top-plate switch.
+* Vcm and the DAC levels come from a resistor divider off VDD
+* (125k/40k/40k/125k = 10uA): 2.05 / 1.65 / 1.25V at VDD=3.3V,
+* i.e. Vdac = +/-400mV about Vcm. Production: same divider off a
+* buffered reference (documented next iteration); the divider
+* impedance (~100k) settles the 0.5pF DAC cap in ~50ns << phi1.
+* Cf reset switch: startup only (TB pulses rst after the bandgap
+* has locked, ~100us); never during cycling (step-10 trap).
+* CL=1pF models comparator input + routing parasitics.
+*
+* Pins: vin rst clk bit vdd vss
+
+.subckt sd_mod1 vin rst clk bit vdd vss
+* ---- bandgap + bias distribution (step 12) ----
+Xbg vdd vss vref ibp ibn icp1 icn2 bandgap
+Rref vref vss 10meg
+Vibp ibp pb_tail 0
+Vibn ibn pb_fold 0
+Xbggen vdd vss pb_tail pb_fold nb_cascn pb_cascp bias_gen
+Vtie pb_tail pb_out 0
+* ---- comparator bias diode loads (set pb_t1/pb_t2 from the
+*      bandgap mirror currents; comp tails are the same W/L) ----
+* NOTE: icp1/icn2 must be wired to pb_t1/pb_t2 (0V ties, same
+* pattern as Vibp/Vibn above) -- leaving them floating was smoke
+* iteration 6's bug: pb_t1 sat at VDD and pb_t2 at VSS, both comp
+* tails off, outputs floating at precharge (measured 3.57V).
+Vicp icp1 pb_t1 0
+Vicn icn2 pb_t2 0
+Xldp1 pb_t1 pb_t1 vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldn2 pb_t2 pb_t2 vss vss nfet_03v3 w=10u l=2u m=1
+* ---- Vcm / DAC reference divider (10uA) ----
+Rdv1 vdd vdacp 125k
+Rdv2 vdacp vcm 40k
+Rdv3 vcm vdacn 40k
+Rdv4 vdacn vss 125k
+* ---- non-overlap clocks (step 11) ----
+Xclk clk phi1 phi2 vdd vss clkgen_no
+* ---- comparator clock shaping: clk1n = INV(phi2) (asserts at phi2
+*      rise), clk2 = phi2 delayed ~20ns (50k x 400fF + 2 weak inv),
+*      latch enable en = phi2 AND (phi2 delayed ~400ns) so the TG
+*      latch is transparent only after the decision is final and
+*      closes again exactly at phi2 fall (never into phi1, where
+*      the comparator output is precharged HIGH). ----
+Xinv1n clk1n phi2 vdd vss inv_g
+Rd2c phi2 d2c 50k
+Cd2c d2c vss 400f
+Xid2a t2a d2c vdd vss inv_w
+Xid2b clk2 t2a vdd vss inv_w
+* 3-stage RC+inv_w delay chain (tau=120ns/stage, 4 stages (even inversion count so den2 is non-inverted delayed phi2)): a single large
+* RC was measured to leave den mid-rail (slow crossing -> inv_w
+* crowbar ~100uA and early, PVT-sensitive en rise at ~127ns).
+* Each stage discharges fully within its half-period and crosses
+* threshold at ~0.69*tau; total den2 delay ~355ns after phi2 rise
+* (after the worst-case ss decision 226ns), en falls with phi2.
+Rd_a phi2 da 300k
+Cd_a da vss 400f
+Xia1 ea da vdd vss inv_w
+Rd_b ea db 300k
+Cd_b db vss 400f
+Xia2 eb db vdd vss inv_w
+Rd_c eb dc 300k
+Cd_c dc vss 400f
+Xia3 ec dc vdd vss inv_w
+Rd_d ec dd 300k
+Cd_d dd vss 400f
+Xia4 den2 dd vdd vss inv_w
+Xinvb invb den2 vdd vss inv_g
+Xinva inva phi2 vdd vss inv_g
+* en = NOR(~phi2, ~den) = phi2 AND den (De Morgan; an extra
+* inverter here would invert the AND -- measured in smoke sim)
+Xnor_en en inva invb vdd vss nor2_g
+* ---- OTA + SC integrator (step 10) ----
+Xota vcm n1 out vdd vss pb_tail pb_fold nb_cascn pb_cascp pb_out ota_fc_v2
+Cs ns nb 0.5p
+Cd nd nb 0.5p
+Cf out n1 1p
+Cl out vss 1p
+S1 ns vin phi1 vss swmod
+S2 ns vcm phi2 vss swmod
+S3 nb vcm phi1 vss swmod
+S4 nb n1 phi2 vss swmod
+S2d nd vcm phi2 vss swmod
+* DAC select: latch switch in series with phi1 gate.
+* Polarity chain (two inversions, both measured in smoke sims):
+* (a) charge conservation: the DAC cap steps the output UP by
+*     (Cd/Cf)*(vdac-vcm), same sign as the input cap (step 10).
+* (b) the TG latch forward inverter makes q = NOT(compoutp),
+*     qb = compoutp. Negative feedback needs compoutp=1
+*     (out>vcm) to select vdacn, i.e. qb -> vdacn, q -> vdacp.
+Sdacp1 nd midp bit vss swmod
+Sdacp2 midp vdacp phi1 vss swmod
+Sdacn1 nd midn qb vss swmod
+Sdacn2 midn vdacn phi1 vss swmod
+Srst out n1 rst vss swmod
+* ---- comparator (step 11): outp HIGH when out > Vcm -> bit=1 ->
+*      DAC at VdacP next phi1 -> integrator steps back down ----
+Xcomp out vcm compoutp compoutb clk1n clk2 pb_t1 pb_t2 vdd vss comp_latch
+* ---- hold latch for the delayed-feedback bit ----
+Xlatch compoutp compoutb en bit qb vdd vss hold_latch
+.ends sd_mod1
+
+.subckt hold_latch d db en q qb vdd vss
+* SR hold latch (cross-coupled NOR2s), capturing the comparator
+* decision while en=1 (late phi2) and holding through phi1.
+* d/db are the comparator's complementary outputs (both HIGH
+* during precharge, but en=0 then, so sq=rq=0 and the latch holds).
+*   sq = en AND d   (d=compoutp=1 -> qb=1, q=0)
+*   rq = en AND db  (db=compoutb=1 -> q=1, qb=0)
+*   q  = NOR(sq, qb), qb = NOR(rq, q)
+* Polarity: q = NOT(compoutp) captured -- the DAC select wiring
+* (q->VdacP, qb->VdacN) relies on this (see sd_mod1 header).
+*
+* Why not a TG D-latch (measured, smoke iterations 1-5): the
+* first TG version lost its state to charge injection at en fall
+* (weak feedback inverter); strengthening feedback + a 300fF hold
+* cap fixed that standalone, but in-circuit the TG NMOS gate saw
+* sustained Vgs ~ -3.3V whenever en=0 and compoutp sat at the high
+* rail -- in this PDK ngspice deck that reverse gate stress draws
+* ~1.6mA of gate current (measured with a 1-ohm probe: en clamped
+* at 1.06V by the weak NOR2 enable driver, and the leakage pumped
+* compoutp itself above the rail, 3.47V). The SR latch has no TG:
+* d/db drive ordinary NOR2 gate inputs at normal logic levels.
+* (Real silicon gate tunneling at 3.3V is negligible; the TG latch
+* would work there -- but the SR latch is robust in both.)
+Xinv_en enb en vdd vss inv_g
+Xinv_d dn d vdd vss inv_g
+Xinv_db dbn db vdd vss inv_g
+* sq = en.d = NOR(~en, ~d) directly (De Morgan; an extra inverter
+* would make it NAND -- measured in standalone latch test)
+Xnand_sq sq enb dn vdd vss nor2_g
+Xnand_rq rq enb dbn vdd vss nor2_g
+Xnor_q q sq qb vdd vss nor2_g
+Xnor_qb qb rq q vdd vss nor2_g
+.ends hold_latch

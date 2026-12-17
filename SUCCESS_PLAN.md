@@ -175,10 +175,29 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        PPA: 256uA/0.84mW tt (servo OTA at full bias dominates;
        scale-down is the next iteration), ~0.075mm2 est.
        adc/BANDGAP_RESULTS.md. Next: 1st-order modulator top.
+5l. [x] 1st-order modulator top, closed loop (2026-12-17/18,
+       scheduled step 13): sd_mod1.spice — bandgap-biased
+       ota_fc_v2 SC integrator (Cs=Cd=0.5p, Cf=1p) + double-tail
+       comparator + SR NOR hold latch + delayed-feedback DAC
+       (+/-400mV from a 10uA divider), clkgen_no clocks at
+       819.2kHz. DC density exact at 0/+100/+200/-200/+320mV tt
+       (0.496/0.366/0.229/0.740/0.099 vs 0.500/0.375/0.250/0.750/
+       0.100, n=131) and locks at ss/ff (0.244/0.237 @+200mV);
+       2kHz sine droop-corrected amplitude -1.2% (sinc1 x0.846
+       accounted), resid 4.0mV rms, offset +9mV input-referred
+       (OTA systematic). Integrator excursions inside swing
+       (worst 2.79V @+320mV). PPA: full modulator 590-633uA /
+       1.95-2.09mW tt (ss 1.51, ff 2.54mW), ~0.10mm2 est.
+       Five measured bring-up bugs fixed (en AND inversion, DAC
+       polarity, TG-latch charge injection + ngspice gate-current
+       clamp 1.6mA -> SR latch, floating bandgap comp-bias ties).
+       Known: enable RC chain crowbar ~100uA (digital counter
+       enable next), ideal switches, servo scaling pending.
+       adc/MOD1_RESULTS.md. Next: 2nd-order modulator.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA + SC integrator
-       + bias generator + comparator + clocks + bandgap done
-       (5h-5k); modulator top next
+       + bias generator + comparator + clocks + bandgap +
+       1st-order modulator top done (5h-5l); 2nd-order next
 7. [ ] wafer.space tapeout, eval board, accuracy bench
 8. [ ] BIS IS 16444 type testing with meter-manufacturer partner
 9. [ ] Pilot orders -> production (GF180 / TSMC 180 port)
@@ -194,3 +213,5 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
 (amp 0.01-0.8), sinc3 CIC decimator RTL 1,092 cells.
 - GF180MCU synthesis (tt 25C 3.3V, mcu7t5v0): metrology_v4 0.275 mm2,
   meter_post_serial 0.077 mm2, cic_decimator 0.027 mm2; chain 0.379 mm2.
+- USER DIRECTIVE 2026-12-17: fix OTA follower offset (-62mV) in next analog
+  step: fully-differential OTA or offset trim/chopping, target <5mV.

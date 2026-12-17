@@ -1,0 +1,20 @@
+* Standalone SR hold_latch test (tt): en pulses 300ns wide every
+* 1.2207us starting at 0.3us. During en windows (d,db) = (0,3.3),
+* (3.3,0), (0,3.3), (3.3,0); between windows d=db=3.3 (comparator
+* precharge). Expected q (= NOT d captured): 1, 0, 1, 0 held.
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include clkgen_no.spice
+.include sd_mod1.spice
+Vdd vdd 0 3.3
+Ven en 0 PULSE(0 3.3 0.3u 5n 5n 0.3u 1.220703125u)
+Vd d 0 PWL(0 3.3 0.29u 3.3 0.31u 0 0.61u 0 0.63u 3.3 1.51u 3.3 1.53u 3.3 1.83u 3.3 1.85u 3.3 2.73u 3.3 2.75u 0 3.05u 0 3.07u 3.3 3.95u 3.3 3.97u 3.3 4.27u 3.3 4.29u 3.3 6u 3.3)
+Vdb db 0 PWL(0 3.3 0.29u 3.3 0.31u 3.3 0.61u 3.3 0.63u 3.3 1.51u 3.3 1.53u 0 1.83u 0 1.85u 3.3 2.73u 3.3 2.75u 3.3 3.05u 3.3 3.07u 3.3 3.95u 3.3 3.97u 0 4.27u 0 4.29u 3.3 6u 3.3)
+Xlatch d db en q qb vdd 0 hold_latch
+.tran 1n 6u
+.control
+run
+set filetype=ascii
+write latch2_tt.raw v(q) v(qb) v(d) v(db) v(en)
+.endc
+.end
