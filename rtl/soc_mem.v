@@ -16,7 +16,11 @@ module imem_rom (
     integer i;
     initial begin
         for (i = 0; i < 1024; i = i + 1) mem[i] = 32'h00000013; // nop
+`ifdef SOC_TEST_HEX
+        $readmemh(`SOC_TEST_HEX, mem);
+`else
         $readmemh("tb/soc_test.hex", mem);
+`endif
     end
     assign rdata = mem[addr];
 `else

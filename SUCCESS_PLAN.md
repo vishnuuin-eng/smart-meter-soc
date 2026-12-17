@@ -65,6 +65,20 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        synth/PPA_SOC_FULL.md. Limits: RV32I only (no M/C/IRQ/WFI yet —
        polling at 2 s window rate), SRAM macros + STA/PnR pending.
        Next: M-extension + IRQ/WFI, then PnR.
+5e. [x] M-extension + IRQ/WFI (2026-12-17, scheduled step 6): new
+       rtl/cpu_rv32im.v — full M (iterative 32-cycle shift-add mul +
+       restoring divider; PPA-cheap vs combinational at DLMS rates),
+       machine-mode CSRs (mstatus/mie/mtvec/mscratch/mepc/mcause/mip),
+       mip[16]=window-done / mip[17]=result-valid, MRET/ECALL, WFI with
+       cpu_sleeping output for clock gating. tb_cpu_m PASS (24 cases:
+       signed/unsigned mul/div/rem, div0, INT_MIN/-1); tb_soc_irq PASS
+       (WFI wake -> handler reads P_SUM, mul/div/rem exact, MRET);
+       tb_soc_full polling regression bit-identical (460,867,252,858).
+       GF180MCU: 26,544 cells / 0.721 mm2 (+6,659 cells / +0.148 mm2
+       over 5d; cpu_rv32im alone 12,958 cells, FF register file is the
+       next area lever). synth/PPA_SOC_FULL_IM.md. Limits: no C decoder
+       yet (RV32IM), no STA/PnR. Next: PnR of soc_full, then C decoder
+       or NEORV32-class core swap evaluated on PPA.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
 7. [ ] wafer.space tapeout, eval board, accuracy bench

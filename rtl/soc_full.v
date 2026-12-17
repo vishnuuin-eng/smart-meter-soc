@@ -1,6 +1,8 @@
-// Full smart-meter SoC top (milestone 5d): RV32I CPU (cpu_rv32i, the
-// proven multicycle core from the TT RISC-V+GPU project) + bus bridge
-// + soc_top metrology MMIO + imem ROM + dmem SRAM.
+// Full smart-meter SoC top (milestone 5d, CPU upgraded 5e): RV32IM CPU
+// (cpu_rv32im: iterative M extension + machine interrupts + WFI) +
+// bus bridge + soc_top metrology MMIO + imem ROM + dmem SRAM.
+// soc_top irq_window/irq_result feed cpu mip[16]/mip[17]; cpu_sleeping
+// (WFI) is exported for SoC-level clock gating (PPA).
 //
 // Memory map (data):
 //   0x0000_1000 .. 0x0000_1FFF  dmem SRAM 4 KB (word addr [11:2])
@@ -16,14 +18,13 @@
 //   (bus_be != 0) so fetch/EXEC cycles do not disturb soc_top.
 // - MMIO writes are full-word (soc_top ignores byte enables); firmware
 //   uses 32-bit accesses only. Sub-word MMIO accesses are a TODO.
-// - No interrupt input yet: cpu_rv32i has no IRQ port. Firmware polls
-//   STATUS.done (as the skeleton's spin does). WFI/interrupts are the
-//   next CPU step; polling at window rate (2 s) costs negligible power
-//   vs the 16 MHz burst budget in SOC_PLAN.md, but is not the end state.
+// - Interrupts (5e): firmware may poll STATUS.done (legacy path, still
+//   works with mie=0) or enable mip[16]/mip[17] + mstatus.MIE and WFI
+//   between windows. Handler clears STATUS via MMIO write to 0x04.
 //
-// Clock gating (PPA): soc_top already gates the DSP chain with
-// ctrl_enable. The CPU clock is NOT gated in WFI yet (no WFI); it runs
-// the poll loop. Gate with the window IRQ once interrupts land.
+// Clock gating (PPA): soc_top gates the DSP chain with ctrl_enable.
+// cpu_sleeping marks WFI stall; the SoC top can gate the CPU clock
+// domain with it (the core keeps a wake path on irq_ext).
 `default_nettype none
 module soc_full #(
     parameter WINDOW  = 12800,
@@ -44,7 +45,8 @@ module soc_full #(
     output wire        irq_window,
     output wire        irq_result,
     output wire        cpu_halted,
-    output wire        cpu_fault
+    output wire        cpu_fault,
+    output wire        cpu_sleeping
 );
     // ---- CPU ----
     wire [31:0] imem_addr, bus_addr, bus_wdata, bus_rdata;
@@ -84,12 +86,14 @@ module soc_full #(
     assign bus_rdata = is_mmio ? mmio_rdata :
                        is_dmem ? dmem_rdata : 32'hDEADBEEF;
 
-    cpu_rv32i u_cpu (
+    cpu_rv32im u_cpu (
         .clk(clk), .rst_n(rst_n),
         .imem_addr(imem_addr), .imem_rdata(imem_rdata),
         .bus_addr(bus_addr), .bus_we(bus_we), .bus_be(bus_be),
         .bus_wdata(bus_wdata), .bus_rdata(bus_rdata),
         .bus_ready(1'b1),
-        .halted(cpu_halted), .fault(cpu_fault));
+        .irq_ext({irq_result, irq_window}),
+        .halted(cpu_halted), .fault(cpu_fault),
+        .sleeping(cpu_sleeping));
 endmodule
 `default_nettype wire

@@ -13,7 +13,11 @@ is the top design priority.
 - SoC top RTL (soc_top.v): metrology chain behind the MMIO register
   map with clock gating + IRQs, verified end-to-end (tb_soc_top,
   tb_soc_cic); GF180MCU 13,440 cells / 0.385 mm2 (synth/PPA_SOC.md).
-- Next: RV32IMC core + bus bridge, PnR, OTA/SC integrator analog.
+- CPU SoC (soc_full.v): RV32IM core (iterative M extension, machine
+  IRQ/WFI) + bus bridge + metrology MMIO + 4 KB ROM/SRAM; verified
+  end-to-end incl. WFI wake on window IRQ (tb_soc_irq, tb_cpu_m);
+  GF180MCU 26,544 cells / 0.721 mm2 (synth/PPA_SOC_FULL_IM.md).
+- Next: PnR of soc_full, C decoder, OTA/SC integrator analog.
 
 ## Layout
 - `rtl/` metrology engine, post-processing, CIC decimator
