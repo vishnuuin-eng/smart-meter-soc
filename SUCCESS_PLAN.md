@@ -54,6 +54,17 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        Q_COUNT=256, bus-programmed creep zeroing); tb_soc_cic PASS.
        GF180MCU: 13,440 cells / 0.385 mm2 (glue ~0.006 mm2 over chain);
        synth/PPA_SOC.md. Next: RV32IMC core + bus bridge, PnR.
+5d. [x] CPU SoC integration (2026-12-17, scheduled step 5): rtl/soc_full.v
+       = cpu_rv32i (proven RV32I multicycle core from the TT project) +
+       bus bridge + soc_top MMIO + 4KB imem ROM + 4KB dmem SRAM @0x1000.
+       tb_soc_full PASS: hand-assembled firmware (fw/soc_test_prog.py)
+       enables CTRL via MMIO, polls STATUS.done, reads P_SUM over MMIO
+       (460,867,252,858 @PF0.8, matches analytic), stores to SRAM.
+       GF180MCU: 19,885 cells / 0.573 mm2 logic (CPU+bridge delta
+       ~6,445 cells / 0.188 mm2; memories blackbox macros).
+       synth/PPA_SOC_FULL.md. Limits: RV32I only (no M/C/IRQ/WFI yet —
+       polling at 2 s window rate), SRAM macros + STA/PnR pending.
+       Next: M-extension + IRQ/WFI, then PnR.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog)
 7. [ ] wafer.space tapeout, eval board, accuracy bench

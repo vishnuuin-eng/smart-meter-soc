@@ -89,9 +89,20 @@ samples / 1400 clocks). GF180MCU synthesis: 13,440 cells /
 synth/PPA_SOC.md. Remaining for the full SoC: RV32IMC core + bus
 bridge behind this same MMIO interface.
 
+## CPU integration (milestone 5d, 2026-12-17)
+
+`rtl/soc_full.v`: cpu_rv32i (RV32I multicycle, TT-project proven) +
+bridge + soc_top MMIO + imem_rom 4 KB + dmem_ram 4 KB @0x1000-0x1FFF.
+Zero-wait-state; MMIO at 0x40000000 (meter_regs.h unchanged).
+tb_soc_full PASS (firmware polls STATUS.done, reads P_SUM via MMIO,
+stores to SRAM). GF180MCU logic: 19,885 cells / 0.573 mm2 (memories
+blackbox). Limits: no M/C extensions, no IRQ/WFI (polling at 2 s
+window rate), SRAM macros + PnR pending. Details: synth/PPA_SOC_FULL.md.
+
 ## Next steps (in order)
 
 1. GF180MCU PDK synthesis of metrology_v4 + meter_post_serial (PPA numbers). [done, 5b]
 2. DLMS firmware: real COSEM object model + HDLC/COSEM APDU skeleton.
-3. RV32IMC core selection + SoC RTL top (bus, MMIO, IRQ). [MMIO top done, 5c; core + bridge next]
+3. RV32IMC core selection + SoC RTL top (bus, MMIO, IRQ). [MMIO top done, 5c; CPU+bridge done, 5d — M/IRQ/WFI next]
 4. Sigma-delta ADC AFE (analog workstream, already started).
+5. PnR of soc_full for post-layout PPA/STA.
