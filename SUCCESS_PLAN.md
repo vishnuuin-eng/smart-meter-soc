@@ -500,6 +500,30 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        pad ring/ESD. pnr/PNR_RESULTS.md. Regressions PASS
        (chip_top/soc_cic/adc_timing/soc_full/cpu_c/soc_irq/
        soc_fw/soc_dlms).
+5aa. [x] SPI boot loader (2026-12-18, scheduled step 28): closes
+       the 5z imem-SRAM tapeout blocker. rtl/boot_loader.v hardware
+       FSM reads firmware from SPI NOR flash CS0 (mode 0, SCK=clk/2),
+       A/B slots (0x000000/0x020000) with 16B header (magic SMET,
+       length, 16-bit seq, CRC-32), higher valid seq wins, CRC
+       failure falls back to other slot, 3 retries then boot_fail
+       (cpu_fault pin) with CPU held in reset. imem_rom write port
+       (macro GWEN/WEN mux); soc_full BOOT_ENABLE param (chip_top=1,
+       TBs unchanged); boot owns SPI pins until boot_done.
+       fw/pack_boot_image.py packs slot/flash images (verified vs
+       4,364B soc_fw.bin). tb_boot_loader PASS (5 scenarios incl.
+       corrupt-B fallback, both-erased fail-safe); regressions
+       PASS (chip_top/soc_full/soc_fw/cpu_c). PPA as_sc_mcu7t3v3:
+       boot_loader 0.0380 mm2 (slimmed from 0.0658 first cut,
+       -42%); chip_top logic ~1.032 mm2 vs 0.992 at 5z (+4%, no
+       ROM macro); boot ~8 ms for current firmware, then idle.
+       fw/BOOT_RESULTS.md. Limits: CRC is integrity not signature
+       (production auth = product decision); flash write path for
+       field update still firmware/DLMS work; next PnR must
+       re-synthesise with loader (resumed DRT is pre-5aa netlist).
+       DRT resumed from step 43 state this run (iter0 never
+       completed in prior runs -- killed ~60% twice; ~3k
+       violations per macro row at iter0). Next: DRT completion +
+       post-route STA/DRC/LVS, macro PDN proof, pad ring/ESD.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), association/security/load-profile pending
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
        fixed) + SC integrator + bias generator + comparator +

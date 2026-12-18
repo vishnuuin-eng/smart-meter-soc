@@ -7,6 +7,9 @@
 // expected held values (FS = 131072 counts = 400 mV, so
 // +200 mV = +65536, -200 mV = -65536, 0 = 0; sinc3 settling
 // allowed +/- 2000 counts by the 3rd output sample).
+// Note (5aa): spi_miso=0, so the boot loader finds no valid image
+// and holds the CPU in reset; this TB checks the ADC path only.
+// Boot itself is covered by tb_boot_loader.
 module tb;
   reg clk = 0, mclk = 0, rtc_clk = 0, rst_n = 0;
   reg v_bit = 0, i_bit = 0, in_bit = 0;

@@ -37,7 +37,11 @@
 `default_nettype none
 module soc_full #(
     parameter WINDOW  = 12800,
-    parameter USE_CIC = 0
+    parameter USE_CIC = 0,
+    // 5aa: 1 = hardware SPI boot loader loads imem SRAM before the
+    // CPU is released (chip_top / silicon). 0 = imem preloaded
+    // (simulation testbenches via $readmemh), CPU runs at reset.
+    parameter BOOT_ENABLE = 0
 ) (
     input  wire        clk,
     input  wire        rst_n,
@@ -88,7 +92,38 @@ module soc_full #(
     wire [3:0]  bus_be;
 
     wire [31:0] imem_rdata;
-    imem_rom u_imem (.clk(clk), .addr(imem_addr[12:2]), .rdata(imem_rdata));
+    wire        boot_wr_en;
+    wire [12:2] boot_wr_addr;
+    wire [31:0] boot_wr_data;
+    wire        boot_done, boot_fail, boot_slot;
+    wire        boot_sck, boot_mosi, boot_cs_n;
+    imem_rom u_imem (.clk(clk), .addr(imem_addr[12:2]), .rdata(imem_rdata),
+                     .wr_en(boot_wr_en), .wr_addr(boot_wr_addr),
+                     .wr_data(boot_wr_data));
+    generate
+        if (BOOT_ENABLE) begin : g_boot
+            boot_loader u_boot (
+                .clk(clk), .rst_n(rst_n),
+                .spi_sck(boot_sck), .spi_mosi(boot_mosi),
+                .spi_miso(spi_miso), .spi_cs_n(boot_cs_n),
+                .imem_wr_en(boot_wr_en), .imem_wr_addr(boot_wr_addr),
+                .imem_wr_data(boot_wr_data),
+                .boot_done(boot_done), .boot_fail(boot_fail),
+                .boot_slot(boot_slot));
+        end else begin : g_noboot
+            assign boot_wr_en = 1'b0;
+            assign boot_wr_addr = 11'd0;
+            assign boot_wr_data = 32'd0;
+            assign boot_done = 1'b1;
+            assign boot_fail = 1'b0;
+            assign boot_slot = 1'b0;
+            assign boot_sck = 1'b0;
+            assign boot_mosi = 1'b0;
+            assign boot_cs_n = 1'b1;
+        end
+    endgenerate
+    // CPU held in reset until a CRC-verified image is in imem (5aa).
+    wire cpu_rst_n = rst_n & boot_done;
 
     // ---- address decode ----
     wire is_mmio = (bus_addr[31:28] == 4'h4);
@@ -146,9 +181,12 @@ module soc_full #(
 
     // ---- SPI MMIO (5s, 0x4000_0300) ----
     wire [31:0] spi_rdata;
+    wire spi_sck_p, spi_mosi_p;
+    wire [3:0] spi_cs_n_p;
     spi u_spi (
         .clk(clk), .rst_n(rst_n),
-        .sck(spi_sck), .mosi(spi_mosi), .miso(spi_miso), .cs_n(spi_cs_n),
+        .sck(spi_sck_p), .mosi(spi_mosi_p), .miso(spi_miso),
+        .cs_n(spi_cs_n_p),
         .bus_req(bus_req && is_spi),
         .bus_we(bus_we && is_spi),
         .bus_addr(bus_addr[5:2]),
@@ -181,6 +219,12 @@ module soc_full #(
         .bus_rdata(relay_rdata),
         .irq(irq_relay));
 
+    // Boot loader owns the SPI pins (CS0) until boot_done (5aa).
+    assign spi_sck  = boot_done ? spi_sck_p  : boot_sck;
+    assign spi_mosi = boot_done ? spi_mosi_p : boot_mosi;
+    assign spi_cs_n = boot_done ? spi_cs_n_p
+                                : {3'b111, boot_cs_n};
+
     assign bus_rdata = is_relay ? relay_rdata :
                        is_lcd  ? lcd_rdata :
                        is_spi  ? spi_rdata :
@@ -200,15 +244,17 @@ module soc_full #(
         else dmem_wait <= bus_req && is_dmem && !bus_we && !dmem_wait;
     end
 
+    wire cpu_fault_i;
+    assign cpu_fault = cpu_fault_i | boot_fail;
     cpu_rv32imc u_cpu (
-        .clk(clk), .rst_n(rst_n),
+        .clk(clk), .rst_n(cpu_rst_n),
         .imem_addr(imem_addr), .imem_rdata(imem_rdata),
         .bus_addr(bus_addr), .bus_we(bus_we), .bus_req(bus_req),
         .bus_be(bus_be),
         .bus_wdata(bus_wdata), .bus_rdata(bus_rdata),
         .bus_ready(bus_ready),
         .irq_ext({irq_relay, irq_lcd, irq_spi, irq_uart, irq_rtc_sec, irq_rtc_alarm, irq_result, irq_window}),
-        .halted(cpu_halted), .fault(cpu_fault),
+        .halted(cpu_halted), .fault(cpu_fault_i),
         .sleeping(cpu_sleeping));
 endmodule
 `default_nettype wire

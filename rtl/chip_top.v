@@ -41,9 +41,10 @@
 // LCD is 37 of 55 product pins: a reduced-segment glass or a
 // COM/SEG pin-share scheme is the lever if a 48-I/O slot is targeted.
 //
-// Memories stay blackbox macros inside soc_full (imem_rom 8 KB,
-// dmem_ram 4 KB); PnR treats them as fixed macro blocks with
-// abstract LEF (pnr/macros/) until real SRAM/ROM macros land.
+// Memories are OCD SRAM macros inside soc_full (imem 8 KB, dmem
+// 4 KB); imem is loaded at power-on by the hardware SPI boot
+// loader (5aa, BOOT_ENABLE=1: A/B slots + CRC32 on SPI CS0, CPU
+// held in reset until verified, boot_fail drives cpu_fault).
 `default_nettype none
 module chip_top #(
     parameter WINDOW = 12800
@@ -126,7 +127,7 @@ module chip_top #(
     // >= 2 clk cycles earlier and hold for 156 us (MCP, see header).
 
     // ---- SoC ----
-    soc_full #(.WINDOW(WINDOW), .USE_CIC(0)) u_soc (
+    soc_full #(.WINDOW(WINDOW), .USE_CIC(0), .BOOT_ENABLE(1)) u_soc (
         .clk(clk), .rst_n(rst_n),
         .sample_valid(sample_valid),
         .v_sample(v_hold), .i_sample(i_hold), .in_sample(in_hold),

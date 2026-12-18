@@ -16,30 +16,41 @@
 // fetch_wait) and soc_full inserts one bus wait cycle on dmem
 // loads. Behavioural models keep async read; the extra cycles are
 // harmless there, so one RTL serves both.
-// OPEN (product decision, not PnR): imem as SRAM needs a firmware
-// load path at boot (SPI boot loader + small boot ROM, or mask ROM
-// / eFuse in production). No write port is wired yet; a tapeout
-// must not ship until this is closed.
+// Boot load (5aa): imem has a write port driven by boot_loader.v
+// (SPI NOR A/B slots + CRC32) while the CPU is held in reset.
+// Signature verification remains a production decision (see
+// boot_loader.v header).
 `default_nettype none
 
 module imem_rom (
     input  wire        clk,
     input  wire [12:2] addr,     // word address (8 KB)
-    output wire [31:0] rdata
+    output wire [31:0] rdata,
+    // boot-loader write port (5aa); CPU held in reset while active
+    input  wire        wr_en,
+    input  wire [12:2] wr_addr,
+    input  wire [31:0] wr_data
 );
 `ifdef GF180_SRAM_MACRO
     wire [31:0] q_bank0, q_bank1;
     reg bank_sel;
     always @(posedge clk) bank_sel <= addr[12];
+    wire [9:0] macro_addr = wr_en ? wr_addr[11:2] : addr[11:2];
     genvar lane;
     generate
         for (lane = 0; lane < 4; lane = lane + 1) begin : g_lane
             gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_b0 (
-                .CLK(clk), .CEN(1'b0), .GWEN(1'b1), .WEN(8'hFF),
-                .A(addr[11:2]), .D(8'd0), .Q(q_bank0[8*lane +: 8]));
+                .CLK(clk), .CEN(1'b0),
+                .GWEN(~(wr_en && !wr_addr[12])),
+                .WEN(wr_en ? 8'h00 : 8'hFF),
+                .A(macro_addr), .D(wr_data[8*lane +: 8]),
+                .Q(q_bank0[8*lane +: 8]));
             gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_b1 (
-                .CLK(clk), .CEN(1'b0), .GWEN(1'b1), .WEN(8'hFF),
-                .A(addr[11:2]), .D(8'd0), .Q(q_bank1[8*lane +: 8]));
+                .CLK(clk), .CEN(1'b0),
+                .GWEN(~(wr_en && wr_addr[12])),
+                .WEN(wr_en ? 8'h00 : 8'hFF),
+                .A(macro_addr), .D(wr_data[8*lane +: 8]),
+                .Q(q_bank1[8*lane +: 8]));
         end
     endgenerate
     assign rdata = bank_sel ? q_bank1 : q_bank0;
@@ -56,6 +67,8 @@ module imem_rom (
         $readmemh("tb/soc_test.hex", mem);
 `endif
     end
+    always @(posedge clk)
+        if (wr_en) mem[wr_addr] <= wr_data;
     assign rdata = mem[addr];
 `endif
 endmodule
