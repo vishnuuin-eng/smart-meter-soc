@@ -63,12 +63,12 @@ _start:
 
 	# 11: c.addi16sp + c.swsp/c.lwsp -> 77
 	li sp, 0x1800
-	c.addi16sp sp, -16
+	c.addi16sp sp, -64  # 5y: -64 not -16 (field-order bug was invisible at +-16)
 	li a0, 77
 	c.swsp a0, 0(sp)
 	c.lwsp a1, 0(sp)
 	sw a1, 44(x31)
-	c.addi16sp sp, 16
+	c.addi16sp sp, 64
 
 	# 12: c.addi4spn a0, sp, 32 -> 0x1820
 	c.addi4spn a0, sp, 32

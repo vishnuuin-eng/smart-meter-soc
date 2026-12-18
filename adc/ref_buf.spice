@@ -1,0 +1,90 @@
+* Buffered Vcm / DAC reference (GF180MCU 3.3V devices) --
+* milestone 5x. Replaces the step-16 fix (50uA resistive divider
+* 25k/8k/8k/25k + 40pF decap, 165uW) in sd_mod1/sd_mod2.
+*
+* Why: the divider burns 50uA (9.4% of the 533uA modulator supply
+* after step 5w) purely for stiffness (Rth(vcm) ~4kohm) against
+* the ~650fC phi2 charge dump (step 16 root cause). A class-A
+* OTA follower at integrator bias (Ibias=12uA, ~120uA supply)
+* would be far worse; the buffer only has to (a) absorb the
+* spike on a smaller decap and (b) recharge ~650fC within the
+* 534ns phi2 / decision window (avg ~1.2uA, peak a few uA).
+* So: divider current 50uA -> 5uA (250k/80k/80k/250k, taps only
+* drive buffer inputs) + three scaled folded-cascode followers
+* (buf_ota, Ibias=1uA, output branch boosted x4 so the class-A
+* branch can source/sink 4uA quiescent) + decap 40pF -> 20pF
+* (Cvcm 10p, Cvdacp/n 5p each).
+*
+* buf_ota = ota_fc_v3 topology (diode-connected cascode-mirror
+* load, step 5m -- no floating node, systematic offset ~0) with:
+*   - tail m8 = 8uA, input pair m12 (4uA/side, gm/matching kept)
+*   - left fold m5 = 5uA (4u input + 1u mirror branch)
+*   - output branch x4: mpout m12 / mpc2 m48 / mnc2 m16,
+*     right fold m8 = 8uA (4u input + 4u output branch)
+*   Supply per buffer = tail 8 + mpref 1 + mpout 4 = 13uA.
+* Shared bias_gen_buf at Ibias=1uA (bias_gen_lp scaled x1/3:
+* replica resistor 444k -> 1.33M; feed resistors ~2.55M each,
+* trimmed in tb_ref_buf op). Overhead ~3uA.
+* Budget: divider 5 + 3x13 buffers + ~3 bias = ~47uA vs 50uA
+* divider alone -- near-neutral on current, wins on decap area
+* (20pF) and stiffness (follower Rout ~1/gm1 ~ 10kohm closed
+* loop in parallel with decap, recovery tau ~100ns); measured
+* numbers in REF_BUF_RESULTS.md decide whether it stays.
+* Production resistors: ppolyf_u_1k (divider 660 sq total,
+* ~0.003mm2 at w=2u serpentine; bias feeds similar).
+*
+* Ports: vdd vss vdacp vcm vdacn (targets 2.05 / 1.65 / 1.25V)
+
+.subckt buf_ota inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=2u m=12
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=2u m=12
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=2u m=5
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=2u m=8
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=1
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=4
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=3
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12
+.ends buf_ota
+
+* Bias generator at Ibias=1uA (bias_gen_lp scaled x1/3).
+* Ports: vdd vss pb_tail pb_fold nb_cascn; caller resistor-feeds
+* the two reference diodes at ~1uA.
+.subckt bias_gen_buf vdd vss pb_tail pb_fold nb_cascn
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+Rnb nb_cascn vdd 1.33meg
+Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4
+Xmbnref nx pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+.ends bias_gen_buf
+
+.subckt ref_buf vdd vss vdacp vcm vdacn
+* ---- 5uA tap divider (inputs of buffers only) ----
+Rdv1 vdd vdacp_r 250k
+Rdv2 vdacp_r vcm_r 80k
+Rdv3 vcm_r vdacn_r 80k
+Rdv4 vdacn_r vss 250k
+* ---- shared 1uA bias ----
+Xbgen vdd vss pb_tail pb_fold nb_cascn bias_gen_buf
+Rpb pb_tail vss 2.55meg
+Rnb vdd pb_fold 2.55meg
+* ---- three followers ----
+* Series isolation R between follower output and decap node:
+* the bare follower rings into 10pF (measured +163mV peak,
+* +46mV at decision instant, -18mV overshoot at phi2 end in
+* tb_ref_buf_slam_tt). Riso damps the output pole; feedback is
+* taken at the load node so DC accuracy is kept (avg load
+* ~0.5uA -> ~1.5mV drop across Riso is inside the loop).
+Xbufp vdacp_r vdacp vdacp_b vdd vss pb_tail pb_fold nb_cascn buf_ota
+Xbufc vcm_r vcm vcm_b vdd vss pb_tail pb_fold nb_cascn buf_ota
+Xbufn vdacn_r vdacn vdacn_b vdd vss pb_tail pb_fold nb_cascn buf_ota
+Risop vdacp_b vdacp 3k
+Risoc vcm_b vcm 3k
+Rison vdacn_b vdacn 3k
+* ---- decap (halved vs step 16: 20pF total) ----
+Cdvcm vcm vss 10p
+Cdvp vdacp vss 5p
+Cdvn vdacn vss 5p
+.ends ref_buf

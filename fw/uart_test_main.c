@@ -2,11 +2,11 @@
  * Configures the UART 8N1 at simulation baud (BAUD_INC=16384 ->
  * 64 sysclk cycles/bit at 10 MHz), RX IRQ on mip[20], WFI sleeps.
  * ISR echoes each received byte back XOR 0x20 (case-flip) and mirrors
- * count/last byte to the SRAM mailbox @0x1000. */
+ * count/last byte to the SRAM mailbox @0x2000. */
 #include <stdint.h>
 #include "uart_regs.h"
 
-#define MAILBOX      ((volatile uint32_t *)0x1000u)
+#define MAILBOX      ((volatile uint32_t *)0x2000u)
 #define MB_MAGIC     0u
 #define MB_COUNT     1u
 #define MB_LAST      2u

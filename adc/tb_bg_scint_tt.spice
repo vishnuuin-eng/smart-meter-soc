@@ -18,6 +18,8 @@
 * 1.2207us period (100ns dead times).
 .include bias_gen.spice
 .include ota_fc_v2.spice
+.include bias_gen_lp.spice
+.include ota_fc_v3.spice
 .include bandgap.spice
 .model swmod sw(vt=0.5 vh=0.05 ron=20 roff=1e10)
 Vdd vdd 0 PULSE(0 3.3 1u 20u 20u 3m 6m)

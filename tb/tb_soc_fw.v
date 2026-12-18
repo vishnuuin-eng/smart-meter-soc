@@ -92,14 +92,27 @@ module tb;
     check(p_cal > 0, "P_CAL positive (PF0.8 lag import, gain 1.0)");
     check(mb12 == WINDOW, "Q_COUNT == WINDOW (steady-state window)");
     acc = $signed({mb15, mb14});
-    exp_acc = (p_cal >>> 8) * 64'sd57960;
+    exp_acc = (p_cal >>> 8) * 64'sd81843;
     $display("  p_acc=%0d expected=%0d", acc, exp_acc);
-    check(acc == exp_acc, "fixed-point p_acc == (P_CAL>>8)*57960");
+    check(acc == exp_acc, "fixed-point p_acc == (P_CAL>>8)*81843 (5y scale fix)");
     aimp = $signed({mb3, mb2});
     check(aimp == (acc >>> 56), "active_import == p_acc>>56");
     check(mb6 == 32'd0, "active_export == 0 (import-only window)");
     check(mb13 == 32'd0, "tamper_count == 0");
-    repeat(20) @(posedge clk);
+    // 5y instantaneous objects: 230 Vrms / 10 Arms / 50 Hz stimulus
+    $display("  vrms=%0d mV irms=%0d mA freq=%0d cHz",
+             dut.u_dmem.mem[21], dut.u_dmem.mem[22], dut.u_dmem.mem[23]);
+    check(dut.u_dmem.mem[21] > 225000 && dut.u_dmem.mem[21] < 235000,
+          "Vrms object ~230000 mV");
+    check(dut.u_dmem.mem[22] > 9700 && dut.u_dmem.mem[22] < 10300,
+          "Irms object ~10000 mA");
+    check(dut.u_dmem.mem[23] == 5000, "freq object == 5000 cHz");
+    // ISR software divisions take ~15k cycles (5y); poll for WFI
+    cyc = 0;
+    while (cyc < 100000 && sleeping !== 1'b1) begin
+      @(posedge clk); cyc = cyc + 1;
+    end
+    $display("  sleeping after %0d extra cycles", cyc);
     check(fault == 1'b0 && halted == 1'b0, "CPU running, no fault/halt");
     check(sleeping == 1'b1, "CPU back in WFI sleep after ISR (clock-gateable)");
     if (errors==0) $display("SOC_FW TEST PASS");

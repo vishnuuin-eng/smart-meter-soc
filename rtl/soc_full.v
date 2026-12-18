@@ -8,14 +8,15 @@
 // (WFI) is exported for SoC-level clock gating (PPA).
 //
 // Memory map (data):
-//   0x0000_1000 .. 0x0000_1FFF  dmem SRAM 4 KB (word addr [11:2])
+//   0x0000_2000 .. 0x0000_2FFF  dmem SRAM 4 KB (word addr [11:2];
+//     0x1000 window aliases the same SRAM for legacy test programs)
 //   0x4000_0000 .. 0x4000_00FF  metrology MMIO (soc_top, fw/meter_regs.h)
 //   0x4000_0100 .. 0x4000_013F  RTC MMIO (rtc, fw/rtc_regs.h, 5q)
 //   0x4000_0200 .. 0x4000_023F  UART MMIO (uart, fw/uart_regs.h, 5r)
 //   0x4000_0300 .. 0x4000_033F  SPI MMIO (spi, fw/spi_regs.h, 5s)
 //   0x4000_0400 .. 0x4000_043F  LCD MMIO (lcd, fw/lcd_regs.h, 5t)
 //   0x4000_0500 .. 0x4000_053F  relay MMIO (relay, fw/relay_regs.h, 5u)
-// Instruction fetch: separate async ROM port at pc[11:2] (4 KB), pc
+// Instruction fetch: separate async ROM port at pc[12:2] (8 KB, 5y), pc
 // starts at 0. Link ROM base accordingly (test program is position
 // independent except for the absolute MMIO/SRAM bases it loads).
 //
@@ -87,7 +88,7 @@ module soc_full #(
     wire [3:0]  bus_be;
 
     wire [31:0] imem_rdata;
-    imem_rom u_imem (.clk(clk), .addr(imem_addr[11:2]), .rdata(imem_rdata));
+    imem_rom u_imem (.clk(clk), .addr(imem_addr[12:2]), .rdata(imem_rdata));
 
     // ---- address decode ----
     wire is_mmio = (bus_addr[31:28] == 4'h4);
@@ -97,7 +98,7 @@ module soc_full #(
     wire is_lcd  = is_mmio && (bus_addr[10:8] == 3'b100); // 0x4000_0400 (5t)
     wire is_relay = is_mmio && (bus_addr[10:8] == 3'b101); // 0x4000_0500 (5u)
     wire is_meter = is_mmio && (bus_addr[10:8] == 3'b000);
-    wire is_dmem = (bus_addr[31:13] == 19'd0) && bus_addr[12]; // 0x1000-0x1FFF
+    wire is_dmem = (bus_addr[31:14] == 18'd0) && (bus_addr[13] || bus_addr[12]); // 0x1000-0x2FFF alias
 
     // ---- dmem ----
     wire [31:0] dmem_rdata;

@@ -9,7 +9,7 @@
 #include <stdint.h>
 #include "lcd_regs.h"
 
-#define MAILBOX      ((volatile uint32_t *)0x1000u)
+#define MAILBOX      ((volatile uint32_t *)0x2000u)
 #define MB_MAGIC     0u
 #define MB_IRQ_COUNT 1u
 #define MB_FB0       2u

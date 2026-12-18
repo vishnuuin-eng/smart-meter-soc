@@ -3,9 +3,11 @@ bandgap+bias_gen+ota_fc_v2 integration ss
 .lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
 .lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ss
 .lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
-.include bandgap.spice
 .include bias_gen.spice
+.include bias_gen_lp.spice
 .include ota_fc_v2.spice
+.include ota_fc_v3.spice
+.include bandgap.spice
 Vdd vdd 0 PULSE(0 3.3 1u 20u 20u 3m 6m)
 Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap
 Xbggen vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen

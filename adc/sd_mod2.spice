@@ -102,13 +102,25 @@ Xldn2 pb_t2 pb_t2 vss vss nfet_03v3 w=10u l=2u m=1
 * DAC nodes similarly stiffened during phi1 sampling. Cost:
 * +40uA / +0.13mW, ~40pF MOS decap (~0.008mm2 est). Production
 * alternative: buffered Vcm / fully-differential loop (tracked).
-Rdv1 vdd vdacp 25k
-Rdv2 vdacp vcm 8k
-Rdv3 vcm vdacn 8k
-Rdv4 vdacn vss 25k
-Cdvcm vcm vss 20p
-Cdvp vdacp vss 10p
-Cdvn vdacn vss 10p
+* Step 5x: divider 50uA -> 35uA, decap 40pF -> 60pF.
+* Buffered reference (ref_buf.spice, 3x scaled folded-cascode
+* followers at Ibias=1uA + 5uA tap divider = 49.3uA tt, i.e.
+* current-neutral vs this divider) was measured and REJECTED:
+* follower rings into the decap (charge-dump TB: +56mV peak,
+* -35mV at phi2 end vs divider <1mV by decision time; Miller/
+* ESR/Riso/gm variants all worse -- REF_BUF_RESULTS.md). A
+* class-A buffer stiff enough needs >>13uA/buffer; class-AB
+* buffer remains a later option. Divider/decap re-traded
+* instead: Rth(vcm) 4k -> 5.7kohm, tau 80 -> 171ns, spike
+* 32 -> 22mV, residual ~1mV at phi2 end; saves 15uA / 50uW
+* for +20pF MOS decap (~0.004mm2 est).
+Rdv1 vdd vdacp 35.7k
+Rdv2 vdacp vcm 11.4k
+Rdv3 vcm vdacn 11.4k
+Rdv4 vdacn vss 35.7k
+Cdvcm vcm vss 30p
+Cdvp vdacp vss 15p
+Cdvn vdacn vss 15p
 * ---- digital timing (step 5v): phi1/phi2/clk2/en are pins
 *      from rtl/adc_timing.v (4-bit counter @ mclk=16*fs;
 *      phi width 534ns, dead 76ns, clk2 = phi2+76ns

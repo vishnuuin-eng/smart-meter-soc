@@ -5,23 +5,29 @@ bandgap powerup tt temp=25 vdd=3.3
 .lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
 .options temp=25
 .include bias_gen.spice
+.include bias_gen_lp.spice
 .include ota_fc_v2.spice
+.include ota_fc_v3.spice
 .include bandgap.spice
 Vdd vdd 0 PULSE(0 3.3 1u 20u 20u 3m 6m)
 Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap
 * diode loads mimicking the real bias nodes:
 * ibp/icp1 are NMOS sinks -> PMOS diode loads to vdd
 * ibn/icn2 are PMOS sources -> NMOS diode loads to vss
-Xldp1 ibp ibp vdd vdd pfet_03v3 w=10u l=2u m=1
-Xldp2 icp1 icp1 vdd vdd pfet_03v3 w=10u l=2u m=1
-Xldn1 ibn ibn 0 0 nfet_03v3 w=10u l=2u m=1
-Xldn2 icn2 icn2 0 0 nfet_03v3 w=10u l=2u m=1
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsibn ibnx ibn 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1
 Rref vref 0 10meg
 
 .tran 2u 1.2m
 .control
 run
 set filetype=ascii
-write bg_tt_25_3.3.raw v(vref) v(xbg.nt1) v(xbg.nt2) v(xbg.e2) v(xbg.e3) v(ibp) v(ibn) v(icp1) v(icn2) v(vdd) i(vdd)
+write bg_tt_25_3.3.raw v(vref) v(xbg.nt1) v(xbg.nt2) v(xbg.e2) v(xbg.e3) v(ibp) v(ibn) v(icp1) v(icn2) v(vdd) i(vdd) v(xbg.pg) i(vsibp) i(vsibn) i(vsicp) i(vsicn)
 .endc
 .end

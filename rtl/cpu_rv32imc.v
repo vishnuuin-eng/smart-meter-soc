@@ -245,9 +245,14 @@ module cpu_rv32imc (
                 3'b010: // C.LI rd, imm6
                     expand_c = {imm6s, 5'd0, 3'b000, c[11:7], 7'b0010011};
                 3'b011: begin
-                    if (c[11:7] == 5'd2) // C.ADDI16SP
-                        expand_c = {{3{c[12]}}, c[2], c[3], c[4], c[5], c[6],
-                                    4'b0000, 5'd2, 3'b000, 5'd2, 7'b0010011};
+                    if (c[11:7] == 5'd2) // C.ADDI16SP: imm[9:4] =
+                        // {c[12], c[4:3], c[5], c[2], c[6]} (5y fix:
+                        // field order was scrambled, so addi sp,-64
+                        // executed as -288 and +64 as +32 -- every
+                        // trap leaked 256 B of stack)
+                        expand_c = {{2{c[12]}}, c[12], c[4], c[3], c[5],
+                                    c[2], c[6], 4'b0000,
+                                    5'd2, 3'b000, 5'd2, 7'b0010011};
                     else if ({c[12], c[6:2]} != 6'd0) // C.LUI rd, imm
                         expand_c = {{15{c[12]}}, c[6:2], c[11:7], 7'b0110111};
                 end
@@ -337,7 +342,7 @@ module cpu_rv32imc (
     reg [31:0] csr_rdata;
     always @* begin
         case (csr_addr)
-            12'h300: csr_rdata = {23'd0, csr_mpie, 3'd0, csr_mie_en, 4'd0}; // mstatus
+            12'h300: csr_rdata = {24'd0, csr_mpie, 3'd0, csr_mie_en, 3'd0}; // mstatus (MPIE=7, MIE=3; 5y readback fix)
             12'h304: csr_rdata = csr_mie;
             12'h305: csr_rdata = csr_mtvec;
             12'h340: csr_rdata = csr_mscratch;

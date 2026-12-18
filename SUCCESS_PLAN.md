@@ -426,12 +426,63 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        adc/BANDGAP_LP_RESULTS.md. Next: buffered Vcm, DLMS
        hardening, PnR. Synced locally to repo/smart-meter-soc/
        only -- NO push (awaiting morning approval).
-5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS hardening pending
+5x. [x] Buffered Vcm investigated + rejected; divider re-traded
+       (2026-12-18, scheduled step 25): 3x scaled folded-cascode
+       followers (adc/ref_buf.spice, Ibias=1uA, output branch x4)
+       + 5uA tap divider = 49.3uA tt supply (current-neutral vs
+       50uA divider), DC offsets common-mode (span 0.8008V,
+       vcm-midpoint -0.2mV) BUT follower rings into decap:
+       charge-dump TB +56mV peak / -35mV at phi2 end (divider
+       <1mV); Miller/ESR/Riso/gm variants all worse. Class-A
+       buffer stiff enough costs >>13uA/buffer; class-AB is the
+       only winning buffer topology (deferred). Instead divider
+       50->35uA (35.7k/11.4k/11.4k/35.7k) + decap 40->60pF in
+       sd_mod1/sd_mod2. Verified tt: DC +200mV density 0.244
+       (n=131 pattern noise), Idd 518uA/1.71mW (was 533/1.76,
+       -15uA exact), vcm decision error -2.5..+8.7mV (no
+       regression); sine 198.2mV droop-corrected (-0.9%),
+       offset -0.2mV, resid 2.6mV. adc/REF_BUF_RESULTS.md.
+       Limits: ss/ff DC not re-run (host restart mid-suite).
+       Next: DLMS hardening, PnR, class-AB ref buffer option.
+       Synced locally to repo/smart-meter-soc/ only -- NO push
+       (awaiting morning approval).
+5y. [x] DLMS hardening: HDLC + GET service (2026-12-18,
+       scheduled step 26): fw/dlms_hdlc.c/h -- IEC 62056-46 HDLC
+       (CRC-16/X-25 HCS/FCS, SNRM/DISC->UA, I-frames, LLC E6E600),
+       xDLMS GET normal + with-list -> A-XDR responses for energy
+       A+/A-/R+/R- (1.0.1/2/3/4.8.0.255), Vrms 12.7.0 (alias 32.7.0),
+       Irms 11.7.0 (alias 31.7.0), freq 14.7.0, clock 0.0.1.0.0.255
+       class 8; scaler_unit attr 3; errors 4/9/3/250. Vrms/Irms/
+       freq objects now computed per window (integer sqrt).
+       Main fw: UART RX ring -> parser in main loop, comms port
+       9600 8N1 default (optical mode-E negotiation still open).
+       Bug fixes measured: (1) energy scale -29% (V code scale
+       RMS-vs-peak; ENERGY_K 57960->81843, 1840W window now
+       0.1022 x1e-2kWh); (2) v2/i2 sums truncated to uint32;
+       (3) mailbox idx16-20 aliased g_dlms in .bss (64B reservation
+       overrun) -- now 128B; (4) CPU C.ADDI16SP imm field order
+       scrambled (addi sp,-64 = -288, +64 = +32; every trap leaked
+       256B stack) + mstatus readback MIE/MPIE bits 4/8->3/7;
+       (5) libgcc __divdi3/__udivdi3 (~2.4KB ROM + ROM table the
+       data bus cannot see) replaced by shift-subtract divider.
+       ROM 4KB->8KB (fw text 4,364B; DLMS stack 1,508B), SRAM to
+       0x2000 (0x1000 alias kept), mailbox @0x2000. Verify:
+       dlms_host_test 18 checks PASS (byte-exact Python CRC
+       vectors); tb_soc_dlms PASS (real fw over UART pins,
+       UA + GET Vrms byte-checked); tb_soc_fw PASS (Vrms 230,020mV
+       Irms 10,000mA freq 5,000cHz, WFI); regressions PASS
+       (cpu_c +-64, cpu_m, soc_full/irq/top/cic, rtc/uart/spi/
+       lcd/relay unit+SoC, adc_timing). GF180MCU logic 31,469
+       cells / 0.862 mm2 (5u: 31,511 / 0.860; ROM macro ~+0.03-
+       0.06 mm2 est). fw/DLMS_RESULTS.md, synth/PPA_SOC_FULL_DLMS.md.
+       Next: PnR (OpenROAD/LibreLane), SRAM macros, pad ring/ESD,
+       DLMS association/security/load-profile (product decisions).
+5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), association/security/load-profile pending
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
        fixed) + SC integrator + bias generator + comparator +
        clocks + bandgap + 1st/2nd-order modulator tops done
        (5h-5o); limit cycle fixed (Vcm decap); CIC decimator
-       integrated + scaling bug fixed (5p); next buffered Vcm,
+       integrated + scaling bug fixed (5p); buffered Vcm rejected (5x),
        transistor switches
 7. [ ] wafer.space tapeout, eval board, accuracy bench
 8. [ ] BIS IS 16444 type testing with meter-manufacturer partner
