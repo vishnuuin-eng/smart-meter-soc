@@ -69,22 +69,29 @@ def header(corner, title, temp=25, vdd=3.3):
             f".lib {PDK}/sm141064.ngspice {RES[corner]}\n"
             f".options temp={temp}\n"
             ".include bias_gen.spice\n"
+            ".include bias_gen_lp.spice\n"
             ".include ota_fc_v2.spice\n"
+            ".include ota_fc_v3.spice\n"
             ".include bandgap.spice\n"
             f"Vdd vdd 0 PULSE(0 {vdd} 1u 20u 20u 3m 6m)\n"
             "Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap\n"
             "* diode loads mimicking the real bias nodes:\n"
             "* ibp/icp1 are NMOS sinks -> PMOS diode loads to vdd\n"
             "* ibn/icn2 are PMOS sources -> NMOS diode loads to vss\n"
-            "Xldp1 ibp ibp vdd vdd pfet_03v3 w=10u l=2u m=1\n"
-            "Xldp2 icp1 icp1 vdd vdd pfet_03v3 w=10u l=2u m=1\n"
-            "Xldn1 ibn ibn 0 0 nfet_03v3 w=10u l=2u m=1\n"
-            "Xldn2 icn2 icn2 0 0 nfet_03v3 w=10u l=2u m=1\n"
+            "Vsibp ibp ibpx 0\n"
+            "Vsicp icp1 icp1x 0\n"
+            "Vsibn ibnx ibn 0\n"
+            "Vsicn icn2x icn2 0\n"
+            "Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1\n"
+            "Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1\n"
+            "Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1\n"
+            "Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1\n"
             "Rref vref 0 10meg\n")
 
 
 VARS = ["v(vref)", "v(xbg.nt1)", "v(xbg.nt2)", "v(xbg.e2)", "v(xbg.e3)",
-        "v(ibp)", "v(ibn)", "v(icp1)", "v(icn2)", "v(vdd)", "i(vdd)"]
+        "v(ibp)", "v(ibn)", "v(icp1)", "v(icn2)", "v(vdd)", "i(vdd)",
+        "v(xbg.pg)", "i(vsibp)", "i(vsibn)", "i(vsicp)", "i(vsicn)"]
 
 
 def tran_op(corner, temp=25, vdd=3.3, tstop="1.2m"):
@@ -116,9 +123,11 @@ def integration_check(corner):
             f".lib {PDK}/sm141064.ngspice {MOS[corner]}\n"
             f".lib {PDK}/sm141064.ngspice {BJT[corner]}\n"
             f".lib {PDK}/sm141064.ngspice {RES[corner]}\n"
-            ".include bandgap.spice\n"
             ".include bias_gen.spice\n"
+            ".include bias_gen_lp.spice\n"
             ".include ota_fc_v2.spice\n"
+            ".include ota_fc_v3.spice\n"
+            ".include bandgap.spice\n"
             "Vdd vdd 0 PULSE(0 3.3 1u 20u 20u 3m 6m)\n"
             "Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap\n"
             "Xbggen vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen\n"
@@ -163,7 +172,8 @@ def scint_check(corner):
            f".lib {PDK}/sm141064.ngspice {BJT[corner]}\n"
            f".lib {PDK}/sm141064.ngspice {RES[corner]}\n")
     b = b.replace(".include ota_fc_v2.spice\n",
-                  ".include ota_fc_v2.spice\n.include bandgap.spice\n")
+                  ".include ota_fc_v2.spice\n.include bias_gen_lp.spice\n"
+                  ".include ota_fc_v3.spice\n.include bandgap.spice\n")
     b = b.replace("Vdd vdd 0 3.3\n",
                   "Vdd vdd 0 PULSE(0 3.3 1u 20u 20u 3m 6m)\n")
     b = b.replace("Ipb pb_tail 0 12u\nInb 0 pb_fold 12u\n",
@@ -214,7 +224,10 @@ def main():
                   f"{v['v(xbg.e2)']:6.3f} {v['dVbe_mV']:8.1f} "
                   f"{v['v(ibp)']:6.3f} {v['v(ibn)']:6.3f} "
                   f"{v['v(icp1)']:6.3f} {v['v(icn2)']:6.3f} "
-                  f"{-v['i(vdd)'] * 1e6:8.1f}", flush=True)
+                  f"{-v['i(vdd)'] * 1e6:8.1f} pg={v['v(xbg.pg)']:.3f} "
+                  f"ibp={v['i(vsibp)']*1e6:.2f}u ibn={v['i(vsibn)']*1e6:.2f}u "
+                  f"icp1={v['i(vsicp)']*1e6:.2f}u icn2={v['i(vsicn)']*1e6:.2f}u",
+                  flush=True)
     print("\n=== Tempco vs 25C ===")
     for corner in ["tt", "ss", "ff"]:
         v25 = results[(corner, 25)]["v(vref)"]

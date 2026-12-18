@@ -1,0 +1,20 @@
+* debug transient: which latch node falls first?
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include comp_latch.spice
+Vdd vdd 0 3.3
+Vinp inp 0 1.75
+Vinn inn 0 1.55
+Vclk clk 0 PULSE(0 3.3 0.5u 2n 2n 1.0u 4u)
+Vpb pb_t 0 0.8
+Xcmp inp inn outp outb clk pb_t vdd 0 comp_latch
+Clp outp 0 20f
+Clb outb 0 20f
+.ic v(outp)=3.3 v(outb)=3.3
+.tran 0.1n 0.65u
+.control
+run
+set filetype=ascii
+write dbg_tran.raw v(outp) v(outb) v(xcmp.nt) v(clk)
+.endc
+.end

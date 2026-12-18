@@ -1,0 +1,33 @@
+large-step SC integrator typical {'ota': 'ota_fc_v3', 'ibias': '12u', 'cl': '1p'}
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include bias_gen.spice
+.include ota_fc_v3.spice
+Vdd vdd 0 3.3
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen
+
+Vcm vcm 0 1.65
+Xota vcm n1 out vdd 0 pb_tail pb_fold nb_cascn ota_fc_v3
+Vin vin 0 PWL(0 1.65 2.5u 1.65 2.51u 1.850 20u 1.850)
+Vphi1 phi1 0 PULSE(0 3.3 0.05u 5n 5n 0.5u 1.220703125u)
+Vphi2 phi2 0 PULSE(0 3.3 0.65u 5n 5n 0.5u 1.220703125u)
+Vrst rst 0 PULSE(0 3.3 0 5n 5n 0.04u 20u)
+Cs ns nb 0.5p
+S1 ns vin phi1 0 swmod
+S2 ns vcm phi2 0 swmod
+S3 nb vcm phi1 0 swmod
+S4 nb n1 phi2 0 swmod
+Cf out n1 1p
+Srst out n1 rst 0 swmod
+Cl out 0 1p
+.model swmod sw(vt=0.5 vh=0.05 ron=20 roff=1e10)
+.ic v(out)=1.65 v(n1)=1.65 v(ns)=1.65 v(nb)=1.65
+.tran 1n 14u
+.control
+run
+set filetype=ascii
+write lgsc_base_typical_+200.raw v(out) v(n1) v(phi2)
+.endc
+.end

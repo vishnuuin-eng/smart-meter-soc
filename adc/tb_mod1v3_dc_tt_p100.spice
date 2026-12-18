@@ -1,0 +1,26 @@
+mod1 DC +100mV tt
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=25
+.include bandgap.spice
+.include bias_gen.spice
+.include ota_fc_v2.spice
+.include ota_fc_v3.spice
+.include comp_latch.spice
+.include clkgen_no.spice
+.include sd_mod1.spice
+.model swmod sw(vt=0.5 vh=0.05 ron=20 roff=1e10)
+Vdd vdd 0 PULSE(0 3.3 1u 20u 20u 3m 6m)
+Vclk clk 0 PULSE(0 3.3 0 5n 5n 0.6103515625u 1.220703125u)
+Vrst rst 0 PULSE(0 3.3 100u 5n 5n 0.04u 3m)
+Xmod vin rst clk bit vdd 0 sd_mod1
+Vin vin 0 1.75
+.tran 1n 350u
+.control
+run
+set filetype=ascii
+write mod1v3_dc_tt_p100.raw v(bit) v(xmod.out) v(xmod.vcm) v(xmod.vdacp) v(xmod.pb_tail) v(xmod.en) v(xmod.clk1n) v(xmod.clk2) v(xmod.phi2) v(xmod.compoutp) i(vdd)
+.endc
+.end

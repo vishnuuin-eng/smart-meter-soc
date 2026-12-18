@@ -1,0 +1,21 @@
+large-step follower typical {'ota': 'ota_fc_v3', 'ibias': '24u', 'cl': '1p'}
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include bias_gen.spice
+.include ota_fc_v3.spice
+Vdd vdd 0 3.3
+Ipb pb_tail 0 24u
+Inb 0 pb_fold 24u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen
+
+Va inp 0 DC 1.65 PULSE(1.65 1.750 0.2u 1n 1n 5u 10u)
+Xota inp out out vdd 0 pb_tail pb_fold nb_cascn ota_fc_v3
+Cl out 0 1p
+.tran 0.5n 2u
+.control
+run
+set filetype=ascii
+write lgfol_bias2_typical_+100.raw v(out) v(inp) i(vdd)
+print i(vdd)
+.endc
+.end

@@ -1,12 +1,20 @@
 // Full smart-meter SoC top (5d, CPU 5e RV32IM, 5f RV32IMC): RV32IMC CPU
 // (cpu_rv32imc: iterative M + machine IRQ/WFI + C expansion front-end) +
 // bus bridge + soc_top metrology MMIO + imem ROM + dmem SRAM.
-// soc_top irq_window/irq_result feed cpu mip[16]/mip[17]; cpu_sleeping
+// soc_top irq_window/irq_result feed cpu mip[16]/mip[17]; RTC alarm/sec
+// feed mip[18]/mip[19] (5q); UART irq feeds mip[20] (5r); SPI irq
+// feeds mip[21] (5s); LCD frame irq feeds mip[22] (5t); relay irq
+// feeds mip[23] (5u); cpu_sleeping
 // (WFI) is exported for SoC-level clock gating (PPA).
 //
 // Memory map (data):
 //   0x0000_1000 .. 0x0000_1FFF  dmem SRAM 4 KB (word addr [11:2])
 //   0x4000_0000 .. 0x4000_00FF  metrology MMIO (soc_top, fw/meter_regs.h)
+//   0x4000_0100 .. 0x4000_013F  RTC MMIO (rtc, fw/rtc_regs.h, 5q)
+//   0x4000_0200 .. 0x4000_023F  UART MMIO (uart, fw/uart_regs.h, 5r)
+//   0x4000_0300 .. 0x4000_033F  SPI MMIO (spi, fw/spi_regs.h, 5s)
+//   0x4000_0400 .. 0x4000_043F  LCD MMIO (lcd, fw/lcd_regs.h, 5t)
+//   0x4000_0500 .. 0x4000_053F  relay MMIO (relay, fw/relay_regs.h, 5u)
 // Instruction fetch: separate async ROM port at pc[11:2] (4 KB), pc
 // starts at 0. Link ROM base accordingly (test program is position
 // independent except for the absolute MMIO/SRAM bases it loads).
@@ -41,16 +49,41 @@ module soc_full #(
     input  wire        v_bit,
     input  wire        i_bit,
     input  wire        in_bit,
+    // RTC (5q): 32.768 kHz crystal input (tie 0 if internal prescaler used)
+    input  wire        rtc_clk,
+    // UART (5r): optical-port / comms-module serial pins (idle high)
+    input  wire        uart_rxd,
+    output wire        uart_txd,
+    // SPI (5s): external flash/FRAM for load-profile storage
+    output wire        spi_sck,
+    output wire        spi_mosi,
+    input  wire        spi_miso,
+    output wire [3:0]  spi_cs_n,
+    // LCD (5t): 4 COM x 32 SEG segment display (bias levels in pad ring)
+    output wire [3:0]  lcd_com,
+    output wire [31:0] lcd_seg,
+    output wire        lcd_pol,
+    // Relay (5u): latching load-disconnect relay, zero-cross switched
+    input  wire        relay_zc,
+    input  wire        relay_fb,
+    output wire        relay_coil_set,
+    output wire        relay_coil_reset,
     // status
     output wire        irq_window,
     output wire        irq_result,
+    output wire        irq_rtc_alarm,
+    output wire        irq_rtc_sec,
+    output wire        irq_uart,
+    output wire        irq_spi,
+    output wire        irq_lcd,
+    output wire        irq_relay,
     output wire        cpu_halted,
     output wire        cpu_fault,
     output wire        cpu_sleeping
 );
     // ---- CPU ----
     wire [31:0] imem_addr, bus_addr, bus_wdata, bus_rdata;
-    wire        bus_we;
+    wire        bus_we, bus_req;
     wire [3:0]  bus_be;
 
     wire [31:0] imem_rdata;
@@ -58,8 +91,13 @@ module soc_full #(
 
     // ---- address decode ----
     wire is_mmio = (bus_addr[31:28] == 4'h4);
+    wire is_rtc  = is_mmio && (bus_addr[10:8] == 3'b001); // 0x4000_0100 (5q)
+    wire is_uart = is_mmio && (bus_addr[10:8] == 3'b010); // 0x4000_0200 (5r)
+    wire is_spi  = is_mmio && (bus_addr[10:8] == 3'b011); // 0x4000_0300 (5s)
+    wire is_lcd  = is_mmio && (bus_addr[10:8] == 3'b100); // 0x4000_0400 (5t)
+    wire is_relay = is_mmio && (bus_addr[10:8] == 3'b101); // 0x4000_0500 (5u)
+    wire is_meter = is_mmio && (bus_addr[10:8] == 3'b000);
     wire is_dmem = (bus_addr[31:13] == 19'd0) && bus_addr[12]; // 0x1000-0x1FFF
-    wire mem_active = (bus_be != 4'b0000);   // load/store in flight
 
     // ---- dmem ----
     wire [31:0] dmem_rdata;
@@ -75,24 +113,89 @@ module soc_full #(
         .sample_valid(sample_valid), .v_sample(v_sample),
         .i_sample(i_sample), .in_sample(in_sample),
         .v_bit(v_bit), .i_bit(i_bit), .in_bit(in_bit),
-        .bus_req(mem_active && is_mmio),
-        .bus_we(bus_we && is_mmio),
+        .bus_req(bus_req && is_meter),
+        .bus_we(bus_we && is_meter),
         .bus_addr(bus_addr[7:0]),
         .bus_wdata(bus_wdata),
         .bus_rdata(mmio_rdata),
         .irq_window(irq_window), .irq_result(irq_result),
         .dbg_sample_valid());
 
-    assign bus_rdata = is_mmio ? mmio_rdata :
+    // ---- RTC MMIO (5q, 0x4000_0100) ----
+    wire [31:0] rtc_rdata;
+    rtc u_rtc (
+        .clk(clk), .rst_n(rst_n), .rtc_clk(rtc_clk),
+        .bus_req(bus_req && is_rtc),
+        .bus_we(bus_we && is_rtc),
+        .bus_addr(bus_addr[5:2]),
+        .bus_wdata(bus_wdata),
+        .bus_rdata(rtc_rdata),
+        .irq_alarm(irq_rtc_alarm), .irq_sec(irq_rtc_sec));
+
+    // ---- UART MMIO (5r, 0x4000_0200) ----
+    wire [31:0] uart_rdata;
+    uart u_uart (
+        .clk(clk), .rst_n(rst_n), .rxd(uart_rxd), .txd(uart_txd),
+        .bus_req(bus_req && is_uart),
+        .bus_we(bus_we && is_uart),
+        .bus_addr(bus_addr[5:2]),
+        .bus_wdata(bus_wdata),
+        .bus_rdata(uart_rdata),
+        .irq(irq_uart));
+
+    // ---- SPI MMIO (5s, 0x4000_0300) ----
+    wire [31:0] spi_rdata;
+    spi u_spi (
+        .clk(clk), .rst_n(rst_n),
+        .sck(spi_sck), .mosi(spi_mosi), .miso(spi_miso), .cs_n(spi_cs_n),
+        .bus_req(bus_req && is_spi),
+        .bus_we(bus_we && is_spi),
+        .bus_addr(bus_addr[5:2]),
+        .bus_wdata(bus_wdata),
+        .bus_rdata(spi_rdata),
+        .irq(irq_spi));
+
+    // ---- LCD MMIO (5t, 0x4000_0400) ----
+    wire [31:0] lcd_rdata;
+    lcd u_lcd (
+        .clk(clk), .rst_n(rst_n),
+        .com_out(lcd_com), .seg_out(lcd_seg), .pol_out(lcd_pol),
+        .bus_req(bus_req && is_lcd),
+        .bus_we(bus_we && is_lcd),
+        .bus_addr(bus_addr[5:2]),
+        .bus_wdata(bus_wdata),
+        .bus_rdata(lcd_rdata),
+        .irq(irq_lcd));
+
+    // ---- relay MMIO (5u, 0x4000_0500) ----
+    wire [31:0] relay_rdata;
+    relay u_relay (
+        .clk(clk), .rst_n(rst_n),
+        .zc_in(relay_zc), .relay_fb(relay_fb),
+        .coil_set(relay_coil_set), .coil_reset(relay_coil_reset),
+        .bus_req(bus_req && is_relay),
+        .bus_we(bus_we && is_relay),
+        .bus_addr(bus_addr[5:2]),
+        .bus_wdata(bus_wdata),
+        .bus_rdata(relay_rdata),
+        .irq(irq_relay));
+
+    assign bus_rdata = is_relay ? relay_rdata :
+                       is_lcd  ? lcd_rdata :
+                       is_spi  ? spi_rdata :
+                       is_uart ? uart_rdata :
+                       is_rtc  ? rtc_rdata :
+                       is_mmio ? mmio_rdata :
                        is_dmem ? dmem_rdata : 32'hDEADBEEF;
 
     cpu_rv32imc u_cpu (
         .clk(clk), .rst_n(rst_n),
         .imem_addr(imem_addr), .imem_rdata(imem_rdata),
-        .bus_addr(bus_addr), .bus_we(bus_we), .bus_be(bus_be),
+        .bus_addr(bus_addr), .bus_we(bus_we), .bus_req(bus_req),
+        .bus_be(bus_be),
         .bus_wdata(bus_wdata), .bus_rdata(bus_rdata),
         .bus_ready(1'b1),
-        .irq_ext({irq_result, irq_window}),
+        .irq_ext({irq_relay, irq_lcd, irq_spi, irq_uart, irq_rtc_sec, irq_rtc_alarm, irq_result, irq_window}),
         .halted(cpu_halted), .fault(cpu_fault),
         .sleeping(cpu_sleeping));
 endmodule

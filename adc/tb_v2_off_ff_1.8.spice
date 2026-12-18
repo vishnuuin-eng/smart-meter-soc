@@ -1,0 +1,21 @@
+ota_fc_v2 follower DC offset ff
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.include bias_gen.spice
+.include ota_fc_v2.spice
+Vdd vdd 0 3.3
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen
+Vtie pb_tail pb_out 0
+
+Vin inp 0 1.8
+Xota inp out out vdd 0 pb_tail pb_fold nb_cascn pb_cascp pb_out ota_fc_v2
+Cl out 0 1p
+.op
+.control
+run
+print v(out) v(xota.nt) v(xota.nd1) v(xota.nd2) v(xota.na) v(xota.nb) v(xota.no)
+print i(vdd)
+.endc
+.end

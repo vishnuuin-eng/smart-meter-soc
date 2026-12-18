@@ -194,10 +194,245 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        Known: enable RC chain crowbar ~100uA (digital counter
        enable next), ideal switches, servo scaling pending.
        adc/MOD1_RESULTS.md. Next: 2nd-order modulator.
-5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/LCD/UART/relay
-6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA + SC integrator
-       + bias generator + comparator + clocks + bandgap +
-       1st-order modulator top done (5h-5l); 2nd-order next
+5m. [x] OTA systematic offset fix (2026-12-18, scheduled step 14):
+       ota_fc_v3 — true diode-connected cascode current-mirror
+       load. Root cause (measured in v2): left cascode-drain node
+       na floats between two current sources; .op settles it in a
+       triode branch (na=0.21V, nd1=0.21V vs nd2=1.21V) ->
+       follower offset -5.8mV tt @CM1.65, -93mV ss @CM2.1, plus
+       startup ambiguity. v3 defines na by the mirror diode stack
+       at the branch current; no floating node. Follower offset:
+       0.00 / -0.18 / 0.00 mV tt/ss/ff @CM1.65 (target <5mV PASS),
+       worst -0.53mV over CM 1.2-2.0V all corners. Gain 69dB,
+       GBW 24-25MHz, 100ppm follower settle 93-96ns; SC integrator
+       coefficient error <=0.25% (v2 -2.9%). Modulator re-run with
+       v3: sine fitted offset -0.2mV (v2 -9.1mV), resid 3.0mV rms,
+       DC density locks tt/ss; supply unchanged 0.51mW OTA+bias
+       (155-157uA). Two failed iterations measured (cascode-only
+       diode: na still floats, GBW 11MHz; m2/m8 sizing: ss margin
+       38mV -> final m3/m12). Known: ss na-nd1 margin 63mV;
+       random mismatch needs MC/layout; bandgap servo still v2
+       (R1/R2 re-trim later). adc/OTA_V3_RESULTS.md.
+5n. [x] 2nd-order modulator top, first transistor sims
+       (2026-12-18, scheduled step 15): sd_mod2.spice — two
+       cascaded ota_fc_v3 SC integrators (Int1 a1=b1=0.5 step-10
+       network; Int2 a2=b2=0.25, Cs2=Cd2=0.25pF) + comparator +
+       SR latch + delayed DAC to both integrators. Coefficients
+       re-derived behaviourally for SC-realizable timing
+       (simultaneous phi2, 1-cycle DAC delay): a2=b2=0.5 is
+       large-signal unstable; a2=b2=0.25 stable everywhere
+       (amp err <0.06% @50Hz, |x2|<=450mV worst DC).
+       Transistor DC +200mV tt: density 0.237 (expect 0.250,
+       n=131) — loop locks; BUT large limit cycle remains
+       (out1 phi2-end 0.95-2.91V): root cause measured as OTA
+       large-step settling (phi2 spread median 174mV at
+       +800-1100ns, out1 overshoot >3.0V, out2 decision-time
+       sign disagrees 3/40 cycles) — step-10 only verified
+       100mV steps. PPA tt: 775uA / 2.56mW (mod1 v3: ~2.0mW),
+       ~0.11mm2 est. NOT yet run: other DC offsets, ss/ff,
+       sine — after OTA settling fix. adc/MOD2_RESULTS.md.
+       Next: OTA 300-500mV-step settling fix, re-run suite.
+5o. [x] Modulator limit-cycle root cause + fix (2026-12-18,
+       scheduled step 16): step-15 OTA-settling hypothesis
+       REFUTED — stiff-Vcm TBs: ota_fc_v3 settles to 1 mV in
+       85-105 ns on 500 mV follower steps, SC phi2-end
+       residual <=0.05 mV (run_ota_large_sims.py). Real cause:
+       un-decoupled Vcm/DAC divider (10 uA, no node cap)
+       bounced 1.15-2.16 V every phi2 (~650 fC/cycle dump),
+       ringing into both OTA refs + comparator ref. Fix in
+       sd_mod2.spice + sd_mod1.spice: divider 50 uA
+       (25k/8k/8k/25k) + Cvcm=20pF, Cvdac=10pF x2. Full mod2
+       suite PASS: DC density 0.099-0.504 vs 0.100-0.500
+       (0/+100/+200/-200/+320 mV tt), 0.252 ss/ff @+200 mV;
+       sine 2 kHz 198.3 mV droop-corrected (-0.9%), offset
+       -0.1 mV, resid 3.2 mV rms, no clipping. vcm decision-
+       time error 174 mV max -> 8 mV max. Mod1 regression
+       clean. PPA tt: mod2 799-804 uA / 2.65 mW (ss 2.20,
+       ff 3.24 mW), ~0.11 mm2 + ~0.008 mm2 decap est.
+       adc/MOD2_RESULTS.md. Next: buffered-Vcm/differential
+       option, counter enable, decimator integration, PnR.
+5p. [x] CIC decimator integration + scaling bug fix (2026-12-18,
+       scheduled step 17): behavioural + transistor mod2
+       bitstreams fed through rtl/cic_decimator.v (new
+       adc/run_cic_integration.py + tb/tb_cic_bits.v). BUG FOUND:
+       old >>>3 scaling put FS at 262144 counts in signed 18 bits —
+       inputs beyond half scale wrapped (DC +320mV read back with
+       wrong sign; -200mV railed at -131072). Old tb_soc_cic only
+       counted pulses, never values. FIX: >>>4 (FS=131072 counts =
+       +/-400mV, 1 LSB=3.05uV) + clamp of the single reachable
+       overflow (scaled==+131072, sustained all-ones overrange)
+       using only comb bits [21:4]. RTL bit-exact vs Python model
+       on all streams: DC 0..+/-320mV recovered exact (0.00mV
+       err), behavioural 50Hz sine 200.00mV (-0.000%), transistor
+       2kHz sine 198.3mV (-0.83% sinc3-droop-corrected, matches
+       step-16 MA result). tb_soc_cic regression PASS. GF180MCU:
+       1,129 cells / 0.0320 mm2 (was 919 / 0.0270 buggy; clamp
+       forms measured: comparators 1,793, sign-ext 1,682,
+       no-clamp 957 — kept clamp at +172 cells/channel).
+       adc/CIC_RESULTS.md. Next: peripherals, counter-enable,
+       buffered Vcm, PnR.
+5q. [x] RTC peripheral (2026-12-18, scheduled step 18): rtl/rtc.v —
+       calendar RTC (sec/min/hour/date/month/year, leap years, year =
+       since 2024), subsec counter 0..32767, alarm (h:m:s match),
+       1 Hz sec-tick interrupt, crystal TRIM calibration (phase
+       accumulator, ±127 steps × 30.5 ppm = ±3877 ppm). Tick source:
+       external 32.768 kHz pin (2-flop sync + edge detect) or internal
+       sysclk prescaler. MMIO @0x4000_0100; irqs to cpu mip[18] (alarm)
+       / mip[19] (1 Hz) — cpu_rv32im + cpu_rv32imc irq_ext widened
+       2->4 bits, priority 16>17>18>19. tb_rtc PASS (18 checks: leap/
+       non-leap/year rollovers, alarm at exact second, W1C pendings,
+       TRIM +32 -> 32736-tick second, ext-crystal mode ~200/200).
+       tb_soc_rtc PASS: gcc firmware sets 2026-02-28 23:59:58, alarm
+       ISR snapshots 2026-03-01 00:00:01 to SRAM mailbox. fw/rtc_regs.h
+       + rtc_init() in main.c (alarm @+60 s, mip[18] enabled; window
+       flow unchanged). Regressions PASS: soc_fw (P_CAL bit-identical),
+       soc_full, soc_irq, cpu_c, cpu_m, soc_top, soc_cic. Firmware
+       text 2,760 B. GF180MCU: soc_full 27,894 cells / 0.751 mm2
+       (+809 cells / +0.021 mm2 over 5g; rtc alone 792 / 0.0221 mm2).
+       synth/PPA_SOC_FULL_RTC.md. Bug found+fixed en route: trim
+       injection coinciding with a raw tick counted once — now tick
+       count 0/1/2 per cycle. Next: UART, SPI, LCD, relay peripherals,
+       digital counter enable for modulator, buffered Vcm, PnR.
+5r. [x] UART peripheral (2026-12-18, scheduled step 19): rtl/uart.v —
+       one UART, two meter roles: optical port IEC 62056-21 mode C
+       (300 baud wake-up, 7E1) and comms-module port (8N1 to 115200,
+       DLMS HDLC). Fractional-N baud generator (16-bit phase acc, 16x
+       tick; exact average baud any sysclk — measured 9600 start bit
+       10410 ns vs 10413 ideal @10 MHz; plain divider would err +3.5%
+       at 115200/10 MHz), 8-byte TX/RX FIFOs, RX majority-of-3 mid-bit
+       sampling + false-start rejection, sticky overrun/parity/
+       framing/break (W1C), loopback self-test. MMIO @0x4000_0200,
+       irq mip[20] (cpu irq_ext 4->5 bits both CPU files). Bus fix:
+       CPU exports true bus_req strobe (S_MEM only) — old bus_be!=0
+       gate was always true, fatal for RX FIFO pop. tb_uart PASS
+       (23 checks); tb_soc_uart PASS (gcc ISR echoes "DLMS"->"dlms",
+       mailbox count 4). fw/uart_regs.h; main.c uart_init() optical
+       300 7E1 default, RX ISR drains to mailbox. Regressions PASS
+       (soc_fw/full/irq/rtc, cpu_c/m, soc_top/cic, rtc); old firmware
+       on new RTL reproduces P_CAL=23,044,588,601,665 exactly (new fw
+       +1.1e-7 from codegen enable-phase shift). Firmware 2,900 B.
+       GF180MCU: soc_full 29,002 cells / 0.788 mm2 (+1,108 / +0.037
+       over 5q; uart alone 1,017 / 0.0334 mm2).
+       synth/PPA_SOC_FULL_UART.md. Next: SPI, LCD, relay peripherals,
+       digital counter enable for modulator, buffered Vcm, PnR.
+5s. [x] SPI master peripheral (2026-12-18, scheduled step 20):
+       rtl/spi.v — external NOR flash/FRAM for load-profile/event/
+       billing storage (IS 15959). All 4 modes (CPOL/CPHA), MSB/LSB
+       first (bit-reverse wiring, MSB engine), 8-bit frames,
+       SCK=fclk/(2*(DIV+1)) 5 MHz max @10 MHz, 4 firmware-asserted
+       chip selects (CS held across cmd+addr+256 B page bursts),
+       8-byte TX/RX FIFOs, sticky RX/TX overrun W1C, loopback.
+       MMIO @0x4000_0300, irq mip[21] (cpu irq_ext 5->6 bits).
+       tb_spi PASS (loopback 4 modes, slave JEDEC exchange, mode3+
+       LSB capture, SCK DIV=4 period 100 ns measured, burst order,
+       overruns+W1C, IRQ sources); tb_soc_spi PASS (gcc firmware:
+       JEDEC EF4018, burst write MOSI exact, burst read sum 1400,
+       loopback 0x5A via mip[21]+WFI). fw/spi_regs.h (xfer/write/
+       read bursts, jedec_id); main.c spi_init() 1 MHz mode 0
+       polled, firmware 2,944 B. Regressions PASS (soc_fw P_CAL
+       identical to 5r, soc_full/irq/rtc/uart, cpu_c/m, soc_top/cic).
+       GF180MCU: soc_full 30,179 cells / 0.818 mm2 (+1,177 / +0.030
+       over 5r; spi alone 755 / 0.0253 mm2).
+       synth/PPA_SOC_FULL_SPI.md. Next: LCD, relay peripherals,
+       digital counter enable for modulator, buffered Vcm, PnR.
+5t. [x] LCD segment driver (2026-12-18, scheduled step 21):
+       rtl/lcd.v — 4 COM x 32 SEG = 128 segments (16 digits in the
+       fw glass map, or 8 digits + annunciators), 1/4 duty, AC
+       polarity flip each half frame (seg=pixel^pol, zero net DC),
+       bias levels left to pad ring (PPA), programmable frame rate
+       (64 Hz default), all-on glass test, blink, frame IRQ mip[22].
+       MMIO @0x4000_0400 (decode widened to bus_addr[10:8], cpu
+       irq_ext 6->7 bits). tb_lcd PASS; tb_soc_lcd PASS (gcc fw:
+       2 frame IRQs via WFI, lcd_show_u32 123456. decoded back off
+       the pins, pol1=~pol0). Two measured bugs: (a) Harvard
+       .rodata trap — const pattern tables read 0xDEADBEEF from the
+       non-data-readable ROM (display 989010 not 123456); gcc also
+       table-ised an if-chain back into .rodata; fixed with packed
+       immediates. Rule: no const tables in firmware. (b) DIV=9
+       frame (80 clk) re-pended before ISR return, starving main.
+       fw/lcd_regs.h; main.c lcd_init + 8-digit readout, firmware
+       3,248 B. Regressions PASS (soc_fw P_CAL +2.1e-7 enable-phase
+       shift, soc_full/irq/rtc/uart/spi, cpu_c/m, soc_top/cic).
+       GF180MCU: soc_full 30,994 cells / 0.847 mm2 (+815 / +0.029
+       over 5s; lcd alone 795 / 0.0272 mm2).
+       synth/PPA_SOC_FULL_LCD.md. Next: relay peripheral, digital
+       counter enable, buffered Vcm, PnR.
+5u. [x] Relay peripheral (2026-12-18, scheduled step 22):
+       rtl/relay.v — latching load-disconnect relay driver (zero
+       holding power): timed coil_set/coil_reset pulses (never both),
+       zero-cross-synchronised switching for contact life (zc timeout
+       fires anyway + zc_missed pend — a disconnect must not silently
+       not happen), 0xA55A arm-window interlock (stray MMIO writes
+       cannot disconnect a consumer; rejects pend), 200 ms cooldown
+       anti-chatter, aux-contact feedback check at cooldown end
+       (welded/failed relay fault), op counter for relay-life logging,
+       one shared 1 kHz tick for all ms timing (PPA). MMIO
+       @0x4000_0500, irq mip[23] (cpu irq_ext 7->8 bits). tb_relay
+       PASS (25 checks); tb_soc_relay PASS (gcc fw: un-armed reject
+       IRQ, armed disconnect+connect via WFI, pendings reject|done,
+       no fault). Measured bug: tick-phase quantisation made the
+       coil pulse up to 1 ms short of PULSE_MS (1.5 ms for 2 ms) —
+       pulse end condition changed so width is PULSE_MS..PULSE_MS+1.
+       fw/relay_regs.h; main.c relay_init + mip[23] ISR mailbox,
+       firmware 3,348 B. Regressions PASS (soc_fw P_CAL
+       23,044,591,173,767, +1.1e-7 enable-phase shift; soc_full
+       P_SUM bit-identical, soc_irq, soc_lcd, cpu_c/m). GF180MCU:
+       soc_full 31,511 cells / 0.860 mm2 (+517 / +0.013 over 5t;
+       relay alone 516 / 0.0145 mm2). synth/PPA_SOC_FULL_RELAY.md.
+       Peripherals complete: RTC/UART/SPI/LCD/relay. Next: digital
+       counter enable, buffered Vcm, DLMS hardening, PnR.
+5v. [x] Digital ADC timing / counter enable (2026-12-18,
+       scheduled step 23): rtl/adc_timing.v — 4-bit counter +
+       registered decode at mclk=16*fs (13.1072 MHz), replacing
+       clkgen_no RC dead-time + clk2 RC delay + 4-stage RC latch-
+       enable chain (~120 uA crowbar, top power item since 5l).
+       Phase map: phi1 slots 0-6, phi2 8-14 (534 ns, 76 ns dead),
+       clk2 9-13 (+76 ns), latch_en slot 13 (+381 ns, 155 ns after
+       worst-case ss decision, falls a slot before phi2 — first
+       cut with simultaneous en/clk2/phi2 falls collapsed ngspice
+       timestep; staggered is also skew-safe), bit_valid slot 15
+       (CIC strobe). Park/restart deterministic on enable/reset.
+       tb_adc_timing PASS (353 checks). sd_mod1/sd_mod2 tops now
+       take phi1/phi2/clk2/en pins; run scripts drive the exact
+       phase map. Transistor mod2: DC +200 mV density tt 0.252 /
+       ss 0.260 / ff 0.252, Idd tt 664 uA / 2.19 mW (was 799-804 uA
+       / 2.65 mW, -17%), ss 609 uA / 2.01 mW (was 2.20), ff 773 uA
+       / 2.55 mW (was 3.24); sine 2 kHz 197.7 mV droop-corrected
+       (-1.1%), offset +0.2 mV, resid 3.0 mV rms, 684 uA.
+       GF180MCU: adc_timing 33 cells / 0.0011 mm2 (replaces
+       ~0.010 mm2 RC); digital+level-shift power est. order 10 uW
+       (not in the spice currents — ideal timing sources).
+       adc/TIMING_RESULTS.md. Limits: 1.8->3.3 V level shifters /
+       phi drivers and mclk source (13.1072 MHz xtal or PLL x400)
+       not yet designed; mod1 + full DC suite not re-run.
+       Next: buffered Vcm, bandgap servo scaling, DLMS, PnR.
+5w. [x] Bandgap servo scaling + v3 servo (2026-12-18, scheduled
+       step 24): servo bias 12uA -> 3uA (new adc/bias_gen_lp.spice:
+       nb_cascn replica 444k, pb_cascp replica deleted) and servo
+       amp ota_fc_v2 -> ota_fc_v3; feed resistors ~716k/816k
+       ppolyf_u_1k (area-neutral). R1/R2 re-trimmed 128u/893u ->
+       114u/1072u (ratio 6.98 -> 9.40): measured that the old trim
+       only zeroed TC because the v2 +9.5mV offset is itself PTAT;
+       with zero-offset servo the old ratio gives -444 ppm/K.
+       Results: bandgap supply tt 130.5uA / 0.431mW (was 256uA /
+       0.84mW, -49%), ss 107.7, ff 164.9uA; Vref 1.2162V tt, TC
+       within +/-29 ppm/K -40..85C all corners (was +/-76), 125C
+       ss +7.3mV (was +143mV collapse); line +17mV/V (was -48);
+       ibp/ibn/icp1/icn2 = 11.95/11.59/23.81/17.38uA tt (now
+       sensed directly); startup <30us; SC-integrator steps
+       unchanged. Mod2 regression: DC density identical tt/ss/ff
+       (0.252/0.260/0.252), Idd tt 533uA / 1.76mW (was 664 /
+       2.19mW, -20%), ss 499 / 1.65, ff 603 / 1.99mW.
+       adc/BANDGAP_LP_RESULTS.md. Next: buffered Vcm, DLMS
+       hardening, PnR. Synced locally to repo/smart-meter-soc/
+       only -- NO push (awaiting morning approval).
+5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS hardening pending
+6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
+       fixed) + SC integrator + bias generator + comparator +
+       clocks + bandgap + 1st/2nd-order modulator tops done
+       (5h-5o); limit cycle fixed (Vcm decap); CIC decimator
+       integrated + scaling bug fixed (5p); next buffered Vcm,
+       transistor switches
 7. [ ] wafer.space tapeout, eval board, accuracy bench
 8. [ ] BIS IS 16444 type testing with meter-manufacturer partner
 9. [ ] Pilot orders -> production (GF180 / TSMC 180 port)
@@ -215,3 +450,8 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
   meter_post_serial 0.077 mm2, cic_decimator 0.027 mm2; chain 0.379 mm2.
 - USER DIRECTIVE 2026-12-17: fix OTA follower offset (-62mV) in next analog
   step: fully-differential OTA or offset trim/chopping, target <5mV.
+  DONE 2026-12-18 (milestone 5m): ota_fc_v3 cascode-mirror load,
+  follower offset 0.00/-0.18/0.00 mV tt/ss/ff, modulator sine
+  offset -0.2mV. (Single-ended fix chosen over fully-differential:
+  root cause was the floating cascode node, not single-endedness;
+  differential integrator remains a later option.)

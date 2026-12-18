@@ -1,0 +1,174 @@
+* 2nd-order switched-capacitor sigma-delta modulator top (GF180MCU
+* 3.3V devices) -- milestone 5n. Cascaded-integrator feedforward-
+* DAC (CIFB) loop built from the blocks verified in steps 9-14:
+*   bandgap.spice    -> regulated bias currents (ibp/ibn 12uA to
+*                       bias_gen pb_tail/pb_fold; icp1 sink 24uA /
+*                       icn2 source 18uA to comparator pb_t1/pb_t2)
+*   bias_gen.spice   -> OTA cascode/tail biases (two instances:
+*                       one per integrator OTA; gen2 is fed by
+*                       replica 12uA ideal sources -- production:
+*                       extend the bandgap mirror to 2x12uA)
+*   ota_fc_v3.spice  -> SC integrator amplifiers (x2)
+*   comp_latch.spice -> double-tail comparator (inp=x2out)
+*   rtl/adc_timing.v -> phi1/phi2/clk2/en digital timing (step 5v;
+*                       clkgen_no.spice still included for inv_g/nor2_g)
+*   hold_latch       -> SR latch holding the decision bit through
+*                       phi1 for the delayed DAC (as step 13)
+*
+* Loop (SC-realizable timing model, verified behaviourally before
+* this netlist -- see MOD2_RESULTS.md):
+*   x1[n] = x1[n-1] + 0.5*u[n] + 0.5*vdac[n]   (vdac = DAC level
+*   x2[n] = x2[n-1] + 0.25*x1[n-1] + 0.25*vdac[n]   sampled in
+*   vdac[n] = -400mV if x2[n-1]>Vcm else +400mV   phi1[n] from the
+*                          bit decided in phi2[n-1]: 1-cycle delay)
+* Coefficients a1=b1=0.5 (Int1 = identical step-10 network),
+* a2=b2=0.25 (Int2: Cs2=Cd2=0.25pF, Cf2=1pF).
+* Behavioural check of exactly this timing/coefficient set:
+* stable at amp 0.01..0.8 and DC +/-320mV, amplitude error
+* <0.06% at 50 Hz after 128-sample block averaging; excursions
+* |x1|<=680mV, |x2|<=450mV worst-case (DC -320mV).
+* Iteration history (measured, MOD2_RESULTS.md):
+*  v1 a2=b2=0.5 (identical Int2 network): DC density locked
+*  (0.244 @+200mV tt) BUT integrator outputs entered a large
+*  limit cycle (out2 to 3.07V, OTA clipping sustains it);
+*  behavioural re-check showed a2=b2=0.5 is large-signal
+*  unstable from extreme initial conditions in this timing.
+*  -> a2=b2=0.25: globally stable behaviourally, |x2|
+*  excursions halved, no OTA clipping. BUT transistor loop
+*  still entered a large limit cycle (step 15) -- root-caused
+*  in step 16 to the un-decoupled Vcm/DAC divider (see the
+*  divider fix below), NOT to OTA settling. This file is the
+*  step-16 fixed version (divider 50uA + decap).
+* (The sd_model.py timing -- Int2 fed by the just-updated x1 and
+* undelayed DAC -- is NOT SC-realizable with simultaneous phi2
+* integration; coefficients were re-searched for the realizable
+* loop above.)
+*
+* SC networks (bottom-plate sampling, ideal switches ron=20ohm
+* as steps 10/13; transistor switches are a later iteration):
+*   Int1: Cs1 top <- Vin (phi1), Cd1 top <- VdacP/VdacN (phi1,
+*         bit-selected), common bottom nb1 <- Vcm (phi1);
+*         phi2: top plates <- Vcm, nb1 <- n1.  Output out1.
+*   Int2: Cs2 top <- out1 (phi1: samples Int1's held phi2[n-1]
+*         output = x1[n-1], matching the model), Cd2 top <-
+*         VdacP/VdacN (phi1, bit-selected), nb2 <- Vcm (phi1);
+*         phi2: top plates <- Vcm, nb2 <- n2.  Output out.
+* DAC polarity: same charge-conservation sign as step 13 (DAC
+* cap steps output the same direction as the input cap), and
+* the SR latch gives q = NOT(compoutp): q->VdacP, qb->VdacN is
+* negative feedback at BOTH integrators. Loop DC balance:
+* avg DAC = -(Vin-Vcm), q=1 density = 0.5*(1-u/Vdac) as step 13.
+* Vcm/DAC divider, clkgen, comparator clock shaping and the
+* en delay chain are copied unchanged from sd_mod1.spice
+* (step 13/14): en rises ~425ns after phi2 (after the worst-case
+* ss decision time), falls with phi2.
+* Cf reset switches: startup only (TB pulses rst ~100us).
+* CL=1pF on each OTA output (comp input / sampling load model).
+*
+* Pins: vin rst phi1 phi2 clk2 en bit vdd vss (step 5v digital timing)
+
+.subckt sd_mod2 vin rst phi1 phi2 clk2 en bit vdd vss
+* ---- bandgap + bias distribution (step 12) ----
+Xbg vdd vss vref ibp ibn icp1 icn2 bandgap
+Rref vref vss 10meg
+Vibp ibp pb_tail 0
+Vibn ibn pb_fold 0
+Xbggen vdd vss pb_tail pb_fold nb_cascn pb_cascp bias_gen
+* ---- second bias generator for OTA2 (replica 12uA; production:
+*      bandgap mirror extended to supply 2x12uA) ----
+Ibp2 pb2_tail vss 12u
+Ibn2 vdd pb2_fold 12u
+Xbggen2 vdd vss pb2_tail pb2_fold nb2_cascn pb2_cascp bias_gen
+* ---- comparator bias diode loads (see sd_mod1 header: icp1/icn2
+*      MUST be wired to pb_t1/pb_t2 or both comp tails are off) ----
+Vicp icp1 pb_t1 0
+Vicn icn2 pb_t2 0
+Xldp1 pb_t1 pb_t1 vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldn2 pb_t2 pb_t2 vss vss nfet_03v3 w=10u l=2u m=1
+* ---- Vcm / DAC reference divider (50uA) + decap (step 16 fix) ----
+* Step-15 diagnosis corrected in step 16: the large limit cycle
+* was NOT OTA intrinsic large-step settling (standalone follower/
+* SC-int tests with a stiff Vcm source settle 300-500mV steps to
+* <0.05mV by phi2 end -- run_ota_large_sims.py). Root cause: this
+* divider's nodes had NO capacitance. Every phi2 the sampling-cap
+* top plates (Vin / VdacP/N / out1, ~650fC total) slam onto the
+* vcm node through 20ohm switches; measured vcm swung 1.32-2.16V
+* (median spike 266mV, still 17mV median / 174mV max at the +425ns
+* decision instant), dragging both OTA reference inputs and the
+* comparator reference with it and exciting ~5MHz ringing.
+* Fix: divider current 10uA -> 50uA (Rth(vcm) ~4kohm) + explicit
+* decap Cvcm=20pF, Cvdacp=Cvdacn=10pF. Worst phi2 charge dump
+* 650fC -> ~32mV spike on vcm, tau ~80ns, <1mV by decision time;
+* DAC nodes similarly stiffened during phi1 sampling. Cost:
+* +40uA / +0.13mW, ~40pF MOS decap (~0.008mm2 est). Production
+* alternative: buffered Vcm / fully-differential loop (tracked).
+Rdv1 vdd vdacp 25k
+Rdv2 vdacp vcm 8k
+Rdv3 vcm vdacn 8k
+Rdv4 vdacn vss 25k
+Cdvcm vcm vss 20p
+Cdvp vdacp vss 10p
+Cdvn vdacn vss 10p
+* ---- digital timing (step 5v): phi1/phi2/clk2/en are pins
+*      from rtl/adc_timing.v (4-bit counter @ mclk=16*fs;
+*      phi width 534ns, dead 76ns, clk2 = phi2+76ns
+*      (slots 9-13), en = phi2+381ns width 76ns slot 13). Replaces clkgen_no RC
+*      dead-time + clk2 RC delay + 4-stage RC en chain
+*      (~120uA crowbar measured, MOD1_RESULTS.md). Only
+*      clk1n = INV(phi2) remains local (sharp edge, no RC).
+Xinv1n clk1n phi2 vdd vss inv_g
+* ---- integrator 1: OTA v3 + SC network (step-10/13 network) ----
+Xota1 vcm n1 out1 vdd vss pb_tail pb_fold nb_cascn ota_fc_v3
+Cs1 ns1 nb1 0.5p
+Cd1 nd1 nb1 0.5p
+Cf1 out1 n1 1p
+Cl1 out1 vss 1p
+S1 ns1 vin phi1 vss swmod
+S2 ns1 vcm phi2 vss swmod
+S3 nb1 vcm phi1 vss swmod
+S4 nb1 n1 phi2 vss swmod
+S2d1 nd1 vcm phi2 vss swmod
+Sdacp1 nd1 midp bit vss swmod
+Sdacp2 midp vdacp phi1 vss swmod
+Sdacn1 nd1 midn qb vss swmod
+Sdacn2 midn vdacn phi1 vss swmod
+Srst1 out1 n1 rst vss swmod
+* ---- integrator 2: step-10 network with a2=b2=0.25 (Cs2=Cd2=
+*      0.25pF), input = out1 ----
+Xota2 vcm n2 out vdd vss pb2_tail pb2_fold nb2_cascn ota_fc_v3
+Cs2 ns2 nb2 0.25p
+Cd2 nd2 nb2 0.25p
+Cf2 out n2 1p
+Cl2 out vss 1p
+S1b ns2 out1 phi1 vss swmod
+S2b ns2 vcm phi2 vss swmod
+S3b nb2 vcm phi1 vss swmod
+S4b nb2 n2 phi2 vss swmod
+S2d2 nd2 vcm phi2 vss swmod
+Sdacp1b nd2 midp2 bit vss swmod
+Sdacp2b midp2 vdacp phi1 vss swmod
+Sdacn1b nd2 midn2 qb vss swmod
+Sdacn2b midn2 vdacn phi1 vss swmod
+Srst2 out n2 rst vss swmod
+* ---- comparator on x2 (step 11): outp HIGH when out > Vcm ----
+Xcomp out vcm compoutp compoutb clk1n clk2 pb_t1 pb_t2 vdd vss comp_latch
+* ---- hold latch for the delayed-feedback bit (step 13) ----
+Xlatch compoutp compoutb en bit qb vdd vss hold_latch
+.ends sd_mod2
+
+.subckt hold_latch d db en q qb vdd vss
+* SR hold latch (cross-coupled NOR2s), capturing the comparator
+* decision while en=1 (late phi2) and holding through phi1.
+* Copied unchanged from sd_mod1.spice (step 13): the TG D-latch
+* alternative failed in-circuit (ngspice gate-current clamp);
+* the SR latch has no TG and is robust in sim and silicon.
+* Polarity: q = NOT(compoutp) captured -- the DAC select wiring
+* (q->VdacP, qb->VdacN) relies on this.
+Xinv_en enb en vdd vss inv_g
+Xinv_d dn d vdd vss inv_g
+Xinv_db dbn db vdd vss inv_g
+Xnand_sq sq enb dn vdd vss nor2_g
+Xnand_rq rq enb dbn vdd vss nor2_g
+Xnor_q q sq qb vdd vss nor2_g
+Xnor_qb qb rq q vdd vss nor2_g
+.ends hold_latch

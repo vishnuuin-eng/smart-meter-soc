@@ -1,0 +1,16 @@
+* clock gen TB typical
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include clkgen_no.spice
+Vdd vdd 0 3.3
+Vclk clk 0 PULSE(0 3.3 0 2n 2n 0.6103515625u 1.220703125u)
+Xcg clk phi1 phi2 vdd 0 clkgen_no
+Cl1 phi1 0 30f
+Cl2 phi2 0 30f
+.tran 0.2n 6.2u
+.control
+run
+set filetype=ascii
+write clkgen_typical.raw v(phi1) v(phi2) v(clk) i(vdd)
+.endc
+.end

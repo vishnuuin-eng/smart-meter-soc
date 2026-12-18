@@ -1,0 +1,20 @@
+step10 follower baseline tt
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include bias_gen.spice
+.include ota_fc_v2.spice
+Vdd vdd 0 3.3
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbggen vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen
+Vtie pb_tail pb_out 0
+Va inp 0 DC 1.65 PULSE(1.65 1.75 0.2u 1n 1n 5u 10u)
+Xota inp out out vdd 0 pb_tail pb_fold nb_cascn pb_cascp pb_out ota_fc_v2
+Cl out 0 1p
+.tran 0.5n 2u
+.control
+run
+set filetype=ascii
+write s10_follow.raw v(out) v(inp)
+.endc
+.end

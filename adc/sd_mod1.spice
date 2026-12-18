@@ -4,10 +4,13 @@
 *   bandgap.spice    -> regulated bias currents (ibp/ibn 12uA to
 *                       bias_gen pb_tail/pb_fold; icp1 sink 24uA /
 *                       icn2 source 18uA to comparator pb_t1/pb_t2)
-*   bias_gen.spice   -> ota_fc_v2 cascode/tail biases
-*   ota_fc_v2.spice  -> SC integrator amplifier (inp=Vcm, inn=n1)
+*   bias_gen.spice   -> OTA cascode/tail biases
+*   ota_fc_v3.spice  -> SC integrator amplifier (inp=Vcm, inn=n1)
+*                       (v2 in step 13; v3 offset fix in step 14;
+*                       bandgap servo also v3 at 3uA since 5w)
 *   comp_latch.spice -> double-tail comparator (inp=out, inn=Vcm)
-*   clkgen_no.spice  -> phi1/phi2 non-overlap clocks at fs=819.2kHz
+*   rtl/adc_timing.v -> phi1/phi2/clk2/en digital timing (step 5v;
+*                       clkgen_no.spice still included for inv_g/nor2_g)
 *   hold_latch (below, this file) -> TG latch holding the decision
 *                       bit through phi1 for the delayed DAC
 * Loop: x[n] = x[n-1] + a*u[n-1] - b*v[n-1], a = Cs/Cf = 0.5,
@@ -36,16 +39,17 @@
 * has locked, ~100us); never during cycling (step-10 trap).
 * CL=1pF models comparator input + routing parasitics.
 *
-* Pins: vin rst clk bit vdd vss
+* Pins: vin rst phi1 phi2 clk2 en bit vdd vss (step 5v digital timing)
 
-.subckt sd_mod1 vin rst clk bit vdd vss
+.subckt sd_mod1 vin rst phi1 phi2 clk2 en bit vdd vss
 * ---- bandgap + bias distribution (step 12) ----
 Xbg vdd vss vref ibp ibn icp1 icn2 bandgap
 Rref vref vss 10meg
 Vibp ibp pb_tail 0
 Vibn ibn pb_fold 0
 Xbggen vdd vss pb_tail pb_fold nb_cascn pb_cascp bias_gen
-Vtie pb_tail pb_out 0
+* (step 14: integrator OTA is ota_fc_v3 -- no pb_cascp/pb_out
+* ports; bias_gen pb_cascp replica now unloaded, nb_cascn used)
 * ---- comparator bias diode loads (set pb_t1/pb_t2 from the
 *      bandgap mirror currents; comp tails are the same W/L) ----
 * NOTE: icp1/icn2 must be wired to pb_t1/pb_t2 (0V ties, same
@@ -56,49 +60,32 @@ Vicp icp1 pb_t1 0
 Vicn icn2 pb_t2 0
 Xldp1 pb_t1 pb_t1 vdd vdd pfet_03v3 w=10u l=2u m=1
 Xldn2 pb_t2 pb_t2 vss vss nfet_03v3 w=10u l=2u m=1
-* ---- Vcm / DAC reference divider (10uA) ----
-Rdv1 vdd vdacp 125k
-Rdv2 vdacp vcm 40k
-Rdv3 vcm vdacn 40k
-Rdv4 vdacn vss 125k
-* ---- non-overlap clocks (step 11) ----
-Xclk clk phi1 phi2 vdd vss clkgen_no
-* ---- comparator clock shaping: clk1n = INV(phi2) (asserts at phi2
-*      rise), clk2 = phi2 delayed ~20ns (50k x 400fF + 2 weak inv),
-*      latch enable en = phi2 AND (phi2 delayed ~400ns) so the TG
-*      latch is transparent only after the decision is final and
-*      closes again exactly at phi2 fall (never into phi1, where
-*      the comparator output is precharged HIGH). ----
+* ---- Vcm / DAC reference divider (50uA) + decap (step 16 fix) ----
+* Same fix as sd_mod2 (step 16): the bare 10uA divider nodes had
+* no capacitance, so every phi2/phi1 the sampling/DAC cap top
+* plates (~300fC here) slammed vcm/vdacp/vdacn around (measured
+* in sd_mod2: vcm spikes median 266mV). The 1st-order loop
+* tolerated it (step 13/14 results stand), but the bounce is a
+* real input-referred disturbance. Divider 10uA -> 50uA
+* (Rth(vcm) ~4kohm) + Cvcm=20pF, Cvdacp=Cvdacn=10pF: worst dump
+* ~15mV spike, tau ~80ns. Cost +40uA / +0.13mW, ~40pF decap.
+Rdv1 vdd vdacp 25k
+Rdv2 vdacp vcm 8k
+Rdv3 vcm vdacn 8k
+Rdv4 vdacn vss 25k
+Cdvcm vcm vss 20p
+Cdvp vdacp vss 10p
+Cdvn vdacn vss 10p
+* ---- digital timing (step 5v): phi1/phi2/clk2/en are pins
+*      from rtl/adc_timing.v (4-bit counter @ mclk=16*fs;
+*      phi width 534ns, dead 76ns, clk2 = phi2+76ns
+*      (slots 9-13), en = phi2+381ns width 76ns slot 13). Replaces clkgen_no RC
+*      dead-time + clk2 RC delay + 4-stage RC en chain
+*      (~120uA crowbar measured, MOD1_RESULTS.md). Only
+*      clk1n = INV(phi2) remains local (sharp edge, no RC).
 Xinv1n clk1n phi2 vdd vss inv_g
-Rd2c phi2 d2c 50k
-Cd2c d2c vss 400f
-Xid2a t2a d2c vdd vss inv_w
-Xid2b clk2 t2a vdd vss inv_w
-* 3-stage RC+inv_w delay chain (tau=120ns/stage, 4 stages (even inversion count so den2 is non-inverted delayed phi2)): a single large
-* RC was measured to leave den mid-rail (slow crossing -> inv_w
-* crowbar ~100uA and early, PVT-sensitive en rise at ~127ns).
-* Each stage discharges fully within its half-period and crosses
-* threshold at ~0.69*tau; total den2 delay ~355ns after phi2 rise
-* (after the worst-case ss decision 226ns), en falls with phi2.
-Rd_a phi2 da 300k
-Cd_a da vss 400f
-Xia1 ea da vdd vss inv_w
-Rd_b ea db 300k
-Cd_b db vss 400f
-Xia2 eb db vdd vss inv_w
-Rd_c eb dc 300k
-Cd_c dc vss 400f
-Xia3 ec dc vdd vss inv_w
-Rd_d ec dd 300k
-Cd_d dd vss 400f
-Xia4 den2 dd vdd vss inv_w
-Xinvb invb den2 vdd vss inv_g
-Xinva inva phi2 vdd vss inv_g
-* en = NOR(~phi2, ~den) = phi2 AND den (De Morgan; an extra
-* inverter here would invert the AND -- measured in smoke sim)
-Xnor_en en inva invb vdd vss nor2_g
-* ---- OTA + SC integrator (step 10) ----
-Xota vcm n1 out vdd vss pb_tail pb_fold nb_cascn pb_cascp pb_out ota_fc_v2
+* ---- OTA + SC integrator (step 10; OTA v3 since step 14) ----
+Xota vcm n1 out vdd vss pb_tail pb_fold nb_cascn ota_fc_v3
 Cs ns nb 0.5p
 Cd nd nb 0.5p
 Cf out n1 1p

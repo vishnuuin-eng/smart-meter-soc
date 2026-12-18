@@ -1,0 +1,19 @@
+* debug: tail current + node voltages
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include comp_latch.spice
+Vdd vdd 0 3.3
+Vinp inp 0 1.75
+Vinn inn 0 1.55
+Vclk clk 0 3.3
+Vpb pb_t 0 0.8
+Xcmp inp inn outp outb clk pb_t vdd 0 comp_latch
+Clp outp 0 20f
+Clb outb 0 20f
+.op
+.control
+run
+print v(outp) v(outb) v(xcmp.nt) v(xcmp.nsw)
+print @xcmp.xmtail[id] @xcmp.xmsw[id] @xcmp.xminp[id] @xcmp.xminn[id]
+.endc
+.end

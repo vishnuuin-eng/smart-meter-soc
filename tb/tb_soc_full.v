@@ -8,7 +8,8 @@
 //  - irq_window asserted; CPU not halted/faulted (spinning in jal loop)
 // Run from project/meter/: iverilog -o tb/sim_socfull tb/tb_soc_full.v
 //   rtl/soc_full.v rtl/soc_top.v rtl/metrology_v4.v rtl/meter_post_serial.v
-//   rtl/cic_decimator.v rtl/cpu_rv32i.v rtl/soc_mem.v && vvp tb/sim_socfull
+//   rtl/cic_decimator.v rtl/cpu_rv32imc.v rtl/rtc.v rtl/uart.v \
+//   rtl/spi.v rtl/soc_mem.v && vvp tb/sim_socfull
 module tb;
   localparam integer WINDOW = 256;
   localparam integer SPC = 128;
@@ -20,6 +21,8 @@ module tb;
     .clk(clk), .rst_n(rst_n),
     .sample_valid(valid), .v_sample(v), .i_sample(i), .in_sample(inn),
     .v_bit(1'b0), .i_bit(1'b0), .in_bit(1'b0),
+    .rtc_clk(1'b0), .uart_rxd(1'b1), .uart_txd(), .irq_uart(), .spi_sck(), .spi_mosi(),
+    .spi_miso(1'b0), .spi_cs_n(), .irq_spi(),
     .irq_window(irq_w), .irq_result(irq_r),
     .cpu_halted(halted), .cpu_fault(fault));
   always #5 clk = ~clk;

@@ -9,7 +9,11 @@
 //  - Machine-mode interrupts: mstatus/mie/mtvec/mscratch/mepc/mcause/
 //    mip CSRs, CSRRW/RS/RC (+I forms), MRET, ECALL trap, EBREAK halt.
 //    External interrupts: mip[16]=irq_ext[0] (metrology window done),
-//    mip[17]=irq_ext[1] (post result valid). Priority window > result.
+//    mip[17]=irq_ext[1] (post result valid), mip[18]=irq_ext[2] (RTC alarm,
+//    5q), mip[19]=irq_ext[3] (RTC 1 Hz tick, 5q), mip[20]=irq_ext[4]
+//    (UART, 5r), mip[21]=irq_ext[5] (SPI, 5s), mip[22]=irq_ext[6]
+//    (LCD frame, 5t), mip[23]=irq_ext[7] (relay, 5u).
+//    Priority 16>...>23.
 //  - WFI: stalls in S_WFI (sleeping=1 for SoC clock gating) until a
 //    mie-enabled interrupt pends; traps if mstatus.MIE, else resumes.
 // C extension (5f): 16-bit instructions are expanded to their 32-bit
@@ -26,11 +30,17 @@ module cpu_rv32imc (
     input  wire [31:0] imem_rdata,
     output wire [31:0] bus_addr,
     output wire        bus_we,
+    output wire        bus_req,     // true load/store strobe, S_MEM only (5r:
+                                    // MMIO FIFO pop/push must not see the
+                                    // speculative address of other instructions)
     output wire [3:0]  bus_be,
     output wire [31:0] bus_wdata,
     input  wire [31:0] bus_rdata,
     input  wire        bus_ready,
-    input  wire [1:0]  irq_ext,     // [0]=window done, [1]=result valid
+    input  wire [7:0]  irq_ext,     // [0]=window done, [1]=result valid,
+                                    // [2]=RTC alarm, [3]=RTC 1 Hz tick (5q),
+                                    // [4]=UART (5r), [5]=SPI (5s), [6]=LCD (5t),
+                                    // [7]=relay (5u)
     output reg         halted,
     output reg         fault,
     output wire        sleeping
@@ -47,17 +57,21 @@ module cpu_rv32imc (
     // ---- CSRs (machine mode, minimal) ----
     reg        csr_mie_en;        // mstatus.MIE  (bit 3)
     reg        csr_mpie;          // mstatus.MPIE (bit 7)
-    reg [31:0] csr_mie;           // only bits 16/17 wired
+    reg [31:0] csr_mie;           // only bits 16-22 wired (5t)
     reg [31:0] csr_mtvec;
     reg [31:0] csr_mscratch;
     reg [31:0] csr_mepc;
     reg [31:0] csr_mcause;
-    wire [31:0] mip_val = {14'd0, irq_ext[1], irq_ext[0], 16'd0};
+    wire [31:0] mip_val = {8'd0, irq_ext[7], irq_ext[6], irq_ext[5], irq_ext[4], irq_ext[3], irq_ext[2], irq_ext[1], irq_ext[0], 16'd0};
     wire [31:0] pending = mip_val & csr_mie;
     wire        irq_trap = (pending != 32'd0) && csr_mie_en;
     wire        irq_wake = (pending != 32'd0);
-    // highest priority: bit16 (window) before bit17 (result)
-    wire [31:0] irq_cause = pending[16] ? 32'h8000_0010 : 32'h8000_0011;
+    // priority: 16 window > 17 result > 18 RTC alarm > 19 RTC tick > 20 UART > 21 SPI > 22 LCD
+    wire [31:0] irq_cause = pending[16] ? 32'h8000_0010 :
+                            pending[17] ? 32'h8000_0011 :
+                            pending[18] ? 32'h8000_0012 :
+                            pending[19] ? 32'h8000_0013 :
+                            pending[20] ? 32'h8000_0014 : 32'h8000_0015;
 
     assign imem_addr = (state == S_FETCH2) ? pc + 32'd2 : pc;
     assign sleeping  = (state == S_WFI);
@@ -136,6 +150,7 @@ module cpu_rv32imc (
     wire [31:0] mem_addr = rs1_val + (is_store ? imm_s : imm_i);
     assign bus_addr  = mem_addr;
     assign bus_we    = (state == S_MEM) && is_store;
+    assign bus_req   = (state == S_MEM) && (is_load || is_store);
     assign bus_wdata = rs2_val << (8 * mem_addr[1:0]);
     assign bus_be    = (funct3 == 3'b000) ? (4'b0001 << mem_addr[1:0]) :
                        (funct3 == 3'b001) ? (4'b0011 << mem_addr[1:0]) :

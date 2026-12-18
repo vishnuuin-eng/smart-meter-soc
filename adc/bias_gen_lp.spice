@@ -1,0 +1,33 @@
+* Low-power bias generator for the bandgap servo OTA (milestone 5w,
+* GF180MCU 3.3V devices). Same reference-diode structure as
+* bias_gen.spice but scaled for Ibias=3uA (was 12uA): the servo
+* only has to hold nt1=nt2 against a DC core, so ~kHz loop
+* bandwidth is plenty and the step-10 integrator bias point
+* (tail 96uA) was pure waste inside the bandgap (~154uA of its
+* 256uA supply). At Ibias=3uA the ota_fc_v3 servo runs tail 24uA,
+* fold 15uA/side, cascode branch 3uA.
+*
+* Differences vs bias_gen.spice:
+*   - nb_cascn replica resistor 111k -> 444k so the replica stack
+*     also carries ~3uA and nb_cascn tracks the cascode Vgs at
+*     the scaled branch current (production: ppolyf_u_3k,
+*     444k = 148 sq, e.g. 592u/4u serpentine).
+*   - NO pb_cascp replica: ota_fc_v3's cascode-mirror load is
+*     diode-connected internally (step 5m), so the PMOS cascode
+*     replica stack (~3uA + 648k poly) is deleted outright.
+* Ports: vdd vss pb_tail pb_fold nb_cascn. Reference diodes are
+* the same W10u L2u m1 as bias_gen; the caller resistor-feeds
+* them at ~3uA (bandgap.spice XRpb/XRnb, ppolyf_u_1k).
+* Integrator OTAs keep the full-bias bias_gen.spice (12uA) --
+* their GBW/settling budget is real (steps 10/15/16).
+
+.subckt bias_gen_lp vdd vss pb_tail pb_fold nb_cascn
+* PMOS reference diode: drain=gate=pb_tail, source=vdd.
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1
+* NMOS reference diode: drain=gate=pb_fold, source=vss.
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+* NMOS cascode replica at ~3uA (see header).
+Rnb nb_cascn vdd 444k
+Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4
+Xmbnref nx pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+.ends bias_gen_lp

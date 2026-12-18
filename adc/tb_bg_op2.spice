@@ -1,0 +1,20 @@
+bandgap op device currents tt 125C
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=125
+.include bandgap.spice
+Vdd vdd 0 3.3
+Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap
+Rref vref 0 10meg
+Xldn1 ibn ibn 0 0 nfet_03v3 w=10u l=2u m=1
+Xldp1 ibp ibp vdd vdd pfet_03v3 w=10u l=2u m=1
+.nodeset v(xbg.pg)=2.3 v(xbg.nt)=0.48 v(xbg.e2)=0.42 v(xbg.e3)=0.48 v(vref)=1.0
+.op
+.control
+run
+print @m.xbg.xmp0.m0[id] @m.xbg.xmp1.m0[id] @m.xbg.xmp2.m0[id] @m.xbg.xmp3.m0[id]
+print v(xbg.pg) v(xbg.nt) v(xbg.e2) v(xbg.e3) v(vref)
+.endc
+.end

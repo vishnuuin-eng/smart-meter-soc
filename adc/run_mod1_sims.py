@@ -34,8 +34,8 @@ VCM = 1.65
 VDAC = 0.4
 
 VARS = ["v(bit)", "v(xmod.out)", "v(xmod.vcm)", "v(xmod.vdacp)",
-        "v(xmod.pb_tail)", "v(xmod.en)", "v(xmod.clk1n)",
-        "v(xmod.clk2)", "v(xmod.phi2)", "v(xmod.compoutp)", "i(vdd)"]
+        "v(xmod.pb_tail)", "v(en)", "v(xmod.clk1n)",
+        "v(clk2)", "v(phi2)", "v(xmod.compoutp)", "i(vdd)"]
 
 
 def parse_ascii_raw(path, nvars):
@@ -83,6 +83,8 @@ def header(corner, title):
             f".lib {PDK}/sm141064.ngspice {BJT[corner]}\n"
             f".lib {PDK}/sm141064.ngspice {RES[corner]}\n"
             ".options temp=25\n"
+            ".include bias_gen_lp.spice\n"
+            ".include ota_fc_v3.spice\n"
             ".include bandgap.spice\n"
             ".include bias_gen.spice\n"
             ".include ota_fc_v2.spice\n"
@@ -91,9 +93,14 @@ def header(corner, title):
             ".include sd_mod1.spice\n"
             ".model swmod sw(vt=0.5 vh=0.05 ron=20 roff=1e10)\n"
             "Vdd vdd 0 PULSE(0 3.3 1u 20u 20u 3m 6m)\n"
-            "Vclk clk 0 PULSE(0 3.3 0 5n 5n 0.6103515625u 1.220703125u)\n"
+            # digital timing (step 5v, rtl/adc_timing.v phase map:
+            # slot=76.294ns, phi1 slots0-6, phi2 8-14, clk2 9-13, en 13)
+            "Vphi1 phi1 0 PULSE(0 3.3 0 2n 2n 0.534057617u 1.220703125u)\n"
+            "Vphi2 phi2 0 PULSE(0 3.3 0.610351562u 2n 2n 0.534057617u 1.220703125u)\n"
+            "Vclk2 clk2 0 PULSE(0 3.3 0.686645508u 2n 2n 0.381469727u 1.220703125u)\n"
+            "Ven en 0 PULSE(0 3.3 0.991821289u 2n 2n 0.076293945u 1.220703125u)\n"
             "Vrst rst 0 PULSE(0 3.3 100u 5n 5n 0.04u 3m)\n"
-            "Xmod vin rst clk bit vdd 0 sd_mod1\n")
+            "Xmod vin rst phi1 phi2 clk2 en bit vdd 0 sd_mod1\n")
 
 
 def load_raw(raw):
@@ -140,7 +147,7 @@ def window_stats(cols, t0, t1):
 
 
 def en_width(cols, t_lo=200e-6, t_hi=210e-6):
-    ts, en = cols["t"], cols["v(xmod.en)"]
+    ts, en = cols["t"], cols["v(en)"]
     rise = fall = None
     for i in range(1, len(ts)):
         if ts[i] < t_lo:
