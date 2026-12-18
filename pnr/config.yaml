@@ -90,3 +90,36 @@ MACROS:
         location: [1500, 1350]
         orientation: N
 PDN_CFG: dir::pdn_cfg.tcl
+# 5aa DRT root cause: OCD SRAM LEF OBS covers only the macro
+# interior (x 3-298.3, y 3-512.81) on Metal1-3; the left/right
+# edge strips (x 0-3, 298.3-301.3) where the VDD/VSS Metal3 tabs
+# live are open to signal routing, giving ~750 DRT violations
+# per macro (~3k per macro row at iteration 0). Block Metal2/3
+# over each macro above the bottom pin strip (signal pins are
+# Metal2 at y 0-3, accessed from the south). Metal4/5 over the
+# macro stays open for PDN straps + signal escape.
+ROUTING_OBSTRUCTIONS:
+  - ["Metal2", 150, 153, 451.3, 665.81]
+  - ["Metal3", 150, 153, 451.3, 665.81]
+  - ["Metal2", 150, 753, 451.3, 1265.81]
+  - ["Metal3", 150, 753, 451.3, 1265.81]
+  - ["Metal2", 150, 1353, 451.3, 1865.81]
+  - ["Metal3", 150, 1353, 451.3, 1865.81]
+  - ["Metal2", 600, 153, 901.3, 665.81]
+  - ["Metal3", 600, 153, 901.3, 665.81]
+  - ["Metal2", 600, 753, 901.3, 1265.81]
+  - ["Metal3", 600, 753, 901.3, 1265.81]
+  - ["Metal2", 600, 1353, 901.3, 1865.81]
+  - ["Metal3", 600, 1353, 901.3, 1865.81]
+  - ["Metal2", 1050, 153, 1351.3, 665.81]
+  - ["Metal3", 1050, 153, 1351.3, 665.81]
+  - ["Metal2", 1050, 753, 1351.3, 1265.81]
+  - ["Metal3", 1050, 753, 1351.3, 1265.81]
+  - ["Metal2", 1050, 1353, 1351.3, 1865.81]
+  - ["Metal3", 1050, 1353, 1351.3, 1865.81]
+  - ["Metal2", 1500, 153, 1801.3, 665.81]
+  - ["Metal3", 1500, 153, 1801.3, 665.81]
+  - ["Metal2", 1500, 753, 1801.3, 1265.81]
+  - ["Metal3", 1500, 753, 1801.3, 1265.81]
+  - ["Metal2", 1500, 1353, 1801.3, 1865.81]
+  - ["Metal3", 1500, 1353, 1801.3, 1865.81]

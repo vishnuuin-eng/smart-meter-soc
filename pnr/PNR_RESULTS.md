@@ -111,3 +111,33 @@ placeholder until activity-annotated analysis.
 
 tb_chip_top, tb_soc_cic, tb_adc_timing (353 checks), tb_soc_full,
 tb_cpu_c, tb_soc_irq, tb_soc_fw, tb_soc_dlms — all PASS.
+
+## Update 2026-12-18 (milestone 5aa): DRT + macro-PDN root causes
+
+Detailed routing iteration 0 had never completed (killed ~60%
+twice; deterministic 2,995 violations at 30% and 6,046 at 60%,
+~3k per macro row). Resumed this step from the step-43 state.
+Root causes found from the LEF/DEF while it runs:
+
+1. **DRT violations**: the OCD SRAM LEF OBS covers only the macro
+   interior (x 3-298.3, y 3-512.81) on Metal1-3. The left/right
+   edge strips (x 0-3, 298.3-301.3) containing the VDD/VSS
+   Metal3 tabs are open to signal routing, so the router routes
+   Metal2/3 through dense power-tab geometry (~750 violations
+   per macro). Fix in `pnr/config.yaml`: ROUTING_OBSTRUCTIONS
+   Metal2/Metal3 over each macro above the bottom pin strip
+   (signal pins Metal2 y 0-3, accessed from the south);
+   Metal4/5 over the macro stays open.
+2. **Macro power unconnected (PSM 608,792)**: VDD/VSS Metal3
+   tabs are on the macro left/right edges (x 0-3 and
+   298.3-301.3, many tabs along y), but the 5z PDN straps landed
+   at macro-relative x 6.0-7.6 / 9.3-10.9 (confirmed in step-21
+   DEF), missing the tabs. Fix in `pnr/pdn_cfg.tcl`: width 0.8,
+   spacing 1.0, offset 0.6, pitch 298.4 (strap pairs over both
+   edge-tab columns).
+
+Both fixes are UNPROVEN until the next full PnR run, which must
+also re-synthesise with the 5aa boot loader (the resumed DRT is
+on the pre-5aa netlist). PSM/LVS + DRT violation count are the
+decisive checks. Next run should also consider: the boot loader
+adds 0.038 mm2 logic; die/core unchanged.

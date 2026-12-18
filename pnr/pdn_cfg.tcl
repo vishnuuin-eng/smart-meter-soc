@@ -184,21 +184,31 @@ define_pdn_grid \
 add_pdn_connect \
     -grid macro \
     -layers "$::env(PDN_VERTICAL_LAYER) $::env(PDN_HORIZONTAL_LAYER)"
-# --- 5z: SRAM macro power hookup ---
-# gf180mcu_ocd_ip_sram power pins are small Metal3 tabs at the macro
-# top-left corner (VDD x 5.09-8.59, VSS x 9.37-12.87, y at top edge)
-# plus a Metal2 bar; the default macro grid defines no stripes, so
-# macro VDD/VSS were unconnected (604,940 PSM violations, first run).
-# Vertical Metal4 strap pair at offset 6.8 um lands on the tabs
-# (VDD strap 6.0-7.6, VSS strap 9.3-10.9); Metal5 straps tie the
-# macro grid into the stdcell grid.
+# --- SRAM macro power hookup (5z attempt, 5aa root-cause fix) ---
+# gf180mcu_ocd_ip_sram VDD/VSS Metal3 tabs are on the macro LEFT
+# and RIGHT edges (x 0-3 um and 298.3-301.3 um, many tabs along y;
+# verified from the LEF 2026-12-18), plus a VDD Metal3 top bar.
+# The 5z straps (width 1.6, spacing 1.7, offset 6.8) landed at
+# macro-relative x 6.0-7.6 (VDD) and 9.3-10.9 (VSS) -- confirmed
+# in the step-21 DEF (VDD Metal4 centre = macro_x + 6.8) -- i.e.
+# they missed the edge tabs entirely, which is why PSM reported
+# the macro rings unconnected (608,792 violations). The earlier
+# "tabs at top-left x 5.09-12.87" reading was wrong.
+# Fix: narrow strap pair over the edge tabs. Width 0.8, spacing
+# 1.0, offset 0.6 => VDD centre x=0.6 (0.2-1.0), VSS centre
+# x=2.4 (2.0-2.8), both over the x 0-3 tabs; pitch 298.4 repeats
+# the pair over the right-edge tabs (VDD centre 299.0, VSS 300.8).
+# Straps cross opposite-net Metal3 tabs on Metal4 -- legal, vias
+# are only placed at same-net crossings by add_pdn_connect.
+# UNPROVEN until the next full PnR run (with boot loader, 5aa):
+# PSM/LVS must confirm macro VDD/VSS connected.
 add_pdn_stripe \
     -grid macro \
     -layer Metal4 \
-    -width 1.6 \
-    -spacing 1.7 \
-    -pitch 1000 \
-    -offset 6.8
+    -width 0.8 \
+    -spacing 1.0 \
+    -pitch 298.4 \
+    -offset 0.6
 add_pdn_stripe \
     -grid macro \
     -layer Metal5 \
