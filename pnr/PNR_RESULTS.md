@@ -141,3 +141,27 @@ also re-synthesise with the 5aa boot loader (the resumed DRT is
 on the pre-5aa netlist). PSM/LVS + DRT violation count are the
 decisive checks. Next run should also consider: the boot loader
 adds 0.038 mm2 logic; die/core unchanged.
+
+### Correction (same day, measured): obstruction fix did NOT cure DRT
+
+Full PnR rerun with boot loader + routing obstructions + PDN
+strap fix (runs/RUN_2026-12-18_13-12-56; DRT resumed after a
+service restart): GRT clean (15.33% total usage, no congestion,
+wirelength 4.71M um), mid-PnR STA tt setup WS +59.98 ns / hold
+WS +0.35 ns, power 69.0 mW default-activity. Macro PDN via
+arrays now land on the edge tabs (73 VDD + 72 VSS via3_4 arrays
+at macro 0 left edge alone, vs none before); PSM count stays
+~612k because the abstract LEF has no Via2 between Metal3 tabs
+and the Metal2 ring -- LVS from GDS remains decisive.
+But DRT iteration 0 still shows 15,441 violations (Short
+Metal2 6,542 / Metal3 1,762; Metal Spacing Metal2 3,936),
+~3.2k per macro row -- the edge-strip obstruction hypothesis
+above is REFUTED as the main cause. Optimisation iteration 1
+was not reducing the count in its first 20%. Next step: read
+the DRT DRC report (saved at DRT completion) for violation
+locations/types before changing anything else; suspects include
+PDN straps/via stacks over macros (PDN_OBSTRUCTIONS is unset,
+so stdcell PDN is not cut over macros), macro halo/channel
+placement, and macro pin-access geometry. DRT left running
+detached; resume with librelane --last-run --from
+OpenROAD.DetailedRouting if it died.

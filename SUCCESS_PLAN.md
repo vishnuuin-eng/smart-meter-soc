@@ -520,10 +520,12 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        (production auth = product decision); flash write path for
        field update still firmware/DLMS work; next PnR must
        re-synthesise with loader (resumed DRT is pre-5aa netlist).
-       DRT resumed from step 43 state this run (iter0 never
-       completed in prior runs -- killed ~60% twice; ~3k
-       violations per macro row at iter0). Next: DRT completion +
-       post-route STA/DRC/LVS, macro PDN proof, pad ring/ESD.
+       PnR: full rerun with loader+obstructions+PDN strap fix;
+       GRT clean, mid-PnR STA +59.98/+0.35 ns, macro PDN vias now
+       land on edge tabs; but DRT iter0 still 15,441 violations
+       (M2 shorts 6,542) -- edge-strip hypothesis refuted, DRC
+       report locations needed next. Next: DRT report analysis +
+       fix, post-route STA/DRC/LVS, pad ring/ESD.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), association/security/load-profile pending
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
        fixed) + SC integrator + bias generator + comparator +
