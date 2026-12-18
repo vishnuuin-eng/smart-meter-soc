@@ -475,8 +475,31 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        lcd/relay unit+SoC, adc_timing). GF180MCU logic 31,469
        cells / 0.862 mm2 (5u: 31,511 / 0.860; ROM macro ~+0.03-
        0.06 mm2 est). fw/DLMS_RESULTS.md, synth/PPA_SOC_FULL_DLMS.md.
-       Next: PnR (OpenROAD/LibreLane), SRAM macros, pad ring/ESD,
+       Next: PnR per files/PNR_PLAN.md (no OpenROAD/Docker/Nix in VM —
+       GitHub Actions + wafer.space gf180mcu template route; first
+       chip_top 53-pin wrapper + memory macros + clock constraint),
+       SRAM macros, pad ring/ESD,
        DLMS association/security/load-profile (product decisions).
+5z. [x] Local PnR bring-up + chip_top + SRAM macros (2026-12-18):
+       LOCAL route per user decision (GitHub Actions rejected).
+       LibreLane 3.0.17/OpenROAD/Magic 8.3.715/KLayout 0.30.9
+       installed on VM (pnr/install_tools.sh reproduces after VM
+       replacement), full GF180 PDK via Ciel. Flow proven clean
+       (DRC/XOR/LVS) on adc_timing. chip_top wrapper: soc_full +
+       adc_timing (mclk 13.1072 MHz) + 3x CIC + toggle CDC, 63
+       signal pins; cic_decimator clock-enable fix. SRAM macros:
+       gf180mcu_ocd_ip_sram 1024x8 x12 = 1.865 mm2 (GF 512x8
+       tiling 5.03 mm2 rejected); CPU fetch/dmem wait states.
+       Synthesis (as_sc_mcu7t3v3 3.3V): 29,496 cells / 0.992 mm2
+       logic. Die 2.6x2.6 mm, core 2.4x2.4 mm. Gated-clock glitch
+       bug found by STA, fixed latch-based. Mid-PnR STA tt: setup
+       slack +59.96 ns @100 ns; power est. 70.1 mW default-activity
+       (macro 65%, clock 24% — placeholder). OPEN: SRAM macro
+       power hookup unproven (PSM unconnected), DRT violations
+       ~3k/macro-row under investigation, imem boot-load path,
+       pad ring/ESD. pnr/PNR_RESULTS.md. Regressions PASS
+       (chip_top/soc_cic/adc_timing/soc_full/cpu_c/soc_irq/
+       soc_fw/soc_dlms).
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), association/security/load-profile pending
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
        fixed) + SC integrator + bias generator + comparator +

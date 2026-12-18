@@ -16,6 +16,8 @@
 `default_nettype none
 module cic_decimator #(parameter R=128) (
     input wire clk, input wire rst_n,
+    input wire en,                   // 5z: clock-enable strobe (fs rate);
+                                     // tie 1 when clk == fs (soc_top path)
     input wire bit_in,               // 1 = +1, 0 = -1
     output reg signed [17:0] sample_out,
     output reg sample_valid
@@ -42,6 +44,8 @@ module cic_decimator #(parameter R=128) (
         if (!rst_n) begin
             i1<=0;i2<=0;i3<=0;d1<=0;d2<=0;d3<=0;c1<=0;c2<=0;cnt<=0;
             sample_out<=0;sample_valid<=0;
+        end else if (!en) begin
+            sample_valid <= 0;   // 1-clk pulse even when clk >> fs
         end else begin
             i1 <= i1 + x;
             i2 <= i2 + i1;

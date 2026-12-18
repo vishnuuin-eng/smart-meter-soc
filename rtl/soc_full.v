@@ -189,13 +189,24 @@ module soc_full #(
                        is_mmio ? mmio_rdata :
                        is_dmem ? dmem_rdata : 32'hDEADBEEF;
 
+    // 5z: synchronous SRAM dmem read takes one wait cycle; MMIO and
+    // stores are zero-wait. bus_req stays asserted during the wait --
+    // only the dmem read repeats, which has no side effect (peripheral
+    // FIFO pops are on MMIO addresses, ready immediately).
+    reg dmem_wait;
+    wire bus_ready = !(bus_req && is_dmem && !bus_we && !dmem_wait);
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) dmem_wait <= 1'b0;
+        else dmem_wait <= bus_req && is_dmem && !bus_we && !dmem_wait;
+    end
+
     cpu_rv32imc u_cpu (
         .clk(clk), .rst_n(rst_n),
         .imem_addr(imem_addr), .imem_rdata(imem_rdata),
         .bus_addr(bus_addr), .bus_we(bus_we), .bus_req(bus_req),
         .bus_be(bus_be),
         .bus_wdata(bus_wdata), .bus_rdata(bus_rdata),
-        .bus_ready(1'b1),
+        .bus_ready(bus_ready),
         .irq_ext({irq_relay, irq_lcd, irq_spi, irq_uart, irq_rtc_sec, irq_rtc_alarm, irq_result, irq_window}),
         .halted(cpu_halted), .fault(cpu_fault),
         .sleeping(cpu_sleeping));

@@ -10,7 +10,7 @@ module tb;
   integer fbits, fout, r, code;
 
   cic_decimator #(.R(128)) dut (
-    .clk(clk), .rst_n(rst_n), .bit_in(bit_in),
+    .clk(clk), .rst_n(rst_n), .en(1'b1), .bit_in(bit_in),
     .sample_out(sample_out), .sample_valid(sample_valid));
 
   always #5 clk = ~clk;

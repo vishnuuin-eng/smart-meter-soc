@@ -51,6 +51,8 @@ module cpu_rv32imc (
     reg [31:0] pc;
     reg [31:0] instr;
     reg        instr_len2;    // current instruction is compressed (16-bit)
+    reg        fetch_wait;    // 5z: sync-SRAM imem: 1st FETCH cycle presents
+                              // the address, 2nd cycle Q is valid
     reg [15:0] fetch_lo;      // low half of a spanning 32-bit instruction
     reg [31:0] regs [0:31];
 
@@ -418,7 +420,7 @@ module cpu_rv32imc (
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             state <= S_FETCH; pc <= 32'd0; instr <= 32'd0;
-            instr_len2 <= 1'b0; fetch_lo <= 16'd0;
+            instr_len2 <= 1'b0; fetch_lo <= 16'd0; fetch_wait <= 1'b0;
             halted <= 1'b0; fault <= 1'b0;
             csr_mie_en <= 1'b0; csr_mpie <= 1'b0;
             csr_mie <= 32'd0; csr_mtvec <= 32'd0; csr_mscratch <= 32'd0;
@@ -431,7 +433,10 @@ module cpu_rv32imc (
         end else begin
             case (state)
                 S_FETCH: begin
-                    if (irq_trap) begin
+                    if (!fetch_wait) begin
+                        fetch_wait <= 1'b1;   // address cycle (sync imem)
+                    end else if (irq_trap) begin
+                        fetch_wait <= 1'b0;
                         csr_mepc <= pc;
                         csr_mcause <= irq_cause;
                         csr_mpie <= csr_mie_en;
@@ -441,19 +446,25 @@ module cpu_rv32imc (
                     end else if (fetch_is_comp) begin
                         instr <= expand_c(fetch_half);
                         instr_len2 <= 1'b1;
+                        fetch_wait <= 1'b0;
                         state <= S_EXEC;
                     end else if (pc[1]) begin
                         // 32-bit instruction spanning two ROM words
                         fetch_lo <= fetch_half;
+                        fetch_wait <= 1'b0;
                         state <= S_FETCH2;
                     end else begin
                         instr <= imem_rdata;
                         instr_len2 <= 1'b0;
+                        fetch_wait <= 1'b0;
                         state <= S_EXEC;
                     end
                 end
                 S_FETCH2: begin
-                    if (irq_trap) begin
+                    if (!fetch_wait) begin
+                        fetch_wait <= 1'b1;   // address cycle (pc+2)
+                    end else if (irq_trap) begin
+                        fetch_wait <= 1'b0;
                         csr_mepc <= pc;
                         csr_mcause <= irq_cause;
                         csr_mpie <= csr_mie_en;
@@ -463,6 +474,7 @@ module cpu_rv32imc (
                     end else begin
                         instr <= {imem_rdata[15:0], fetch_lo};
                         instr_len2 <= 1'b0;
+                        fetch_wait <= 1'b0;
                         state <= S_EXEC;
                     end
                 end

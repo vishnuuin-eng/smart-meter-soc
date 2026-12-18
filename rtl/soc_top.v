@@ -8,7 +8,7 @@
 // + bus_wdata sampled on posedge clk; bus_rdata is combinational.
 // The RV32IMC bridge (next step) presents this same interface.
 //
-// Clock gating (PPA): the DSP blocks run on clk & ctrl_enable. The
+// Clock gating (PPA): the DSP blocks run on a latch-gated clk. The
 // metrology FSM needs only 6 cycles per 6.4 kHz sample (38.4 kHz of
 // active cycles); with enable=0 the whole chain is frozen and draws
 // no dynamic power. Disable only between windows (firmware does this
@@ -48,18 +48,25 @@ module soc_top #(
     reg [15:0] gain_q14;
     reg [63:0] creep_thresh, tamper_thresh;
 
-    wire dsp_clk = clk & ctrl_enable;
+    // Latch-based clock gate (5z: plain clk & ctrl_enable glitches --
+    // ctrl_enable is a flop output changing after the clk rise, and
+    // PnR STA flagged the gated-clock hold check at -48 ns).
+    reg ctrl_en_latched;
+    /* verilator lint_off LATCH */
+    always @* if (!clk) ctrl_en_latched = ctrl_enable;
+    /* verilator lint_on LATCH */
+    wire dsp_clk = clk & ctrl_en_latched;
 
     // ---- optional CIC decimators (819.2 kHz bitstream -> 6.4 kHz) ----
     wire        cic_valid;
     wire signed [17:0] v_dec, i_dec, in_dec;
     generate
         if (USE_CIC) begin : g_cic
-            cic_decimator cic_v (.clk(clk), .rst_n(rst_n), .bit_in(v_bit),
+            cic_decimator cic_v (.clk(clk), .rst_n(rst_n), .en(1'b1), .bit_in(v_bit),
                                  .sample_out(v_dec), .sample_valid(cic_valid));
-            cic_decimator cic_i (.clk(clk), .rst_n(rst_n), .bit_in(i_bit),
+            cic_decimator cic_i (.clk(clk), .rst_n(rst_n), .en(1'b1), .bit_in(i_bit),
                                  .sample_out(i_dec), .sample_valid());
-            cic_decimator cic_n (.clk(clk), .rst_n(rst_n), .bit_in(in_bit),
+            cic_decimator cic_n (.clk(clk), .rst_n(rst_n), .en(1'b1), .bit_in(in_bit),
                                  .sample_out(in_dec), .sample_valid());
         end else begin : g_nocic
             assign cic_valid = 1'b0;

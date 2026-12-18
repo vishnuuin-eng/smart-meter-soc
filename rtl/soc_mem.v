@@ -1,19 +1,51 @@
-// SoC memories (milestone 5d). Behavioural models for simulation;
-// marked blackbox for yosys so synthesis reports logic PPA with the
-// memories as macros (SRAM compiler / GF180 macro port is a later step).
-//   imem_rom : 8 KB instruction ROM, async read, $readmemh init in sim.
-//     (5y: grown from 4 KB -- the DLMS HDLC/GET stack does not fit
-//     beside the rest of the firmware in 4 KB; see SUCCESS_PLAN 5y.)
-//   dmem_ram : 4 KB data SRAM, async read, byte-enable write.
+// SoC memories (milestone 5d; SRAM macros 5z).
+//   imem_rom : 8 KB instruction memory, word addr [12:2].
+//   dmem_ram : 4 KB data memory, word addr [11:2], byte-enable write.
+// Simulation (default): behavioural arrays, async read, $readmemh
+// firmware preload for imem.
+// Synthesis for PnR (`GF180_SRAM_MACRO, set in pnr/config.yaml):
+// gf180mcu_ocd_ip_sram__sram1024x8m8wm1 macros (1024x8, 301.30 x
+// 515.81 um = 0.1554 mm2 each, 3.3 V corners) --
+//   imem: 2 banks x 4 byte lanes = 8 macros = 1.243 mm2
+//   dmem: 1 bank  x 4 byte lanes = 4 macros = 0.622 mm2
+// (The GF foundry gf180mcu_fd_ip_sram__sram512x8m8wm1 would be
+// 24 macros / 5.03 mm2 for the same capacity -- 2.7x the area;
+// OCD macro chosen on PPA, see pnr/PNR_RESULTS.md.)
+// Macro read is SYNCHRONOUS (Q valid the cycle after the address):
+// cpu_rv32imc fetch takes an address cycle + data cycle (5z
+// fetch_wait) and soc_full inserts one bus wait cycle on dmem
+// loads. Behavioural models keep async read; the extra cycles are
+// harmless there, so one RTL serves both.
+// OPEN (product decision, not PnR): imem as SRAM needs a firmware
+// load path at boot (SPI boot loader + small boot ROM, or mask ROM
+// / eFuse in production). No write port is wired yet; a tapeout
+// must not ship until this is closed.
 `default_nettype none
 
-(* blackbox *)
 module imem_rom (
     input  wire        clk,
     input  wire [12:2] addr,     // word address (8 KB)
     output wire [31:0] rdata
 );
-`ifndef SYNTH
+`ifdef GF180_SRAM_MACRO
+    wire [31:0] q_bank0, q_bank1;
+    reg bank_sel;
+    always @(posedge clk) bank_sel <= addr[12];
+    genvar lane;
+    generate
+        for (lane = 0; lane < 4; lane = lane + 1) begin : g_lane
+            gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_b0 (
+                .CLK(clk), .CEN(1'b0), .GWEN(1'b1), .WEN(8'hFF),
+                .A(addr[11:2]), .D(8'd0), .Q(q_bank0[8*lane +: 8]));
+            gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_b1 (
+                .CLK(clk), .CEN(1'b0), .GWEN(1'b1), .WEN(8'hFF),
+                .A(addr[11:2]), .D(8'd0), .Q(q_bank1[8*lane +: 8]));
+        end
+    endgenerate
+    assign rdata = bank_sel ? q_bank1 : q_bank0;
+`elsif SYNTH
+    assign rdata = 32'd0;   // logic-only synthesis PPA (pre-5z flow)
+`else
     reg [31:0] mem [0:2047];
     integer i;
     initial begin
@@ -25,12 +57,9 @@ module imem_rom (
 `endif
     end
     assign rdata = mem[addr];
-`else
-    assign rdata = 32'd0;
 `endif
 endmodule
 
-(* blackbox *)
 module dmem_ram (
     input  wire        clk,
     input  wire [11:2] addr,     // word address (4 KB window)
@@ -39,7 +68,20 @@ module dmem_ram (
     input  wire        we,
     output wire [31:0] rdata
 );
-`ifndef SYNTH
+`ifdef GF180_SRAM_MACRO
+    genvar lane;
+    generate
+        for (lane = 0; lane < 4; lane = lane + 1) begin : g_lane
+            gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_lane (
+                .CLK(clk), .CEN(1'b0), .GWEN(~we),
+                .WEN(be[lane] ? 8'h00 : 8'hFF),
+                .A(addr), .D(wdata[8*lane +: 8]),
+                .Q(rdata[8*lane +: 8]));
+        end
+    endgenerate
+`elsif SYNTH
+    assign rdata = 32'd0;
+`else
     reg [31:0] mem [0:2047];
     integer i;
     initial for (i = 0; i < 1024; i = i + 1) mem[i] = 32'd0;
@@ -52,8 +94,6 @@ module dmem_ram (
         end
     end
     assign rdata = mem[addr];
-`else
-    assign rdata = 32'd0;
 `endif
 endmodule
 `default_nettype wire

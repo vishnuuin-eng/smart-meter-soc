@@ -1,0 +1,91 @@
+# LibreLane config: chip_top digital core, GF180MCU, local PnR (5z).
+# Route: LOCAL tools only (user decision 2026-12-18, no GitHub Actions).
+# Install: pnr/install_tools.sh ; run: pnr/run_pnr.sh
+DESIGN_NAME: chip_top
+VERILOG_FILES:
+  - dir::../rtl/chip_top.v
+  - dir::../rtl/adc_timing.v
+  - dir::../rtl/soc_full.v
+  - dir::../rtl/soc_mem.v
+  - dir::../rtl/cpu_rv32imc.v
+  - dir::../rtl/soc_top.v
+  - dir::../rtl/metrology_v4.v
+  - dir::../rtl/meter_post_serial.v
+  - dir::../rtl/cic_decimator.v
+  - dir::../rtl/rtc.v
+  - dir::../rtl/uart.v
+  - dir::../rtl/spi.v
+  - dir::../rtl/lcd.v
+  - dir::../rtl/relay.v
+VERILOG_DEFINES:
+  - GF180_SRAM_MACRO
+CLOCK_PORT: clk
+CLOCK_PERIOD: 100.0
+PNR_SDC_FILE: dir::chip_top.sdc
+SIGNOFF_SDC_FILE: dir::chip_top.sdc
+PDK: gf180mcuD
+# 3.3 V library: matches analogue AFE + OCD SRAM corners (5z decision;
+# pre-5z PPA numbers were gf180mcu_fd_sc_mcu7t5v0 at 1.8 V liberty).
+STD_CELL_LIBRARY: gf180mcu_as_sc_mcu7t3v3
+# Die 2.6 x 2.6 mm, core 2.4 x 2.4 mm: logic 0.992 mm2 (29,496 cells,
+# as_sc_mcu7t3v3 synth) + 12 SRAM macros 1.865 mm2 = 2.857 mm2,
+# ~50% core utilisation. No pad ring yet (next step).
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 2600, 2600]
+CORE_AREA: [100, 100, 2500, 2500]
+PL_TARGET_DENSITY_PCT: 55
+PDN_MACRO_CONNECTIONS:
+  - 'u_soc\..* VDD VSS VDD VSS'
+MACROS:
+  gf180mcu_ocd_ip_sram__sram1024x8m8wm1:
+    gds:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.gds
+    lef:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.lef
+    vh:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.blackbox.v
+    lib:
+      "*_tt_025C_3v30":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib
+      "*_ss_125C_3v00":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ss_125C_3v00.lib
+      "*_ff_n40C_3v60":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ff_n40C_3v60.lib
+    instances:
+      "u_soc.u_imem.g_lane[0].u_b0":
+        location: [150, 150]
+        orientation: N
+      "u_soc.u_imem.g_lane[0].u_b1":
+        location: [150, 750]
+        orientation: N
+      "u_soc.u_dmem.g_lane[0].u_lane":
+        location: [150, 1350]
+        orientation: N
+      "u_soc.u_imem.g_lane[1].u_b0":
+        location: [600, 150]
+        orientation: N
+      "u_soc.u_imem.g_lane[1].u_b1":
+        location: [600, 750]
+        orientation: N
+      "u_soc.u_dmem.g_lane[1].u_lane":
+        location: [600, 1350]
+        orientation: N
+      "u_soc.u_imem.g_lane[2].u_b0":
+        location: [1050, 150]
+        orientation: N
+      "u_soc.u_imem.g_lane[2].u_b1":
+        location: [1050, 750]
+        orientation: N
+      "u_soc.u_dmem.g_lane[2].u_lane":
+        location: [1050, 1350]
+        orientation: N
+      "u_soc.u_imem.g_lane[3].u_b0":
+        location: [1500, 150]
+        orientation: N
+      "u_soc.u_imem.g_lane[3].u_b1":
+        location: [1500, 750]
+        orientation: N
+      "u_soc.u_dmem.g_lane[3].u_lane":
+        location: [1500, 1350]
+        orientation: N
+PDN_CFG: dir::pdn_cfg.tcl
