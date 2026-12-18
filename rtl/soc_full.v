@@ -86,6 +86,24 @@ module soc_full #(
     output wire        cpu_fault,
     output wire        cpu_sleeping
 );
+    // ---- reset synchroniser (5ac) ----
+    // clk-domain flops use synchronous reset (dfsrtp async-reset
+    // flops cost +22 um2 each, an SN tie net and Metal2 OBS bars;
+    // 5,064 of them were a measured DRT congestion source, 5ab).
+    // rst_n asserts asynchronously into this 2-flop synchroniser
+    // and deasserts synchronously to clk; every clk-domain block
+    // below takes rst_n_s. Exceptions keep async reset: relay
+    // (coil outputs must be safe before clk runs) and, in
+    // chip_top, the mclk-domain ADC timing/CIC (phi outputs to
+    // the analogue modulator). Requirement: rst_n held low until
+    // clk is stable and for >= 2 clk cycles.
+    reg [1:0] rst_sync;
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) rst_sync <= 2'b00;
+        else rst_sync <= {rst_sync[0], 1'b1};
+    end
+    wire rst_n_s = rst_sync[1];
+
     // ---- CPU ----
     wire [31:0] imem_addr, bus_addr, bus_wdata, bus_rdata;
     wire        bus_we, bus_req;
@@ -103,7 +121,7 @@ module soc_full #(
     generate
         if (BOOT_ENABLE) begin : g_boot
             boot_loader u_boot (
-                .clk(clk), .rst_n(rst_n),
+                .clk(clk), .rst_n(rst_n_s),
                 .spi_sck(boot_sck), .spi_mosi(boot_mosi),
                 .spi_miso(spi_miso), .spi_cs_n(boot_cs_n),
                 .imem_wr_en(boot_wr_en), .imem_wr_addr(boot_wr_addr),
@@ -123,7 +141,7 @@ module soc_full #(
         end
     endgenerate
     // CPU held in reset until a CRC-verified image is in imem (5aa).
-    wire cpu_rst_n = rst_n & boot_done;
+    wire cpu_rst_n = rst_n_s & boot_done;
 
     // ---- address decode ----
     wire is_mmio = (bus_addr[31:28] == 4'h4);
@@ -145,7 +163,7 @@ module soc_full #(
     // ---- metrology MMIO (soc_top) ----
     wire [31:0] mmio_rdata;
     soc_top #(.WINDOW(WINDOW), .USE_CIC(USE_CIC)) u_meter (
-        .clk(clk), .rst_n(rst_n),
+        .clk(clk), .rst_n(rst_n_s),
         .sample_valid(sample_valid), .v_sample(v_sample),
         .i_sample(i_sample), .in_sample(in_sample),
         .v_bit(v_bit), .i_bit(i_bit), .in_bit(in_bit),
@@ -160,7 +178,7 @@ module soc_full #(
     // ---- RTC MMIO (5q, 0x4000_0100) ----
     wire [31:0] rtc_rdata;
     rtc u_rtc (
-        .clk(clk), .rst_n(rst_n), .rtc_clk(rtc_clk),
+        .clk(clk), .rst_n(rst_n_s), .rtc_clk(rtc_clk),
         .bus_req(bus_req && is_rtc),
         .bus_we(bus_we && is_rtc),
         .bus_addr(bus_addr[5:2]),
@@ -171,7 +189,7 @@ module soc_full #(
     // ---- UART MMIO (5r, 0x4000_0200) ----
     wire [31:0] uart_rdata;
     uart u_uart (
-        .clk(clk), .rst_n(rst_n), .rxd(uart_rxd), .txd(uart_txd),
+        .clk(clk), .rst_n(rst_n_s), .rxd(uart_rxd), .txd(uart_txd),
         .bus_req(bus_req && is_uart),
         .bus_we(bus_we && is_uart),
         .bus_addr(bus_addr[5:2]),
@@ -184,7 +202,7 @@ module soc_full #(
     wire spi_sck_p, spi_mosi_p;
     wire [3:0] spi_cs_n_p;
     spi u_spi (
-        .clk(clk), .rst_n(rst_n),
+        .clk(clk), .rst_n(rst_n_s),
         .sck(spi_sck_p), .mosi(spi_mosi_p), .miso(spi_miso),
         .cs_n(spi_cs_n_p),
         .bus_req(bus_req && is_spi),
@@ -197,7 +215,7 @@ module soc_full #(
     // ---- LCD MMIO (5t, 0x4000_0400) ----
     wire [31:0] lcd_rdata;
     lcd u_lcd (
-        .clk(clk), .rst_n(rst_n),
+        .clk(clk), .rst_n(rst_n_s),
         .com_out(lcd_com), .seg_out(lcd_seg), .pol_out(lcd_pol),
         .bus_req(bus_req && is_lcd),
         .bus_we(bus_we && is_lcd),
@@ -209,7 +227,7 @@ module soc_full #(
     // ---- relay MMIO (5u, 0x4000_0500) ----
     wire [31:0] relay_rdata;
     relay u_relay (
-        .clk(clk), .rst_n(rst_n),
+        .clk(clk), .rst_n(rst_n),   // async reset: coil safety (5ac)
         .zc_in(relay_zc), .relay_fb(relay_fb),
         .coil_set(relay_coil_set), .coil_reset(relay_coil_reset),
         .bus_req(bus_req && is_relay),
@@ -239,8 +257,8 @@ module soc_full #(
     // FIFO pops are on MMIO addresses, ready immediately).
     reg dmem_wait;
     wire bus_ready = !(bus_req && is_dmem && !bus_we && !dmem_wait);
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) dmem_wait <= 1'b0;
+    always @(posedge clk) begin
+        if (!rst_n_s) dmem_wait <= 1'b0;
         else dmem_wait <= bus_req && is_dmem && !bus_we && !dmem_wait;
     end
 

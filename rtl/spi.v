@@ -123,7 +123,7 @@ module spi (
         endcase
     end
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             ctrl_en <= 1'b0; cpol <= 1'b0; cpha <= 1'b0;
             lsb_first <= 1'b0; loopback <= 1'b0;

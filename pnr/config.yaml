@@ -50,7 +50,9 @@ CORE_AREA: [100, 100, 2500, 2500]
 # M2/M3 so guides escape to M4/M5 (was 10.8%/8.5% usage).
 # DRT capped at 12 iters (was 64: ~35 min/iter on this VM) with
 # a DRC report saved every iteration for location analysis.
-PL_TARGET_DENSITY_PCT: 40
+# 5ac: synchronous-reset conversion (logic 1.035 -> 0.835 mm2,
+# dfsrtp 5,069 -> 639) + density 40 -> 35 for the rerun.
+PL_TARGET_DENSITY_PCT: 35
 DESIGN_REPAIR_MAX_SLEW_PCT: 0
 DESIGN_REPAIR_MAX_CAP_PCT: 0
 MAX_FANOUT_CONSTRAINT: 20

@@ -33,7 +33,7 @@ module meter_post_serial (
     wire signed [63:0] p_scaled_f = acc_next >>> 14;
     wire [63:0] p_abs_f = p_scaled_f[63] ? -p_scaled_f : p_scaled_f;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             busy<=0; bit_idx<=0; p_shift<=0; acc<=0; gain_lat<=0;
             creep_lat<=0; tamper_lat<=0; i_diff_abs_lat<=0;

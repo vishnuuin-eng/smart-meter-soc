@@ -69,7 +69,7 @@ module lcd (
 
     wire bus_wr = bus_req & bus_we;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             ctrl_en <= 1'b0; irq_en <= 1'b0;
             blink_en <= 1'b0; all_on <= 1'b0; blink_shift <= 4'd5;

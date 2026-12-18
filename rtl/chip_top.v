@@ -83,10 +83,27 @@ module chip_top #(
     // status
     output wire        cpu_fault
 );
+    // ---- reset synchronisers (5ac) ----
+    // mclk domain keeps async-assert reset (phi/CIC outputs must
+    // be safe before mclk runs) with synchronous deassertion;
+    // clk domain is synchronous-reset (see soc_full) and its
+    // toggle synchroniser takes the clk-synchronised reset.
+    reg [1:0] rst_sync_m, rst_sync_c;
+    always @(posedge mclk or negedge rst_n) begin
+        if (!rst_n) rst_sync_m <= 2'b00;
+        else rst_sync_m <= {rst_sync_m[0], 1'b1};
+    end
+    always @(posedge clk or negedge rst_n) begin
+        if (!rst_n) rst_sync_c <= 2'b00;
+        else rst_sync_c <= {rst_sync_c[0], 1'b1};
+    end
+    wire rst_n_m = rst_sync_m[1];
+    wire rst_n_c = rst_sync_c[1];
+
     // ---- ADC timing (mclk domain) ----
     wire bit_valid;
     adc_timing u_adc_timing (
-        .clk(mclk), .rst_n(rst_n), .enable(1'b1),
+        .clk(mclk), .rst_n(rst_n_m), .enable(1'b1),
         .phi1(adc_phi1), .phi2(adc_phi2),
         .comp_clk1n(adc_comp_clk1n), .comp_clk2(adc_comp_clk2),
         .latch_en(adc_latch_en), .bit_valid(bit_valid),
@@ -95,13 +112,13 @@ module chip_top #(
     // ---- CIC decimators (mclk domain, fs-rate enable) ----
     wire signed [17:0] v_dec, i_dec, in_dec;
     wire cic_valid;
-    cic_decimator cic_v (.clk(mclk), .rst_n(rst_n), .en(bit_valid),
+    cic_decimator cic_v (.clk(mclk), .rst_n(rst_n_m), .en(bit_valid),
                          .bit_in(v_bit), .sample_out(v_dec),
                          .sample_valid(cic_valid));
-    cic_decimator cic_i (.clk(mclk), .rst_n(rst_n), .en(bit_valid),
+    cic_decimator cic_i (.clk(mclk), .rst_n(rst_n_m), .en(bit_valid),
                          .bit_in(i_bit), .sample_out(i_dec),
                          .sample_valid());
-    cic_decimator cic_n (.clk(mclk), .rst_n(rst_n), .en(bit_valid),
+    cic_decimator cic_n (.clk(mclk), .rst_n(rst_n_m), .en(bit_valid),
                          .bit_in(in_bit), .sample_out(in_dec),
                          .sample_valid());
 
@@ -109,8 +126,8 @@ module chip_top #(
     // Hold registers in the source domain; toggle flips per sample.
     reg signed [17:0] v_hold, i_hold, in_hold;
     reg toggle_m;
-    always @(posedge mclk or negedge rst_n) begin
-        if (!rst_n) begin
+    always @(posedge mclk or negedge rst_n_m) begin
+        if (!rst_n_m) begin
             v_hold <= 0; i_hold <= 0; in_hold <= 0; toggle_m <= 1'b0;
         end else if (cic_valid) begin
             v_hold <= v_dec; i_hold <= i_dec; in_hold <= in_dec;
@@ -118,8 +135,8 @@ module chip_top #(
         end
     end
     reg [2:0] toggle_sync;
-    always @(posedge clk or negedge rst_n) begin
-        if (!rst_n) toggle_sync <= 3'b000;
+    always @(posedge clk) begin
+        if (!rst_n_c) toggle_sync <= 3'b000;
         else toggle_sync <= {toggle_sync[1:0], toggle_m};
     end
     wire sample_valid = toggle_sync[2] ^ toggle_sync[1];

@@ -133,7 +133,7 @@ module uart (
     end
 
     integer i;
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             ctrl_en <= 1'b0; rx_irq_en <= 1'b0; tx_irq_en <= 1'b0;
             err_irq_en <= 1'b0; loopback <= 1'b0;

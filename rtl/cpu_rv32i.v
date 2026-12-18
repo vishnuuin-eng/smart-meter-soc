@@ -130,7 +130,7 @@ module cpu_rv32i (
                  is_fence;
 
     integer i;
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             state  <= S_FETCH;
             pc     <= 32'd0;

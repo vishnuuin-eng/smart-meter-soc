@@ -158,7 +158,7 @@ module boot_loader #(
         end
     endtask
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             state <= ST_DELAY; txn <= TX_HDR_A; phase <= 1'b0;
             delay_cnt <= 0; attempt <= 0; tried_fallback <= 1'b0;

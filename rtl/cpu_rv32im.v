@@ -259,7 +259,7 @@ module cpu_rv32im (
     end
 
     integer i;
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             state <= S_FETCH; pc <= 32'd0; instr <= 32'd0;
             halted <= 1'b0; fault <= 1'b0;

@@ -27,7 +27,7 @@ module metrology_engine #(
     wire signed [35:0] v2_prod = v_sample * v_sample;
     wire signed [35:0] i2_prod = i_sample * i_sample;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             p_acc <= 0; v2_acc <= 0; i2_acc <= 0; count <= 0;
             p_sum <= 0; v2_sum <= 0; i2_sum <= 0; window_done <= 0;

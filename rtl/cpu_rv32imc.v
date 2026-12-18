@@ -417,7 +417,7 @@ module cpu_rv32imc (
     end
 
     integer i;
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             state <= S_FETCH; pc <= 32'd0; instr <= 32'd0;
             instr_len2 <= 1'b0; fetch_lo <= 16'd0; fetch_wait <= 1'b0;

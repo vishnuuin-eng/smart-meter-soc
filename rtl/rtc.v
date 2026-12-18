@@ -104,7 +104,7 @@ module rtc (
     assign irq_alarm = alarm_pend && alarm_en;
     assign irq_sec   = sec_pend && sec_irq_en;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             ctrl_en <= 1'b0; ctrl_ext <= 1'b0;
             alarm_en <= 1'b0; sec_irq_en <= 1'b0;

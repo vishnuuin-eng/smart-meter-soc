@@ -53,7 +53,10 @@ module soc_top #(
     // PnR STA flagged the gated-clock hold check at -48 ns).
     reg ctrl_en_latched;
     /* verilator lint_off LATCH */
-    always @* if (!clk) ctrl_en_latched = ctrl_enable;
+    // 5ac: DSP flops are synchronous-reset, so the gate must pass
+    // clk while rst_n is low (ctrl_enable resets to 0 and would
+    // otherwise leave the DSP chain unreset forever).
+    always @* if (!clk) ctrl_en_latched = ctrl_enable | !rst_n;
     /* verilator lint_on LATCH */
     wire dsp_clk = clk & ctrl_en_latched;
 
@@ -111,7 +114,7 @@ module soc_top #(
     reg        fl_creep, fl_tamper, fl_valid;
     reg signed [63:0] p_cal_lat;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             ctrl_enable <= 0; ctrl_hpf_en <= 0;
             gain_q14 <= 16'd16384;

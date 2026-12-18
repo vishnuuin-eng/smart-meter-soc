@@ -23,7 +23,7 @@ module meter_post (
     wire signed [63:0] i_diff = i2_sum - in2_sum;
     wire [63:0] i_diff_abs = i_diff[63] ? -i_diff : i_diff;
 
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             p_cal<=0; creep_active<=0; tamper_flag<=0; result_valid<=0;
         end else begin

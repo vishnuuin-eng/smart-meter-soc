@@ -82,7 +82,7 @@ module metrology_v4 #(
     wire signed [35:0] prod = mul_a * mul_b;
 
     integer k;
-    always @(posedge clk or negedge rst_n) begin
+    always @(posedge clk) begin
         if (!rst_n) begin
             p_acc<=0;q_acc<=0;v2_acc<=0;i2_acc<=0;in2_acc<=0;
             count<=0;q_terms<=0;phase<=0;busy<=0;dptr<=0;v_q<=0;v_prev<=0;

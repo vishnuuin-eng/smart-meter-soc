@@ -545,6 +545,20 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        conversion worth ~0.15 mm2. pnr/PNR_RESULTS.md. Next: DRT
        convergence or density 35 / floorplan rebalance / sync-
        reset, then post-route STA/DRC/LVS, pad ring/ESD.
+5ac. [x] Synchronous-reset conversion + DRT rerun (2026-12-18):
+       clk-domain flops sync-reset (relay + mclk ADC domain keep
+       async assert for coil/phi safety), 2-flop reset
+       synchronisers both domains (previously none), soc_top DSP
+       clock gate passes clk during reset (else gated DSP chain
+       never resets). Logic 1.035 -> 0.835 mm2 (-19.4%), dfsrtp
+       5,069 -> 639, tieh ties gone. tb_reset_sync PASS (11
+       checks), full regression PASS (P_SUM/P_CAL phase shifts
+       ~5e-7 from 2-cycle reset release; tb_soc_rtc wait margin
+       fixed). PnR density 35 rerun: GRT clean, STA tt
+       +59.94/+0.27 ns, DRT iter0 8,338 violations (5ab 9,477;
+       M2 short 3,796 still structural), repair iters running.
+       RESET_RESULTS.md. Next: DRT convergence / floorplan
+       rebalance, post-route STA/DRC/LVS, pad ring/ESD.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), association/security/load-profile pending
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
        fixed) + SC integrator + bias generator + comparator +
@@ -574,3 +588,15 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
   offset -0.2mV. (Single-ended fix chosen over fully-differential:
   root cause was the floating cascode node, not single-endedness;
   differential integrator remains a later option.)
+
+- USER DIRECTIVE 2026-12-18 22:28 IST: add Verilator simulation
+  to RTL regression (lint already runs as LibreLane step 1; sim
+  does not) to catch critical issues Icarus may miss. Also EM/IR
+  and DFM checks queued: IR drop via OpenROAD PSM once PDN incl.
+  SRAM macro tabs is connected (PSM currently flags macro power
+  unconnected, so IR numbers would be meaningless before that);
+  EM current-density on PDN straps/vias at same stage; DFM =
+  antenna (in flow), metal density/fill, Magic/KLayout DRC decks
+  after DRT convergence. Order: DRT convergence -> post-route
+  STA/DRC/LVS -> EM/IR + DFM; Verilator sim can run in parallel
+  with PnR (CPU permitting).

@@ -231,3 +231,21 @@ running (cap 12), DRC location report at DRT completion.
 Next levers if it plateaus: density 40 -> 35, macro floorplan
 rebalance (logic centre, macros split), synchronous-reset
 flop conversion, larger die (PPA cost, last resort).
+
+## Update 2026-12-18 (milestone 5ac): sync-reset + density 35 rerun
+
+Synchronous-reset conversion (RESET_RESULTS.md): chip_top logic
+1.035 -> 0.835 mm2 (-19.4%), dfsrtp flops 5,069 -> 639 (relay +
+mclk domain + synchronisers keep async assert), tieh SN ties
+gone, reset synchronisers added both domains, DSP clock gate
+passes clk during reset. Full regression + new tb_reset_sync
+PASS. Config density 40 -> 35 (GPL min feasible 29%,
+utilisation 28.8%). Rerun RUN_2026-12-18_16-21-34: GRT clean,
+antenna repaired to 0, mid-PnR STA tt +59.94/+0.27 ns, power
+73.3 mW default-activity placeholder. DRT iteration 0: 8,338
+violations (5ab 9,477; M2 short 3,796, M2 spacing 2,167, M3
+short 382). Improvement real but Metal2 congestion structural;
+repair iterations running (cap 12, ~31 min/iter on this VM).
+Next: DRT convergence check; if plateau, floorplan rebalance /
+tap-cell distance / larger die, then post-route STA/DRC/LVS,
+pad ring/ESD.

@@ -59,7 +59,8 @@ module tb;
     while (cyc < 400000 && !(mb0 == 32'hC0FFEE02 && mb1 >= 32'd1)) begin
       @(posedge clk); cyc = cyc + 1;
     end
-    repeat(200) @(posedge clk);
+    repeat(600) @(posedge clk);  // ISR tail + trap exit (~200+ cycles;
+                                  // 200 was borderline, 5ac reset phase)
     $display("  mailbox magic=%h count=%0d after %0d cycles", mb0, mb1, cyc);
     $display("  snapshot %0d-%0d-%0d %0d:%0d:%0d subsec=%0d",
              2024+mb7, mb6, mb5, mb4, mb3, mb2, mb8);
