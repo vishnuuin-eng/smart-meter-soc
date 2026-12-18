@@ -526,6 +526,25 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        (M2 shorts 6,542) -- edge-strip hypothesis refuted, DRC
        report locations needed next. Next: DRT report analysis +
        fix, post-route STA/DRC/LVS, pad ring/ESD.
+5ab. [x] DRT failure diagnosis + fix rerun (2026-12-18, user asked
+       why DRT failed again): macro-interior/edge-strip refuted
+       (guides/PDN clean over macros). Measured causes: PL density
+       55 packed logic at 55-62% local density (east strip M2/M3
+       guide demand 60-80% of track length) while macro tiles sat
+       empty; repair_design 20% slew/cap margins + fanout 9 added
+       5,478 buffers (71,104 comps / 42,609 nets vs 36,102 synth
+       cells); CTS NDR half doubled clock spacing; GRT layer
+       adjustments all zero. Fix bundle in pnr/config.yaml:
+       density 40, repair margins 0, fanout 20, CTS NDR root_only,
+       GRT adjustments [0,0.5,0.5,0.3,0.1], DRT cap 12 iters +
+       per-iter DRC report. Rerun: GRT clean, STA tt +59.96/+0.29
+       ns, 68.9 mW default-activity, DRT iter0 9,477 violations
+       (was 15,441, -39%; M2 short 3,449 was 6,542; M3 short 463
+       was 1,762). Repair iterations running. PPA note: async-
+       reset dfsrtp_2 x5,064 + tieh x5,064 vs dfxtp -- sync-reset
+       conversion worth ~0.15 mm2. pnr/PNR_RESULTS.md. Next: DRT
+       convergence or density 35 / floorplan rebalance / sync-
+       reset, then post-route STA/DRC/LVS, pad ring/ESD.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), association/security/load-profile pending
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
        fixed) + SC integrator + bias generator + comparator +

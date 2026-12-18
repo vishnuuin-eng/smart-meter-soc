@@ -165,3 +165,69 @@ so stdcell PDN is not cut over macros), macro halo/channel
 placement, and macro pin-access geometry. DRT left running
 detached; resume with librelane --last-run --from
 OpenROAD.DetailedRouting if it died.
+
+## Update 2026-12-18 (milestone 5ab): DRT failure diagnosis + fix rerun
+
+User asked why detailed routing failed again. Diagnosis from the
+13-12-56 run DEF/guides/LEF/logs (no DRC location report exists --
+TritonRoute only writes it at completion, and DRT_OPT_ITERS=64 at
+~35 min/iter on this VM would grind for days; the resumed run was
+stopped in iteration 1 at 10,354 violations, down from 15,441):
+
+Refuted: macro interior / edge strips. GRT guides on Metal2/3 do
+not enter macro interiors (only pin-strip access); PDN special-net
+geometry over macros is only the intended edge via arrays
+(145/macro); Metal1 rails are cut correctly outside macros. The
+5aa routing obstructions therefore could not cure it, and did not
+(15,162 -> 15,441 violations).
+
+Measured causes:
+1. Local placement density. PL_TARGET_DENSITY_PCT 55 packed logic
+   into 55-62% local-density 200 um tiles (east strip
+   x1800-2400, y400-1400; north strip similar) while macro tiles
+   sat near-empty. Metal2/3 guide demand in the east strip is
+   60-80% of raw track length before pin-access, cell Metal2 OBS
+   (5,064 dfsrtp flops each carry three internal Metal2 OBS bars
+   + an SN Metal2 shape), PDN via-stack pads (6,522 stacks) and
+   clock-NDR spacing are subtracted. Global GRT usage (15.33%,
+   no overflow) hid this hotspot. GPL minimum feasible density
+   is 34%, so spreading costs no die area.
+2. Buffer inflation. repair_design with 20% slew/cap margins
+   inserted 5,478 buffers in 897 nets for 450 slew violations;
+   MAX_FANOUT_CONSTRAINT 9. Components 71,104 and nets 42,609
+   vs 36,102 synth cells -- at 10 MHz with +59.98 ns setup slack
+   this is pure PPA and routing cost.
+3. CTS NDR 'half' doubles clock-wire spacing on Metal2-4
+   (800 clock nets); unnecessary at 10 MHz beyond the root.
+4. GRT_LAYER_ADJUSTMENTS all zero (PDK default), so guides
+   crowded Metal2/3 while Metal4/5 sat at 10.8%/8.5% usage.
+
+Fix bundle in config.yaml (no RTL change): density 55 -> 40,
+design-repair slew/cap margins 20% -> 0, MAX_FANOUT 9 -> 20,
+CTS_APPLY_NDR half -> root_only, GRT layer adjustments
+[0, 0.5, 0.5, 0.3, 0.1], DRT_OPT_ITERS 64 -> 12 with a DRC
+report saved every iteration (DRT_SAVE_DRC_REPORT_ITERS 1) so
+any remaining violations come with locations/nets.
+
+Also noted for PPA (not in this rerun): async-reset RTL maps
+5,064 flops to dfsrtp_2 (81 um2, SN tied high by 5,064 tieh_4
+cells, 0.044 mm2) vs dfxtp_2 at 59 um2; synchronous-reset
+conversion is worth ~0.15 mm2 and removes the tie nets and the
+flop Metal2 OBS bars from the routing problem. Tap cells
+28,241 (0.124 mm2) at FP_TAPCELL_DIST 20 are another lever.
+
+Rerun RUN_2026-12-18_14-53-06 with the fix bundle: GRT clean,
+wirelength 5.29M um (+12% from spreading), nets 41,798,
+components 70,030, mid-PnR STA tt setup +59.96 ns / hold
++0.29 ns, power 68.9 mW default-activity. DRT iteration 0:
+9,477 violations (was 15,441, -39%): Metal2 short 3,449
+(was 6,542), Metal2 spacing 3,004 (was 3,936), Metal3 short
+463 (was 1,762, -74%), Metal4/5 short 139/42 (guides pushed
+up). Buffer insertion only fell 5,478 -> 4,678: the 487 slew
+violations are mostly real (1 ns max_transition, long control
+nets), not margin artefacts. Diagnosis direction confirmed;
+remaining violations still structural -- repair iterations
+running (cap 12), DRC location report at DRT completion.
+Next levers if it plateaus: density 40 -> 35, macro floorplan
+rebalance (logic centre, macros split), synchronous-reset
+flop conversion, larger die (PPA cost, last resort).

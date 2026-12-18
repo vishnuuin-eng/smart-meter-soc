@@ -34,7 +34,30 @@ STD_CELL_LIBRARY: gf180mcu_as_sc_mcu7t3v3
 FP_SIZING: absolute
 DIE_AREA: [0, 0, 2600, 2600]
 CORE_AREA: [100, 100, 2500, 2500]
-PL_TARGET_DENSITY_PCT: 55
+# 5ab DRT diagnosis (2026-12-18): iter0 15,441 violations (M2 short
+# 6,542 / spacing 3,936) despite GRT 15.33% usage / no overflow.
+# Measured causes, in order: (1) PL density 55 packed logic into
+# 55-62% local-density tiles (east strip x1800-2400) while macro
+# tiles sat near-empty; M2/M3 guide demand there 60-80% of raw
+# track length before pin-access/OBS/PDN-pad blockage. GPL min
+# feasible density is 34, so 40 spreads logic at no die cost.
+# (2) repair_design slew/cap margins 20% inserted 5,478 buffers
+# in 897 nets (450 slew viols) + MAX_FANOUT 9: +5.6k cells/nets
+# to route at 10 MHz with +60 ns slack -- pure PPA/routing cost.
+# Margins 0, fanout 20. (3) CTS NDR 'half' doubles clock spacing
+# on M2-M4; root_only keeps root protection at 10 MHz.
+# (4) GRT layer adjustments were all 0 (PDK default): derate
+# M2/M3 so guides escape to M4/M5 (was 10.8%/8.5% usage).
+# DRT capped at 12 iters (was 64: ~35 min/iter on this VM) with
+# a DRC report saved every iteration for location analysis.
+PL_TARGET_DENSITY_PCT: 40
+DESIGN_REPAIR_MAX_SLEW_PCT: 0
+DESIGN_REPAIR_MAX_CAP_PCT: 0
+MAX_FANOUT_CONSTRAINT: 20
+CTS_APPLY_NDR: root_only
+GRT_LAYER_ADJUSTMENTS: [0, 0.5, 0.5, 0.3, 0.1]
+DRT_OPT_ITERS: 12
+DRT_SAVE_DRC_REPORT_ITERS: 1
 PDN_MACRO_CONNECTIONS:
   - 'u_soc\..* VDD VSS VDD VSS'
 MACROS:
