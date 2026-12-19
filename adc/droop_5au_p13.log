@@ -1,0 +1,25 @@
+Part 1: combined sinc3+comp magnitude (Q12 coeff)
+  max |err| 0..500 Hz: 0.0306%
+  max |err| 0..1500 Hz: 0.1391%
+  max |err| 0..2450 Hz: 1.5546%
+  max |err| 0..2500 Hz: 2.4576%
+  f=   50 Hz sinc3=0.9997 comp=1.0003 total=1.00000
+  f=  150 Hz sinc3=0.9973 comp=1.0027 total=0.99997
+  f=  250 Hz sinc3=0.9925 comp=1.0075 total=0.99991
+  f=  550 Hz sinc3=0.9641 comp=1.0368 total=0.99964
+  f= 1250 Hz sinc3=0.8264 comp=1.2100 total=0.99998
+  f= 2000 Hz sinc3=0.6075 comp=1.6560 total=1.00602
+  f= 2450 Hz sinc3=0.4669 comp=2.1084 total=0.98445
+  f= 2500 Hz sinc3=0.4517 comp=2.1596 total=0.97542
+  f= 3200 Hz sinc3=0.2580 comp=2.1403 total=0.55227
+  poles |z| max 0.5618 (stable)
+  group delay 50 Hz: -0.332 samples (-0.052 ms, common to V/I/N)
+  group delay 500 Hz: -0.318 samples (-0.050 ms, common to V/I/N)
+  group delay 2500 Hz: +0.517 samples (+0.081 ms, common to V/I/N)
+  white-noise RMS gain 1.610 (noise near 3.2 kHz Nyquist amplified, in-band ~x1)
+Part 3: fixed-point vectors + DC/saturation checks
+  DC 65536: settled 65536 (last-10 spread 0)
+  DC -40000: settled -40000 (last-10 spread 0)
+  DC 131071: settled 131071 (last-10 spread 0)
+  DC 1: settled 1 (last-10 spread 0)
+  wrote tb/droop_in.hex + tb/droop_expected.hex (256 triples, 101 saturated)

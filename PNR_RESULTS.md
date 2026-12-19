@@ -416,3 +416,136 @@ nets (GRT_ALLOW_CONGESTION / zero-capacity edge tiles / keepout
 suspects). Next PnR step: inspect guides for these 5 nets,
 rerun GRT with adjustments if needed; do not resume DRT again
 unchanged. AFE power corrected to 4.77mW tt measured (5ap).
+
+## Update 2026-12-19 (milestone 5aq): DRT-0218 diagnosed + fixed
+
+Root cause measured from RUN_2026-12-19_06-06-18 guides/DEF: the
+5 DRT-0218 "guide not connected" nets (i2_acc[46], v2_acc[38],
+regs[7][13], _26524_, _15632_) each had EVERY pin within ~20 um
+of a core edge (south row y~353, west column x~351, east
+x~2936). Their guides were internally connected but extended
+into the pad ring (e.g. _26524_ guide y 311-403, _15632_
+x 311-370): GRT tiles straddling the pad-ring boundary have
+zero capacity (pad OBS, the 5an congestion diagnosis), so with
+GRT_ALLOW_CONGESTION guides there disconnect from DRT pin
+access. Not a resume artifact, not the AFE keepout itself
+(only _26524_ touches it), not macro channels.
+
+Fix: CORE_AREA inset a further 30 um, [350,350]-[2950,2950] ->
+[380,380]-[2920,2920] (pnr/make_config.py), so no placement
+sits in a boundary tile. Cost: core 2.60 -> 2.54 mm square
+(-4.6% area); placement density auto-raised to 47% minimum
+feasible (was 42%).
+
+Rerun RUN_2026-12-19_07-40-00 (LibreLane Chip, local):
+- GRT congestion ZERO on all layers (was 17,533) -- the edge
+  tiles were the entire congestion problem, confirming 5an.
+- Wirelength 5.529M um (was 6.150M, -10%); M2 usage 29.3%,
+  M3 23.2%, M4/M5 ~10.5%.
+- DRT-0218 gone: detailed routing passed pin access + guide
+  post-processing and entered optimisation iteration 0
+  (pnr/run_5aq.log, still running at report time; convergence
+  to 0 violations not yet proven, density 47% is the risk).
+PPA: die 3.3x3.3 mm unchanged, logic ~0.966 mm2, SRAM
+3.109 mm2, AFE keepout 0.33 mm2, AFE 4.77 mW tt (5ap).
+Next: DRT convergence check, post-route STA ss/ff + DRC/LVS,
+EM/IR+DFM, analog SNDR/Monte Carlo, SPI overlay.
+
+## Update 2026-12-19 (milestone 5ar): DRT died again, resumed
+
+The 5aq run (RUN_2026-12-19_07-40-00) detailed routing died after
+iteration 0, 10%, 0 violations (log stale, no process -- VM restart
+pattern again). Resumed detached 2026-12-19 13:47 IST from the same
+run state (--last-run --from OpenROAD.DetailedRouting
+--to OpenROAD.DetailedRouting, pnr/resume_5ar.sh,
+pnr/run_5ar_drt.log; step 44 in the run dir). At report time:
+iteration 0, 30%, 6,134 violations, process alive (density 47%
+risk materialising; compare 5ac density-35 iter0 8,338 -> iter1
+2,374 -- iteration trend, not iter0 count, decides convergence).
+Next run: DRT convergence check first; if plateau >~1k, levers are
+floorplan rebalance / macro split before any die growth (PPA).
+
+## Update 2026-12-19 (milestone 5as): DRT died at iter0 60%, relaunched
+
+The 5ar resume died at iteration 0, 40%, 6,134 violations.
+Resumed detached (run_5as_drt.log); reached iteration 0, 60%,
+11,910 violations (violations rise mid-iteration as the router
+reaches the dense east strip -- compare 5ac iter0 8,338 final)
+before a VM restart killed it. Relaunched detached again
+(run_5as_drt2.log) from RUN_2026-12-19_07-40-00 step 44.
+Convergence still unproven; density 47% remains the risk.
+Note: rtl/adc_dither.v added to chip_top/chip_pads and
+pnr/make_config.py this step (111 cells) -- not in the running
+DRT netlist; include at next PnR rerun.
+
+## Update 2026-12-19 (milestone 5at): DRT 11,910-violation diagnosis + fix bundle
+
+User directive: address the DRT iter0 11,910 violations @60% /
+47% density now. The relaunched 5as DRT (run_5as_drt2.log, old
+floorplan, netlist without adc_dither) was stopped at iter0 60%
+11,910 -- it could never be the final route, and the 5ac trend
+(iter0 8,338 -> iter1 2,374 -> iter2 ~2,172 @60%) showed a slow
+tail even at density 35.
+
+Diagnosis measured from RUN_2026-12-19_07-40-00 DEF/guides/logs:
+1. East-strip saturation. Macros occupied x380-2401, forcing
+   16,919 of 34,074 logic cells into the 549 um east strip.
+   East 254 um tiles hold 850-950 cells and 220-270k um of
+   M2+M3 guide length -- at/above raw M2+M3 track capacity
+   (~230k um/tile before cell OBS/PDN/pin-access) -- while
+   M4/M5 usage sat at ~10.5%. Violations arrived in batches
+   (6,134 @30%, 11,910 @60%) as the router reached dense strips.
+2. Buffer inflation from an SDC/config mismatch. chip_pads.sdc
+   set_max_fanout 9 silently overrode the 5ab
+   MAX_FANOUT_CONSTRAINT=20: 964 fanout violations -> 6,350
+   repair buffers in 1,030 nets, CTS leaf fanout 9 -> 949 clock
+   buffers. GPL density 47% minimum-feasible became ~52%
+   cell-area/free-area after repair+CTS insertion.
+3. GRT layer derating too weak: standalone GRT on the placed odb
+   with M2/M3 adjustment 0.1 -> 0.5 cuts M2 demand 174k -> 124k
+   (-29%) and east M2+M3 guide length -10% for +1% wirelength /
+   +6% vias; 0.7 gains -24% east but +18% vias (rejected).
+
+Fix bundle in pnr/make_config.py (die 3.3x3.3, core
+[380,380]-[2920,2920], AFE keepout, 16 KB imem all unchanged):
+macro pitch 430x560 -> 497x588 (channels 129x44 -> 196x72 um,
+east strip 549 -> 251 um, north 174 -> 60 um); SDC max_fanout
+9 -> 20 (slew/cap repair at library max_transition unchanged);
+GRT_LAYER_ADJUSTMENTS [0,0.1,0.1,0,0] -> [0,0.5,0.5,0,0];
+adc_dither.v now in the PnR netlist.
+
+Rerun RUN_2026-12-19_10-58-05 (LibreLane Chip, local):
+- Repair buffers 6,350 -> 3,593 (-43%, fanout violations
+  964 -> 460); clock buffers 949 -> 819. GPL density still 47%
+  minimum-feasible (free area unchanged) but post-repair cell
+  area drops ~0.042 mm2.
+- GRT congestion ZERO; wirelength 5.529M -> 5.135M um (-7.1%);
+  routed nets 42,661 -> 39,668; M2 demand 186,598 -> 121,995
+  (-35%), M3 164,424 -> 129,883 (-21%), M4/M5 usage ~13.7%;
+  vias 347,676 (+1%). Post-CTS STA tt setup +53.54 ns.
+  PSM still fails: SRAM macro PDN unproven (unchanged).
+- DRT iteration 0 same-checkpoint comparison: 30% 1,804
+  (was 6,134, -71%), 60% 3,959 (was 11,910, -67%), 100% 7,956
+  (10,357 incl. recheck; M2 short 4,593 / spacing 2,866 still
+  dominant). Iteration 1 running detached in the same flow
+  (pnr/run_5at.log); convergence to 0 NOT yet proven -- the
+  iter1/iter2 trend is the next check. If it plateaus, next
+  levers: M2/M3 derate 0.5 -> 0.6, tap-cell distance review,
+  floorplan macro split; die growth last (PPA).
+PPA: die 3.3x3.3 mm, logic ~0.966 mm2 + dither 0.006, SRAM
+3.109 mm2, AFE keepout 0.33 mm2, AFE 4.77 mW tt -- unchanged;
+wirelength and buffer count down is a straight PPA win.
+
+## Update 2026-12-19 (milestone 5au): DRT died iter1, resumed; droop_comp queued for next rerun
+
+The 5at flow (RUN_2026-12-19_10-58-05) detailed routing died
+in iteration 1 at 40% with 8,820 violations (iter0 final
+10,357 incl. recheck; VM restart pattern). Resumed detached
+from the same run (--last-run --from OpenROAD.DetailedRouting,
+pnr/resume_5au.sh); the first resume was killed by another
+restart during pin access, the second (pnr/run_5au_drt2.log)
+reached iteration 0 and was alive at report time.
+Convergence to 0 still unproven; SRAM macro PDN still
+unproven. rtl/droop_comp.v (5au, +0.060 mm2 logic) is in
+pnr/make_config.py but NOT in this DRT netlist -- include at
+the next PnR rerun once the iter1/iter2 trend is known.

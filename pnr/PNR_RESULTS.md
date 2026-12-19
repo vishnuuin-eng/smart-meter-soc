@@ -535,3 +535,17 @@ Rerun RUN_2026-12-19_10-58-05 (LibreLane Chip, local):
 PPA: die 3.3x3.3 mm, logic ~0.966 mm2 + dither 0.006, SRAM
 3.109 mm2, AFE keepout 0.33 mm2, AFE 4.77 mW tt -- unchanged;
 wirelength and buffer count down is a straight PPA win.
+
+## Update 2026-12-19 (milestone 5au): DRT died iter1, resumed; droop_comp queued for next rerun
+
+The 5at flow (RUN_2026-12-19_10-58-05) detailed routing died
+in iteration 1 at 40% with 8,820 violations (iter0 final
+10,357 incl. recheck; VM restart pattern). Resumed detached
+from the same run (--last-run --from OpenROAD.DetailedRouting,
+pnr/resume_5au.sh); the first resume was killed by another
+restart during pin access, the second (pnr/run_5au_drt2.log)
+reached iteration 0 and was alive at report time.
+Convergence to 0 still unproven; SRAM macro PDN still
+unproven. rtl/droop_comp.v (5au, +0.060 mm2 logic) is in
+pnr/make_config.py but NOT in this DRT netlist -- include at
+the next PnR rerun once the iter1/iter2 trend is known.

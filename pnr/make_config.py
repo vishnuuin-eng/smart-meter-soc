@@ -63,7 +63,7 @@ A("DESIGN_NAME: chip_pads")
 A("VERILOG_FILES:")
 for f in ["chip_pads", "chip_top", "adc_timing", "adc_dither", "soc_full", "soc_mem",
           "boot_loader", "cpu_rv32imc", "soc_top", "metrology_v4",
-          "meter_post_serial", "cic_decimator", "rtc", "uart", "spi",
+          "meter_post_serial", "cic_decimator", "droop_comp", "rtc", "uart", "spi",
           "lcd", "relay", "aes128", "trng", "ro_entropy"]:
     A(f"  - dir::../rtl/{f}.v")
 A("VERILOG_DEFINES:")

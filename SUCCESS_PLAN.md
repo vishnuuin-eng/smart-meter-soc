@@ -880,3 +880,25 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        stopped. pnr/PNR_RESULTS.md 5at. Next: DRT iter1/2 trend,
        post-route STA ss/ff + DRC/LVS, EM/IR+DFM, Monte Carlo,
        droop FIR, analog layout, SPI overlay.
+5au. [x] Sinc3 droop compensation FIR/IIR (2026-12-19, queued
+       at 5as): rtl/droop_comp.v 2nd-order IIR inverse droop
+       to 2.5 kHz, identical V/I/N, Q12 coeff exact DC gain,
+       bit-serial shared MAC (195 mclk cycles/sample triple),
+       in chip_top between CICs and CDC, in pnr/make_config.py
+       for next PnR rerun (not in running DRT netlist).
+       Combined magnitude err <=0.031% to 500 Hz, <=0.14% to
+       1.5 kHz, <=1.6% to 2.45 kHz. Behavioural harmonic P
+       err -0.366% -> -0.285%; decomposition: droop was only
+       -0.083% (now -0.001% residual), rest is flat modulator
+       gain for factory calibration -- 5as "droop dominated"
+       corrected. PPA gf180 as_sc tt: 0.060 mm2 (4th-order
+       parallel-MAC 0.143/0.115 and 2nd-order parallel 0.091
+       measured and rejected); logic ~1.03 mm2 total, die/
+       SRAM/keepout/AFE 4.77 mW unchanged. tb_droop_comp
+       PASS bit-exact 256 vectors + DC exact, tb_chip_top
+       PASS. adc/DROOP_RESULTS.md. DRT: 5at run died iter1
+       40% 8,820 violations (VM restart), resumed detached
+       twice (run_5au_drt2.log), iter0 running at report.
+       Next: DRT convergence, Monte Carlo, analog layout+
+       LVS/PEX, post-route STA ss/ff + DRC/LVS, EM/IR+DFM,
+       SPI overlay + SET/block/event.

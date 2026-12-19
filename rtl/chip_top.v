@@ -12,6 +12,9 @@
 //     system clock with no enable, which is only correct if
 //     clk == fs; at the 10 MHz system clock it would integrate each
 //     bit ~12x. The enable port added in 5z fixes that.
+//   droop_comp (5au, mclk domain): 4th-order IIR inverse of the
+//     sinc3 CIC droop to 2.5 kHz, shared sequential MAC over the
+//     3 channels, between the CICs and the CDC hold registers.
 //   Toggle synchroniser carrying the 6.4 kHz sample triple from the
 //     mclk domain into the clk domain: data registers hold for a
 //     full 156.25 us sample period, only the toggle crosses through
@@ -135,6 +138,16 @@ module chip_top #(
                          .bit_in(in_bit), .sample_out(in_dec),
                          .sample_valid());
 
+    // ---- droop compensation (mclk domain, 5au) ----
+    wire signed [17:0] v_comp, i_comp, in_comp;
+    wire comp_valid, comp_sat;
+    droop_comp u_droop (.clk(mclk), .rst_n(rst_n_m),
+                        .in_valid(cic_valid),
+                        .v_in(v_dec), .i_in(i_dec), .n_in(in_dec),
+                        .out_valid(comp_valid),
+                        .v_out(v_comp), .i_out(i_comp),
+                        .n_out(in_comp), .sat(comp_sat));
+
     // ---- CDC: mclk -> clk, toggle synchroniser ----
     // Hold registers in the source domain; toggle flips per sample.
     reg signed [17:0] v_hold, i_hold, in_hold;
@@ -142,8 +155,8 @@ module chip_top #(
     always @(posedge mclk or negedge rst_n_m) begin
         if (!rst_n_m) begin
             v_hold <= 0; i_hold <= 0; in_hold <= 0; toggle_m <= 1'b0;
-        end else if (cic_valid) begin
-            v_hold <= v_dec; i_hold <= i_dec; in_hold <= in_dec;
+        end else if (comp_valid) begin
+            v_hold <= v_comp; i_hold <= i_comp; in_hold <= in_comp;
             toggle_m <= ~toggle_m;
         end
     end
