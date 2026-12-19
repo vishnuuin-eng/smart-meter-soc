@@ -13,8 +13,21 @@ Reference flow (GitHub, checked 2026-12-17):
 - 2nd-order switched-capacitor modulator, 1-bit quantizer
 - fs = 819.2 kHz, OSR = 128, output 6.4 kHz (128 samples/mains cycle)
 - Channels: V, I-phase, I-neutral (time-multiplexed or 3 modulators)
-- Target: >=16-bit effective, amplitude error <0.1% over 2000:1,
-  Class 1 meter accuracy with margin; SNDR target >= 85 dB in-band
+- Target (re-specified 2026-12-19, user decision, milestone 5as):
+  SNDR >= 85 dB in the 500 Hz metrology band (not 3.2 kHz;
+  85 dB/16-bit in 3.2 kHz was measured unreachable for this
+  2nd-order OSR128 loop, SNDR_RESULTS.md), harmonic energy
+  accuracy verified separately to 2.5 kHz (49th), amplitude
+  error <0.1% over 2000:1, Class 1 meter accuracy with margin.
+  Int1 sampling caps Cs1=Cd1=2 pF (Cf1=4 pF) for kT/C, plus
+  HP-shaped PRBS dither (15 fF cap pair, peak +/-6 mV
+  input-referred, rtl/adc_dither.v) for idle-tone breaking.
+  NOTE (5as behavioural): pattern-locking is bimodal and the
+  dither does not reliably eliminate it in the behavioural
+  model (lock fraction ~40% at 201 mV); SNDR >=85 dB/500 Hz
+  is met in the good state (~93 dB) but NOT guaranteed until
+  Monte Carlo with OTA noise/comparator hysteresis or a loop
+  change retires the tone risk. See adc/DITHER_RESULTS.md.
 - Behavioural model: sd_model.py, error <0.07% amp 0.01-0.8 (verified)
 - Decimator: rtl/cic_decimator.v sinc3, 1,092 cells (verified synth)
 

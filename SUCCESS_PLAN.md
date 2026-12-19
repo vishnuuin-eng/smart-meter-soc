@@ -842,3 +842,24 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        AFE power unchanged 4.77mW tt. Next: DRT convergence,
        Monte Carlo + tone-risk retirement, analog layout+LVS/PEX,
        post-route STA ss/ff + DRC/LVS, EM/IR+DFM, SPI overlay.
+5as. [x] ADC 2pF caps + HP PRBS dither implemented (2026-12-19,
+       user decision): Cs1=Cd1=2p Cf1=4p in sd_mod2/afe3, 15fF
+       dither cap pair, rtl/adc_dither.v LFSR x3 decorrelated
+       seeds wired in chip_top/chip_pads (37 cells/0.0019mm2
+       each, tb PASS). ADC_SPEC re-specified SNDR>=85dB in
+       500Hz metrology band. Transistor DC +200mV tt/ss/ff
+       density 0.243 vs 0.250 expect, Idd 519uA/1.71mW tt 1ch
+       unchanged; vcm decap doubled (60p/30p) after +30.6mV
+       decision error measured, now +16.4mV max. BEHAVIOURAL
+       VERDICT: dither does NOT reliably break pattern locking
+       (lock 8/16 -> 8/16 at 201mV; good state SNDR500 ~93dB,
+       locked ~62dB) -- 85dB/500Hz NOT guaranteed, Monte Carlo
+       with OTA noise/hysteresis is the tone-risk retirement.
+       Harmonic energy to 2.45kHz: P err -0.366% sinc3-droop
+       dominated, dither-neutral; droop compensation FIR
+       required (queued). adc/DITHER_RESULTS.md. DRT: 5ar
+       resume died iter0 40%, 5as resume reached iter0 60%
+       11,910 violations then VM restart killed it; relaunched
+       detached (run_5as_drt2.log). Next: DRT convergence,
+       Monte Carlo, droop FIR, analog layout+LVS/PEX,
+       post-route STA/DRC/LVS, EM/IR+DFM, SPI overlay.

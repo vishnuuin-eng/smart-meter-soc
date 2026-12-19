@@ -63,6 +63,11 @@ module chip_top #(
     output wire        adc_comp_clk1n,
     output wire        adc_comp_clk2,
     output wire        adc_latch_en,
+    // HP PRBS dither control to the analogue channels (5as;
+    // internal nets in the mixed-signal top, decorrelated seeds)
+    output wire        adc_dit_v,  output wire adc_ditb_v,
+    output wire        adc_dit_i,  output wire adc_ditb_i,
+    output wire        adc_dit_n,  output wire adc_ditb_n,
     // UART: optical port / comms module
     input  wire        uart_rxd,
     output wire        uart_txd,
@@ -108,6 +113,14 @@ module chip_top #(
         .comp_clk1n(adc_comp_clk1n), .comp_clk2(adc_comp_clk2),
         .latch_en(adc_latch_en), .bit_valid(bit_valid),
         .fs_tick());
+
+    // ---- dither LFSRs (mclk domain, one step per fs sample) ----
+    adc_dither #(.SEED(16'hACE1)) u_dit_v (.clk(mclk), .rst_n(rst_n_m),
+        .en(bit_valid), .dit(adc_dit_v), .ditb(adc_ditb_v));
+    adc_dither #(.SEED(16'h1D3F)) u_dit_i (.clk(mclk), .rst_n(rst_n_m),
+        .en(bit_valid), .dit(adc_dit_i), .ditb(adc_ditb_i));
+    adc_dither #(.SEED(16'h7A5C)) u_dit_n (.clk(mclk), .rst_n(rst_n_m),
+        .en(bit_valid), .dit(adc_dit_n), .ditb(adc_ditb_n));
 
     // ---- CIC decimators (mclk domain, fs-rate enable) ----
     wire signed [17:0] v_dec, i_dec, in_dec;

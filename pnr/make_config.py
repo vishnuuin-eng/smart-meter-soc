@@ -52,7 +52,7 @@ A("# Decision 2026-12-19: die 3.3x3.3 mm, 16 KB imem, SPI overlay")
 A("# for rare paths. Old 2.6 mm core config: config_2p6_core.yaml.")
 A("DESIGN_NAME: chip_pads")
 A("VERILOG_FILES:")
-for f in ["chip_pads", "chip_top", "adc_timing", "soc_full", "soc_mem",
+for f in ["chip_pads", "chip_top", "adc_timing", "adc_dither", "soc_full", "soc_mem",
           "boot_loader", "cpu_rv32imc", "soc_top", "metrology_v4",
           "meter_post_serial", "cic_decimator", "rtc", "uart", "spi",
           "lcd", "relay", "aes128", "trng", "ro_entropy"]:

@@ -109,6 +109,9 @@ module chip_pads (
     wire av_i_sense_n;  // to AFE (not yet laid out)
     wire av_in_sense_p;  // to AFE (not yet laid out)
     wire av_in_sense_n;  // to AFE (not yet laid out)
+    (* keep *) wire adc_dit_v, adc_ditb_v;  // to AFE dither caps (5as)
+    (* keep *) wire adc_dit_i, adc_ditb_i;
+    (* keep *) wire adc_dit_n, adc_ditb_n;
 
     chip_top u_core (
         .clk(clk),
@@ -123,6 +126,9 @@ module chip_pads (
         .adc_comp_clk1n(adc_comp_clk1n),
         .adc_comp_clk2(adc_comp_clk2),
         .adc_latch_en(adc_latch_en),
+        .adc_dit_v(adc_dit_v), .adc_ditb_v(adc_ditb_v),
+        .adc_dit_i(adc_dit_i), .adc_ditb_i(adc_ditb_i),
+        .adc_dit_n(adc_dit_n), .adc_ditb_n(adc_ditb_n),
         .uart_rxd(uart_rxd),
         .uart_txd(uart_txd),
         .spi_sck(spi_sck),

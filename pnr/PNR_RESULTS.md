@@ -464,3 +464,16 @@ risk materialising; compare 5ac density-35 iter0 8,338 -> iter1
 2,374 -- iteration trend, not iter0 count, decides convergence).
 Next run: DRT convergence check first; if plateau >~1k, levers are
 floorplan rebalance / macro split before any die growth (PPA).
+
+## Update 2026-12-19 (milestone 5as): DRT died at iter0 60%, relaunched
+
+The 5ar resume died at iteration 0, 40%, 6,134 violations.
+Resumed detached (run_5as_drt.log); reached iteration 0, 60%,
+11,910 violations (violations rise mid-iteration as the router
+reaches the dense east strip -- compare 5ac iter0 8,338 final)
+before a VM restart killed it. Relaunched detached again
+(run_5as_drt2.log) from RUN_2026-12-19_07-40-00 step 44.
+Convergence still unproven; density 47% remains the risk.
+Note: rtl/adc_dither.v added to chip_top/chip_pads and
+pnr/make_config.py this step (111 cells) -- not in the running
+DRT netlist; include at next PnR rerun.

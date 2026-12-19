@@ -15,14 +15,34 @@
 * (V/I phase coherence for power), so charge dumps add.
 * Pins: vinv vini vinn rst phi1 phi2 clk2 en bitv biti bitn vdd vss
 
-.subckt sd_channel vin rst phi1 phi2 clk2 en bit vdd vss
+.subckt sd_channel vin rst phi1 phi2 clk2 en bit vdd vss dit ditb
 + vcm vdacp vdacn pb_t1 pb_t2
 + pbt1 pbf1 nbc1 pbt2 pbf2 nbc2
 Xinv1n clk1n phi2 vdd vss inv_g
 Xota1 vcm n1 out1 vdd vss pbt1 pbf1 nbc1 ota_fc_v3
-Cs1 ns1 nb1 0.5p
-Cd1 nd1 nb1 0.5p
-Cf1 out1 n1 1p
+Cs1 ns1 nb1 2p
+Cd1 nd1 nb1 2p
+Cf1 out1 n1 4p
+* HP PRBS dither caps 15f x2 (5as, see sd_mod2.spice header);
+* dit/ditb must be decorrelated per channel (adc_dither seeds)
+Xinv_dit dit_n dit vdd vss inv_g
+Xinv_ditb ditb_n ditb vdd vss inv_g
+Cdit1 ndit1 nb1 15f
+Cdit2 ndit2 nb1 15f
+Sdit1p ndit1 midp1 dit vss swmod
+Sdit1p2 midp1 vdacp phi1 vss swmod
+Sdit1n ndit1 midn1 dit_n vss swmod
+Sdit1n2 midn1 vdacn phi1 vss swmod
+Sdit2p ndit2 midp2 ditb vss swmod
+Sdit2p2 midp2 vdacp phi1 vss swmod
+Sdit2n ndit2 midn2 ditb_n vss swmod
+Sdit2n2 midn2 vdacn phi1 vss swmod
+Rdit1p midp1 vcm 1g
+Rdit1n midn1 vcm 1g
+Rdit2p midp2 vcm 1g
+Rdit2n midn2 vcm 1g
+Sdit1r ndit1 vcm phi2 vss swmod
+Sdit2r ndit2 vcm phi2 vss swmod
 Cl1 out1 vss 1p
 S1 ns1 vin phi1 vss swmod
 S2 ns1 vcm phi2 vss swmod
@@ -53,8 +73,8 @@ Xcomp out vcm compoutp compoutb clk1n clk2 pb_t1 pb_t2 vdd vss comp_latch
 Xlatch compoutp compoutb en bit qb vdd vss hold_latch
 .ends sd_channel
 
-.subckt afe3 vinv vini vinn rst phi1 phi2 clk2 en bitv biti bitn vdd vss
-+ params: rdout=35.7k rdinn=11.4k cdvcm=90p cdvdac=45p
+.subckt afe3 vinv vini vinn rst phi1 phi2 clk2 en bitv biti bitn vdd vss ditv ditbv diti ditbi ditn ditbn
++ params: rdout=11.9k rdinn=3.8k cdvcm=180p cdvdac=90p
 Xbg vdd vss vref ibp ibn icp1 icn2 bandgap
 Rref vref vss 10meg
 * shared Vcm/DAC divider + decap (params = trade under test)
@@ -96,10 +116,10 @@ Ibpn2 pbtn2 vss 12u
 Ibnn2 vdd pbfn2 12u
 Xgn2 vdd vss pbtn2 pbfn2 nbcn2 pbcn2 bias_gen
 * channels
-Xchv vinv rst phi1 phi2 clk2 en bitv vdd vss vcm vdacp vdacn
+Xchv vinv rst phi1 phi2 clk2 en bitv vdd vss ditv ditbv vcm vdacp vdacn
 + pb_t1 pb_t2 pbtv1 pbfv1 nbcv1 pbtv2 pbfv2 nbcv2 sd_channel
-Xchi vini rst phi1 phi2 clk2 en biti vdd vss vcm vdacp vdacn
+Xchi vini rst phi1 phi2 clk2 en biti vdd vss diti ditbi vcm vdacp vdacn
 + pb_t1 pb_t2 pbti1 pbfi1 nbci1 pbti2 pbfi2 nbci2 sd_channel
-Xchn vinn rst phi1 phi2 clk2 en bitn vdd vss vcm vdacp vdacn
+Xchn vinn rst phi1 phi2 clk2 en bitn vdd vss ditn ditbn vcm vdacp vdacn
 + pb_t1 pb_t2 pbtn1 pbfn1 nbcn1 pbtn2 pbfn2 nbcn2 sd_channel
 .ends afe3
