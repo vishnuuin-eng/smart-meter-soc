@@ -804,3 +804,19 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        reporting = 3ch ~4.0-4.3 mW tt. pnr/PNR_RESULTS.md 5ao.
        Next: DRT convergence, analog 3ch sim + ss/ff, SNDR/ENOB,
        Monte Carlo, post-route STA/DRC/LVS, EM/IR+DFM, SPI overlay.
+5ap. [x] Analog 3-channel replication sim + ss/ff (2026-12-19):
+       afe3.spice V/I-phase/I-neutral sharing one bandgap, one
+       Vcm/DAC divider, shared comp bias; inputs +200/-200/+100mV.
+       div35 (1ch divider current, decap x3): ~3% gain error from
+       DAC-span droop under 3x sampling load. div105 (105uA,
+       decap 90p/45p) + comp bias diodes W x3: densities within
+       1 count (6.06mV) tt/ss/ff, vcm@decision err <=5mV.
+       PPA CORRECTION: measured AFE 1444uA/4.77mW tt (ss 4.73,
+       ff 5.03mW), not 4.0-4.3mW estimate. adc/AFE3_RESULTS.md.
+       DRT: resume --from DetailedRouting AND --from
+       RepairAntennas both hard-fail DRT-0218 guide-not-connected
+       on 5 nets (i2_acc[46], v2_acc[38], regs[7][13], 2 anon) --
+       GRT guides disconnected, needs GRT rerun/diagnosis, not
+       another DRT resume. Next: SNDR/ENOB FFT vs 85dB, Monte
+       Carlo, DRT guide diagnosis, post-route STA/DRC/LVS,
+       EM/IR+DFM, SPI overlay + SET/block/event.

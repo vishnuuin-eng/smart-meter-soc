@@ -1,0 +1,105 @@
+* 3-channel AFE top (milestone 5ap): V + I-phase + I-neutral
+* 2nd-order SC sigma-delta channels (sd_channel = sd_mod2 loop
+* without its private bandgap/divider) sharing ONE bandgap, ONE
+* Vcm/DAC divider+decap, and comparator bias diode nodes.
+* Bias distribution: bandgap ibp/ibn feed channel-1 OTA1 bias_gen
+* exactly as sd_mod2; the other five bias_gens are fed by ideal
+* 12uA sources modelling the production bandgap mirror extended
+* to 6x12uA (their current IS counted in Idd). Comparator tails:
+* bandgap icp1/icn2 (24uA/18uA, one comparator) + ideal 48uA sink
+* / 36uA source for comparators 2-3, also counted.
+* Divider/decap are subckt params so the shared-reference trade
+* can be measured: 1ch values (35uA, 30p/15p) vs 3x charge-dump
+* scaling (decap x3) vs 3x divider current (105uA, decap x3,
+* same Rth*C tau as 1ch). All channels switch simultaneously
+* (V/I phase coherence for power), so charge dumps add.
+* Pins: vinv vini vinn rst phi1 phi2 clk2 en bitv biti bitn vdd vss
+
+.subckt sd_channel vin rst phi1 phi2 clk2 en bit vdd vss
++ vcm vdacp vdacn pb_t1 pb_t2
++ pbt1 pbf1 nbc1 pbt2 pbf2 nbc2
+Xinv1n clk1n phi2 vdd vss inv_g
+Xota1 vcm n1 out1 vdd vss pbt1 pbf1 nbc1 ota_fc_v3
+Cs1 ns1 nb1 0.5p
+Cd1 nd1 nb1 0.5p
+Cf1 out1 n1 1p
+Cl1 out1 vss 1p
+S1 ns1 vin phi1 vss swmod
+S2 ns1 vcm phi2 vss swmod
+S3 nb1 vcm phi1 vss swmod
+S4 nb1 n1 phi2 vss swmod
+S2d1 nd1 vcm phi2 vss swmod
+Sdacp1 nd1 midp bit vss swmod
+Sdacp2 midp vdacp phi1 vss swmod
+Sdacn1 nd1 midn qb vss swmod
+Sdacn2 midn vdacn phi1 vss swmod
+Srst1 out1 n1 rst vss swmod
+Xota2 vcm n2 out vdd vss pbt2 pbf2 nbc2 ota_fc_v3
+Cs2 ns2 nb2 0.25p
+Cd2 nd2 nb2 0.25p
+Cf2 out n2 1p
+Cl2 out vss 1p
+S1b ns2 out1 phi1 vss swmod
+S2b ns2 vcm phi2 vss swmod
+S3b nb2 vcm phi1 vss swmod
+S4b nb2 n2 phi2 vss swmod
+S2d2 nd2 vcm phi2 vss swmod
+Sdacp1b nd2 midp2 bit vss swmod
+Sdacp2b midp2 vdacp phi1 vss swmod
+Sdacn1b nd2 midn2 qb vss swmod
+Sdacn2b midn2 vdacn phi1 vss swmod
+Srst2 out n2 rst vss swmod
+Xcomp out vcm compoutp compoutb clk1n clk2 pb_t1 pb_t2 vdd vss comp_latch
+Xlatch compoutp compoutb en bit qb vdd vss hold_latch
+.ends sd_channel
+
+.subckt afe3 vinv vini vinn rst phi1 phi2 clk2 en bitv biti bitn vdd vss
++ params: rdout=35.7k rdinn=11.4k cdvcm=90p cdvdac=45p
+Xbg vdd vss vref ibp ibn icp1 icn2 bandgap
+Rref vref vss 10meg
+* shared Vcm/DAC divider + decap (params = trade under test)
+Rdv1 vdd vdacp {rdout}
+Rdv2 vdacp vcm {rdinn}
+Rdv3 vcm vdacn {rdinn}
+Rdv4 vdacn vss {rdout}
+Cdvcm vcm vss {cdvcm}
+Cdvp vdacp vss {cdvdac}
+Cdvn vdacn vss {cdvdac}
+* comparator bias diodes, shared; bandgap feeds 1 comp worth,
+* ideal sources model the extended mirror for comps 2-3
+Vicp icp1 pb_t1 0
+Vicn icn2 pb_t2 0
+IcpX pb_t1 vss 48u
+IcnX vdd pb_t2 36u
+* diode W x3 vs sd_mod2: 3x current at 1x width pulled pb_t1 down
+* (OP 1.48V) and inflated every comparator tail; x3 restores the
+* 1-channel bias voltages (measured 5ap, AFE3_RESULTS.md)
+Xldp1 pb_t1 pb_t1 vdd vdd pfet_03v3 w=30u l=2u m=1
+Xldn2 pb_t2 pb_t2 vss vss nfet_03v3 w=30u l=2u m=1
+* bias gens: ch1 OTA1 from bandgap, rest ideal 12uA replicas
+Vibp ibp pbtv1 0
+Vibn ibn pbfv1 0
+Xgv1 vdd vss pbtv1 pbfv1 nbcv1 pbcv1 bias_gen
+Ibpv2 pbtv2 vss 12u
+Ibnv2 vdd pbfv2 12u
+Xgv2 vdd vss pbtv2 pbfv2 nbcv2 pbcv2 bias_gen
+Ibpi1 pbti1 vss 12u
+Ibni1 vdd pbfi1 12u
+Xgi1 vdd vss pbti1 pbfi1 nbci1 pbci1 bias_gen
+Ibpi2 pbti2 vss 12u
+Ibni2 vdd pbfi2 12u
+Xgi2 vdd vss pbti2 pbfi2 nbci2 pbci2 bias_gen
+Ibpn1 pbtn1 vss 12u
+Ibnn1 vdd pbfn1 12u
+Xgn1 vdd vss pbtn1 pbfn1 nbcn1 pbcn1 bias_gen
+Ibpn2 pbtn2 vss 12u
+Ibnn2 vdd pbfn2 12u
+Xgn2 vdd vss pbtn2 pbfn2 nbcn2 pbcn2 bias_gen
+* channels
+Xchv vinv rst phi1 phi2 clk2 en bitv vdd vss vcm vdacp vdacn
++ pb_t1 pb_t2 pbtv1 pbfv1 nbcv1 pbtv2 pbfv2 nbcv2 sd_channel
+Xchi vini rst phi1 phi2 clk2 en biti vdd vss vcm vdacp vdacn
++ pb_t1 pb_t2 pbti1 pbfi1 nbci1 pbti2 pbfi2 nbci2 sd_channel
+Xchn vinn rst phi1 phi2 clk2 en bitn vdd vss vcm vdacp vdacn
++ pb_t1 pb_t2 pbtn1 pbfn1 nbcn1 pbtn2 pbfn2 nbcn2 sd_channel
+.ends afe3
