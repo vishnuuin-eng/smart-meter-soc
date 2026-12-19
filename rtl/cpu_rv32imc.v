@@ -12,7 +12,9 @@
 //    mip[17]=irq_ext[1] (post result valid), mip[18]=irq_ext[2] (RTC alarm,
 //    5q), mip[19]=irq_ext[3] (RTC 1 Hz tick, 5q), mip[20]=irq_ext[4]
 //    (UART, 5r), mip[21]=irq_ext[5] (SPI, 5s), mip[22]=irq_ext[6]
-//    (LCD frame, 5t), mip[23]=irq_ext[7] (relay, 5u).
+//    (LCD frame, 5t), mip[23]=irq_ext[7] (relay, 5u),
+//    mip[24]=irq_ext[8] (AES done, 5ai),
+//    mip[25]=irq_ext[9] (TRNG data/fail, 5al).
 //    Priority 16>...>23.
 //  - WFI: stalls in S_WFI (sleeping=1 for SoC clock gating) until a
 //    mie-enabled interrupt pends; traps if mstatus.MIE, else resumes.
@@ -37,10 +39,10 @@ module cpu_rv32imc (
     output wire [31:0] bus_wdata,
     input  wire [31:0] bus_rdata,
     input  wire        bus_ready,
-    input  wire [7:0]  irq_ext,     // [0]=window done, [1]=result valid,
+    input  wire [9:0]  irq_ext,     // [0]=window done, [1]=result valid,
                                     // [2]=RTC alarm, [3]=RTC 1 Hz tick (5q),
                                     // [4]=UART (5r), [5]=SPI (5s), [6]=LCD (5t),
-                                    // [7]=relay (5u)
+                                    // [7]=relay (5u), [8]=AES done (5ai)
     output reg         halted,
     output reg         fault,
     output wire        sleeping
@@ -64,7 +66,7 @@ module cpu_rv32imc (
     reg [31:0] csr_mscratch;
     reg [31:0] csr_mepc;
     reg [31:0] csr_mcause;
-    wire [31:0] mip_val = {8'd0, irq_ext[7], irq_ext[6], irq_ext[5], irq_ext[4], irq_ext[3], irq_ext[2], irq_ext[1], irq_ext[0], 16'd0};
+    wire [31:0] mip_val = {6'd0, irq_ext[9], irq_ext[8], irq_ext[7], irq_ext[6], irq_ext[5], irq_ext[4], irq_ext[3], irq_ext[2], irq_ext[1], irq_ext[0], 16'd0};
     wire [31:0] pending = mip_val & csr_mie;
     wire        irq_trap = (pending != 32'd0) && csr_mie_en;
     wire        irq_wake = (pending != 32'd0);

@@ -4,7 +4,8 @@
 // soc_top irq_window/irq_result feed cpu mip[16]/mip[17]; RTC alarm/sec
 // feed mip[18]/mip[19] (5q); UART irq feeds mip[20] (5r); SPI irq
 // feeds mip[21] (5s); LCD frame irq feeds mip[22] (5t); relay irq
-// feeds mip[23] (5u); cpu_sleeping
+// feeds mip[23] (5u); AES done feeds mip[24] (5ai); TRNG
+// data/fail feeds mip[25] (5al); cpu_sleeping
 // (WFI) is exported for SoC-level clock gating (PPA).
 //
 // Memory map (data):
@@ -16,6 +17,8 @@
 //   0x4000_0300 .. 0x4000_033F  SPI MMIO (spi, fw/spi_regs.h, 5s)
 //   0x4000_0400 .. 0x4000_043F  LCD MMIO (lcd, fw/lcd_regs.h, 5t)
 //   0x4000_0500 .. 0x4000_053F  relay MMIO (relay, fw/relay_regs.h, 5u)
+//   0x4000_0600 .. 0x4000_063F  AES-128 MMIO (aes128, fw/aes_regs.h, 5ai)
+//   0x4000_0700 .. 0x4000_073F  TRNG MMIO (trng, fw/trng_regs.h, 5al)
 // Instruction fetch: separate async ROM port at pc[12:2] (8 KB, 5y), pc
 // starts at 0. Link ROM base accordingly (test program is position
 // independent except for the absolute MMIO/SRAM bases it loads).
@@ -82,6 +85,8 @@ module soc_full #(
     output wire        irq_spi,
     output wire        irq_lcd,
     output wire        irq_relay,
+    output wire        irq_aes,
+    output wire        irq_trng,
     output wire        cpu_halted,
     output wire        cpu_fault,
     output wire        cpu_sleeping
@@ -150,6 +155,8 @@ module soc_full #(
     wire is_spi  = is_mmio && (bus_addr[10:8] == 3'b011); // 0x4000_0300 (5s)
     wire is_lcd  = is_mmio && (bus_addr[10:8] == 3'b100); // 0x4000_0400 (5t)
     wire is_relay = is_mmio && (bus_addr[10:8] == 3'b101); // 0x4000_0500 (5u)
+    wire is_aes = is_mmio && (bus_addr[10:8] == 3'b110);   // 0x4000_0600 (5ai)
+    wire is_trng = is_mmio && (bus_addr[10:8] == 3'b111);  // 0x4000_0700 (5al)
     wire is_meter = is_mmio && (bus_addr[10:8] == 3'b000);
     wire is_dmem = (bus_addr[31:14] == 18'd0) && (bus_addr[13] || bus_addr[12]); // 0x1000-0x2FFF alias
 
@@ -237,13 +244,40 @@ module soc_full #(
         .bus_rdata(relay_rdata),
         .irq(irq_relay));
 
+    // ---- AES-128 MMIO (5ai, 0x4000_0600) ----
+    wire [31:0] aes_rdata;
+    aes128 u_aes (
+        .clk(clk), .rst_n(rst_n_s),
+        .bus_req(bus_req && is_aes),
+        .bus_we(bus_we && is_aes),
+        .bus_addr(bus_addr[5:2]),
+        .bus_wdata(bus_wdata),
+        .bus_rdata(aes_rdata),
+        .irq(irq_aes));
+
+    // ---- TRNG MMIO (5al, 0x4000_0700) ----
+    wire [31:0] trng_rdata;
+    wire trng_raw, trng_ro_en;
+    ro_entropy u_ro (.enable(trng_ro_en), .raw_bit(trng_raw));
+    trng u_trng (
+        .clk(clk), .rst_n(rst_n_s),
+        .raw_bit(trng_raw), .ro_enable(trng_ro_en),
+        .bus_req(bus_req && is_trng),
+        .bus_we(bus_we && is_trng),
+        .bus_addr(bus_addr[5:2]),
+        .bus_wdata(bus_wdata),
+        .bus_rdata(trng_rdata),
+        .irq(irq_trng));
+
     // Boot loader owns the SPI pins (CS0) until boot_done (5aa).
     assign spi_sck  = boot_done ? spi_sck_p  : boot_sck;
     assign spi_mosi = boot_done ? spi_mosi_p : boot_mosi;
     assign spi_cs_n = boot_done ? spi_cs_n_p
                                 : {3'b111, boot_cs_n};
 
-    assign bus_rdata = is_relay ? relay_rdata :
+    assign bus_rdata = is_trng ? trng_rdata :
+                       is_aes  ? aes_rdata :
+                       is_relay ? relay_rdata :
                        is_lcd  ? lcd_rdata :
                        is_spi  ? spi_rdata :
                        is_uart ? uart_rdata :
@@ -271,7 +305,7 @@ module soc_full #(
         .bus_be(bus_be),
         .bus_wdata(bus_wdata), .bus_rdata(bus_rdata),
         .bus_ready(bus_ready),
-        .irq_ext({irq_relay, irq_lcd, irq_spi, irq_uart, irq_rtc_sec, irq_rtc_alarm, irq_result, irq_window}),
+        .irq_ext({irq_trng, irq_aes, irq_relay, irq_lcd, irq_spi, irq_uart, irq_rtc_sec, irq_rtc_alarm, irq_result, irq_window}),
         .halted(cpu_halted), .fault(cpu_fault_i),
         .sleeping(cpu_sleeping));
 endmodule

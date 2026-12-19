@@ -13,10 +13,25 @@
  *  - I-frames: LLC E6 E6 00 + GET-request (normal C0 01 and
  *    with-list C0 03, up to 8 descriptors) -> GET-response
  *    (C4 01 / C4 03) with A-XDR data or data-access-result errors.
- * Not yet: AARQ/AARE association, SET/ACTION, selective access,
- * block transfer, security (AES-GCM), segmented frames, RR/RNR
- * supervision beyond ignoring them. Those need the association /
- * security product decisions recorded in SUCCESS_PLAN.md.
+ * Selective access (5af) on the load-profile buffer: selector 1
+ * range_descriptor (clock restricting object, from/to date-time,
+ * selected_values column subset) and selector 2 entry_descriptor
+ * (from/to entry, from/to selected value), scanned over the
+ * flash log when ready, else the SRAM ring; one frame of entries
+ * per response (block transfer still pending, so clients narrow
+ * the range). Other selectors/objects -> error 250.
+ * Association (5aj): AARQ/AARE + RLRQ/RLRE, mechanisms 0 (none),
+ * 1 (LLS password) and 5 (HLS-GMAC, suite 0) on application
+ * contexts LN (2.16.756.5.8.1.1) and LN-with-ciphering (.1.3);
+ * HLS pass 3/4 via ACTION reply_to_hls_authentication on
+ * Association LN 0.0.40.0.0.255; glo-GET (0xC8 -> 0xCC) with
+ * invocation-counter replay rejection. Active only when
+ * h->assoc is set; NULL keeps the legacy public-client plain
+ * GET behaviour. With assoc set, plain GET requires an
+ * established non-ciphering association and ciphering
+ * associations must use glo-GET.
+ * Not yet: SET, block transfer, dedicated-key (ded-*) APDUs,
+ * segmented frames, RR/RNR supervision beyond ignoring them.
  *
  * Objects served (class 3 Register unless noted):
  *   1.0.1.8.0.255 / 2.8.0 / 3.8.0 / 4.8.0  energy A+/A-/R+/R-
@@ -25,6 +40,10 @@
  *   1.0.11.7.0.255 (alias 31.7.0)  Irms mA  (scaler -3, unit A)
  *   1.0.14.7.0.255                 freq cHz (scaler -2, unit Hz)
  *   0.0.1.0.0.255 class 8          clock, 12-byte date-time
+ *   1.0.99.1.0.255 class 7 (5ad)   load profile: attr 2 buffer
+ *       (newest 4 entries, or selective-access range/entry scan),
+ *       3 capture_objects, 4 capture_period, 7 entries_in_use,
+ *       8 profile_entries (flash totals when the log is ready)
  * Attribute 1 = logical_name (octet-string), 2 = value,
  * 3 = scaler_unit (class 3 only).
  */
@@ -32,8 +51,33 @@
 #define DLMS_HDLC_H
 #include <stdint.h>
 #include "dlms_model.h"
+#include "profile_flash.h"
 
 #define DLMS_MAX_FRAME 176u   /* incl. flags; GET-list of 8 fits */
+
+/* Association/security provisioning (5aj). All pointers are
+ * borrowed; keys/password/titles must outlive the association.
+ * tx_ic / rx_ic_last point at caller-owned persistent storage
+ * (flash/FRAM) so invocation counters survive reboot -- reusing
+ * (key, IV) or accepting a replayed counter breaks suite 0.
+ * Either may be NULL, in which case an internal counter starting
+ * at 0 is used (host tests only; NOT reboot-safe). rng fills
+ * the HLS server challenge and must be a real entropy source on
+ * target (never a fixed/LCG value in production). */
+typedef struct {
+    const uint8_t *lls_password;   /* NULL = LLS not offered */
+    uint8_t  lls_len;
+    uint8_t  allow_no_auth;        /* mechanism 0, context .1.1 */
+    uint8_t  allow_hls_gmac;       /* mechanism 5, context .1.3 */
+    const uint8_t *enc_key;        /* 16 B suite-0 keys, or NULL */
+    const uint8_t *auth_key;       /* 16 B */
+    const uint8_t *server_sys_title; /* 8 B, sent in AARE */
+    const uint8_t *client_sys_title; /* 8 B fallback if AARQ
+                                        carries no calling-AP-title */
+    void (*rng)(uint8_t *out, uint8_t len);
+    uint32_t *tx_ic;               /* next server invocation ctr */
+    uint32_t *rx_ic_last;          /* last accepted client IC */
+} dlms_assoc_cfg_t;
 
 typedef struct {
     uint8_t  buf[DLMS_MAX_FRAME];
@@ -46,6 +90,25 @@ typedef struct {
      * weekday, hour, min, sec, hundredths, deviation hi/lo, status).
      * May be NULL (clock then reads as all-zero). */
     void (*clock_fn)(uint8_t out[12]);
+    /* Load profile served as 1.0.99.1.0.255 class 7 (5ad).
+     * May be NULL (profile then reads as empty, period default). */
+    const dlms_profile_t *profile;
+    /* Flash profile log (5ae/5af). May be NULL or not ready
+     * (selective access then scans the SRAM ring). Non-const:
+     * the scan cursor reads through the transport ops. */
+    profile_flash_t *profile_flash;
+    /* Association (5aj). Set assoc after dlms_hdlc_init; the
+     * remaining fields are state, zeroed by init. assoc_state:
+     * 0 none, 1 HLS challenge pending, 2 associated. */
+    const dlms_assoc_cfg_t *assoc;
+    uint8_t  assoc_state;
+    uint8_t  assoc_ciphering;      /* context .1.3 negotiated */
+    uint8_t  assoc_mech;           /* 0 / 1 / 5 */
+    uint8_t  client_title[8];
+    uint8_t  ctos[16], stoc[16];  /* HLS challenges */
+    uint8_t  ctos_len, stoc_len;
+    uint32_t ic_tx_i, ic_rx_i;     /* fallback counters */
+    uint8_t  ic_rx_valid;          /* fallback rx counter set */
 } dlms_hdlc_t;
 
 void dlms_hdlc_init(dlms_hdlc_t *h);

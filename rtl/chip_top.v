@@ -158,7 +158,8 @@ module chip_top #(
         .relay_coil_set(relay_coil_set),
         .relay_coil_reset(relay_coil_reset),
         .irq_window(), .irq_result(), .irq_rtc_alarm(), .irq_rtc_sec(),
-        .irq_uart(), .irq_spi(), .irq_lcd(), .irq_relay(),
+        .irq_uart(), .irq_spi(), .irq_lcd(), .irq_relay(), .irq_aes(),
+        .irq_trng(),
         .cpu_halted(), .cpu_fault(cpu_fault), .cpu_sleeping());
 endmodule
 `default_nettype wire

@@ -3,7 +3,8 @@
  * not by the C code under test.
  * Build+run from project/meter/:
  *   gcc -std=c99 -Wall -Wextra -O1 -o /tmp/dlms_host_test \
- *       fw/dlms_host_test.c fw/dlms_hdlc.c fw/dlms_model.c
+ *       fw/dlms_host_test.c fw/dlms_hdlc.c fw/dlms_model.c \
+ *       fw/dlms_profile.c fw/profile_flash.c fw/dlms_crypto.c
  *   /tmp/dlms_host_test */
 #include <stdio.h>
 #include <string.h>
@@ -74,6 +75,94 @@ static void clock_fn(uint8_t out[12])
         {0x07, 0xEA, 12, 18, 5, 7, 18, 14, 0, 0x80, 0x00, 0x00};
     memcpy(out, t, 12);
 }
+
+
+/* ---- selective access request builders (5af) ---- */
+static int put_cap_obj(uint8_t *info, int n, uint16_t class_id,
+                       const uint8_t obis[6])
+{
+    info[n++] = 2; info[n++] = 4;
+    info[n++] = 18; info[n++] = (uint8_t)(class_id >> 8);
+    info[n++] = (uint8_t)class_id;
+    info[n++] = 9; info[n++] = 6;
+    memcpy(info + n, obis, 6); n += 6;
+    info[n++] = 15; info[n++] = 2;
+    info[n++] = 18; info[n++] = 0; info[n++] = 0;
+    return n;
+}
+static int put_dt(uint8_t *info, int n, int hour, int min, int sec)
+{
+    info[n++] = 9; info[n++] = 12;
+    info[n++] = 0x07; info[n++] = 0xEA; info[n++] = 12; info[n++] = 18;
+    info[n++] = 0xFF; info[n++] = (uint8_t)hour; info[n++] = (uint8_t)min;
+    info[n++] = (uint8_t)sec; info[n++] = 0; info[n++] = 0x80;
+    info[n++] = 0; info[n++] = 0;
+    return n;
+}
+/* GET profile buffer, selector 1 range [from,to] on 2026-12-18,
+ * selected columns given as (class,obis) pairs, nsel 0 = all. */
+static int range_req(uint8_t *out, uint8_t invoke, int fh, int fm, int fs,
+                     int th, int tm, int ts, int nsel,
+                     const uint16_t *sel_class, const uint8_t (*sel_obis)[6],
+                     uint8_t ns)
+{
+    static const uint8_t obis_lp[6] = {1,0,99,1,0,255};
+    static const uint8_t obis_clk[6] = {0,0,1,0,0,255};
+    uint8_t info[160];
+    int n = 0;
+    info[n++] = 0xE6; info[n++] = 0xE6; info[n++] = 0;
+    info[n++] = 0xC0; info[n++] = 0x01; info[n++] = invoke;
+    info[n++] = 0; info[n++] = 7;
+    memcpy(info + n, obis_lp, 6); n += 6;
+    info[n++] = 2; info[n++] = 1;        /* attr 2, selector 1 */
+    info[n++] = 2; info[n++] = 4;        /* range_descriptor */
+    n = put_cap_obj(info, n, 8, obis_clk);
+    n = put_dt(info, n, fh, fm, fs);
+    n = put_dt(info, n, th, tm, ts);
+    info[n++] = 1; info[n++] = (uint8_t)nsel;
+    for (int i = 0; i < nsel; i++)
+        n = put_cap_obj(info, n, sel_class[i], sel_obis[i]);
+    return tframe(out, 0x03, 0x21, (uint8_t)(0x10 | (ns << 1)), info, n);
+}
+static int entry_req(uint8_t *out, uint8_t invoke, uint32_t from_e,
+                     uint32_t to_e, uint32_t from_s, uint32_t to_s,
+                     uint8_t ns)
+{
+    static const uint8_t obis_lp[6] = {1,0,99,1,0,255};
+    uint8_t info[64];
+    int n = 0;
+    info[n++] = 0xE6; info[n++] = 0xE6; info[n++] = 0;
+    info[n++] = 0xC0; info[n++] = 0x01; info[n++] = invoke;
+    info[n++] = 0; info[n++] = 7;
+    memcpy(info + n, obis_lp, 6); n += 6;
+    info[n++] = 2; info[n++] = 2;        /* attr 2, selector 2 */
+    info[n++] = 2; info[n++] = 4;
+    uint32_t v[4] = {from_e, to_e, from_s, to_s};
+    for (int i = 0; i < 4; i++) {
+        info[n++] = 6;
+        info[n++] = (uint8_t)(v[i] >> 24); info[n++] = (uint8_t)(v[i] >> 16);
+        info[n++] = (uint8_t)(v[i] >> 8); info[n++] = (uint8_t)v[i];
+    }
+    return tframe(out, 0x03, 0x21, (uint8_t)(0x10 | (ns << 1)), info, n);
+}
+/* Energy (2nd column) of all-columns entry i in a buffer response:
+ * result at tx+14, array hdr 3 B, entry 36 B, energy value at +17. */
+static uint32_t resp_energy(int i)
+{
+    const uint8_t *e = tx + 17 + i * 36;
+    return ((uint32_t)e[17] << 24) | ((uint32_t)e[18] << 16)
+         | ((uint32_t)e[19] << 8) | e[20];
+}
+
+/* Simulated NOR for flash-backed selective access */
+static uint8_t sim_flash[4 * PF_SECTOR_SIZE];
+static bool sim_read(void *ctx, uint32_t a, uint8_t *b, uint32_t len)
+{ (void)ctx; memcpy(b, sim_flash + a, len); return true; }
+static bool sim_prog(void *ctx, uint32_t a, const uint8_t *b, uint32_t len)
+{ (void)ctx; for (uint32_t i = 0; i < len; i++) sim_flash[a+i] &= b[i];
+  return true; }
+static bool sim_erase(void *ctx, uint32_t a)
+{ (void)ctx; memset(sim_flash + a, 0xFF, PF_SECTOR_SIZE); return true; }
 
 int main(void)
 {
@@ -190,6 +279,221 @@ int main(void)
                        false, true);
         CHECK(o2.tamper_count == 1 && o2.freq_cHz == 0,
               "tamper counted, zero period -> freq 0");
+    }
+
+
+    /* Load profile (5ad): slot alignment, ring wrap, class-7 GET */
+    {
+        static dlms_profile_t prof;
+        dlms_profile_init(&prof, 1800);
+        h.profile = &prof;
+        uint8_t dt[12] = {0x07,0xEA,12,18,5,7,18,0,0,0x80,0,0};
+        CHECK(!dlms_profile_maybe_capture(&prof, &obj, dt),
+              "profile: no capture at 07:18 (unaligned)");
+        dt[6] = 30; dt[7] = 1;           /* 07:30:01, window phase */
+        CHECK(dlms_profile_maybe_capture(&prof, &obj, dt),
+              "profile: capture at 07:30 slot");
+        dt[7] = 0;
+        CHECK(!dlms_profile_maybe_capture(&prof, &obj, dt),
+              "profile: same slot not captured twice");
+        obj.active_import = 12400;
+        dt[5] = 8; dt[6] = 0;            /* 08:00 */
+        CHECK(dlms_profile_maybe_capture(&prof, &obj, dt)
+              && prof.in_use == 2 && prof.captures == 2,
+              "profile: second capture at 08:00");
+        const dlms_profile_entry_t *e0 = dlms_profile_get(&prof, 0);
+        CHECK(e0 && e0->energy == 12345 && e0->vrms_dv == 2300
+              && e0->irms_ma == 10000 && e0->freq_chz == 5000,
+              "profile: entry packs energy/V/I/freq");
+        uint8_t out_dt[12];
+        dlms_profile_entry_datetime(e0, out_dt);
+        CHECK(out_dt[0] == 0x07 && out_dt[1] == 0xEA && out_dt[2] == 12
+              && out_dt[3] == 18 && out_dt[5] == 7 && out_dt[6] == 30,
+              "profile: packed timestamp round-trips");
+
+        static const uint8_t obis_lp[6] = {1,0,99,1,0,255};
+        n = feed(frame, get_req(frame, 0x50, 7, obis_lp, 7, 1));
+        CHECK(n > 0 && tx[14] == 0x00 && tx[15] == 6
+              && tx[19] == 2, "GET profile entries_in_use == 2");
+        n = feed(frame, get_req(frame, 0x51, 7, obis_lp, 8, 2));
+        CHECK(n > 0 && tx[19] == 64, "GET profile_entries == 64");
+        n = feed(frame, get_req(frame, 0x52, 7, obis_lp, 4, 3));
+        CHECK(n > 0 && tx[18] == 0x07 && tx[19] == 0x08,
+              "GET capture_period == 1800 s");
+        n = feed(frame, get_req(frame, 0x53, 7, obis_lp, 2, 4));
+        /* result array(2) struct(5) octet(12) datetime... energy at
+         * tx+14+3+2+2+12=33: tag 06, value 12345 = 0x3039 */
+        CHECK(n > 0 && tx[14] == 0x00 && tx[15] == 1 && tx[16] == 2
+              && tx[17] == 2 && tx[18] == 5 && tx[19] == 9 && tx[20] == 12
+              && tx[33] == 6 && tx[36] == 0x30 && tx[37] == 0x39,
+              "GET profile buffer: 2 entries, first energy 12345");
+        /* second entry energy 12400 = 0x3070, 36 B later */
+        CHECK(tx[33 + 36] == 6 && tx[36 + 36] == 0x30
+              && tx[37 + 36] == 0x70,
+              "GET profile buffer: second energy 12400");
+        n = feed(frame, get_req(frame, 0x54, 7, obis_lp, 3, 5));
+        CHECK(n > 0 && tx[14] == 0x00 && tx[15] == 1 && tx[16] == 5
+              && tx[17] == 2 && tx[19] == 18 && tx[21] == 8 /* clock class 8 */,
+              "GET capture_objects: array of 5, clock first");
+        n = feed(frame, get_req(frame, 0x55, 3, obis_lp, 2, 6));
+        CHECK(n > 0 && tx[14] == 0x01 && tx[15] == 9,
+              "profile OBIS with class 3 -> error 9");
+
+        /* Ring wrap: 70 more half-hour captures overwrite oldest */
+        for (int i = 0; i < 70; i++) {
+            int mins = i * 30;
+            dt[3] = (uint8_t)(19 + mins / 1440);
+            dt[5] = (uint8_t)((mins % 1440) / 60);
+            dt[6] = (uint8_t)(mins % 60);
+            dt[7] = 0;
+            obj.active_import = 20000 + i;
+            dlms_profile_maybe_capture(&prof, &obj, dt);
+        }
+        CHECK(prof.in_use == 64 && prof.captures == 72,
+              "profile ring saturates at 64, captures counted");
+        const dlms_profile_entry_t *oldest = dlms_profile_get(&prof, 0);
+        const dlms_profile_entry_t *newest = dlms_profile_get(&prof, 63);
+        CHECK(oldest && newest && newest->energy == 20069
+              && oldest->energy == 20006,
+              "profile ring keeps newest 64 in order");
+        /* Buffer GET caps at 4 newest entries (one HDLC frame) */
+        n = feed(frame, get_req(frame, 0x56, 7, obis_lp, 2, 7));
+        CHECK(n > 0 && n <= (int)DLMS_MAX_FRAME && tx[16] == 4,
+              "GET profile buffer caps at 4 entries/frame");
+        h.profile = 0;
+    }
+
+
+    /* Selective access (5af): fresh ring, 5 entries 07:30..09:30
+     * on 2026-12-18, energies 100..104 */
+    {
+        static dlms_profile_t prof2;
+        dlms_profile_init(&prof2, 1800);
+        h.profile = &prof2;
+        h.profile_flash = 0;
+        for (int i = 0; i < 5; i++) {
+            uint8_t dt[12] = {0x07,0xEA,12,18,5,
+                              (uint8_t)(7 + (30 + i * 30) / 60),
+                              (uint8_t)((30 + i * 30) % 60),0,0,0x80,0,0};
+            obj.active_import = 100 + i;
+            dlms_profile_maybe_capture(&prof2, &obj, dt);
+        }
+        CHECK(prof2.in_use == 5, "selective: 5 entries captured");
+
+        /* Range 08:00:00..08:30:59, all columns -> energies 101,102 */
+        n = feed(frame, range_req(frame, 0x60, 8,0,0, 8,30,59,
+                                  0, 0, 0, 0));
+        CHECK(n > 0 && tx[14] == 0 && tx[15] == 1 && tx[16] == 2
+              && resp_energy(0) == 101 && resp_energy(1) == 102,
+              "range 08:00-08:30 -> 2 entries 101,102");
+        /* Range before all entries -> empty array, not an error */
+        n = feed(frame, range_req(frame, 0x61, 0,0,0, 7,0,0,
+                                  0, 0, 0, 1));
+        CHECK(n > 0 && tx[14] == 0 && tx[16] == 0,
+              "range with no matches -> empty array");
+        /* Selected columns clock+energy over the whole morning:
+         * 5 entries x 21 B, struct of 2, energy at entry+17 */
+        {
+            static const uint16_t sc[2] = {8, 3};
+            static const uint8_t so[2][6] = {{0,0,1,0,0,255},
+                                             {1,0,1,8,0,255}};
+            n = feed(frame, range_req(frame, 0x62, 0,0,0, 23,59,59,
+                                      2, sc, so, 2));
+            CHECK(n > 0 && tx[16] == 5 && tx[17] == 2 && tx[18] == 2
+                  && tx[17 + 4 * 21 + 20] == 104,
+                  "range selected clock+energy -> 5 entries, last 104");
+        }
+        /* Unknown selected column -> error 4 */
+        {
+            static const uint16_t sc[1] = {3};
+            static const uint8_t so[1][6] = {{1,0,99,8,0,255}};
+            n = feed(frame, range_req(frame, 0x63, 0,0,0, 23,59,59,
+                                      1, sc, so, 3));
+            CHECK(n > 0 && tx[14] == 1 && tx[15] == 4,
+                  "unknown selected column -> error 4");
+        }
+        /* Entry descriptor: entries 2..3, all columns */
+        n = feed(frame, entry_req(frame, 0x64, 2, 3, 0, 0, 4));
+        CHECK(n > 0 && tx[16] == 2 && resp_energy(0) == 101
+              && resp_energy(1) == 102,
+              "entry 2..3 -> energies 101,102");
+        /* Entry descriptor: 4..last, columns 2..2 (energy only,
+         * 7 B/entry, struct of 1) */
+        n = feed(frame, entry_req(frame, 0x65, 4, 0, 2, 2, 5));
+        CHECK(n > 0 && tx[16] == 2 && tx[17] == 2 && tx[18] == 1
+              && tx[19] == 6 && tx[23] == 103 && tx[30] == 104,
+              "entry 4..last energy-only -> 103,104");
+        /* Selector on a non-profile object -> error 250 */
+        {
+            uint8_t info[3 + 3 + 10 + 22] = {0xE6,0xE6,0, 0xC0,0x01,0x66,
+                0,3, 1,0,1,8,0,255, 2,2, 2,4,
+                6,0,0,0,1, 6,0,0,0,0, 6,0,0,0,0, 6,0,0,0,0};
+            int m = tframe(frame, 0x03, 0x21, 0x1C, info, sizeof info);
+            n = feed(frame, m);
+            CHECK(n > 0 && tx[14] == 1 && tx[15] == 250,
+                  "selector on register -> error 250");
+        }
+        /* GET with-list: selective descriptor then plain energy
+         * descriptor (variable-length walk) */
+        {
+            uint8_t sel_frame[DLMS_MAX_FRAME];
+            int m = range_req(sel_frame, 0x67, 9,0,0, 9,30,59,
+                              0, 0, 0, 0);
+            /* Rebuild as with-list: take APDU descriptor bytes from
+             * the range request (descriptor at frame offset 14) */
+            uint8_t info[170];
+            int k = 0;
+            info[k++] = 0xE6; info[k++] = 0xE6; info[k++] = 0;
+            info[k++] = 0xC0; info[k++] = 0x03; info[k++] = 0x67;
+            info[k++] = 2;
+            memcpy(info + k, sel_frame + 14, m - 3 - 14);
+            k += m - 3 - 14;
+            uint8_t plain[10] = {0,3, 1,0,1,8,0,255, 2,0};
+            memcpy(info + k, plain, 10); k += 10;
+            m = tframe(frame, 0x03, 0x21, 0x10, info, k);
+            n = feed(frame, m);
+            /* resp: LLC C4 03 67 02, result0 array(2 entries
+             * 103,104) = 75 B, then result1 energy 104 */
+            CHECK(n > 0 && tx[12] == 0x03 && tx[14] == 2
+                  && tx[15] == 0 && tx[17] == 2
+                  && tx[15 + 75] == 0 && tx[15 + 75 + 5] == 104,
+                  "with-list selective + plain descriptor");
+        }
+
+        /* Flash-backed: same 5 entries in NOR, SRAM ring empty
+         * (post-reboot). Buffer/entries_in_use/range read flash. */
+        {
+            static profile_flash_t pf;
+            static pf_ops_t ops;
+            static dlms_profile_t empty;
+            memset(sim_flash, 0xFF, sizeof sim_flash);
+            ops.read = sim_read; ops.program = sim_prog;
+            ops.erase_sector = sim_erase; ops.ctx = 0;
+            CHECK(pf_init(&pf, &ops, 0, 4), "flash selective: pf_init");
+            for (int i = 0; i < 5; i++)
+                pf_append(&pf, dlms_profile_get(&prof2, (uint16_t)i));
+            dlms_profile_init(&empty, 1800);
+            h.profile = &empty;
+            h.profile_flash = &pf;
+            static const uint8_t obis_lp[6] = {1,0,99,1,0,255};
+            n = feed(frame, get_req(frame, 0x68, 7, obis_lp, 7, 0));
+            CHECK(n > 0 && tx[19] == 5,
+                  "flash: entries_in_use == 5 (SRAM empty)");
+            n = feed(frame, get_req(frame, 0x69, 7, obis_lp, 8, 1));
+            CHECK(n > 0 && tx[16] == 0 && tx[17] == 0
+                  && tx[18] == 2 && tx[19] == 0xA8, /* 680 = 4*170 */
+                  "flash: profile_entries == 680");
+            n = feed(frame, get_req(frame, 0x6A, 7, obis_lp, 2, 2));
+            CHECK(n > 0 && tx[16] == 0,
+                  "flash: plain buffer is SRAM ring (empty post-reboot)");
+            n = feed(frame, range_req(frame, 0x6B, 7,30,0, 8,0,59,
+                                      0, 0, 0, 3));
+            CHECK(n > 0 && tx[16] == 2 && resp_energy(0) == 100
+                  && resp_energy(1) == 101,
+                  "flash: range scan reads flash log");
+            h.profile_flash = 0;
+            h.profile = 0;
+        }
     }
 
     printf(errors ? "dlms_host_test FAIL (%d)\n" : "dlms_host_test PASS\n",

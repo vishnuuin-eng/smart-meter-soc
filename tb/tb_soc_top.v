@@ -62,13 +62,13 @@ module tb;
   endtask
 
   // poll a register bit with timeout (in clk cycles)
-  task wait_bit(input [7:0] a, input integer bit, input integer maxcyc,
+  task wait_bit(input [7:0] a, input integer bitn, input integer maxcyc,
                 output integer ok);
     integer c; reg [31:0] r;
     begin
       ok = 0;
       for (c=0;c<maxcyc && !ok;c=c+1) begin
-        bus_read(a, r); ok = r[bit];
+        bus_read(a, r); ok = r[bitn];
       end
     end
   endtask

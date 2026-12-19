@@ -65,7 +65,7 @@ module metrology_v4 #(
     reg signed [17:0] v_r,i_r,in_r;
     reg busy;
     reg signed [17:0] vdelay [0:QDELAY-1];
-    reg [5:0] dptr;
+    reg [4:0] dptr;   // QDELAY=32
     reg signed [17:0] v_q;
     reg signed [17:0] v_prev;
     reg [31:0] since_zc;

@@ -194,7 +194,7 @@ module rtc (
     // ---- combinational read mux ----
     always @* begin
         case (bus_addr)
-            4'd0:  bus_rdata = {28'd0, 2'b00, sec_irq_en, alarm_en, ctrl_ext, ctrl_en};
+            4'd0:  bus_rdata = {26'd0, 2'b00, sec_irq_en, alarm_en, ctrl_ext, ctrl_en};
             4'd1:  bus_rdata = {16'd0, prescale};
             4'd2:  bus_rdata = {26'd0, seconds};
             4'd3:  bus_rdata = {26'd0, minutes};

@@ -33,7 +33,7 @@ module tb;
   cpu_rv32im dut (.clk(clk), .rst_n(rst_n),
     .imem_addr(imem_addr), .imem_rdata(imem_rdata),
     .bus_addr(bus_addr), .bus_we(bus_we), .bus_be(bus_be), .bus_wdata(bus_wdata),
-    .bus_rdata(bus_rdata), .bus_ready(1'b1), .irq_ext(8'b00000000),
+    .bus_rdata(bus_rdata), .bus_ready(1'b1), .irq_ext(10'b0000000000),
     .halted(halted), .fault(fault), .sleeping(sleeping));
   always #5 clk = ~clk;
 

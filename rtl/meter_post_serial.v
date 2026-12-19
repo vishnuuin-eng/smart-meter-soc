@@ -30,7 +30,7 @@ module meter_post_serial (
     // combinational next partial product (includes current bit)
     wire signed [79:0] acc_next = acc + (gain_lat[bit_idx] ?
                                        {{16{p_shift[63]}}, p_shift} : 80'sd0);
-    wire signed [63:0] p_scaled_f = acc_next >>> 14;
+    wire signed [63:0] p_scaled_f = acc_next[77:14];  // == acc_next>>>14 truncated to 64b (gain~1.0 in Q14)
     wire [63:0] p_abs_f = p_scaled_f[63] ? -p_scaled_f : p_scaled_f;
 
     always @(posedge clk) begin

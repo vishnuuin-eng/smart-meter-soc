@@ -120,7 +120,7 @@ module uart (
     // ---- register read (combinational; DATA shows FIFO head) ----
     always @* begin
         case (bus_addr)
-            4'd0: bus_rdata = {22'd0, stop2, data7, parity_mode, loopback,
+            4'd0: bus_rdata = {23'd0, stop2, data7, parity_mode, loopback,
                                err_irq_en, tx_irq_en, rx_irq_en, ctrl_en};
             4'd1: bus_rdata = {16'd0, baud_inc};
             4'd2: bus_rdata = {16'd0, tx_cnt, rx_cnt, 1'b0,

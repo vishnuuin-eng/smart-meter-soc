@@ -249,3 +249,49 @@ repair iterations running (cap 12, ~31 min/iter on this VM).
 Next: DRT convergence check; if plateau, floorplan rebalance /
 tap-cell distance / larger die, then post-route STA/DRC/LVS,
 pad ring/ESD.
+Repair iteration 1: 8,338 -> 2,374 violations (-72%). VM restart
+killed iteration 2 at 60% (2,172); resumed with
+librelane --last-run --from OpenROAD.DetailedRouting (step 45,
+pnr/run_5ac_resume.log) -- resume replays DRT from iteration 0.
+Convergence to 0 not yet proven; that is the next step's check.
+
+## Update 2026-12-18 late (milestone 5ad): DRT resumed again
+
+The step-45 resume (run_5ac_resume.log) died at iteration 0, 10%
+(VM restart; apt verilator/iverilog/riscv-gcc also wiped, venv
+tools intact). Resumed detached 23:38 IST:
+librelane --last-run --from OpenROAD.DetailedRouting
+(pnr/run_5ad_drt_resume.log, openroad pid under librelane 2696).
+Resume replays DRT from iteration 0, so expect ~31 min to
+reproduce 8,338, ~30 min for iteration 1 (2,374), then the
+iteration-2+ trend decides convergence vs plateau (~2,172 at
+60% of iteration 2 last time -- slow tail). If it plateaus above
+~1k, next levers: floorplan rebalance (logic centre, macros
+split), tap-cell distance, larger die (PPA last resort).
+Post-route STA ss/ff + DRC/LVS and EM/IR+DFM remain gated on
+DRT convergence; SRAM macro PDN still unproven (PSM/LVS).
+
+## Update 2026-12-19 (milestone 5ae): DRT resumed third time
+
+The 5ad resume died at iteration 0, 30% (1,660 violations at
+30%, log last written 23:46 IST, no process). Resumed detached
+00:29 IST (pnr/run_5ae_drt_resume.log), replaying DRT from
+iteration 0 on RUN_2026-12-18_16-21-34. Trend to beat:
+iter0 8,338 -> iter1 2,374 -> iter2 ~2,172 at 60%. If this
+resume also dies to a VM restart, consider checkpointing via
+DRT_SAVE_DRC_REPORT_ITERS output or splitting the run; three
+deaths have now each replayed ~30 min of iteration 0.
+
+## Update 2026-12-19 (milestone 5af): DRT resume died again
+
+The 5ae resume (run_5ae_drt_resume.log) ends at iteration 0,
+20%, 0 violations at that point, no process -- third resume
+killed by a VM restart, each replaying ~30 min of iteration
+0. Not resumed in 5af: at ~31 min/iteration with the known
+8,338 -> 2,374 -> ~2.1k tail it cannot converge inside one
+run window. Options: longer continuous window, a floorplan/
+density lever that cuts iteration-0 violations drastically,
+or a capped-iteration DEF for post-route STA. Note the 5af
+firmware-size decision (16 KB imem option) would enlarge the
+die and ease placement density, which may change this
+calculus -- decide that first. SRAM macro PDN still unproven.

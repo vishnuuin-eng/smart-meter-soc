@@ -95,7 +95,7 @@ module dmem_ram (
 `elsif SYNTH
     assign rdata = 32'd0;
 `else
-    reg [31:0] mem [0:2047];
+    reg [31:0] mem [0:1023];
     integer i;
     initial for (i = 0; i < 1024; i = i + 1) mem[i] = 32'd0;
     always @(posedge clk) begin

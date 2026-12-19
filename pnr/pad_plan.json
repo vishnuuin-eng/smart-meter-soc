@@ -1,0 +1,562 @@
+[
+ {
+  "name": "avss",
+  "side": "S",
+  "kind": "avss",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "v_sense_p",
+  "side": "S",
+  "kind": "asig",
+  "signal": "av_v_sense_p",
+  "config": ""
+ },
+ {
+  "name": "v_sense_n",
+  "side": "S",
+  "kind": "asig",
+  "signal": "av_v_sense_n",
+  "config": ""
+ },
+ {
+  "name": "avdd",
+  "side": "S",
+  "kind": "avdd",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "i_sense_p",
+  "side": "S",
+  "kind": "asig",
+  "signal": "av_i_sense_p",
+  "config": ""
+ },
+ {
+  "name": "i_sense_n",
+  "side": "S",
+  "kind": "asig",
+  "signal": "av_i_sense_n",
+  "config": ""
+ },
+ {
+  "name": "in_sense_p",
+  "side": "S",
+  "kind": "asig",
+  "signal": "av_in_sense_p",
+  "config": ""
+ },
+ {
+  "name": "in_sense_n",
+  "side": "S",
+  "kind": "asig",
+  "signal": "av_in_sense_n",
+  "config": ""
+ },
+ {
+  "name": "brk_s1",
+  "side": "S",
+  "kind": "brk5",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "dvss_s",
+  "side": "S",
+  "kind": "dvss",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "rtc_clk",
+  "side": "S",
+  "kind": "in_s",
+  "signal": "rtc_clk",
+  "config": ""
+ },
+ {
+  "name": "clk",
+  "side": "S",
+  "kind": "in_c",
+  "signal": "clk",
+  "config": ""
+ },
+ {
+  "name": "mclk",
+  "side": "S",
+  "kind": "in_c",
+  "signal": "mclk",
+  "config": ""
+ },
+ {
+  "name": "rst_n",
+  "side": "S",
+  "kind": "in_s",
+  "signal": "rst_n",
+  "config": "PU"
+ },
+ {
+  "name": "dvdd_s",
+  "side": "S",
+  "kind": "dvdd",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "dvdd_w",
+  "side": "W",
+  "kind": "dvdd",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "uart_rxd",
+  "side": "W",
+  "kind": "in_s",
+  "signal": "uart_rxd",
+  "config": "PU"
+ },
+ {
+  "name": "uart_txd",
+  "side": "W",
+  "kind": "out",
+  "signal": "uart_txd",
+  "config": 1
+ },
+ {
+  "name": "spi_sck",
+  "side": "W",
+  "kind": "out",
+  "signal": "spi_sck",
+  "config": 1
+ },
+ {
+  "name": "spi_mosi",
+  "side": "W",
+  "kind": "out",
+  "signal": "spi_mosi",
+  "config": 1
+ },
+ {
+  "name": "spi_miso",
+  "side": "W",
+  "kind": "in_c",
+  "signal": "spi_miso",
+  "config": "PU"
+ },
+ {
+  "name": "spi_cs_n0",
+  "side": "W",
+  "kind": "out",
+  "signal": "spi_cs_n[0]",
+  "config": 1
+ },
+ {
+  "name": "spi_cs_n1",
+  "side": "W",
+  "kind": "out",
+  "signal": "spi_cs_n[1]",
+  "config": 1
+ },
+ {
+  "name": "spi_cs_n2",
+  "side": "W",
+  "kind": "out",
+  "signal": "spi_cs_n[2]",
+  "config": 1
+ },
+ {
+  "name": "spi_cs_n3",
+  "side": "W",
+  "kind": "out",
+  "signal": "spi_cs_n[3]",
+  "config": 1
+ },
+ {
+  "name": "dvss_w",
+  "side": "W",
+  "kind": "dvss",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "relay_zc",
+  "side": "W",
+  "kind": "in_s",
+  "signal": "relay_zc",
+  "config": ""
+ },
+ {
+  "name": "relay_fb",
+  "side": "W",
+  "kind": "in_s",
+  "signal": "relay_fb",
+  "config": "PU"
+ },
+ {
+  "name": "relay_coil_set",
+  "side": "W",
+  "kind": "out",
+  "signal": "relay_coil_set",
+  "config": 3
+ },
+ {
+  "name": "relay_coil_reset",
+  "side": "W",
+  "kind": "out",
+  "signal": "relay_coil_reset",
+  "config": 3
+ },
+ {
+  "name": "cpu_fault",
+  "side": "W",
+  "kind": "out",
+  "signal": "cpu_fault",
+  "config": 0
+ },
+ {
+  "name": "dvdd_n",
+  "side": "N",
+  "kind": "dvdd",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "lcd_seg0",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[0]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg1",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[1]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg2",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[2]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg3",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[3]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg4",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[4]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg5",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[5]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg6",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[6]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg7",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[7]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg8",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[8]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg9",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[9]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg10",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[10]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg11",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[11]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg12",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[12]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg13",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[13]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg14",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[14]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg15",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_seg[15]",
+  "config": 0
+ },
+ {
+  "name": "lcd_com0",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_com[0]",
+  "config": 0
+ },
+ {
+  "name": "lcd_com1",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_com[1]",
+  "config": 0
+ },
+ {
+  "name": "lcd_com2",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_com[2]",
+  "config": 0
+ },
+ {
+  "name": "lcd_com3",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_com[3]",
+  "config": 0
+ },
+ {
+  "name": "lcd_pol",
+  "side": "N",
+  "kind": "out",
+  "signal": "lcd_pol",
+  "config": 0
+ },
+ {
+  "name": "dvss_n",
+  "side": "N",
+  "kind": "dvss",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "dvdd_e",
+  "side": "E",
+  "kind": "dvdd",
+  "signal": null,
+  "config": ""
+ },
+ {
+  "name": "lcd_seg16",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[16]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg17",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[17]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg18",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[18]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg19",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[19]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg20",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[20]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg21",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[21]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg22",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[22]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg23",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[23]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg24",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[24]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg25",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[25]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg26",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[26]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg27",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[27]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg28",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[28]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg29",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[29]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg30",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[30]",
+  "config": 0
+ },
+ {
+  "name": "lcd_seg31",
+  "side": "E",
+  "kind": "out",
+  "signal": "lcd_seg[31]",
+  "config": 0
+ },
+ {
+  "name": "adc_phi1",
+  "side": "E",
+  "kind": "out",
+  "signal": "adc_phi1",
+  "config": 0
+ },
+ {
+  "name": "adc_phi2",
+  "side": "E",
+  "kind": "out",
+  "signal": "adc_phi2",
+  "config": 0
+ },
+ {
+  "name": "adc_comp_clk1n",
+  "side": "E",
+  "kind": "out",
+  "signal": "adc_comp_clk1n",
+  "config": 0
+ },
+ {
+  "name": "adc_comp_clk2",
+  "side": "E",
+  "kind": "out",
+  "signal": "adc_comp_clk2",
+  "config": 0
+ },
+ {
+  "name": "adc_latch_en",
+  "side": "E",
+  "kind": "out",
+  "signal": "adc_latch_en",
+  "config": 0
+ },
+ {
+  "name": "v_bit",
+  "side": "E",
+  "kind": "in_c",
+  "signal": "v_bit",
+  "config": ""
+ },
+ {
+  "name": "i_bit",
+  "side": "E",
+  "kind": "in_c",
+  "signal": "i_bit",
+  "config": ""
+ },
+ {
+  "name": "in_bit",
+  "side": "E",
+  "kind": "in_c",
+  "signal": "in_bit",
+  "config": ""
+ },
+ {
+  "name": "dvss_e",
+  "side": "E",
+  "kind": "dvss",
+  "signal": null,
+  "config": ""
+ }
+]

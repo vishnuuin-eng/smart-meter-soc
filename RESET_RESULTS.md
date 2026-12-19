@@ -85,3 +85,8 @@ pin-access congestion is still structural; repair iterations
 running (cap 12). Next levers if plateau: floorplan rebalance
 (macros split / logic centre), tap-cell distance, larger die
 (last resort), or accept repair-iteration convergence time.
+Repair iteration 1 reached 2,374 violations (-72% from iter0);
+a VM restart killed iteration 2 at 60% (2,172) and DRT was
+resumed from OpenROAD.DetailedRouting (replays from iter0).
+Pushed to GitHub vishnuuin-eng/smart-meter-soc commit 0f24003
+(before the no-push-until-morning cadence change arrived).

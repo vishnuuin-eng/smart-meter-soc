@@ -111,7 +111,7 @@ module spi (
     // ---- register read (combinational; DATA shows FIFO head) ----
     always @* begin
         case (bus_addr)
-            4'd0: bus_rdata = {19'd0, cs_assert, cs_sel, err_irq_en,
+            4'd0: bus_rdata = {21'd0, cs_assert, cs_sel, err_irq_en,
                                tx_irq_en, rx_irq_en, loopback, lsb_first,
                                cpha, cpol, ctrl_en};
             4'd1: bus_rdata = {24'd0, clk_div};

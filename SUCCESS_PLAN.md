@@ -559,7 +559,178 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        M2 short 3,796 still structural), repair iters running.
        RESET_RESULTS.md. Next: DRT convergence / floorplan
        rebalance, post-route STA/DRC/LVS, pad ring/ESD.
-5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), association/security/load-profile pending
+5ad. [x] DLMS load profile + DRT resume (2026-12-18): Profile
+       Generic class 7, 1.0.99.1.0.255, 30-min aligned capture of
+       clock/energy/Vrms/Irms/freq into a 64x16 B SRAM ring (1 KB,
+       32 h staging; flash flush pending), GET buffer (newest <=4
+       entries/frame)/capture_objects/capture_period/entries.
+       Host test 35 checks PASS; response-cap bug found+fixed.
+       clang rv32 proxy text 5,880 B / bss 1,464 B (gcc+iverilog
+       wiped by VM restart, gcc rebuild + RTL regression pending).
+       fw/PROFILE_RESULTS.md. 5ac DRT resume had died at iter0 10%
+       (VM restart); resumed again detached, replaying from iter0
+       (8,338 -> 2,374 -> ~2.1k trend). Next: DRT convergence,
+       selective access / flash profile storage, association.
+5ae. [x] Load-profile flash storage + DRT resume (2026-12-19):
+       power-fail-safe append-only circular log on CS0 NOR
+       @0x040000, 128x4 KB sectors, 170x24 B records/sector
+       (seq+entry+CRC16+commit byte programmed last; torn slots
+       burned/skipped), 21,760 entries ~453 days @30 min.
+       Partition: boot A/B below, event/billing above 0x0C0000.
+       JEDEC+capacity gate before format; ISR captures to SRAM
+       ring, main loop flushes (erase never in ISR). Host test
+       vs simulated NOR 19 checks PASS (torn write, CRC corrupt,
+       wrap wear, recovery); dlms_host_test PASS. clang -Oz
+       proxy text 7,396 B fits 8 KB imem (796 B spare; imem
+       growth +1.24 mm2 SRAM rejected on PPA). gcc/RTL
+       regression still pending (tools wiped). fw/
+       PROFILE_FLASH_RESULTS.md. 5ad DRT resume died iter0 30%;
+       resumed detached 00:29 IST replaying iter0. Next: DRT
+       convergence, selective access from flash, association/
+       security, NOR-model TB, post-route STA/DRC/LVS, EM/IR.
+5af. [x] DLMS selective access + firmware-size blocker
+       (2026-12-19): range_descriptor (clock restricting object,
+       from/to date-time, selected_values column subset) and
+       entry_descriptor (from/to entry + column span) on profile
+       buffer, scanned over flash log via new pf_iter cursor
+       (one pass) else SRAM ring; with-list walks variable-length
+       descriptors; entries_in_use/profile_entries report flash
+       totals. Host tests PASS (dlms + profile_flash, incl.
+       post-reboot flash scan with SRAM empty). BUT firmware
+       text now 9,359 B clang / 9,848 B gcc vs 8 KB imem
+       (5ae 7,396 B clang): overflow ~1.2-1.7 KB after slimming,
+       association/AES still to come. Options quantified in
+       fw/SELECTIVE_RESULTS.md: 16 KB imem (+1.243 mm2 macros,
+       die ~2.9x2.9, eases DRT), unified 12 KB fetch (~1.1 KB
+       headroom only), SPI XIP+cache, flash overlays. DECISION
+       NEEDED from Vishnuu before association/security.
+       soc_fw.hex not regenerated (does not link). 5ae DRT
+       resume died again iter0 20%; not resumed (cannot finish
+       in one run window). Next: imem decision, association/
+       security, DRT convergence, post-route STA/DRC/LVS.
+5ag. [x] Pad ring / ESD design (2026-12-19): gf180mcu_ocd_io
+       (fd_io has no analog supply/3.3V asig pads); pad control
+       semantics measured by ngspice on extracted subcircuits
+       (CS=1 Schmitt 425 mV hyst / CS=0 CMOS Vth 1.09 V; PDRV
+       1x/2x/3x/4x = 3.2/6.4/9.6/12.9 mA source; PU/PD ~12.5 uA).
+       pnr/pad_plan.py generates rtl/chip_pads.v (80 slots + 4
+       corners: 52 out, 11 in, 6 asig sense, 4+4 DVDD/DVSS,
+       AVDD/AVSS, brk5 analog/digital rail break; yosys
+       elaboration clean). KEY PPA FINDING: pads are 75x350 um,
+       ring 350 um deep -- the 2.6x2.6 mm die cannot take the
+       ring (E side 26 > 25 cap, core occupancy 84% with AFE).
+       2.9 mm die = 63% occ (8 KB imem), 3.1 mm = 53% (today's
+       2.4 mm core, +42% silicon), 16 KB imem pairs with 3.3 mm
+       (63%). Die-size + imem decision needed from Vishnuu,
+       superseding the 5af framing. pnr/PAD_RESULTS.md. Next:
+       that decision, pad-ring PnR, DRT convergence, post-route
+       STA/DRC/LVS, EM/IR+DFM, DLMS association/security.
+5ah. [x] DLMS security suite 0 crypto (2026-12-19): tableless
+       AES-128 enc/dec (ROM not data-readable) + AES-GCM-128
+       (bitwise GHASH, 12 B tag) + suite-0 wrapper (IV = system
+       title || invocation counter, AAD = SC || auth key;
+       SC 0x30 auth+enc, 0x10 HLS-GMAC; enc-only rejected) +
+       RFC 3394 key wrap. Host test 27 checks PASS vs FIPS-197 /
+       SP 800-38D / RFC 3394 vectors (openssl + Python oracle),
+       tamper cases rejected; dlms/profile host regressions
+       PASS. SIZE: clang rv32imc -Oz text 4,064 B -- software
+       security takes firmware 9,359 -> ~13.4 KB before AARQ/
+       AARE, so 16 KB imem fits tight, 8 KB impossible; HW AES
+       accelerator (~0.02-0.05 mm2 est. vs +1.243 mm2 SRAM)
+       flagged for a synthesis pricing step. Not yet linked
+       into main firmware. fw/CRYPTO_RESULTS.md. Next: die +
+       imem decision, AARQ/AARE + glo-GET, DRT convergence.
+5ai. [x] Hardware AES-128 accelerator (2026-12-19): byte-serial
+       enc+dec, 1 S-box + 1 inv-S-box, on-the-fly key schedule both
+       directions (reverse expansion in place, no 176 B round-key
+       store), 576/776 cycles per block, MMIO 0x4000_0600, irq
+       mip[24] (cpu irq_ext 8->9), KEY/DATA write-only, zeroize.
+       Verified: tb/aes_model.py + RTL via yosys CXXRTL vs FIPS-197
+       (3 vectors enc+dec, zeroize/busy/irq); tb/tb_aes128.v for
+       iverilog; host crypto/dlms/profile regressions PASS.
+       PPA GF180 as_sc_mcu7t3v3: aes128 3,600 cells / 0.0983 mm2
+       (first cut 0.1220, -19.5% after removing duplicate key/data
+       regs); chip_top logic 33,160 / 0.934 mm2 (5ac 0.835).
+       Firmware: dlms_crypto HW build (fw/aes_regs.h,
+       -DDLMS_CRYPTO_HW_AES) 2,662 B vs 4,064 B software -- saving
+       only 1,402 B, GHASH/GCM dominates; total ~12.0 KB before
+       AARQ/AARE, so HW AES does NOT save 8 KB imem, it buys 16 KB
+       headroom at 0.098 vs +1.243 mm2 SRAM (12.6x). fw/
+       AES_HW_RESULTS.md. Next: die + imem decision, AARQ/AARE +
+       glo-GET, DRT convergence, post-route STA/DRC/LVS, EM/IR.
+5aj. [x] DLMS association + glo-GET (2026-12-19): AARQ/AARE +
+       RLRQ/RLRE, mechanisms 0/1 (LLS)/5 (HLS-GMAC suite 0),
+       contexts LN + LN-with-ciphering, HLS ACTION
+       reply_to_hls_authentication (StoC 16 B via RNG callback,
+       f(CtoS) return), glo-GET 0xC8->0xCC in-place decipher
+       (no extra frame buffer), persistent invocation counters
+       via caller storage pointers (replay dropped, tag failure
+       does not consume IC), plain GET gated when assoc
+       configured (NULL = legacy public). dlms_assoc_test
+       28 checks PASS; dlms/crypto/profile regressions PASS.
+       SIZE: whole firmware clang -Oz -flto HW-AES text
+       14,667 B / bss 1,580 B -- association +~2.6 KB, fits
+       16 KB imem with ~1.7 KB headroom, 8 KB definitively
+       dead. main.c not wired (key provisioning / RNG source /
+       IC persistence are product decisions; no dummy keys).
+       fw/ASSOC_RESULTS.md. Next: die + imem decision,
+       pad-ring PnR, DRT convergence, post-route STA/DRC/LVS,
+       EM/IR+DFM, RNG + provisioning design.
+5ak. [x] Security store + main.c association wiring (2026-12-19):
+       fw/sec_store.c in flash 0x0C0000..0x0C4000 -- provisioning
+       record (titles/keys/DRBG seed/LLS, ping-pong + anti-rollback
+       erase of superseded record), invocation counters TX
+       reserve-ahead (+1024/boot, persisted before assoc enabled)
+       and RX persist-before-reply (response dropped on failure),
+       AES-CTR DRBG for StoC keyed by provisioned seed + persisted
+       boot_count (never repeats across reboots). main.c wired:
+       provisioned -> HLS/LLS per flags; flash present but
+       unprovisioned -> fail CLOSED (no mechanism, plain GET
+       gated); no flash (sim) -> legacy public. pack_sec_image.py
+       factory tool (JSON in, keys never on argv), cross-checked
+       vs C parser. sec_store_test 30 checks PASS (simulated NOR:
+       torn records, wrap, rekey reset, corrupt-newest fail
+       closed); assoc/host/crypto/profile regressions PASS.
+       SIZE: text 15,997 B / bss 1,944 B clang -Oz LTO HW-AES --
+       fits 16 KB imem with 387 B spare (first cut overflowed by
+       307 B; outlined byte helpers + shared pf_crc16 recovered
+       it). LIMITS: keys in external NOR readable with board
+       access (needs on-chip OTP/secure element decision); DRBG
+       is not a TRNG; 16 KB imem overlaps dmem 0x2000 so memory
+       map must move with the die decision. fw/SEC_STORE_RESULTS.md.
+       Next: die + imem decision, pad-ring PnR, DRT convergence,
+       post-route STA/DRC/LVS, EM/IR+DFM, TRNG design.
+5al. [x] TRNG (2026-12-19): 3 enable-gated ROs (13/17/19, XOR,
+       kept-module stages -- bare assigns collapse in yosys) +
+       rtl/trng.v MMIO 0x4000_0700 irq mip[25]: decimation /16,
+       RCT-32 + APT/transition windows [112,400]/512, 1024-sample
+       startup discard, von Neumann, 4-word FIFO, health regs;
+       fail = sticky + zeroize + RO stop. Boot DRBG reseed via
+       sec_rng_reseed, fallback to provisioned seed on health
+       failure. CXXRTL PASS (stuck @32, biased/alternating window
+       fails, recovery); host regressions PASS. PPA: trng 1,070
+       cells / 0.0312 mm2, RO 50 / 0.0005 mm2, logic ~0.966 mm2;
+       firmware 16,011 B text (373 B spare in 16 KB). Entropy
+       per sample = silicon characterisation, no 90B claim yet;
+       RO dont_touch/placement queued with pad-ring PnR.
+       fw/TRNG_RESULTS.md. Next: die + imem decision, pad-ring
+       PnR, DRT convergence, post-route STA/DRC/LVS, EM/IR+DFM.
+5am. [x] Verilator simulation regression (2026-12-19, user
+       directive 2026-12-18): tb/run_verilator.sh -- lint -Wall
+       chip_top (WIDTHTRUNC fatal, waivers justified) + --binary
+       --timing sim of all 33 benches: 24 PASS, 9 print-only/
+       plusarg legacy. Bugs caught: tb_trng could never pass
+       under a timing simulator (feed/rd duplicated every raw
+       sample -> von Neumann discarded all; check() cond 1-bit
+       truncated st&4 to 0) -- fixed background feeder + 32-bit
+       cond, PASS Verilator+Icarus, RTL was correct; tb_soc_top
+       `bit` SV-keyword arg renamed; CTRL padding slips rtc/spi/
+       uart, meter_post_serial explicit slice, dptr 6->5b,
+       dmem sim array 2048->1024. No functional RTL change:
+       logic ~0.966 mm2, firmware 16,011 B. tb/VERILATOR_RESULTS.md.
+       Next: die + imem decision, pad-ring PnR, DRT convergence,
+       post-route STA/DRC/LVS, EM/IR+DFM.
+5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), load profile done (5ad), association/security done (5ah-5aj), main.c wiring done (5ak)
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
        fixed) + SC integrator + bias generator + comparator +
        clocks + bandgap + 1st/2nd-order modulator tops done
