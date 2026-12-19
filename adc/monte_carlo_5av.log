@@ -1,0 +1,30 @@
+Monte Carlo M=1024 N=65536 tone 225Hz randomised ICs, mismatch+gain/offset spread throughout
+A as-built dither6 OTA100uV sig_h2
+  amp   201 mV lock  78.5% spec>=85   5.4% SNDR500 med  69.1 p5  59.8 min  57.9  SNDR2500 med  62.0
+  amp    99 mV lock  90.5% spec>=85   0.3% SNDR500 med  63.1 p5  53.6 min  51.7  SNDR2500 med  55.9
+B exact coeff IC0 kT/C only dither6 (5as-like)
+  amp   201 mV lock  49.6% spec>=85  50.3% SNDR500 med  87.1 p5  59.3 min  59.1  SNDR2500 med  79.3
+  amp    99 mV lock  49.1% spec>=85  44.7% SNDR500 med  82.4 p5  53.2 min  52.8  SNDR2500 med  74.8
+C exact coeff randIC kT/C only dither6
+  amp   201 mV lock  37.6% spec>=85  62.3% SNDR500 med  92.1 p5  59.4 min  59.2  SNDR2500 med  83.5
+  amp    99 mV lock  36.7% spec>=85  53.0% SNDR500 med  85.7 p5  53.2 min  52.8  SNDR2500 med  77.4
+D as-built but OTA noise 400uV
+  amp   201 mV lock  81.2% spec>=85   0.0% SNDR500 med  68.6 p5  59.8 min  57.6  SNDR2500 med  61.4
+  amp    99 mV lock  99.0% spec>=85   0.0% SNDR500 med  62.8 p5  53.7 min  51.0  SNDR2500 med  55.6
+E as-built but sig_h 10mV
+  amp   201 mV lock  77.6% spec>=85   5.9% SNDR500 med  69.3 p5  60.1 min  57.8  SNDR2500 med  62.1
+  amp    99 mV lock  89.9% spec>=85   0.2% SNDR500 med  63.0 p5  53.7 min  49.9  SNDR2500 med  55.9
+F dither12 (30fF)
+  amp   201 mV lock  78.3% spec>=85   5.5% SNDR500 med  69.3 p5  60.0 min  57.7  SNDR2500 med  62.1
+  amp    99 mV lock  90.6% spec>=85   0.7% SNDR500 med  62.8 p5  53.6 min  51.9  SNDR2500 med  55.7
+G dither24 (60fF)
+  amp   201 mV lock  79.7% spec>=85   5.4% SNDR500 med  69.0 p5  59.7 min  58.2  SNDR2500 med  61.8
+  amp    99 mV lock  90.3% spec>=85   0.2% SNDR500 med  62.6 p5  53.5 min  50.6  SNDR2500 med  55.5
+H dither48 (120fF)
+  amp   201 mV lock  77.8% spec>=85   5.2% SNDR500 med  69.2 p5  59.8 min  55.5  SNDR2500 med  61.9
+  amp    99 mV lock  89.2% spec>=85   0.1% SNDR500 med  63.1 p5  53.7 min  50.0  SNDR2500 med  55.8
+I dither96 (240fF)
+  amp   201 mV lock  79.3% spec>=85   4.3% SNDR500 med  68.9 p5  59.5 min  57.5  SNDR2500 med  61.2
+  amp    99 mV lock  90.8% spec>=85   0.0% SNDR500 med  62.6 p5  53.6 min  51.2  SNDR2500 med  54.9
+J hysteresis fixed 10mV
+  amp   201 mV lock  77.6% spec>=85   5.4% SNDR500 med  69.7 p5  60.1 min  58.3  SNDR2500 med  62.5

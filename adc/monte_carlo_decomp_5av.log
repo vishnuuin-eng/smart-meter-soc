@@ -1,0 +1,27 @@
+Monte Carlo M=512 N=65536 tone 225Hz randomised ICs, mismatch+gain/offset spread throughout
+A0 exact randIC dither6 kT/C
+  amp   201 mV lock  36.3% spec>=85  63.5% SNDR500 med  92.3 p5  59.4 min  59.2  SNDR2500 med  83.5
+A1 +cap mismatch only
+  amp   201 mV lock  37.3% spec>=85  62.7% SNDR500 med  92.3 p5  59.4 min  59.2  SNDR2500 med  83.4
+A2 +gain spread only
+  amp   201 mV lock  35.5% spec>=85  64.3% SNDR500 med  92.5 p5  59.4 min  59.1  SNDR2500 med  83.4
+A3 +offsets only (OTA2mV comp5mV)
+  amp   201 mV lock  81.6% spec>=85   5.1% SNDR500 med  68.6 p5  59.4 min  57.7  SNDR2500 med  61.4
+A4 +hysteresis sig2 only
+  amp   201 mV lock  34.2% spec>=85  65.8% SNDR500 med  92.5 p5  59.4 min  59.0  SNDR2500 med  83.7
+A5 +OTA noise100uV only
+  amp   201 mV lock  38.9% spec>=85  53.5% SNDR500 med  85.8 p5  59.3 min  59.0  SNDR2500 med  78.5
+A6 all nonideal (=A)
+  amp   201 mV lock  79.3% spec>=85   6.1% SNDR500 med  69.3 p5  60.3 min  57.9  SNDR2500 med  62.1
+Q1 all + quantiser dither 10mV white
+  amp   201 mV lock  77.1% spec>=85   6.4% SNDR500 med  69.2 p5  59.5 min  55.6  SNDR2500 med  62.0
+Q2 all + quantiser dither 25mV
+  amp   201 mV lock  82.8% spec>=85   3.7% SNDR500 med  67.7 p5  59.0 min  55.1  SNDR2500 med  60.6
+Q3 all + quantiser dither 50mV
+  amp   201 mV lock  83.6% spec>=85   4.7% SNDR500 med  65.5 p5  57.0 min  54.1  SNDR2500 med  58.4
+Q4 all + quantiser dither 100mV
+  amp   201 mV lock  85.2% spec>=85   5.3% SNDR500 med  64.3 p5  55.0 min  50.7  SNDR2500 med  57.0
+Q5 exact + quantiser dither 25mV
+  amp   201 mV lock  44.3% spec>=85  55.7% SNDR500 med  90.5 p5  59.3 min  59.1  SNDR2500 med  81.0
+Q6 exact + quantiser dither 50mV
+  amp   201 mV lock  47.7% spec>=85  52.3% SNDR500 med  89.5 p5  59.3 min  53.4  SNDR2500 med  78.3

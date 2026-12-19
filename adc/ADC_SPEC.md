@@ -22,12 +22,15 @@ Reference flow (GitHub, checked 2026-12-17):
   Int1 sampling caps Cs1=Cd1=2 pF (Cf1=4 pF) for kT/C, plus
   HP-shaped PRBS dither (15 fF cap pair, peak +/-6 mV
   input-referred, rtl/adc_dither.v) for idle-tone breaking.
-  NOTE (5as behavioural): pattern-locking is bimodal and the
-  dither does not reliably eliminate it in the behavioural
-  model (lock fraction ~40% at 201 mV); SNDR >=85 dB/500 Hz
-  is met in the good state (~93 dB) but NOT guaranteed until
-  Monte Carlo with OTA noise/comparator hysteresis or a loop
-  change retires the tone risk. See adc/DITHER_RESULTS.md.
+  NOTE (5av Monte Carlo, supersedes 5as note): with realistic
+  OTA input offset (sigma 2 mV, even down to 20 uV CDS-class)
+  SNDR500 >= 85 dB is met in only ~5% of trials at 201 mV
+  (median 69 dB); no dither/hysteresis/quantiser-dither lever
+  recovers it in the behavioural model. Energy accuracy after
+  the metrology HPF is however identical with/without offset
+  (P err sd 0.0003%). Re-spec to energy-accuracy criteria
+  recommended, decision pending. See adc/MONTE_CARLO_RESULTS.md
+  and adc/DITHER_RESULTS.md.
 - Behavioural model: sd_model.py, error <0.07% amp 0.01-0.8 (verified)
 - Decimator: rtl/cic_decimator.v sinc3, 1,092 cells (verified synth)
 

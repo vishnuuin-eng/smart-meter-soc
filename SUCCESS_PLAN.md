@@ -902,3 +902,23 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        Next: DRT convergence, Monte Carlo, analog layout+
        LVS/PEX, post-route STA ss/ff + DRC/LVS, EM/IR+DFM,
        SPI overlay + SET/block/event.
+5av. [x] Monte Carlo tone-risk retirement (2026-12-19):
+       adc/run_monte_carlo.c M=512-1024/config, cap mismatch +
+       gain/offset/hysteresis/OTA-noise draws, randomised ICs.
+       As-built SNDR500>=85dB in only ~5% of trials @201mV
+       (lock 79%, median 69.1dB; 99mV lock 90%). Decomposition:
+       OTA input offset alone (sigma 2mV) reproduces collapse
+       (lock 79%); mismatch/gain/hysteresis/comp offset benign;
+       exact-zero-offset good state is measure-zero. Levers all
+       fail: dither to 96mV, hysteresis, quantiser dither,
+       CDS-class offset to 20uV. BUT energy accuracy unaffected:
+       run_mc_energy.c P err with HPF identical offset vs none
+       (-0.3436% gain-cal mean, sd 0.0003%). SNDR500 spec not
+       met / not PPA-fixable in behavioural model; re-spec to
+       energy-accuracy criteria recommended, decision needed.
+       adc/MONTE_CARLO_RESULTS.md. PPA unchanged (die 3.3x3.3,
+       logic ~1.03, SRAM 3.109, AFE 4.77mW tt). DRT: 5au resume
+       died iter1 60% 6,905; relaunched run_5av_drt.log iter0
+       80% 5,668 at report. Next: DRT convergence, analog
+       layout+LVS/PEX, post-route STA/DRC/LVS, EM/IR+DFM,
+       SPI overlay + SET/block/event, SNDR re-spec decision.

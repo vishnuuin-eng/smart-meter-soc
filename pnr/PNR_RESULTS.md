@@ -549,3 +549,15 @@ Convergence to 0 still unproven; SRAM macro PDN still
 unproven. rtl/droop_comp.v (5au, +0.060 mm2 logic) is in
 pnr/make_config.py but NOT in this DRT netlist -- include at
 the next PnR rerun once the iter1/iter2 trend is known.
+
+## Update 2026-12-19 (milestone 5av): DRT died iter1 60%, relaunched
+
+The 5au resume (run_5au_drt2.log) died in iteration 1 at 60%
+with 6,905 violations (iter0 final 10,357; iter1 8,820 @30% ->
+6,905 @60% -- improving but slow; VM restart pattern). Relaunched
+detached from RUN_2026-12-19_10-58-05 (--from
+OpenROAD.DetailedRouting, pnr/resume_5av.sh, pnr/run_5av_drt.log);
+at report iteration 0, 80%, 5,668 violations, alive. Convergence
+to 0 and SRAM macro PDN still unproven. droop_comp (5au) still
+not in this netlist. Main 5av work was ADC Monte Carlo
+(adc/MONTE_CARLO_RESULTS.md).
