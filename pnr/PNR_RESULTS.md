@@ -402,3 +402,51 @@ SRAM 3.109 mm2, AFE keepout 0.33 mm2 reserved, AFE power
 at density 42%, SRAM macro PDN unproven (PSM), post-route STA
 ss/ff + DRC/LVS, EM/IR+DFM, analog 3ch sim/SNDR/Monte Carlo/
 layout+LVS/PEX, SPI overlay + SET/block/event, spec verification.
+
+## 5ap DRT blocker (2026-12-19)
+
+5ao DRT died at pin access (run ended). Resuming
+RUN_2026-12-19_06-06-18 --from OpenROAD.DetailedRouting AND
+--from OpenROAD.RepairAntennas both hard-fail [ERROR DRT-0218]
+"Guide is not connected to design" on 5 nets:
+u_core.u_soc.u_meter.u_met.i2_acc[46], .v2_acc[38],
+u_core.u_soc.u_cpu.regs[7][13], _26524_, _15632_. Not a resume
+artifact -- GRT guides themselves are disconnected for these
+nets (GRT_ALLOW_CONGESTION / zero-capacity edge tiles / keepout
+suspects). Next PnR step: inspect guides for these 5 nets,
+rerun GRT with adjustments if needed; do not resume DRT again
+unchanged. AFE power corrected to 4.77mW tt measured (5ap).
+
+## Update 2026-12-19 (milestone 5aq): DRT-0218 diagnosed + fixed
+
+Root cause measured from RUN_2026-12-19_06-06-18 guides/DEF: the
+5 DRT-0218 "guide not connected" nets (i2_acc[46], v2_acc[38],
+regs[7][13], _26524_, _15632_) each had EVERY pin within ~20 um
+of a core edge (south row y~353, west column x~351, east
+x~2936). Their guides were internally connected but extended
+into the pad ring (e.g. _26524_ guide y 311-403, _15632_
+x 311-370): GRT tiles straddling the pad-ring boundary have
+zero capacity (pad OBS, the 5an congestion diagnosis), so with
+GRT_ALLOW_CONGESTION guides there disconnect from DRT pin
+access. Not a resume artifact, not the AFE keepout itself
+(only _26524_ touches it), not macro channels.
+
+Fix: CORE_AREA inset a further 30 um, [350,350]-[2950,2950] ->
+[380,380]-[2920,2920] (pnr/make_config.py), so no placement
+sits in a boundary tile. Cost: core 2.60 -> 2.54 mm square
+(-4.6% area); placement density auto-raised to 47% minimum
+feasible (was 42%).
+
+Rerun RUN_2026-12-19_07-40-00 (LibreLane Chip, local):
+- GRT congestion ZERO on all layers (was 17,533) -- the edge
+  tiles were the entire congestion problem, confirming 5an.
+- Wirelength 5.529M um (was 6.150M, -10%); M2 usage 29.3%,
+  M3 23.2%, M4/M5 ~10.5%.
+- DRT-0218 gone: detailed routing passed pin access + guide
+  post-processing and entered optimisation iteration 0
+  (pnr/run_5aq.log, still running at report time; convergence
+  to 0 violations not yet proven, density 47% is the risk).
+PPA: die 3.3x3.3 mm unchanged, logic ~0.966 mm2, SRAM
+3.109 mm2, AFE keepout 0.33 mm2, AFE 4.77 mW tt (5ap).
+Next: DRT convergence check, post-route STA ss/ff + DRC/LVS,
+EM/IR+DFM, analog SNDR/Monte Carlo, SPI overlay.
