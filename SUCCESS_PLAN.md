@@ -820,3 +820,25 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        another DRT resume. Next: SNDR/ENOB FFT vs 85dB, Monte
        Carlo, DRT guide diagnosis, post-route STA/DRC/LVS,
        EM/IR+DFM, SPI overlay + SET/block/event.
+5aq. [x] DRT-0218 diagnosed + fixed (2026-12-19): 5 disconnected-
+       guide nets all had pins within ~20um of a core edge; guides
+       extended into zero-capacity pad-ring boundary tiles.
+       CORE_AREA inset to [380,380]-[2920,2920] (core 2.54mm sq,
+       density 47%). Rerun RUN_2026-12-19_07-40-00: GRT congestion
+       ZERO (was 17,533), wirelength 5.529M um (-10%), DRT entered
+       iteration 0. Pushed 21c2b2a. pnr/PNR_RESULTS.md 5aq.
+5ar. [x] SNDR/ENOB FFT + DRT resume (2026-12-19): DRT had died
+       again after iter0 10% (VM restart); resumed detached from
+       RUN_2026-12-19_07-40-00 step 44, iter0 30% = 6,134
+       violations at report, alive. SNDR behavioural FFT
+       (adc/run_sndr.py, adc/SNDR_RESULTS.md): spec 85dB/16-bit
+       in 3.2kHz FAILS -- ideal good-state ceiling 84.2-84.9dB
+       (ENOB 13.7-13.8) at 201-317mV, and idle-tone locking makes
+       results bimodal (tone state 48-63dB, large seed fraction).
+       kT/C 0.5pF caps good state at med 79.3dB @201mV; Cs/Cd=2pF
+       -> 82.8dB. Metrology band 500Hz: med 88.1dB @201mV.
+       Fixes ranked in SNDR_RESULTS.md; decision needed: 2pF caps
+       + re-spec, or 3rd order/OSR256 if 85dB@3.2kHz mandatory.
+       AFE power unchanged 4.77mW tt. Next: DRT convergence,
+       Monte Carlo + tone-risk retirement, analog layout+LVS/PEX,
+       post-route STA ss/ff + DRC/LVS, EM/IR+DFM, SPI overlay.

@@ -450,3 +450,17 @@ PPA: die 3.3x3.3 mm unchanged, logic ~0.966 mm2, SRAM
 3.109 mm2, AFE keepout 0.33 mm2, AFE 4.77 mW tt (5ap).
 Next: DRT convergence check, post-route STA ss/ff + DRC/LVS,
 EM/IR+DFM, analog SNDR/Monte Carlo, SPI overlay.
+
+## Update 2026-12-19 (milestone 5ar): DRT died again, resumed
+
+The 5aq run (RUN_2026-12-19_07-40-00) detailed routing died after
+iteration 0, 10%, 0 violations (log stale, no process -- VM restart
+pattern again). Resumed detached 2026-12-19 13:47 IST from the same
+run state (--last-run --from OpenROAD.DetailedRouting
+--to OpenROAD.DetailedRouting, pnr/resume_5ar.sh,
+pnr/run_5ar_drt.log; step 44 in the run dir). At report time:
+iteration 0, 30%, 6,134 violations, process alive (density 47%
+risk materialising; compare 5ac density-35 iter0 8,338 -> iter1
+2,374 -- iteration trend, not iter0 count, decides convergence).
+Next run: DRT convergence check first; if plateau >~1k, levers are
+floorplan rebalance / macro split before any die growth (PPA).
