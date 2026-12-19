@@ -6,13 +6,16 @@ floorplan (Vishnuu 2026-12-19): die 3.3x3.3 mm, pad ring
 (preserved as pnr/config_2p6_core.yaml).
 
 Floorplan: pad ring 350 um deep/side -> core [350,350]-[2950,2950]
-(2.6x2.6 mm). 20 macros (301.3x515.81 um) in 5 cols x 4 rows at
-x=380+430c, y=380+600r: cols 0-3 = imem byte lanes (rows = banks
-b0..b3), col 4 = dmem lanes. Macro block ends x=2401, y=2696,
-leaving a 549 um east logic strip + 254 um north strip + 129/84 um
-channels (widened after GRT congestion at 350x570 pitch, 5an). Logic ~0.966 mm2 (5al) + SRAM 3.109 mm2 + AFE est
-0.33 mm2 = 65% core occupancy; east/north strips alone are
-2.26+0.89=3.15 mm2 before channels.
+(2.6x2.6 mm). 5ao analog closure: south-side AFE keepout
+[380,380]-[2030,580] (pads reach x/y=376, so keepout starts 380) = 1650x200 um = 0.33 mm2 (FP_OBSTRUCTIONS,
+hard: no placement sites; Metal2/3 routing obstruction) under the
+south analog sense pads (avdd/avss, v/i/in sense, brk). Macros
+shifted north to clear it: 20 macros (301.3x515.81 um) in 5 cols x
+4 rows at x=380+430c, y=580+560r (129/44 um channels; 5an showed
+GRT congestion invariant to channel width -- zero-capacity edge
+tiles, interior clean). Macro block ends x=2401, y=2776, leaving
+549 um east + 174 um north logic strips. Logic ~0.966 mm2 (5al)
++ SRAM 3.109 mm2 + AFE 0.33 mm2 keepout = 65% core occupancy.
 
 DRT settings carry the 5ab/5ac diagnosis bundle (density 35,
 repair margins 0, fanout 20, CTS NDR root_only, GRT layer
@@ -35,10 +38,10 @@ macros = []
 for lane in range(4):
     for bank in range(4):
         macros.append((f"u_core.u_soc.u_imem.g_lane[{lane}].u_b{bank}",
-                       380 + 430 * lane, 380 + 600 * bank))
+                       380 + 430 * lane, 580 + 560 * bank))
 for lane in range(4):
     macros.append((f"u_core.u_soc.u_dmem.g_lane[{lane}].u_lane",
-                   380 + 430 * 4, 380 + 600 * lane))
+                   380 + 430 * 4, 580 + 560 * lane))
 assert len(macros) == 20
 
 L = []
@@ -79,6 +82,10 @@ A("# Die 3.3x3.3 mm; core inset by the 350 um pad ring.")
 A("FP_SIZING: absolute")
 A("DIE_AREA: [0, 0, 3300, 3300]")
 A("CORE_AREA: [350, 350, 2950, 2950]")
+A("# 5ao: south AFE keepout 1650x200 um = 0.33 mm2 (analog closure,")
+A("# user-approved 2026-12-19). Hard obstruction: no placement sites.")
+A("FP_OBSTRUCTIONS:")
+A("  - [380, 380, 2030, 580]")
 A("# 5ab/5ac DRT bundle (see config_2p6_core.yaml for diagnosis).")
 A("PL_TARGET_DENSITY_PCT: 35")
 A("DESIGN_REPAIR_MAX_SLEW_PCT: 0")
@@ -126,6 +133,10 @@ A("ROUTING_OBSTRUCTIONS:")
 for inst, x, y in macros:
     for layer in ("Metal2", "Metal3"):
         A(f'  - ["{layer}", {x}, {y + 3}, {x + 301.3}, {y + 515.81}]')
+A("# 5ao: keep digital Metal2/3 out of the AFE keepout (Metal4/5")
+A("# left for PDN/top-level crossing; analog routing lands later).")
+for layer in ("Metal2", "Metal3"):
+    A(f'  - ["{layer}", 380, 380, 2030, 580]')
 
 out = os.path.join(HERE, "config.yaml")
 open(out, "w").write("\n".join(L) + "\n")

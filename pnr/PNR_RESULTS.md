@@ -353,3 +353,52 @@ decisive check on whether edge congestion is real.
 Next: DRT convergence on the 3.3 mm floorplan once GRT passes,
 post-route STA ss/ff + DRC/LVS, EM/IR+DFM, SPI overlay +
 SET/block/event firmware, spec verification.
+
+## Update 2026-12-19 (milestone 5ao): south AFE keepout in pad-ring PnR
+
+Analog closure inserted 2026-12-19 (user approved): reserve the
+~0.33 mm2 south-side analog keepout NOW so digital placement does
+not need rework when AFE layout lands. AFE power reporting
+corrected: 3 channels + shared bandgap = ~4.0-4.3 mW tt (1.71 mW
+was one channel incl. bandgap).
+
+Implemented in pnr/make_config.py (config.yaml regenerated):
+- FP_OBSTRUCTIONS [380,380]-[2030,580] = 1650x200 um = 0.33 mm2
+  hard keepout (no placement sites) under the south analog sense
+  pads; Metal2/Metal3 ROUTING_OBSTRUCTIONS over the same box
+  (Metal4/5 left for PDN/top crossing). Two measured placement
+  traps: pads reach x/y=376 (350 um pad at offset 26), so a
+  keepout starting at the 350 core edge fails PadRing PAD-0001
+  on both south (u_pad_avss) and west (u_pad_dvdd_w) -- start 380.
+- SRAM macros shifted north to clear it: y=580+560r (was
+  380+600r; 129/44 um channels), block ends y=2776, north logic
+  strip 174 um, east strip 549 um unchanged.
+
+Run RUN_2026-12-19_06-06-18 (LibreLane Chip, local; VM restart
+killed it at mid-PnR STA step 30, resumed --last-run from
+OpenROAD.STAMidPNR to GlobalRouting, no replay):
+- Pad ring placed, keepout honoured: 0 of 42,494 placed
+  component origins inside the keepout box (DEF check).
+- Placement density: target 35% auto-raised to 42% -- minimum
+  feasible density is now 0.42 (cell area 1.191 mm2 / free area
+  2.847 mm2) because keepout + 20 macros shrink free area.
+  This is a DRT risk vs the 5ac density-35 lesson; watch iter0.
+- Post-CTS STA tt: setup slack +53.69 ns, hold +0.29 ns @100 ns.
+  Power 107.7 mW default-activity placeholder (5an 86.4 mW;
+  macro-dominated, not activity-based -- do not quote as PPA).
+- GRT completed with GRT_ALLOW_CONGESTION: wirelength 6.150M um
+  (5an 6.05M), usage 19.46%, total congestion 17,533
+  (M2 6,950 / M3 7,905 / M4 1,606 / M5 1,072; 5an ~15.2k).
+  Edge zero-capacity tiles remain the diagnosed cause (5an);
+  keepout + density 42% added ~15% congestion.
+- Detailed routing launched detached from this run
+  (--last-run --from OpenROAD.RepairAntennas --to
+  OpenROAD.DetailedRouting, pnr/run_5ao_drt.log). The 5an DRT
+  launch had died in CheckAntennas (VM restart) before routing.
+
+PPA summary: die 3.3x3.3 mm, core 2.6x2.6 mm, logic ~0.966 mm2,
+SRAM 3.109 mm2, AFE keepout 0.33 mm2 reserved, AFE power
+~4.0-4.3 mW tt (3ch), setup +53.7 ns tt. Open: DRT convergence
+at density 42%, SRAM macro PDN unproven (PSM), post-route STA
+ss/ff + DRC/LVS, EM/IR+DFM, analog 3ch sim/SNDR/Monte Carlo/
+layout+LVS/PEX, SPI overlay + SET/block/event, spec verification.

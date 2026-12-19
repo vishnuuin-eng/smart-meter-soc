@@ -789,3 +789,18 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
   after DRT convergence. Order: DRT convergence -> post-route
   STA/DRC/LVS -> EM/IR + DFM; Verilator sim can run in parallel
   with PnR (CPU permitting).
+5ao. [x] South AFE keepout in 3.3 mm pad-ring PnR (2026-12-19,
+       analog closure inserted, user approved): FP_OBSTRUCTIONS
+       [380,380]-[2030,580] = 0.33 mm2 hard keepout under south
+       analog pads + Metal2/3 routing obstruction; macros shifted
+       y=580+560r; pad-reach trap measured (pads to x/y=376, PAD-0001
+       if keepout starts at 350). Run RUN_2026-12-19_06-06-18:
+       keepout verified empty (0/42,494 origins inside), density
+       auto-raised 35->42% (min feasible, DRT risk), post-CTS STA
+       tt +53.69/+0.29 ns, power 107.7 mW default-activity
+       placeholder, GRT wirelength 6.150M um usage 19.46%
+       congestion 17,533 (5an ~15.2k). DRT launched detached
+       (run_5ao_drt.log; 5an DRT had died pre-routing). AFE power
+       reporting = 3ch ~4.0-4.3 mW tt. pnr/PNR_RESULTS.md 5ao.
+       Next: DRT convergence, analog 3ch sim + ss/ff, SNDR/ENOB,
+       Monte Carlo, post-route STA/DRC/LVS, EM/IR+DFM, SPI overlay.
