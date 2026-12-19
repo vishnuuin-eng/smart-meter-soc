@@ -73,10 +73,10 @@ XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
 XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
 Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_fc_v3
 * ---- branch 1: Mp1 mirror + Q1 x1 (e=nt1) ----
-Xmp1 nt1 pg vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmp1 nt1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
 Xq1 vss vss nt1 pnp_10p00x10p00
 * ---- branch 2: Mp2 mirror + R1 + Q2 x8 parallel (e=e2) ----
-Xmp2 nt2 pg vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmp2 nt2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
 XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
 Xq2a vss vss e2 pnp_10p00x10p00
 Xq2b vss vss e2 pnp_10p00x10p00
@@ -87,17 +87,17 @@ Xq2f vss vss e2 pnp_10p00x10p00
 Xq2g vss vss e2 pnp_10p00x10p00
 Xq2h vss vss e2 pnp_10p00x10p00
 * ---- branch 3: Mp3 mirror + R2 + Q3 x1; Vref at top of R2 ----
-Xmp3 vref pg vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmp3 vref pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
 XR2 vref e3 vdd ppolyf_u r_length=1072u r_width=4u
 Xq3 vss vss e3 pnp_10p00x10p00
 * ---- PMOS current sources (into NMOS diode loads) ----
-Xmp6 nn pg vdd vdd pfet_03v3 w=10u l=2u m=1
-Xmp7 ibn pg vdd vdd pfet_03v3 w=10u l=2u m=2
-Xmp8 icn2 pg vdd vdd pfet_03v3 w=10u l=2u m=3
+Xmp6 nn pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmp7 ibn pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmp8 icn2 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
 * ---- NMOS current sinks (out of PMOS diode loads) ----
-Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1
-Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2
-Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=2u m=4
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=2u m=4 par=4
 * ---- startup seed (2M: 2000 sq @1k ohm/sq ppolyf_u_1k) ----
 XRseed vdd nt1 vss ppolyf_u_1k r_length=8000u r_width=4u
 .ends bandgap

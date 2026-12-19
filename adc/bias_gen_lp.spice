@@ -23,11 +23,11 @@
 
 .subckt bias_gen_lp vdd vss pb_tail pb_fold nb_cascn
 * PMOS reference diode: drain=gate=pb_tail, source=vdd.
-Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
 * NMOS reference diode: drain=gate=pb_fold, source=vss.
-Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1 par=1
 * NMOS cascode replica at ~3uA (see header).
 Rnb nb_cascn vdd 444k
-Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4
-Xmbnref nx pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4 par=4
+Xmbnref nx pb_fold vss vss nfet_03v3 w=10u l=2u m=1 par=1
 .ends bias_gen_lp

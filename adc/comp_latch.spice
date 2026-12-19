@@ -38,29 +38,34 @@
 * a hold latch in the modulator top keeps the bit through phi1.
 * Input CM: PMOS pair at Vcm=1.65V; TB also checks 1.2V / 2.1V.
 
+* 5aw: par=m on every device. GF180 mismatch subckt computes Pelgrom
+* area from ONE finger (par defaults 1, m ignored); par=m makes it the
+* total finger area. Electrically inert (feeds only p_sqrtarea);
+* nominal sims unchanged, mismatch MC now layout-intended. See
+* TRANSISTOR_MC_RESULTS.md.
 .subckt comp_latch inp inn outp outb clk1n clk2 pb_t1 pb_t2 vdd vss
 * ---- stage 1: preamp (PMOS tail, enable = clk1n active low) ----
-XmT1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u m=1
-XmS1 nsw1 clk1n vdd vdd pfet_03v3 w=10u l=1u m=2
+XmT1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u m=1 par=1
+XmS1 nsw1 clk1n vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
 * PMOS input pair: inp side drain=va, inn side drain=vb, common src nt1
-XmInP va inp nt1 vdd pfet_03v3 w=10u l=2u m=4
-XmInN vb inn nt1 vdd pfet_03v3 w=10u l=2u m=4
+XmInP va inp nt1 vdd pfet_03v3 w=10u l=2u m=4 par=4
+XmInN vb inn nt1 vdd pfet_03v3 w=10u l=2u m=4 par=4
 * NMOS diode-connected loads (gate=drain=node, source=vss)
-XmLP va va vss vss nfet_03v3 w=10u l=4u m=1
-XmLN vb vb vss vss nfet_03v3 w=10u l=4u m=1
+XmLP va va vss vss nfet_03v3 w=10u l=4u m=1 par=1
+XmLN vb vb vss vss nfet_03v3 w=10u l=4u m=1 par=1
 * ---- stage 2: latch ----
 * tail2: bias device + clk2 switch, common source nt2
-XmT2 nt2 pb_t2 nsw2 nsw2 nfet_03v3 w=10u l=2u m=1
-XmS2 nsw2 clk2 vss vss nfet_03v3 w=10u l=1u m=2
+XmT2 nt2 pb_t2 nsw2 nsw2 nfet_03v3 w=10u l=2u m=1 par=1
+XmS2 nsw2 clk2 vss vss nfet_03v3 w=10u l=1u m=2 par=2
 * NMOS pair driven by stage-1 outputs: MnB gate=va (drain=outp),
 * MnA gate=vb (drain=outb)
-XmNB outp va nt2 nt2 nfet_03v3 w=10u l=1u m=4
-XmNA outb vb nt2 nt2 nfet_03v3 w=10u l=1u m=4
+XmNB outp va nt2 nt2 nfet_03v3 w=10u l=1u m=4 par=4
+XmNA outb vb nt2 nt2 nfet_03v3 w=10u l=1u m=4 par=4
 * cross-coupled PMOS pair: MpA gate=outp (drain=outb),
 * MpB gate=outb (drain=outp)
-XmPA outb outp vdd vdd pfet_03v3 w=10u l=1u m=3
-XmPB outp outb vdd vdd pfet_03v3 w=10u l=1u m=3
+XmPA outb outp vdd vdd pfet_03v3 w=10u l=1u m=3 par=3
+XmPB outp outb vdd vdd pfet_03v3 w=10u l=1u m=3 par=3
 * precharge outputs to vdd while clk2=0 (PMOS gate=clk2)
-XmPreP outp clk2 vdd vdd pfet_03v3 w=10u l=1u m=2
-XmPreN outb clk2 vdd vdd pfet_03v3 w=10u l=1u m=2
+XmPreP outp clk2 vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+XmPreN outb clk2 vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
 .ends comp_latch

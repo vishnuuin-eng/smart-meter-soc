@@ -561,3 +561,13 @@ at report iteration 0, 80%, 5,668 violations, alive. Convergence
 to 0 and SRAM macro PDN still unproven. droop_comp (5au) still
 not in this netlist. Main 5av work was ADC Monte Carlo
 (adc/MONTE_CARLO_RESULTS.md).
+
+## Update 2026-12-19 (milestone 5aw): DRT died iter0 90%, relaunched
+
+The 5av resume (run_5av_drt.log) died in iteration 0 at 90% with
+5,668 violations (VM restart pattern, log stale). Relaunched
+detached from RUN_2026-12-19_10-58-05 (--from
+OpenROAD.DetailedRouting, pnr/resume_5aw.sh, pnr/run_5aw_drt.log),
+openroad verified alive at relaunch. Convergence to 0 and SRAM
+macro PDN still unproven. Main 5aw work was hierarchical
+transistor-level Monte Carlo (adc/TRANSISTOR_MC_RESULTS.md).

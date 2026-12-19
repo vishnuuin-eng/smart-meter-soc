@@ -1,0 +1,110 @@
+== OTA follower offset (Vcm=1.65, Ibias=12u) ==
+nominal mismatch-off naive: offset -0.0040 mV Idd 156.2 uA
+nominal mismatch-off corrected: offset -0.0040 mV Idd 156.2 uA
+OTA tt corrected: offset N=400 mean=-0.014 sigma=1.232 min=-3.252 p5=-1.942 med=-0.069 p95=+2.037 max=+5.127 mV
+OTA tt corrected: Idd N=400 mean=+156.048 sigma=1.523 min=+151.154 p5=+153.664 med=+156.073 p95=+158.577 max=+160.948 uA
+OTA tt naive: offset N=200 mean=-0.416 sigma=3.086 min=-9.311 p5=-6.150 med=-0.154 p95=+4.407 max=+7.545 mV
+OTA tt naive: Idd N=200 mean=+156.041 sigma=1.793 min=+150.842 p5=+153.393 med=+156.067 p95=+158.897 max=+160.919 uA
+OTA ss corrected: offset N=200 mean=-0.086 sigma=1.290 min=-3.524 p5=-2.278 med=-0.145 p95=+1.906 max=+2.914 mV
+OTA ss corrected: Idd N=200 mean=+155.183 sigma=1.444 min=+151.362 p5=+152.653 med=+155.252 p95=+157.365 max=+158.295 uA
+OTA ff corrected: offset N=200 mean=-0.015 sigma=1.214 min=-3.091 p5=-1.868 med=-0.073 p95=+1.977 max=+3.896 mV
+OTA ff corrected: Idd N=200 mean=+157.088 sigma=1.566 min=+152.216 p5=+154.528 med=+157.252 p95=+159.479 max=+161.817 uA
+== comparator offset (tt, corrected, Vcm=1.65) ==
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/run_transistor_mc.py", line 430, in <module>
+    {"ota": stage_ota, "comp": stage_comp, "int": stage_int,
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/run_transistor_mc.py", line 221, in stage_comp
+    pts.append((vid, r[0], r[1]))
+                     ~^^^
+TypeError: 'NoneType' object is not subscriptable
+== comparator offset (tt, corrected, Vcm=1.65) ==
+nominal Vid=-10mV va-vb=+12.86mV outp_high=0
+nominal Vid=-5mV va-vb=+6.43mV outp_high=0
+nominal Vid=+0mV va-vb=+0.00mV outp_high=0
+nominal Vid=+5mV va-vb=-6.43mV outp_high=1
+nominal Vid=+10mV va-vb=-12.86mV outp_high=1
+stage-1 gain va-vb/Vid = -1.29
+comp stage-1 input-referred offset: N=200 mean=-0.153 sigma=1.167 min=-3.387 p5=-2.196 med=-0.042 p95=+1.597 max=+3.594 mV
+probit Vid=-10mV P(outp high)=0.000 N=80
+probit Vid=-5mV P(outp high)=0.000 N=80
+probit Vid=+0mV P(outp high)=0.600 N=80
+probit Vid=+5mV P(outp high)=1.000 N=80
+probit Vid=+10mV P(outp high)=1.000 N=80
+== SC integrator Int1 (Cs=2p Cf=4p, tt corrected) ==
+Vin=Vcm offset step/cycle: N=60 mean=+0.022 sigma=0.553 min=-1.177 p5=-0.905 med=+0.020 p95=+0.949 max=+1.316 mV
+Vin=Vcm+200mV step/cycle (ideal +100mV): N=60 mean=+100.094 sigma=0.600 min=+98.868 p5=+99.171 med=+100.054 p95=+101.061 max=+101.357 mV
+== comparator probit fine (tt corrected) ==
+probit Vid=-3mV P(outp high)=0.000 N=80
+probit Vid=-2mV P(outp high)=0.000 N=80
+probit Vid=-1mV P(outp high)=0.087 N=80
+probit Vid=+1mV P(outp high)=0.925 N=80
+probit Vid=+2mV P(outp high)=0.988 N=80
+probit Vid=+3mV P(outp high)=1.000 N=80
+comp total offset probit (fine): sigma=0.72 mV mean=-0.03 mV
+== sd_mod2 DC density, mismatch on, tt corrected, dither on ==
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/run_transistor_mc.py", line 433, in <module>
+    {"ota": stage_ota, "comp": stage_comp, "int": stage_int,
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/run_transistor_mc.py", line 370, in stage_mod
+    res = parallel(lambda i, v=vin: mod_trial((v, i)), 10, workers=3)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/run_transistor_mc.py", line 101, in parallel
+    return list(ex.map(fn, range(n)))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/run_transistor_mc.py", line 370, in <lambda>
+    res = parallel(lambda i, v=vin: mod_trial((v, i)), 10, workers=3)
+                                    ^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/run_transistor_mc.py", line 353, in mod_trial
+    run_ngspice(deck)
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/run_transistor_mc.py", line 94, in run_ngspice
+    r = subprocess.run([NGSPICE, "-b"], input=deck, cwd=HERE,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/home/hatch/workspace/tools/ngspice/bin/ngspice', '-b']' timed out after 900 seconds
+== sd_mod2 DC density, mismatch on, tt corrected, dither on ==
+Vin=1.85 expect density 0.25: N=6 mean=+0.245 sigma=0.006 min=+0.243 p5=+0.243 med=+0.243 p95=+0.243 max=+0.257 
+  Idd N=6 mean=+536.101 sigma=10.160 min=+523.930 p5=+523.930 med=+537.018 p95=+545.628 max=+548.428 uA  out1 range overall [0.67,2.61] V
+Vin=1.65 expect density 0.5: N=6 mean=+0.498 sigma=0.006 min=+0.486 p5=+0.486 med=+0.500 p95=+0.500 max=+0.500 
+  Idd N=6 mean=+544.320 sigma=6.552 min=+535.820 p5=+535.820 med=+544.281 p95=+550.897 max=+552.324 uA  out1 range overall [1.23,2.06] V
+== afe3 DC densities (V +200mV exp .250, I -200mV exp .750, N +100mV exp .375), mismatch on ==
+ch V: N=4 mean=+0.250 sigma=0.008 min=+0.243 p5=+0.243 med=+0.257 p95=+0.257 max=+0.257 
+ch I: N=4 mean=+0.746 sigma=0.007 min=+0.743 p5=+0.743 med=+0.743 p95=+0.743 max=+0.757 
+ch N: N=4 mean=+0.346 sigma=0.007 min=+0.343 p5=+0.343 med=+0.343 p95=+0.343 max=+0.357 
+Idd N=4 mean=+3118.471 sigma=2.900 min=+3114.427 p5=+3114.427 med=+3119.790 p95=+3119.790 max=+3121.141 uA
+== sd_mod2 DC density, mismatch on, tt corrected, dither on ==
+Vin=1.85 expect density 0.25: N=6 mean=+0.243 sigma=0.000 min=+0.243 p5=+0.243 med=+0.243 p95=+0.243 max=+0.243 
+  Idd N=6 mean=+498.948 sigma=3.109 min=+494.499 p5=+494.499 med=+500.213 p95=+501.095 max=+503.115 uA  out1 range overall [0.65,2.61] V
+Vin=1.65 expect density 0.5: N=6 mean=+0.505 sigma=0.007 min=+0.500 p5=+0.500 med=+0.500 p95=+0.514 max=+0.514 
+  Idd N=6 mean=+502.639 sigma=3.821 min=+497.411 p5=+497.411 med=+503.312 p95=+504.765 max=+508.325 uA  out1 range overall [1.22,2.09] V
+== afe3 DC densities (V +200mV exp .250, I -200mV exp .750, N +100mV exp .375), mismatch on ==
+== afe3 DC densities (V +200mV exp .250, I -200mV exp .750, N +100mV exp .375), mismatch on ==
+ch V: N=4 mean=+0.229 sigma=0.000 min=+0.229 p5=+0.229 med=+0.229 p95=+0.229 max=+0.229 
+ch I: N=4 mean=+0.768 sigma=0.007 min=+0.757 p5=+0.757 med=+0.771 p95=+0.771 max=+0.771 
+ch N: N=4 mean=+0.389 sigma=0.007 min=+0.386 p5=+0.386 med=+0.386 p95=+0.386 max=+0.400 
+Idd N=4 mean=+1383.814 sigma=5.202 min=+1378.915 p5=+1378.915 med=+1385.279 p95=+1385.279 max=+1390.488 uA
+== afe3 nominal controls (mismatch off) ==
+nominal dither ON : ([0.22857142857142856, 0.7714285714285715, 0.38571428571428573], 0.001377949144145816)
+nominal dither OFF: ([0.2571428571428571, 0.7571428571428571, 0.37142857142857144], 0.0013758857321504682)

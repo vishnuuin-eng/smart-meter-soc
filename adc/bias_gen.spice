@@ -25,10 +25,10 @@
 .subckt bias_gen vdd vss pb_tail pb_fold nb_cascn pb_cascp
 * PMOS reference diode: drain=gate=pb_tail, source=vdd. Ibias pulled
 * out of the pb_tail node by the caller (bandgap mirror).
-Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
 * NMOS reference diode: drain=gate=pb_fold, source=vss. Ibias pushed
 * into the pb_fold node by the caller.
-Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1 par=1
 * NMOS cascode replica: resistor from vdd sets the stack current
 * (12uA x 111k = 1.33V drop -> nb_cascn ~1.97V tt); diode cascode
 * gate=drain=nb_cascn source=nx bulk=vss; NMOS cs mirror (1x)
@@ -36,12 +36,12 @@ Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1
 * series would leave it under-determined); cascode bias tolerance
 * is loose (+/-150mV keeps every device saturated).
 Rnb nb_cascn vdd 111k
-Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4
-Xmbnref nx pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4 par=4
+Xmbnref nx pb_fold vss vss nfet_03v3 w=10u l=2u m=1 par=1
 * PMOS cascode replica: PMOS cs mirror (1x) vdd->px, diode cascode
 * source=px bulk=vdd gate=drain=pb_cascp, resistor to vss sets the
 * stack current (12uA x 162k = 1.95V -> pb_cascp ~1.95V tt).
-Xmbpref px pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1
-Xmbpcs pb_cascp pb_cascp px vdd pfet_03v3 w=10u l=4u m=4
+Xmbpref px pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbpcs pb_cascp pb_cascp px vdd pfet_03v3 w=10u l=4u m=4 par=4
 Rpb pb_cascp vss 162k
 .ends bias_gen

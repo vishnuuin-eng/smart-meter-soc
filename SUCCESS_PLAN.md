@@ -922,3 +922,27 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        80% 5,668 at report. Next: DRT convergence, analog
        layout+LVS/PEX, post-route STA/DRC/LVS, EM/IR+DFM,
        SPI overlay + SET/block/event, SNDR re-spec decision.
+5aw. [x] Hierarchical transistor-level Monte Carlo (2026-12-19,
+       user option B): GF180 Pelgrom mismatch exists
+       (sw_stat_mismatch, default off) but model trap measured --
+       Pelgrom area from ONE finger, m= ignored; naive OTA offset
+       sigma 3.09 mV vs par=m corrected 1.23 mV (tt N=400, ss 1.29,
+       ff 1.21; nominal identical). Design files par=m updated
+       (ota/comp/bias/bandgap). Integrator offset step sigma
+       0.553 mV/cycle (1.11 mV in-ref), coeff sigma ~0.23%.
+       Comparator total offset probit sigma 0.72 mV (assumed 5).
+       OTA noise 218 uV rms integrated (assumed 100/sample).
+       Modulator mismatch DC density 0.243@+200mV all 6 trials,
+       Idd 499+/-3 uA; afe3 first 2pF+dither sim: mismatch spread
+       <=1 count/ch, Idd 1384+/-5 uA time-weighted, mean density
+       pattern/window-limited (nominal controls prove not
+       mismatch). Behavioural SNDR500 with measured sigmas:
+       lock 79%, spec>=85dB 4.9% @201mV -- 5av verdict confirmed
+       at transistor level; energy P err with HPF identical to
+       zero-offset (sd 0.0003%). adc/TRANSISTOR_MC_RESULTS.md.
+       PPA unchanged (die 3.3x3.3, logic ~1.03, SRAM 3.109,
+       keepout 0.33, AFE 4.77mW tt). DRT 5av resume died iter0
+       90% 5,668; relaunched run_5aw_drt.log. Next: SNDR re-spec
+       decision (energy criteria vs loop redesign), DRT
+       convergence, analog layout+LVS/PEX, post-route STA/DRC/LVS,
+       EM/IR+DFM, SPI overlay + SET/block/event.

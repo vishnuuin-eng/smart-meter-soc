@@ -31,6 +31,15 @@ Reference flow (GitHub, checked 2026-12-17):
   (P err sd 0.0003%). Re-spec to energy-accuracy criteria
   recommended, decision pending. See adc/MONTE_CARLO_RESULTS.md
   and adc/DITHER_RESULTS.md.
+  NOTE (5aw transistor MC, user option B): measured GF180
+  Pelgrom distributions -- OTA offset sigma 1.23 mV (par=m
+  corrected; naive model trap gives 3.09 mV), comparator
+  sigma 0.72 mV, OTA noise 218 uV rms. Behavioural SNDR500
+  with measured sigmas: lock 79%, >=85 dB in 4.9% @201 mV --
+  5av verdict confirmed at transistor level. Energy accuracy
+  with HPF identical to zero-offset. Decision now: re-spec to
+  energy-accuracy criteria vs loop redesign. See
+  adc/TRANSISTOR_MC_RESULTS.md.
 - Behavioural model: sd_model.py, error <0.07% amp 0.01-0.8 (verified)
 - Decimator: rtl/cic_decimator.v sinc3, 1,092 cells (verified synth)
 

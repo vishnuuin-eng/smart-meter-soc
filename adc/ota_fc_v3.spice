@@ -47,23 +47,28 @@
 * milestone 5w at Ibias=3uA (bias_gen_lp), with R1/R2 re-trimmed
 * for the zero offset (BANDGAP_LP_RESULTS.md).
 
+* 5aw: par=m on every device. GF180 mismatch subckt computes Pelgrom
+* area from ONE finger (par defaults 1, m ignored); par=m makes it the
+* total finger area. Electrically inert (feeds only p_sqrtarea);
+* nominal sims unchanged, mismatch MC now layout-intended. See
+* TRANSISTOR_MC_RESULTS.md.
 .subckt ota_fc_v3 inp inn out vdd vss pb_tail pb_fold nb_cascn
 * tail current source (PMOS), eff W=80u, 8x Ibias
-Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
 * PMOS input pair, eff W=120u each, ~48uA each at Ibias=12u
-Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=2u m=12
-Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=2u m=12
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=2u m=12 par=12
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=2u m=12 par=12
 * NMOS fold current sources, eff W=50u, 60uA each (5x Ibias)
-Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=2u m=5
-Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=2u m=5
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=2u m=5 par=5
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=2u m=5 par=5
 * NMOS cascodes, eff W=40u, 12uA each
-Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4
-Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
 * PMOS cascode current-mirror load, diode-connected both gates on
 * the left branch: mpref (m3) gate=drain=nb; mpc1 (m12) gate=drain=
 * na. Right branch mirrors with mpout (m3) + mpc2 (m12, gate=na).
-Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3
-Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3
-Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12
-Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
 .ends ota_fc_v3
