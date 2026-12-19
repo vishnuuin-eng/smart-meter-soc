@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Assembler for tb_cpu_m: M-extension battery for cpu_rv32im.
-Each case: li a,b; op; sw result to SRAM @0x1000+4*i; ends in ebreak.
+Each case: li a,b; op; sw result to SRAM @0x4000+4*i; ends in ebreak.
 Also emits tb/cpu_m_expected.vh (expected words, Verilog assign list)
 and tb/cpu_m.hex ($readmemh image). Run from repo root."""
 import struct
@@ -69,7 +69,7 @@ def expected(op, a, b):
     if op == REM:    return u32(0) if b_s == 0 else u32(a_s - tdiv(a_s, b_s) * b_s)
     if op == REMU:   return u32(0) if b_u == 0 else a_u % b_u
 
-prog = [lui(31, 1)]  # x31 = 0x1000 SRAM base
+prog = [lui(31, 4)]  # x31 = 0x4000 SRAM base (5an)
 exp = []
 for i, (op_, a, b) in enumerate(cases):
     li(prog, 10, a); li(prog, 11, b)

@@ -2,12 +2,12 @@
  * Sets the calendar to 2026-02-28 23:59:58 (2026 non-leap), prescaler=0
  * (one tick per sysclk in sim), alarm at 00:00:01. On the mip[18] alarm
  * interrupt the ISR snapshots the RTC registers into the SRAM mailbox
- * @0x2000; the TB then checks the date rolled to Mar 1 and the alarm
+ * @0x4000; the TB then checks the date rolled to Mar 1 and the alarm
  * fired exactly at 00:00:01. */
 #include <stdint.h>
 #include "rtc_regs.h"
 
-#define MAILBOX      ((volatile uint32_t *)0x2000u)
+#define MAILBOX      ((volatile uint32_t *)0x4000u)
 #define MB_MAGIC     0u
 #define MB_COUNT     1u
 #define MB_SEC       2u

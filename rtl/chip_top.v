@@ -41,7 +41,7 @@
 // LCD is 37 of 55 product pins: a reduced-segment glass or a
 // COM/SEG pin-share scheme is the lever if a 48-I/O slot is targeted.
 //
-// Memories are OCD SRAM macros inside soc_full (imem 8 KB, dmem
+// Memories are OCD SRAM macros inside soc_full (imem 16 KB, dmem
 // 4 KB); imem is loaded at power-on by the hardware SPI boot
 // loader (5aa, BOOT_ENABLE=1: A/B slots + CRC32 on SPI CS0, CPU
 // held in reset until verified, boot_fail drives cpu_fault).

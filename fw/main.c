@@ -4,7 +4,7 @@
  * (HPF settling, ~3 tau = 2 s) — flagged by M_STATUS_FIRST.
  * Between windows the main loop executes WFI (cpu_sleeping gates the
  * CPU clock domain in soc_full; PPA). Results are mirrored to an SRAM
- * mailbox @0x2000 so simulation (and a future debug UART) can read
+ * mailbox @0x4000 so simulation (and a future debug UART) can read
  * the DLMS object state without a transport stack. */
 #include <stdint.h>
 #include <stdbool.h>
@@ -22,8 +22,8 @@
 #include "sec_store.h"
 #include "trng_regs.h"
 
-/* SRAM mailbox (dmem base 0x2000, word indexed). */
-#define MAILBOX      ((volatile uint32_t *)0x2000u)
+/* SRAM mailbox (dmem base 0x4000, word indexed). */
+#define MAILBOX      ((volatile uint32_t *)0x4000u)
 #define MB_MAGIC     0u
 #define MB_SEQ       1u   /* accepted windows processed */
 #define MB_AIMP_LO   2u

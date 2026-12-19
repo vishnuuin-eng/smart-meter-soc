@@ -1,13 +1,13 @@
 # C-extension battery for cpu_rv32imc (milestone 5f), assembled with the
 # real RISC-V GAS assembler (-march=rv32imc). Results stored to SRAM
-# @0x1000+4*i (i = case index), ends in c.ebreak. fw/cpu_c_prog.py
+# @0x4000+4*i (i = case index), ends in c.ebreak. fw/cpu_c_prog.py
 # builds tb/cpu_c.hex + tb/cpu_m_expected-style tb/cpu_c_expected.vh.
 # Case 9 uses a hand-encoded C.SUB (quadrant 0); objdump shows it
 # disassembles as c.sub, cross-checking the encoding.
 	.option rvc
 	.globl _start
 _start:
-	li x31, 0x1000		# SRAM base
+	li x31, 0x4000		# SRAM base
 
 	# 0: c.li + c.addi  -> -2
 	c.li a0, -5

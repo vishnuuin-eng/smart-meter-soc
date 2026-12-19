@@ -1,12 +1,13 @@
 // SoC memories (milestone 5d; SRAM macros 5z).
-//   imem_rom : 8 KB instruction memory, word addr [12:2].
+//   imem_rom : 16 KB instruction memory, word addr [13:2] (5an:
+//     die/imem decision 2026-12-19, firmware 16,011 B).
 //   dmem_ram : 4 KB data memory, word addr [11:2], byte-enable write.
 // Simulation (default): behavioural arrays, async read, $readmemh
 // firmware preload for imem.
 // Synthesis for PnR (`GF180_SRAM_MACRO, set in pnr/config.yaml):
 // gf180mcu_ocd_ip_sram__sram1024x8m8wm1 macros (1024x8, 301.30 x
 // 515.81 um = 0.1554 mm2 each, 3.3 V corners) --
-//   imem: 2 banks x 4 byte lanes = 8 macros = 1.243 mm2
+//   imem: 4 banks x 4 byte lanes = 16 macros = 2.487 mm2
 //   dmem: 1 bank  x 4 byte lanes = 4 macros = 0.622 mm2
 // (The GF foundry gf180mcu_fd_ip_sram__sram512x8m8wm1 would be
 // 24 macros / 5.03 mm2 for the same capacity -- 2.7x the area;
@@ -24,43 +25,57 @@
 
 module imem_rom (
     input  wire        clk,
-    input  wire [12:2] addr,     // word address (8 KB)
+    input  wire [13:2] addr,     // word address (16 KB)
     output wire [31:0] rdata,
     // boot-loader write port (5aa); CPU held in reset while active
     input  wire        wr_en,
-    input  wire [12:2] wr_addr,
+    input  wire [13:2] wr_addr,
     input  wire [31:0] wr_data
 );
 `ifdef GF180_SRAM_MACRO
-    wire [31:0] q_bank0, q_bank1;
-    reg bank_sel;
-    always @(posedge clk) bank_sel <= addr[12];
+    wire [31:0] q_bank0, q_bank1, q_bank2, q_bank3;
+    reg [1:0] bank_sel;
+    always @(posedge clk) bank_sel <= addr[13:12];
     wire [9:0] macro_addr = wr_en ? wr_addr[11:2] : addr[11:2];
     genvar lane;
     generate
         for (lane = 0; lane < 4; lane = lane + 1) begin : g_lane
             gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_b0 (
                 .CLK(clk), .CEN(1'b0),
-                .GWEN(~(wr_en && !wr_addr[12])),
+                .GWEN(~(wr_en && wr_addr[13:12] == 2'b00)),
                 .WEN(wr_en ? 8'h00 : 8'hFF),
                 .A(macro_addr), .D(wr_data[8*lane +: 8]),
                 .Q(q_bank0[8*lane +: 8]));
             gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_b1 (
                 .CLK(clk), .CEN(1'b0),
-                .GWEN(~(wr_en && wr_addr[12])),
+                .GWEN(~(wr_en && wr_addr[13:12] == 2'b01)),
                 .WEN(wr_en ? 8'h00 : 8'hFF),
                 .A(macro_addr), .D(wr_data[8*lane +: 8]),
                 .Q(q_bank1[8*lane +: 8]));
+            gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_b2 (
+                .CLK(clk), .CEN(1'b0),
+                .GWEN(~(wr_en && wr_addr[13:12] == 2'b10)),
+                .WEN(wr_en ? 8'h00 : 8'hFF),
+                .A(macro_addr), .D(wr_data[8*lane +: 8]),
+                .Q(q_bank2[8*lane +: 8]));
+            gf180mcu_ocd_ip_sram__sram1024x8m8wm1 u_b3 (
+                .CLK(clk), .CEN(1'b0),
+                .GWEN(~(wr_en && wr_addr[13:12] == 2'b11)),
+                .WEN(wr_en ? 8'h00 : 8'hFF),
+                .A(macro_addr), .D(wr_data[8*lane +: 8]),
+                .Q(q_bank3[8*lane +: 8]));
         end
     endgenerate
-    assign rdata = bank_sel ? q_bank1 : q_bank0;
+    assign rdata = (bank_sel == 2'b00) ? q_bank0 :
+                   (bank_sel == 2'b01) ? q_bank1 :
+                   (bank_sel == 2'b10) ? q_bank2 : q_bank3;
 `elsif SYNTH
     assign rdata = 32'd0;   // logic-only synthesis PPA (pre-5z flow)
 `else
-    reg [31:0] mem [0:2047];
+    reg [31:0] mem [0:4095];
     integer i;
     initial begin
-        for (i = 0; i < 2048; i = i + 1) mem[i] = 32'h00000013; // nop
+        for (i = 0; i < 4096; i = i + 1) mem[i] = 32'h00000013; // nop
 `ifdef SOC_TEST_HEX
         $readmemh(`SOC_TEST_HEX, mem);
 `else

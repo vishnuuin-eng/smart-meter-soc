@@ -295,3 +295,61 @@ or a capped-iteration DEF for post-route STA. Note the 5af
 firmware-size decision (16 KB imem option) would enlarge the
 die and ease placement density, which may change this
 calculus -- decide that first. SRAM macro PDN still unproven.
+
+## Update 2026-12-19 (milestone 5an): 3.3 mm pad-ring floorplan + 16 KB imem
+
+Decision implemented (Vishnuu 2026-12-19: die 3.3x3.3 mm, 16 KB
+imem, SPI overlay/XIP for rare SET/block/event paths; overnight
+batch pushed 30f5e10 before this step).
+
+RTL/memory map: imem 8->16 KB (4 banks x 4 lanes = 16 OCD macros,
+2.487 mm2; total SRAM 20 macros / 3.109 mm2), pc[13:2], boot loader
+length fields widened to 15 bits (16,384 needs bit 14), dmem moved
+0x2000 -> 0x4000-0x4FFF (no alias), mailbox/linker/test programs
+moved, all firmware hexes rebuilt with clang/lld (gcc still wiped):
+whole firmware bin 16,059 B, 325 B spare in 16 KB; bss 1,944 B.
+Icarus regression PASS: cpu_c, cpu_m, soc_full, soc_irq,
+boot_loader, soc_rtc/uart/spi/lcd/relay, soc_fw, soc_dlms,
+chip_top. Host dlms/assoc/profile-flash/sec-store tests PASS.
+
+Floorplan (pnr/make_config.py generates config.yaml +
+chip_pads.sdc; old 2.6 mm core config preserved as
+config_2p6_core.yaml): LibreLane Chip flow (--flow chip),
+DESIGN chip_pads, die 3300x3300, core [350,350]-[2950,2950],
+PAD_CELL_LIBRARY gf180mcu_ocd_io, PAD_SOUTH/WEST/NORTH/EAST from
+pad_plan.json (15/16/23/26). Two generator fixes measured en
+route: corners removed from RTL (pad placer inserts them), and
+(* keep *) on power/brk pads (no signal ports -> synthesis deleted
+them, PadRing failed "No instance u_pad_avss"). PAD_PLACE_IO_
+TERMINALS extended with asig_3p3/ASIG3V3 (PDK config only lists
+asig_5p0). Pad ring placed: 683 pad cells incl. corners/fillers,
+instance count 35,871 (35,168 stdcell, 20 macros). Post-CTS STA
+tt setup +53.9 ns / hold +0.15..+0.32 ns @100 ns. Power est.
+86.4 mW default-activity (macro 85.6%, placeholder as before).
+PSM VDD/VSS connectivity still fails (macro PDN unproven, as 5z).
+
+GRT congestion is the new blocker (was clean at 2.6 mm core):
+run1 macro pitch 350x570: congestion 15,462, usage 21.5%,
+wirelength 5.98M um, M2 resource 373k (5ac: 442k) vs demand
+152k (5ac: 117k) -- pad ring + 8 extra macros cut M2/M3 resource
+while AES/TRNG/pads raised demand. Run2 pitch 430x600 (129/84 um
+channels): congestion 15,692 -- channel-width hypothesis REFUTED.
+Run3: GRT_LAYER_ADJUSTMENTS [0,.5,.5,.3,.1] -> [0,.1,.1,0,0]
+(the 5ab derating now binds; M4/M5 usage only 16/11%).
+Run3 congestion 15,163 -- layer-adjustment hypothesis also
+refuted. Standalone GRT with congestion report on the placed odb
+localised it: ALL 4,319 congestion bboxes at the core edges
+(W 1407, E 1053, S 910, N 887), 3,982 at capacity 0 -- GRT tiles
+straddling the pad-ring boundary have no resource (pad OBS),
+interior clean; ordinary logic nets, not pad nets. Run4 with
+GRT_ALLOW_CONGESTION=true completed GRT (wirelength 6.05M um,
+usage 18.6%); flow-end deferred error is only the known PSM
+power-grid checker (4,116,867 violations, macro PDN unproven).
+Detailed routing launched detached from run4 state
+(--last-run --from OpenROAD.CheckAntennas --to
+OpenROAD.DetailedRouting, pnr/run_5an_drt.log); DRT is the
+decisive check on whether edge congestion is real.
+
+Next: DRT convergence on the 3.3 mm floorplan once GRT passes,
+post-route STA ss/ff + DRC/LVS, EM/IR+DFM, SPI overlay +
+SET/block/event firmware, spec verification.

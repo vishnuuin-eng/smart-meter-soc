@@ -101,7 +101,7 @@ module tb_boot_loader;
         reg [31:0] crc; integer i, j;
         begin
             prog[0] = 32'h00000093 | (marker << 20); // addi x1,x0,marker
-            prog[1] = 32'h00002137;                  // lui x2,0x2 (0x2000)
+            prog[1] = 32'h00004137;                  // lui x2,0x4 (0x4000, 5an)
             prog[2] = 32'h00112023;                  // sw x1,0(x2)
             prog[3] = 32'h0000006F;                  // jal x0,0
             crc = 32'hFFFFFFFF;

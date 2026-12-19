@@ -29,10 +29,18 @@ EXP = [
     42,          # 20 mul 6*7
 ]
 
-subprocess.run(["riscv64-unknown-elf-gcc", "-march=rv32imc", "-mabi=ilp32",
-                "-nostdlib", "-Ttext=0", "-o", "/tmp/cpu_c.elf",
+import shutil
+if shutil.which("riscv64-unknown-elf-gcc"):
+    cc = ["riscv64-unknown-elf-gcc"]; oc = "riscv64-unknown-elf-objcopy"
+    od = "riscv64-unknown-elf-objdump"
+else:  # 5an: clang/lld fallback (gcc wiped by VM restart)
+    cc = ["clang", "--target=riscv32", "-fuse-ld=lld"]
+    oc = shutil.which("llvm-objcopy-23") or "llvm-objcopy"
+    od = shutil.which("llvm-objdump-23") or "llvm-objdump"
+subprocess.run(cc + ["-march=rv32imc", "-mabi=ilp32",
+                "-nostdlib", "-Wl,-Ttext=0", "-Wl,--image-base=0", "-o", "/tmp/cpu_c.elf",
                 "fw/cpu_c_prog.S"], check=True)
-subprocess.run(["riscv64-unknown-elf-objcopy", "-O", "binary",
+subprocess.run([oc, "-O", "binary",
                 "/tmp/cpu_c.elf", "/tmp/cpu_c.bin"], check=True)
 data = open("/tmp/cpu_c.bin", "rb").read()
 data += b"\x00" * (-len(data) % 4)
@@ -45,5 +53,5 @@ with open("tb/cpu_c_expected.vh", "w") as f:
     for i, e in enumerate(EXP):
         f.write(f"exp[{i}] = 32'h{e:08x};\n")
 print(f"wrote {len(words)} instr words, {len(EXP)} cases")
-print(subprocess.run(["riscv64-unknown-elf-objdump", "-d", "/tmp/cpu_c.elf"],
+print(subprocess.run([od, "-d", "/tmp/cpu_c.elf"],
                      capture_output=True, text=True, check=True).stdout)

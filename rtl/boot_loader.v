@@ -13,10 +13,10 @@
 // DLMS image transfer -- write the inactive slot, bump seq, reboot;
 // a corrupt/interrupted write falls back to the other slot.
 //   slot A @ 0x000000, slot B @ 0x020000 (128 KB apart, 64 KB
-//   erase-block aligned; header+image <= 8 KB + 16 B per slot)
+//   erase-block aligned; header+image <= 16 KB + 16 B per slot (5an))
 //   header 16 B, little-endian words:
 //     [0] magic bytes 'S','M','E','T'  (word 0x54454D53)
-//     [1] image length in bytes (multiple of 4, 4..8192)
+//     [1] image length in bytes (multiple of 4, 4..16384)
 //     [2] sequence number, low 16 bits (higher wins; unsigned
 //         compare; wrap after 65535 updates is a non-issue at
 //         meter firmware-update rates)
@@ -41,7 +41,7 @@
 module boot_loader #(
     parameter [23:0] SLOT_A = 24'h000000,
     parameter [23:0] SLOT_B = 24'h020000,
-    parameter integer IMEM_BYTES = 8192,
+    parameter integer IMEM_BYTES = 16384,
     parameter integer PWR_DELAY = 10000   // cycles @10MHz = 1 ms
 ) (
     input  wire        clk,
@@ -53,7 +53,7 @@ module boot_loader #(
     output reg         spi_cs_n,
     // imem write port (CPU held in reset while this is active)
     output reg         imem_wr_en,
-    output reg  [12:2] imem_wr_addr,
+    output reg  [13:2] imem_wr_addr,
     output reg  [31:0] imem_wr_data,
     // status
     output reg         boot_done,   // image loaded+verified, release CPU
@@ -89,11 +89,11 @@ module boot_loader #(
     reg [13:0] delay_cnt;
     reg [23:0] cmd_addr;         // flash address for current txn
     reg [5:0]  bit_cnt;          // cmd bits remaining / data bit in byte
-    reg [13:0] byte_cnt;         // bytes remaining in transaction
+    reg [14:0] byte_cnt;         // bytes remaining in transaction
     reg [7:0]  rx_shift;
     reg [23:0] word_buf;         // first 3 bytes of current word
     reg [1:0]  byte_in_word;
-    reg [10:0] word_idx;         // imem word index (image load)
+    reg [11:0] word_idx;         // imem word index (image load)
     reg [31:0] crc;
     reg [1:0]  attempt;
     reg        tried_fallback;
@@ -103,15 +103,15 @@ module boot_loader #(
     // Slim per-slot header storage (5aa PPA: full 4-word headers +
     // sel/other copies cost 557 flops / 0.066 mm2; only len/seq/crc
     // + valid are needed, sel/other are combinational muxes).
-    reg [13:0] len_a, len_b;
+    reg [14:0] len_a, len_b;
     reg [15:0] seq_a, seq_b;
     reg [31:0] crc_a, crc_b;
     reg        valid_a, valid_b;
 
     reg        sel_slot;
-    wire [13:0] sel_len   = sel_slot ? len_b : len_a;
+    wire [14:0] sel_len   = sel_slot ? len_b : len_a;
     wire [31:0] sel_crc   = sel_slot ? crc_b : crc_a;
-    wire [13:0] other_len = sel_slot ? len_a : len_b;
+    wire [14:0] other_len = sel_slot ? len_a : len_b;
     wire        other_valid = sel_slot ? valid_a : valid_b;
 
     // byte completing this cycle (last data bit sampled now)
@@ -120,7 +120,7 @@ module boot_loader #(
 
     reg [1:0]  pend_kind;
     reg [23:0] pend_addr;
-    reg [13:0] pend_len;
+    reg [14:0] pend_len;
     reg [1:0]  gap_cnt;
     // Queue next transaction after a CS-high gap (NOR flash needs CS
     // to rise between commands; back-to-back start_txn would keep CS
@@ -128,7 +128,7 @@ module boot_loader #(
     task queue_txn;
         input [1:0]  kind;
         input [23:0] addr;
-        input [13:0] nbytes;
+        input [14:0] nbytes;
         begin
             pend_kind <= kind; pend_addr <= addr; pend_len <= nbytes;
             gap_cnt <= 2'd0;
@@ -139,7 +139,7 @@ module boot_loader #(
     task start_txn;
         input [1:0]  kind;
         input [23:0] addr;
-        input [13:0] nbytes;
+        input [14:0] nbytes;
         begin
             txn       <= kind;
             cmd_addr  <= addr;
@@ -148,7 +148,7 @@ module boot_loader #(
             phase     <= 1'b0;
             byte_in_word <= 2'd0;
             hdr_word  <= 2'd0;
-            word_idx  <= 11'd0;
+            word_idx  <= 12'd0;
             crc       <= 32'hFFFFFFFF;
             magic_ok  <= 1'b0;
             len_ok    <= 1'b0;
@@ -226,9 +226,9 @@ module boot_loader #(
                                         ({rx_byte, word_buf} <= IMEM_BYTES) &&
                                         (word_buf[1:0] == 2'b00);
                                     if (txn == TX_HDR_A)
-                                        len_a <= word_buf[13:0];
+                                        len_a <= word_buf[14:0];
                                     else
-                                        len_b <= word_buf[13:0];
+                                        len_b <= word_buf[14:0];
                                 end
                                 2'd2: if (txn == TX_HDR_A)
                                         seq_a <= word_buf[15:0];
@@ -249,14 +249,14 @@ module boot_loader #(
                                 imem_wr_en   <= 1'b1;
                                 imem_wr_addr <= word_idx;
                                 imem_wr_data <= {rx_byte, word_buf};
-                                word_idx     <= word_idx + 11'd1;
+                                word_idx     <= word_idx + 12'd1;
                             end
                         end
-                        if (byte_cnt == 14'd1) begin
+                        if (byte_cnt == 15'd1) begin
                             byte_cnt <= 0;
                             state    <= ST_END;
                         end else
-                            byte_cnt <= byte_cnt - 14'd1;
+                            byte_cnt <= byte_cnt - 15'd1;
                     end
                 end
             end

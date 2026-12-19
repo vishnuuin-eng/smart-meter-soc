@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "relay_regs.h"
 
-#define MAILBOX      ((volatile uint32_t *)0x2000u)
+#define MAILBOX      ((volatile uint32_t *)0x4000u)
 #define MB_MAGIC     0u
 #define MB_IRQ_COUNT 1u
 #define MB_PEND_OR   2u

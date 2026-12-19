@@ -730,6 +730,24 @@ partner, sell into RDSS volumes, port to TSMC 180 at crore scale.
        logic ~0.966 mm2, firmware 16,011 B. tb/VERILATOR_RESULTS.md.
        Next: die + imem decision, pad-ring PnR, DRT convergence,
        post-route STA/DRC/LVS, EM/IR+DFM.
+5an. [x] 3.3 mm pad-ring PnR + 16 KB imem (2026-12-19, decision
+       implemented): imem 16 KB (16 macros, SRAM total 20 macros /
+       3.109 mm2), dmem moved 0x4000, boot-loader lengths 15-bit,
+       firmware rebuilt clang/lld 16,059 B bin (325 B spare),
+       Icarus regression 13 benches PASS incl soc_fw/soc_dlms on
+       the new map, host DLMS tests PASS. LibreLane Chip flow,
+       chip_pads, die 3.3x3.3 core 2.6x2.6, pad ring placed
+       (683 pad cells), post-CTS STA tt +53.9/+0.15 ns, power
+       86.4 mW default-activity placeholder, PSM macro PDN still
+       unproven. GRT congestion 15.5k diagnosed to zero-capacity
+       core-edge tiles (all 4,319 bboxes at edges, interior
+       clean; invariant to macro pitch + layer adjustments, both
+       hypotheses refuted) -> GRT_ALLOW_CONGESTION, GRT completed
+       (6.05M um, 18.6% usage), DRT launched detached.
+       pnr/PNR_RESULTS.md 5an. Next: DRT convergence, post-route
+       STA ss/ff + DRC/LVS, EM/IR+DFM, SPI overlay + SET/block/
+       event, analog closure (3ch sim/SNDR/MC/layout, south
+       keepout), spec verification.
 5. [ ] RV32IMC SoC RTL top + full DLMS/COSEM firmware, RTC/UART/SPI/LCD/relay done; DLMS HDLC/GET done (5y), load profile done (5ad), association/security done (5ah-5aj), main.c wiring done (5ak)
 6. [ ] Sigma-delta ADC AFE (GF180MCU analog) — OTA (v3 offset
        fixed) + SC integrator + bias generator + comparator +

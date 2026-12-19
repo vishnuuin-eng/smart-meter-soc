@@ -22,7 +22,7 @@ import sys
 
 MAGIC = b"SMET"
 SLOT_OFFSET = {"A": 0x000000, "B": 0x020000}
-IMEM_BYTES = 8192
+IMEM_BYTES = 16384
 
 
 def pack(data: bytes, seq: int) -> bytes:

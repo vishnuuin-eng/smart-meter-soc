@@ -1,7 +1,7 @@
 /* Load-profile SPI NOR flash store (milestone 5ae).
  *
  * Flash partition decision (same CS0 NOR as the 5aa boot loader):
- *   0x000000  boot slot A (128 KB reserved, image <= 8 KB)
+ *   0x000000  boot slot A (128 KB reserved, image <= 16 KB)
  *   0x020000  boot slot B (128 KB reserved)
  *   0x040000  load profile, 128 x 4 KB sectors = 512 KB
  *             (ends 0x0C0000, so a >= 1 MB part, JEDEC cap >= 0x14)

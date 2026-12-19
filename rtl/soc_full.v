@@ -9,8 +9,8 @@
 // (WFI) is exported for SoC-level clock gating (PPA).
 //
 // Memory map (data):
-//   0x0000_2000 .. 0x0000_2FFF  dmem SRAM 4 KB (word addr [11:2];
-//     0x1000 window aliases the same SRAM for legacy test programs)
+//   0x0000_4000 .. 0x0000_4FFF  dmem SRAM 4 KB (word addr [11:2];
+//     moved 5an: 16 KB imem occupies 0x0000-0x3FFF, no alias)
 //   0x4000_0000 .. 0x4000_00FF  metrology MMIO (soc_top, fw/meter_regs.h)
 //   0x4000_0100 .. 0x4000_013F  RTC MMIO (rtc, fw/rtc_regs.h, 5q)
 //   0x4000_0200 .. 0x4000_023F  UART MMIO (uart, fw/uart_regs.h, 5r)
@@ -19,7 +19,7 @@
 //   0x4000_0500 .. 0x4000_053F  relay MMIO (relay, fw/relay_regs.h, 5u)
 //   0x4000_0600 .. 0x4000_063F  AES-128 MMIO (aes128, fw/aes_regs.h, 5ai)
 //   0x4000_0700 .. 0x4000_073F  TRNG MMIO (trng, fw/trng_regs.h, 5al)
-// Instruction fetch: separate async ROM port at pc[12:2] (8 KB, 5y), pc
+// Instruction fetch: separate ROM port at pc[13:2] (16 KB, 5an), pc
 // starts at 0. Link ROM base accordingly (test program is position
 // independent except for the absolute MMIO/SRAM bases it loads).
 //
@@ -116,11 +116,11 @@ module soc_full #(
 
     wire [31:0] imem_rdata;
     wire        boot_wr_en;
-    wire [12:2] boot_wr_addr;
+    wire [13:2] boot_wr_addr;
     wire [31:0] boot_wr_data;
     wire        boot_done, boot_fail, boot_slot;
     wire        boot_sck, boot_mosi, boot_cs_n;
-    imem_rom u_imem (.clk(clk), .addr(imem_addr[12:2]), .rdata(imem_rdata),
+    imem_rom u_imem (.clk(clk), .addr(imem_addr[13:2]), .rdata(imem_rdata),
                      .wr_en(boot_wr_en), .wr_addr(boot_wr_addr),
                      .wr_data(boot_wr_data));
     generate
@@ -135,7 +135,7 @@ module soc_full #(
                 .boot_slot(boot_slot));
         end else begin : g_noboot
             assign boot_wr_en = 1'b0;
-            assign boot_wr_addr = 11'd0;
+            assign boot_wr_addr = 12'd0;
             assign boot_wr_data = 32'd0;
             assign boot_done = 1'b1;
             assign boot_fail = 1'b0;
@@ -158,7 +158,7 @@ module soc_full #(
     wire is_aes = is_mmio && (bus_addr[10:8] == 3'b110);   // 0x4000_0600 (5ai)
     wire is_trng = is_mmio && (bus_addr[10:8] == 3'b111);  // 0x4000_0700 (5al)
     wire is_meter = is_mmio && (bus_addr[10:8] == 3'b000);
-    wire is_dmem = (bus_addr[31:14] == 18'd0) && (bus_addr[13] || bus_addr[12]); // 0x1000-0x2FFF alias
+    wire is_dmem = (bus_addr[31:15] == 17'd0) && bus_addr[14]; // 0x4000-0x4FFF (5an)
 
     // ---- dmem ----
     wire [31:0] dmem_rdata;

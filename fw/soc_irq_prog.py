@@ -38,7 +38,7 @@ while len(prog) * 4 < HANDLER:
 assert len(prog) * 4 == HANDLER, len(prog) * 4
 # ---- handler @0x60 ----
 emit(lui(1, 0x40000))            # x1 = METER_BASE
-emit(lui(6, 1))                  # x6 = 0x1000 SRAM
+emit(lui(6, 4))                  # x6 = 0x4000 SRAM (5an)
 emit(lw(10, 1, 16))              # P_SUM_LO
 emit(lw(11, 1, 20))              # P_SUM_HI
 emit(sw(10, 6, 0))

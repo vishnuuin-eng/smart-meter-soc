@@ -12,7 +12,7 @@
 #include <stdint.h>
 #include "spi_regs.h"
 
-#define MAILBOX      ((volatile uint32_t *)0x2000u)
+#define MAILBOX      ((volatile uint32_t *)0x4000u)
 #define MB_MAGIC     0u
 #define MB_JEDEC     1u
 #define MB_RD_FIRST  2u

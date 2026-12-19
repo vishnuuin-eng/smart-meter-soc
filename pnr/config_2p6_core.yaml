@@ -1,0 +1,153 @@
+# LibreLane config: chip_top digital core, GF180MCU, local PnR (5z).
+# Route: LOCAL tools only (user decision 2026-12-18, no GitHub Actions).
+# Install: pnr/install_tools.sh ; run: pnr/run_pnr.sh
+DESIGN_NAME: chip_top
+VERILOG_FILES:
+  - dir::../rtl/chip_top.v
+  - dir::../rtl/adc_timing.v
+  - dir::../rtl/soc_full.v
+  - dir::../rtl/soc_mem.v
+  - dir::../rtl/boot_loader.v
+  - dir::../rtl/cpu_rv32imc.v
+  - dir::../rtl/soc_top.v
+  - dir::../rtl/metrology_v4.v
+  - dir::../rtl/meter_post_serial.v
+  - dir::../rtl/cic_decimator.v
+  - dir::../rtl/rtc.v
+  - dir::../rtl/uart.v
+  - dir::../rtl/spi.v
+  - dir::../rtl/lcd.v
+  - dir::../rtl/relay.v
+  - dir::../rtl/aes128.v
+  - dir::../rtl/trng.v
+  - dir::../rtl/ro_entropy.v
+VERILOG_DEFINES:
+  - GF180_SRAM_MACRO
+CLOCK_PORT: clk
+CLOCK_PERIOD: 100.0
+PNR_SDC_FILE: dir::chip_top.sdc
+SIGNOFF_SDC_FILE: dir::chip_top.sdc
+PDK: gf180mcuD
+# 3.3 V library: matches analogue AFE + OCD SRAM corners (5z decision;
+# pre-5z PPA numbers were gf180mcu_fd_sc_mcu7t5v0 at 1.8 V liberty).
+STD_CELL_LIBRARY: gf180mcu_as_sc_mcu7t3v3
+# Die 2.6 x 2.6 mm, core 2.4 x 2.4 mm: logic 0.992 mm2 (29,496 cells,
+# as_sc_mcu7t3v3 synth) + 12 SRAM macros 1.865 mm2 = 2.857 mm2,
+# ~50% core utilisation. No pad ring yet (next step).
+FP_SIZING: absolute
+DIE_AREA: [0, 0, 2600, 2600]
+CORE_AREA: [100, 100, 2500, 2500]
+# 5ab DRT diagnosis (2026-12-18): iter0 15,441 violations (M2 short
+# 6,542 / spacing 3,936) despite GRT 15.33% usage / no overflow.
+# Measured causes, in order: (1) PL density 55 packed logic into
+# 55-62% local-density tiles (east strip x1800-2400) while macro
+# tiles sat near-empty; M2/M3 guide demand there 60-80% of raw
+# track length before pin-access/OBS/PDN-pad blockage. GPL min
+# feasible density is 34, so 40 spreads logic at no die cost.
+# (2) repair_design slew/cap margins 20% inserted 5,478 buffers
+# in 897 nets (450 slew viols) + MAX_FANOUT 9: +5.6k cells/nets
+# to route at 10 MHz with +60 ns slack -- pure PPA/routing cost.
+# Margins 0, fanout 20. (3) CTS NDR 'half' doubles clock spacing
+# on M2-M4; root_only keeps root protection at 10 MHz.
+# (4) GRT layer adjustments were all 0 (PDK default): derate
+# M2/M3 so guides escape to M4/M5 (was 10.8%/8.5% usage).
+# DRT capped at 12 iters (was 64: ~35 min/iter on this VM) with
+# a DRC report saved every iteration for location analysis.
+# 5ac: synchronous-reset conversion (logic 1.035 -> 0.835 mm2,
+# dfsrtp 5,069 -> 639) + density 40 -> 35 for the rerun.
+PL_TARGET_DENSITY_PCT: 35
+DESIGN_REPAIR_MAX_SLEW_PCT: 0
+DESIGN_REPAIR_MAX_CAP_PCT: 0
+MAX_FANOUT_CONSTRAINT: 20
+CTS_APPLY_NDR: root_only
+GRT_LAYER_ADJUSTMENTS: [0, 0.5, 0.5, 0.3, 0.1]
+DRT_OPT_ITERS: 12
+DRT_SAVE_DRC_REPORT_ITERS: 1
+PDN_MACRO_CONNECTIONS:
+  - 'u_soc\..* VDD VSS VDD VSS'
+MACROS:
+  gf180mcu_ocd_ip_sram__sram1024x8m8wm1:
+    gds:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/gds/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.gds
+    lef:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lef/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.lef
+    vh:
+      - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.blackbox.v
+    lib:
+      "*_tt_025C_3v30":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib
+      "*_ss_125C_3v00":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ss_125C_3v00.lib
+      "*_ff_n40C_3v60":
+        - pdk_dir::libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ff_n40C_3v60.lib
+    instances:
+      "u_soc.u_imem.g_lane[0].u_b0":
+        location: [150, 150]
+        orientation: N
+      "u_soc.u_imem.g_lane[0].u_b1":
+        location: [150, 750]
+        orientation: N
+      "u_soc.u_dmem.g_lane[0].u_lane":
+        location: [150, 1350]
+        orientation: N
+      "u_soc.u_imem.g_lane[1].u_b0":
+        location: [600, 150]
+        orientation: N
+      "u_soc.u_imem.g_lane[1].u_b1":
+        location: [600, 750]
+        orientation: N
+      "u_soc.u_dmem.g_lane[1].u_lane":
+        location: [600, 1350]
+        orientation: N
+      "u_soc.u_imem.g_lane[2].u_b0":
+        location: [1050, 150]
+        orientation: N
+      "u_soc.u_imem.g_lane[2].u_b1":
+        location: [1050, 750]
+        orientation: N
+      "u_soc.u_dmem.g_lane[2].u_lane":
+        location: [1050, 1350]
+        orientation: N
+      "u_soc.u_imem.g_lane[3].u_b0":
+        location: [1500, 150]
+        orientation: N
+      "u_soc.u_imem.g_lane[3].u_b1":
+        location: [1500, 750]
+        orientation: N
+      "u_soc.u_dmem.g_lane[3].u_lane":
+        location: [1500, 1350]
+        orientation: N
+PDN_CFG: dir::pdn_cfg.tcl
+# 5aa DRT root cause: OCD SRAM LEF OBS covers only the macro
+# interior (x 3-298.3, y 3-512.81) on Metal1-3; the left/right
+# edge strips (x 0-3, 298.3-301.3) where the VDD/VSS Metal3 tabs
+# live are open to signal routing, giving ~750 DRT violations
+# per macro (~3k per macro row at iteration 0). Block Metal2/3
+# over each macro above the bottom pin strip (signal pins are
+# Metal2 at y 0-3, accessed from the south). Metal4/5 over the
+# macro stays open for PDN straps + signal escape.
+ROUTING_OBSTRUCTIONS:
+  - ["Metal2", 150, 153, 451.3, 665.81]
+  - ["Metal3", 150, 153, 451.3, 665.81]
+  - ["Metal2", 150, 753, 451.3, 1265.81]
+  - ["Metal3", 150, 753, 451.3, 1265.81]
+  - ["Metal2", 150, 1353, 451.3, 1865.81]
+  - ["Metal3", 150, 1353, 451.3, 1865.81]
+  - ["Metal2", 600, 153, 901.3, 665.81]
+  - ["Metal3", 600, 153, 901.3, 665.81]
+  - ["Metal2", 600, 753, 901.3, 1265.81]
+  - ["Metal3", 600, 753, 901.3, 1265.81]
+  - ["Metal2", 600, 1353, 901.3, 1865.81]
+  - ["Metal3", 600, 1353, 901.3, 1865.81]
+  - ["Metal2", 1050, 153, 1351.3, 665.81]
+  - ["Metal3", 1050, 153, 1351.3, 665.81]
+  - ["Metal2", 1050, 753, 1351.3, 1265.81]
+  - ["Metal3", 1050, 753, 1351.3, 1265.81]
+  - ["Metal2", 1050, 1353, 1351.3, 1865.81]
+  - ["Metal3", 1050, 1353, 1351.3, 1865.81]
+  - ["Metal2", 1500, 153, 1801.3, 665.81]
+  - ["Metal3", 1500, 153, 1801.3, 665.81]
+  - ["Metal2", 1500, 753, 1801.3, 1265.81]
+  - ["Metal3", 1500, 753, 1801.3, 1265.81]
+  - ["Metal2", 1500, 1353, 1801.3, 1865.81]
+  - ["Metal3", 1500, 1353, 1801.3, 1865.81]

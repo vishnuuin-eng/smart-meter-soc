@@ -1,13 +1,13 @@
-/* Linker script for soc_full (5g; 5y memory map): imem ROM
- * 0x0000-0x1FFF (8 KB), dmem SRAM 0x2000-0x2FFF. Code/rodata in
+/* Linker script for soc_full (5g; 5an memory map): imem ROM
+ * 0x0000-0x3FFF (16 KB), dmem SRAM 0x4000-0x4FFF. Code/rodata in
  * ROM; data/bss/stack in SRAM.
  * boot.S copies .data from its ROM load image and zeroes .bss. */
 ENTRY(_start)
 
 MEMORY
 {
-    rom (rx)  : ORIGIN = 0x00000000, LENGTH = 0x2000
-    ram (rwx) : ORIGIN = 0x00002000, LENGTH = 0x1000
+    rom (rx)  : ORIGIN = 0x00000000, LENGTH = 0x4000
+    ram (rwx) : ORIGIN = 0x00004000, LENGTH = 0x1000
 }
 
 SECTIONS
@@ -18,7 +18,7 @@ SECTIONS
         *(.rodata .rodata.*)
     } > rom
 
-    /* SRAM mailbox @0x2000 (fw/main.c): reserve 128 B (32 words) so
+    /* SRAM mailbox @0x4000 (fw/main.c): reserve 128 B (32 words) so
      * .data/.bss cannot collide with it. Milestone 5y fix: the old
      * 64 B reservation was overrun by mailbox indices 16..20 (added
      * 5q-5u), which aliased g_dlms in .bss -- RTC/UART/relay mailbox
@@ -43,5 +43,5 @@ SECTIONS
 
     __stack_top = ORIGIN(ram) + LENGTH(ram);
 
-    ASSERT(SIZEOF(.text) + SIZEOF(.data) <= 0x2000, "firmware exceeds 8 KB imem ROM")
+    ASSERT(SIZEOF(.text) + SIZEOF(.data) <= 0x4000, "firmware exceeds 16 KB imem ROM")
 }

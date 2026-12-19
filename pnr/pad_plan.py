@@ -84,7 +84,7 @@ PADS = [
 ]
 
 PAD_W, PAD_H, CORNER = 75.0, 350.0, 355.0  # um, LEF
-LOGIC_MM2 = 0.835          # 5ac sync-reset logic
+LOGIC_MM2 = 0.966          # 5al logic incl AES+TRNG
 SRAM_MM2 = 1.865           # 12x OCD macros (8 KB imem + 4 KB dmem)
 SRAM16_MM2 = SRAM_MM2 + 1.243   # +8 macros for 16 KB imem (5af option 1)
 AFE_MM2 = 0.33             # est: 3 modulator channels + shared bandgap
@@ -156,13 +156,17 @@ def gen_verilog():
                 f"    gf180mcu_ocd_io__asig_3p3 {inst} "
                 f"(.ASIG3V3(pad_{name}));  // {side}, core net {sig}")
         elif kind in ("dvdd", "dvss", "brk5"):
-            lines.append(f"    gf180mcu_ocd_io__{kind} {inst} ();  // {side}")
+            # keep: no signal ports -> synthesis deletes them
+            # otherwise (measured 5an: PadRing "No instance
+            # u_pad_avss"); power connection is via PDN/global nets.
+            lines.append(f'    (* keep = "true" *) gf180mcu_ocd_io__{kind} {inst} ();  // {side}')
         elif kind == "avdd":
-            lines.append(f"    gf180mcu_ocd_io__vdd {inst} ();  // {side}")
+            lines.append(f'    (* keep = "true" *) gf180mcu_ocd_io__vdd {inst} ();  // {side}')
         elif kind == "avss":
-            lines.append(f"    gf180mcu_ocd_io__vss {inst} ();  // {side}")
-    for c in ("sw", "se", "ne", "nw"):
-        lines.append(f"    gf180mcu_ocd_io__cor u_cor_{c} ();")
+            lines.append(f'    (* keep = "true" *) gf180mcu_ocd_io__vss {inst} ();  // {side}')
+    # Corners NOT in RTL (5an): LibreLane Chip flow pad placer
+    # (place_corners PAD_CORNER) inserts them; RTL copies would be
+    # unplaced duplicates.
     lines.append("endmodule")
     lines.append("`default_nettype wire")
     return "\n".join(lines) + "\n"
@@ -173,7 +177,7 @@ def main():
     for _, side, *_ in PADS:
         counts[side] = counts.get(side, 0) + 1
     total = len(PADS)
-    print(f"pads total {total} (incl. 1 brk5, 4 corners extra); "
+    print(f"pads total {total} (incl. 1 brk5; corners inserted by pad placer); "
           f"per side {counts}")
     for die in (2600, 2900, 3100, 3300):
         cap = side_capacity(die)

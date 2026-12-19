@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tiny RV32I assembler for the soc_full integration test program.
 Mirrors fw/main.c's flow: enable metrology (CTRL=3), poll STATUS.done,
-read P_SUM, store LO/HI + marker to SRAM @0x1000, spin.
+read P_SUM, store LO/HI + marker to SRAM @0x4000, spin.
 Output: tb/soc_test.hex (one 32-bit word per line, $readmemh format).
 """
 def lui(rd, imm20):   return (imm20 << 12) | (rd << 7) | 0x37
@@ -25,7 +25,7 @@ prog = [
     beq(3, 0, -8),            # back to poll
     lw(4, 1, 16),             # P_SUM_LO
     lw(5, 1, 20),             # P_SUM_HI
-    lui(6, 1),                # x6 = 0x1000 SRAM base
+    lui(6, 4),                # x6 = 0x4000 SRAM base (5an)
     sw(4, 6, 0),              # SRAM[0] = P_SUM_LO
     sw(5, 6, 4),              # SRAM[1] = P_SUM_HI
     addi(7, 0, 1),
