@@ -151,6 +151,18 @@ if { $::env(PDN_CORE_RING) == 1 } {
             set pdn_core_horizontal_layer $::env(PDN_CORE_HORIZONTAL_LAYER)
         }
 
+        # 5ay: upstream template built arg_list but never called
+        # add_pdn_ring, so PDN_CORE_RING=true was a no-op and the
+        # core VDD/VSS grid stayed an island inside [380,2920],
+        # never tied to the DVDD/DVSS pads (check_sram_pdn.py).
+        add_pdn_ring \
+            -grid stdcell_grid \
+            -layers "$pdn_core_vertical_layer $pdn_core_horizontal_layer" \
+            -widths "$::env(PDN_CORE_RING_VWIDTH) $::env(PDN_CORE_RING_HWIDTH)" \
+            -spacings "$::env(PDN_CORE_RING_VSPACING) $::env(PDN_CORE_RING_HSPACING)" \
+            -core_offsets "$::env(PDN_CORE_RING_VOFFSET) $::env(PDN_CORE_RING_HOFFSET)" \
+            {*}$arg_list
+
                 if { [info exists ::env(PDN_CORE_VERTICAL_LAYER)] } {
             add_pdn_connect \
                 -grid stdcell_grid \

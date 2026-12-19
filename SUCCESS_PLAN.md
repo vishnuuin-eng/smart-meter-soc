@@ -959,3 +959,20 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        Five gate docs in adc/. PPA unchanged. DRT relaunched detached
        (run_5ax_drt.log). Decision: re-spec energy criteria vs chop+
        loop redesign.
+5ay. [x] SRAM PDN proof + core-to-pad tie diagnosis (2026-12-20):
+       pnr/check_sram_pdn.py on PDN-step DEF/PSM/LEF: all 20 macros
+       146 VDD + 144 VSS M3-M4 vias on edge tabs, 40/40 power
+       iterms on VDD/VSS -- SRAM hookup proven (5aa fix works).
+       Real defect: core grid extent [380,2920] island, never tied
+       to DVDD/DVSS pads; pdn_cfg.tcl core-ring block never called
+       add_pdn_ring (template bug, enabling ring was a no-op).
+       Fixed call + PDN_CORE_RING/CONNECT_TO_PADS/offset20, fresh
+       run RUN_2026-12-19_19-33-23 to GeneratePDN (first droop_comp
+       netlist): extent reaches 355um but ring trimmed to 94.6um
+       SW stub, connect_to_pads found no pads -- pad tie still
+       unproven, checker gates ring length >=4000um. Resume-from-
+       GeneratePDN fails PDN-0179 (grid exists); fresh front-end
+       needed per PDN iteration. Next: ring -power_pads/-ground_
+       pads + Metal5 pad layers, then full PnR rerun + DRT (old
+       DRT netlist obsolete). PPA unchanged die 3.3x3.3, logic
+       ~1.03, SRAM 3.109, keepout 0.33, AFE 4.77mW tt.

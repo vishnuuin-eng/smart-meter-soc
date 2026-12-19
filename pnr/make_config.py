@@ -147,6 +147,15 @@ for inst, x, y in macros:
     A(f'      "{inst}":')
     A(f"        location: [{x}, {y}]")
     A("        orientation: N")
+# 5ay: core VDD/VSS grid was an island -- PDN step DEF extent
+# [380,2920] never reached the pad ring (PDN_CORE_RING default
+# false, connect-to-pads false), so PSM flagged every SRAM/tap
+# instance unconnected despite 146/144 edge-tab vias per macro
+# (pnr/check_sram_pdn.py). Enable the core ring tied to pads.
+A("PDN_CORE_RING: true")
+A("PDN_CORE_RING_CONNECT_TO_PADS: true")
+A("PDN_CORE_RING_VOFFSET: 20")  # 5ay: ring in 350..380 pad/core gap, not inside core
+A("PDN_CORE_RING_HOFFSET: 20")
 A("PDN_CFG: dir::pdn_cfg.tcl")
 A("# 5aa: block Metal2/3 over macro interiors above the south pin")
 A("# strip (edge power-tab strips open to signal routing).")

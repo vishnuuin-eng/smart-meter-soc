@@ -17,7 +17,9 @@
 | Analog layout first block DRC/extraction | PASS | 5ax cap array, DRC 0 |
 | Analog LVS/PEX/post-layout sim | BLOCKED | no ports/routing yet |
 | Full-chip analog layout | BLOCKED | awaiting ADC electrical baseline approval |
-| DRT convergence / SRAM PDN | UNKNOWN | iter0 ~5.7k viol, unproven |
+| SRAM macro PDN (edge-tab vias) | PASS | 5ay: 146 VDD + 144 VSS vias/macro, iterms on net |
+| Core grid to DVDD/DVSS pad tie | FAIL | 5ay: grid island; ring trimmed to 94.6um stub, power_pads next |
+| DRT convergence | UNKNOWN | old netlist obsolete (no droop/PDN tie); rerun after pad tie |
 Decision needed from Vishnuu: (A) re-spec SNDR to energy-accuracy
 criteria (HPF mandatory) -- recommended; or (B) approve chopping +
 loop redesign to chase guaranteed SNDR>=85dB/500Hz. SMIC180/AEIC

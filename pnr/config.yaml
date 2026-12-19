@@ -16,6 +16,7 @@ VERILOG_FILES:
   - dir::../rtl/metrology_v4.v
   - dir::../rtl/meter_post_serial.v
   - dir::../rtl/cic_decimator.v
+  - dir::../rtl/droop_comp.v
   - dir::../rtl/rtc.v
   - dir::../rtl/uart.v
   - dir::../rtl/spi.v
@@ -229,6 +230,10 @@ MACROS:
       "u_core.u_soc.u_dmem.g_lane[3].u_lane":
         location: [2368, 2344]
         orientation: N
+PDN_CORE_RING: true
+PDN_CORE_RING_CONNECT_TO_PADS: true
+PDN_CORE_RING_VOFFSET: 20
+PDN_CORE_RING_HOFFSET: 20
 PDN_CFG: dir::pdn_cfg.tcl
 # 5aa: block Metal2/3 over macro interiors above the south pin
 # strip (edge power-tab strips open to signal routing).

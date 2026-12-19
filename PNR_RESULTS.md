@@ -549,3 +549,68 @@ Convergence to 0 still unproven; SRAM macro PDN still
 unproven. rtl/droop_comp.v (5au, +0.060 mm2 logic) is in
 pnr/make_config.py but NOT in this DRT netlist -- include at
 the next PnR rerun once the iter1/iter2 trend is known.
+
+## Update 2026-12-19 (milestone 5av): DRT died iter1 60%, relaunched
+
+The 5au resume (run_5au_drt2.log) died in iteration 1 at 60%
+with 6,905 violations (iter0 final 10,357; iter1 8,820 @30% ->
+6,905 @60% -- improving but slow; VM restart pattern). Relaunched
+detached from RUN_2026-12-19_10-58-05 (--from
+OpenROAD.DetailedRouting, pnr/resume_5av.sh, pnr/run_5av_drt.log);
+at report iteration 0, 80%, 5,668 violations, alive. Convergence
+to 0 and SRAM macro PDN still unproven. droop_comp (5au) still
+not in this netlist. Main 5av work was ADC Monte Carlo
+(adc/MONTE_CARLO_RESULTS.md).
+
+## Update 2026-12-19 (milestone 5aw): DRT died iter0 90%, relaunched
+
+The 5av resume (run_5av_drt.log) died in iteration 0 at 90% with
+5,668 violations (VM restart pattern, log stale). Relaunched
+detached from RUN_2026-12-19_10-58-05 (--from
+OpenROAD.DetailedRouting, pnr/resume_5aw.sh, pnr/run_5aw_drt.log),
+openroad verified alive at relaunch. Convergence to 0 and SRAM
+macro PDN still unproven. Main 5aw work was hierarchical
+transistor-level Monte Carlo (adc/TRANSISTOR_MC_RESULTS.md).
+
+## Update 2026-12-20 (milestone 5ay): SRAM PDN proven; core-to-pad tie missing
+
+Analog closure A-D delivered at 5ax; SNDR decision (re-spec vs
+chop+redesign) still pending Vishnuu, so this step took the next
+queue item that needs no decision: SRAM macro PDN proof (PSM
+"unproven" since 5z). New pnr/check_sram_pdn.py parses the PDN-step
+DEF + PSM reports + SRAM LEF:
+
+- SRAM hookup PROVEN: every one of 20 macros has 146 VDD + 144 VSS
+  Metal3->Metal4 vias landing on its edge tabs (x_rel 0.6/299.0 VDD,
+  2.4/300.8 VSS, aligned with LEF tab rects); OpenROAD ODB query:
+  all 40 SRAM power iterms logically on VDD/VSS. The 5aa strap fix
+  works. 40 PDN-0110 no-via warnings are VDD tab ends at macro
+  top/bottom edges only.
+- PSM failure root cause is NOT the macros: check_power_grid runs
+  pre-placement and caps at 10,000 shapes + 10,000 instances per net
+  (tap/edge cells, IO, all 20 SRAMs). The real defect it was hiding:
+  core VDD/VSS grid extent was [380,2920] -- an island never tied to
+  the DVDD/DVSS pads (pad ring inner edge 350, core 380).
+- Why: PDN_CORE_RING defaulted false, and pdn_cfg.tcl's core-ring
+  block built arg_list but never called add_pdn_ring (template bug),
+  so enabling it was a no-op (verified: identical grid). Fixed the
+  call; config now PDN_CORE_RING + CONNECT_TO_PADS true, ring
+  offsets 20 (ring in the 350..380 gap). Fresh run
+  RUN_2026-12-19_19-33-23 to GeneratePDN (also first netlist with
+  droop_comp, config regenerated): grid extent now reaches
+  355-359 um, BUT SHAPE RING total length is only 94.6 um -- pdngen
+  trimmed the ring to a SW corner stub, and connect_to_pads found
+  no pads (pad VDD pins are Metal5 iterms on net VDD, DVDD_RING is
+  a separate net). Core-to-pad tie still NOT proven; checker gate
+  now requires ring length >= 4000 um so extent alone cannot pass.
+- Resume trap measured: --from GeneratePDN on a run whose grid
+  already exists fails PDN-0179 channel repair even with ring off;
+  PDN iterations need a fresh front-end run (~7 min to GeneratePDN).
+- Next PDN iteration: add_pdn_ring -power_pads/-ground_pads naming
+  the 8 u_pad_dvdd/dvss instances + -connect_to_pad_layers Metal5,
+  or explicit Metal5 straps from grid stripes to pad VDD pins;
+  verify with check_sram_pdn.py + PSM SRAM/tap classes dropping.
+  DRT: old netlist (no droop_comp, island PDN) is obsolete -- do
+  not resume it; full rerun after pad tie, then DRT convergence.
+PPA unchanged: die 3.3x3.3 mm, logic ~1.03 mm2 (incl. droop 0.060),
+SRAM 3.109 mm2, AFE keepout 0.33 mm2, AFE 4.77 mW tt.
