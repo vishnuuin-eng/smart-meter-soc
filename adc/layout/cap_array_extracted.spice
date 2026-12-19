@@ -1,0 +1,18 @@
+* NGSPICE file created from cap_array.ext - technology: gf180mcuD
+
+.subckt cap_mim_2p0fF_2K88TD
+X0 m4_n3280_n3160# m4_n3400_n3280# cap_mim_2f0_m4m5_noshield c_width=31.6u c_length=31.6u
+.ends
+
+.subckt cap_mim_2p0fF_3ZBRVE
+X0 m4_n4590_n4470# m4_n4710_n4590# cap_mim_2f0_m4m5_noshield c_width=44.7u c_length=44.7u
+.ends
+
+
+* Top level circuit cap_array
+
+Xcs1 cap_mim_2p0fF_2K88TD
+Xcf1 cap_mim_2p0fF_3ZBRVE
+Xcd1 cap_mim_2p0fF_2K88TD
+.end
+

@@ -946,3 +946,16 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        decision (energy criteria vs loop redesign), DRT
        convergence, analog layout+LVS/PEX, post-route STA/DRC/LVS,
        EM/IR+DFM, SPI overlay + SET/block/event.
+5ax. [x] Analog closure audit A-D (2026-12-19/20): deterministic OTA
+       offset sweep non-monotonic (0mV spec61%, +-0.02mV spec0%, +-0.5mV
+       lock100%) -- static offset triggers pattern locking by existence,
+       not magnitude. FFT audit PASS (coherent 225Hz, rect, bins1-20).
+       Corrective arch M=512: chop fs/2 spec54.5%/med86.5, chop fs/64
+       56.8%/87.0 (zero-offset baseline, still bimodal); auto-zero/
+       trim/pair-x4/feedforward all ~5% spec -- REJECTED as SNDR fixes.
+       DC accuracy separate: offset 1:1, HPF removes, energy PASS.
+       First layout block: Int1 cap array Cs/Cd 2.02pF Cf 4.02pF Magic
+       PCell, DRC 0, extraction correct; LVS/PEX BLOCKED (no ports).
+       Five gate docs in adc/. PPA unchanged. DRT relaunched detached
+       (run_5ax_drt.log). Decision: re-spec energy criteria vs chop+
+       loop redesign.

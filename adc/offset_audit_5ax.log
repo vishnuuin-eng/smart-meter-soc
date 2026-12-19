@@ -1,0 +1,60 @@
+== A FFT validation (synthetic, coherent 225Hz, rect window) ==
+noise sigma 0.001 meas SNDR500 81.18 dB expect 80.10 dB err +1.08
+noise sigma 0.010 meas SNDR500 61.41 dB expect 60.10 dB err +1.31
+noise sigma 0.100 meas SNDR500 39.70 dB expect 40.10 dB err -0.41
+off-bin (9.5) pure sine, rect: apparent SNDR500 -1.2 dB (leakage artefact, coherent tone required)
+== B deterministic OTA offset sweep, amp201mV, M=256 ==
+offset +0.00 mV              M=256 lock  35.2% spec>=85  61.3% med  87.7 p5  59.3 p95  92.0 meanDC +0.000 mV sd 0.014
+offset +0.02 mV              M=256 lock  80.1% spec>=85   0.0% med  73.5 p5  60.7 p95  76.6 meanDC +0.021 mV sd 0.011
+offset -0.02 mV              M=256 lock  77.0% spec>=85   0.0% med  73.9 p5  61.0 p95  76.5 meanDC -0.021 mV sd 0.010
+offset +0.05 mV              M=256 lock  36.3% spec>=85  34.4% med  82.8 p5  59.0 p95  90.6 meanDC +0.051 mV sd 0.015
+offset -0.05 mV              M=256 lock  35.2% spec>=85  35.9% med  82.8 p5  59.0 p95  90.9 meanDC -0.050 mV sd 0.014
+offset +0.10 mV              M=256 lock  33.6% spec>=85   2.7% med  78.8 p5  58.8 p95  83.9 meanDC +0.100 mV sd 0.014
+offset -0.10 mV              M=256 lock  28.1% spec>=85   1.6% med  78.4 p5  58.8 p95  83.9 meanDC -0.100 mV sd 0.013
+offset +0.25 mV              M=256 lock  95.3% spec>=85   0.0% med  72.0 p5  61.4 p95  75.0 meanDC +0.248 mV sd 0.009
+offset -0.25 mV              M=256 lock  96.1% spec>=85   0.0% med  71.8 p5  61.1 p95  74.9 meanDC -0.248 mV sd 0.010
+offset +0.50 mV              M=256 lock 100.0% spec>=85   0.0% med  66.1 p5  64.2 p95  68.2 meanDC +0.496 mV sd 0.012
+offset -0.50 mV              M=256 lock 100.0% spec>=85   0.0% med  65.9 p5  64.1 p95  68.0 meanDC -0.498 mV sd 0.012
+offset +1.00 mV              M=256 lock  43.4% spec>=85  15.2% med  76.2 p5  59.0 p95  89.2 meanDC +0.998 mV sd 0.013
+offset -1.00 mV              M=256 lock  45.7% spec>=85  15.6% med  75.7 p5  59.1 p95  89.7 meanDC -0.997 mV sd 0.013
+offset +2.00 mV              M=256 lock  69.9% spec>=85   6.2% med  70.2 p5  59.6 p95  86.2 meanDC +1.999 mV sd 0.012
+offset -2.00 mV              M=256 lock  73.0% spec>=85   3.9% med  70.7 p5  59.7 p95  84.7 meanDC -1.997 mV sd 0.012
+offset +5.00 mV              M=256 lock  77.7% spec>=85   5.1% med  69.8 p5  59.3 p95  85.6 meanDC +4.993 mV sd 0.016
+offset -5.00 mV              M=256 lock  79.7% spec>=85   6.2% med  68.6 p5  59.8 p95  86.6 meanDC -4.992 mV sd 0.016
+== C corrective architectures, amp201mV, M=512 ==
+as-built sigma1.23mV         M=512 lock  78.3% spec>=85   4.7% med  69.2 p5  59.8 p95  84.9 meanDC -0.038 mV sd 1.244
+chop fs/2                    M=512 lock  39.5% spec>=85  54.5% med  86.5 p5  59.3 p95  91.5 meanDC -0.001 mV sd 0.015
+chop fs/64 (6.4kHz)          M=512 lock  37.1% spec>=85  56.8% med  87.0 p5  59.2 p95  91.9 meanDC +0.000 mV sd 0.015
+auto-zero resid50uV          M=512 lock  77.5% spec>=85   5.5% med  69.0 p5  59.8 p95  85.7 meanDC -0.002 mV sd 0.051
+factory trim +-100uV         M=512 lock  76.4% spec>=85   7.4% med  69.6 p5  59.7 p95  88.2 meanDC -0.002 mV sd 0.058
+input pair x4 sigma/2        M=512 lock  76.4% spec>=85   5.3% med  69.5 p5  59.9 p95  85.6 meanDC +0.059 mV sd 0.595
+feedforward c=0.75           M=512 lock  78.3% spec>=85   5.9% med  69.3 p5  60.0 p95  86.2 meanDC +0.005 mV sd 1.238
+== D DC accuracy: density mean vs DC input (no sine), M=64 ==
+DCin     +0 mV offset +0 mV -> mean out   -0.002 mV err  -0.002 mV
+DCin    +10 mV offset +0 mV -> mean out   +9.988 mV err  -0.012 mV
+DCin    -10 mV offset +0 mV -> mean out   -9.987 mV err  +0.013 mV
+DCin   +100 mV offset +0 mV -> mean out  +99.857 mV err  -0.143 mV
+DCin   -100 mV offset +0 mV -> mean out  -99.855 mV err  +0.145 mV
+DCin   +200 mV offset +0 mV -> mean out +199.714 mV err  -0.286 mV
+DCin   -200 mV offset +0 mV -> mean out -199.714 mV err  +0.286 mV
+DCin     +0 mV offset +1 mV -> mean out   +0.995 mV err  +0.995 mV
+DCin    +10 mV offset +1 mV -> mean out  +10.986 mV err  +0.986 mV
+DCin    -10 mV offset +1 mV -> mean out   -8.988 mV err  +1.012 mV
+DCin   +100 mV offset +1 mV -> mean out +100.858 mV err  +0.858 mV
+DCin   -100 mV offset +1 mV -> mean out  -98.859 mV err  +1.141 mV
+DCin   +200 mV offset +1 mV -> mean out +200.716 mV err  +0.716 mV
+DCin   -200 mV offset +1 mV -> mean out -198.709 mV err  +1.291 mV
+DCin     +0 mV offset -1 mV -> mean out   -0.997 mV err  -0.997 mV
+DCin    +10 mV offset -1 mV -> mean out   +8.988 mV err  -1.012 mV
+DCin    -10 mV offset -1 mV -> mean out  -10.987 mV err  -0.987 mV
+DCin   +100 mV offset -1 mV -> mean out  +98.859 mV err  -1.141 mV
+DCin   -100 mV offset -1 mV -> mean out -100.860 mV err  -0.860 mV
+DCin   +200 mV offset -1 mV -> mean out +198.708 mV err  -1.292 mV
+DCin   -200 mV offset -1 mV -> mean out -200.719 mV err  -0.719 mV
+DCin     +0 mV offset +2 mV -> mean out   +1.995 mV err  +1.995 mV
+DCin    +10 mV offset +2 mV -> mean out  +11.980 mV err  +1.980 mV
+DCin    -10 mV offset +2 mV -> mean out   -7.987 mV err  +2.013 mV
+DCin   +100 mV offset +2 mV -> mean out +101.855 mV err  +1.855 mV
+DCin   -100 mV offset +2 mV -> mean out  -97.855 mV err  +2.145 mV
+DCin   +200 mV offset +2 mV -> mean out +201.716 mV err  +1.716 mV
+DCin   -200 mV offset +2 mV -> mean out -197.712 mV err  +2.288 mV
