@@ -109,9 +109,6 @@ module chip_pads (
     wire av_i_sense_n;  // to AFE (not yet laid out)
     wire av_in_sense_p;  // to AFE (not yet laid out)
     wire av_in_sense_n;  // to AFE (not yet laid out)
-    (* keep *) wire adc_dit_v, adc_ditb_v;  // to AFE dither caps (5as)
-    (* keep *) wire adc_dit_i, adc_ditb_i;
-    (* keep *) wire adc_dit_n, adc_ditb_n;
 
     chip_top u_core (
         .clk(clk),
@@ -126,9 +123,6 @@ module chip_pads (
         .adc_comp_clk1n(adc_comp_clk1n),
         .adc_comp_clk2(adc_comp_clk2),
         .adc_latch_en(adc_latch_en),
-        .adc_dit_v(adc_dit_v), .adc_ditb_v(adc_ditb_v),
-        .adc_dit_i(adc_dit_i), .adc_ditb_i(adc_ditb_i),
-        .adc_dit_n(adc_dit_n), .adc_ditb_n(adc_ditb_n),
         .uart_rxd(uart_rxd),
         .uart_txd(uart_txd),
         .spi_sck(spi_sck),
@@ -145,6 +139,7 @@ module chip_pads (
         .cpu_fault(cpu_fault)
     );
 
+    (* keep = "true" *) gf180mcu_ocd_io__brk5 u_pad_brk_s0 ();  // S
     (* keep = "true" *) gf180mcu_ocd_io__vss u_pad_avss ();  // S
     gf180mcu_ocd_io__asig_3p3 u_pad_v_sense_p (.ASIG3V3(pad_v_sense_p));  // S, core net av_v_sense_p
     gf180mcu_ocd_io__asig_3p3 u_pad_v_sense_n (.ASIG3V3(pad_v_sense_n));  // S, core net av_v_sense_n
@@ -160,6 +155,8 @@ module chip_pads (
     gf180mcu_ocd_io__in_c u_pad_mclk (.PU(1'b0), .PD(1'b0), .PAD(pad_mclk), .Y(mclk));  // S
     gf180mcu_ocd_io__in_s u_pad_rst_n (.PU(1'b1), .PD(1'b0), .PAD(pad_rst_n), .Y(rst_n));  // S
     (* keep = "true" *) gf180mcu_ocd_io__dvdd u_pad_dvdd_s ();  // S
+    (* keep = "true" *) gf180mcu_ocd_io__vdd u_pad_vdd_s ();  // S
+    (* keep = "true" *) gf180mcu_ocd_io__vss u_pad_vss_s ();  // S
     (* keep = "true" *) gf180mcu_ocd_io__dvdd u_pad_dvdd_w ();  // W
     gf180mcu_ocd_io__in_s u_pad_uart_rxd (.PU(1'b1), .PD(1'b0), .PAD(pad_uart_rxd), .Y(uart_rxd));  // W
     gf180mcu_ocd_io__bi_t u_pad_uart_txd (.CS(1'b0), .SL(1'b1), .IE(1'b0), .OE(1'b1), .PU(1'b0), .PD(1'b0), .A(uart_txd), .PDRV0(1'b1), .PDRV1(1'b0), .PAD(pad_uart_txd), .Y());  // W PDRV=1
@@ -171,6 +168,8 @@ module chip_pads (
     gf180mcu_ocd_io__bi_t u_pad_spi_cs_n2 (.CS(1'b0), .SL(1'b1), .IE(1'b0), .OE(1'b1), .PU(1'b0), .PD(1'b0), .A(spi_cs_n[2]), .PDRV0(1'b1), .PDRV1(1'b0), .PAD(pad_spi_cs_n2), .Y());  // W PDRV=1
     gf180mcu_ocd_io__bi_t u_pad_spi_cs_n3 (.CS(1'b0), .SL(1'b1), .IE(1'b0), .OE(1'b1), .PU(1'b0), .PD(1'b0), .A(spi_cs_n[3]), .PDRV0(1'b1), .PDRV1(1'b0), .PAD(pad_spi_cs_n3), .Y());  // W PDRV=1
     (* keep = "true" *) gf180mcu_ocd_io__dvss u_pad_dvss_w ();  // W
+    (* keep = "true" *) gf180mcu_ocd_io__vdd u_pad_vdd_w ();  // W
+    (* keep = "true" *) gf180mcu_ocd_io__vss u_pad_vss_w ();  // W
     gf180mcu_ocd_io__in_s u_pad_relay_zc (.PU(1'b0), .PD(1'b0), .PAD(pad_relay_zc), .Y(relay_zc));  // W
     gf180mcu_ocd_io__in_s u_pad_relay_fb (.PU(1'b1), .PD(1'b0), .PAD(pad_relay_fb), .Y(relay_fb));  // W
     gf180mcu_ocd_io__bi_t u_pad_relay_coil_set (.CS(1'b0), .SL(1'b1), .IE(1'b0), .OE(1'b1), .PU(1'b0), .PD(1'b0), .A(relay_coil_set), .PDRV0(1'b1), .PDRV1(1'b1), .PAD(pad_relay_coil_set), .Y());  // W PDRV=3
@@ -199,6 +198,8 @@ module chip_pads (
     gf180mcu_ocd_io__bi_t u_pad_lcd_com3 (.CS(1'b0), .SL(1'b1), .IE(1'b0), .OE(1'b1), .PU(1'b0), .PD(1'b0), .A(lcd_com[3]), .PDRV0(1'b0), .PDRV1(1'b0), .PAD(pad_lcd_com3), .Y());  // N PDRV=0
     gf180mcu_ocd_io__bi_t u_pad_lcd_pol (.CS(1'b0), .SL(1'b1), .IE(1'b0), .OE(1'b1), .PU(1'b0), .PD(1'b0), .A(lcd_pol), .PDRV0(1'b0), .PDRV1(1'b0), .PAD(pad_lcd_pol), .Y());  // N PDRV=0
     (* keep = "true" *) gf180mcu_ocd_io__dvss u_pad_dvss_n ();  // N
+    (* keep = "true" *) gf180mcu_ocd_io__vdd u_pad_vdd_n ();  // N
+    (* keep = "true" *) gf180mcu_ocd_io__vss u_pad_vss_n ();  // N
     (* keep = "true" *) gf180mcu_ocd_io__dvdd u_pad_dvdd_e ();  // E
     gf180mcu_ocd_io__bi_t u_pad_lcd_seg16 (.CS(1'b0), .SL(1'b1), .IE(1'b0), .OE(1'b1), .PU(1'b0), .PD(1'b0), .A(lcd_seg[16]), .PDRV0(1'b0), .PDRV1(1'b0), .PAD(pad_lcd_seg16), .Y());  // E PDRV=0
     gf180mcu_ocd_io__bi_t u_pad_lcd_seg17 (.CS(1'b0), .SL(1'b1), .IE(1'b0), .OE(1'b1), .PU(1'b0), .PD(1'b0), .A(lcd_seg[17]), .PDRV0(1'b0), .PDRV1(1'b0), .PAD(pad_lcd_seg17), .Y());  // E PDRV=0
@@ -225,5 +226,7 @@ module chip_pads (
     gf180mcu_ocd_io__in_c u_pad_i_bit (.PU(1'b0), .PD(1'b0), .PAD(pad_i_bit), .Y(i_bit));  // E
     gf180mcu_ocd_io__in_c u_pad_in_bit (.PU(1'b0), .PD(1'b0), .PAD(pad_in_bit), .Y(in_bit));  // E
     (* keep = "true" *) gf180mcu_ocd_io__dvss u_pad_dvss_e ();  // E
+    (* keep = "true" *) gf180mcu_ocd_io__vdd u_pad_vdd_e ();  // E
+    (* keep = "true" *) gf180mcu_ocd_io__vss u_pad_vss_e ();  // E
 endmodule
 `default_nettype wire

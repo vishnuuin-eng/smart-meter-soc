@@ -153,9 +153,20 @@ for inst, x, y in macros:
 # instance unconnected despite 146/144 edge-tab vias per macro
 # (pnr/check_sram_pdn.py). Enable the core ring tied to pads.
 A("PDN_CORE_RING: true")
-A("PDN_CORE_RING_CONNECT_TO_PADS: true")
-A("PDN_CORE_RING_VOFFSET: 20")  # 5ay: ring in 350..380 pad/core gap, not inside core
-A("PDN_CORE_RING_HOFFSET: 20")
+# 5az: 5ay ring at offset +20 sat at 355-360, INSIDE the pad
+# footprint (pads 26+350=376 inner edge) and pdngen trimmed it to
+# a 94.6 um corner stub. Ring must be inside the core: negative
+# offset. Width 4/spacing 2 (was 1.6/1.7 default: too narrow for
+# core supply). Pad tie is explicit Metal2-finger straps in
+# pdn_cfg.tcl (connect_to_pads finds no pads: core VDD/VSS exits
+# __vdd/__vss pads on Metal2, not Metal5 tabs).
+A("PDN_CORE_RING_CONNECT_TO_PADS: false")
+A("PDN_CORE_RING_VOFFSET: -10")
+A("PDN_CORE_RING_HOFFSET: -10")
+A("PDN_CORE_RING_VWIDTH: 4.0")
+A("PDN_CORE_RING_HWIDTH: 4.0")
+A("PDN_CORE_RING_VSPACING: 2.0")
+A("PDN_CORE_RING_HSPACING: 2.0")
 A("PDN_CFG: dir::pdn_cfg.tcl")
 A("# 5aa: block Metal2/3 over macro interiors above the south pin")
 A("# strip (edge power-tab strips open to signal routing).")

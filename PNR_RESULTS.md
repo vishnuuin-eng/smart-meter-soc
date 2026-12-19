@@ -614,3 +614,53 @@ DEF + PSM reports + SRAM LEF:
   not resume it; full rerun after pad tie, then DRT convergence.
 PPA unchanged: die 3.3x3.3 mm, logic ~1.03 mm2 (incl. droop 0.060),
 SRAM 3.109 mm2, AFE keepout 0.33 mm2, AFE 4.77 mW tt.
+
+## Update 2026-12-20 (milestone 5az): core-to-pad PDN tie proven
+
+5ay left the core grid an island. Root causes measured this step:
+
+- The 5ay ring (offset +20) sat at 355-360 um, INSIDE the pad
+  footprint (pads placed at 26 um, 350 deep, inner edge 376), so
+  pdngen trimmed it to the 94.6 um corner stub. Ring now inside
+  the core: offset -10, width 4.0/spacing 2.0 (was 1.6/1.7).
+  Measured centres: S/W VSS 382.24, VDD 388.24; N VDD 2908.48,
+  VSS 2914.48; E VDD 2911.84, VSS 2917.84. SHAPE RING length
+  15,056.8 um (gate 4,000). West ring segments survive only in
+  macro-row gaps (SRAM column abuts core edge x=380).
+- Supply architecture was wrong: dvdd/dvss pads feed only the IO
+  supply (VDD pin is `noconn` in the dvdd extracted netlist);
+  core VDD/VSS exits __vdd/__vss pads on Metal2 inner-edge
+  fingers (6 fingers/pad, LEF). The only such pads were
+  AVDD/AVSS, i.e. the whole core was fed by one analog pad, and
+  the south analog VDD segment was not isolated at the west end.
+  Fix (pnr/pad_plan.py): one core vdd/vss pair per side
+  (u_pad_vdd_s/w/n/e, u_pad_vss_s/w/n/e) + brk_s0 west break;
+  89 pads total (S18/W18/N25/E28, side cap 34 at 3.3 mm, die
+  unchanged). brk5 breaks VDD/DVDD/DVSS, passes VSS (common
+  ground, analog VDD segment isolated at both ends).
+- Metal5 tab straps would short the interleaved DVDD/DVSS tabs
+  in the pad-edge channels; pdngen -connect_to_pads finds no
+  pads. Explicit straps in pnr/pdn_cfg.tcl (sm_pad_straps):
+  each Metal2 finger extended to the ring, Metal3/4/5 patches,
+  via stacks (Via2/3/4_HH grid 1.4 um) at finger zone + Via4 at
+  ring band; 48 finger straps (24/net). West straps run on
+  Metal5 over the SRAM column to the first vertical Metal4
+  stripe (VDD x=703.76, VSS x=707.06); west Metal2/3/4 truncated
+  at x=380 -- patch overlapping the macro channel x380-382.5
+  made pdngen channel repair fail PDN-0179 (measured, standalone
+  iteration on the tap-step ODB).
+- Proof: full flow to OpenROAD.GeneratePDN
+  (RUN_2026-12-19_20-10-49), pnr/check_sram_pdn.py PASS: SRAM
+  edge-tab vias min 122 VDD / 144 VSS per macro (one west-column
+  macro 122 vs 146, strap displacement, still >>1), grid extent
+  368..2932 both nets (crosses pad inner edge), ring
+  15,056.8 um, straps 24/net. PSM still reports connectivity
+  errors pre-placement (VDD 5,364 / VSS 7,204 unconnected shapes,
+  down from the 10,000 cap; remaining are SRAM/IO abstract-internal
+  geometry PSM cannot see through) -- not claimed as PSM pass.
+- Full PnR rerun launched detached (pnr/run_5az_full.log) for
+  DRT convergence on the new netlist/PDN; old DRT obsolete.
+PPA unchanged: die 3.3x3.3 mm, logic ~1.03 mm2, SRAM 3.109 mm2,
+AFE keepout 0.33 mm2, AFE 4.77 mW tt. +9 pad slots, no die cost.
+Next: DRT iter trend, post-route STA ss/ff + DRC/LVS, EM/IR+DFM,
+SPI overlay + SET/block/event. SNDR decision still pending.

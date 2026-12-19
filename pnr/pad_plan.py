@@ -24,10 +24,15 @@ RTL = os.path.join(HERE, "..", "rtl", "chip_pads.v")
 JSON_OUT = os.path.join(HERE, "pad_plan.json")
 
 # (pad_name, side, kind, core_signal_or_None, config)
-# kind: in_c in_s out asig dvdd dvss avdd avss brk5
+# kind: in_c in_s out asig dvdd dvss avdd avss vdd vss brk5
+# 5az: dvdd/dvss = IO supply only (VDD pin noconn in dvdd cell);
+# core VDD/VSS exits __vdd/__vss pads on Metal2 inner-edge fingers.
+# Added one core vdd/vss pair per side + brk_s0 so the south analog
+# VDD segment (avdd) is isolated at both ends (brk5 passes VSS).
 # config for out: PDRV value; for in: 'PU'/'PD'/'' pull
 PADS = [
     # South: analog sense + clocks/reset (quiet side, away from LCD/SPI)
+    ("brk_s0",      "S", "brk5", None, ""),   # analog segment west break (5az)
     ("avss",        "S", "avss", None, ""),
     ("v_sense_p",   "S", "asig", "av_v_sense_p", ""),
     ("v_sense_n",   "S", "asig", "av_v_sense_n", ""),
@@ -43,6 +48,8 @@ PADS = [
     ("mclk",        "S", "in_c", "mclk", ""),
     ("rst_n",       "S", "in_s", "rst_n", "PU"),
     ("dvdd_s",      "S", "dvdd", None, ""),
+    ("vdd_s",       "S", "vdd", None, ""),   # core supply (5az)
+    ("vss_s",       "S", "vss", None, ""),
     # West: comms + relay
     ("dvdd_w",      "W", "dvdd", None, ""),
     ("uart_rxd",    "W", "in_s", "uart_rxd", "PU"),
@@ -55,6 +62,8 @@ PADS = [
     ("spi_cs_n2",   "W", "out",  "spi_cs_n[2]", 1),
     ("spi_cs_n3",   "W", "out",  "spi_cs_n[3]", 1),
     ("dvss_w",      "W", "dvss", None, ""),
+    ("vdd_w",       "W", "vdd", None, ""),
+    ("vss_w",       "W", "vss", None, ""),
     ("relay_zc",    "W", "in_s", "relay_zc", ""),
     ("relay_fb",    "W", "in_s", "relay_fb", "PU"),
     ("relay_coil_set",   "W", "out", "relay_coil_set", 3),
@@ -69,6 +78,8 @@ PADS = [
     ("lcd_com3",    "N", "out",  "lcd_com[3]", 0),
     ("lcd_pol",     "N", "out",  "lcd_pol", 0),
     ("dvss_n",      "N", "dvss", None, ""),
+    ("vdd_n",       "N", "vdd", None, ""),
+    ("vss_n",       "N", "vss", None, ""),
     # East: LCD seg[16..31] + ADC test pads (rev A only)
     ("dvdd_e",      "E", "dvdd", None, ""),
 ] + [(f"lcd_seg{i}", "E", "out", f"lcd_seg[{i}]", 0) for i in range(16, 32)] + [
@@ -81,6 +92,8 @@ PADS = [
     ("i_bit",       "E", "in_c", "i_bit", ""),
     ("in_bit",      "E", "in_c", "in_bit", ""),
     ("dvss_e",      "E", "dvss", None, ""),
+    ("vdd_e",       "E", "vdd", None, ""),
+    ("vss_e",       "E", "vss", None, ""),
 ]
 
 PAD_W, PAD_H, CORNER = 75.0, 350.0, 355.0  # um, LEF
@@ -160,9 +173,9 @@ def gen_verilog():
             # otherwise (measured 5an: PadRing "No instance
             # u_pad_avss"); power connection is via PDN/global nets.
             lines.append(f'    (* keep = "true" *) gf180mcu_ocd_io__{kind} {inst} ();  // {side}')
-        elif kind == "avdd":
+        elif kind in ("avdd", "vdd"):
             lines.append(f'    (* keep = "true" *) gf180mcu_ocd_io__vdd {inst} ();  // {side}')
-        elif kind == "avss":
+        elif kind in ("avss", "vss"):
             lines.append(f'    (* keep = "true" *) gf180mcu_ocd_io__vss {inst} ();  // {side}')
     # Corners NOT in RTL (5an): LibreLane Chip flow pad placer
     # (place_corners PAD_CORNER) inserts them; RTL copies would be

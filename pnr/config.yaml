@@ -44,6 +44,7 @@ PAD_PLACE_IO_TERMINALS:
   - gf180mcu_ocd_io__vss/VSS
   - gf180mcu_ocd_io__vdd/VDD
 PAD_SOUTH:
+  - u_pad_brk_s0
   - u_pad_avss
   - u_pad_v_sense_p
   - u_pad_v_sense_n
@@ -59,6 +60,8 @@ PAD_SOUTH:
   - u_pad_mclk
   - u_pad_rst_n
   - u_pad_dvdd_s
+  - u_pad_vdd_s
+  - u_pad_vss_s
 PAD_WEST:
   - u_pad_dvdd_w
   - u_pad_uart_rxd
@@ -71,6 +74,8 @@ PAD_WEST:
   - u_pad_spi_cs_n2
   - u_pad_spi_cs_n3
   - u_pad_dvss_w
+  - u_pad_vdd_w
+  - u_pad_vss_w
   - u_pad_relay_zc
   - u_pad_relay_fb
   - u_pad_relay_coil_set
@@ -100,6 +105,8 @@ PAD_NORTH:
   - u_pad_lcd_com3
   - u_pad_lcd_pol
   - u_pad_dvss_n
+  - u_pad_vdd_n
+  - u_pad_vss_n
 PAD_EAST:
   - u_pad_dvdd_e
   - u_pad_lcd_seg16
@@ -127,6 +134,8 @@ PAD_EAST:
   - u_pad_i_bit
   - u_pad_in_bit
   - u_pad_dvss_e
+  - u_pad_vdd_e
+  - u_pad_vss_e
 # Die 3.3x3.3 mm; pad ring 350 um deep/side. 5aq: core inset
 # a further 30 um ([380,380]-[2920,2920]) -- DRT-0218 diagnosis:
 # all 5 disconnected-guide nets had every pin within ~20 um of
@@ -231,9 +240,13 @@ MACROS:
         location: [2368, 2344]
         orientation: N
 PDN_CORE_RING: true
-PDN_CORE_RING_CONNECT_TO_PADS: true
-PDN_CORE_RING_VOFFSET: 20
-PDN_CORE_RING_HOFFSET: 20
+PDN_CORE_RING_CONNECT_TO_PADS: false
+PDN_CORE_RING_VOFFSET: -10
+PDN_CORE_RING_HOFFSET: -10
+PDN_CORE_RING_VWIDTH: 4.0
+PDN_CORE_RING_HWIDTH: 4.0
+PDN_CORE_RING_VSPACING: 2.0
+PDN_CORE_RING_HSPACING: 2.0
 PDN_CFG: dir::pdn_cfg.tcl
 # 5aa: block Metal2/3 over macro interiors above the south pin
 # strip (edge power-tab strips open to signal routing).

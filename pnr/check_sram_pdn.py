@@ -159,7 +159,7 @@ def main():
     # core is [380,380]-[2920,2920]). An extent inside the core means the
     # VDD/VSS island is not tied to the DVDD/DVSS pads.
     for net, (x0, y0, x1, y1) in sorted(grid_extent(step / "chip_pads.def").items()):
-        reaches = x0 < 360 or y0 < 360 or x1 > 2940 or y1 > 2940  # into pad ring, past 350..380 gap
+        reaches = x0 < 375 or y0 < 375 or x1 > 2925 or y1 > 2925  # straps cross pad inner edge 376/2924
         print(f"{net} grid extent x {x0:.1f}..{x1:.1f} y {y0:.1f}..{y1:.1f}"
               f" -> {'reaches pad ring' if reaches else 'CORE ISLAND, no pad tie'}")
         ok = ok and reaches
@@ -175,6 +175,33 @@ def main():
                 ring_len += abs(pts[1][0] - pts[0][0]) + abs(pts[1][1] - pts[0][1])
     print(f"SHAPE RING total length: {ring_len:.1f} um (gate >= 4000)")
     ok = ok and ring_len >= 4000
+    # 5az pad straps: Metal2 finger straps crossing the pad inner
+    # edge (376 / 2924) into the core ring. 4 core vdd + 4 vss
+    # pads x 6 fingers = 24 straps per net expected.
+    straps = collections.Counter()
+    net = None
+    for line in open(step / "chip_pads.def"):
+        m = re.match(r"\s+-\s+(VDD|VSS)\s+\(", line)
+        if m:
+            net = m.group(1)
+            continue
+        if re.match(r"\s+-\s+\S", line):
+            net = None
+        if net and "NEW Metal2" in line and "SHAPE STRIPE" in line:
+            pts = [(int(x) / 2000.0, int(y) / 2000.0)
+                   for x, y in re.findall(r"\(\s*(-?\d+)\s+(-?\d+)\s*\)", line)]
+            if len(pts) == 2:
+                (ax, ay), (bx, by) = pts
+                lo_x, hi_x = min(ax, bx), max(ax, bx)
+                lo_y, hi_y = min(ay, by), max(ay, by)
+                # width field is in the NEW clause; strap length:
+                if (lo_y < 376 and hi_y > 386) or (lo_y < 2914 and hi_y > 2924) \
+                        or (lo_x < 376 and hi_x >= 380) or (lo_x < 2914 and hi_x > 2924):  # west M2 truncated at core edge
+                    straps[net] += 1
+    for net in ("VDD", "VSS"):
+        print(f"{net} pad finger straps crossing inner edge: "
+              f"{straps[net]} (gate >= 24)")
+        ok = ok and straps[net] >= 24
     if len(sys.argv) > 2:
         pins = parse_lef_pins(sys.argv[2])
         for net in ("VDD", "VSS"):

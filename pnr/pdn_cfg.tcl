@@ -231,3 +231,124 @@ add_pdn_stripe \
 add_pdn_connect \
     -grid macro \
     -layers "Metal3 Metal4"
+
+# --- Core supply pad straps (5az) ---
+# Measured 5az: dvdd/dvss pads feed only the IO supply (their VDD
+# pin is noconn in the extracted netlist); core VDD/VSS exits the
+# __vdd/__vss pads on Metal2 fingers at the pad inner edge (6
+# fingers, LEF x 1.36-73.64, symmetric). Metal5 tab straps would
+# short the interleaved DVDD/DVSS tabs, and pdngen
+# -connect_to_pads finds no pads. So: explicit straps extending
+# each finger to the core ring (width 4, offset -10: south/west
+# VSS centre 382.24, VDD 388.24; north VDD 2908.48, VSS 2914.48;
+# east VDD 2911.84, VSS 2917.84 -- measured from PDN DEF), with
+# via stacks at the finger zone and at the ring band. West
+# Metal2/3/4 truncated at x=382.5 (SRAM Metal2/3 OBS starts
+# x=383); Metal5 carries the strap over the macro edge.
+# West ring segments survive only in macro-row gaps, so west
+# straps run on Metal5 over the SRAM column to the first vertical
+# Metal4 grid stripe (VDD x=703.76, VSS x=707.06, measured).
+# u_pad_avdd/avss excluded: south analog segment, isolated by
+# brk_s0/brk_s1, feeds the AFE keepout later, not the core grid.
+proc sm_add_strap {net_name x0 y0 x1 y1 wx0 wy0 wx1 wy1 ring_c horiz} {
+    # all coords um; (x0,y0)-(x1,y1) full strap, (wx..) via-stack
+    # window at finger zone, ring_c = own-net ring centre coord
+    # along strap direction, horiz=1 for W/E straps.
+    set block [ord::get_db_block]
+    set tech [ord::get_db_tech]
+    set dbu [$tech getDbUnitsPerMicron]
+    set net [$block findNet $net_name]
+    set wire [odb::dbSWire_create $net ROUTED]
+    foreach layer_name {Metal2 Metal3 Metal4 Metal5} {
+        set layer [$tech findLayer $layer_name]
+        if {$layer_name ne "Metal5" && $x0 < 380 && $horiz} {
+            # west: truncate lower metals before SRAM OBS
+            odb::dbSBox_create $wire $layer \
+                [expr {int($x0*$dbu)}] [expr {int($y0*$dbu)}] \
+                [expr {int(380*$dbu)}] [expr {int($y1*$dbu)}] STRIPE
+        } else {
+            odb::dbSBox_create $wire $layer \
+                [expr {int($x0*$dbu)}] [expr {int($y0*$dbu)}] \
+                [expr {int($x1*$dbu)}] [expr {int($y1*$dbu)}] STRIPE
+        }
+    }
+    # via stacks: Via2/3/4 in finger window, Via4 at ring band
+    foreach via_name {Via2_HH Via3_HH Via4_HH} {
+        set via [$tech findVia $via_name]
+        for {set x [expr {$wx0+0.8}]} {$x < $wx1-0.4} {set x [expr {$x+1.4}]} {
+            for {set y [expr {$wy0+0.8}]} {$y < $wy1-0.4} {set y [expr {$y+1.4}]} {
+                odb::dbSBox_create $wire $via \
+                    [expr {int($x*$dbu)}] [expr {int($y*$dbu)}] STRIPE
+            }
+        }
+    }
+    set via [$tech findVia Via4_HH]
+    if {$horiz} {
+        for {set y [expr {$y0+0.8}]} {$y < $y1-0.4} {set y [expr {$y+1.4}]} {
+            foreach dx {-1.4 0 1.4} {
+                odb::dbSBox_create $wire $via \
+                    [expr {int(($ring_c+$dx)*$dbu)}] \
+                    [expr {int($y*$dbu)}] STRIPE
+            }
+        }
+    } else {
+        for {set x [expr {$x0+0.8}]} {$x < $x1-0.4} {set x [expr {$x+1.4}]} {
+            foreach dy {-1.4 0 1.4} {
+                odb::dbSBox_create $wire $via \
+                    [expr {int($x*$dbu)}] \
+                    [expr {int(($ring_c+$dy)*$dbu)}] STRIPE
+            }
+        }
+    }
+}
+
+proc sm_pad_straps {} {
+    set block [ord::get_db_block]
+    set tech [ord::get_db_tech]
+    set dbu [$tech getDbUnitsPerMicron]
+    # finger offsets along pad width (LEF, symmetric set)
+    set fingers {{1.36 10.86} {13.76 24.01} {25.61 35.86} \
+                 {39.14 49.39} {50.99 61.24} {64.14 73.64}}
+    # ring centres per side/net (measured, see above)
+    array set ring_c {S,VSS 382.24 S,VDD 388.24 W,VSS 707.06 \
+        W,VDD 703.76 N,VDD 2908.48 N,VSS 2914.48 \
+        E,VDD 2911.84 E,VSS 2917.84}
+    set nstrap 0
+    foreach inst [$block getInsts] {
+        set name [$inst getName]
+        if {![regexp {^u_pad_(vdd|vss)_[swne]$} $name -> kind]} continue
+        set net_name [string toupper $kind]
+        set bb [$inst getBBox]
+        set bx0 [expr {[$bb xMin]/double($dbu)}]
+        set by0 [expr {[$bb yMin]/double($dbu)}]
+        set bx1 [expr {[$bb xMax]/double($dbu)}]
+        set by1 [expr {[$bb yMax]/double($dbu)}]
+        if {$by0 < 100} {set side S} elseif {$by1 > 3200} {set side N} \
+        elseif {$bx0 < 100} {set side W} else {set side E}
+        set rc $ring_c($side,$net_name)
+        foreach f $fingers {
+            lassign $f f0 f1
+            switch $side {
+                S { sm_add_strap $net_name [expr {$bx0+$f0}] 368 \
+                        [expr {$bx0+$f1}] 392 \
+                        [expr {$bx0+$f0}] 370 [expr {$bx0+$f1}] 382 \
+                        $rc 0 }
+                N { sm_add_strap $net_name [expr {$bx0+$f0}] 2906 \
+                        [expr {$bx0+$f1}] 2932 \
+                        [expr {$bx0+$f0}] 2918 [expr {$bx0+$f1}] 2930 \
+                        $rc 0 }
+                W { sm_add_strap $net_name 368 [expr {$by0+$f0}] \
+                        712 [expr {$by0+$f1}] \
+                        370 [expr {$by0+$f0}] 382 [expr {$by0+$f1}] \
+                        $rc 1 }
+                E { sm_add_strap $net_name 2908 [expr {$by0+$f0}] \
+                        2932 [expr {$by0+$f1}] \
+                        2918 [expr {$by0+$f0}] 2930 [expr {$by0+$f1}] \
+                        $rc 1 }
+            }
+            incr nstrap
+        }
+    }
+    puts "5az pad straps created: $nstrap finger straps"
+}
+sm_pad_straps

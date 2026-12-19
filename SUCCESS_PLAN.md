@@ -976,3 +976,18 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        pads + Metal5 pad layers, then full PnR rerun + DRT (old
        DRT netlist obsolete). PPA unchanged die 3.3x3.3, logic
        ~1.03, SRAM 3.109, keepout 0.33, AFE 4.77mW tt.
+5az. [x] Core-to-pad PDN tie proven (2026-12-20): 5ay ring offset
+       +20 sat inside pad footprint (inner edge 376) -> trimmed
+       stub; ring now inside core offset -10 width4/spacing2,
+       length 15,056.8um. Supply architecture fixed: dvdd/dvss =
+       IO supply only (VDD noconn), core VDD/VSS exits __vdd/__vss
+       Metal2 fingers; added core vdd/vss pair per side + brk_s0
+       (89 pads, die unchanged, analog VDD segment isolated).
+       Explicit finger straps in pdn_cfg.tcl (48, via stacks;
+       west on Metal5 over SRAM column to stripe x703.76/707.06,
+       lower metals truncated x380 or PDN-0179). Full flow to
+       GeneratePDN RUN_2026-12-19_20-10-49, check_sram_pdn PASS
+       (straps 24/net, extent 368..2932, SRAM vias min122/144).
+       PSM still flags abstract-internal shapes pre-placement
+       (5,364/7,204, below 10k cap) -- not a PSM pass. Full PnR
+       rerun detached run_5az_full.log for DRT. PPA unchanged.
