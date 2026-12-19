@@ -863,3 +863,20 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        detached (run_5as_drt2.log). Next: DRT convergence,
        Monte Carlo, droop FIR, analog layout+LVS/PEX,
        post-route STA/DRC/LVS, EM/IR+DFM, SPI overlay.
+5at. [x] DRT 11,910-violation / 47%-density diagnosis + fix
+       (2026-12-19, user directive): east-strip M2/M3 saturation
+       (850-950 cells + 220-270k um guide per 254 um tile, M4/M5
+       ~10% used) + SDC set_max_fanout 9 overriding the 5ab
+       fanout-20 bundle (6,350 repair + 949 clock buffers, ~52%
+       post-repair density). Fix in pnr/make_config.py: macro
+       pitch 430x560 -> 497x588 (channels 196x72, east strip
+       251 um), SDC fanout 20, GRT M2/M3 derate 0.5, adc_dither
+       in netlist; die/core/keepout unchanged. Rerun
+       RUN_2026-12-19_10-58-05: repair buffers -43%, GRT clean,
+       wirelength -7.1%, M2 demand -35%, STA tt +53.54 ns,
+       DRT iter0 30% 1,804 (was 6,134) / 60% 3,959 (was 11,910)
+       / 100% 7,956; iter1 running detached (run_5at.log),
+       convergence unproven, SRAM PDN unproven. Old 5as DRT
+       stopped. pnr/PNR_RESULTS.md 5at. Next: DRT iter1/2 trend,
+       post-route STA ss/ff + DRC/LVS, EM/IR+DFM, Monte Carlo,
+       droop FIR, analog layout, SPI overlay.

@@ -7,6 +7,7 @@ VERILOG_FILES:
   - dir::../rtl/chip_pads.v
   - dir::../rtl/chip_top.v
   - dir::../rtl/adc_timing.v
+  - dir::../rtl/adc_dither.v
   - dir::../rtl/soc_full.v
   - dir::../rtl/soc_mem.v
   - dir::../rtl/boot_loader.v
@@ -146,7 +147,7 @@ DESIGN_REPAIR_MAX_SLEW_PCT: 0
 DESIGN_REPAIR_MAX_CAP_PCT: 0
 MAX_FANOUT_CONSTRAINT: 20
 CTS_APPLY_NDR: root_only
-GRT_LAYER_ADJUSTMENTS: [0, 0.1, 0.1, 0, 0]
+GRT_LAYER_ADJUSTMENTS: [0, 0.5, 0.5, 0, 0]
 GRT_ALLOW_CONGESTION: true
 DRT_OPT_ITERS: 12
 DRT_SAVE_DRC_REPORT_ITERS: 1
@@ -172,61 +173,61 @@ MACROS:
         location: [380, 580]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[0].u_b1":
-        location: [380, 1140]
+        location: [380, 1168]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[0].u_b2":
-        location: [380, 1700]
+        location: [380, 1756]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[0].u_b3":
-        location: [380, 2260]
+        location: [380, 2344]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[1].u_b0":
-        location: [810, 580]
+        location: [877, 580]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[1].u_b1":
-        location: [810, 1140]
+        location: [877, 1168]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[1].u_b2":
-        location: [810, 1700]
+        location: [877, 1756]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[1].u_b3":
-        location: [810, 2260]
+        location: [877, 2344]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[2].u_b0":
-        location: [1240, 580]
+        location: [1374, 580]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[2].u_b1":
-        location: [1240, 1140]
+        location: [1374, 1168]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[2].u_b2":
-        location: [1240, 1700]
+        location: [1374, 1756]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[2].u_b3":
-        location: [1240, 2260]
+        location: [1374, 2344]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[3].u_b0":
-        location: [1670, 580]
+        location: [1871, 580]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[3].u_b1":
-        location: [1670, 1140]
+        location: [1871, 1168]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[3].u_b2":
-        location: [1670, 1700]
+        location: [1871, 1756]
         orientation: N
       "u_core.u_soc.u_imem.g_lane[3].u_b3":
-        location: [1670, 2260]
+        location: [1871, 2344]
         orientation: N
       "u_core.u_soc.u_dmem.g_lane[0].u_lane":
-        location: [2100, 580]
+        location: [2368, 580]
         orientation: N
       "u_core.u_soc.u_dmem.g_lane[1].u_lane":
-        location: [2100, 1140]
+        location: [2368, 1168]
         orientation: N
       "u_core.u_soc.u_dmem.g_lane[2].u_lane":
-        location: [2100, 1700]
+        location: [2368, 1756]
         orientation: N
       "u_core.u_soc.u_dmem.g_lane[3].u_lane":
-        location: [2100, 2260]
+        location: [2368, 2344]
         orientation: N
 PDN_CFG: dir::pdn_cfg.tcl
 # 5aa: block Metal2/3 over macro interiors above the south pin
@@ -234,44 +235,44 @@ PDN_CFG: dir::pdn_cfg.tcl
 ROUTING_OBSTRUCTIONS:
   - ["Metal2", 380, 583, 681.3, 1095.81]
   - ["Metal3", 380, 583, 681.3, 1095.81]
-  - ["Metal2", 380, 1143, 681.3, 1655.81]
-  - ["Metal3", 380, 1143, 681.3, 1655.81]
-  - ["Metal2", 380, 1703, 681.3, 2215.81]
-  - ["Metal3", 380, 1703, 681.3, 2215.81]
-  - ["Metal2", 380, 2263, 681.3, 2775.81]
-  - ["Metal3", 380, 2263, 681.3, 2775.81]
-  - ["Metal2", 810, 583, 1111.3, 1095.81]
-  - ["Metal3", 810, 583, 1111.3, 1095.81]
-  - ["Metal2", 810, 1143, 1111.3, 1655.81]
-  - ["Metal3", 810, 1143, 1111.3, 1655.81]
-  - ["Metal2", 810, 1703, 1111.3, 2215.81]
-  - ["Metal3", 810, 1703, 1111.3, 2215.81]
-  - ["Metal2", 810, 2263, 1111.3, 2775.81]
-  - ["Metal3", 810, 2263, 1111.3, 2775.81]
-  - ["Metal2", 1240, 583, 1541.3, 1095.81]
-  - ["Metal3", 1240, 583, 1541.3, 1095.81]
-  - ["Metal2", 1240, 1143, 1541.3, 1655.81]
-  - ["Metal3", 1240, 1143, 1541.3, 1655.81]
-  - ["Metal2", 1240, 1703, 1541.3, 2215.81]
-  - ["Metal3", 1240, 1703, 1541.3, 2215.81]
-  - ["Metal2", 1240, 2263, 1541.3, 2775.81]
-  - ["Metal3", 1240, 2263, 1541.3, 2775.81]
-  - ["Metal2", 1670, 583, 1971.3, 1095.81]
-  - ["Metal3", 1670, 583, 1971.3, 1095.81]
-  - ["Metal2", 1670, 1143, 1971.3, 1655.81]
-  - ["Metal3", 1670, 1143, 1971.3, 1655.81]
-  - ["Metal2", 1670, 1703, 1971.3, 2215.81]
-  - ["Metal3", 1670, 1703, 1971.3, 2215.81]
-  - ["Metal2", 1670, 2263, 1971.3, 2775.81]
-  - ["Metal3", 1670, 2263, 1971.3, 2775.81]
-  - ["Metal2", 2100, 583, 2401.3, 1095.81]
-  - ["Metal3", 2100, 583, 2401.3, 1095.81]
-  - ["Metal2", 2100, 1143, 2401.3, 1655.81]
-  - ["Metal3", 2100, 1143, 2401.3, 1655.81]
-  - ["Metal2", 2100, 1703, 2401.3, 2215.81]
-  - ["Metal3", 2100, 1703, 2401.3, 2215.81]
-  - ["Metal2", 2100, 2263, 2401.3, 2775.81]
-  - ["Metal3", 2100, 2263, 2401.3, 2775.81]
+  - ["Metal2", 380, 1171, 681.3, 1683.81]
+  - ["Metal3", 380, 1171, 681.3, 1683.81]
+  - ["Metal2", 380, 1759, 681.3, 2271.81]
+  - ["Metal3", 380, 1759, 681.3, 2271.81]
+  - ["Metal2", 380, 2347, 681.3, 2859.81]
+  - ["Metal3", 380, 2347, 681.3, 2859.81]
+  - ["Metal2", 877, 583, 1178.3, 1095.81]
+  - ["Metal3", 877, 583, 1178.3, 1095.81]
+  - ["Metal2", 877, 1171, 1178.3, 1683.81]
+  - ["Metal3", 877, 1171, 1178.3, 1683.81]
+  - ["Metal2", 877, 1759, 1178.3, 2271.81]
+  - ["Metal3", 877, 1759, 1178.3, 2271.81]
+  - ["Metal2", 877, 2347, 1178.3, 2859.81]
+  - ["Metal3", 877, 2347, 1178.3, 2859.81]
+  - ["Metal2", 1374, 583, 1675.3, 1095.81]
+  - ["Metal3", 1374, 583, 1675.3, 1095.81]
+  - ["Metal2", 1374, 1171, 1675.3, 1683.81]
+  - ["Metal3", 1374, 1171, 1675.3, 1683.81]
+  - ["Metal2", 1374, 1759, 1675.3, 2271.81]
+  - ["Metal3", 1374, 1759, 1675.3, 2271.81]
+  - ["Metal2", 1374, 2347, 1675.3, 2859.81]
+  - ["Metal3", 1374, 2347, 1675.3, 2859.81]
+  - ["Metal2", 1871, 583, 2172.3, 1095.81]
+  - ["Metal3", 1871, 583, 2172.3, 1095.81]
+  - ["Metal2", 1871, 1171, 2172.3, 1683.81]
+  - ["Metal3", 1871, 1171, 2172.3, 1683.81]
+  - ["Metal2", 1871, 1759, 2172.3, 2271.81]
+  - ["Metal3", 1871, 1759, 2172.3, 2271.81]
+  - ["Metal2", 1871, 2347, 2172.3, 2859.81]
+  - ["Metal3", 1871, 2347, 2172.3, 2859.81]
+  - ["Metal2", 2368, 583, 2669.3, 1095.81]
+  - ["Metal3", 2368, 583, 2669.3, 1095.81]
+  - ["Metal2", 2368, 1171, 2669.3, 1683.81]
+  - ["Metal3", 2368, 1171, 2669.3, 1683.81]
+  - ["Metal2", 2368, 1759, 2669.3, 2271.81]
+  - ["Metal3", 2368, 1759, 2669.3, 2271.81]
+  - ["Metal2", 2368, 2347, 2669.3, 2859.81]
+  - ["Metal3", 2368, 2347, 2669.3, 2859.81]
 # 5ao: keep digital Metal2/3 out of the AFE keepout (Metal4/5
 # left for PDN/top-level crossing; analog routing lands later).
   - ["Metal2", 380, 380, 2030, 580]

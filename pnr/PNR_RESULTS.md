@@ -477,3 +477,61 @@ Convergence still unproven; density 47% remains the risk.
 Note: rtl/adc_dither.v added to chip_top/chip_pads and
 pnr/make_config.py this step (111 cells) -- not in the running
 DRT netlist; include at next PnR rerun.
+
+## Update 2026-12-19 (milestone 5at): DRT 11,910-violation diagnosis + fix bundle
+
+User directive: address the DRT iter0 11,910 violations @60% /
+47% density now. The relaunched 5as DRT (run_5as_drt2.log, old
+floorplan, netlist without adc_dither) was stopped at iter0 60%
+11,910 -- it could never be the final route, and the 5ac trend
+(iter0 8,338 -> iter1 2,374 -> iter2 ~2,172 @60%) showed a slow
+tail even at density 35.
+
+Diagnosis measured from RUN_2026-12-19_07-40-00 DEF/guides/logs:
+1. East-strip saturation. Macros occupied x380-2401, forcing
+   16,919 of 34,074 logic cells into the 549 um east strip.
+   East 254 um tiles hold 850-950 cells and 220-270k um of
+   M2+M3 guide length -- at/above raw M2+M3 track capacity
+   (~230k um/tile before cell OBS/PDN/pin-access) -- while
+   M4/M5 usage sat at ~10.5%. Violations arrived in batches
+   (6,134 @30%, 11,910 @60%) as the router reached dense strips.
+2. Buffer inflation from an SDC/config mismatch. chip_pads.sdc
+   set_max_fanout 9 silently overrode the 5ab
+   MAX_FANOUT_CONSTRAINT=20: 964 fanout violations -> 6,350
+   repair buffers in 1,030 nets, CTS leaf fanout 9 -> 949 clock
+   buffers. GPL density 47% minimum-feasible became ~52%
+   cell-area/free-area after repair+CTS insertion.
+3. GRT layer derating too weak: standalone GRT on the placed odb
+   with M2/M3 adjustment 0.1 -> 0.5 cuts M2 demand 174k -> 124k
+   (-29%) and east M2+M3 guide length -10% for +1% wirelength /
+   +6% vias; 0.7 gains -24% east but +18% vias (rejected).
+
+Fix bundle in pnr/make_config.py (die 3.3x3.3, core
+[380,380]-[2920,2920], AFE keepout, 16 KB imem all unchanged):
+macro pitch 430x560 -> 497x588 (channels 129x44 -> 196x72 um,
+east strip 549 -> 251 um, north 174 -> 60 um); SDC max_fanout
+9 -> 20 (slew/cap repair at library max_transition unchanged);
+GRT_LAYER_ADJUSTMENTS [0,0.1,0.1,0,0] -> [0,0.5,0.5,0,0];
+adc_dither.v now in the PnR netlist.
+
+Rerun RUN_2026-12-19_10-58-05 (LibreLane Chip, local):
+- Repair buffers 6,350 -> 3,593 (-43%, fanout violations
+  964 -> 460); clock buffers 949 -> 819. GPL density still 47%
+  minimum-feasible (free area unchanged) but post-repair cell
+  area drops ~0.042 mm2.
+- GRT congestion ZERO; wirelength 5.529M -> 5.135M um (-7.1%);
+  routed nets 42,661 -> 39,668; M2 demand 186,598 -> 121,995
+  (-35%), M3 164,424 -> 129,883 (-21%), M4/M5 usage ~13.7%;
+  vias 347,676 (+1%). Post-CTS STA tt setup +53.54 ns.
+  PSM still fails: SRAM macro PDN unproven (unchanged).
+- DRT iteration 0 same-checkpoint comparison: 30% 1,804
+  (was 6,134, -71%), 60% 3,959 (was 11,910, -67%), 100% 7,956
+  (10,357 incl. recheck; M2 short 4,593 / spacing 2,866 still
+  dominant). Iteration 1 running detached in the same flow
+  (pnr/run_5at.log); convergence to 0 NOT yet proven -- the
+  iter1/iter2 trend is the next check. If it plateaus, next
+  levers: M2/M3 derate 0.5 -> 0.6, tap-cell distance review,
+  floorplan macro split; die growth last (PPA).
+PPA: die 3.3x3.3 mm, logic ~0.966 mm2 + dither 0.006, SRAM
+3.109 mm2, AFE keepout 0.33 mm2, AFE 4.77 mW tt -- unchanged;
+wirelength and buffer count down is a straight PPA win.
