@@ -1011,3 +1011,20 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        routing iter0 (40%, 1,933 violations) at report.
        Next: study part 2 (standard limits table, sensor budget,
        temp corners, Q/Vrms/Irms), then DRT convergence etc.
+5bb. [x] Option A study part 2 (2026-12-20): adc/OPTION_A_PART2.md
+       + run_option_a_part2.c/log. Q/Vrms/Irms/S at Ib: Vrms/Irms/S
+       <=0.0012%, Q systematic bias +0.17..+0.41% at 50Hz and
+       ~1.8%/Hz off-frequency (fixed 32-sample delay; +4.05% at
+       47.5Hz, -4.99% at 52.5Hz) -- firmware freq correction using
+       period_samples queued, PPA-free. Temp: bandgap TC confirms
+       P +-0.203% -10..60C (largest budget item). Sensor phase:
+       0.2deg = +0.604% P at PF0.5, phase cal MANDATORY. DC-in-AC
+       0.5Ipk rejected by HPF (P max 0.0004%). 0.004Ib 10s-mean
+       sd 0.015%. Closed R-EN budget: worst-case sum 0.387%,
+       RSS 0.235% vs proposed 0.5% (two assumed sensor rows open).
+       R-SNDR still FAIL 4.9% (dual reporting). Recommendation
+       documented for Vishnuu spec decision; no spec changed.
+       PPA unchanged. DRT 5az died iter1 (iter0 10,355 viol),
+       relaunched detached run_5bb_drt.log.
+       Next: phase-cal + Q-freq-correction firmware, DRT
+       convergence, post-route STA/DRC/LVS, EM/IR+DFM, SPI overlay.
