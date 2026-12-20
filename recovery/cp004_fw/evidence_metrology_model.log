@@ -1,0 +1,29 @@
+== HPF exact integer model
+DC +15: old residual 15 new residual 0 codes
+DC +1000: old residual 15 new residual 0 codes
+DC -1000: old residual 0 new residual 0 codes
+step -FS->+FS: old -80 new 131071
+f=  47.5 Hz gain 1.000109 phase +0.3000 deg (both channels alike, cancels in P to first order)
+f=  50.0 Hz gain 1.000110 phase +0.2849 deg (both channels alike, cancels in P to first order)
+f=  52.5 Hz gain 1.000111 phase +0.2714 deg (both channels alike, cancels in P to first order)
+f= 150.0 Hz gain 1.000121 phase +0.0948 deg (both channels alike, cancels in P to first order)
+f= 250.0 Hz gain 1.000122 phase +0.0567 deg (both channels alike, cancels in P to first order)
+old HPF DC-residual spurious P (15x15 codes): 2.30e-04 W; new HPF: 0 (exact DC decay)
+
+== Energy scale (exact fraction)
+Vcpv*Icpa = 978260.8696 codes^2/W
+k = 4.436728e-15 ckWh/sum-unit
+K_Q64 exact 81843.193, firmware 81843, rel err 0.00024%
+>>8 pre-shift truncation: <=255 sum-units/window lost in (sum>>8); at 2.3 W sum=2.88e10 rel <= 8.9e-9
+
+== NOR wear / page analysis (hardware-unverified)
+record 96 B, slots/sector 42, page-crossing slots: [2, 5, 10, 13, 18, 21, 26, 29, 34, 37]
+spi_flash program splits at 256 B pages; commit byte is a separate 1 B program (code-inspected)
+save every 120s dirty: erase every 2.8 h/sector-pair, 10000 cycles -> 3.2 yr
+save every 120s dirty: erase every 2.8 h/sector-pair, 100000 cycles -> 32.0 yr
+profile flash: 128 sectors x 170 rec, erase/sector/cycle, 21760 entries = 453 d @30min before overwrite
+partitions: profile 0x040000-0x0C0000, sec 0x0C0000-0x0C4000, overlay 0x0C4000-0x0CA000, meter-state 0x0CA000-0x0CC000, sec overlay 0x0CC000-0x0CC800, event/billing above 0x0CD000 (reserved, unimplemented)
+
+== RAM expansion options (only if stack gate had failed; it passes, see report)
+dmem +1 KB = +4x sram1024x8 macros = +0.622 mm2 (301.30x515.81 um each, soc_mem.v), die 3.3x3.3 mm -> area +5.7% of die; sync-read wait state unchanged; PDN/routing rework in east strip (D-02 area) -- labelled estimate, not measured
+chosen instead: profile ring 64->48 (-256 B BSS), drbg_rk 176->16 HW (-160 B), overlay window 1024->1152 (+128 B), boot outline, rk stack 176->16

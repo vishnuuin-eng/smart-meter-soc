@@ -1,0 +1,11 @@
+BSS end 0x478c stack_top 0x4b80 overlay_base 0x4b80 stack space 1012 B
+main frame 64 B, IRQ nest (trap+ISR) 160 B, overlay_run 48 B
+DLMS decipher (main+service+crypto+IRQ)                800 B  margin   212 B
+DLMS blk_last4 overlay (main+service+run+payload+IRQ)   752 B  margin   260 B
+DLMS sec_persist overlay (main+service+run+payload+IRQ)   608 B  margin   404 B
+state prepare overlay (main+run+payload+IRQ)           560 B  margin   452 B
+state write overlay (main+run+payload+IRQ)             448 B  margin   564 B
+profile flush overlay (main+run+payload+IRQ)           416 B  margin   596 B
+boot state load (main+boot+run+payload, IRQ OFF)       752 B  margin   260 B
+boot pf_init (main+boot+run+payload, IRQ OFF)          592 B  margin   420 B
+worst 800 B vs space 1012 B margin 212 B (gate: >=128 B margin)

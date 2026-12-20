@@ -3,12 +3,14 @@
  * not by the C code under test.
  * Build+run from project/meter/:
  *   gcc -std=c99 -Wall -Wextra -O1 -o /tmp/dlms_host_test \
- *       fw/dlms_host_test.c fw/dlms_hdlc.c fw/dlms_model.c \
- *       fw/dlms_profile.c fw/profile_flash.c fw/dlms_crypto.c
+ *       fw/dlms_host_test.c fw/dlms_hdlc.c fw/dlms_block.c \
+ *       fw/dlms_model.c fw/dlms_profile.c fw/profile_flash.c \
+ *       fw/dlms_crypto.c
  *   /tmp/dlms_host_test */
 #include <stdio.h>
 #include <string.h>
 #include "dlms_hdlc.h"
+#include "dlms_block.h"  /* CP002-06: direct block hook */
 
 static int errors;
 #define CHECK(cond, msg) do { \
@@ -219,6 +221,7 @@ int main(void)
     dlms_init(&obj);
     dlms_hdlc_init(&h);
     h.clock_fn = clock_fn;
+    h.blk_hook = dlms_blk_hook_direct;  /* overlay slots on target */
     obj.active_import = 12345;          /* 123.45 kWh */
     obj.vrms_mv = 230000;
     obj.irms_ma = 10000;
@@ -365,7 +368,18 @@ int main(void)
         CHECK(n > 0 && tx[14] == 0x00 && tx[15] == 6
               && tx[19] == 2, "GET profile entries_in_use == 2");
         n = feed(frame, get_req(frame, 0x51, 7, obis_lp, 8, 2));
-        CHECK(n > 0 && tx[19] == 64, "GET profile_entries == 64");
+        CHECK(n > 0 && tx[19] == 48, "GET profile_entries == 48 (CP004)");
+        /* CP004 diagnostic 1.0.96.5.0.255: cal_valid|ms_status<<8 */
+        {
+            static const uint8_t obis_diag[6] = {1,0,96,5,0,255};
+            obj.cal_valid = true;
+            obj.ms_status = MS_ROLLBACK | MS_F_TORN;
+            n = feed(frame, get_req(frame, 0x5A, 3, obis_diag, 2, 0));
+            CHECK(n > 0 && tx[18] == ((MS_ROLLBACK | MS_F_TORN) & 0xFF)
+                  && tx[19] == 1,
+                  "GET diagnostic 96.5.0 cal+ms_status (CP004)");
+            obj.cal_valid = false; obj.ms_status = 0;
+        }
         n = feed(frame, get_req(frame, 0x52, 7, obis_lp, 4, 3));
         CHECK(n > 0 && tx[18] == 0x07 && tx[19] == 0x08,
               "GET capture_period == 1800 s");
@@ -398,26 +412,26 @@ int main(void)
             obj.active_import = 20000 + i;
             dlms_profile_maybe_capture(&prof, &obj, dt);
         }
-        CHECK(prof.in_use == 64 && prof.captures == 72,
-              "profile ring saturates at 64, captures counted");
+        CHECK(prof.in_use == 48 && prof.captures == 72,
+              "profile ring saturates at 48 (CP004), captures counted");
         const dlms_profile_entry_t *oldest = dlms_profile_get(&prof, 0);
-        const dlms_profile_entry_t *newest = dlms_profile_get(&prof, 63);
+        const dlms_profile_entry_t *newest = dlms_profile_get(&prof, 47);
         CHECK(oldest && newest && newest->energy == 20069
-              && oldest->energy == 20006,
-              "profile ring keeps newest 64 in order");
-        /* Buffer GET of 64 entries: block transfer (5bf). Block 1
-         * is a datablock (not normal), array header says 64, and
+              && oldest->energy == 20022,
+              "profile ring keeps newest 48 in order (CP004)");
+        /* Buffer GET of 48 entries: block transfer (5bf). Block 1
+         * is a datablock (not normal), array header says 48, and
          * GET-request-next streams the rest in order. */
         {
-            static uint8_t raw[64 * 36 + 8];
-            static uint32_t energies[64];
+            static uint8_t raw[48 * 36 + 8];
+            static uint32_t energies[48];
             int rawlen = 0, last = 0, blocks = 0;
             uint32_t bno = 0;
             n = feed(frame, get_req(frame, 0x56, 7, obis_lp, 2, 7));
             int r = parse_datablock(n, raw, &last, &bno);
             CHECK(r > 0 && !last && bno == 1 && raw[0] == 1
-                  && raw[1] == 64,
-                  "block: 64-entry buffer starts datablock 1, array 64");
+                  && raw[1] == 48,
+                  "block: 48-entry buffer starts datablock 1, array 48");
             rawlen += r; blocks++;
             /* Wrong block number -> error 19, transfer survives */
             n = feed(frame, get_next_req(frame, 0x56, 3, 0));
@@ -433,11 +447,11 @@ int main(void)
                 rawlen += r; blocks++;
             }
             int cnt = raw_energies(raw, rawlen, energies);
-            int seq_ok = cnt == 64;
+            int seq_ok = cnt == 48;
             for (int i = 0; i < cnt; i++)
-                if (energies[i] != (uint32_t)(20006 + i)) seq_ok = 0;
-            CHECK(last && cnt == 64 && seq_ok,
-                  "block: all 64 entries streamed oldest..newest");
+                if (energies[i] != (uint32_t)(20022 + i)) seq_ok = 0;
+            CHECK(last && cnt == 48 && seq_ok,
+                  "block: all 48 entries streamed oldest..newest");
             printf("  block: %d blocks, %d raw bytes\n", blocks, rawlen);
             /* No transfer in progress any more -> error 16 */
             n = feed(frame, get_next_req(frame, 0x56, 99, 1));
@@ -603,6 +617,75 @@ int main(void)
             h.profile_flash = 0;
             h.profile = 0;
         }
+    }
+
+    /* CP002-06 overlay relocation: single-column datablock
+     * (>4 entries/block, batch fetch/encode loop) and
+     * overlay-unavailable degradation. */
+    {
+        static dlms_profile_t prof3;
+        static const uint8_t obis_lp[6] = {1,0,99,1,0,255};
+        dlms_profile_init(&prof3, 1800);
+        h.profile = &prof3;
+        h.profile_flash = 0;
+        for (int i = 0; i < 48; i++) {
+            int mins = i * 30;
+            uint8_t dt[12] = {0x07,0xEA,12,(uint8_t)(18 + mins / 1440),
+                              5,(uint8_t)((mins % 1440) / 60),
+                              (uint8_t)(mins % 60),0,0,0x80,0,0};
+            obj.active_import = 30000 + i;
+            dlms_profile_maybe_capture(&prof3, &obj, dt);
+        }
+        /* Entry 1..last, energy column only: 48 x 7 B entries,
+         * block 1 holds 20 (batch loop), array header 48. */
+        static uint8_t raw[48 * 7 + 8];
+        int rawlen = 0, last = 0, blocks = 0;
+        uint32_t bno = 0;
+        n = feed(frame, entry_req(frame, 0x70, 1, 0, 2, 2, 0));
+        int r = parse_datablock(n, raw, &last, &bno);
+        CHECK(r == 2 + 20 * 7 && !last && bno == 1 && raw[0] == 1
+              && raw[1] == 48,
+              "block CP002: energy-only block 1 holds 20 entries");
+        rawlen += r; blocks++;
+        for (uint32_t want = 2; !last && want < 10; want++) {
+            n = feed(frame, get_next_req(frame, 0x70, want,
+                                         (uint8_t)(want & 7)));
+            r = parse_datablock(n, raw + rawlen, &last, &bno);
+            if (r <= 0 || bno != want) break;
+            rawlen += r; blocks++;
+        }
+        int seq_ok = rawlen == 2 + 48 * 7;
+        for (int i = 0; i < 48 && seq_ok; i++) {
+            const uint8_t *e = raw + 2 + i * 7;
+            uint32_t v = ((uint32_t)e[3] << 24) | ((uint32_t)e[4] << 16)
+                       | ((uint32_t)e[5] << 8) | e[6];
+            if (e[0] != 2 || e[1] != 1 || e[2] != 6
+                || v != (uint32_t)(30000 + i)) seq_ok = 0;
+        }
+        CHECK(last && seq_ok,
+              "block CP002: 48 energy-only entries streamed in order (CP004)");
+        printf("  block CP002: %d blocks, %d raw bytes\n",
+               blocks, rawlen);
+        /* Overlay unavailable: temporary-failure, fail-closed */
+        h.blk_hook = 0;
+        n = feed(frame, get_req(frame, 0x71, 7, obis_lp, 2, 1));
+        CHECK(n > 0 && tx[14] == 1 && tx[15] == 2,
+              "block CP002: no overlay -> temporary-failure (plain)");
+        n = feed(frame, range_req(frame, 0x72, 0,0,0, 23,59,59,
+                                  0, 0, 0, 2));
+        CHECK(n > 0 && tx[14] == 1 && tx[15] == 2,
+              "block CP002: no overlay -> temporary-failure (range)");
+        {
+            uint8_t info[3 + 4 + 10] = {0xE6,0xE6,0, 0xC0,0x03,0x73,
+                1, 0,7, 1,0,99,1,0,255, 2,0};
+            int m = tframe(frame, 0x03, 0x21, 0x16, info,
+                           (int)sizeof info);
+            n = feed(frame, m);
+            CHECK(n > 0 && tx[15] == 1 && tx[16] == 2,
+                  "block CP002: no overlay -> temporary-failure (list)");
+        }
+        h.blk_hook = dlms_blk_hook_direct;
+        h.profile = 0;
     }
 
     printf(errors ? "dlms_host_test FAIL (%d)\n" : "dlms_host_test PASS\n",

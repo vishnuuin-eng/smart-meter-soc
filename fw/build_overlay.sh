@@ -12,7 +12,7 @@
 #          fw/overlay_blk_encode.img (0x0C8000, datablock/encode),
 #          fw/overlay_state_load.img (0x0C8800, meter-state load),
 #          fw/overlay_state_save.img (0x0C9000, meter-state save).
-# Factory provisioning writes all 11 images
+# Factory provisioning writes all 13 images (CP004)
 # Factory provisioning writes all images into the overlay
 # sectors; without them the firmware degrades per
 # fw/overlay_dlms.h (block GET temporary-failure, CP002-06).
@@ -52,7 +52,7 @@ $CC $FLAGS -T /tmp/overlay_boot.ld fw/overlay_boot.c \
     -o /tmp/overlay_boot.elf
 $OBJCOPY -O binary /tmp/overlay_boot.elf /tmp/overlay_boot.bin
 python3 fw/pack_overlay.py /tmp/overlay_boot.bin fw/overlay_boot.img
-for slot in flush aare state_load state_save; do
+for slot in flush aare state_load state_save state_prepare sec; do
     sed "s/overlay_dlms_entry/overlay_${slot}_entry/" fw/overlay.ld \
         > /tmp/overlay_${slot}.ld
     $CC $FLAGS -T /tmp/overlay_${slot}.ld fw/overlay_${slot}.c \
@@ -81,4 +81,6 @@ echo "overlay images: fw/overlay_dlms.img @0x0C4000," \
      "fw/overlay_blk_last4.img @0x0C7800," \
      "fw/overlay_blk_encode.img @0x0C8000," \
      "fw/overlay_state_load.img @0x0C8800," \
-     "fw/overlay_state_save.img @0x0C9000"
+     "fw/overlay_state_save.img @0x0C9000," \
+     "fw/overlay_state_prepare.img @0x0C9800," \
+     "fw/overlay_sec.img @0x0CC000"

@@ -1,0 +1,39 @@
+ok: meter-state partition 0x0CA000-0x0CC000
+ok: partitions disjoint: profile<sec<overlay<meter-state
+ok: uncal save ok
+ok: uncal preserved: energy kept, cal defaults, creep 0
+ok: periodic save refuses RAM-only cal activation
+ok: refused activation loads uncalibrated
+ok: provision wrong magic refused
+ok: provision explicit activates
+ok: periodic save of prov cal
+ok: provisioned cal survives periodic save + reboot
+ok: gain setter clears cal_valid
+ok: save after setter: no cal claim to refuse
+ok: changed gain not persisted as calibrated
+ok: invalid cal byte rejected, energy kept
+ok: legacy v1 cal unproven, energy kept
+ok: claimed cal out of range rejected, energy kept
+ok: crafted provisioned record loads cal (CRC-only auth limit)
+ok: blank distinct
+ok: all-corrupt distinct
+ok: torn-only distinct
+ok: transport-error distinct from blank
+ok: read-fail newest: flagged rollback
+ok: read-fail blank sector: newest kept, uncertainty flagged
+ok: corrupt newest: flagged rollback
+ok: save under read error writes/erases nothing
+ok: erase failure refused
+ok: erase failure: newest preserved
+ok: save recovers after erase ok
+ok: rollover save is newest
+  partial-erase save st=00 load st=20 energy=85
+ok: partial erase: newest loads, residue flagged
+ok: power cut at every byte: flagged rollback or clean, recovery save always works
+ok: save seq FFFFFFFF
+ok: save wraps seq to 1
+ok: wrap: newest wins
+ok: post-wrap monotonic
+ok: 42 records incl page-crossing slots verify
+ok: 130 saves, 3 sector transitions, cal preserved
+CP004 STATE ALL PASS (0 checks)

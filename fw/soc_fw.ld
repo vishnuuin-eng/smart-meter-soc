@@ -25,7 +25,7 @@ SECTIONS
      * writes corrupted the DLMS energy registers. */
     .mailbox (NOLOAD) : {
         . = ALIGN(4);
-        . += 128;
+        . += 132;  /* CP004 +MB_MS_STAT */
     } > ram
 
     .data : {
@@ -45,7 +45,7 @@ SECTIONS
      * execution window (fw/overlay.h); stack grows down from
      * below it. bss ends ~0x4890, so ~880 B of stack remains --
      * ASSERT below keeps bss out of the overlay window. */
-    __stack_top = ORIGIN(ram) + LENGTH(ram) - 0x400;
+    __stack_top = ORIGIN(ram) + LENGTH(ram) - 0x480;  /* CP004 1152 B overlay */
 
     ASSERT(SIZEOF(.text) + SIZEOF(.data) <= 0x4000, "firmware exceeds 16 KB imem ROM")
     /* CP002-06: 10% imem reserve guard (image <= 14745 B,

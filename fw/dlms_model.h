@@ -45,10 +45,13 @@ typedef struct {
      * dlms_on_window -- pre-CP003 Q was unscaled, so any factory
      * gain != 1.0 made reactive energy inconsistent with active.
      * Valid range DLMS_GAIN_Q14_MIN..MAX (0.5..1.5, engineering
-     * fence); cal_valid is true only when gain/phase/creep/energy
-     * were restored from a validated meter-state record
-     * (fw/meter_state.h). Defaults (gain 1.0, phase 3100 urad)
-     * with cal_valid=false are the defined uncalibrated state. */
+     * fence). CP004: cal_valid is true only when the calibration
+     * portion was restored from a provisioned meter-state record
+     * (fw/meter_state.h) -- energy validity alone never implies
+     * it. Defaults (gain 1.0, phase 3100 urad) with
+     * cal_valid=false are the defined uncalibrated state. The
+     * gain/phase setters clear cal_valid: a changed calibration
+     * needs explicit re-provisioning before it can persist. */
     uint16_t gain_q14;
     bool     cal_valid;
     bool     state_dirty; /* whole-unit increment since last
@@ -58,10 +61,28 @@ typedef struct {
     uint32_t irms_ma;          /* 1.0.31.7.0.255 */
     uint32_t freq_cHz;         /* 1.0.14.7.0.255 */
     bool     tamper;           /* event log entry on rising edge */
+    uint8_t  ms_status;        /* CP004 meter-state status (below);
+                                  in former padding, size unchanged */
+    uint8_t  ms_flags;         /* reserved diagnostic flags */
     uint32_t tamper_count;
     uint32_t window_seq;
     uint32_t period_avg_q12; /* EMA of period_samples, Q12 (5bc) */
 } dlms_objects_t;
+
+/* CP004 meter-state status (fw/meter_state.h): low 3 bits are
+ * the outcome, high bits are evidence flags. Exposed in the
+ * SRAM mailbox and DLMS diagnostic object 1.0.96.5.0.255
+ * (manufacturer-specific, not an IS 15959 claim). */
+#define MS_OK          0u  /* clean newest valid record / saved */
+#define MS_BLANK       1u  /* no records, flash erased, no error */
+#define MS_ROLLBACK    2u  /* older record loaded; newer unusable */
+#define MS_NO_VALID    3u  /* records/errors present, none valid */
+#define MS_REFUSED     4u  /* save/provision refused, nothing written */
+#define MS_F_READERR   0x08u /* transport read failure in the log */
+#define MS_F_TORN      0x10u /* torn (uncommitted) record present */
+#define MS_F_CORRUPT   0x20u /* corrupt/garbage record present */
+#define MS_F_CAL_UNPROVEN 0x40u /* cal rejected: legacy/invalid/range */
+#define MS_F_CAL_REFUSED  0x80u /* periodic save refused cal activation */
 
 #define DLMS_GAIN_Q14_ONE 16384u
 #define DLMS_GAIN_Q14_MIN 8192u    /* 0.5x */

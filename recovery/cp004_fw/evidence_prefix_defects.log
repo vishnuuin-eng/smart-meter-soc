@@ -1,0 +1,17 @@
+ok: precondition cal_valid=false
+ok: save uncalibrated state
+  load ok=1 cal_valid=1 energy=500
+DEFECT: FW-01 uncalibrated preserved across save/reboot (line 47)
+  load ok=1 cal_valid=1 energy=700
+DEFECT: FW-01 invalid cal state not activated (line 54)
+  load ok=1 energy=100 (newest 200 unreadable)
+DEFECT: FW-02 read-fail newest: load must not report clean success (line 62)
+  load ok=1 energy=100 (newest corrupt)
+DEFECT: FW-02 corrupt newest: rollback must be signalled (line 70)
+  load ok=1 energy=100 (wrapped seq1 is newest)
+DEFECT: FW-02 monotonic seq across wrap (line 76)
+  save-under-readfail ok=0, reload ok=1 energy=44 (43 was newest before)
+DEFECT: FW-02 save under read failure must refuse, newest preserved (line 87)
+  save-all-readfail ok=0 reload ok=0 energy=0
+DEFECT: FW-02 save with no readable flash must refuse, record intact (line 97)
+PREFIX DEFECTS REPRODUCED: 7

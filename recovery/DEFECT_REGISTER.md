@@ -32,3 +32,10 @@ D-13 CLOSED (remainder-only accumulator, 36M-window exact, sanitizer clean). D-1
 | D-23 | Minor | HPF +15-code positive-DC deadband asymmetry | fixed-point HPF | cp003/fw | qualify vs creep/no-load | documented bound | Nonblocking |
 | D-24 | Major | power-fail save trigger + NOR endurance | save ≤120s dirty only | cp003/fw | holdup trigger design | loss bound proven | Blocks persistence claim |
 | D-25 | Major | routing netlist stale (pre overlay mux + CIC fix) | PnR 2026-12-19 | cp003/analog ODB | RTL freeze+resynth+campaign | current-netlist DRT | Blocks D-02 progress |
+
+## CP004 update 2026-12-20
+D-15 REOPENED (FW-01 false cal validity) then CLOSED record-v2/provision-only activation; crypto auth limit D-20 remains. D-21 stack CLOSED (true worst was 1,216B; now space 1,012B worst 800B margin 212B). D-22/D-23 addressed HPF 28-bit saturating+ceil leak (DC=0, FS sign correct; standalone GF180 STA pending). D-05 REOPENED apt EDA wiped (Magic libGLU/KLayout absent, env FULL FAIL core 9/9). D-01 residual: provisional qual 201mV PASS MC256, 20mV FAIL, amplitude/pass-rate freeze owner.
+| D-26 | Major | OTA white-noise equivalence + flicker corner unresolved | 218uVrms/sample proxy ->85.58dB 21/32; flicker no corner evidence | cp004_adc | transistor SC-loop noise+flicker sim | margin quantified | Blocks ADC margin claim |
+| D-27 | Major | sampling switches + level shifters NOT_STARTED | all sims ideal ron=20ohm | cp004_analog_pd matrix | design+PVT+layout | block qual | Blocks AFE integration |
+| D-28 | Minor | creep-Q accumulation open | cp004_fw metrology | cp004_fw | qualify vs threshold (unconfirmed) | documented bound | Nonblocking |
+| D-29 | Major | overlay provisioning rewrite 13 images base 0x4B80; Ed25519 3-6KB > reserve margin | CP004 fw/security | cp004_fw, cp004_analog_pd | provisioning + relocation/imem decision | authenticated overlay fit | Blocks production security |

@@ -21,8 +21,16 @@ int overlay_state_save_entry(void *ctx_)
 {
     overlay_ctx_t *c = (overlay_ctx_t *)ctx_;
 #ifndef OVERLAY_PAYLOAD_HOST
-    if (c->kind == OVERLAY_KIND_STATE_SAVE)
-        return ms_save(c->ops, c->dlms, *c->creep_thresh) ? 1 : 0;
+    if (c->kind == OVERLAY_KIND_STATE_SAVE) {
+        /* CP004 save phase 2: packed/seq/flags from prepare */
+        uint8_t st = ms_write_record(c->ops, c->dlms,
+                                     *c->creep_thresh,
+                                     (uint32_t)c->blk_arg,
+                                     (uint32_t)c->blk_arg2,
+                                     c->dlms->ms_status & ~7u);
+        c->dlms->ms_status = st;
+        return st;
+    }
 #endif
     (void)c;
     return -1;

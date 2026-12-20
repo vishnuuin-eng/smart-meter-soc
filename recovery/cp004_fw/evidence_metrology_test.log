@@ -1,0 +1,28 @@
+  PF1 2300W x100win: 12.777748 ckWh expect 12.777778
+ok: PF1 import energy physical
+ok: PF1 no export/reactive leakage
+ok: import/export transition symmetric exact
+  PF0.5 cal: P 12.7775 expect 12.7778, Q 22.1319 expect 22.1318
+ok: PF0.5 lag P recovered with phase cal
+ok: PF0.5 lag Q recovered with phase cal
+ok: PF0.5 lead reactive export
+  f=47.5 period=135 Q 7.6382 expect 7.6667
+ok: off-frequency Q correction within 1%
+  f=52.5 period=122 Q 7.6529 expect 7.6667
+ok: off-frequency Q correction within 1%
+ok: harmonic power sums additive
+  2.3W x10000win: 1.277775 ckWh expect 1.277778
+ok: low-current fractional accumulation
+ok: creep flag suppresses active energy
+  creep Q accumulated: 0.012778 ckWh (open item)
+ok: creep Q behaviour documented (accumulates)
+ok: gain 1.25 P/Q consistent
+  vrms=229997 mV irms=9999 mA freq=5000 cHz
+ok: Vrms object
+ok: Irms object
+ok: freq object 50 Hz
+  freq period122: 5245 cHz (true 5250, quantised)
+ok: register saturates, no wrap
+ok: remainder invariant under fault sums
+ok: int64 register past uint32 presentation wrap
+CP004 METROLOGY ALL PASS (19 checks)

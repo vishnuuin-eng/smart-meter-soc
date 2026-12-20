@@ -1,0 +1,53 @@
+toolchain: Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+fw/overlay_dlms.img: 984 B payload, entry +0, crc32 69be9a9b
+fw/overlay_boot.img: 990 B payload, entry +0, crc32 d538845e
+fw/overlay_flush.img: 1024 B payload, entry +0, crc32 cd132d38
+fw/overlay_aare.img: 648 B payload, entry +0, crc32 25346500
+In file included from fw/overlay_state_load.c:13:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+fw/overlay_state_load.img: 628 B payload, entry +0, crc32 ce51c73b
+In file included from fw/overlay_state_save.c:13:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+fw/overlay_state_save.img: 978 B payload, entry +0, crc32 82e8e09b
+fw/overlay_blk_parse.img: 930 B payload, entry +0, crc32 742663a9
+In file included from fw/overlay_blk_count.c:16:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+fw/overlay_blk_count.img: 906 B payload, entry +0, crc32 bd0acdc3
+In file included from fw/overlay_blk_fetch.c:16:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+fw/overlay_blk_fetch.img: 980 B payload, entry +0, crc32 f1279863
+In file included from fw/overlay_blk_last4.c:15:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+fw/overlay_blk_last4.img: 1018 B payload, entry +0, crc32 d3476686
+fw/overlay_blk_encode.img: 632 B payload, entry +0, crc32 dcd6760a
+overlay images: fw/overlay_dlms.img @0x0C4000, fw/overlay_boot.img @0x0C4800, fw/overlay_flush.img @0x0C5000, fw/overlay_aare.img @0x0C5800, fw/overlay_blk_parse.img @0x0C6000, fw/overlay_blk_count.img @0x0C6800, fw/overlay_blk_fetch.img @0x0C7000, fw/overlay_blk_last4.img @0x0C7800, fw/overlay_blk_encode.img @0x0C8000, fw/overlay_state_load.img @0x0C8800, fw/overlay_state_save.img @0x0C9000

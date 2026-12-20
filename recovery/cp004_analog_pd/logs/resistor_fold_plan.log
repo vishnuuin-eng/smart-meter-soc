@@ -1,0 +1,18 @@
+resistor               type              sq     R_ohm folds@114u          bbox_um  area_mm2
+XR1 bandgap PTAT       ppolyf_u        28.5      9975          1       8x114       0.00091
+XR2 bandgap Vref       ppolyf_u       268.0     93800         10      80x114       0.00912
+XRpb feed              ppolyf_u_1k    716.0    716000         26     208x114       0.02371
+XRnb feed              ppolyf_u_1k    816.0    816000         29     232x114       0.02645
+XRseed startup         ppolyf_u_1k   2000.0   2000000         71     568x114       0.06475
+
+Ratio matching: R2/R1 = 1072/114 = 9.4035 length units -- NOT an integer
+unit count, so exact common-centroid unit interdigitation of R1/R2 is
+impossible at current trim; options: (a) re-trim R1 length so ratio is
+integer (e.g. R1=119.1u -> 9.0 units, re-verify Icore/Vref/TC in
+ngspice), (b) segmented R2 = 9x114u + 46u trim segment placed at array
+centroid, R1 split 2x57u symmetric about centroid. (b) preserves the
+verified electrical trim; gradient error then dominated by trim segment.
+Feed/seed resistors are bias/startup only (no ratio): simple serpentine,
+dummy end segments, keep away from bandgap core thermal gradient.
+ppolyf_u_1k primitive itself is NOT yet DRC/LVS qualified (CP003 did
+ppolyf_u 4x114 only) -- first layout task when Magic returns.

@@ -1,0 +1,135 @@
+== Validation: CP003 reference reproduction + estimator ==
+ CP003 repro {'droop': {'M': 64, 'med': 91.102, 'mean': 91.171, 'sd': 0.951, 'min': 89.158, 'p5': 89.8, 'p95': 92.67, 'max': 94.664, 'pass85': 64, 'pass85_pct': 100.0, 'enob_med': 14.84, 'cp95_lo': 0.944, 'cp95_hi': 1.0, 'cp95_onesided_lo': 0.9543, 'wilson95_lo': 0.9434, 'wilson95_hi': 1.0}, 'metrics_sndr': {'M': 64, 'med': 91.102, 'mean': 91.171, 'sd': 0.951, 'min': 89.158, 'p5': 89.8, 'p95': 92.67, 'max': 94.664, 'pass85': 64, 'pass85_pct': 100.0, 'enob_med': 14.84, 'cp95_lo': 0.944, 'cp95_hi': 1.0, 'cp95_onesided_lo': 0.9543, 'wilson95_lo': 0.9434, 'wilson95_hi': 1.0}, 'expected_med': 91.102, 'expected_pass': 64, 'match': True, 'metrics_vs_cp003_maxdiff_db': 5.951550264171601e-06}
+ synthetic {'true_inband_sndr_db': 129.81, 'raw_2ndhalf_rect': {'M': 32, 'med': 67.02, 'mean': 68.838, 'sd': 7.077, 'min': 57.386, 'p5': 58.922, 'p95': 84.315, 'max': 86.163, 'pass85': 1, 'pass85_pct': 3.12, 'enob_med': 10.84, 'cp95_lo': 0.0008, 'cp95_hi': 0.1622, 'cp95_onesided_lo': 0.0016, 'wilson95_lo': 0.0055, 'wilson95_hi': 0.1574}, 'continuous_cic_droop': {'M': 32, 'med': 123.732, 'mean': 123.77, 'sd': 3.861, 'min': 115.194, 'p5': 117.884, 'p95': 129.392, 'max': 132.98, 'pass85': 32, 'pass85_pct': 100.0, 'enob_med': 20.26, 'cp95_lo': 0.8911, 'cp95_hi': 1.0, 'cp95_onesided_lo': 0.9106, 'wilson95_lo': 0.8928, 'wilson95_hi': 1.0}}
+ analytic {'analytic_white_floor_201mv': {'inband_noise_uv': 4.148, 'predicted_sndr_db': 90.7}, 'analytic_white_floor_20mv': {'inband_noise_uv': 4.148, 'predicted_sndr_db': 70.65}}
+
+== MC reference: 256 independent (4 seeds x 64) per frequency, 201 mV ==
+ MC256 50Hz SNDR med91.01 min88.17 p5 89.50 pass256/256 CP95lo0.9857 1side0.9884 DCsd1.195mV ampErrMed-0.1440%
+ MC256 125Hz SNDR med91.01 min87.91 p5 89.40 pass256/256 CP95lo0.9857 1side0.9884 DCsd1.195mV ampErrMed-0.1450%
+ MC256 225Hz SNDR med91.00 min88.08 p5 89.53 pass256/256 CP95lo0.9857 1side0.9884 DCsd1.195mV ampErrMed-0.1510%
+ MC256 475Hz SNDR med90.97 min88.49 p5 89.44 pass256/256 CP95lo0.9857 1side0.9884 DCsd1.195mV ampErrMed-0.1700%
+
+== Amplitude sweep (225 Hz, M=64 paired) + low-amp at 50 Hz ==
+[amp] amp 5mV                                        225Hz 5.0mV SNDR med  58.95 min  56.63 pass0/64 SNRmed59.14 THDmed-73.1 ampErr-0.153% DCsd1.271mV noise3.90uV
+[amp] amp 10mV                                       225Hz 10.0mV SNDR med  64.94 min  62.71 pass0/64 SNRmed65.11 THDmed-79.1 ampErr-0.157% DCsd1.271mV noise3.92uV
+[amp] amp 20mV                                       225Hz 20.0mV SNDR med  70.93 min  68.70 pass0/64 SNRmed71.14 THDmed-85.3 ampErr-0.156% DCsd1.271mV noise3.92uV
+[amp] amp 50mV                                       225Hz 50.0mV SNDR med  78.93 min  76.58 pass0/64 SNRmed79.16 THDmed-93.2 ampErr-0.156% DCsd1.271mV noise3.89uV
+[amp] amp 80mV                                       225Hz 80.0mV SNDR med  82.93 min  80.58 pass1/64 SNRmed83.21 THDmed-97.2 ampErr-0.156% DCsd1.271mV noise3.91uV
+[amp] amp 100mV                                      225Hz 100.0mV SNDR med  84.92 min  82.57 pass30/64 SNRmed85.13 THDmed-99.3 ampErr-0.156% DCsd1.271mV noise3.91uV
+[amp] amp 102mV                                      225Hz 102.0mV SNDR med  85.09 min  82.89 pass33/64 SNRmed85.31 THDmed-99.6 ampErr-0.156% DCsd1.271mV noise3.91uV
+[amp] amp 110mV                                      225Hz 110.0mV SNDR med  85.85 min  83.50 pass52/64 SNRmed86.04 THDmed-99.8 ampErr-0.156% DCsd1.271mV noise3.87uV
+[amp] amp 120mV                                      225Hz 120.0mV SNDR med  86.49 min  84.19 pass59/64 SNRmed86.64 THDmed-100.6 ampErr-0.156% DCsd1.271mV noise3.94uV
+[amp] amp 150mV                                      225Hz 150.0mV SNDR med  88.35 min  85.86 pass64/64 SNRmed88.58 THDmed-102.9 ampErr-0.156% DCsd1.271mV noise3.95uV
+[amp] amp 201mV                                      225Hz 201.0mV SNDR med  90.99 min  88.78 pass64/64 SNRmed91.21 THDmed-105.1 ampErr-0.156% DCsd1.271mV noise3.92uV
+[amp] amp 250mV                                      225Hz 250.0mV SNDR med  92.86 min  90.71 pass64/64 SNRmed93.17 THDmed-107.7 ampErr-0.156% DCsd1.271mV noise3.88uV
+[amp] amp 320mV                                      225Hz 320.0mV SNDR med  95.01 min  92.64 pass64/64 SNRmed95.22 THDmed-109.6 ampErr-0.156% DCsd1.271mV noise3.92uV
+[amp] amp 360mV                                      225Hz 360.0mV SNDR med  95.97 min  93.84 pass64/64 SNRmed96.25 THDmed-110.4 ampErr-0.156% DCsd1.271mV noise3.91uV
+[amp] amp 380mV                                      225Hz 380.0mV SNDR med  96.48 min  94.15 pass64/64 SNRmed96.72 THDmed-110.1 ampErr-0.155% DCsd1.271mV noise3.91uV
+[amp] amp 400mV                                      225Hz 400.0mV SNDR med  74.89 min  67.14 pass3/64 SNRmed75.80 THDmed-84.4 ampErr-0.161% DCsd1.256mV noise45.85uV
+[amp] amp 440mV                                      225Hz 440.0mV SNDR med  27.14 min   9.53 pass0/64 SNRmed27.30 THDmed-40.2 ampErr+2.509% DCsd2.098mV noise13033.97uV
+[amp] amp 480mV                                      225Hz 480.0mV SNDR med  39.19 min  19.85 pass0/64 SNRmed39.64 THDmed-49.7 ampErr+5.039% DCsd1.135mV noise3714.96uV
+[amp] amp 560mV                                      225Hz 560.0mV SNDR med  39.28 min  36.63 pass0/64 SNRmed39.60 THDmed-50.4 ampErr-9.967% DCsd0.979mV noise3733.70uV
+[amp] amp 20mV 50Hz                                  50Hz 20.0mV SNDR med  71.04 min  69.16 pass0/64 SNRmed73.59 THDmed-74.3 ampErr-0.149% DCsd1.271mV noise2.96uV
+[amp] amp 102mV 50Hz                                 50Hz 102.0mV SNDR med  85.14 min  83.27 pass37/64 SNRmed87.71 THDmed-88.3 ampErr-0.149% DCsd1.271mV noise2.97uV
+ median crossing mV (descriptive, NOT approved threshold): 100.9601722561944
+
+== Impairment sweeps (225 Hz 201 mV M=32 paired, unless stated) ==
+[impairment] offset zero                                    225Hz 201.0mV SNDR med  91.24 min  88.44 pass32/32 SNRmed91.46 THDmed-105.5 ampErr-0.194% DCsd0.001mV noise3.79uV
+[impairment] offset +3.69mV (3sigma)                        225Hz 201.0mV SNDR med  91.19 min  88.78 pass32/32 SNRmed91.46 THDmed-105.6 ampErr-0.194% DCsd0.009mV noise3.79uV
+[impairment] offset -3.69mV                                 225Hz 201.0mV SNDR med  91.24 min  88.81 pass32/32 SNRmed91.37 THDmed-105.1 ampErr-0.194% DCsd0.009mV noise3.83uV
+[impairment] offset sigma x3 (3.69mV)                       225Hz 201.0mV SNDR med  91.09 min  88.71 pass32/32 SNRmed91.36 THDmed-104.7 ampErr-0.194% DCsd3.728mV noise3.84uV
+[impairment] white noise 60uV/sample                        225Hz 201.0mV SNDR med  96.81 min  94.14 pass32/32 SNRmed97.04 THDmed-110.1 ampErr-0.194% DCsd1.243mV noise1.99uV
+[impairment] white noise 227uV (64+218 OTA)                 225Hz 201.0mV SNDR med  85.58 min  83.23 pass21/32 SNRmed85.82 THDmed-99.7 ampErr-0.194% DCsd1.243mV noise7.26uV
+[impairment] white noise 400uV/sample                       225Hz 201.0mV SNDR med  80.64 min  78.34 pass0/32 SNRmed80.91 THDmed-94.8 ampErr-0.194% DCsd1.244mV noise12.77uV
+[impairment] flicker 10uVrms                                225Hz 201.0mV SNDR med  86.37 min  84.07 pass25/32 SNRmed86.54 THDmed-104.5 ampErr-0.194% DCsd1.243mV noise6.68uV
+[impairment] flicker 30uVrms                                225Hz 201.0mV SNDR med  78.58 min  75.34 pass0/32 SNRmed78.58 THDmed-97.9 ampErr-0.193% DCsd1.244mV noise16.75uV
+[impairment] flicker 100uVrms                               225Hz 201.0mV SNDR med  68.25 min  64.93 pass0/32 SNRmed68.28 THDmed-87.3 ampErr-0.193% DCsd1.246mV noise54.66uV
+[impairment] flicker 100uVrms 50Hz                          50Hz 201.0mV SNDR med  68.63 min  65.28 pass0/32 SNRmed70.99 THDmed-73.7 ampErr-0.188% DCsd1.246mV noise40.12uV
+[impairment] dither off                                     225Hz 201.0mV SNDR med  91.33 min  88.80 pass32/32 SNRmed91.52 THDmed-105.3 ampErr-0.194% DCsd1.243mV noise3.76uV
+[impairment] dither x2                                      225Hz 201.0mV SNDR med  90.91 min  88.82 pass32/32 SNRmed91.31 THDmed-104.9 ampErr-0.194% DCsd1.243mV noise3.86uV
+[impairment] OTA gain 40dB                                  225Hz 201.0mV SNDR med  88.59 min  86.53 pass32/32 SNRmed88.80 THDmed-104.9 ampErr-3.953% DCsd1.196mV noise4.97uV
+[impairment] OTA gain 50dB                                  225Hz 201.0mV SNDR med  91.04 min  88.85 pass32/32 SNRmed91.39 THDmed-104.7 ampErr-1.324% DCsd1.229mV noise3.78uV
+[impairment] OTA gain 60dB                                  225Hz 201.0mV SNDR med  91.06 min  88.89 pass32/32 SNRmed91.35 THDmed-105.4 ampErr-0.471% DCsd1.240mV noise3.83uV
+[impairment] OTA gain 80dB                                  225Hz 201.0mV SNDR med  91.13 min  88.83 pass32/32 SNRmed91.56 THDmed-106.3 ampErr-0.112% DCsd1.244mV noise3.75uV
+[impairment] settle eps 60ppm (meas bound)                  225Hz 201.0mV SNDR med  91.21 min  88.75 pass32/32 SNRmed91.49 THDmed-105.1 ampErr-0.194% DCsd1.243mV noise3.78uV
+[impairment] settle eps 0.1%                                225Hz 201.0mV SNDR med  91.12 min  88.86 pass32/32 SNRmed91.35 THDmed-105.0 ampErr-0.194% DCsd1.243mV noise3.84uV
+[impairment] settle eps 1%                                  225Hz 201.0mV SNDR med  91.13 min  88.78 pass32/32 SNRmed91.36 THDmed-105.1 ampErr-0.194% DCsd1.243mV noise3.84uV
+[impairment] settle eps 5%                                  225Hz 201.0mV SNDR med  91.04 min  88.91 pass32/32 SNRmed91.52 THDmed-105.4 ampErr-0.194% DCsd1.243mV noise3.77uV
+[impairment] slew 2V/us proxy                               225Hz 201.0mV SNDR med  91.04 min  88.64 pass32/32 SNRmed91.26 THDmed-105.5 ampErr-0.194% DCsd1.243mV noise3.88uV
+[impairment] slew 1V/us proxy                               225Hz 201.0mV SNDR med  91.04 min  88.64 pass32/32 SNRmed91.26 THDmed-105.5 ampErr-0.194% DCsd1.243mV noise3.88uV
+[impairment] slew 0.75V/us proxy                            225Hz 201.0mV SNDR med  91.04 min  88.64 pass32/32 SNRmed91.26 THDmed-105.5 ampErr-0.194% DCsd1.243mV noise3.88uV
+[impairment] slew 0.5V/us proxy                             225Hz 201.0mV SNDR med  61.87 min  56.34 pass0/32 SNRmed64.31 THDmed-66.4 ampErr-14.022% DCsd1.016mV noise74.62uV
+[impairment] slew 0.2V/us proxy                             225Hz 201.0mV SNDR med   4.52 min  -0.35 pass0/32 SNRmed11.19 THDmed-6.7 ampErr-99.941% DCsd0.033mV noise20.65uV
+[impairment] comp offset sigma 2mV                          225Hz 201.0mV SNDR med  91.23 min  88.74 pass32/32 SNRmed91.44 THDmed-105.6 ampErr-0.194% DCsd1.243mV noise3.80uV
+[impairment] comp offset sigma 5mV                          225Hz 201.0mV SNDR med  91.19 min  88.72 pass32/32 SNRmed91.48 THDmed-105.0 ampErr-0.194% DCsd1.243mV noise3.78uV
+[impairment] comp noise 0.5mVrms                            225Hz 201.0mV SNDR med  91.11 min  88.81 pass32/32 SNRmed91.48 THDmed-105.0 ampErr-0.194% DCsd1.243mV noise3.78uV
+[impairment] comp noise 2mVrms                              225Hz 201.0mV SNDR med  91.11 min  88.63 pass32/32 SNRmed91.36 THDmed-105.6 ampErr-0.194% DCsd1.243mV noise3.83uV
+[impairment] comp ELD alpha 0.1                             225Hz 201.0mV SNDR med  90.99 min  88.78 pass32/32 SNRmed91.42 THDmed-104.6 ampErr-0.194% DCsd1.243mV noise3.81uV
+[impairment] comp ELD alpha 0.25                            225Hz 201.0mV SNDR med  91.14 min  88.67 pass32/32 SNRmed91.38 THDmed-105.4 ampErr-0.193% DCsd1.243mV noise3.82uV
+[impairment] comp ELD alpha 0.5                             225Hz 201.0mV SNDR med  91.10 min  88.69 pass32/32 SNRmed91.34 THDmed-105.4 ampErr-0.193% DCsd1.243mV noise3.84uV
+[impairment] metastable p=1e-3 |q|<0.01                     225Hz 201.0mV SNDR med  91.06 min  88.69 pass32/32 SNRmed91.36 THDmed-105.3 ampErr-0.194% DCsd1.243mV noise3.84uV
+[impairment] metastable p=1e-2 |q|<0.01                     225Hz 201.0mV SNDR med  91.33 min  88.76 pass32/32 SNRmed91.35 THDmed-106.0 ampErr-0.194% DCsd1.243mV noise3.85uV
+[impairment] cap mismatch x3                                225Hz 201.0mV SNDR med  91.22 min  88.65 pass32/32 SNRmed91.40 THDmed-105.3 ampErr-0.340% DCsd1.241mV noise3.82uV
+[impairment] cap mismatch x10                               225Hz 201.0mV SNDR med  90.95 min  88.68 pass32/32 SNRmed91.44 THDmed-104.7 ampErr-0.802% DCsd1.236mV noise3.75uV
+[impairment] coeff sys +1% (a1,a2)                          225Hz 201.0mV SNDR med  91.27 min  88.82 pass32/32 SNRmed91.49 THDmed-105.6 ampErr+0.806% DCsd1.255mV noise3.81uV
+[impairment] coeff sys -1% (a1,a2)                          225Hz 201.0mV SNDR med  91.10 min  88.87 pass32/32 SNRmed91.47 THDmed-105.1 ampErr-1.193% DCsd1.231mV noise3.75uV
+[impairment] charge inj 100uV const                         225Hz 201.0mV SNDR med  91.11 min  88.83 pass32/32 SNRmed91.44 THDmed-105.1 ampErr-0.194% DCsd1.243mV noise3.80uV
+[impairment] charge inj 1mV const                           225Hz 201.0mV SNDR med  91.23 min  88.83 pass32/32 SNRmed91.44 THDmed-105.9 ampErr-0.194% DCsd1.243mV noise3.80uV
+[impairment] charge inj sigdep 1%                           225Hz 201.0mV SNDR med  91.29 min  88.67 pass32/32 SNRmed91.61 THDmed-105.4 ampErr+0.804% DCsd1.243mV noise3.76uV
+[impairment] clk feedthrough 1mV@6.4kHz                     225Hz 201.0mV SNDR med  91.25 min  88.59 pass32/32 SNRmed91.45 THDmed-104.9 ampErr-0.194% DCsd1.243mV noise3.80uV
+[impairment] pickup 100uV@50Hz (225Hz tone)                 225Hz 201.0mV SNDR med  66.05 min  65.89 pass0/32 SNRmed66.05 THDmed-105.4 ampErr-0.194% DCsd1.243mV noise70.78uV
+[impairment] ref noise 50uV/sample                          225Hz 201.0mV SNDR med  90.70 min  88.48 pass32/32 SNRmed90.92 THDmed-104.2 ampErr-0.193% DCsd1.243mV noise4.03uV
+[impairment] ref noise 100uV/sample                         225Hz 201.0mV SNDR med  88.39 min  86.31 pass32/32 SNRmed88.61 THDmed-103.1 ampErr-0.194% DCsd1.243mV noise5.26uV
+[impairment] ref noise 150uV/sample                         225Hz 201.0mV SNDR med  87.01 min  84.16 pass29/32 SNRmed87.14 THDmed-102.1 ampErr-0.194% DCsd1.243mV noise6.24uV
+[impairment] ref noise 200uV/sample                         225Hz 201.0mV SNDR med  85.12 min  83.26 pass18/32 SNRmed85.46 THDmed-99.4 ampErr-0.193% DCsd1.243mV noise7.56uV
+[impairment] ref gain err +0.5%                             225Hz 201.0mV SNDR med  91.00 min  88.91 pass32/32 SNRmed91.42 THDmed-106.0 ampErr-0.690% DCsd1.237mV noise3.79uV
+[impairment] ref gain err -0.5%                             225Hz 201.0mV SNDR med  91.15 min  88.66 pass32/32 SNRmed91.41 THDmed-104.7 ampErr+0.308% DCsd1.249mV noise3.83uV
+[impairment] ref offset 5mV                                 225Hz 201.0mV SNDR med  91.26 min  88.80 pass32/32 SNRmed91.27 THDmed-105.3 ampErr-0.194% DCsd1.243mV noise3.88uV
+[impairment] jitter 10ns rms                                225Hz 201.0mV SNDR med  91.09 min  88.55 pass32/32 SNRmed91.32 THDmed-104.5 ampErr-0.194% DCsd1.243mV noise3.85uV
+[impairment] jitter 100ns rms                               225Hz 201.0mV SNDR med  90.89 min  88.65 pass32/32 SNRmed91.21 THDmed-104.3 ampErr-0.194% DCsd1.243mV noise3.90uV
+[impairment] jitter 1us rms (stress)                        225Hz 201.0mV SNDR med  85.38 min  83.93 pass20/32 SNRmed85.49 THDmed-98.2 ampErr-0.193% DCsd1.243mV noise7.56uV
+[impairment] jitter 100ns 475Hz                             475Hz 201.0mV SNDR med  90.36 min  88.26 pass32/32 SNRmed90.36 THDmednan ampErr-0.214% DCsd1.243mV noise4.30uV
+[impairment] IC large                                       225Hz 201.0mV SNDR med  91.21 min  88.72 pass32/32 SNRmed91.34 THDmed-105.4 ampErr-0.194% DCsd1.243mV noise3.84uV
+[impairment] IC zero                                        225Hz 201.0mV SNDR med  91.12 min  88.86 pass32/32 SNRmed91.46 THDmed-104.9 ampErr-0.194% DCsd1.243mV noise3.79uV
+
+== Noise-reduction verification at 20 mV (white-noise scale) ==
+[noise20] 20mV noise x1.0                                225Hz 20.0mV SNDR med  70.93 min  68.70 pass0/64 SNRmed71.14 THDmed-85.3 ampErr-0.156% DCsd1.271mV noise3.92uV
+[noise20] 20mV noise x0.5                                225Hz 20.0mV SNDR med  76.66 min  74.41 pass0/64 SNRmed76.89 THDmed-91.0 ampErr-0.156% DCsd1.271mV noise2.02uV
+[noise20] 20mV noise x0.25                               225Hz 20.0mV SNDR med  82.01 min  80.17 pass0/64 SNRmed82.26 THDmed-96.1 ampErr-0.156% DCsd1.271mV noise1.09uV
+[noise20] 20mV noise x0.2                                225Hz 20.0mV SNDR med  83.31 min  81.36 pass3/64 SNRmed83.54 THDmed-97.5 ampErr-0.156% DCsd1.271mV noise0.94uV
+[noise20] 20mV noise x0.125                              225Hz 20.0mV SNDR med  85.67 min  83.66 pass51/64 SNRmed85.87 THDmed-100.0 ampErr-0.156% DCsd1.271mV noise0.72uV
+[noise20] 20mV noise x0.0625                             225Hz 20.0mV SNDR med  87.14 min  84.99 pass63/64 SNRmed87.45 THDmed-101.1 ampErr-0.156% DCsd1.271mV noise0.60uV
+[noise20] 20mV noise x0.0                                225Hz 20.0mV SNDR med  87.94 min  85.45 pass64/64 SNRmed88.29 THDmed-101.1 ampErr-0.155% DCsd1.271mV noise0.54uV
+
+== Deterministic PVT proxy corners (M=32 paired; NOT PDK corners) ==
+[corner] tt 25C 3.3V (baseline)                         225Hz 201.0mV SNDR med  91.04 min  88.64 pass32/32 SNRmed91.26 THDmed-105.5 ampErr-0.194% DCsd1.243mV noise3.88uV
+[corner] ss-proxy hot60C 3.0V                           225Hz 201.0mV SNDR med  89.76 min  87.37 pass32/32 SNRmed90.09 THDmed-103.4 ampErr-0.796% DCsd1.607mV noise4.41uV
+[corner] ff-proxy cold-10C 3.6V                         225Hz 201.0mV SNDR med  92.36 min  90.00 pass32/32 SNRmed92.56 THDmed-106.4 ampErr+0.207% DCsd1.248mV noise3.35uV
+[corner] ss-proxy cold-10C 3.0V                         225Hz 201.0mV SNDR med  91.78 min  89.45 pass32/32 SNRmed91.92 THDmed-106.0 ampErr-0.347% DCsd1.241mV noise3.59uV
+[corner] ff-proxy hot60C 3.6V                           225Hz 201.0mV SNDR med  90.90 min  88.15 pass32/32 SNRmed91.18 THDmed-104.4 ampErr-0.243% DCsd1.243mV noise3.91uV
+[corner] T hot60 only (noise+refTC)                     225Hz 201.0mV SNDR med  90.75 min  88.22 pass32/32 SNRmed90.97 THDmed-104.0 ampErr-0.293% DCsd1.242mV noise4.01uV
+[corner] T cold-10 only (noise+refTC)                   225Hz 201.0mV SNDR med  91.54 min  89.35 pass32/32 SNRmed91.85 THDmed-105.6 ampErr-0.094% DCsd1.244mV noise3.63uV
+[corner] V 3.0V proxy (gain/settle)                     225Hz 201.0mV SNDR med  91.08 min  89.09 pass32/32 SNRmed91.39 THDmed-105.4 ampErr-0.337% DCsd1.241mV noise3.81uV
+[corner] V 3.6V proxy                                   225Hz 201.0mV SNDR med  91.14 min  88.87 pass32/32 SNRmed91.38 THDmed-105.3 ampErr-0.173% DCsd1.243mV noise3.83uV
+
+== Idle tones / zero input / DC (M=32) ==
+ zero input               DC med-0.224 sd1.243mV inbandRMS med3.99uV spurDBFS med-104.7 max-102.7
+ zero input dither off    DC med-0.224 sd1.243mV inbandRMS med3.96uV spurDBFS med-105.1 max-102.8
+ DC +10mV                 DC med+9.753 sd1.241mV inbandRMS med4.01uV spurDBFS med-104.9 max-103.0
+ DC -10mV                 DC med-10.201 sd1.245mV inbandRMS med3.94uV spurDBFS med-104.6 max-102.6
+ DC +100mV                DC med+99.613 sd1.247mV inbandRMS med3.96uV spurDBFS med-104.8 max-102.6
+ DC +1mV dither off       DC med+0.774 sd1.243mV inbandRMS med3.90uV spurDBFS med-104.4 max-102.5
+ sine 5mV 225Hz           DC med-0.224 sd1.243mV inbandRMS med3.94uV spurDBFS med-104.7 max-102.6 SNDRmed59.04
+ sine 5mV dither off      DC med-0.224 sd1.243mV inbandRMS med3.93uV spurDBFS med-104.6 max-102.5 SNDRmed59.05
+
+== Overload recovery (M=16, custom signal) ==
+ sine 600mVpk 20ms: delay0 recov_ms_med7.42 sat585 wins amp [492.31, 198.62, 200.97, 200.97]
+ DC +600mV 20ms: delay0 recov_ms_med10.08 sat423 wins amp [5.16, 207.44, 200.83, 200.97]
+ DC -600mV 20ms: delay0 recov_ms_med10.55 sat471 wins amp [5.07, 204.32, 200.83, 200.97]
+
+== Actual 3-channel digital processing (V / I-phase / I-neutral) ==
+ PF1.0: Perr med-0.2550% sd0.3420% min-0.950 max+0.335 SNDR V90.34 I90.51 Ineut(20mV)70.21 sat0
+ PF0.8: Perr med-0.2540% sd0.3430% min-0.948 max+0.334 SNDR V90.34 I90.17 Ineut(20mV)70.14 sat0
+ PF0.5: Perr med-0.2460% sd0.3440% min-0.947 max+0.342 SNDR V90.34 I90.34 Ineut(20mV)69.98 sat0
+
+wrote cp004_results.json cp004_tables.csv cp004_per_trial_mc.csv runtime 405.5s

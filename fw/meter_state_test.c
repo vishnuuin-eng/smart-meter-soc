@@ -78,7 +78,11 @@ int main(void)
     /* engineering test creep value only (not a regulatory
      * threshold): ~5 W at 1840 W = 2.304e13 sum scale */
     creep = 62600000000ULL;
-    CHECK(ms_save(&ops, &o, creep), "factory/first save");
+    /* CP004 FW-01: cal activation only via explicit provisioning;
+     * a plain save of this state would load uncalibrated. */
+    CHECK(ms_provision_cal(&ops, &o, creep, MS_PROVISION_MAGIC)
+          == MS_OK, "factory provisioning save");
+    CHECK(o.cal_valid, "provisioning activates cal");
     {
         dlms_objects_t r; dlms_init(&r); uint64_t rc = 0;
         CHECK(ms_load(&ops, &r, &rc), "load after save");
@@ -100,8 +104,10 @@ int main(void)
     pf_cut_after = -1;
     {
         dlms_objects_t r; dlms_init(&r); uint64_t rc;
-        CHECK(ms_load(&ops, &r, &rc) && r.active_import == 123500,
-              "torn newest: falls back to previous record");
+        uint8_t st = ms_load2(&ops, &r, &rc);
+        CHECK((st & 7u) == MS_ROLLBACK && (st & MS_F_TORN)
+              && r.active_import == 123500,
+              "torn newest: rollback flagged, previous record");
     }
     /* save after torn slot: burned slot skipped, succeeds */
     CHECK(ms_save(&ops, &o, creep), "save after torn slot");
@@ -121,8 +127,10 @@ int main(void)
         CHECK(last >= 0, "records present in NOR");
         nor[last + 20] ^= 0x01;              /* bit flip: CRC fails */
         dlms_objects_t r; dlms_init(&r); uint64_t rc;
-        CHECK(ms_load(&ops, &r, &rc) && r.active_import == 123500,
-              "corrupt newest: falls back");
+        uint8_t st = ms_load2(&ops, &r, &rc);
+        CHECK((st & 7u) == MS_ROLLBACK && (st & MS_F_CORRUPT)
+              && r.active_import == 123500,
+              "corrupt newest: rollback flagged");
         memset(nor, 0x00, sizeof nor);       /* total corruption */
         CHECK(!ms_load(&ops, &r, &rc) && !r.cal_valid &&
               r.gain_q14 == 16384 && r.active_import == 0,
@@ -134,10 +142,15 @@ int main(void)
      * save must refuse too, so craft by direct field write and
      * expect ms_save validation to reject) */
     nor_blank();
+    /* CP004: out-of-range cal is rejected at provisioning; an
+     * uncalibrated periodic save stores defaults instead. */
     dlms_init(&o); o.gain_q14 = 1000;
-    CHECK(!ms_save(&ops, &o, 0), "save rejects out-of-range gain");
+    CHECK((ms_provision_cal(&ops, &o, 0, MS_PROVISION_MAGIC) & 7u)
+          == MS_REFUSED && !o.cal_valid,
+          "provision rejects out-of-range gain");
     dlms_init(&o); o.phase_cal_urad = 100000;
-    CHECK(!ms_save(&ops, &o, 0), "save rejects out-of-range phase");
+    CHECK((ms_provision_cal(&ops, &o, 0, MS_PROVISION_MAGIC) & 7u)
+          == MS_REFUSED, "provision rejects out-of-range phase");
     dlms_init(&o); o.p_acc_imp = (1LL << 56);
     CHECK(!ms_save(&ops, &o, 0), "save rejects remainder >= 2^56");
     dlms_init(&o); o.active_import = -5;

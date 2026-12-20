@@ -31,6 +31,7 @@
 #include "dlms_profile.h"
 #include "dlms_hdlc.h"
 #include "profile_flash.h"
+#include "sec_store.h"
 
 #define OVERLAY_KIND_SET  0u
 #define OVERLAY_KIND_TRNG 1u
@@ -49,6 +50,9 @@
 #define OVERLAY_KIND_BLK_SCAN_INIT   12u
 #define OVERLAY_KIND_STATE_LOAD      13u  /* CP003-05 meter state */
 #define OVERLAY_KIND_STATE_SAVE      14u
+#define OVERLAY_KIND_STATE_PREPARE   15u  /* CP004 save phase 1 */
+#define OVERLAY_KIND_SEC_PERSIST     16u  /* CP004 sec_persist */
+#define OVERLAY_KIND_SEC_RESEED      17u  /* CP004 TRNG collect+reseed */
 
 typedef struct {
     uint8_t kind;
@@ -93,6 +97,7 @@ typedef struct {
      * ops is the flash vtable above. */
     dlms_objects_t *dlms;
     uint64_t *creep_thresh;
+    sec_store_t *sec;      /* kind 16 (CP004) */
 } overlay_ctx_t;
 
 /* Payload entry (offset 0 in the image). Also callable directly
@@ -109,4 +114,6 @@ int overlay_blk_last4_entry(void *ctx);
 int overlay_blk_encode_entry(void *ctx);
 int overlay_state_load_entry(void *ctx);
 int overlay_state_save_entry(void *ctx);
+int overlay_state_prepare_entry(void *ctx);
+int overlay_sec_entry(void *ctx);
 #endif

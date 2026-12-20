@@ -5,6 +5,14 @@
  * hardware, so GCM/wrap callers are unchanged. Default is the
  * software AES (host tests, no accelerator present). */
 #include "dlms_crypto.h"
+/* CP004 stack: with HW AES, expand stores only the 16 B key in
+ * rk, so callers need not allocate the 176 B software round-key
+ * schedule on the stack (was ~160 B of the worst DLMS chain). */
+#ifdef DLMS_CRYPTO_HW_AES
+#define DLMS_RK_SIZE 16u
+#else
+#define DLMS_RK_SIZE 176u
+#endif
 #ifdef DLMS_CRYPTO_HW_AES
 #include "aes_regs.h"
 void dlms_aes128_expand(const uint8_t key[16], uint8_t rk[176])
@@ -258,7 +266,7 @@ void dlms_gcm_encrypt(const uint8_t key[16], const uint8_t iv[12],
                       const uint8_t *in, uint16_t len,
                       uint8_t *out, uint8_t tag[DLMS_TAG_LEN])
 {
-    uint8_t rk[176], j0[16];
+    uint8_t rk[DLMS_RK_SIZE], j0[16];
     dlms_aes128_expand(key, rk);
     make_j0(iv, j0);
     gcm_ctr(rk, j0, in, len, out);
@@ -270,7 +278,7 @@ int dlms_gcm_decrypt(const uint8_t key[16], const uint8_t iv[12],
                      const uint8_t *in, uint16_t len,
                      const uint8_t tag[DLMS_TAG_LEN], uint8_t *out)
 {
-    uint8_t rk[176], j0[16], want[DLMS_TAG_LEN];
+    uint8_t rk[DLMS_RK_SIZE], j0[16], want[DLMS_TAG_LEN];
     uint8_t diff = 0;
     dlms_aes128_expand(key, rk);
     make_j0(iv, j0);
@@ -315,7 +323,7 @@ uint16_t dlms_cipher(const uint8_t enc_key[16],
         /* Auth only: plaintext travels in clear, tag is GMAC
          * over it (GCM with the plaintext as ciphertext input
          * to GHASH -- same construction, no CTR step). */
-        uint8_t rk[176], j0[16];
+        uint8_t rk[DLMS_RK_SIZE], j0[16];
         for (int i = 0; i < len; i++) out[5 + i] = in[i];
         dlms_aes128_expand(enc_key, rk);
         make_j0(iv, j0);
@@ -347,7 +355,7 @@ int dlms_decipher(const uint8_t enc_key[16],
                              in + 5 + body, out))
             return -1;
     } else {
-        uint8_t rk[176], j0[16], want[DLMS_TAG_LEN];
+        uint8_t rk[DLMS_RK_SIZE], j0[16], want[DLMS_TAG_LEN];
         uint8_t diff = 0;
         dlms_aes128_expand(enc_key, rk);
         make_j0(iv, j0);
@@ -365,7 +373,7 @@ int dlms_decipher(const uint8_t enc_key[16],
 void dlms_key_wrap(const uint8_t kek[16], const uint8_t *key,
                    uint16_t key_len, uint8_t *out)
 {
-    uint8_t rk[176], a[8], b[16];
+    uint8_t rk[DLMS_RK_SIZE], a[8], b[16];
     int n = key_len / 8;
     dlms_aes128_expand(kek, rk);
     for (int i = 0; i < 8; i++) a[i] = 0xA6u;
@@ -390,7 +398,7 @@ void dlms_key_wrap(const uint8_t kek[16], const uint8_t *key,
 int dlms_key_unwrap(const uint8_t kek[16], const uint8_t *in,
                     uint16_t in_len, uint8_t *key_out)
 {
-    uint8_t rk[176], a[8], b[16];
+    uint8_t rk[DLMS_RK_SIZE], a[8], b[16];
     int n;
     if (in_len < 24 || (in_len & 7u)) return -1;
     n = (in_len - 8) / 8;

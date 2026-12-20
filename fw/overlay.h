@@ -4,21 +4,16 @@
  * RTL fetch path: soc_full fetches pc 0x4000-0x4FFF from dmem.
  *
  * Flash layout (CS0): boot A 0x000000, boot B 0x020000, profile
- * log 0x040000, sec_store 0x0C0000-0x0C4000, overlay sectors
- * 0x0C4000-0x0C9000 holding 2 KB slots: DLMS at 0x0C4000
- * (SET/TRNG/LCD, 5be), BOOT at 0x0C4800 (pf_init, 5be), FLUSH
- * at 0x0C5000 (pf_append, 5bf), AARE at 0x0C5800 (build_aare,
- * 5bf), and the CP002-06 block-transfer phases BLK_PARSE
- * 0x0C6000, BLK_COUNT 0x0C6800, BLK_FETCH 0x0C7000,
- * BLK_LAST4 0x0C7800, BLK_ENCODE 0x0C8000, STATE 0x0C8800
- * (CP003-05 meter-state load/save; this was the reserved
- * event-log slot -- event log moves above the meter-state
- * sectors at 0x0CA000-0x0CC000). Each slot: header 16 B
- * + payload <= 1024 B. Existing regions are unmoved
- * (flash-map compatible); event/billing logs move above
- * 0x0CB000. Factory provisioning must write all ten images;
- * a missing block image degrades profile-buffer GET to
- * temporary-failure, metering unaffected.
+ * log 0x040000-0x0C0000, sec_store 0x0C0000-0x0C4000, overlay
+ * slots (2 KB each) 0x0C4000 DLMS (SET/LCD), 0x0C4800 BOOT
+ * (pf_init), 0x0C5000 FLUSH, 0x0C5800 AARE, 0x0C6000-0x0C8800
+ * block phases, 0x0C8800 STATE_LOAD, 0x0C9000 STATE_SAVE
+ * (write), 0x0C9800 STATE_PREPARE (CP004 scan), meter-state
+ * data 0x0CA000-0x0CC000, 0x0CC000 SEC (CP004 sec_persist +
+ * TRNG reseed), event/billing reserved above 0x0CD000.
+ * Each slot: header 16 B + payload <= 1152 B (CP004 window).
+ * Factory provisioning must write all 13 images; a missing
+ * image degrades its function fail-closed, metering runs.
  * Header (little-endian): magic "OVL1", len u32, crc32 u32
  * (IEEE, payload only), entry_off u32 (byte offset in payload).
  * Integrity only, like the boot loader: signature verification
@@ -28,10 +23,10 @@
  * Payload rules: linked at OVERLAY_BASE, position-dependent is
  * fine; must not use .data/.bss of its own (share via a context
  * pointer argument), must return to caller, must not exceed the
- * 1 KB window, interrupts during overlay execution trap to the
+ * 1152 B window, interrupts during overlay execution trap to the
  * imem mtvec handler and return normally (fetch mux is per-pc).
- * Stack top moves to OVERLAY_BASE (fw/soc_fw.ld): bss ends
- * ~0x4890, leaving ~880 B stack below the overlay window. */
+ * Stack top = OVERLAY_BASE (fw/soc_fw.ld): CP004 bss ends
+ * 0x478C, leaving 1012 B stack below the overlay window. */
 #ifndef OVERLAY_H
 #define OVERLAY_H
 #include <stdint.h>
@@ -49,9 +44,17 @@
 #define OVERLAY_SLOT_BLK_ENCODE 0x0C8000u
 #define OVERLAY_SLOT_STATE_LOAD 0x0C8800u  /* CP003-05 */
 #define OVERLAY_SLOT_STATE_SAVE 0x0C9000u  /* CP003-05 */
+#define OVERLAY_SLOT_STATE_PREPARE 0x0C9800u /* CP004 save phase 1;
+ * was reserved event-log slot, event log above 0x0CC000 */
+#define OVERLAY_SLOT_SEC 0x0CC000u /* CP004 sec_persist */
 #define OVERLAY_FLASH_ADDR OVERLAY_SLOT_DLMS /* 5bd name */
-#define OVERLAY_BASE       0x4C00u
-#define OVERLAY_MAX        1024u
+/* CP004: window enlarged 1024 -> 1152 B for the FW-01/FW-02
+ * state logic, funded by profile ring 64 -> 48 entries
+ * (256 B BSS freed, stack space grows net +128 B). All
+ * payloads relink at the new base; provisioning rewrites
+ * all 13 images. */
+#define OVERLAY_BASE       0x4B80u
+#define OVERLAY_MAX        1152u
 #define OVERLAY_HDR        16u
 
 typedef int (*overlay_entry_t)(void *ctx);

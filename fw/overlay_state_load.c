@@ -1,4 +1,4 @@
-/* Overlay payload, STATE_LOAD slot (CP003-05): meter-state load
+/* Overlay payload, STATE_LOAD slot (CP003-05): meter-state load (CP004: save-prepare is its own slot)
  * (calibration + energy restore, fw/meter_state.c) out of imem.
  * Flash 0x0C8800. Without this image, metering runs uncalibrated
  * on defaults (gain 1.0, phase 3100 urad, creep disabled, energy
@@ -22,7 +22,7 @@ int overlay_state_load_entry(void *ctx_)
     overlay_ctx_t *c = (overlay_ctx_t *)ctx_;
 #ifndef OVERLAY_PAYLOAD_HOST
     if (c->kind == OVERLAY_KIND_STATE_LOAD)
-        return ms_load(c->ops, c->dlms, c->creep_thresh) ? 1 : 0;
+        return ms_load2(c->ops, c->dlms, c->creep_thresh);
 #endif
     (void)c;
     return -1;

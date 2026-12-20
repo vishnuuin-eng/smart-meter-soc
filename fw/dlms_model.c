@@ -110,6 +110,7 @@ bool dlms_set_gain_q14(dlms_objects_t *o, uint32_t gain_q14)
     if (gain_q14 < DLMS_GAIN_Q14_MIN || gain_q14 > DLMS_GAIN_Q14_MAX)
         return false;
     o->gain_q14 = (uint16_t)gain_q14;
+    o->cal_valid = false;  /* CP004: changed cal needs re-provision */
     return true;
 }
 
@@ -118,6 +119,7 @@ void dlms_set_phase_cal(dlms_objects_t *o, int32_t urad)
     if (urad > 35000) urad = 35000;
     if (urad < -35000) urad = -35000;
     o->phase_cal_urad = urad;
+    o->cal_valid = false;  /* CP004: changed cal needs re-provision */
 }
 
 /* Phase + Q-frequency correction (5bc, OPTION_A_PART2.md).

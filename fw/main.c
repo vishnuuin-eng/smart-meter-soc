@@ -61,9 +61,17 @@
 #define MB_SEC_RX_IC  30u /* last accepted client IC, ~0 = none */
 #define MB_TRNG_STAT  31u /* TRNG boot reseed: 1 done, 2 health/timeout
                              fail (DRBG on provisioned seed), 0 n/a */
+#define MB_MS_STAT   32u /* CP004 meter-state status | cal_valid<<8;
+                            0xFF = overlay/flash unavailable */
 #define MB_MAGIC_VAL 0xC0FFEE01u
 
 static dlms_objects_t g_dlms;
+/* CP004 diagnostic mailbox: ms_status | cal_valid<<8 */
+__attribute__((noinline)) static void ms_mailbox(int st)
+{
+    MAILBOX[MB_MS_STAT] = (uint32_t)(st & 0xFF)
+        | ((uint32_t)g_dlms.cal_valid << 8);
+}
 static dlms_hdlc_t g_hdlc;
 static dlms_profile_t g_profile;  /* 5ad: 64x16 B SRAM ring */
 static profile_flash_t g_pf;      /* 5ae: SPI flash profile log */
@@ -334,7 +342,11 @@ __attribute__((noinline)) static void service_dlms(void)
          * response leaves, so a power cut cannot resurrect a
          * replayed counter. On failure drop the response. */
         if (n && sec_needs_persist(&g_sec)) {
-            if (!sec_persist(&g_sec)) {
+            /* CP004: sec_persist runs from SEC overlay slot;
+             * absent image = persist failure (drop response),
+             * same fail-closed semantics as a flash error. */
+            g_ovl_ctx.kind = OVERLAY_KIND_SEC_PERSIST;
+            if (overlay_run(OVERLAY_SLOT_SEC) != 1) {
                 n = 0;
                 MAILBOX[MB_SEC_STAT] = 3u;
             }
@@ -345,9 +357,15 @@ __attribute__((noinline)) static void service_dlms(void)
     }
 }
 
-int main(void)
+/* CP004 stack: boot init outlined so its frame (sec_init etc,
+ * ~352 B) does not sit under every main-loop call chain.
+ * Interrupts are off throughout boot_init, so its deeper
+ * chains cannot nest with the IRQ frame. */
+__attribute__((noinline)) static void boot_init(void)
 {
     dlms_init(&g_dlms);
+    g_ovl_ctx.dlms = &g_dlms;   /* CP004: set once, like ops/creep */
+    g_ovl_ctx.sec = &g_sec;
     dlms_hdlc_init(&g_hdlc);
     g_hdlc.clock_fn = dlms_clock;
     g_hdlc.set_hook = set_hook;  /* 5be: SET via overlay payload */
@@ -404,9 +422,13 @@ int main(void)
              * them; the save path relies on that -- keep it true
              * when adding hooks. */
             g_ovl_ctx.kind = OVERLAY_KIND_STATE_LOAD;
-            g_ovl_ctx.dlms = &g_dlms;
             g_ovl_ctx.creep_thresh = &g_creep_thresh;
-            (void)overlay_run(OVERLAY_SLOT_STATE_LOAD);
+            {
+                int st = overlay_run(OVERLAY_SLOT_STATE_LOAD);
+                /* CP004 diagnostic: status + cal_valid, never
+                 * a silent rollback (FW-02). */
+                ms_mailbox(st);
+            }
             REG32(M_GAIN_Q14) = g_dlms.gain_q14;
             REG32(M_CREEP_TH_LO) = (uint32_t)g_creep_thresh;
             REG32(M_CREEP_TH_HI) = (uint32_t)(g_creep_thresh >> 32);
@@ -446,10 +468,10 @@ int main(void)
                      * unavailable = same fallback as health
                      * failure: DRBG stays on the provisioned
                      * seed, MB_TRNG_STAT=2. */
-                    g_ovl_ctx.kind = OVERLAY_KIND_TRNG;
-                    g_ovl_ctx.reseed = sec_rng_reseed;
+                    /* CP004: collect+reseed in SEC slot payload */
+                    g_ovl_ctx.kind = OVERLAY_KIND_SEC_RESEED;
                     MAILBOX[MB_TRNG_STAT] =
-                        overlay_run(OVERLAY_SLOT_DLMS) == 1 ? 1u : 2u;
+                        overlay_run(OVERLAY_SLOT_SEC) == 1 ? 1u : 2u;
                 }
             } else {
                 g_hdlc.assoc = &g_assoc;   /* zeroed: fail closed */
@@ -459,12 +481,13 @@ int main(void)
             MAILBOX[MB_SEC_RX_IC] = g_sec.rx_ic_last;
         } else {
             MAILBOX[MB_PF_STAT] = 2u;
+            ms_mailbox(-1);  /* CP004: no flash, state unavailable */
             MAILBOX[MB_SEC_STAT] = 0u;  /* no flash: legacy public
                                            (simulation only) */
         }
         g_pf_flushed = g_profile.captures;
     }
-    lcd_init();  /* 5t: 64 Hz segment display, no frame IRQ (PPA) */
+    /* CP004: lcd_init runs in the LCD overlay kind below */
     /* 5be: readout draw runs in the overlay payload (funds the
      * loader in imem); without the overlay image the display
      * stays blank -- metering/DLMS unaffected. Future readout
@@ -479,7 +502,11 @@ int main(void)
     __asm__ volatile("csrs mie, %0" :: "r"((1u << 16) | (1u << 18)
                                            | (1u << 20) | (1u << 23)));
     __asm__ volatile("csrs mstatus, %0" :: "r"(1u << 3));
+}
 
+int main(void)
+{
+    boot_init();
     for (;;) {
         service_dlms();
         /* 5ae: flush captured profile entries to flash. The
@@ -519,12 +546,22 @@ int main(void)
          * retries (and re-dirties) each cadence, no SPI traffic */
         if (g_dlms.state_dirty
             && g_dlms.window_seq - g_ms_seq >= 60u) {
-            g_ovl_ctx.kind = OVERLAY_KIND_STATE_SAVE;
-            g_ovl_ctx.dlms = &g_dlms;
-            /* ctx.ops + ctx.creep_thresh set once at boot (above);
-             * overlay_run gates on ops, so no flash = no deref */
-            if (overlay_run(OVERLAY_SLOT_STATE_SAVE) != 1)
+            /* CP004 two-phase save: PREPARE (scan/decide, LOAD
+             * slot family) then SAVE (write). Either phase
+             * refusing leaves state_dirty set for retry and the
+             * status visible in the mailbox -- no silent
+             * rollback or cal activation (FW-01/FW-02).
+             * ctx.ops + ctx.creep_thresh set once at boot;
+             * overlay_run gates on ops, so no flash = no deref. */
+            g_ovl_ctx.kind = OVERLAY_KIND_STATE_PREPARE;
+            int st = overlay_run(OVERLAY_SLOT_STATE_PREPARE);
+            if ((st & 7) == 0) {
+                g_ovl_ctx.kind = OVERLAY_KIND_STATE_SAVE;
+                st = overlay_run(OVERLAY_SLOT_STATE_SAVE);
+            }
+            if ((st & 7) != 0)
                 g_dlms.state_dirty = true;   /* retry next cadence */
+            ms_mailbox(st);
             g_ms_seq = g_dlms.window_seq;
         }
         /* Sleep until the next IRQ. MIE off around the check+WFI so

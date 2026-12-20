@@ -1,0 +1,17 @@
+resident main: 1056 B  main -> service_dlms -> dlms_decipher -> gcm_tag -> ghash_data -> OUTLINED_FUNCTION_7
+resident metrology_window_isr: 96 B  metrology_window_isr
+resident trap_entry: 160 B  trap_entry -> metrology_window_isr
+resident service_dlms: 704 B  service_dlms -> dlms_decipher -> gcm_tag -> ghash_data -> OUTLINED_FUNCTION_7
+IRQ nest (trap+ISR chain): 160
+/tmp/overlay_aare.elf overlay_aare_entry: 0 B  overlay_aare_entry
+/tmp/overlay_blk_count.elf overlay_blk_count_entry: 144 B  overlay_blk_count_entry -> blk_scan_init -> read_header
+/tmp/overlay_blk_encode.elf overlay_blk_encode_entry: 64 B  overlay_blk_encode_entry -> encode_entry
+/tmp/overlay_blk_encode.elf encode_entry: 32 B  encode_entry
+/tmp/overlay_blk_fetch.elf overlay_blk_fetch_entry: 128 B  overlay_blk_fetch_entry -> read_header
+/tmp/overlay_blk_last4.elf overlay_blk_last4_entry: 208 B  overlay_blk_last4_entry -> read_header
+/tmp/overlay_blk_parse.elf overlay_blk_parse_entry: 48 B  overlay_blk_parse_entry
+/tmp/overlay_boot.elf overlay_boot_entry: 128 B  overlay_boot_entry -> read_header
+/tmp/overlay_dlms.elf overlay_dlms_entry: 64 B  overlay_dlms_entry
+/tmp/overlay_flush.elf overlay_flush_entry: 144 B  overlay_flush_entry -> read_record
+/tmp/overlay_state_load.elf overlay_state_load_entry: 224 B  overlay_state_load_entry
+/tmp/overlay_state_save.elf overlay_state_save_entry: 272 B  overlay_state_save_entry -> ms_rec_parse -> ms_block_valid

@@ -7,7 +7,7 @@ Payload must be linked at 0x4C00 and <= 1024 B."""
 import binascii, struct, sys
 payload = open(sys.argv[1], "rb").read()
 entry = int(sys.argv[3], 0) if len(sys.argv) > 3 else 0
-assert 0 < len(payload) <= 1024, f"payload {len(payload)} B > 1024"
+assert 0 < len(payload) <= 1152, f"payload {len(payload)} B > 1152"
 assert entry < len(payload) and entry % 2 == 0
 hdr = b"OVL1" + struct.pack("<III", len(payload),
                              binascii.crc32(payload) & 0xFFFFFFFF, entry)

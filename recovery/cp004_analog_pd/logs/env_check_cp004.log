@@ -1,0 +1,15 @@
+PASS sys-python             SYS_PY_OK 3.12.3 1.26.4 1.11.4
+PASS venv-python            VENV_PY_OK librelane 3.0.17 klayout-db ok
+PASS ngspice                NGSPICE_OK
+PASS openroad               OR_TCL_OK
+PASS yosys                  YOSYS_OK
+PASS netgen-lvs             NETGEN_OK
+PASS iverilog               IVERILOG_OK 42
+PASS cc                     CC_OK
+PASS pdk-gf180mcuD          PDK_OK gf180mcuD rev=354ca965b3ea7bc881dc849e27f00d1e1d7a2376 symlink+SOURCES+tech+config verified
+FAIL magic                  (exit/marker; log tail: couldn't load file "/home/hatch/workspace/tools/magic/lib/magic/tcl/tclmagic.so": libGLU.so.1: cannot open shared object)
+FAIL klayout-drc            (exit/marker; log tail: )
+OPT  verilator ABSENT (optional, not in gate)
+OPT  ruby ABSENT (optional, not in gate)
+OPT  xschem ABSENT (optional, not in gate)
+ENV CHECK FULL FAIL -- restore apt layer: recovery/cp002/eda/scripts/restore_apt_layer.sh (approval-gated)

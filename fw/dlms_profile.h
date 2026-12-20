@@ -11,8 +11,8 @@
  *   1.0.14.7.0.255  class 3 attr 2  frequency, cHz
  *
  * PPA / storage: one entry is 16 B packed (timestamp in 32 bits,
- * Vrms decivolts, Irms/freq 16-bit) and the ring holds 64 entries
- * = 1 KB SRAM = 32 h at 30 min. That is the on-chip staging ring;
+ * Vrms decivolts, Irms/freq 16-bit) and the ring holds 48 entries
+ * = 768 B SRAM = 24 h at 30 min (CP004, was 64). That is the on-chip staging ring;
  * the product profile (weeks at 30 min) belongs in the external
  * SPI NOR flash (5s/5aa boot flash, CS0) -- flushing this ring to
  * flash sectors is the next storage step, not claimed here.
@@ -23,7 +23,10 @@
 #include <stdbool.h>
 #include "dlms_model.h"
 
-#define DLMS_PROFILE_ENTRIES 64u
+#define DLMS_PROFILE_ENTRIES 48u  /* CP004: was 64; 256 B BSS
+ * freed funds overlay window + stack margin. Flash log
+ * (21760 entries) is authoritative; ring is staging:
+ * 48 = 24 h at 30 min. */
 #define DLMS_PROFILE_DEFAULT_PERIOD_S 1800u
 
 typedef struct {

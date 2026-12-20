@@ -18,7 +18,6 @@
  * exactly like plain GET. */
 #include "overlay_dlms.h"
 #ifndef OVERLAY_PAYLOAD_HOST
-#include "trng_regs.h"
 #include "lcd_regs.h"
 #endif
 
@@ -113,14 +112,9 @@ int overlay_dlms_entry(void *ctx_)
     if (c->kind == OVERLAY_KIND_SET)
         return (int)handle_set(c);
 #ifndef OVERLAY_PAYLOAD_HOST
-    if (c->kind == OVERLAY_KIND_TRNG) {
-        uint8_t entropy[16];
-        int ok = trng_collect(entropy, 16) ? 1 : 0;
-        if (ok && c->reseed) c->reseed(entropy);
-        for (int i = 0; i < 16; i++) entropy[i] = 0;
-        return ok;
-    }
+    /* CP004: TRNG collect+reseed moved to SEC slot payload. */
     if (c->kind == OVERLAY_KIND_LCD) {
+        lcd_init();  /* CP004: moved from resident boot */
         lcd_show_u32(0u, c->lcd_value, 8u);
         return 1;
     }

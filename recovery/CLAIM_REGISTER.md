@@ -47,3 +47,8 @@ REPORTED-UNVERIFIED / FAILED / BLOCKED / NOT-STARTED
 | C36 | Accumulator overflow / CIC neg-FS sign flip | REPRODUCED then FIXED, regressions pass | cp003/fw |
 | C37 | Primitive+cap-array layout LVS/PEX | REPRODUCED PASS, ratio 1.99911 +PEX | cp003/analog |
 | C38 | Firmware 14,736B reserve 1,648B | REPRODUCED, 8+2 suites + tb_soc_fw PASS | cp003/fw; stack D-21 open |
+
+## CP004 update 2026-12-20
+VERIFIED CP004: ADC MC256/freq @201mV 256/256 medians ~91.0dB min87.91 (behavioural, CP lower 98.57%); 20mV 70.93dB FAIL; FW-01/FW-02 failing-first fixed, fault injection 37 checks; stack margin 212B; fw 14,718B reserve 1,666B; current-RTL synth 36,848 cells logic1.029mm2 STA tt/ss/ff +60.81/+57.09/+60.91ns; cap CC geometry self-check.
+SUPERSEDED: CP003 stack 784B (true 1,216B), CP003 env FULL PASS carryover (D-05 reopened), offset-locking/multibit96.9/chopping-only (marked CP003/CP004).
+BLOCKED: Magic/KLayout DRC/LVS/PEX, flicker corner, OTA noise equivalence, standard limits, crypto auth (D-20), EM/IR.

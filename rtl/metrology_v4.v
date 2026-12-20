@@ -41,9 +41,39 @@ module metrology_v4 #(
     wire signed [25:0] xv = {v_sample, 8'b0};
     wire signed [25:0] xi = {i_sample, 8'b0};
     wire signed [25:0] xn = {in_sample, 8'b0};
-    wire signed [25:0] yv_n = xv - xv_p + yv - (yv >>> 12);
-    wire signed [25:0] yi_n = xi - xi_p + yi - (yi >>> 12);
-    wire signed [25:0] yn_n = xn - xn_p + yn - (yn >>> 12);
+    // CP004 HPF fixes (D-22/D-23, failing-first tb_hpf_cp004):
+    // (a) step wrap: the 26-bit difference wrapped for sample
+    //     steps >= 131072 codes (fault transient / mux glitch /
+    //     ADC saturation recovery), sign-flipping the output
+    //     for ~tau. Compute in 28 bits and saturate to the
+    //     26-bit state range: correct sign, bounded decay.
+    // (b) DC deadband: y>>>12 is 0 for y in [0,4095], leaving
+    //     up to +15 output codes residual for positive DC
+    //     (negative DC decayed to 0). Magnitude-ceil leak
+    //     (ceil(|y|/4096) with sign) decays DC to exactly 0
+    //     both signs; leak differs by <=1 state LSB/sample,
+    //     50 Hz gain/phase impact negligible (model-checked).
+    function signed [25:0] hpf_next;
+        input signed [25:0] x;
+        input signed [25:0] xp;
+        input signed [25:0] y;
+        reg signed [27:0] t;
+        reg signed [25:0] leak;
+        begin
+            leak = (y >>> 12)
+                 + ((y > 0 && y[11:0] != 12'b0) ? 26'sd1 : 26'sd0);
+            t = x - xp + y - leak;
+            // In range iff t[27:25] is 000 or 111; else clamp
+            // to {sign, ~sign...} = max/min state value.
+            if (t[27:25] == 3'b000 || t[27:25] == 3'b111)
+                hpf_next = t[25:0];
+            else
+                hpf_next = {t[27], {25{~t[27]}}};
+        end
+    endfunction
+    wire signed [25:0] yv_n = hpf_next(xv, xv_p, yv);
+    wire signed [25:0] yi_n = hpf_next(xi, xi_p, yi);
+    wire signed [25:0] yn_n = hpf_next(xn, xn_p, yn);
     function signed [17:0] sat18;
         input signed [25:0] s;
         reg signed [25:0] t;

@@ -1,0 +1,14 @@
+  +DC1000 residual v_r=0 yv=0
+ok: positive DC decays to exactly 0
+  -DC1000 residual v_r=0 yv=0
+ok: negative DC decays to exactly 0
+  +DC15 residual v_r=0 yv=0
+ok: small positive DC decays to 0
+  step -FS->+FS v_r=131071 yv=33554431
+ok: step -FS to +FS: output positive (no wrap)
+  step +FS->-FS v_r=-131072 yv=-33554432
+ok: step +FS to -FS: output negative (no wrap)
+  step 0->+FS v_r=131071 yv=33554176
+ok: step 0 to +FS near full scale
+TB_HPF_CP004 PASS
+recovery/cp004_fw/tb_hpf_cp004.v:62: $finish called at 14400275000 (1ps)

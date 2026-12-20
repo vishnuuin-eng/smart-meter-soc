@@ -6,12 +6,12 @@
 ENTRY(overlay_dlms_entry)
 SECTIONS
 {
-    .text 0x4C00 : {
+    .text 0x4B80 : {
         KEEP(*(.text.entry))
         *(.text .text.*)
         *(.rodata .rodata.*)
     }
     .bss : { *(.bss .bss.* COMMON) }
-    ASSERT(SIZEOF(.text) <= 1024, "overlay payload exceeds 1 KB window")
+    ASSERT(SIZEOF(.text) <= 1152, "overlay payload exceeds 1 KB window")
     ASSERT(SIZEOF(.bss) == 0, "overlay payload must not have .bss")
 }

@@ -479,6 +479,11 @@ static uint16_t get_one(dlms_hdlc_t *h, const dlms_objects_t *o,
             value = o->irms_ma; scaler = -3; unit = 33u; break;
         case 0x0E0700u:                            /* 14.7.0 frequency */
             value = o->freq_cHz; scaler = -2; unit = 44u; break;
+        case 0x600500u:  /* 96.5.0 CP004 manufacturer diagnostic:
+                          * cal_valid | ms_status<<8. Not an
+                          * IS 15959 object claim. */
+            value = ((uint32_t)o->ms_status << 8) | o->cal_valid;
+            break;
         default: err = 4u; break;
         }
     }

@@ -11,7 +11,7 @@
  *   0x0C2000  invocation-counter log sector 0 (4 KB)
  *   0x0C3000  invocation-counter log sector 1 (4 KB, circular)
  * Ends 0x0C4000, inside the >= 1 MB part main.c already gates on.
- * Event/billing logs move above 0x0C6000 (overlay sectors, 5bf).
+ * Meter-state sectors 0x0CA000-0x0CC000 (CP003-05); event/billing logs above 0x0CC000.
  *
  * Provisioning record (128 B at sector start, commit byte last,
  * CRC-16 over the body -- integrity/anti-tear, NOT secrecy):
@@ -112,7 +112,11 @@ typedef struct {
     uint16_t ic_slot;        /* next 32 B slot in ic_sector */
     uint32_t ic_rec_seq;
     /* DRBG state (seed itself is wiped after expand). */
+#ifdef DLMS_CRYPTO_HW_AES
+    uint8_t  drbg_rk[16];   /* CP004: HW AES stores key only */
+#else
     uint8_t  drbg_rk[176];
+#endif
     uint32_t drbg_block;
     uint8_t  drbg_buf[16];
     uint8_t  drbg_used;      /* bytes of drbg_buf already served */
