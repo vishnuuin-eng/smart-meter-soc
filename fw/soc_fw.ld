@@ -41,7 +41,12 @@ SECTIONS
         __bss_end = .;
     } > ram
 
-    __stack_top = ORIGIN(ram) + LENGTH(ram);
+    /* 5bd: top 1 KB of dmem (0x4C00-0x4FFF) is the SPI-overlay
+     * execution window (fw/overlay.h); stack grows down from
+     * below it. bss ends ~0x4890, so ~880 B of stack remains --
+     * ASSERT below keeps bss out of the overlay window. */
+    __stack_top = ORIGIN(ram) + LENGTH(ram) - 0x400;
 
     ASSERT(SIZEOF(.text) + SIZEOF(.data) <= 0x4000, "firmware exceeds 16 KB imem ROM")
+    ASSERT(__bss_end <= __stack_top - 0x200, "bss leaves <512 B stack below overlay window")
 }

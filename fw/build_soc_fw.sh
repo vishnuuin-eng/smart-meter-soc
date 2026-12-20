@@ -13,7 +13,7 @@ SIZE=${SIZE:-riscv64-unknown-elf-size}
 # alive under LTO (compiler-generated calls have no explicit ref).
 $CC -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -DDLMS_CRYPTO_HW_AES \
     -T fw/soc_fw.ld \
-    fw/boot.S fw/main.c fw/dlms_model.c fw/dlms_hdlc.c fw/dlms_profile.c fw/profile_flash.c fw/spi_flash.c fw/dlms_crypto.c fw/sec_store.c fw/lib.c \
+    fw/boot.S fw/main.c fw/dlms_model.c fw/dlms_hdlc.c fw/dlms_profile.c fw/profile_flash.c fw/spi_flash.c fw/dlms_crypto.c fw/sec_store.c fw/overlay.c fw/lib.c \
     -lgcc -o fw/soc_fw.elf
 $SIZE fw/soc_fw.elf
 $OBJCOPY -O binary fw/soc_fw.elf fw/soc_fw.bin

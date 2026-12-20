@@ -1045,3 +1045,19 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        then died; relaunched detached run_5bc_drt.log iter0.
        Next: DRT convergence, post-route STA/DRC/LVS, EM/IR+DFM,
        SPI overlay, sec_store phase_cal persistence.
+- [x] 5bd SPI overlay execution path (2026-12-20): soc_full
+      fetches pc 0x4000-0x4FFF from dmem (bus/fetch port
+      arbitration, registered select for sync SRAM, 52 cells /
+      0.0014 mm2 GF180); overlay window 0x4C00-0x4FFF, stack
+      top moved to 0x4C00 (992 B stack, linker ASSERT);
+      fw/overlay.c loader (flash 0x0C4000, OVL1 header, CRC32,
+      340-360 B) + pack_overlay.py. tb_overlay PASS (call into
+      dmem, store/load/ret, result 43), overlay_test host PASS
+      (10 checks), tb_soc_fw PASS, firmware 16,373 B unchanged
+      (loader gc-sectioned out until SET payload step frees
+      imem). R-EN ~0.40% / R-SNDR FAIL dual reporting unchanged.
+      DRT 5bc resume died iter0 40% 1,933 violations; relaunched
+      detached run_5bd_drt.log (netlist predates overlay mux).
+      Next: DLMS SET as first overlay payload, block transfer,
+      DRT convergence, post-route STA/DRC/LVS, EM/IR+DFM.
+      fw/OVERLAY_RESULTS.md.

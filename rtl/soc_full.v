@@ -22,6 +22,16 @@
 // Instruction fetch: separate ROM port at pc[13:2] (16 KB, 5an), pc
 // starts at 0. Link ROM base accordingly (test program is position
 // independent except for the absolute MMIO/SRAM bases it loads).
+// Overlay fetch (5bd): pc in 0x4000-0x4FFF fetches from dmem SRAM
+// instead of imem, so rarely-used code (DLMS SET/block/event) can
+// live in SPI flash and execute from the top 1 KB of dmem
+// (0x4C00-0x4FFF, fw/overlay.h) instead of the 16 KB imem, which
+// has 11 B spare (5bc). dmem is single-port: the bus owns it during
+// S_MEM (bus_req), fetch owns it otherwise; the CPU samples fetch
+// data only in S_FETCH/S_FETCH2, where bus_req=0, and fetch_wait
+// gives the sync SRAM its address cycle. The imem/dmem select is
+// registered one cycle to match sync-SRAM Q timing (harmless with
+// the async behavioural models: pc is stable across fetch_wait).
 //
 // Bridge notes:
 // - cpu_rv32i is zero-wait-state here: bus_ready tied 1, dmem async
@@ -114,13 +124,18 @@ module soc_full #(
     wire        bus_we, bus_req;
     wire [3:0]  bus_be;
 
-    wire [31:0] imem_rdata;
+    wire [31:0] imem_q;
+    reg         fetch_ovl_d;
+    always @(posedge clk) begin
+        if (!rst_n_s) fetch_ovl_d <= 1'b0;
+        else fetch_ovl_d <= (imem_addr[31:15] == 17'd0) && imem_addr[14];
+    end
     wire        boot_wr_en;
     wire [13:2] boot_wr_addr;
     wire [31:0] boot_wr_data;
     wire        boot_done, boot_fail, boot_slot;
     wire        boot_sck, boot_mosi, boot_cs_n;
-    imem_rom u_imem (.clk(clk), .addr(imem_addr[13:2]), .rdata(imem_rdata),
+    imem_rom u_imem (.clk(clk), .addr(imem_addr[13:2]), .rdata(imem_q),
                      .wr_en(boot_wr_en), .wr_addr(boot_wr_addr),
                      .wr_data(boot_wr_data));
     generate
@@ -162,8 +177,10 @@ module soc_full #(
 
     // ---- dmem ----
     wire [31:0] dmem_rdata;
+    // 5bd: dmem port arbitration -- bus (S_MEM) over overlay fetch.
+    wire [11:2] dmem_addr = bus_req ? bus_addr[11:2] : imem_addr[11:2];
     dmem_ram u_dmem (
-        .clk(clk), .addr(bus_addr[11:2]),
+        .clk(clk), .addr(dmem_addr),
         .be(bus_be), .wdata(bus_wdata),
         .we(bus_we && is_dmem), .rdata(dmem_rdata));
 
@@ -296,6 +313,7 @@ module soc_full #(
         else dmem_wait <= bus_req && is_dmem && !bus_we && !dmem_wait;
     end
 
+    wire [31:0] imem_rdata = fetch_ovl_d ? dmem_rdata : imem_q;
     wire cpu_fault_i;
     assign cpu_fault = cpu_fault_i | boot_fail;
     cpu_rv32imc u_cpu (
