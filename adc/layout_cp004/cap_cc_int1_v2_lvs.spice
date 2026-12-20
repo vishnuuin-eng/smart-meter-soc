@@ -1,0 +1,25 @@
+* NGSPICE file created from cap_cc_int1_v2.ext - technology: gf180mcuD
+
+.subckt cap_prim TOP BOT m4_120_120#
+X0 m4_120_120# BOT cap_mim_2f0_m4m5_noshield c_width=31.6u c_length=31.6u
+.ends
+
+.subckt cap_cc_int1_v2 cf_bot cs_bot cd_bot dummy_ring_untied_TODO cf_top cs_top cd_top
+Xcap_prim_10 cap_prim_10/TOP cf_bot cf_top cap_prim
+Xcap_prim_11 cap_prim_11/TOP cap_prim_11/BOT cap_prim_11/m4_120_120# cap_prim
+Xcap_prim_12 cap_prim_12/TOP cap_prim_12/BOT cap_prim_12/m4_120_120# cap_prim
+Xcap_prim_13 cap_prim_13/TOP cap_prim_13/BOT cap_prim_13/m4_120_120# cap_prim
+Xcap_prim_14 cap_prim_14/TOP cap_prim_14/BOT cap_prim_14/m4_120_120# cap_prim
+Xcap_prim_15 cap_prim_15/TOP cap_prim_15/BOT cap_prim_15/m4_120_120# cap_prim
+Xcap_prim_0 cap_prim_0/TOP cap_prim_0/BOT cap_prim_0/m4_120_120# cap_prim
+Xcap_prim_1 cap_prim_1/TOP cap_prim_1/BOT cap_prim_1/m4_120_120# cap_prim
+Xcap_prim_2 cap_prim_2/TOP cap_prim_2/BOT cap_prim_2/m4_120_120# cap_prim
+Xcap_prim_3 cap_prim_3/TOP cap_prim_3/BOT cap_prim_3/m4_120_120# cap_prim
+Xcap_prim_4 cap_prim_4/TOP cap_prim_4/BOT cap_prim_4/m4_120_120# cap_prim
+Xcap_prim_5 cap_prim_5/TOP cf_bot cf_top cap_prim
+Xcap_prim_6 cap_prim_6/TOP cs_bot cs_top cap_prim
+Xcap_prim_7 cap_prim_7/TOP cap_prim_7/BOT cap_prim_7/m4_120_120# cap_prim
+Xcap_prim_8 cap_prim_8/TOP cap_prim_8/BOT cap_prim_8/m4_120_120# cap_prim
+Xcap_prim_9 cap_prim_9/TOP cd_bot cd_top cap_prim
+.ends
+

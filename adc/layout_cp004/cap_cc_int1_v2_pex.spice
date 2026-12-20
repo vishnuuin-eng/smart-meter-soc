@@ -1,0 +1,111 @@
+* NGSPICE file created from cap_cc_int1_v2.ext - technology: gf180mcuD
+
+.subckt cap_prim TOP BOT m4_120_120# VSUBS
+X0 m4_120_120# BOT cap_mim_2f0_m4m5_noshield c_width=31.6u c_length=31.6u
+C0 m4_120_120# BOT 3.67592f
+C1 BOT VSUBS 5.72881f
+C2 m4_120_120# VSUBS 10.2271f
+.ends
+
+.subckt cap_cc_int1_v2 cf_bot cs_bot cd_bot dummy_ring_untied_TODO cf_top cs_top cd_top
+Xcap_prim_10 cap_prim_10/TOP cf_bot cf_top VSUBS cap_prim
+Xcap_prim_11 cap_prim_11/TOP cap_prim_11/BOT cap_prim_11/m4_120_120# VSUBS cap_prim
+Xcap_prim_12 cap_prim_12/TOP cap_prim_12/BOT cap_prim_12/m4_120_120# VSUBS cap_prim
+Xcap_prim_13 cap_prim_13/TOP cap_prim_13/BOT cap_prim_13/m4_120_120# VSUBS cap_prim
+Xcap_prim_14 cap_prim_14/TOP cap_prim_14/BOT cap_prim_14/m4_120_120# VSUBS cap_prim
+Xcap_prim_15 cap_prim_15/TOP cap_prim_15/BOT cap_prim_15/m4_120_120# VSUBS cap_prim
+Xcap_prim_0 cap_prim_0/TOP cap_prim_0/BOT cap_prim_0/m4_120_120# VSUBS cap_prim
+Xcap_prim_1 cap_prim_1/TOP cap_prim_1/BOT cap_prim_1/m4_120_120# VSUBS cap_prim
+Xcap_prim_2 cap_prim_2/TOP cap_prim_2/BOT cap_prim_2/m4_120_120# VSUBS cap_prim
+Xcap_prim_3 cap_prim_3/TOP cap_prim_3/BOT cap_prim_3/m4_120_120# VSUBS cap_prim
+Xcap_prim_4 cap_prim_4/TOP cap_prim_4/BOT cap_prim_4/m4_120_120# VSUBS cap_prim
+Xcap_prim_5 cap_prim_5/TOP cf_bot cf_top VSUBS cap_prim
+Xcap_prim_6 cap_prim_6/TOP cs_bot cs_top VSUBS cap_prim
+Xcap_prim_7 cap_prim_7/TOP cap_prim_7/BOT cap_prim_7/m4_120_120# VSUBS cap_prim
+Xcap_prim_8 cap_prim_8/TOP cap_prim_8/BOT cap_prim_8/m4_120_120# VSUBS cap_prim
+Xcap_prim_9 cap_prim_9/TOP cd_bot cd_top VSUBS cap_prim
+C0 cf_top cf_bot 7.86128f
+C1 cf_top cap_prim_11/m4_120_120# 0.73576f
+C2 cf_top cap_prim_11/BOT 3.17162f
+C3 cf_top cap_prim_4/m4_120_120# 0.43281f
+C4 cf_top cap_prim_4/BOT 0.01798f
+C5 cf_top cs_top 2.54547f
+C6 cf_top cs_bot 0.52283f
+C7 cf_top cap_prim_7/m4_120_120# 1.82445f
+C8 cf_top cap_prim_7/BOT 0.37354f
+C9 cf_top cd_top 2.54547f
+C10 cf_top cd_bot 0.43336f
+C11 cf_bot cap_prim_11/m4_120_120# 0.00841f
+C12 cf_bot cap_prim_11/BOT 2.76509f
+C13 cf_bot cap_prim_1/m4_120_120# 0.42449f
+C14 cf_bot cap_prim_1/BOT 0.34245f
+C15 cf_bot cap_prim_4/m4_120_120# 0.01798f
+C16 cf_bot cap_prim_4/BOT 0.39242f
+C17 cf_bot cs_top 0.00887f
+C18 cf_bot cs_bot 2.7727f
+C19 cf_bot cap_prim_7/BOT 2.38028f
+C20 cf_bot cd_top 0.52283f
+C21 cf_bot cd_bot 3.21341f
+C22 cap_prim_11/m4_120_120# cd_top 1.82445f
+C23 cap_prim_11/BOT cd_top 0.37354f
+C24 cap_prim_11/BOT cd_bot 2.38028f
+C25 cap_prim_12/m4_120_120# cap_prim_13/m4_120_120# 0.43281f
+C26 cap_prim_12/m4_120_120# cap_prim_13/BOT 0.01798f
+C27 cap_prim_12/BOT cap_prim_13/m4_120_120# 0.01798f
+C28 cap_prim_12/BOT cap_prim_13/BOT 0.39242f
+C29 cap_prim_12/BOT cap_prim_8/m4_120_120# 0.42449f
+C30 cap_prim_12/BOT cap_prim_8/BOT 0.34245f
+C31 cap_prim_13/m4_120_120# cap_prim_14/m4_120_120# 0.43281f
+C32 cap_prim_13/m4_120_120# cap_prim_14/BOT 0.01798f
+C33 cap_prim_13/BOT cap_prim_14/m4_120_120# 0.01798f
+C34 cap_prim_13/BOT cap_prim_14/BOT 0.39242f
+C35 cap_prim_13/BOT cd_top 0.42449f
+C36 cap_prim_13/BOT cd_bot 0.44071f
+C37 cap_prim_14/m4_120_120# cap_prim_15/m4_120_120# 0.43281f
+C38 cap_prim_14/m4_120_120# cap_prim_15/BOT 0.01798f
+C39 cap_prim_14/BOT cap_prim_15/m4_120_120# 0.01798f
+C40 cap_prim_14/BOT cap_prim_15/BOT 0.39242f
+C41 cap_prim_14/BOT cd_top 0.69817f
+C42 cap_prim_14/BOT cd_bot 0.45466f
+C43 cap_prim_15/BOT cd_top 0.69817f
+C44 cap_prim_15/BOT cd_bot 0.45466f
+C45 cap_prim_0/m4_120_120# cap_prim_1/m4_120_120# 0.43281f
+C46 cap_prim_0/m4_120_120# cap_prim_1/BOT 0.01798f
+C47 cap_prim_0/m4_120_120# cap_prim_4/BOT 0.42449f
+C48 cap_prim_0/BOT cap_prim_1/m4_120_120# 0.01798f
+C49 cap_prim_0/BOT cap_prim_1/BOT 0.39242f
+C50 cap_prim_0/BOT cap_prim_4/BOT 0.34245f
+C51 cap_prim_1/m4_120_120# cap_prim_2/m4_120_120# 0.43281f
+C52 cap_prim_1/m4_120_120# cap_prim_2/BOT 0.01798f
+C53 cap_prim_1/BOT cap_prim_2/m4_120_120# 0.01798f
+C54 cap_prim_1/BOT cap_prim_2/BOT 0.39242f
+C55 cap_prim_2/m4_120_120# cap_prim_3/m4_120_120# 0.43281f
+C56 cap_prim_2/m4_120_120# cap_prim_3/BOT 0.01798f
+C57 cap_prim_2/m4_120_120# cs_bot 0.44809f
+C58 cap_prim_2/BOT cap_prim_3/m4_120_120# 0.01798f
+C59 cap_prim_2/BOT cap_prim_3/BOT 0.39242f
+C60 cap_prim_2/BOT cs_bot 0.40933f
+C61 cap_prim_3/m4_120_120# cs_top 0.58573f
+C62 cap_prim_3/BOT cs_top 0.04256f
+C63 cap_prim_3/BOT cs_bot 0.45466f
+C64 cap_prim_4/m4_120_120# cap_prim_8/BOT 0.42449f
+C65 cap_prim_4/BOT cap_prim_8/BOT 0.34245f
+C66 cs_top cs_bot 2.54303f
+C67 cs_top cap_prim_7/m4_120_120# 0.73576f
+C68 cs_top cap_prim_7/BOT 3.17162f
+C69 cs_bot cap_prim_7/m4_120_120# 0.00841f
+C70 cs_bot cap_prim_7/BOT 2.76509f
+C71 cap_prim_7/m4_120_120# cap_prim_7/BOT 0
+C72 cap_prim_8/m4_120_120# cd_top 0.43281f
+C73 cap_prim_8/m4_120_120# cd_bot 0.01798f
+C74 cap_prim_8/BOT cd_top 0.01798f
+C75 cap_prim_8/BOT cd_bot 0.39242f
+C76 cd_top cd_bot 4.43625f
+C77 cd_bot VSUBS 5.84864f
+C78 cd_top VSUBS 4.97991f
+C79 cs_bot VSUBS 2.81f
+C80 cs_top VSUBS 2.30076f
+C81 cf_bot VSUBS 3.85275f
+C82 cf_top VSUBS 2.80483f
+.ends
+

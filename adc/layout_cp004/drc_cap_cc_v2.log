@@ -1,0 +1,40 @@
+
+Magic 8.3 revision 715 - Compiled on Fri Dec 18 06:18:43 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=4096]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "drc_cap_cc_v2.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: cap_prim
+Reading "cap_prim".
+Reading "cap_cc_int1_v2".
+CIF file read warning: CIF style import: units rescaled by factor of 5 / 1
+CIF file read warning: Input off lambda grid by 4/5; snapped to grid.
+DRC_COUNT_BEGIN
+Total DRC errors found: 0
+DRC_COUNT_END
+Extracting cap_prim into cap_prim.ext:
+Processing cap_prim
+Extracting cap_cc_int1_v2 into cap_cc_int1_v2.ext:
+Processing cap_cc_int1_v2
+exttospice finished.
+Extracting cap_prim into cap_prim.ext:
+Processing cap_prim
+Extracting cap_cc_int1_v2 into cap_cc_int1_v2.ext:
+Processing cap_cc_int1_v2
+exttospice finished.
+CAP_CC_V2_DONE
