@@ -26,7 +26,26 @@ typedef struct {
     int64_t  p_acc_exp;
     int64_t  q_acc_imp;
     int64_t  q_acc_exp;
+    /* Phase calibration (5bc): total fixed rotation error of the
+     * measurement chain in microradians -- sensor (CT/shunt) phase
+     * error + intrinsic Q-delay/HPF phase bias at 50 Hz (behavioural
+     * default 3100 urad = 0.178 deg, OPTION_A_PART2.md). Factory cal
+     * at PF0.5/50 Hz overwrites it with the measured total, so the
+     * intrinsic term must not be added again. Range +-35000 urad
+     * (+-2 deg) is ample for CT phase error. */
+    int32_t  phase_cal_urad;
+    uint32_t period_avg_q12; /* EMA of period_samples, Q12 (5bc) */
 } dlms_objects_t;
+
+/* Set factory phase-calibration coefficient (microradians, signed).
+ * It is the total rotation eps of the measured (P,Q) vector:
+ * intrinsic Q bias contributes +3100 urad, a current channel that
+ * LEADS by phi (P reads high at lagging PF, OPTION_A_PART2 sign)
+ * contributes -phi. Factory procedure adjusts it until P is exact
+ * at PF0.5 lag / 50 Hz; the sign is found by that procedure, not
+ * assumed from the sensor datasheet. Persisted by the factory procedure
+ * (sec_store provisioning is the intended home; not yet wired). */
+void dlms_set_phase_cal(dlms_objects_t *o, int32_t urad);
 
 void dlms_init(dlms_objects_t *o);
 

@@ -1028,3 +1028,20 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        relaunched detached run_5bb_drt.log.
        Next: phase-cal + Q-freq-correction firmware, DRT
        convergence, post-route STA/DRC/LVS, EM/IR+DFM, SPI overlay.
+5bc. [x] Phase cal + Q frequency correction firmware (2026-12-20):
+       fw/CAL_RESULTS.md, meter_cal_test.c. One inverse (P,Q)
+       rotation in dlms_on_window: factory phase_cal_urad
+       (default 3100 urad intrinsic Q bias) + eps_freq from
+       EMA-averaged period_samples. Q err 47.5-52.5Hz PF0.5:
+       +4.05/-4.99% -> <=0.007%; sensor 0.2deg P err +0.604% ->
+       -0.0005% cal'd; P off-freq residual <=0.020% (R-EN budget
+       worst-case ~0.40% vs proposed 0.5%). R-SNDR still FAIL
+       4.9% (dual reporting, no spec change). Firmware clang
+       16,373 B, 11 B spare in 16 KB imem (gcc overflows ~770 B;
+       SPI overlay now required before more firmware). tb_soc_fw
+       PASS (+0.2315% rotation measured). PPA unchanged die
+       3.3x3.3, logic ~1.03, SRAM 3.109, keepout 0.33, AFE
+       4.77mW tt. DRT 5bb resume reached iter5 231 violations
+       then died; relaunched detached run_5bc_drt.log iter0.
+       Next: DRT convergence, post-route STA/DRC/LVS, EM/IR+DFM,
+       SPI overlay, sec_store phase_cal persistence.

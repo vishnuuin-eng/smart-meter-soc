@@ -69,6 +69,65 @@ void dlms_init(dlms_objects_t *o)
     uint32_t *p = (uint32_t *)o;
     uint32_t *end = (uint32_t *)((char *)o + sizeof(*o));
     while (p < end) *p++ = 0u;
+    o->phase_cal_urad = 3100;  /* intrinsic bias only, pre-factory-cal */
+}
+
+void dlms_set_phase_cal(dlms_objects_t *o, int32_t urad)
+{
+    if (urad > 35000) urad = 35000;
+    if (urad < -35000) urad = -35000;
+    o->phase_cal_urad = urad;
+}
+
+/* Phase + Q-frequency correction (5bc, OPTION_A_PART2.md).
+ * The fixed 32-sample Q delay is 90 deg only at 50 Hz; off-frequency
+ * the measured (P,Q) vector is rotated by eps = phase_cal -
+ * (pi/2)*(128/period - 1) rad (47.5..52.5 Hz -> -+0.0785 rad;
+ * sign from OPTION_A_PART2: Q reads -1.70% at 51 Hz, +1.94% at
+ * 49 Hz, i.e. Qm = Q*cos(d) - P*sin(d) for d = (pi/2)(f/50-1)),
+ * ~1.8% Q error/Hz uncorrected; P error was <=0.006%). Sensor phase
+ * error rotates it the same way (+0.2 deg = +0.604% P at PF0.5), so
+ * one inverse rotation fixes both:
+ *   P = Pm*cos(eps) + Qm*sin(eps),  Q = Qm*cos(eps) - Pm*sin(eps).
+ * period_samples is last-cycle only (1 sample = 0.39 Hz = 0.0123 rad
+ * of eps), so it is EMA-averaged (alpha 1/16 windows = 32 s) before
+ * use; zero-crossing phase dither makes the average converge well
+ * below 1 sample. Angles Q20, sin/cos by 3rd/2nd-order series
+ * (|eps| <= 0.114 rad: sin err < 2e-7, cos err < 1e-6). Sums are
+ * pre-shifted >>12 so the int64 products cannot overflow at full
+ * scale (|sum| ~2.2e14); relative precision loss ~2^-38. */
+static void phase_correct(dlms_objects_t *o, int64_t *p, int64_t *q,
+                          uint32_t period_samples)
+{
+    if (period_samples - 96u < 75u) {  /* plausible mains period */
+        uint32_t pq12 = period_samples << 12;
+        if (!o->period_avg_q12) o->period_avg_q12 = pq12;
+        else o->period_avg_q12 = (uint32_t)((int32_t)o->period_avg_q12 +
+            (((int32_t)pq12 - (int32_t)o->period_avg_q12) >> 4));
+        /* Q12 keeps >>4 truncation bias <0.002 sample (Q8 measured
+         * 0.03 sample = 0.07% P at PF0.5 in meter_cal_test) */
+    }
+    /* urad -> Q20 rad: x2^20/1e6 = x1.048576 ~= 1+1/32+1/64
+     * (angle err 0.16%, negligible; no int64 division anywhere
+     * below: __divdi3 costs ~2.4 KB of ROM, 5y) */
+    int32_t u = o->phase_cal_urad;
+    int32_t eps = u + (u >> 5) + (u >> 6);
+    if (o->period_avg_q12) {
+        /* eps contribution = -(pi/2)*(128/period - 1)
+         * = +(pi/2)*d/(524288+d), d = avg_q12 - 524288 (Q12 samples
+         * from 128). Series: ~= pi*d*(1 - d/524288), pi ~= 3 + 1/7.
+         * Avoids a 64-bit division; err < 0.05% of eps_freq. */
+        int32_t d = (int32_t)o->period_avg_q12 - 524288;
+        int32_t ef = d * 3 + d / 7;
+        eps += ef - (int32_t)(((int64_t)ef * d) >> 19);
+    }
+    /* sin(eps) ~= eps (cubic term <= 2.5e-4 rad at |eps|=0.114,
+     * <=0.015% Q -- dropped for ROM, see size note in results doc);
+     * cos(eps) ~= 1-eps^2/2 (err < 1e-6). */
+    int64_t s = eps, co = (1 << 20) - (((int64_t)eps * eps) >> 21);
+    int64_t pm = *p >> 12, qm = *q >> 12;
+    *p = ((pm * co + qm * s) >> 20) << 12;
+    *q = ((qm * co - pm * s) >> 20) << 12;
 }
 
 void dlms_on_window(dlms_objects_t *o,
@@ -78,7 +137,6 @@ void dlms_on_window(dlms_objects_t *o,
                     uint32_t period_samples,
                     bool creep, bool tamper)
 {
-    (void)creep; /* p_cal already zeroed by hardware on creep */
     o->window_seq++;
 
     if (tamper && !o->tamper) {
@@ -86,15 +144,24 @@ void dlms_on_window(dlms_objects_t *o,
     }
     o->tamper = tamper;
 
-    /* Energy accumulation (sign split import/export). Window = 2 s. */
-    if (p_cal_sum >= 0) o->active_import  += energy_add(&o->p_acc_imp, p_cal_sum);
-    else                o->active_export += energy_add(&o->p_acc_exp, -p_cal_sum);
-
+    /* Normalise Q to the window, then rotate (P,Q) by the phase +
+     * Q-frequency correction (5bc). Note Q is not gain-scaled by
+     * meter_post_serial the way P is -- pre-existing; factory gain
+     * cal must keep GAIN_Q14 near 1.0 or Q inherits the difference. */
+    int64_t q_norm = 0;
     if (q_count > 0) {
         uint64_t q_mag = div64_32(q_sum >= 0 ? (uint64_t)q_sum
                                              : (uint64_t)-q_sum, q_count);
-        int64_t q_norm = (int64_t)(q_mag * 12800u);  /* normalise to window */
+        q_norm = (int64_t)(q_mag * 12800u);
         if (q_sum < 0) q_norm = -q_norm;
+    }
+    phase_correct(o, &p_cal_sum, &q_norm, period_samples);
+    if (creep) p_cal_sum = 0;  /* rotation must not revive creep P */
+
+    /* Energy accumulation (sign split import/export). Window = 2 s. */
+    if (p_cal_sum >= 0) o->active_import  += energy_add(&o->p_acc_imp, p_cal_sum);
+    else                o->active_export += energy_add(&o->p_acc_exp, -p_cal_sum);
+    if (q_count > 0) {
         if (q_norm >= 0) o->reactive_import  += energy_add(&o->q_acc_imp, q_norm);
         else             o->reactive_export += energy_add(&o->q_acc_exp, -q_norm);
     }

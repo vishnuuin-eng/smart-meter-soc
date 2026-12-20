@@ -7,7 +7,8 @@
 // Checks:
 //  - mailbox magic + seq==1 (exactly one accepted window)
 //  - P_CAL > 0 (PF0.8 lag import) and Q_COUNT == WINDOW (steady state)
-//  - fixed-point energy accumulator == (P_CAL>>8)*57960 and
+//  - fixed-point energy accumulator == (P_CAL>>8)*81843 rotated by
+//    the 5bc phase correction (+0.23% at PF0.8, eps=3100 urad) and
 //    active_import == acc>>56 (dlms_model.c formula, recomputed here)
 //  - active_export == 0, tamper_count == 0
 //  - CPU not faulted; cpu_sleeping==1 (back in WFI after the ISR)
@@ -93,8 +94,13 @@ module tb;
     check(mb12 == WINDOW, "Q_COUNT == WINDOW (steady-state window)");
     acc = $signed({mb15, mb14});
     exp_acc = (p_cal >>> 8) * 64'sd81843;
-    $display("  p_acc=%0d expected=%0d", acc, exp_acc);
-    check(acc == exp_acc, "fixed-point p_acc == (P_CAL>>8)*81843 (5y scale fix)");
+    $display("  p_acc=%0d unrotated=%0d", acc, exp_acc);
+    // 5bc: P rotated by eps=3100 urad intrinsic phase cal; at PF0.8
+    // lag P_corr/P = cos(eps) + (Q/P)sin(eps) = 1.002325. Exact
+    // rotation arithmetic is verified in fw/meter_cal_test.c; here
+    // check the firmware path applies it (band 0.1%..0.5%).
+    check(acc > exp_acc + exp_acc/1000 && acc < exp_acc + exp_acc/200,
+          "p_acc = (P_CAL>>8)*81843 with 5bc phase rotation (+0.23%)");
     aimp = $signed({mb3, mb2});
     check(aimp == (acc >>> 56), "active_import == p_acc>>56");
     check(mb6 == 32'd0, "active_export == 0 (import-only window)");
