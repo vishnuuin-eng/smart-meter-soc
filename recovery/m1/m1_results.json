@@ -1,0 +1,262 @@
+{
+ "fft_validation": [
+  {
+   "sigma": 0.001,
+   "meas_db": 78.32,
+   "expect_db": 80.1,
+   "err_db": -1.78
+  },
+  {
+   "sigma": 0.01,
+   "meas_db": 60.7,
+   "expect_db": 60.1,
+   "err_db": 0.6
+  },
+  {
+   "sigma": 0.1,
+   "meas_db": 39.73,
+   "expect_db": 40.1,
+   "err_db": -0.38
+  },
+  {
+   "offbin_apparent_db": -1.2
+  }
+ ],
+ "offset_sweep": [
+  {
+   "label": "offset +0 uV",
+   "M": 64,
+   "lock_pct": 37.5,
+   "spec_pct": 54.7,
+   "med": 86.0,
+   "p5": 59.1,
+   "p95": 92.1,
+   "dc_mean_mv": -0.002,
+   "dc_sd_mv": 0.015
+  },
+  {
+   "label": "offset +10 uV",
+   "M": 64,
+   "lock_pct": 100.0,
+   "spec_pct": 0.0,
+   "med": 67.0,
+   "p5": 63.5,
+   "p95": 68.3,
+   "dc_mean_mv": 0.009,
+   "dc_sd_mv": 0.012
+  },
+  {
+   "label": "offset +20 uV",
+   "M": 64,
+   "lock_pct": 85.9,
+   "spec_pct": 0.0,
+   "med": 73.5,
+   "p5": 60.8,
+   "p95": 76.6,
+   "dc_mean_mv": 0.019,
+   "dc_sd_mv": 0.012
+  },
+  {
+   "label": "offset +100 uV",
+   "M": 64,
+   "lock_pct": 26.6,
+   "spec_pct": 9.4,
+   "med": 79.2,
+   "p5": 58.7,
+   "p95": 85.3,
+   "dc_mean_mv": 0.1,
+   "dc_sd_mv": 0.012
+  },
+  {
+   "label": "offset +1000 uV",
+   "M": 64,
+   "lock_pct": 31.2,
+   "spec_pct": 18.8,
+   "med": 78.1,
+   "p5": 58.5,
+   "p95": 89.2,
+   "dc_mean_mv": 1.003,
+   "dc_sd_mv": 0.011
+  }
+ ],
+ "sigma_mc": [
+  {
+   "label": "OTA offset sigma 1.23 mV",
+   "M": 64,
+   "lock_pct": 81.2,
+   "spec_pct": 4.7,
+   "med": 68.5,
+   "p5": 60.0,
+   "p95": 83.1,
+   "dc_mean_mv": 0.088,
+   "dc_sd_mv": 1.125
+  },
+  {
+   "label": "OTA offset sigma 0.123 mV",
+   "M": 64,
+   "lock_pct": 78.1,
+   "spec_pct": 4.7,
+   "med": 68.1,
+   "p5": 60.0,
+   "p95": 84.6,
+   "dc_mean_mv": 0.006,
+   "dc_sd_mv": 0.116
+  }
+ ],
+ "ablations": [
+  {
+   "label": "exact coeff, offset 0",
+   "M": 64,
+   "lock_pct": 34.4,
+   "spec_pct": 54.7,
+   "med": 85.6,
+   "p5": 59.4,
+   "p95": 92.1,
+   "dc_mean_mv": 0.001,
+   "dc_sd_mv": 0.014
+  },
+  {
+   "label": "exact coeff, no noise/dither, offset 0",
+   "M": 64,
+   "lock_pct": 34.4,
+   "spec_pct": 65.6,
+   "med": 119.5,
+   "p5": 59.5,
+   "p95": 125.3,
+   "dc_mean_mv": -0.004,
+   "dc_sd_mv": 0.014
+  },
+  {
+   "label": "as-built, noise OFF, offset 100 uV",
+   "M": 64,
+   "lock_pct": 37.5,
+   "spec_pct": 0.0,
+   "med": 79.8,
+   "p5": 58.8,
+   "p95": 81.2,
+   "dc_mean_mv": 0.103,
+   "dc_sd_mv": 0.014
+  },
+  {
+   "label": "as-built, dither OFF, offset 100 uV",
+   "M": 64,
+   "lock_pct": 32.8,
+   "spec_pct": 7.8,
+   "med": 79.3,
+   "p5": 58.9,
+   "p95": 85.1,
+   "dc_mean_mv": 0.101,
+   "dc_sd_mv": 0.014
+  },
+  {
+   "label": "as-built, float32 state, offset 100 uV",
+   "M": 64,
+   "lock_pct": 40.6,
+   "spec_pct": 6.2,
+   "med": 77.3,
+   "p5": 58.6,
+   "p95": 85.0,
+   "dc_mean_mv": 0.098,
+   "dc_sd_mv": 0.016
+  }
+ ],
+ "dft_vs_fft_max_diff_db": 4.263256414560601e-14,
+ "chop": [
+  {
+   "label": "chop fs/8  ideal",
+   "M": 64,
+   "lock_pct": 35.9,
+   "spec_pct": 54.7,
+   "med": 85.6,
+   "p5": 59.3,
+   "p95": 91.6,
+   "dc_mean_mv": -0.002,
+   "dc_sd_mv": 0.015
+  },
+  {
+   "label": "chop fs/16 ideal",
+   "M": 64,
+   "lock_pct": 32.8,
+   "spec_pct": 53.1,
+   "med": 85.9,
+   "p5": 59.3,
+   "p95": 92.0,
+   "dc_mean_mv": -0.0,
+   "dc_sd_mv": 0.014
+  },
+  {
+   "label": "chop fs/32 ideal",
+   "M": 64,
+   "lock_pct": 29.7,
+   "spec_pct": 57.8,
+   "med": 85.9,
+   "p5": 59.3,
+   "p95": 92.1,
+   "dc_mean_mv": 0.0,
+   "dc_sd_mv": 0.013
+  },
+  {
+   "label": "chop fs/16 resid 1%",
+   "M": 64,
+   "lock_pct": 75.0,
+   "spec_pct": 6.2,
+   "med": 68.7,
+   "p5": 59.7,
+   "p95": 85.0,
+   "dc_mean_mv": 0.003,
+   "dc_sd_mv": 0.016
+  },
+  {
+   "label": "chop fs/16 resid 5%",
+   "M": 64,
+   "lock_pct": 82.8,
+   "spec_pct": 6.2,
+   "med": 68.9,
+   "p5": 59.1,
+   "p95": 85.0,
+   "dc_mean_mv": 0.003,
+   "dc_sd_mv": 0.057
+  },
+  {
+   "label": "chop fs/16 Qinj 1fC (0.5mV spike)",
+   "M": 64,
+   "lock_pct": 40.6,
+   "spec_pct": 51.6,
+   "med": 85.3,
+   "p5": 59.1,
+   "p95": 91.8,
+   "dc_mean_mv": -0.001,
+   "dc_sd_mv": 0.016
+  },
+  {
+   "label": "chop fs/16 Qinj 4fC (2mV spike)",
+   "M": 64,
+   "lock_pct": 40.6,
+   "spec_pct": 48.4,
+   "med": 84.5,
+   "p5": 59.3,
+   "p95": 92.0,
+   "dc_mean_mv": 0.001,
+   "dc_sd_mv": 0.016
+  },
+  {
+   "label": "chop fs/16 resid1% + Qinj 1fC",
+   "M": 64,
+   "lock_pct": 79.7,
+   "spec_pct": 6.2,
+   "med": 69.9,
+   "p5": 59.9,
+   "p95": 86.9,
+   "dc_mean_mv": 0.002,
+   "dc_sd_mv": 0.016
+  }
+ ],
+ "runtime_s": 60.4,
+ "config": {
+  "M": 64,
+  "N": 65536,
+  "amp_mv": 201.0,
+  "seed": 20261220,
+  "model_source": "adc/run_offset_audit.c (5ax) equations"
+ }
+}

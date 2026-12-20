@@ -1,0 +1,29 @@
+# Claim register (M0.1) — classification per RECOVERY-001
+Classes: REPRODUCED (this checkpoint) / VERIFIED-EVIDENCE (existing docs+logs) /
+REPORTED-UNVERIFIED / FAILED / BLOCKED / NOT-STARTED
+
+| # | Claim | Class | Evidence |
+|---|---|---|---|
+| C1 | Metrology reference exact PF1/0.8/0.5 | REPRODUCED | smoke_test 2026-12-20, 0.0000% |
+| C2 | Firmware 16,182 B, 202 spare, overlay SET/block | REPRODUCED size; VERIFIED-EVIDENCE func | wc soc_fw.bin; fw/BLOCK_RESULTS, host regressions reported PASS |
+| C3 | Overlay loader CRC/validation 10 checks | REPRODUCED | overlay_test PASS this checkpoint |
+| C4 | ADC SNDR>=85dB/500Hz pass 4.9%, median 68.8dB | VERIFIED-EVIDENCE (behavioural+transistor MC) | 5av/5aw/5ax docs; M1 reproduction pending child |
+| C5 | OTA offset sigma 1.23mV tt (par=m corrected) | VERIFIED-EVIDENCE | TRANSISTOR_MC N=400; PDK Pelgrom unvalidated vs silicon |
+| C6 | 10uV offset collapses SNDR (existence not magnitude) | VERIFIED-EVIDENCE | 5ax deterministic sweep |
+| C7 | Dither/AZ/trim/pair/feedforward fix SNDR | FAILED (rejected) | 5ax M=512 ~5% |
+| C8 | Chopping recovers SNDR | REPORTED-UNVERIFIED transistor; behavioural ~55% spec | gate register UNKNOWN |
+| C9 | R-EN worst ~0.40% vs proposed 0.5% | VERIFIED-EVIDENCE behavioural | 5ba/5bb/5bc; standard limits UNKNOWN |
+| C10 | Energy P err sd 0.0003% with HPF | VERIFIED-EVIDENCE | 5av/5aw |
+| C11 | AFE 3ch 4.77mW tt, blocks meet specs | VERIFIED-EVIDENCE schematic | 5ap/5aw ngspice tt/ss/ff |
+| C12 | Cap array DRC-clean | VERIFIED-EVIDENCE | 5ax, adc/layout/cap_array.gds |
+| C13 | Analog LVS/PEX/post-layout | BLOCKED | no ports/routing; magic broken now |
+| C14 | SRAM PDN + core-to-pad tie | VERIFIED-EVIDENCE | 5ay/5az checker PASS; PSM abstract shapes not pass |
+| C15 | DRT convergence zero violations | FAILED/UNKNOWN | best 231@iter5, latest 1,933@iter0-40%, no run alive |
+| C16 | Post-route STA ss/ff, DRC/LVS, EM/IR, DFM | NOT-STARTED (blocked by C15) | queue |
+| C17 | DLMS GET/SET/block/security suite0/HLS-GMAC | VERIFIED-EVIDENCE host+RTL | fw/*_RESULTS; tb_soc_fw not rerun 5be/5bf (no iverilog) |
+| C18 | Verilator regression 24 benches | VERIFIED-EVIDENCE historical | tb/VERILATOR_RESULTS; verilator now absent |
+| C19 | IS16444/IS15959 compliance | NOT-STARTED / UNKNOWN limits | no invented limits; M6 skeleton |
+| C20 | Key provisioning/OTP, secure boot | NOT-STARTED decision | TRNG/AES exist; provisioning open |
+| C21 | Tapeout/manufacturing entitlement GF180 open PDK | NOT-STARTED | M7 gated, owner approval |
+| C22 | Silicon yield / manufactured accuracy | NOT-STARTED | simulated only, never claim |
+| C23 | Persistent EDA env | CONDITIONAL | workspace tools+PDK survive; apt layer broken, restore script proven |
