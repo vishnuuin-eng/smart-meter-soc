@@ -1,0 +1,83 @@
+* CP007 EXPERIMENTAL CANDIDATE - NOT FREEZE, NOT BASELINE, DO NOT USE FOR SIGNOFF
+* Copy of adc/ota_fc_v3.spice with ONLY the NMOS fold current sources
+* enlarged W&L x4 at constant W/L and nominal current:
+*   mnf1/mnf2 eff 50u/2u (w=10u l=2u m=5 par=5)
+*            -> 200u/8u (w=10u l=8u m=20 par=20), gate area/side 100->1600 um2.
+* Owner CP007: fold x4 is an experimental candidate only; 85 dB remains
+* provisional; fnoicor=0 and fnoicor=1 both retained. Baseline deck in
+* adc/ is unchanged. Original header comments retained below for provenance
+* (they describe the baseline; mnf sizing there is superseded by this header).
+* Folded-cascode OTA v3 for GF180MCU sigma-delta ADC (3.3V devices).
+* Offset fix vs ota_fc_v2 (milestone 5m, user directive 2026-12-17:
+* OTA follower offset target <5mV).
+*
+* Root cause measured in v2: the left cascode-drain node na sits
+* between two independent current sources (PMOS cascode biased from
+* bias_gen pb_cascp, NMOS cascode biased from nb_cascn) with no load
+* to define its voltage. DC follower sims settle na at ~0.21V with
+* the left NMOS cascode deep in triode (nd1=0.21V vs nd2=1.21V on
+* the right), a large effective branch imbalance -> -5.8mV follower
+* offset at CM=1.65V tt and -33mV (tt) / -93mV (ss) at CM=2.1V.
+* The node is a continuum of DC solutions (two current sources in
+* series), so the operating point is startup/simulator-path
+* dependent -- a robustness flaw, not just an offset flaw.
+*
+* First v3 attempt (diode-connect only the PMOS cascode, mirror
+* sources still biased from pb_out) kept the same ambiguity: na
+* still floated between the mirror source compliance and the NMOS
+* cascode, and .op again found the triode branch (na=0.28V,
+* nd1=0.27V). Offset improved only -5.8 -> -4.5mV tt.
+*
+* Fix (this file): TRUE cascode current-mirror load. BOTH mirror
+* gates are diode-connected on the left branch (mpref gate=drain=
+* nb, mpc1 gate=drain=na) and drive the right branch. Then na =
+* VDD - Vsg_mpref(I_left) - Vsg_mpc1(I_left) is DEFINED by the
+* diode stack at the left branch current (12uA at balance, set by
+* fold-minus-input KCL at nd1), and nd1 is defined by the NMOS
+* cascode Vgs at that current. No floating node remains; cascode
+* drain voltages match left vs right to first order, cancelling
+* the systematic lambda mismatch that produced the offset.
+* Sizing for headroom at 12uA: mirror sources m3 (W30u) and
+* cascodes m12 (W120u) lower the diode drops so na ~1.37V (tt)
+* sits > nd1 + Vdsat (nd1 ~1.20V tt; ss margin is the thinnest
+* at na-nd1 ~63mV -- measured gain/offset still pass at ss, see
+* OTA_V3_RESULTS.md). Everything else identical to v2:
+* PMOS input pair (tail m8 = 96uA, 48u/side), NMOS fold sinks
+* m5 = 60u/side, NMOS cascodes W40u L4u biased by bias_gen
+* nb_cascn.
+*
+* Interface change vs v2: NO pb_cascp and NO pb_out ports (mirror
+* gates are internal diode nodes; bias_gen's pb_cascp replica and
+* the pb_tail->pb_out tie are no longer needed by this OTA).
+* Ports: inp inn out vdd vss pb_tail pb_fold nb_cascn
+* Single-ended output from the mp2 side (same convention as v2:
+* follower feedback ties to inn, inp is the reference input).
+* NOTE: bandgap.spice adopted v3 as its servo amplifier in
+* milestone 5w at Ibias=3uA (bias_gen_lp), with R1/R2 re-trimmed
+* for the zero offset (BANDGAP_LP_RESULTS.md).
+
+* 5aw: par=m on every device. GF180 mismatch subckt computes Pelgrom
+* area from ONE finger (par defaults 1, m ignored); par=m makes it the
+* total finger area. Electrically inert (feeds only p_sqrtarea);
+* nominal sims unchanged, mismatch MC now layout-intended. See
+* TRANSISTOR_MC_RESULTS.md.
+.subckt ota_fc_v3_foldWL4_exp inp inn out vdd vss pb_tail pb_fold nb_cascn
+* tail current source (PMOS), eff W=80u, 8x Ibias
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+* PMOS input pair, eff W=120u each, ~48uA each at Ibias=12u
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=2u m=12 par=12
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=2u m=12 par=12
+* NMOS fold current sources, CP007 EXP eff W=200u L=8u, ~60uA each (5x Ibias)
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=8u m=20 par=20
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=8u m=20 par=20
+* NMOS cascodes, eff W=40u, 12uA each
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
+* PMOS cascode current-mirror load, diode-connected both gates on
+* the left branch: mpref (m3) gate=drain=nb; mpc1 (m12) gate=drain=
+* na. Right branch mirrors with mpout (m3) + mpc2 (m12, gate=na).
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.ends ota_fc_v3_foldWL4_exp

@@ -45,3 +45,6 @@ D-22/D-23 CLOSED (tb_hpf PASS, chip_top synth/STA post-HPF-fix 37,030 cells 1.03
 | D-30 | Critical | OTA flicker ND13.36uVrms -> predicted SNDR 80.15dB 0/32 @201mV | corner 62.8kHz tt PDK model | cp005_adc measured spectrum | owner disposition re-spec/mitigation/model-validation | SNDR>=85 incl flicker | Blocks ADC qual |
 | D-31 | Major | supply-noise sensitivity unquantified | DAC divider on VDD ~1.0x input-referred, no spectrum | cp005_adc | supply spectrum + PSRR sim | in-band bound | Blocks ADC margin |
 | D-32 | Major | RTL freeze unconfirmed, routing not launched | owner gate CP004 H.4 | cp005_digital candidate 7ed375ae | owner freeze (ROM/eFuse scope first) | A0-A4 campaign | Blocks D-02/D-25 |
+
+## CP007 update 2026-12-20
+D-30 flicker: fold W&Lx4 experimental candidate qualified transistor-level (cand ND4.979uV 87.54dB 32/32 tt fnoicor0; candB 4.761uV 87.80 32/32, power -0.3%); FAILS fnoicor1 (78.47/78.86dB 0/32) — corner policy/foundry-silicon correlation blocks freeze. Offset sigma 1.150->0.585mV. 20mV FAIL retained. D-32 freeze verified 33/33, form unsigned, dispositions prepared; A0 not launched. D-05 KLayout 0.30.9 review PASS, install BLOCKED approval. D-06 standards matrix 28 rows, numeric limits BLOCKED P1 licensed texts. D-02/D-25/D-27/D-28/D-29/D-31 unchanged open.

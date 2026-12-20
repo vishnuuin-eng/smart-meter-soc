@@ -1,0 +1,96 @@
+2026-12-20T13:40:31Z
+deb=/tmp/cp007_kl/klayout_0.30.9-1_amd64.deb size=65930292 (CP006 recorded 65930292)
+/tmp/cp007_kl/klayout_0.30.9-1_amd64.deb: OK
+pin_check_exit=0
+Package: klayout
+Version: 0.30.9-1
+Architecture: amd64
+Installed-Size: 220152
+Maintainer: Matthias Köfferlein <matthias@koefferlein.de>
+Depends: libqt5core5t64 (>= 5.15.13), libqt5designer5 (>= 5.15.13), libqt5gui5t64 (>= 5.15.13), libqt5multimedia5 (>= 5.15.13), libqt5multimediawidgets5 (>= 5.15.13), libqt5network5t64 (>= 5.15.13), libqt5opengl5t64 (>= 5.15.13), libqt5printsupport5t64 (>= 5.15.13), libqt5sql5t64 (>= 5.15.13), libqt5svg5 (>= 5.15.13), libqt5widgets5t64 (>= 5.15.13), libqt5xml5t64 (>= 5.15.13), libqt5xmlpatterns5 (>= 5.15.13), zlib1g (>= 1.3), libgit2-1.7 (>= 1.7.2), libruby3.2 (>= 3.2.3), python3 (>= 3.12.3), libpython3.12 (>= 3.12.3), libstdc++6 (>= 14), libc6 (>= 2.39)
+== simulate install (apt-get -s, NO install) ==
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be upgraded:
+  klayout
+1 upgraded, 0 newly installed, 0 to remove and 192 not upgraded.
+Inst klayout [0.28.16-0ubuntu0.24.04.1] (0.30.9-1 local-deb [amd64])
+Conf klayout (0.30.9-1 local-deb [amd64])
+simulate_pipe_exit=0
+== simulate rollback targets from current state ==
+Reading package lists...
+Building dependency tree...
+Reading state information...
+klayout is already the newest version (0.28.16-0ubuntu0.24.04.1).
+0 upgraded, 0 newly installed, 0 to remove and 192 not upgraded.
+  libqt5xmlpatterns5 libssh2-1t64
+Use 'apt autoremove' to remove them.
+The following packages will be REMOVED:
+  klayout
+0 upgraded, 0 newly installed, 1 to remove and 192 not upgraded.
+Remv klayout [0.28.16-0ubuntu0.24.04.1]
+== package contents: top-level paths / counts ==
+320 /tmp/cp007_kl/contents.txt
+    295 ./usr/lib
+     14 ./usr/bin
+     10 ./usr/share
+      1 ./usr/
+drwxr-xr-x root/root         0 2026-05-28 06:06 ./usr/bin/
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strm2gds
+-rwxr-xr-x root/root     39368 2026-05-28 06:06 ./usr/bin/klayout
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strm2dxf
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strmrun
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strmclip
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strm2oas
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strm2mag
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strm2lstr
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strmcmp
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strm2gdstxt
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strmxor
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strm2txt
+-rwxr-xr-x root/root     14632 2026-05-28 06:06 ./usr/bin/strm2cif
+== maintainer scripts ==
+total 24
+drwxr-xr-x 2 root root  120 Dec 20 13:40 .
+drwxrwx--- 3 root root  100 Dec 20 13:40 ..
+-rw-r--r-- 1 root root 1006 May 28  2026 control
+-rw-r--r-- 1 root root 9044 May 28  2026 md5sums
+-rwxr-xr-x 1 root root  185 May 26  2026 postinst
+-rwxr-xr-x 1 root root  160 May 26  2026 postrm
+--- /tmp/cp007_kl/ctrl/postinst
+#!/bin/sh
+set -e
+# Automatically added by dh_installmenu
+if [ "$1" = "configure" ] && [ -x "`which update-menus 2>/dev/null`" ]; then
+	update-menus
+fi
+# End automatically added section
+--- /tmp/cp007_kl/ctrl/postrm
+#!/bin/sh
+set -e
+# Automatically added by dh_installmenu
+if [ -x "`which update-menus 2>/dev/null`" ]; then update-menus ; fi
+# End automatically added section
+== current klayout files that would be replaced (dpkg -L head) ==
+/.
+/usr
+/usr/bin
+/usr/bin/klayout
+/usr/lib
+/usr/lib/klayout
+/usr/lib/klayout/db_plugins
+/usr/lib/klayout/db_plugins/libcif.so.0.28.16
+/usr/lib/klayout/db_plugins/libdxf.so.0.28.16
+/usr/lib/klayout/db_plugins/libgds2.so.0.28.16
+/usr/lib/klayout/db_plugins/liblefdef.so.0.28.16
+/usr/lib/klayout/db_plugins/libmag.so.0.28.16
+/usr/lib/klayout/db_plugins/libnet_tracer.so.0.28.16
+/usr/lib/klayout/db_plugins/liboasis.so.0.28.16
+/usr/lib/klayout/db_plugins/libpcb.so.0.28.16
+/usr/lib/klayout/klayout
+/usr/lib/klayout/lay_plugins
+/usr/lib/klayout/lay_plugins/libbool_ui.so.0.28.16
+/usr/lib/klayout/lay_plugins/libcif_ui.so.0.28.16
+/usr/lib/klayout/lay_plugins/libcommon_ui.so.0.28.16
+285

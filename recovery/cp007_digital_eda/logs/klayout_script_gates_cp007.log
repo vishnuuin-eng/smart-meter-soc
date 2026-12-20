@@ -1,0 +1,36 @@
+2026-12-20T13:39:35Z
+== script syntax + approval gates (no privileged execution) ==
+PASS bash -n install_klayout030
+PASS bash -n verify_klayout030
+PASS bash -n rollback_klayout
+shellcheck_exit=1 (127/absent ok)
+BLOCKED: KLayout 0.30 install needs explicit approval. Re-run with --i-approve-apt.
+install_no_approval_exit=3 (expect 3)
+BLOCKED: rollback needs explicit approval. Re-run with --i-approve-apt [--remove].
+rollback_no_approval_exit=3 (expect 3)
+BLOCKED: rollback needs explicit approval. Re-run with --i-approve-apt [--remove].
+rollback_remove_no_approval_exit=3 (expect 3)
+unknown arg: --bogus
+install_bogus_exit=2 (expect 2)
+klayout resolved=/usr/bin/klayout version=KLayout 0.28.16
+BLOCKED klayout-drc: 'KLayout 0.28.16' <0.30 crashes on gf180mcu deck (DeepShapeStore). Approved restore: bash recovery/cp006_env_security/install_klayout030.sh --i-approve-apt
+verify_exit=1 (expect 1 BLOCKED on 0.28)
+== current system state ==
+Ubuntu 24.04.5 LTS arch=amd64 kernel=7.0.0-58-generic
+KLayout 0.28.16
+klayout 0.28.16-0ubuntu0.24.04.1 installed
+libglu1-mesa 9.0.2-1.1build1 installed
+python3 3.12.3-0ubuntu2.1 installed
+ruby 1:3.2~ubuntu1 installed
+klayout:
+  Installed: 0.28.16-0ubuntu0.24.04.1
+  Candidate: 0.28.16-0ubuntu0.24.04.1
+  Version table:
+ *** 0.28.16-0ubuntu0.24.04.1 500
+        500 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages
+        500 http://mirror.cogentco.com/pub/linux/ubuntu noble-updates/universe amd64 Packages
+        100 /var/lib/dpkg/status
+dpkg_audit_exit=0
+Filesystem      Size  Used Avail Use% Mounted on
+overlay         7.5G  526M  6.8G   8% /
+/dev/mapper/rv  150G  8.8G  141G   6% /home/hatch

@@ -1,0 +1,87 @@
+2026-12-20T13:39:15Z
+candidate_id: CP005-FREEZE-CANDIDATE-1  status: CANDIDATE ONLY - freeze confirmation is owner gate, not declared
+manifest generated_utc: 2026-12-20T12:28:58.831046+00:00  pdk: gf180mcuD rev 354ca965b3ea7bc881dc849e27f00d1e1d7a2376
+OK   rtl/adc_dither.v group=rtl_in_pnr_config size=2110
+OK   rtl/adc_timing.v group=rtl_in_pnr_config size=5354
+OK   rtl/aes128.v group=rtl_in_pnr_config size=28010
+OK   rtl/boot_loader.v group=rtl_in_pnr_config size=14092
+OK   rtl/chip_pads.v group=rtl_in_pnr_config size=17375
+OK   rtl/chip_top.v group=rtl_in_pnr_config size=8954
+OK   rtl/cic_decimator.v group=rtl_in_pnr_config size=3490
+OK   rtl/cpu_rv32i.v group=rtl_not_in_pnr_config size=6699
+OK   rtl/cpu_rv32im.v group=rtl_not_in_pnr_config size=18470
+OK   rtl/cpu_rv32imc.v group=rtl_in_pnr_config size=28455
+OK   rtl/droop_comp.v group=rtl_in_pnr_config size=8578
+OK   rtl/lcd.v group=rtl_in_pnr_config size=6022
+OK   rtl/meter_post.v group=rtl_not_in_pnr_config size=1615
+OK   rtl/meter_post_serial.v group=rtl_in_pnr_config size=2864
+OK   rtl/metrology_engine.v group=rtl_not_in_pnr_config size=2019
+OK   rtl/metrology_engine_mux.v group=rtl_not_in_pnr_config size=2220
+OK   rtl/metrology_v3.v group=rtl_not_in_pnr_config size=3663
+OK   rtl/metrology_v4.v group=rtl_in_pnr_config size=7518
+OK   rtl/relay.v group=rtl_in_pnr_config size=10155
+OK   rtl/ro_entropy.v group=rtl_in_pnr_config size=3322
+OK   rtl/rtc.v group=rtl_in_pnr_config size=9508
+OK   rtl/soc_full.v group=rtl_in_pnr_config size=14031
+OK   rtl/soc_mem.v group=rtl_in_pnr_config size=4964
+OK   rtl/soc_top.v group=rtl_in_pnr_config size=8190
+OK   rtl/spi.v group=rtl_in_pnr_config size=10098
+OK   rtl/trng.v group=rtl_in_pnr_config size=10766
+OK   rtl/uart.v group=rtl_in_pnr_config size=12876
+OK   pnr/config.yaml group=pnr_config_constraints size=9266
+OK   pnr/chip_pads.sdc group=pnr_config_constraints size=1897
+OK   pnr/chip_top.sdc group=pnr_config_constraints size=1479
+OK   pnr/pdn_cfg.tcl group=pnr_config_constraints size=13454
+OK   pnr/make_config.py group=pnr_config_constraints size=10781
+OK   fw/soc_fw.bin group=fw_image_not_in_netlist size=14718
+entries: 33 groups={'rtl_in_pnr_config': 21, 'rtl_not_in_pnr_config': 6, 'pnr_config_constraints': 5, 'fw_image_not_in_netlist': 1}
+aggregate (excl fw image): 7ed375ae2e6b651b436ae0aad8c34db0b257fd69b939fad5a867ad1f800b166f
+expected aggregate:        7ed375ae2e6b651b436ae0aad8c34db0b257fd69b939fad5a867ad1f800b166f
+cp005_manifest.sha256: 67/67 OK
+
+RTL inventory: 27 files in rtl/, 27 in manifest
+  rtl/adc_dither.v                   2110B rtl_in_pnr_config        modules=adc_dither
+  rtl/adc_timing.v                   5354B rtl_in_pnr_config        modules=adc_timing
+  rtl/aes128.v                      28010B rtl_in_pnr_config        modules=aes128
+  rtl/boot_loader.v                 14092B rtl_in_pnr_config        modules=boot_loader
+  rtl/chip_pads.v                   17375B rtl_in_pnr_config        modules=chip_pads
+  rtl/chip_top.v                     8954B rtl_in_pnr_config        modules=chip_top
+  rtl/cic_decimator.v                3490B rtl_in_pnr_config        modules=cic_decimator
+  rtl/cpu_rv32i.v                    6699B rtl_not_in_pnr_config    modules=cpu_rv32i
+  rtl/cpu_rv32im.v                  18470B rtl_not_in_pnr_config    modules=cpu_rv32im
+  rtl/cpu_rv32imc.v                 28455B rtl_in_pnr_config        modules=cpu_rv32imc
+  rtl/droop_comp.v                   8578B rtl_in_pnr_config        modules=droop_comp
+  rtl/lcd.v                          6022B rtl_in_pnr_config        modules=lcd
+  rtl/meter_post.v                   1615B rtl_not_in_pnr_config    modules=meter_post
+  rtl/meter_post_serial.v            2864B rtl_in_pnr_config        modules=meter_post_serial
+  rtl/metrology_engine.v             2019B rtl_not_in_pnr_config    modules=metrology_engine
+  rtl/metrology_engine_mux.v         2220B rtl_not_in_pnr_config    modules=metrology_engine_mux
+  rtl/metrology_v3.v                 3663B rtl_not_in_pnr_config    modules=metrology_v3
+  rtl/metrology_v4.v                 7518B rtl_in_pnr_config        modules=metrology_v4
+  rtl/relay.v                       10155B rtl_in_pnr_config        modules=relay
+  rtl/ro_entropy.v                   3322B rtl_in_pnr_config        modules=ro_entropy,ro_inv,ro_nand
+  rtl/rtc.v                          9508B rtl_in_pnr_config        modules=rtc
+  rtl/soc_full.v                    14031B rtl_in_pnr_config        modules=soc_full
+  rtl/soc_mem.v                      4964B rtl_in_pnr_config        modules=imem_rom,dmem_ram
+  rtl/soc_top.v                      8190B rtl_in_pnr_config        modules=soc_top
+  rtl/spi.v                         10098B rtl_in_pnr_config        modules=spi
+  rtl/trng.v                        10766B rtl_in_pnr_config        modules=trng
+  rtl/uart.v                        12876B rtl_in_pnr_config        modules=uart
+config DESIGN_NAME = chip_pads
+config CLOCK_PERIOD = 100.0
+config DIE_AREA = [0, 0, 3300, 3300]
+config CORE_AREA = [380, 380, 2920, 2920]
+config PL_TARGET_DENSITY_PCT = 35
+config DESIGN_REPAIR_MAX_SLEW_PCT = 0
+config DESIGN_REPAIR_MAX_CAP_PCT = 0
+config MAX_FANOUT_CONSTRAINT = 20
+config CTS_APPLY_NDR = root_only
+config GRT_LAYER_ADJUSTMENTS = [0, 0.5, 0.5, 0, 0]
+config GRT_ALLOW_CONGESTION = true
+config DRT_OPT_ITERS = 12
+config DRT_SAVE_DRC_REPORT_ITERS = 1
+config PDK = gf180mcuD
+config SRAM macro instances (location: lines): 20
+
+VERDICT: PASS - freeze candidate unchanged
+exit=0

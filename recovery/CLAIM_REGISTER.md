@@ -52,3 +52,10 @@ REPORTED-UNVERIFIED / FAILED / BLOCKED / NOT-STARTED
 VERIFIED CP004: ADC MC256/freq @201mV 256/256 medians ~91.0dB min87.91 (behavioural, CP lower 98.57%); 20mV 70.93dB FAIL; FW-01/FW-02 failing-first fixed, fault injection 37 checks; stack margin 212B; fw 14,718B reserve 1,666B; current-RTL synth 36,848 cells logic1.029mm2 STA tt/ss/ff +60.81/+57.09/+60.91ns; cap CC geometry self-check.
 SUPERSEDED: CP003 stack 784B (true 1,216B), CP003 env FULL PASS carryover (D-05 reopened), offset-locking/multibit96.9/chopping-only (marked CP003/CP004).
 BLOCKED: Magic/KLayout DRC/LVS/PEX, flicker corner, OTA noise equivalence, standard limits, crypto auth (D-20), EM/IR.
+
+## CP007 claims 2026-12-20
+- Fold x4 candidate SNDR 87.54dB tt fnoicor0: ESTIMATED (behavioural SNDR from measured ngspice ND), not transistor FFT, not silicon.
+- fnoicor1 FAIL 78.47dB: ESTIMATED same method, pessimistic corner retained, percentile unstated.
+- Offset sigma improvement, settling, PVT gain/GBW, power: MEASURED ngspice (PDK models).
+- Freeze hash integrity, KLayout package/simulate, Magic qualify: MEASURED.
+- Standards applicability/clause map: VERIFIED-FROM-EVIDENCE (authoritative accessible sources); numeric limits BLOCKED licensed.

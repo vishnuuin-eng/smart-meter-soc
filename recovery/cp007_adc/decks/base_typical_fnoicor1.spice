@@ -1,0 +1,27 @@
+base_typical_fnoicor1
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/bias_gen.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/ota_fc_v3.spice
+Vdd vdd 0 3.3
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen
+
+Vin inp 0 DC 1.65 AC 1
+Xota inp out out vdd 0 pb_tail pb_fold nb_cascn ota_fc_v3
+Cl out 0 1p
+.control
+op
+print i(vdd) v(out) v(pb_fold) v(pb_tail) v(nb_cascn) v(xota.nt) v(xota.nd1) v(xota.nd2) v(xota.na) v(xota.nb) v(xota.no)
+noise v(out) Vin dec 20 10 100meg
+print onoise_total inoise_total
+setplot noise1
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp007_adc/decks/base_typical_fnoicor1_noise.raw all
+ac dec 20 10 100meg
+setplot ac1
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp007_adc/decks/base_typical_fnoicor1_ac.raw v(out)
+.endc
+.end
