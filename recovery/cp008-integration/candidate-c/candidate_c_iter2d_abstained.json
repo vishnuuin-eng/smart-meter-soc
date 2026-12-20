@@ -1,0 +1,301 @@
+{
+ "scope": "smart-meter-side methods pilot, NOT AEIC qualification",
+ "research_commit": "0c0cdd764d078e85603685dd3d786bcf7876c43c",
+ "lut_evaluator": "separable-pchip-vgs>log10L>vds/scipy-1.11.4/log10[id_per_w,gm_id,gds_id,cgg_per_w]",
+ "variables": [
+  "W_in",
+  "L_in",
+  "W_fold",
+  "L_fold",
+  "W_msrc",
+  "W_mcasc"
+ ],
+ "bounds_um": [
+  [
+   60.0,
+   400.0
+  ],
+  [
+   0.7,
+   4.0
+  ],
+  [
+   50.0,
+   600.0
+  ],
+  [
+   1.0,
+   8.0
+  ],
+  [
+   15.0,
+   120.0
+  ],
+  [
+   40.0,
+   400.0
+  ]
+ ],
+ "x0_A_um": [
+  120.0,
+  2.0,
+  50.0,
+  2.0,
+  30.0,
+  120.0
+ ],
+ "budget_evals": 400,
+ "specs": {
+  "flicker_nd_uv_max": 4.75,
+  "gain_db_min": 65.0,
+  "gbw_mhz_min": 20.0,
+  "pm_deg_min": 30.0,
+  "offset_sigma_mv_max": 0.8,
+  "ew_nv_max": 17.0,
+  "tset_ns_max": 490.0,
+  "na_minus_nd1_mv_min": 150.0,
+  "fold_sat_margin_mv_min": 50.0,
+  "input_sat_margin_mv_min": 50.0,
+  "icmr_max_v_min": 1.9,
+  "swing_v_min": 2.2,
+  "power_mw_max": 0.55
+ },
+ "margin_names": [
+  "flicker_nd",
+  "gain",
+  "gbw",
+  "pm",
+  "offset",
+  "ew",
+  "tset",
+  "na_nd1_headroom",
+  "fold_sat",
+  "input_sat",
+  "icmr",
+  "swing",
+  "power"
+ ],
+ "calibration": {
+  "kf_pfet_v2_um2": 1.079319755322831e-10,
+  "kf_nfet_v2_um2": 2.953682420759035e-10,
+  "matrix": [
+   [
+    0.010421139406527254,
+    0.04461869653107736
+   ],
+   [
+    0.010421139406527254,
+    0.0025962288638582895
+   ]
+  ],
+  "coeff_targets_v2": [
+   1.4303720121546344e-11,
+   1.8916177189883553e-12
+  ],
+  "measured": {
+   "A_flicker_nd_uv": 13.092,
+   "B_flicker_nd_uv": 4.761,
+   "A_ew_nv": 15.67,
+   "A_gain_db": 69.2,
+   "A_offset_sigma_mv": 1.15,
+   "B_offset_sigma_mv": 0.608,
+   "fnoicor1_psd_scale": 10.94
+  },
+  "model_A": {
+   "gain_db": 69.2,
+   "gbw_mhz": 24.699999999999996,
+   "pm_deg": 31.700466658763936,
+   "fp_nd1_mhz": 93.83019672062987,
+   "fp_nd2_mhz": 25.981565914959116,
+   "slew_v_us": 4.885645773530472,
+   "tset_ns": 159.63027067206227,
+   "ew_nv": 16.130909172729154,
+   "flicker_nd_uv": 13.091999999999997,
+   "flicker_nd_fnoicor1_uv": 43.30266823372434,
+   "noise_corner_hz": 54970.70566270423,
+   "offset_sigma_mv": 1.1708926697661404,
+   "swing_v": 2.6899687970120882,
+   "icmr_max_v": 1.992412664727397,
+   "power_mw": 0.51546,
+   "na_minus_nd1_mv": 176.12197875976565,
+   "fold_sat_margin_mv": 1039.3269932643993,
+   "input_sat_margin_mv": 727.6530104779866,
+   "gate_area_um2": 2240.0,
+   "gm_in_us": 381.18525398174035,
+   "gm_fold_us": 569.3502731757972,
+   "gm_load_us": 95.39855519757786,
+   "rout_mohm": 7.565957688554127
+  },
+  "model_B": {
+   "gain_db": 74.86817555979881,
+   "gbw_mhz": 24.699999999999996,
+   "pm_deg": 25.684285634672392,
+   "fp_nd1_mhz": 65.14572055279515,
+   "fp_nd2_mhz": 25.981565914959116,
+   "slew_v_us": 4.885645773530472,
+   "tset_ns": 159.63027067206227,
+   "ew_nv": 15.941242330736697,
+   "flicker_nd_uv": 4.760999999999998,
+   "flicker_nd_fnoicor1_uv": 15.747326876012952,
+   "noise_corner_hz": 7443.703158666963,
+   "offset_sigma_mv": 0.5453839745501168,
+   "swing_v": 2.6987684874895828,
+   "icmr_max_v": 1.992412664727397,
+   "power_mw": 0.51546,
+   "na_minus_nd1_mv": 176.12197875976565,
+   "fold_sat_margin_mv": 1048.1266837418939,
+   "input_sat_margin_mv": 727.6530104779866,
+   "gate_area_um2": 5240.0,
+   "gm_in_us": 381.18525398174035,
+   "gm_fold_us": 549.3543556199974,
+   "gm_load_us": 95.39855519757786,
+   "rout_mohm": 14.530236604415048
+  }
+ },
+ "model_calibration": {
+  "cl_eff_pf": 2.4561747937220066,
+  "rout_scale": 0.010123600053758439,
+  "attempt1": "abstained plateau, raw model invalid; see attempt1 json"
+ },
+ "route": {
+  "wall_s": 44.58531093597412,
+  "attempts": [
+   {
+    "start": "A_start",
+    "status": "Status.ABSTAINED_UNVERIFIED",
+    "solver_path": [
+     "slsqp"
+    ],
+    "evals": 72,
+    "verification_evals": 1,
+    "problem_class": "ProblemClass.INEQUALITY",
+    "failure_class": "FailureClass.INFEASIBLE_SUSPECTED_PLATEAU",
+    "ppa": null,
+    "worst_margin": null,
+    "reason": "no candidate passed independent verification (infeasible_suspected_plateau); abstaining, x=None",
+    "x_um": null,
+    "diagnostics": {
+     "has_eq": false,
+     "has_margins": true,
+     "has_ppa": true,
+     "has_corrected_eq": false,
+     "n_corners": 1,
+     "eq_inf0": "None",
+     "worst_margin0": -0.4403123870111001,
+     "ppa0": 2.2399999999999993,
+     "bound_active0": 1,
+     "cond_jac": "None",
+     "cold": false,
+     "ill_conditioned": false,
+     "jac_row_ratio": "None",
+     "jac_row_norms": "None",
+     "singular": false,
+     "problem_class": "inequality",
+     "plan": "['slsqp', 'nelder_mead']",
+     "row_scaled": false,
+     "corrected_residuals_used": false,
+     "interval_tightened": false,
+     "optional_backends": "{'casadi': {'package': 'casadi', 'role': 'NLP/IPOPT equality+inequality kernel', 'installed': False, 'qualified': False, 'dispatched': False, 'exclusion_reason': 'not installed in pinned environment and no qualification benchmark in this repo; excluded, not installed on demand'}, 'multiobjective_pymoo': {'package': 'pymoo', 'role': 'Pareto multiobjective search', 'installed': False, 'qualified': False, 'dispatched': False, 'exclusion_reason': 'not installed in pinned environment and no qualification benchmark in this repo; excluded, not installed on demand'}}",
+     "solver_false_claims_caught": 0,
+     "nonfinite_evals": 0,
+     "evaluator_errors": 0,
+     "plateau_stopped": true,
+     "best_infeasibility": 0.44031160432553873
+    }
+   },
+   {
+    "start": "B_start",
+    "status": "Status.ABSTAINED_UNVERIFIED",
+    "solver_path": [
+     "slsqp"
+    ],
+    "evals": 194,
+    "verification_evals": 1,
+    "problem_class": "ProblemClass.INEQUALITY",
+    "failure_class": "FailureClass.INFEASIBLE_SUSPECTED_PLATEAU",
+    "ppa": null,
+    "worst_margin": null,
+    "reason": "no candidate passed independent verification (infeasible_suspected_plateau); abstaining, x=None",
+    "x_um": null,
+    "diagnostics": {
+     "has_eq": false,
+     "has_margins": true,
+     "has_ppa": true,
+     "has_corrected_eq": false,
+     "n_corners": 1,
+     "eq_inf0": "None",
+     "worst_margin0": -0.14385714551092027,
+     "ppa0": 5.24,
+     "bound_active0": 1,
+     "cond_jac": "None",
+     "cold": false,
+     "ill_conditioned": false,
+     "jac_row_ratio": 12.826442155743004,
+     "jac_row_norms": "[499497.6089165495, 746704.2208122675, 545833.478797843, 428071.4272450274, 583193.7493663742, 513963.3757190373, 743540.4149928433, 630609.8937988282, 5490633.400084694, 3888265.0523899375, 546206.3323636985, 749384.2418823139, 514083.8600375374]",
+     "singular": false,
+     "problem_class": "inequality",
+     "plan": "['slsqp', 'nelder_mead']",
+     "row_scaled": false,
+     "corrected_residuals_used": false,
+     "interval_tightened": false,
+     "optional_backends": "{'casadi': {'package': 'casadi', 'role': 'NLP/IPOPT equality+inequality kernel', 'installed': False, 'qualified': False, 'dispatched': False, 'exclusion_reason': 'not installed in pinned environment and no qualification benchmark in this repo; excluded, not installed on demand'}, 'multiobjective_pymoo': {'package': 'pymoo', 'role': 'Pareto multiobjective search', 'installed': False, 'qualified': False, 'dispatched': False, 'exclusion_reason': 'not installed in pinned environment and no qualification benchmark in this repo; excluded, not installed on demand'}}",
+     "solver_false_claims_caught": 0,
+     "nonfinite_evals": 0,
+     "evaluator_errors": 0,
+     "plateau_stopped": true,
+     "best_infeasibility": 0.12004279725646765
+    }
+   },
+   {
+    "start": "C1_start",
+    "status": "Status.ABSTAINED_UNVERIFIED",
+    "solver_path": [
+     "slsqp"
+    ],
+    "evals": 99,
+    "verification_evals": 1,
+    "problem_class": "ProblemClass.INEQUALITY",
+    "failure_class": "FailureClass.INFEASIBLE_SUSPECTED_PLATEAU",
+    "ppa": null,
+    "worst_margin": null,
+    "reason": "no candidate passed independent verification (infeasible_suspected_plateau); abstaining, x=None",
+    "x_um": null,
+    "diagnostics": {
+     "has_eq": false,
+     "has_margins": true,
+     "has_ppa": true,
+     "has_corrected_eq": false,
+     "n_corners": 1,
+     "eq_inf0": "None",
+     "worst_margin0": -0.5996892349209536,
+     "ppa0": 2.7390000000000003,
+     "bound_active0": 1,
+     "cond_jac": "None",
+     "cold": false,
+     "ill_conditioned": false,
+     "jac_row_ratio": "None",
+     "jac_row_norms": "None",
+     "singular": false,
+     "problem_class": "inequality",
+     "plan": "['slsqp', 'nelder_mead']",
+     "row_scaled": false,
+     "corrected_residuals_used": false,
+     "interval_tightened": false,
+     "optional_backends": "{'casadi': {'package': 'casadi', 'role': 'NLP/IPOPT equality+inequality kernel', 'installed': False, 'qualified': False, 'dispatched': False, 'exclusion_reason': 'not installed in pinned environment and no qualification benchmark in this repo; excluded, not installed on demand'}, 'multiobjective_pymoo': {'package': 'pymoo', 'role': 'Pareto multiobjective search', 'installed': False, 'qualified': False, 'dispatched': False, 'exclusion_reason': 'not installed in pinned environment and no qualification benchmark in this repo; excluded, not installed on demand'}}",
+     "solver_false_claims_caught": 0,
+     "nonfinite_evals": 0,
+     "evaluator_errors": 0,
+     "plateau_stopped": true,
+     "best_infeasibility": 0.41596199738945455
+    }
+   }
+  ]
+ },
+ "telemetry": {
+  "lut_predict_calls": 6614,
+  "lut_cache_hits": 4034,
+  "equation_evals": 7693,
+  "evaluate_calls": 365,
+  "wall_s": 47.84371209144592
+ }
+}

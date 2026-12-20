@@ -1,0 +1,304 @@
+{
+ "scope": "independent verification, smart-meter-side pilot",
+ "deck_geometry_um": {
+  "Win": 130.0,
+  "Lin": 1.8,
+  "Wfold": 110.0,
+  "Lfold": 7.9,
+  "Wmsrc": 20.0,
+  "Wmcasc": 190.0
+ },
+ "model": {
+  "gain_db": 77.37240324232671,
+  "gbw_mhz": 27.02444490209949,
+  "pm_deg": 30.158826951391774,
+  "fp_nd1_mhz": 80.19965991284339,
+  "fp_nd2_mhz": 30.84893311727908,
+  "slew_v_us": 4.885844060632517,
+  "tset_ns": 149.41941833100157,
+  "ew_nv": 13.488529692589859,
+  "flicker_nd_uv": 4.685938239396557,
+  "flicker_nd_fnoicor1_uv": 15.499055067545944,
+  "noise_corner_hz": 10071.65652404633,
+  "offset_sigma_mv": 0.5394634670474805,
+  "swing_v": 2.636060747630324,
+  "icmr_max_v": 2.0152600858726077,
+  "power_mw": 0.51546,
+  "na_minus_nd1_mv": 160.06260950528483,
+  "fold_sat_margin_mv": 999.7608657214365,
+  "input_sat_margin_mv": 742.2351554384876,
+  "gate_area_um2": 4286.0,
+  "gm_in_us": 417.04055971423776,
+  "gm_fold_us": 428.8459797048296,
+  "gm_load_us": 78.50587901977725,
+  "rout_mohm": 17.71910849374722,
+  "wl_in_um2": 234.0
+ },
+ "margins": {
+  "flicker_nd": 0.005897049321676001,
+  "gain": 0.6186201621163356,
+  "gbw": 0.1307267863903765,
+  "pm": 0.005294231713059124,
+  "offset": 0.17112794779119145,
+  "ew": 0.10048430908189264,
+  "tset": 0.5157890386000709,
+  "na_nd1_headroom": 0.10062609505284825,
+  "fold_sat": 9.497608657214364,
+  "input_sat": 6.922351554384876,
+  "icmr": 0.11526008587260783,
+  "swing": 0.43606074763032376,
+  "power": 0.02816772007507484,
+  "gm_fold_proxy": 0.009052052661701364,
+  "wl_in_proxy": 0.010995384301463145
+ },
+ "acceptance_abc": {
+  "A": {
+   "sndr201_tt_f0": {
+    "sndr_med": 80.535,
+    "sndr_min": 77.249,
+    "pass85": 0,
+    "white_uv": 100.82169549776297,
+    "flicker_rms_uv": 23.93334206604692,
+    "nd_rms_uv": 13.373
+   },
+   "sndr201_ss_f0": {
+    "sndr_med": 79.931,
+    "sndr_min": 76.73,
+    "pass85": 0,
+    "white_uv": 103.11608478761472,
+    "flicker_rms_uv": 25.47729480745228,
+    "nd_rms_uv": 14.29
+   },
+   "sndr201_ff_f0": {
+    "sndr_med": 81.032,
+    "sndr_min": 77.802,
+    "pass85": 0,
+    "white_uv": 98.6566788232162,
+    "flicker_rms_uv": 22.414858821958795,
+    "nd_rms_uv": 12.63
+   },
+   "sndr201_tt_f1": {
+    "sndr_med": 70.281,
+    "sndr_min": 66.926,
+    "pass85": 0,
+    "white_uv": 121.64779060554369,
+    "flicker_rms_uv": 79.1471481386335,
+    "nd_rms_uv": 43.414
+   },
+   "sndr20_tt_f0": {
+    "sndr_med": 60.467,
+    "sndr_min": 57.168,
+    "pass85": 0,
+    "white_uv": 100.82169549776297,
+    "flicker_rms_uv": 23.93334206604692,
+    "nd_rms_uv": 13.4
+   },
+   "pm_deg": {
+    "typical": 33.37212047494637,
+    "ss": 34.63948934839206,
+    "ff": 33.308341648004046
+   },
+   "gain_db": {
+    "typical": 69.15429415677715,
+    "ss": 68.9445462596264,
+    "ff": 69.35587738041654
+   },
+   "gbw_mhz": {
+    "typical": 23.915777457128804,
+    "ss": 23.835010442368027,
+    "ff": 24.806717703533643
+   },
+   "flicker_nd_uv_tt_f0": 13.091538110127665,
+   "flicker_nd_uv_tt_f1": 43.293490031832526,
+   "ew_nv_tt": 15.67078017796882,
+   "power_mw_tt": 0.5153709,
+   "syst_offset_mv_tt": -0.003999999999892978,
+   "na_nd1_mv_ss": 62.729000000000035,
+   "offset_sigma_mv_tt": 1.1557165932092035,
+   "offset_sigma_mv_ss": 1.3282367690842893,
+   "offset_sigma_mv_ff": 1.1843212427207441,
+   "sc_dx_err_uv": {
+    "typical": 89.77415286676171,
+    "ss": 174.5409268217313,
+    "ff": 370.0468228032272
+   },
+   "fol_100ppm_ns": {
+    "typical": 164.74999999999693,
+    "ss": 145.7499999999975,
+    "ff": 162.74999999999704
+   },
+   "gate_area_um2": 2640
+  },
+  "B": {
+   "sndr201_tt_f0": {
+    "sndr_med": 87.795,
+    "sndr_min": 85.417,
+    "pass85": 32,
+    "white_uv": 98.90039030832867,
+    "flicker_rms_uv": 8.70456858395081,
+    "nd_rms_uv": 5.778
+   },
+   "sndr201_ss_f0": {
+    "sndr_med": 87.307,
+    "sndr_min": 84.888,
+    "pass85": 30,
+    "white_uv": 101.29989576450217,
+    "flicker_rms_uv": 9.32447551608274,
+    "nd_rms_uv": 6.132
+   },
+   "sndr201_ff_f0": {
+    "sndr_med": 88.279,
+    "sndr_min": 85.8,
+    "pass85": 32,
+    "white_uv": 96.9072263698929,
+    "flicker_rms_uv": 8.142171921185174,
+    "nd_rms_uv": 5.467
+   },
+   "sndr201_tt_f1": {
+    "sndr_med": 78.861,
+    "sndr_min": 75.502,
+    "pass85": 0,
+    "white_uv": 100.43740479914136,
+    "flicker_rms_uv": 29.31298141342973,
+    "nd_rms_uv": 16.216
+   },
+   "sndr20_tt_f0": {
+    "sndr_med": 67.707,
+    "sndr_min": 65.414,
+    "pass85": 0,
+    "white_uv": 98.90039030832867,
+    "flicker_rms_uv": 8.70456858395081,
+    "nd_rms_uv": 5.821
+   },
+   "pm_deg": {
+    "typical": 29.13616010450417,
+    "ss": 30.717503673407435,
+    "ff": 29.352252321924453
+   },
+   "gain_db": {
+    "typical": 69.12728145748132,
+    "ss": 68.93257950368161,
+    "ff": 69.32087711107721
+   },
+   "gbw_mhz": {
+    "typical": 23.323894526715385,
+    "ss": 23.24993571168132,
+    "ff": 24.166300108180607
+   },
+   "flicker_nd_uv_tt_f0": 4.761399015421093,
+   "flicker_nd_uv_tt_f1": 16.034200833146063,
+   "ew_nv_tt": 15.1672813596676,
+   "power_mw_tt": 0.5139980999999999,
+   "syst_offset_mv_tt": -0.0019999999998354667,
+   "na_nd1_mv_ss": 63.56899999999999,
+   "offset_sigma_mv_tt": 0.5839222894362762,
+   "offset_sigma_mv_ss": 0.5685397757999542,
+   "offset_sigma_mv_ff": 0.5126060901280481,
+   "sc_dx_err_uv": {
+    "typical": 100.14145519160466,
+    "ss": 102.95666835552497,
+    "ff": 431.63425213227356
+   },
+   "fol_100ppm_ns": {
+    "typical": 190.24999999999613,
+    "ss": 148.2499999999974,
+    "ff": 187.74999999999622
+   },
+   "gate_area_um2": 6240
+  },
+  "C": {
+   "sndr201_tt_f0": {
+    "sndr_med": 87.996,
+    "sndr_min": 85.597,
+    "pass85": 32,
+    "white_uv": 92.38042156625691,
+    "flicker_rms_uv": 8.728543919301375,
+    "nd_rms_uv": 5.651
+   },
+   "sndr201_ss_f0": {
+    "sndr_med": 87.515,
+    "sndr_min": 84.92,
+    "pass85": 31,
+    "white_uv": 94.2717107698705,
+    "flicker_rms_uv": 9.340222347408476,
+    "nd_rms_uv": 5.973
+   },
+   "sndr201_ff_f0": {
+    "sndr_med": 88.387,
+    "sndr_min": 86.137,
+    "pass85": 32,
+    "white_uv": 90.7801656274399,
+    "flicker_rms_uv": 8.173643891350517,
+    "nd_rms_uv": 5.414
+   },
+   "sndr201_tt_f1": {
+    "sndr_med": 78.828,
+    "sndr_min": 75.465,
+    "pass85": 0,
+    "white_uv": 94.2020710446666,
+    "flicker_rms_uv": 29.412153965308992,
+    "nd_rms_uv": 16.278
+   },
+   "sndr20_tt_f0": {
+    "sndr_med": 67.949,
+    "sndr_min": 65.305,
+    "pass85": 0,
+    "white_uv": 92.38042156625691,
+    "flicker_rms_uv": 8.728543919301375,
+    "nd_rms_uv": 5.654
+   },
+   "pm_deg": {
+    "typical": 32.392108780771935,
+    "ss": 33.617857773086286,
+    "ff": 32.472953248751395
+   },
+   "gain_db": {
+    "typical": 69.55018495897437,
+    "ss": 69.38941684892889,
+    "ff": 69.712046414419
+   },
+   "gbw_mhz": {
+    "typical": 23.744295211507954,
+    "ss": 23.524524246107678,
+    "ff": 24.63305429184057
+   },
+   "flicker_nd_uv_tt_f0": 4.774513523857852,
+   "flicker_nd_uv_tt_f1": 16.08844821902402,
+   "ew_nv_tt": 13.40084394187366,
+   "power_mw_tt": 0.5134403999999999,
+   "syst_offset_mv_tt": -0.0019999999998354667,
+   "na_nd1_mv_ss": 57.655000000000015,
+   "offset_sigma_mv_tt": 0.5837114727260013,
+   "offset_sigma_mv_ss": 0.5082732069756309,
+   "offset_sigma_mv_ff": 0.571374345616144,
+   "sc_dx_err_uv": {
+    "typical": 118.40898336684668,
+    "ss": 110.75210797578671,
+    "ff": 595.9848566186588
+   },
+   "fol_100ppm_ns": {
+    "typical": 161.74999999999702,
+    "ss": 151.24999999999733,
+    "ff": 158.7499999999971
+   },
+   "gate_area_um2": 4994
+  }
+ },
+ "checks": {
+  "deck_matches_json_quantized": true,
+  "model_margins_all_ge_0": true,
+  "model_worst_margin": 0.005294231713059124,
+  "C_sndr201_f0_pass_tt_ss_ff": true,
+  "C_sndr201_f1_fail_retained": true,
+  "C_sndr20_fail_retained": true,
+  "C_pm_ge_28_tt_ss_ff": true,
+  "C_gain_ge_65": true,
+  "C_gbw_ge_20mhz": true,
+  "C_offset_sigma_le_0p8mv_tt": true,
+  "C_power_le_0p55mw": true,
+  "C_sc_settle_le_500uv": false,
+  "C_follower_100ppm_le_490ns": true,
+  "C_syst_offset_le_5mv": true
+ },
+ "C_acceptance_pass": false
+}
