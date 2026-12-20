@@ -1,0 +1,28 @@
+A0 PREFLIGHT DRY-RUN - no routing will be launched
+[PASS] freeze candidate CP005-FREEZE-CANDIDATE-1 aggregate=7ed375ae2e6b... diffs=[]
+[BLOCKED] owner freeze confirmation (not recorded - A0 launch prohibited)
+[PASS] present: librelane (/home/hatch/workspace/tools/pnr-venv/bin/librelane)
+[PASS] present: qualify_env.sh (/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp005_eda/qualify_env.sh)
+[PASS] present: env_init.sh (/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/env_init.sh)
+[PASS] present: pnr/config.yaml (/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/pnr/config.yaml)
+       librelane --version: LibreLane v3.0.17
+[INFO] disk free 150.8 GB; require >=20 GB free at launch [proposed]
+
+WOULD-RUN A0 (only after owner confirmation + qualify_env PASS):
+  run dir: recovery/cp006_routing/A0-<UTC>/ (created at launch, not now)
+  config: byte-copy of frozen pnr/config.yaml, single recorded diff
+          DRT_OPT_ITERS 12 -> 2 (probe cap); frozen original untouched
+  flow:   librelane --pdk-root ~/workspace/pdk --manual-pdk --flow chip
+          (same invocation family as pnr/run_pnr.sh; exact argv recorded)
+  fixed wall-clock budget: 240 min hard cap, no extension without
+          new owner authorization:
+    - preflight+hash verify: 15 min
+    - synth/place/CTS/GRT: 105 min
+    - DRT iter0: 60 min
+    - DRT iter1: 45 min
+    - evidence capture: 15 min
+  early-stop: GRT congestion!=0; iter1>=iter0; stage/total cap; crash/restart
+  evidence: evidence.json per template + hashes of config diff, DRC
+            reports, ODB snapshots (post-GRT, post-iter1), logs
+
+DRY-RUN VERDICT: PASS (launch still BLOCKED on owner gate)

@@ -1,0 +1,13 @@
+dev_pfet_06v0_L2_m12_op
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vdd vdd 0 3.3
+Vg g 0 DC 2.156846070653128 AC 1
+Xd d g vdd vdd pfet_06v0 w=10u l=2u m=12 par=12
+Vd d 0 DC 2.1
+
+.control
+op
+print @m.xd.m0[gm] @m.xd.m0[id] @m.xd.m0[vgs] @m.xd.m0[vth]
+.endc
+.end

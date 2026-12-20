@@ -1,0 +1,18 @@
+dev_nfet_03v3_L2_m48
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vdd vdd 0 3.3
+Vg g 0 DC 0.65277091929845 AC 1
+Xd d g 0 0 nfet_03v3 w=10u l=2u m=48 par=48
+Id vdd d 48.0u
+Rd vdd d 1meg
+
+.control
+op
+print v(d)
+noise v(d) Vg dec 20 10 100meg
+setplot noise1
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp006_flicker/decks/dev_nfet_03v3_L2_m48_noise.raw all
+.endc
+.end

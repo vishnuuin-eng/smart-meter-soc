@@ -1,0 +1,28 @@
+foldW4_typical
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/bias_gen.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp006_flicker/decks/ota_foldW4.spice
+Vdd vdd 0 3.3
+Ipb pb_tail 0 12.0u
+Inb 0 pb_fold 12.0u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen
+Vin inp 0 DC 1.65 AC 1
+Xota inp out out vdd 0 pb_tail pb_fold nb_cascn ota_foldW4
+Cl out 0 1p
+.op
+.noise v(out) Vin dec 20 10 100meg
+.ac dec 20 10 100meg
+.control
+run
+setplot op1
+print i(vdd) v(out)
+setplot noise1
+print onoise_total inoise_total
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp006_flicker/decks/foldW4_typical_noise.raw all
+setplot ac1
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp006_flicker/decks/foldW4_typical_ac.raw v(out)
+.endc
+.end

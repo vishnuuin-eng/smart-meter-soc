@@ -1,0 +1,15 @@
+* CP006 variant ota_foldW4 derived from adc/ota_fc_v3.spice
+
+.subckt ota_foldW4 inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=2u m=12 par=12
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=2u m=12 par=12
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=2u m=20 par=20
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=2u m=20 par=20
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=16 par=16
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=16 par=16
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.ends ota_foldW4

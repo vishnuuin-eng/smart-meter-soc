@@ -1,0 +1,13 @@
+dev_nfet_03v3_L8_m12_op
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vdd vdd 0 3.3
+Vg g 0 DC 0.8584218015795204 AC 1
+Xd d g 0 0 nfet_03v3 w=10u l=8u m=12 par=12
+Vd d 0 DC 1.2
+
+.control
+op
+print @m.xd.m0[gm] @m.xd.m0[id] @m.xd.m0[vgs] @m.xd.m0[vth]
+.endc
+.end
