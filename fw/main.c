@@ -20,7 +20,8 @@
 #include "profile_flash.h"
 #include "spi_flash.h"
 #include "sec_store.h"
-#include "trng_regs.h"
+#include "overlay.h"
+#include "overlay_dlms.h"
 
 /* SRAM mailbox (dmem base 0x4000, word indexed). */
 #define MAILBOX      ((volatile uint32_t *)0x4000u)
@@ -204,11 +205,66 @@ static void dlms_clock(uint8_t out[12])
     out[11] = 0u;                            /* clock status */
 }
 
+/* DLMS clock SET target (5be, called from overlay payload with a
+ * validated date-time). Fields written largest-first, seconds
+ * last, so a tick mid-write can only shift the result by the
+ * sub-second phase, never tear the date. Hundredths are not
+ * settable in the RTC (subsec is RO); deviation/status ignored. */
+static void dlms_clock_set(const uint8_t dt[12])
+{
+    RTC32(R_YEAR)    = (((uint32_t)dt[0] << 8) | dt[1]) - 2024u;
+    RTC32(R_MONTH)   = dt[2];
+    RTC32(R_DAYS)    = dt[3];
+    RTC32(R_HOURS)   = dt[5];
+    RTC32(R_MINUTES) = dt[6];
+    RTC32(R_SECONDS) = dt[7];
+}
+
+/* Overlay dispatch (5be): load the flash overlay image and run
+ * one kind from it. Gated on g_pf_ops.read: the ops vtable is
+ * only initialised after main's JEDEC check passes, so without
+ * a plausible flash part every kind degrades to its failure
+ * path (and no SPI traffic is generated). */
+/* Static context: designated-initialiser zeroing of the 36 B
+ * struct at three call sites cost more imem than the loader
+ * (measured 5be). Callers set only the fields their kind reads;
+ * stale fields from a previous kind are never read. */
+static overlay_ctx_t g_ovl_ctx;
+static int overlay_run(uint32_t slot)
+{
+    if (!g_pf_ops.read) return -1;
+    overlay_entry_t e = overlay_load(&g_pf_ops, slot);
+    return e ? e(&g_ovl_ctx) : -1;
+}
+
+/* SET-normal hook for dlms_hdlc (association gating already done
+ * there). Overlay missing/corrupt answers temporary-failure (2)
+ * instead of dropping, so the client knows SET exists but the
+ * payload is unavailable -- a provisioning fault, not a protocol
+ * error. */
+static uint16_t set_hook(void *unused, const uint8_t *apdu, uint16_t alen,
+                         uint8_t *resp, uint16_t cap)
+{
+    (void)unused;
+    g_ovl_ctx.kind = OVERLAY_KIND_SET;
+    g_ovl_ctx.apdu = apdu; g_ovl_ctx.alen = alen;
+    g_ovl_ctx.resp = resp; g_ovl_ctx.cap = cap;
+    g_ovl_ctx.clock_set = dlms_clock_set;
+    g_ovl_ctx.profile = &g_profile;
+    int n = overlay_run(OVERLAY_SLOT_DLMS);
+    if (n > 0) return (uint16_t)n;
+    if (n == 0) return 0;                 /* payload chose to drop */
+    if (cap < 4u || alen < 3u) return 0;
+    resp[0] = 0xC5u; resp[1] = 0x01u; resp[2] = apdu[2]; resp[3] = 2u;
+    return 4u;
+}
+
 int main(void)
 {
     dlms_init(&g_dlms);
     dlms_hdlc_init(&g_hdlc);
     g_hdlc.clock_fn = dlms_clock;
+    g_hdlc.set_hook = set_hook;  /* 5be: SET via overlay payload */
     dlms_profile_init(&g_profile, DLMS_PROFILE_DEFAULT_PERIOD_S);
     g_hdlc.profile = &g_profile;
     g_hdlc.profile_flash = &g_pf;  /* 5af: selective access scans
@@ -236,7 +292,13 @@ int main(void)
         uint32_t mfr = id >> 16, cap = id & 0xFFu;
         if (mfr != 0u && mfr != 0xFFu && cap >= 0x14u && cap <= 0x20u) {
             spi_flash_ops_init(&g_pf_ops);
-            if (pf_init(&g_pf, &g_pf_ops, PF_BASE_ADDR, PF_SECTORS)) {
+            /* 5be: pf_init runs from the BOOT overlay slot (funds
+             * the loader in imem). Overlay unavailable degrades
+             * exactly like a pf_init transport failure below:
+             * MB_PF_STAT=3, SRAM ring only. */
+            g_ovl_ctx.kind = OVERLAY_KIND_PF_INIT;
+            g_ovl_ctx.pf = &g_pf; g_ovl_ctx.ops = &g_pf_ops;
+            if (overlay_run(OVERLAY_SLOT_BOOT) == 1) {
                 MAILBOX[MB_PF_STAT] = 1u;
                 MAILBOX[MB_PF_COUNT] = pf_count(&g_pf);
             } else {
@@ -273,14 +335,15 @@ int main(void)
                  * seed DRBG running (never block metering on
                  * entropy); MB_TRNG_STAT records which happened. */
                 {
-                    uint8_t entropy[16];
-                    if (trng_collect(entropy, 16)) {
-                        sec_rng_reseed(entropy);
-                        MAILBOX[MB_TRNG_STAT] = 1u;
-                    } else {
-                        MAILBOX[MB_TRNG_STAT] = 2u;
-                    }
-                    for (int i = 0; i < 16; i++) entropy[i] = 0;
+                    /* 5be: collect+reseed runs in the overlay
+                     * payload (funds the loader in imem). Overlay
+                     * unavailable = same fallback as health
+                     * failure: DRBG stays on the provisioned
+                     * seed, MB_TRNG_STAT=2. */
+                    g_ovl_ctx.kind = OVERLAY_KIND_TRNG;
+                    g_ovl_ctx.reseed = sec_rng_reseed;
+                    MAILBOX[MB_TRNG_STAT] =
+                        overlay_run(OVERLAY_SLOT_DLMS) == 1 ? 1u : 2u;
                 }
             } else {
                 g_hdlc.assoc = &g_assoc;   /* zeroed: fail closed */
@@ -296,7 +359,13 @@ int main(void)
         g_pf_flushed = g_profile.captures;
     }
     lcd_init();  /* 5t: 64 Hz segment display, no frame IRQ (PPA) */
-    lcd_show_u32(0u, 0u, 8u);  /* 8-digit kWh readout, starts at 0 */
+    /* 5be: readout draw runs in the overlay payload (funds the
+     * loader in imem); without the overlay image the display
+     * stays blank -- metering/DLMS unaffected. Future readout
+     * updates reuse this kind. */
+    g_ovl_ctx.kind = OVERLAY_KIND_LCD;
+    /* lcd_value is 0 from .bss: this is its first use */
+    (void)overlay_run(OVERLAY_SLOT_DLMS);
     relay_init(); /* 5u: latching relay, zero-cross, fb check, mip[23] */
 
     /* machine interrupts: mip[16] window, mip[18] RTC alarm,

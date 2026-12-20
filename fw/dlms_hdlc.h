@@ -30,7 +30,11 @@
  * GET behaviour. With assoc set, plain GET requires an
  * established non-ciphering association and ciphering
  * associations must use glo-GET.
- * Not yet: SET, block transfer, dedicated-key (ded-*) APDUs,
+ * SET (5be): SET-request normal (C1 01) is dispatched to the
+ * set_hook callback (overlay payload in main firmware: clock +
+ * capture_period writable); plain SET needs the same association
+ * state as plain GET. glo-SET / SET-with-list not yet.
+ * Not yet: block transfer, dedicated-key (ded-*) APDUs,
  * segmented frames, RR/RNR supervision beyond ignoring them.
  *
  * Objects served (class 3 Register unless noted):
@@ -107,6 +111,12 @@ typedef struct {
     uint8_t  client_title[8];
     uint8_t  ctos[16], stoc[16];  /* HLS challenges */
     uint8_t  ctos_len, stoc_len;
+    /* SET-normal handler (5be): receives the xDLMS APDU, writes
+     * the SET-response APDU, returns its length or 0 to drop.
+     * NULL = SET unsupported (frame dropped). Set after init. */
+    uint16_t (*set_hook)(void *ctx, const uint8_t *apdu, uint16_t alen,
+                         uint8_t *resp, uint16_t cap);
+    void *set_hook_ctx;
     uint32_t ic_tx_i, ic_rx_i;     /* fallback counters */
     uint8_t  ic_rx_valid;          /* fallback rx counter set */
 } dlms_hdlc_t;

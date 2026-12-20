@@ -4,8 +4,11 @@
  * RTL fetch path: soc_full fetches pc 0x4000-0x4FFF from dmem.
  *
  * Flash layout (CS0): boot A 0x000000, boot B 0x020000, profile
- * log 0x040000, sec_store 0x0C0000-0x0C4000, overlay 0x0C4000
- * (one 4 KB sector; header 16 B + payload <= 1024 B).
+ * log 0x040000, sec_store 0x0C0000-0x0C4000, overlay sector
+ * 0x0C4000-0x0C5000 holding two 2 KB slots (5be): slot DLMS at
+ * 0x0C4000 (SET payload), slot BOOT at 0x0C4800 (TRNG reseed /
+ * LCD readout / pf_init payload). Each slot: header 16 B +
+ * payload <= 1024 B. Event/billing logs move above 0x0C5000.
  * Header (little-endian): magic "OVL1", len u32, crc32 u32
  * (IEEE, payload only), entry_off u32 (byte offset in payload).
  * Integrity only, like the boot loader: signature verification
@@ -25,7 +28,9 @@
 #include <stdbool.h>
 #include "profile_flash.h"   /* pf_ops_t flash read vtable */
 
-#define OVERLAY_FLASH_ADDR 0x0C4000u
+#define OVERLAY_SLOT_DLMS  0x0C4000u
+#define OVERLAY_SLOT_BOOT  0x0C4800u
+#define OVERLAY_FLASH_ADDR OVERLAY_SLOT_DLMS /* 5bd name */
 #define OVERLAY_BASE       0x4C00u
 #define OVERLAY_MAX        1024u
 #define OVERLAY_HDR        16u
@@ -37,12 +42,13 @@ typedef int (*overlay_entry_t)(void *ctx);
  * previous overlay contents are clobbered either way once the
  * payload read starts; callers must not be executing overlay
  * code while loading. */
-overlay_entry_t overlay_load(const pf_ops_t *ops);
+overlay_entry_t overlay_load(const pf_ops_t *ops, uint32_t slot_addr);
 
-/* Load then call with ctx; returns entry's return value, or
- * OVERLAY_ERR if load failed. */
-#define OVERLAY_ERR (-1000)
-int overlay_call(const pf_ops_t *ops, void *ctx);
+/* 5be: overlay_call() was removed to fund the loader in imem
+ * (11 B spare at 5bc); callers do entry = overlay_load(ops) and
+ * call it themselves, which also lets each caller pick its own
+ * failure response. Loader compacted 360 -> ~186 B (u32 header
+ * words, no get32 helpers). */
 
 uint32_t overlay_crc32(const uint8_t *p, uint32_t n);
 #endif

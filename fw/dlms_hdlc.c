@@ -957,16 +957,22 @@ static uint16_t handle(dlms_hdlc_t *h, const dlms_objects_t *o, uint8_t *tx)
         return handle_action(h, apdu, alen, tx, client, ctrl);
     if (apdu[0] == 0xC8u)                          /* glo-GET */
         return handle_glo_get(h, o, apdu, alen, tx, client, ctrl);
-    if (apdu[0] != 0xC0u) return 0;                /* SET etc: unsupported */
-    /* Plain GET: with association configured it needs an
+    if (apdu[0] != 0xC0u && apdu[0] != 0xC1u) return 0; /* unsupported */
+    /* Plain GET/SET: with association configured they need an
      * established non-ciphering association (ciphering
-     * associations must use glo-GET). assoc==NULL is the legacy
-     * public-client mode. */
+     * associations must use glo-GET/glo-SET). assoc==NULL is the
+     * legacy public-client mode. SET-normal (5be) runs in the
+     * overlay payload via set_hook; no hook = dropped. */
     if (h->assoc && (h->assoc_state != 2 || h->assoc_ciphering))
         return 0;
     {
-        uint16_t n = process_get(h, o, apdu, alen, tx + 19,
-                                 (uint16_t)(DLMS_MAX_FRAME - 19u));
+        uint16_t n = apdu[0] == 0xC0u
+            ? process_get(h, o, apdu, alen, tx + 19,
+                          (uint16_t)(DLMS_MAX_FRAME - 19u))
+            : h->set_hook ? h->set_hook(h->set_hook_ctx, apdu, alen,
+                                        tx + 19,
+                                        (uint16_t)(DLMS_MAX_FRAME - 19u))
+                          : 0;
         if (!n) return 0;
         return frame_apdu(h, tx, client, ctrl, n);
     }
@@ -983,6 +989,8 @@ void dlms_hdlc_init(dlms_hdlc_t *h)
     h->profile = 0;
     h->profile_flash = 0;
     h->assoc = 0;
+    h->set_hook = 0;
+    h->set_hook_ctx = 0;
     h->ic_tx_i = 0;
     h->ic_rx_i = 0;
     h->ic_rx_valid = 0;

@@ -112,6 +112,11 @@ static bool refresh_oldest(profile_flash_t *pf)
     return true;
 }
 
+/* 5be: in the imem firmware build (PF_INIT_IN_OVERLAY) pf_init
+ * is excluded and runs from the BOOT overlay slot instead
+ * (fw/overlay_boot.c includes this file without the define);
+ * host tests compile it normally. Single source, no copy. */
+#ifndef PF_INIT_IN_OVERLAY
 bool pf_init(profile_flash_t *pf, const pf_ops_t *ops,
              uint32_t base, uint16_t nsectors)
 {
@@ -146,6 +151,7 @@ bool pf_init(profile_flash_t *pf, const pf_ops_t *ops,
     pf->ready = true;
     return true;
 }
+#endif /* PF_INIT_IN_OVERLAY */
 
 bool pf_append(profile_flash_t *pf, const dlms_profile_entry_t *e)
 {

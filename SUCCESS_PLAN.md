@@ -1061,3 +1061,23 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
       Next: DLMS SET as first overlay payload, block transfer,
       DRT convergence, post-route STA/DRC/LVS, EM/IR+DFM.
       fw/OVERLAY_RESULTS.md.
+- [x] 5be DLMS SET as first overlay payload (2026-12-20):
+      SET-normal (C1 01) via dlms_hdlc set_hook with plain-GET
+      association gating; handler in DLMS overlay slot
+      @0x0C4000 (984 B, with TRNG reseed + LCD readout kinds):
+      clock class8 attr2 validated date-time -> RTC,
+      capture_period class7 attr4 (whole minutes dividing a
+      day); errors 3/4/9/12/250; overlay absent -> temporary-
+      failure. Funding: pf_init moved to BOOT overlay slot
+      @0x0C4800 (990 B, single source via profile_flash.c
+      include + PF_INIT_IN_OVERLAY), loader compacted
+      360->186 B. Firmware 16,373 -> 16,351 B clang (33 spare;
+      gcc still overflows, decision open). overlay_dlms_test
+      PASS 27 checks + all host regressions PASS; tb_soc_fw
+      not rerun (iverilog broken on VM, RTL unchanged, sim
+      boot never enters overlay). R-EN ~0.40% / R-SNDR FAIL
+      dual reporting unchanged, PPA unchanged. DRT relaunched
+      detached run_5be_drt.log iter0 50% 1,933 viol at report.
+      Next: block transfer, event log, DRT convergence,
+      post-route STA/DRC/LVS, EM/IR+DFM, phase-cal persistence
+      + clang/gcc decisions. fw/SET_RESULTS.md.
