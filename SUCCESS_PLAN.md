@@ -991,3 +991,23 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
        PSM still flags abstract-internal shapes pre-placement
        (5,364/7,204, below 10k cap) -- not a PSM pass. Full PnR
        rerun detached run_5az_full.log for DRT. PPA unchanged.
+5ba. [x] Option A energy-accuracy study part 1 (2026-12-20, user
+       decision: SNDR>=85dB NOT relaxed, Option C fallback kept):
+       adc/OPTION_A_ENERGY_STUDY.md + run_option_a_energy.c/log.
+       Behavioural chain (modulator+CIC+droop+HPF, offset MC
+       sigma1.23mV M=48/pt, Imax=6Ib->320mV so Ib=53mV, one-point
+       gain cal removes -0.264% flat gain): P err max <=0.013%
+       over 0.05Ib..Imax, PF 0.1..1 lag/lead, 0.8-1.15Un,
+       47.5-52.5Hz, harmonic profile; 0.004Ib starting p95 0.065%
+       per 1s window; creep residual 0.013W, ~700x below starting
+       power. R-SNDR still FAIL (4.9% spec, dual reporting).
+       Dominant R-EN budget items are NOT the ADC: bandgap TC
+       +-29ppm/K -> up to +-0.20% energy drift -10..60C (shared
+       ref), sensor phase (0.030%/0.01deg at PF0.5) needs phase
+       cal decision. Proposed R-EN budget <=0.5% (0.05Ib..Imax,
+       PF>=0.5) pending exact IS 16444/IEC 62053-21 table check.
+       PPA unchanged die 3.3x3.3, logic ~1.03, SRAM 3.109,
+       keepout 0.33, AFE 4.77mW tt. DRT 5az rerun in detailed
+       routing iter0 (40%, 1,933 violations) at report.
+       Next: study part 2 (standard limits table, sensor budget,
+       temp corners, Q/Vrms/Irms), then DRT convergence etc.

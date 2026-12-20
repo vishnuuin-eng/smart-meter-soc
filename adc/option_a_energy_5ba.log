@@ -1,0 +1,35 @@
+flat gain at nominal 0.99736 -> cal factor 1.00265 (uncal err -0.264%)
+-- reference: 5av scaling both ch 201mV, PF0.8 --
+ref 201mV/201mV PF0.8              M= 48 Perr% mean +0.0001 sd 0.0001 p95abs 0.0002 max 0.0002
+-- current range, 230V PF1 (Ib amp 53mV, Imax 320mV) --
+I=0.002 Ib PF1                     M= 48 Perr% mean +0.0044 sd 0.1010 p95abs 0.1667 max 0.2320
+I=0.004 Ib PF1                     M= 48 Perr% mean -0.0020 sd 0.0443 p95abs 0.0651 max 0.1331
+I=0.01 Ib PF1                      M= 48 Perr% mean -0.0011 sd 0.0210 p95abs 0.0368 max 0.0490
+I=0.05 Ib PF1                      M= 48 Perr% mean -0.0001 sd 0.0040 p95abs 0.0071 max 0.0101
+I=0.1 Ib PF1                       M= 48 Perr% mean -0.0003 sd 0.0022 p95abs 0.0039 max 0.0048
+I=0.5 Ib PF1                       M= 48 Perr% mean +0.0001 sd 0.0003 p95abs 0.0006 max 0.0008
+I=1 Ib PF1                         M= 48 Perr% mean +0.0000 sd 0.0002 p95abs 0.0004 max 0.0004
+I=2 Ib PF1                         M= 48 Perr% mean +0.0000 sd 0.0001 p95abs 0.0002 max 0.0002
+I=6 Ib PF1                         M= 48 Perr% mean +0.0000 sd 0.0001 p95abs 0.0001 max 0.0002
+-- power factor at Ib and 0.1Ib --
+Ib PF0.8 lag                       M= 48 Perr% mean +0.0001 sd 0.0003 p95abs 0.0005 max 0.0007
+Ib PF0.5 lag                       M= 48 Perr% mean +0.0002 sd 0.0004 p95abs 0.0007 max 0.0010
+Ib PF0.5 lead                      M= 48 Perr% mean -0.0001 sd 0.0004 p95abs 0.0007 max 0.0009
+Ib PF0.1 lag                       M= 48 Perr% mean +0.0005 sd 0.0024 p95abs 0.0041 max 0.0057
+0.1Ib PF0.5 lag                    M= 48 Perr% mean +0.0004 sd 0.0041 p95abs 0.0072 max 0.0120
+0.05Ib PF0.8 lag                   M= 48 Perr% mean +0.0007 sd 0.0046 p95abs 0.0074 max 0.0132
+-- voltage range at Ib PF1 --
+0.8Un Ib PF1                       M= 48 Perr% mean +0.0000 sd 0.0002 p95abs 0.0004 max 0.0006
+1.15Un Ib PF1                      M= 48 Perr% mean +0.0000 sd 0.0002 p95abs 0.0004 max 0.0006
+0.8Un 0.05Ib PF1                   M= 48 Perr% mean +0.0004 sd 0.0041 p95abs 0.0065 max 0.0102
+-- frequency at Ib --
+47.5Hz Ib PF1                      M= 48 Perr% mean +0.0023 sd 0.0002 p95abs 0.0025 max 0.0027
+52.5Hz Ib PF1                      M= 48 Perr% mean +0.0023 sd 0.0002 p95abs 0.0026 max 0.0026
+47.5Hz Ib PF0.5                    M= 48 Perr% mean +0.0057 sd 0.0004 p95abs 0.0063 max 0.0064
+-- harmonics (proposed profile) --
+harm Ib PF1                        M= 48 Perr% mean -0.0006 sd 0.0002 p95abs 0.0010 max 0.0011
+harm Ib PF0.8                      M= 48 Perr% mean +0.0003 sd 0.0003 p95abs 0.0007 max 0.0009
+harm 0.1Ib PF1                     M= 48 Perr% mean -0.0006 sd 0.0016 p95abs 0.0030 max 0.0040
+-- no-load creep: V nominal, I=0 --
+creep I=0                          M= 48 Pres(norm) mean +1.079e-08 sd 6.542e-08 maxabs 1.873e-07
+creep ref: P at 0.004Ib = 1.340e-04 norm; 0.001Ib = 3.350e-05

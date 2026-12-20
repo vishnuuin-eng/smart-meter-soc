@@ -12,17 +12,22 @@
 | Static offset fixes (AZ/trim/pair) for SNDR | FAIL (rejected) | 5ax M=512 |
 | Chopping for SNDR | UNKNOWN | behavioural PASS to baseline (~55% spec); transistor ripple/injection unverified |
 | Energy accuracy with HPF | PASS | P err sd 0.0003% 5av/5aw |
+| R-EN across operating conditions (Option A pt1) | PASS (behavioural) | 5ba: P err max <=0.013% 0.05Ib..Imax, PF/voltage/freq/harmonics, offset MC; creep 700x below starting |
+| R-EN standard limits mapping | UNKNOWN | exact IS 16444/IEC 62053-21 class-1 table not yet confirmed (5ba) |
+| Temp/sensor drift budget | UNKNOWN | bandgap TC up to +-0.20% energy est.; sensor phase/gain unbudgeted (5ba) |
 | DC accuracy (offset 1:1, HPF removes) | PASS | 5ax audit D |
 | Silicon mismatch qualification | UNKNOWN | PDK Pelgrom unvalidated by us |
 | Analog layout first block DRC/extraction | PASS | 5ax cap array, DRC 0 |
 | Analog LVS/PEX/post-layout sim | BLOCKED | no ports/routing yet |
 | Full-chip analog layout | BLOCKED | awaiting ADC electrical baseline approval |
 | SRAM macro PDN (edge-tab vias) | PASS | 5ay: 146 VDD + 144 VSS vias/macro, iterms on net |
-| Core grid to DVDD/DVSS pad tie | FAIL | 5ay: grid island; ring trimmed to 94.6um stub, power_pads next |
-| DRT convergence | UNKNOWN | old netlist obsolete (no droop/PDN tie); rerun after pad tie |
-Decision needed from Vishnuu: (A) re-spec SNDR to energy-accuracy
-criteria (HPF mandatory) -- recommended; or (B) approve chopping +
-loop redesign to chase guaranteed SNDR>=85dB/500Hz. SMIC180/AEIC
+| Core grid to DVDD/DVSS pad tie | PASS | 5az: ring inside core, 48 finger straps, checker PASS |
+| DRT convergence | UNKNOWN | 5az full rerun in detailed routing iter0 (40%, 1,933 viol) at 5ba report |
+Decision 2026-12-20: Option A conditional -- energy-accuracy
+study first (5ba part 1 done), SNDR>=85dB NOT relaxed yet,
+Option C (chopping + loop redesign) fallback. Spec-change
+request only after study completes (standard limits, sensor/
+temp budget, Q/Vrms/Irms). SMIC180/AEIC
 Sprint 13 untouched; no AEIC qualification claimed from GF180 results.
 PPA: die 3.3x3.3mm, logic ~1.03mm2, SRAM 3.109mm2, AFE keepout
 0.33mm2, AFE 4.77mW tt -- unchanged this step.
