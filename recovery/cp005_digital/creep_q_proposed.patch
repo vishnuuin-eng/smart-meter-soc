@@ -1,0 +1,13 @@
+--- fw/dlms_model.c	2026-12-20 11:50:49.953661626 +0000
++++ recovery/cp005_digital/dlms_model_creepq_patched.c	2026-12-20 12:28:45.876866130 +0000
+@@ -231,7 +231,9 @@
+         if (d) q_norm += ((q_norm >> 8) * d) >> 6;
+     }
+     phase_correct(o, &p_cal_sum, &q_norm, period_samples);
+-    if (creep) p_cal_sum = 0;  /* rotation must not revive creep P */
++    if (creep) { p_cal_sum = 0; q_norm = 0; }
++    /* CP005 D-28 proposed: creep suppresses reactive energy too,
++     * symmetric with P. Rotation must not revive either. */
+ 
+     /* Energy accumulation (sign split import/export). Window = 2 s.
+      * Registers saturate at INT64_MAX, never signed-wrap (whole

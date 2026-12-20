@@ -1,0 +1,12 @@
+== current fw/dlms_model.c
+creep x100: active_import=0 p_acc=0 reactive_import=0 q_acc_imp=736733924553600
+ok: creep suppresses active energy
+ok: CURRENT reactive energy accumulates under creep (D-28 reproduced)
+ok: non-creep P and Q both accumulate (control)
+CREEP_Q TEST PASS
+== patched copy
+creep x100: active_import=0 p_acc=0 reactive_import=0 q_acc_imp=0
+ok: creep suppresses active energy
+ok: PATCHED creep also suppresses reactive energy
+ok: non-creep P and Q both accumulate (control)
+CREEP_Q TEST PASS

@@ -1,0 +1,52 @@
+* NGSPICE file created from cap_cc_int1_v3.ext - technology: gf180mcuD
+
+.subckt cap_prim TOP BOT m4_120_120# VSUBS
+X0 m4_120_120# BOT cap_mim_2f0_m4m5_noshield c_width=31.6u c_length=31.6u
+C0 m4_120_120# BOT 3.67592f
+C1 BOT VSUBS 5.72881f
+C2 m4_120_120# VSUBS 10.2271f
+.ends
+
+.subckt cap_cc_int1_v3 cf_bot cs_bot cd_bot dummy_vcm cf_top cs_top cd_top
+Xcap_prim_10 cap_prim_10/TOP cf_bot cf_top VSUBS cap_prim
+Xcap_prim_11 cap_prim_11/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_12 cap_prim_12/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_13 cap_prim_13/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_14 cap_prim_14/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_15 cap_prim_15/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_0 cap_prim_0/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_1 cap_prim_1/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_2 cap_prim_2/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_3 cap_prim_3/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_4 cap_prim_4/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_5 cap_prim_5/TOP cf_bot cf_top VSUBS cap_prim
+Xcap_prim_6 cap_prim_6/TOP cs_bot cs_top VSUBS cap_prim
+Xcap_prim_7 cap_prim_7/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_8 cap_prim_8/TOP dummy_vcm dummy_vcm VSUBS cap_prim
+Xcap_prim_9 cap_prim_9/TOP cd_bot cd_top VSUBS cap_prim
+C0 cf_top cf_bot 7.86128f
+C1 cf_top dummy_vcm 6.60419f
+C2 cf_top cs_top 2.54547f
+C3 cf_top cs_bot 0.52283f
+C4 cf_top cd_top 2.54547f
+C5 cf_top cd_bot 0.43336f
+C6 cf_bot dummy_vcm 7.46532f
+C7 cf_bot cs_top 0.00887f
+C8 cf_bot cs_bot 2.7727f
+C9 cf_bot cd_top 0.52283f
+C10 cf_bot cd_bot 3.21341f
+C11 dummy_vcm cs_top 4.53718f
+C12 dummy_vcm cs_bot 4.58117f
+C13 dummy_vcm cd_top 4.4711f
+C14 dummy_vcm cd_bot 4.6363f
+C15 cs_top cs_bot 2.54303f
+C16 cd_top cd_bot 4.43625f
+C17 cd_bot VSUBS 5.71908f
+C18 cd_top VSUBS 4.93966f
+C19 cs_bot VSUBS 2.67964f
+C20 cs_top VSUBS 2.28157f
+C21 dummy_vcm VSUBS 51.6222f
+C22 cf_bot VSUBS 3.63993f
+C23 cf_top VSUBS 2.79954f
+.ends
+

@@ -1,0 +1,48 @@
+Netgen 1.5.336 compiled on Thu Dec 17 05:15:39 UTC 2026
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Reading netlist file cap_cc_int1_v3_lvs.spice for cap_cc_int1_v3_lvs.spice cap_cc_int1_v3
+Call to undefined subcircuit cap_mim_2f0_m4m5_noshield
+Creating placeholder cell definition.
+Reading netlist file cap_cc_int1_v3_golden.spice for cap_cc_int1_v3_golden.spice cap_cc_int1_v3
+Call to undefined subcircuit cap_mim_2f0_m4m5_noshield
+Creating placeholder cell definition.
+
+Reading setup file /home/hatch/workspace/pdk/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+No property par found for device cap_mim_2f0_m4m5_noshield
+No property par found for device cap_mim_2f0_m4m5_noshield
+Comparison output logged to file cap_cc_int1_v3.lvs.log
+Logging to file "cap_cc_int1_v3.lvs.log" enabled
+Circuit cap_mim_2f0_m4m5_noshield contains no devices.
+
+Contents of circuit 1:  Circuit: 'cap_cc_int1_v3'
+Circuit cap_cc_int1_v3 contains 16 device instances.
+  Class: cap_mim_2f0_m4m5_noshield instances:  16
+Circuit contains 23 nets.
+Contents of circuit 2:  Circuit: 'cap_cc_int1_v3'
+Circuit cap_cc_int1_v3 contains 16 device instances.
+  Class: cap_mim_2f0_m4m5_noshield instances:  16
+Circuit contains 7 nets.
+
+Circuit was modified by parallel/series device merging.
+New circuit summary:
+
+Contents of circuit 1:  Circuit: 'cap_cc_int1_v3'
+Circuit cap_cc_int1_v3 contains 4 device instances.
+  Class: cap_mim_2f0_m4m5_noshield instances:   4
+Circuit contains 23 nets.
+Contents of circuit 2:  Circuit: 'cap_cc_int1_v3'
+Circuit cap_cc_int1_v3 contains 4 device instances.
+  Class: cap_mim_2f0_m4m5_noshield instances:   4
+Circuit contains 7 nets.
+
+Circuit 1 contains 4 devices, Circuit 2 contains 4 devices.
+Circuit 1 contains 7 nets,    Circuit 2 contains 7 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "cap_cc_int1_v3.lvs.log" disabled
+LVS Done.

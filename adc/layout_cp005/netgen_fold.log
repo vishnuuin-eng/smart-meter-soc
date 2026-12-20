@@ -1,0 +1,44 @@
+Netgen 1.5.336 compiled on Thu Dec 17 05:15:39 UTC 2026
+Warning: netgen command 'global' use fully-qualified name '::netgen::global'
+Warning: netgen command 'format' use fully-qualified name '::netgen::format'
+Reading netlist file res_fold_r2_lvs.spice for res_fold_r2_lvs.spice res_fold_r2
+Call to undefined subcircuit ppolyf_u
+Creating placeholder cell definition.
+Reading netlist file res_fold_r2_golden.spice for res_fold_r2_golden.spice res_fold_r2
+Call to undefined subcircuit ppolyf_u
+Creating placeholder cell definition.
+
+Reading setup file /home/hatch/workspace/pdk/gf180mcuD/libs.tech/netgen/gf180mcuD_setup.tcl
+
+Model ppolyf_u pin 1 == 2
+No property par found for device ppolyf_u
+No property pm found for device ppolyf_u
+No property par found for device ppolyf_u
+No property r found for device ppolyf_u
+Model ppolyf_u pin 1 == 2
+No property par found for device ppolyf_u
+No property pm found for device ppolyf_u
+No property par found for device ppolyf_u
+No property r found for device ppolyf_u
+Comparison output logged to file res_fold_r2.lvs.log
+Logging to file "res_fold_r2.lvs.log" enabled
+Circuit ppolyf_u contains no devices.
+
+Contents of circuit 1:  Circuit: 'res_fold_r2'
+Circuit res_fold_r2 contains 1 device instances.
+  Class: ppolyf_u              instances:   1
+Circuit contains 3 nets.
+Contents of circuit 2:  Circuit: 'res_fold_r2'
+Circuit res_fold_r2 contains 1 device instances.
+  Class: ppolyf_u              instances:   1
+Circuit contains 3 nets.
+
+Circuit 1 contains 1 devices, Circuit 2 contains 1 devices.
+Circuit 1 contains 3 nets,    Circuit 2 contains 3 nets.
+
+
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "res_fold_r2.lvs.log" disabled
+LVS Done.

@@ -39,3 +39,9 @@ D-15 REOPENED (FW-01 false cal validity) then CLOSED record-v2/provision-only ac
 | D-27 | Major | sampling switches + level shifters NOT_STARTED | all sims ideal ron=20ohm | cp004_analog_pd matrix | design+PVT+layout | block qual | Blocks AFE integration |
 | D-28 | Minor | creep-Q accumulation open | cp004_fw metrology | cp004_fw | qualify vs threshold (unconfirmed) | documented bound | Nonblocking |
 | D-29 | Major | overlay provisioning rewrite 13 images base 0x4B80; Ed25519 3-6KB > reserve margin | CP004 fw/security | cp004_fw, cp004_analog_pd | provisioning + relocation/imem decision | authenticated overlay fit | Blocks production security |
+
+## CP005 update 2026-12-20
+D-22/D-23 CLOSED (tb_hpf PASS, chip_top synth/STA post-HPF-fix 37,030 cells 1.037mm2). D-05 NARROWED: workspace Magic 8.3.715 qualified via qualify_env.sh restart gate; KLayout DRC BLOCKED (0.28.16 deck crash, apt restore approval-gated). D-26 SPLIT: white-noise equivalence CLOSED PASS (77.9uV/sample in-band, category error in CP004 proxy); flicker FAIL -> D-30. D-28 characterized fw-policy, patch proposed not applied.
+| D-30 | Critical | OTA flicker ND13.36uVrms -> predicted SNDR 80.15dB 0/32 @201mV | corner 62.8kHz tt PDK model | cp005_adc measured spectrum | owner disposition re-spec/mitigation/model-validation | SNDR>=85 incl flicker | Blocks ADC qual |
+| D-31 | Major | supply-noise sensitivity unquantified | DAC divider on VDD ~1.0x input-referred, no spectrum | cp005_adc | supply spectrum + PSRR sim | in-band bound | Blocks ADC margin |
+| D-32 | Major | RTL freeze unconfirmed, routing not launched | owner gate CP004 H.4 | cp005_digital candidate 7ed375ae | owner freeze (ROM/eFuse scope first) | A0-A4 campaign | Blocks D-02/D-25 |

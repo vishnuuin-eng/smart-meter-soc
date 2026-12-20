@@ -1,0 +1,52 @@
+iverilog Icarus Verilog version 12.0 (stable) ()
+  +DC1000 residual v_r=0 yv=0
+ok: positive DC decays to exactly 0
+  -DC1000 residual v_r=0 yv=0
+ok: negative DC decays to exactly 0
+  +DC15 residual v_r=0 yv=0
+ok: small positive DC decays to 0
+  step -FS->+FS v_r=131071 yv=33554431
+ok: step -FS to +FS: output positive (no wrap)
+  step +FS->-FS v_r=-131072 yv=-33554432
+ok: step +FS to -FS: output negative (no wrap)
+  step 0->+FS v_r=131071 yv=33554176
+ok: step 0 to +FS near full scale
+TB_HPF_CP004 PASS
+recovery/cp004_fw/tb_hpf_cp004.v:62: $finish called at 14400275000 (1ps)
+hpf_exit=0
+rtl/soc_full.v:241: error: Unknown module type: lcd
+rtl/soc_full.v:253: error: Unknown module type: relay
+rtl/soc_full.v:266: error: Unknown module type: aes128
+rtl/soc_full.v:278: error: Unknown module type: ro_entropy
+rtl/soc_full.v:279: error: Unknown module type: trng
+6 error(s) during elaboration.
+*** These modules were missing:
+        aes128 referenced 1 times.
+        lcd referenced 1 times.
+        relay referenced 1 times.
+        ro_entropy referenced 1 times.
+        trng referenced 1 times.
+***
+socfw_exit=6
+  mailbox magic=c0ffee01 seq=1 after 223653 cycles, samples fed=31979
+  mb: aimp=0/0 rimp=0/0 aexp=0/0 pcal=2097086493/5365 qcnt=12800 tamper=0 pacc=1287946240/1719314
+ok: firmware booted: mailbox magic written
+ok: exactly one accepted window (window 1 dropped)
+  P_CAL=23044596629533  Q_COUNT=12800
+ok: P_CAL positive (PF0.8 lag import, gain 1.0)
+ok: Q_COUNT == WINDOW (steady-state window)
+  p_acc=7384398689501184 unrotated=7367339538861312
+ok: p_acc = (P_CAL>>8)*81843 with 5bc phase rotation (+0.23%)
+ok: active_import == p_acc>>56
+ok: active_export == 0 (import-only window)
+ok: tamper_count == 0
+  vrms=230020 mV irms=10000 mA freq=5000 cHz
+ok: Vrms object ~230000 mV
+ok: Irms object ~10000 mA
+ok: freq object == 5000 cHz
+  sleeping after 380 extra cycles
+ok: CPU running, no fault/halt
+ok: CPU back in WFI sleep after ISR (clock-gateable)
+SOC_FW TEST PASS
+tb/tb_soc_fw.v:126: $finish called at 2242365000 (1ps)
+socfw_exit=0

@@ -1,0 +1,49 @@
+== dlms_host
+   ok: block CP002: no overlay -> temporary-failure (list)
+   dlms_host_test PASS
+   ok-checks: 59
+== dlms_assoc
+   ok: plain GET in no-auth association
+   dlms_assoc_test PASS
+   ok-checks: 29
+== dlms_crypto
+   ok: RFC3394 bad length rejected
+   dlms_crypto_test PASS
+   ok-checks: 28
+== meter_cal
+   ok: phase cal clamped to 2 deg
+   ALL PASS
+   ok-checks: 15
+== overlay_dlms
+   ok SET dropped with no hook installed
+   overlay_dlms_test PASS
+   ok-checks: 27
+== overlay
+   ok transport error rejected
+   overlay_test PASS
+   ok-checks: 10
+== pf_test
+   ok: iter chronological, energies match seq, ends at newest
+   ALL PASS
+   ok-checks: 21
+== sec_test
+   ok: corrupt newest provisioning fails closed
+   SEC_STORE TEST PASS
+   ok-checks: 32
+== cp003_energy
+   ok: creep window adds no active energy
+   CP003 ENERGY ALL PASS
+   ok-checks: 15
+== meter_state
+   ok: gain1.0 P==Q exact
+   METER STATE ALL PASS
+   ok-checks: 28
+== cp004_state
+   ok: 130 saves, 3 sector transitions, cal preserved
+   CP004 STATE ALL PASS (37 checks)
+   ok-checks: 37
+== cp004_metrology
+   ok: int64 register past uint32 presentation wrap
+   CP004 METROLOGY ALL PASS (19 checks)
+   ok-checks: 19
+host regressions: ALL PASS

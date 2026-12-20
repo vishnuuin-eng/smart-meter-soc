@@ -1,0 +1,25 @@
+* NGSPICE file created from cap_cc_int1_v3.ext - technology: gf180mcuD
+
+.subckt cap_prim TOP BOT m4_120_120#
+X0 m4_120_120# BOT cap_mim_2f0_m4m5_noshield c_width=31.6u c_length=31.6u
+.ends
+
+.subckt cap_cc_int1_v3 cf_bot cs_bot cd_bot dummy_vcm cf_top cs_top cd_top
+Xcap_prim_10 cap_prim_10/TOP cf_bot cf_top cap_prim
+Xcap_prim_11 cap_prim_11/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_12 cap_prim_12/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_13 cap_prim_13/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_14 cap_prim_14/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_15 cap_prim_15/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_0 cap_prim_0/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_1 cap_prim_1/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_2 cap_prim_2/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_3 cap_prim_3/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_4 cap_prim_4/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_5 cap_prim_5/TOP cf_bot cf_top cap_prim
+Xcap_prim_6 cap_prim_6/TOP cs_bot cs_top cap_prim
+Xcap_prim_7 cap_prim_7/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_8 cap_prim_8/TOP dummy_vcm dummy_vcm cap_prim
+Xcap_prim_9 cap_prim_9/TOP cd_bot cd_top cap_prim
+.ends
+

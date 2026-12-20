@@ -1,0 +1,26 @@
+PASS pdk-gf180mcuD rev=354ca965b3ea7bc881dc849e27f00d1e1d7a2376 symlink+SOURCES verified (workspace ciel, restart-persistent)
+INFO magic resolved=/home/hatch/workspace/tools/magic/bin/magic version=8.3.715 system=8.3.105 (system NOT qualified)
+PASS magic-runtime tclmagic.so ldd clean (libGLU present; note libGLU itself is apt-layer, re-check after every VM restart)
+PASS magic-functional DRC+extract primitive executed (Total DRC errors found: 0)
+PASS netgen-lvs-functional (/home/hatch/workspace/tools/pnr-venv/bin/netgen)
+INFO klayout-binary resolved=/usr/bin/klayout version=KLayout 0.28.16 (apt layer, not restart-persistent)
+PASS klayout-db-module pip klayout 0.30.14 db+rdb import (workspace venv; geometry generation/checks ONLY, not foundry DRC)
+BLOCKED klayout-drc-deck binary 'KLayout 0.28.16' <0.30 crashes on gf180mcu deck (DeepShapeStore). Exact restore (approval-gated, installs KLayout 0.30.9 .deb + apt layer): bash recovery/cp002/eda/scripts/restore_apt_layer.sh --i-approve-apt --full
+INFO running recovery/env_check.sh (full) for the record:
+  env_check: PASS sys-python             SYS_PY_OK 3.12.3 1.26.4 1.11.4
+  env_check: PASS venv-python            VENV_PY_OK librelane 3.0.17 klayout-db ok
+  env_check: PASS ngspice                NGSPICE_OK
+  env_check: PASS openroad               OR_TCL_OK
+  env_check: PASS yosys                  YOSYS_OK
+  env_check: PASS netgen-lvs             NETGEN_OK
+  env_check: PASS iverilog               IVERILOG_OK 42
+  env_check: PASS cc                     CC_OK
+  env_check: PASS pdk-gf180mcuD          PDK_OK gf180mcuD rev=354ca965b3ea7bc881dc849e27f00d1e1d7a2376 symlink+SOURCES+tech+config verified
+  env_check: PASS magic                  MAGIC_FUNC_OK
+  env_check: FAIL klayout-drc            (exit/marker; log tail: KLayout 0.28.16)
+  env_check: OPT  verilator present: /usr/bin/verilator
+  env_check: OPT  ruby present: /usr/bin/ruby
+  env_check: OPT  xschem ABSENT (optional, not in gate)
+  env_check: ENV CHECK FULL FAIL -- restore apt layer: recovery/cp002/eda/scripts/restore_apt_layer.sh (approval-gated)
+INFO env_check exit=1 (FULL FAIL expected while klayout-drc BLOCKED; magic/core PASS lines above are the qualified subset)
+ENV_QUAL CP005: CONDITIONAL_PASS magic+netgen+PDK+klayout-db qualified for DRC/LVS/PEX via Magic; KLayout foundry DRC BLOCKED (apt approval)
