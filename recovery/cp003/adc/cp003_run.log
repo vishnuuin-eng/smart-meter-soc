@@ -1,0 +1,104 @@
+== CP003-01 multibit corrected model (M=32, sigma1.23mV, 201mV) ==
+15lvl ideal 225Hz        fb med88.604 pass29/32 | dig med88.604 pass29/32 | Alita 88.604/88.604 match=True dacErr rms0.0LSB max0.0LSB errSeqRmsMed0.0mV procDig med91.000 pass32/32
+15lvl dac0.5% 225Hz      fb med88.957 pass31/32 | dig med67.202 pass1/32 | Alita 88.957/67.202 match=True dacErr rms0.0086LSB max0.0263LSB errSeqRmsMed0.3624mV procDig med67.252 pass1/32
+15lvl dac2% 225Hz        fb med89.836 pass29/32 | dig med55.277 pass0/32 | Alita 89.836/55.277 match=True dacErr rms0.0342LSB max0.1053LSB errSeqRmsMed1.4377mV procDig med55.327 pass0/32
+15lvl dac0.5% 50Hz       fb med87.784 pass27/32 | dig med60.563 pass0/32 | Alita 87.784/60.563 match=True dacErr rms0.0086LSB max0.0263LSB errSeqRmsMed0.3624mV procDig med60.576 pass0/32
+7lvl ideal 225Hz         fb med84.141 pass14/32 | dig med84.141 pass14/32 | procDig med90.992 pass32/32
+7lvl dac0.5% 225Hz       fb med83.970 pass14/32 | dig med63.854 pass0/32 | procDig med63.764 pass0/32
+7lvl dac2% 225Hz         fb med82.458 pass11/32 | dig med51.930 pass0/32 | procDig med51.887 pass0/32
+
+== CP003-02 1-bit main configs (sigma1.23mV) ==
+50Hz N65536 M64 201mV      raw med69.429 pass4/64 | CIC med91.162 pass64 | droop med91.007 min89.29 pass64/64 | Alita 69.43/91.01 match=True sat0
+225Hz N65536 M64 201mV     raw med68.473 pass3/64 | CIC med91.152 pass64 | droop med91.102 min89.16 pass64/64 | Alita 68.47/91.1 match=True sat0
+475Hz N65536 M32 201mV     raw med69.017 pass2/32 | CIC med90.865 pass32 | droop med90.949 min89.15 pass32/32 | Alita 69.02/90.95 match=True sat0
+225Hz N262144 M32 201mV    raw med75.360 pass4/32 | CIC med90.736 pass32 | droop med90.633 min89.27 pass32/32 | Alita 75.36/90.63 match=True sat0
+225Hz N65536 M32 20mV      raw med49.672 pass0/32 | CIC med70.966 pass0 | droop med70.853 min69.17 pass0/32 | Alita 49.67/70.85 match=True sat0
+
+== Estimator comparison (225Hz M64 bits, same bitstreams) ==
+ raw_hist_2ndhalf_rect                  {'M': 64, 'med': 68.473, 'min': 59.219, 'p5': 60.009, 'p95': 83.085, 'pass85': 3, 'pass85_pct': 4.7}
+ raw_full_rect                          {'M': 64, 'med': 67.786, 'min': 59.902, 'p5': 61.575, 'p95': 83.32, 'pass85': 3, 'pass85_pct': 4.7}
+ cic_2ndhalf                            {'M': 64, 'med': 91.152, 'min': 89.337, 'p5': 90.01, 'p95': 92.79, 'pass85': 64, 'pass85_pct': 100.0}
+ droop_2ndhalf                          {'M': 64, 'med': 91.102, 'min': 89.158, 'p5': 89.8, 'p95': 92.67, 'pass85': 64, 'pass85_pct': 100.0}
+ raw_2ndhalf_hann_hw2                   {'M': 64, 'med': 86.093, 'min': 77.805, 'p5': 78.662, 'p95': 91.63, 'pass85': 38, 'pass85_pct': 59.4}
+ raw_2ndhalf_blackman_hw3               {'M': 64, 'med': 84.86, 'min': 76.256, 'p5': 77.182, 'p95': 91.777, 'pass85': 30, 'pass85_pct': 46.9}
+ segment_zeropad_sinc3                  {'M': 64, 'med': 72.465, 'min': 65.09, 'p5': 65.796, 'p95': 83.5, 'pass85': 1, 'pass85_pct': 1.6}
+ segment_circular_fir                   {'M': 64, 'med': 68.828, 'min': 59.571, 'p5': 60.365, 'p95': 83.527, 'pass85': 3, 'pass85_pct': 4.7}
+ continuous_linear_fir                  {'M': 64, 'med': 91.362, 'min': 89.678, 'p5': 90.083, 'p95': 93.029, 'pass85': 64, 'pass85_pct': 100.0}
+ truncated_then_cic_droop_N262k         {'M': 32, 'med': 90.671, 'min': 89.161, 'p5': 89.888, 'p95': 91.874, 'pass85': 32, 'pass85_pct': 100.0}
+ continuous_cic_droop_N262k             {'M': 32, 'med': 90.633, 'min': 89.269, 'p5': 90.094, 'p95': 91.264, 'pass85': 32, 'pass85_pct': 100.0}
+ raw_inband_floor_dbc_per_bin_med       -81.26
+ droop_inband_floor_dbc_per_bin_med     -103.89
+ raw_segment_endpoint_jump_med          0.0
+ droop_segment_endpoint_jump_counts_med 14329.5
+ raw_oob_floor_dbc_per_bin_med_bins1025_4096 -42.25
+ raw_total_to_inband_noise_power_db_med 77.47
+
+== Synthetic 2nd-order-shaped noise (leakage mechanism) ==
+{
+ "true_inband_sndr_db": 129.81,
+ "raw_2ndhalf_rect": {
+  "M": 32,
+  "med": 67.02,
+  "min": 57.386,
+  "p5": 58.922,
+  "p95": 84.315,
+  "pass85": 1,
+  "pass85_pct": 3.1
+ },
+ "raw_full_rect": {
+  "M": 32,
+  "med": 70.355,
+  "min": 59.65,
+  "p5": 61.271,
+  "p95": 87.752,
+  "pass85": 4,
+  "pass85_pct": 12.5
+ },
+ "continuous_cic_2ndhalf": {
+  "M": 32,
+  "med": 126.39,
+  "min": 122.015,
+  "p5": 122.463,
+  "p95": 131.237,
+  "pass85": 32,
+  "pass85_pct": 100.0
+ },
+ "continuous_cic_droop_2ndhalf": {
+  "M": 32,
+  "med": 123.732,
+  "min": 115.194,
+  "p5": 117.884,
+  "p95": 129.392,
+  "pass85": 32,
+  "pass85_pct": 100.0
+ }
+}
+
+== Sweeps (raw historical vs CIC vs droop) ==
+freq 50Hz M32(subset)                  raw  68.71(2) cic  91.04(32) droop  90.91(32/32)
+freq 225Hz M32(subset)                 raw  69.06(2) cic  91.12(32) droop  90.90(32/32)
+freq 475Hz M32                         raw  69.02(2) cic  90.86(32) droop  90.95(32/32)
+freq 125Hz M32                         raw  69.04(2) cic  90.98(32) droop  90.92(32/32) min89.36 DCmed-0.1384mV
+amp 100mV M32                          raw  63.29(0) cic  84.89(15) droop  84.85(13/32) min83.07 DCmed-0.1384mV
+amp 320mV M32                          raw  74.24(5) cic  94.98(32) droop  94.88(32/32) min93.14 DCmed-0.1384mV
+amp 360mV M32                          raw  74.97(4) cic  96.08(32) droop  95.89(32/32) min94.46 DCmed-0.1384mV
+offset zero M32                        raw  84.46(15) cic  90.89(32) droop  90.80(32/32) min89.31 DCmed-0.0014mV
+offset +10uV M32                       raw  67.04(0) cic  90.99(32) droop  90.87(32/32) min89.39 DCmed0.0086mV
+offset +100uV M32                      raw  79.24(4) cic  91.01(32) droop  91.04(32/32) min89.21 DCmed0.0985mV
+offset +1mV M32                        raw  78.06(7) cic  91.03(32) droop  90.96(32/32) min89.45 DCmed0.9973mV
+offset -1mV M32                        raw  75.09(5) cic  90.94(32) droop  90.86(32/32) min89.55 DCmed-1.0004mV
+IC zero sigma M32                      raw  68.99(0) cic  90.95(32) droop  90.94(32/32) min89.16 DCmed-0.1384mV
+IC large sigma M32                     raw  69.06(2) cic  91.03(32) droop  90.91(32/32) min89.31 DCmed-0.1383mV
+noise off sigma M32                    raw  71.80(3) cic 110.24(32) droop 107.94(32/32) min106.48 DCmed-0.1387mV
+dither off sigma M32                   raw  69.05(1) cic  91.18(32) droop  91.02(32/32) min89.24 DCmed-0.1384mV
+noise+dither off sigma M32             raw  69.88(3) cic 112.17(32) droop 109.06(32/32) min106.56 DCmed-0.1388mV
+record N131072 225Hz M32               raw  73.28(1) cic  90.92(32) droop  90.89(32/32) min89.71 DCmed-0.1382mV
+amp points [(20.0, 70.853), (100.0, 84.853), (201.0, 91.102), (320.0, 94.878)] 85dB threshold interp mV 101.7
+
+== RTL vector selection ==
+edge all1: cic first6 [20835, 108188, 131071, 131071, 131071, 131071] last 131071 comb last 2097152 droop last 131071 sat 8
+edge all0: cic first6 [-20836, -108189, -131072, -131072, -131072, -131072] last -131072 comb last -2097152 droop last -131072 sat 8
+edge alt: cic first6 [-249, -264, -1, 0, 0, 0] last 0 comb last 0 droop last 0 sat 0
+selected {'min': 23, 'median': 34, 'max': 15} {'min': 89.158, 'median': 91.106, 'max': 94.664} metrology p_sum256 550332958270
+
+wrote cp003_results.json cp003_tables.csv cp003_per_trial.csv rtl_vectors/ runtime 168.0s

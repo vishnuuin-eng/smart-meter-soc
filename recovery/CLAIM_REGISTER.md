@@ -39,3 +39,11 @@ REPORTED-UNVERIFIED / FAILED / BLOCKED / NOT-STARTED
 | C31 | True DRT checkpoint restore | FAILED/not supported OpenROAD e1af4a192d | bounded phases instead |
 | C32 | Standard numeric limits IS/IEC | BLOCKED paywalled | cp002/spec, none invented |
 | C33 | Primitive DRC/harness | REPRODUCED Stage A; layout LVS/PEX BLOCKED ports | cp002/eda |
+
+## CP003 update 2026-12-20
+| C28 | Multibit 4b 96.9% | RETIRED/FAILED as ADC output (feedback measurement; digital 67.202dB 1/32) | cp003/adc exact reproduction |
+| C34 | 1-bit processed SNDR ~91dB med, 64/64 @201mV | REPRODUCED behavioural + RTL sample-exact CIC/droop | cp003/adc; spec amplitude freeze pending, 20mV FAIL |
+| C35 | Raw-FFT SNDR failure = circuit locking | FAILED (estimator leakage of shaped OOB noise) | cp003/adc synthetic proof |
+| C36 | Accumulator overflow / CIC neg-FS sign flip | REPRODUCED then FIXED, regressions pass | cp003/fw |
+| C37 | Primitive+cap-array layout LVS/PEX | REPRODUCED PASS, ratio 1.99911 +PEX | cp003/analog |
+| C38 | Firmware 14,736B reserve 1,648B | REPRODUCED, 8+2 suites + tb_soc_fw PASS | cp003/fw; stack D-21 open |

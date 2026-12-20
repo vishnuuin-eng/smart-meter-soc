@@ -9,8 +9,11 @@
 #          fw/overlay_blk_count.img  (0x0C6800, entry count),
 #          fw/overlay_blk_fetch.img  (0x0C7000, scan/fetch batch),
 #          fw/overlay_blk_last4.img  (0x0C7800, newest-4 scan),
-#          fw/overlay_blk_encode.img (0x0C8000, datablock/encode).
-# Factory provisioning writes all nine images into the overlay
+#          fw/overlay_blk_encode.img (0x0C8000, datablock/encode),
+#          fw/overlay_state_load.img (0x0C8800, meter-state load),
+#          fw/overlay_state_save.img (0x0C9000, meter-state save).
+# Factory provisioning writes all 11 images
+# Factory provisioning writes all images into the overlay
 # sectors; without them the firmware degrades per
 # fw/overlay_dlms.h (block GET temporary-failure, CP002-06).
 # Qualified toolchain: clang+lld 23.1.8 pinned as in
@@ -49,7 +52,7 @@ $CC $FLAGS -T /tmp/overlay_boot.ld fw/overlay_boot.c \
     -o /tmp/overlay_boot.elf
 $OBJCOPY -O binary /tmp/overlay_boot.elf /tmp/overlay_boot.bin
 python3 fw/pack_overlay.py /tmp/overlay_boot.bin fw/overlay_boot.img
-for slot in flush aare; do
+for slot in flush aare state_load state_save; do
     sed "s/overlay_dlms_entry/overlay_${slot}_entry/" fw/overlay.ld \
         > /tmp/overlay_${slot}.ld
     $CC $FLAGS -T /tmp/overlay_${slot}.ld fw/overlay_${slot}.c \
@@ -76,4 +79,6 @@ echo "overlay images: fw/overlay_dlms.img @0x0C4000," \
      "fw/overlay_blk_count.img @0x0C6800," \
      "fw/overlay_blk_fetch.img @0x0C7000," \
      "fw/overlay_blk_last4.img @0x0C7800," \
-     "fw/overlay_blk_encode.img @0x0C8000"
+     "fw/overlay_blk_encode.img @0x0C8000," \
+     "fw/overlay_state_load.img @0x0C8800," \
+     "fw/overlay_state_save.img @0x0C9000"

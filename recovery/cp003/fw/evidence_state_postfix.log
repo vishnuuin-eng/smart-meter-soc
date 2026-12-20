@@ -1,0 +1,31 @@
+CP003-05 meter_state post-fix 2026-12-20T11:18:42+00:00
+ok: missing record: load fails
+ok: missing record: defaults gain1.0 phase3100 creep0 energy0
+ok: gain 17000 accepted
+ok: gain 1000 rejected (range)
+ok: gain 40000 rejected (range)
+ok: rejected gain leaves old value
+ok: factory/first save
+ok: load after save
+ok: cal round-trip exact
+ok: energy+remainder round-trip exact
+ok: second save appends
+ok: torn save reports failure
+ok: torn newest: falls back to previous record
+ok: save after torn slot
+ok: post-torn save is newest
+ok: records present in NOR
+ok: corrupt newest: falls back
+ok: all corrupt: defined defaults, cal_valid=false
+ok: save rejects out-of-range gain
+ok: save rejects out-of-range phase
+ok: save rejects remainder >= 2^56
+ok: save rejects negative register
+ok: 100 saves across sector rollovers
+ok: newest after rollovers
+ok: gain 1.25x accepted
+  Q/P ratio at gain1.25: 1.000000 (expect ~1.0)
+ok: Q gain-scaled consistently with P
+ok: gain1.0 P==Q exact
+METER STATE ALL PASS
+exit=0

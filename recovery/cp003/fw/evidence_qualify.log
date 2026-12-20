@@ -1,0 +1,78 @@
+== HPF DC rejection / deadband (fs=6.4kHz, alpha=4095/4096)
+  DC   +1000 codes -> steady output +15 codes (internal y=4095)
+  DC    +100 codes -> steady output +15 codes (internal y=4095)
+  DC     +10 codes -> steady output +10 codes (internal y=2560)
+  DC      +1 codes -> steady output +1 codes (internal y=256)
+  DC      -1 codes -> steady output +0 codes (internal y=0)
+  DC     -10 codes -> steady output +0 codes (internal y=0)
+  DC    -100 codes -> steady output +0 codes (internal y=0)
+  DC   -1000 codes -> steady output +0 codes (internal y=0)
+  DC +131071 codes -> steady output +15 codes (internal y=4095)
+  DC -131072 codes -> steady output +0 codes (internal y=0)
+  NOTE asymmetry: y in [0,4095] is a fixed point (y>>>12=0),
+  so positive DC leaves up to +15 output codes residual;
+  negative DC decays to exactly 0 (y>>>12=-1 for y<0).
+  +15/131072 = 0.011% FS offset on each channel; P cross-term
+  offset x AC averages ~0 over integer cycles, offset x offset
+  is (15/131072)^2 = 1.3e-8 of FS power. Energy impact bounded
+  negligible, but the deadband is real and now documented.
+== HPF 50 Hz gain/phase (steady state, amplitude 100000)
+  gain=1.000110 phase=+0.2849 deg (both channels alike; cancels in P, Q delay bias is in the
+  3100 urad intrinsic phase cal)
+== HPF settling (DC step 10000 codes, output vs time)
+  t=0.02s output=9694 codes
+  t=1.00s output=2102 codes
+  t=2.00s output=446 codes
+  t=4.00s output=28 codes
+  Firmware discards first 2 s window after reset (main.c),
+  consistent with ~3 tau (tau=0.64 s) settling.
+== HPF saturation / step wrap (26-bit state)
+  sine amp 100000: output range [-100003, 100017]
+  sine amp 131071: output range [-131019, 130962]
+  x<<8 fits 26-bit signed exactly at FS (max 33554176 < 2^25).
+  BUT sample-to-sample difference xv-xv_p is 26-bit: a step
+  |dx| >= 131072 codes wraps (e.g. +131071 -> -131071 step
+  diff -67108352 mod 2^26 = +512, HPF misses the step and
+  decays via the leak term instead). Mains sine at FS amp:
+  max |dx|/sample = 6434 codes, 20x margin; fault transients / mux glitches could violate.
+  rtl/metrology_v4.v is outside CP003 stream-B ownership:
+  flagged as defect candidate, NOT fixed here. Fix would be
+  27-bit state/difference (PPA re-measure required).
+== Creep / no-load (ENGINEERING test values, NOT regulatory)
+  0 W window sum = 0.0000e+00 code^2*samples
+  1 W window sum = 1.2522e+10 code^2*samples
+  5 W window sum = 6.2609e+10 code^2*samples
+  10 W window sum = 1.2522e+11 code^2*samples
+  thresh=0 (default, no cal record): |p|<0 never true, creep
+  suppression DISABLED -- no-load energy registers as measured
+  (defined behaviour; a product creep threshold must come
+  from the licensed standard / product definition, BLOCKED).
+  thresh=6.26e10 (~5 W engineering example): windows below
+  ~5 W zero P and set creep flag; Q still accumulates
+  (existing semantics, verified in cp003_energy_test).
+  No-load with HPF residual: V/I offsets <=15 codes each ->
+  spurious P sum <= 12800*15*15 = 2880000 = 2.30e-04 W equivalent,
+  far below any plausible creep threshold; ADC offset/noise
+  (not HPF deadband) dominates real no-load behaviour and is
+  an analog-characterisation item, not qualified here.
+== Long-duration energy arithmetic (exact fractions)
+  1840 W: 0.10222198 centi-kWh / 2 s window
+   1 yr continuous 1840 W: 16,129.4 kWh, register=1612940 centi-kWh (int64 headroom 5.72e+12x)
+  10 yr continuous 1840 W: 161,294.0 kWh, register=16129401 centi-kWh (int64 headroom 5.72e+11x)
+  30 yr continuous 1840 W: 483,882.1 kWh, register=48388205 centi-kWh (int64 headroom 1.91e+11x)
+  uint32 DLMS/profile presentation wraps after 2,662.8 yr at 1840 W continuous (internal int64 saturates, never wraps)
+  uint32 DLMS/profile presentation wraps after 266.3 yr at 18400 W continuous (internal int64 saturates, never wraps)
+  uint32 DLMS/profile presentation wraps after 49.0 yr at 100000 W continuous (internal int64 saturates, never wraps)
+  Remainder invariant bounds accumulator < 2^56 forever;
+  36M-window sanitizer run (~2.3 yr mixed sign) is exact vs
+  __int128 reference (cp003_energy_test).
+== Save cadence wear / loss (60 windows = 120 s, dirty only)
+  42 records/sector, 2 sectors alternate: erase at most every
+  42*120 s = 84 min under continuous whole-unit increments.
+  NOR 10000 erase cycles/sector -> 1.6 yr at max cadence (part endurance unverified: product decision)
+  NOR 100000 erase cycles/sector -> 16.0 yr at max cadence (part endurance unverified: product decision)
+  power-fail loss bound at 1840 W: 120 s = 0.061 kWh + torn-record fallback (<=1 cadence)
+  power-fail loss bound at 18400 W: 120 s = 0.613 kWh + torn-record fallback (<=1 cadence)
+  Hardware power-fail save trigger (holdup energy) would cut
+  both wear and loss; not present in this design -- flagged.
+CP003 QUALIFY DONE

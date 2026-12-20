@@ -1,0 +1,11 @@
+* NGSPICE file created from pnp_prim.ext - technology: gf180mcuD
+
+.subckt pnp_10p00x10p00_0 E C B
+X0 C B E pnp_10p00x10p00
+**devattr s=4000000,8000
+.ends
+
+.subckt pnp_prim C B E
+Xdev E C B pnp_10p00x10p00_0
+.ends
+

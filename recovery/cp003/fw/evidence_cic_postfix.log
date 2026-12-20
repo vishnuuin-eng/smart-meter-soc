@@ -1,0 +1,25 @@
+CP003-04 post-fix 2026-12-20T11:16:37+00:00
+ok: sustained -1 settles -131072 = -131072
+ok: sustained +1 clamps +131071 = 131071
+ok: sustained -1 again -131072 = -131072
+ok: alternating ~0 (0)
+ok: near-FS positive 129024
+ok: near-FS negative -129024
+ok: after reset sustained -1 = -131072
+ok: en=0 no valid pulses
+TB_CIC_CP003 PASS
+recovery/cp003/fw/tb_cic_cp003.v:102: $finish called at 85030000 (1ps)
+--- python ref ---
+ok: sustained -1 x4096: 32 samples first=[-20836, -108189, -131072] last=[-131072, -131072, -131072] min=-131072 max=-20836
+ok: sustained +1 x4096: 32 samples first=[20835, 108188, 131071] last=[131071, 131071, 131071] min=20835 max=131071
+ok: -1 then +1 then -1: 48 samples first=[-20836, -108189, -131072] last=[-131072, -131072, -131072] min=-131072 max=131071
+ok: alternating: 32 samples first=[-249, -264, -1] last=[0, 0, 0] min=-264 max=0
+ok: near-FS pos 127/128: 32 samples first=[19851, 106140, 129023] last=[129024, 129024, 129024] min=19851 max=129024
+ok: near-FS neg 1/128: 32 samples first=[-19852, -106141, -129024] last=[-129024, -129024, -129024] min=-129024 max=-19852
+ok: random p=0.5 262144: 2048 samples first=[-4196, -12622, -3140] last=[10849, -3512, -4836] min=-26636 max=28854
+ok: random p=0.9 65536: 512 samples first=[16522, 92261, 110121] last=[102552, 102659, 106018] min=16522 max=117772
+ok: random p=0.1 65536: 512 samples first=[-15837, -86915, -105860] last=[-98232, -104212, -108186] min=-120844 max=-15837
+ok: random p=0.99 65536: 512 samples first=[20362, 104195, 127736] last=[131071, 130858, 129211] min=20362 max=131071
+ok: random p=0.01 65536: 512 samples first=[-20836, -107838, -127310] last=[-129082, -127227, -128508] min=-131072 max=-20836
+CIC REF CHECK PASS
+exit=0

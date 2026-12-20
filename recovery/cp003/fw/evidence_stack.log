@@ -1,0 +1,27 @@
+CP003 stack final 2026-12-20T11:29:01+00:00
+fw/soc_fw.elf  :
+section                size    addr
+.text                 14736       0
+.mailbox                128   16384
+.data                     0   16512
+.bss                   2212   16512
+.riscv.attributes        63       0
+.comment                113       0
+Total                 17252
+
+
+00004924 B __bss_end
+00004c00 A __stack_top
+stack space below overlay window: 732 B (bss_end 0x4924, stack_top 0x4c00)
+frames: main 352 (was 432 pre-service_dlms extraction), overlay_run 48,
+ STATE_SAVE entry 192 + ms_rec_parse 32, STATE_LOAD entry 224,
+ trap_entry 64 + metrology_window_isr 96 (interrupt nesting)
+save chain no-IRQ: 624 B (margin 108 B)
+save chain +IRQ nesting: 784 B (over by 52 B)
+load chain (boot, IRQ off): 624 B (margin 108 B)
+pre-existing comparison: BLK_LAST4 entry 176+32, old main 432,
+ old stack space 764: chain+IRQ 848 B (over by 84 B)
+=> worst-case IRQ-during-overlay stack overflow into bss top is
+   PRE-EXISTING class; CP003 mitigated (main frame -80, single
+   96B scratch, no snapshot global) but does not close it.
+   High-water still unmeasured on target (no flash in tb_soc_fw).

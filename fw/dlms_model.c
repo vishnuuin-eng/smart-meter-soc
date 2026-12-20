@@ -24,14 +24,45 @@
 #define ENERGY_K_Q64 81843LL
 #define ENERGY_SHIFT 56
 
-/* Add a non-negative window sum to a scaled accumulator; returns the
- * whole 1e-2 kWh increment (fraction carried in *acc). */
-static int64_t energy_add(int64_t *acc, int64_t sum)
+/* CP003-03: physical window-sum bound. |sum| <= WINDOW * FS^2
+ * = 12800 * 131072^2 = 2.20e14 < 2^48 for P and Q each; the phase
+ * rotation can raise a component to sqrt(2)*2^48. Clamping fault/
+ * adversarial register values to +-2^48 before any negation,
+ * rotation or scaling keeps every intermediate in int64:
+ * phase pm*co <= 2^36*2^20, energy (sum>>8)*K <= ~1.3e17,
+ * remainder+delta < 2^56+1.3e17 << 2^63. */
+#define SUM_MAX (1LL << 48)
+__attribute__((noinline)) static int64_t clamp_sum(int64_t x)
 {
-    int64_t delta = (sum >> 8) * ENERGY_K_Q64;   /* 1e-2 kWh * 2^56 */
-    int64_t before = *acc >> ENERGY_SHIFT;
-    *acc += delta;
-    return (*acc >> ENERGY_SHIFT) - before;
+    if (x > SUM_MAX) return SUM_MAX;
+    if (x < -SUM_MAX) return -SUM_MAX;
+    return x;
+}
+
+/* Add a non-negative window sum to a fractional remainder; returns
+ * the whole 1e-2 kWh increment. CP003-03: only the remainder is
+ * retained in *acc (invariant 0 <= *acc < 2^56); a legacy/restored
+ * *acc with whole units still in it is normalised into the return
+ * value, never accumulated further. No fractional loss: the
+ * remainder is exact integer arithmetic. */
+/* noinline on the helpers below: outlining them out of the window
+ * ISR saves imem (CP003-06 budget; measured in CP003 report). */
+__attribute__((noinline)) static void energy_add(dlms_objects_t *o,
+                                                 int64_t *reg,
+                                                 int64_t *acc,
+                                                 int64_t sum)
+{
+    int64_t total = (*acc & ((1LL << ENERGY_SHIFT) - 1))
+                  + ((sum >> 8) * ENERGY_K_Q64);  /* 1e-2 kWh * 2^56 */
+    int64_t whole = (*acc >> ENERGY_SHIFT) + (total >> ENERGY_SHIFT);
+    *acc = total & ((1LL << ENERGY_SHIFT) - 1);
+    /* Register saturates at INT64_MAX, never signed-wraps
+     * (CP003-03 rollover definition). DLMS/profile presentation
+     * truncates to uint32 (wraps at 2^32 centi-kWh = 42.95 GWh)
+     * -- unchanged, documented in CP003_FW_REPORT.md. */
+    if (whole > 0 && *reg > INT64_MAX - whole) *reg = INT64_MAX;
+    else *reg += whole;
+    if (whole) o->state_dirty = true;
 }
 
 /* 64/32 unsigned division, shift-subtract. PPA: pulling libgcc
@@ -39,7 +70,7 @@ static int64_t energy_add(int64_t *acc, int64_t sum)
  * __clz_tab in ROM, which this SoC's data bus cannot see -- loads
  * below SRAM return 0xDEADBEEF). Two divisions per 2 s window do
  * not need library speed. */
-static uint64_t div64_32(uint64_t n, uint32_t d)
+__attribute__((noinline)) static uint64_t div64_32(uint64_t n, uint32_t d)
 {
     uint64_t q = 0, r = 0, bit = 1ull << 63;
     while (bit > n) bit >>= 1;    /* skip leading zeros (~18 of 64) */
@@ -52,7 +83,7 @@ static uint64_t div64_32(uint64_t n, uint32_t d)
 
 /* Integer sqrt (bit-by-bit, 32 iterations, once per 2 s window --
  * PPA: no libgcc soft-float sqrt in ROM). */
-static uint64_t isqrt64(uint64_t x)
+__attribute__((noinline)) static uint64_t isqrt64(uint64_t x)
 {
     uint64_t r = 0, bit = 1ull << 62;
     while (bit > x) bit >>= 2;
@@ -70,6 +101,16 @@ void dlms_init(dlms_objects_t *o)
     uint32_t *end = (uint32_t *)((char *)o + sizeof(*o));
     while (p < end) *p++ = 0u;
     o->phase_cal_urad = 3100;  /* intrinsic bias only, pre-factory-cal */
+    o->gain_q14 = DLMS_GAIN_Q14_ONE;
+    /* cal_valid/state_dirty false from the zeroing above */
+}
+
+bool dlms_set_gain_q14(dlms_objects_t *o, uint32_t gain_q14)
+{
+    if (gain_q14 < DLMS_GAIN_Q14_MIN || gain_q14 > DLMS_GAIN_Q14_MAX)
+        return false;
+    o->gain_q14 = (uint16_t)gain_q14;
+    return true;
 }
 
 void dlms_set_phase_cal(dlms_objects_t *o, int32_t urad)
@@ -109,8 +150,11 @@ static void phase_correct(dlms_objects_t *o, int64_t *p, int64_t *q,
     }
     /* urad -> Q20 rad: x2^20/1e6 = x1.048576 ~= 1+1/32+1/64
      * (angle err 0.16%, negligible; no int64 division anywhere
-     * below: __divdi3 costs ~2.4 KB of ROM, 5y) */
+     * below: __divdi3 costs ~2.4 KB of ROM, 5y). Clamp first:
+     * a corrupt/restored coefficient must not overflow eps. */
     int32_t u = o->phase_cal_urad;
+    if (u > 35000) u = 35000;
+    if (u < -35000) u = -35000;
     int32_t eps = u + (u >> 5) + (u >> 6);
     if (o->period_avg_q12) {
         /* eps contribution = -(pi/2)*(128/period - 1)
@@ -126,8 +170,10 @@ static void phase_correct(dlms_objects_t *o, int64_t *p, int64_t *q,
      * cos(eps) ~= 1-eps^2/2 (err < 1e-6). */
     int64_t s = eps, co = (1 << 20) - (((int64_t)eps * eps) >> 21);
     int64_t pm = *p >> 12, qm = *q >> 12;
-    *p = ((pm * co + qm * s) >> 20) << 12;
-    *q = ((qm * co - pm * s) >> 20) << 12;
+    /* *4096 not <<12: left-shifting a negative is UB (CP003-03
+     * sanitizer); magnitude <= sqrt(2)*2^48, product cannot overflow */
+    *p = ((pm * co + qm * s) >> 20) * 4096;
+    *q = ((qm * co - pm * s) >> 20) * 4096;
 }
 
 void dlms_on_window(dlms_objects_t *o,
@@ -145,25 +191,59 @@ void dlms_on_window(dlms_objects_t *o,
     o->tamper = tamper;
 
     /* Normalise Q to the window, then rotate (P,Q) by the phase +
-     * Q-frequency correction (5bc). Note Q is not gain-scaled by
-     * meter_post_serial the way P is -- pre-existing; factory gain
-     * cal must keep GAIN_Q14 near 1.0 or Q inherits the difference. */
+     * Q-frequency correction (5bc). Q is gain-scaled in firmware
+     * below (CP003-05) to match RTL gain scaling of P. */
     int64_t q_norm = 0;
     if (q_count > 0) {
-        uint64_t q_mag = div64_32(q_sum >= 0 ? (uint64_t)q_sum
-                                             : (uint64_t)-q_sum, q_count);
-        q_norm = (int64_t)(q_mag * 12800u);
+        /* Unsigned magnitude: -INT64_MIN would overflow signed.
+         * q_count is physically <= WINDOW (12800); clamp fault
+         * values. Keep the division remainder (CP003-03): the old
+         * (q_sum/q_count)*12800 truncated up to 12799 code^2 units
+         * per window and zeroed small Q entirely. Clamp the mean
+         * before scaling back up so q_mag*12800 cannot overflow. */
+        if (q_count > 12800u) q_count = 12800u;
+        uint64_t mag = q_sum >= 0 ? (uint64_t)q_sum
+                                  : (uint64_t)(-(q_sum + 1)) + 1u;
+        uint64_t q_mag = div64_32(mag, q_count);
+        if (q_mag > (uint64_t)(SUM_MAX / 12800)) {
+            q_norm = SUM_MAX;
+        } else {
+            uint32_t rem = (uint32_t)(mag - q_mag * q_count);
+            /* rem < q_count <= 12800: rem*12800 fits u32, HW divu */
+            q_norm = (int64_t)(q_mag * 12800u
+                     + (rem * 12800u) / q_count);
+        }
         if (q_sum < 0) q_norm = -q_norm;
+    }
+    p_cal_sum = clamp_sum(p_cal_sum);
+    /* CP003-05 Q gain consistency: P arrives gain-scaled by RTL
+     * meter_post_serial (M_GAIN_Q14), Q does not. Scale Q by the
+     * same gain before the (P,Q) rotation so both components are
+     * in calibrated units. q += q*(gain-16384)/16384, computed
+     * as ((q>>8)*d)>>6 (no overflow even for a corrupt gain
+     * field: |q>>8| <= 2^40, |d| <= 49151, product < 2^56).
+     * Truncation vs RTL P path differs by
+     * < 2^8 code^2 units/window (relative ~1e-11 at 1840 W). */
+    {
+        int32_t d = (int32_t)o->gain_q14 - (int32_t)DLMS_GAIN_Q14_ONE;
+        if (d) q_norm += ((q_norm >> 8) * d) >> 6;
     }
     phase_correct(o, &p_cal_sum, &q_norm, period_samples);
     if (creep) p_cal_sum = 0;  /* rotation must not revive creep P */
 
-    /* Energy accumulation (sign split import/export). Window = 2 s. */
-    if (p_cal_sum >= 0) o->active_import  += energy_add(&o->p_acc_imp, p_cal_sum);
-    else                o->active_export += energy_add(&o->p_acc_exp, -p_cal_sum);
+    /* Energy accumulation (sign split import/export). Window = 2 s.
+     * Registers saturate at INT64_MAX, never signed-wrap (whole
+     * increments are >= 0 here; legacy normalisation can only add
+     * a bounded positive whole for a valid restored remainder). */
+    if (p_cal_sum >= 0) energy_add(o, &o->active_import, &o->p_acc_imp,
+                                   p_cal_sum);
+    else                energy_add(o, &o->active_export, &o->p_acc_exp,
+                                   -p_cal_sum);
     if (q_count > 0) {
-        if (q_norm >= 0) o->reactive_import  += energy_add(&o->q_acc_imp, q_norm);
-        else             o->reactive_export += energy_add(&o->q_acc_exp, -q_norm);
+        if (q_norm >= 0) energy_add(o, &o->reactive_import, &o->q_acc_imp,
+                                    q_norm);
+        else             energy_add(o, &o->reactive_export, &o->q_acc_exp,
+                                    -q_norm);
     }
 
     /* Instantaneous objects (5y). Mean-square over the 12800-sample

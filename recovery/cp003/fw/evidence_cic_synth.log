@@ -1,0 +1,74 @@
+CP003-04 synth 2026-12-20T11:17:01+00:00
+Yosys (pyosys shim)
+== recovery/cp003/fw/cic_decimator.v.prefix
+Found and reported 0 problems.
+
+-- Running command `stat' --
+
+3. Printing statistics.
+
+=== cic_decimator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      559 wires
+     1099 wire bits
+       15 public wires
+      240 public wire bits
+        6 ports
+       23 port bits
+      884 cells
+       20   $_ANDNOT_
+      121   $_AND_
+      157   $_DFFE_PN0P_
+        1   $_DFF_PN0_
+        1   $_MUX_
+      204   $_NAND_
+        1   $_NOR_
+       28   $_NOT_
+       57   $_ORNOT_
+       55   $_OR_
+       98   $_XNOR_
+      141   $_XOR_
+
+== rtl/cic_decimator.v
+Found and reported 0 problems.
+
+-- Running command `stat' --
+
+3. Printing statistics.
+
+=== cic_decimator ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      584 wires
+     1132 wire bits
+       15 public wires
+      243 public wire bits
+        6 ports
+       23 port bits
+      923 cells
+       19   $_ANDNOT_
+      122   $_AND_
+      163   $_DFFE_PN0P_
+        1   $_DFF_PN0_
+        1   $_MUX_
+      215   $_NAND_
+        6   $_NOR_
+       28   $_NOT_
+       58   $_ORNOT_
+       59   $_OR_
+       99   $_XNOR_
+      152   $_XOR_
+
+--- tb_soc_cic ---
+rtl/meter_post_serial.v
+rtl/metrology_v4.v
+rtl/soc_top.v
+20:module soc_top #(
+21-    parameter WINDOW  = 12800,
+22-    parameter USE_CIC = 0          // 1: bitstream inputs via 3x cic_decimator
+23-) (
+24-    input  wire        clk,
+25-    input  wire        rst_n,

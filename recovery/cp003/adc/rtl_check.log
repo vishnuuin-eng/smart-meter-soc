@@ -1,0 +1,53 @@
++ /usr/bin/iverilog -o /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cic.vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cic_cp003.v /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/cic_decimator.v
+
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cic.vvp +BITS=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/bits_min.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/cic_rtl_min.txt
+TB_CIC_CP003 DONE nbits=65536 nout=512
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cic_cp003.v:27: $finish called at 655440000 (1ps)
+cic_min: got 512 expected 512 mismatches 0 exact=True
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cic.vvp +BITS=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/bits_median.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/cic_rtl_median.txt
+TB_CIC_CP003 DONE nbits=65536 nout=512
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cic_cp003.v:27: $finish called at 655440000 (1ps)
+cic_median: got 512 expected 512 mismatches 0 exact=True
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cic.vvp +BITS=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/bits_max.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/cic_rtl_max.txt
+TB_CIC_CP003 DONE nbits=65536 nout=512
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cic_cp003.v:27: $finish called at 655440000 (1ps)
+cic_max: got 512 expected 512 mismatches 0 exact=True
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cic.vvp +BITS=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/bits_all1.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/cic_rtl_all1.txt
+TB_CIC_CP003 DONE nbits=8192 nout=64
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cic_cp003.v:27: $finish called at 82000000 (1ps)
+cic_all1: got 64 expected 64 mismatches 0 exact=True
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cic.vvp +BITS=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/bits_all0.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/cic_rtl_all0.txt
+TB_CIC_CP003 DONE nbits=8192 nout=64
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cic_cp003.v:27: $finish called at 82000000 (1ps)
+cic_all0: got 64 expected 64 mismatches 0 exact=True
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cic.vvp +BITS=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/bits_alt.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/cic_rtl_alt.txt
+TB_CIC_CP003 DONE nbits=8192 nout=64
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cic_cp003.v:27: $finish called at 82000000 (1ps)
+cic_alt: got 64 expected 64 mismatches 0 exact=True
++ /usr/bin/iverilog -o /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_droop.vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_droop_cp003.v /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/droop_comp.v
+
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_droop.vvp +VIN=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/droop_in_min.txt +IIN=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/droop_in_median.txt +NIN=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/droop_in_max.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/droop_rtl_trials.txt
+TB_DROOP_CP003 DONE nin=512 nout=512
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_droop_cp003.v:44: $finish called at 1101720000 (1ps)
+droop_min: got 512 expected 512 mismatches 0 exact=True
+droop_median: got 512 expected 512 mismatches 0 exact=True
+droop_max: got 512 expected 512 mismatches 0 exact=True
+droop_sat_or_trials: got 512 expected 512 mismatches 0 exact=True
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_droop.vvp +VIN=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/droop_in_all1.txt +IIN=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/droop_in_all0.txt +NIN=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/droop_in_alt.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/droop_rtl_edges.txt
+TB_DROOP_CP003 DONE nin=64 nout=64
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_droop_cp003.v:44: $finish called at 143000000 (1ps)
+droop_all1: got 64 expected 64 mismatches 0 exact=True
+droop_all0: got 64 expected 64 mismatches 0 exact=True
+droop_alt: got 64 expected 64 mismatches 0 exact=True
+droop_sat_or_edges: got 64 expected 64 mismatches 0 exact=True
++ /usr/bin/iverilog -o /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cascade.vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cascade_cp003.v /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/cic_decimator.v /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/droop_comp.v /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/metrology_engine.v
+
++ /usr/bin/vvp /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/tb_cascade.vvp +BITS=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/bits_median.txt +OUT=/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/rtl_vectors/cascade_rtl_median.txt
+METROLOGY p_sum=550332958270 v2_sum=550332958270 i2_sum=550332958270
+METROLOGY p_sum=550353870651 v2_sum=550353870651 i2_sum=550353870651
+TB_CASCADE_CP003 DONE nbits=65536 nout=512
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/adc/tb_cascade_cp003.v:44: $finish called at 10515800000 (1ps)
+cascade_droop_median: got 512 expected 512 mismatches 0 exact=True
+cascade_sat_median: got 512 expected 512 mismatches 0 exact=True
+metrology: ['METROLOGY p_sum=550332958270 v2_sum=550332958270 i2_sum=550332958270', 'METROLOGY p_sum=550353870651 v2_sum=550353870651 i2_sum=550353870651'] expected p_sum 550332958270 exact True
+ALL_EXACT True

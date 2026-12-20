@@ -24,3 +24,11 @@ D-03 CLOSED (14,462B, reserve 1,922B). D-05 CLOSED (env 11/11, fresh-init PASS; 
 | D-18 | Major | layout port promotion fails, LVS/PEX blocked | zero/floating extracted ports | cp002/eda | via-stack straps+label semantics | netgen LVS+PEX primitives | Blocks analog signoff |
 | D-19 | Minor | BLK_LAST4 6B margin, FLUSH zero margin | overlay slot fit | cp002/fw | split before growing | margin documented | Nonblocking |
 | D-20 | Major | CRC32-only privileged overlay prototype-grade | no authenticity | cp002/fw design plan | authenticated overlay impl | security verification | Blocks production |
+
+## CP003 update 2026-12-20
+D-13 CLOSED (remainder-only accumulator, 36M-window exact, sanitizer clean). D-15 CLOSED (gain/phase/creep/energy flash records, cal_valid defaults; factory tooling + holdup trigger follow-up D-24). D-18 CLOSED (port promotion solved, primitives+cap array LVS/PEX PASS). D-01 REFRAMED: raw-FFT estimator leakage, processed SNDR 91.0dB med 64/64 @201mV; residual = spec amplitude/dynamic-range freeze (85dB crossing ~102mV, 20mV 70.85dB FAIL). Multibit 96.9% RETIRED (feedback not digital measurement; dig 67.202dB 1/32 @0.5% DAC).
+| D-21 | Major | worst-case stack+IRQ 784B vs 732B space | save chain depth, pre-existing class | cp003/fw evidence_stack | RAM/call-depth decision | stack margin proven | Blocks fw robustness claim |
+| D-22 | Major | metrology_v4 26-bit step-wrap candidate | flagged cp003/fw qualify | cp003/fw | investigate+fix/test | wrap test pass | Blocks metrology claim |
+| D-23 | Minor | HPF +15-code positive-DC deadband asymmetry | fixed-point HPF | cp003/fw | qualify vs creep/no-load | documented bound | Nonblocking |
+| D-24 | Major | power-fail save trigger + NOR endurance | save ≤120s dirty only | cp003/fw | holdup trigger design | loss bound proven | Blocks persistence claim |
+| D-25 | Major | routing netlist stale (pre overlay mux + CIC fix) | PnR 2026-12-19 | cp003/analog ODB | RTL freeze+resynth+campaign | current-netlist DRT | Blocks D-02 progress |

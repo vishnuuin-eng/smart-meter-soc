@@ -7,21 +7,26 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-/* Energy registers are in units of 10^-2 kWh (DLMS scaler -2). */
+/* Energy registers are in units of 10^-2 kWh (DLMS scaler -2).
+ * CP003-05: the first 72 bytes are the persisted meter-state
+ * block (registers, remainders, phase, gain) in this exact order;
+ * fw/meter_state.c copies it verbatim into the flash record
+ * (little-endian field sequence) and static-asserts the offsets.
+ * Do not reorder without bumping the record version. */
 typedef struct {
     int64_t  active_import;    /* 1.0.1.8.0.255  (A+)  */
     int64_t  active_export;    /* 1.0.2.8.0.255  (A-)  */
     int64_t  reactive_import;  /* 1.0.3.8.0.255  (R+)  */
     int64_t  reactive_export;  /* 1.0.4.8.0.255  (R-)  */
-    uint32_t vrms_mv;          /* 1.0.32.7.0.255 */
-    uint32_t irms_ma;          /* 1.0.31.7.0.255 */
-    uint32_t freq_cHz;         /* 1.0.14.7.0.255 */
-    bool     tamper;           /* event log entry on rising edge */
-    uint32_t tamper_count;
-    uint32_t window_seq;
-    /* Fixed-point energy accumulators (units: 1e-2 kWh * 2^56). The
-     * fractional remainder is carried here so sub-unit windows
-     * (0.07 x 1e-2 kWh at 1840 W) are not truncated away. */
+    /* Fractional energy remainders (units: 1e-2 kWh * 2^56).
+     * CP003-03 invariant: 0 <= acc < 2^56 at all times -- whole
+     * 1e-2 kWh increments are transferred to the registers above
+     * every window and only the remainder is retained, so sub-unit
+     * windows are not truncated away and the accumulator cannot
+     * overflow (pre-CP003 it grew unbounded and signed-overflowed
+     * after ~1.28 kWh at 1840 W). Persist/restore must preserve
+     * this invariant; dlms_on_window normalises a legacy value
+     * with whole units still in it. */
     int64_t  p_acc_imp;
     int64_t  p_acc_exp;
     int64_t  q_acc_imp;
@@ -34,8 +39,33 @@ typedef struct {
      * intrinsic term must not be added again. Range +-35000 urad
      * (+-2 deg) is ample for CT phase error. */
     int32_t  phase_cal_urad;
+    /* Gain calibration (CP003-05): Q14, 16384 = 1.0, same value
+     * programmed into RTL M_GAIN_Q14 (which scales P in
+     * meter_post_serial). Firmware scales Q by the same gain in
+     * dlms_on_window -- pre-CP003 Q was unscaled, so any factory
+     * gain != 1.0 made reactive energy inconsistent with active.
+     * Valid range DLMS_GAIN_Q14_MIN..MAX (0.5..1.5, engineering
+     * fence); cal_valid is true only when gain/phase/creep/energy
+     * were restored from a validated meter-state record
+     * (fw/meter_state.h). Defaults (gain 1.0, phase 3100 urad)
+     * with cal_valid=false are the defined uncalibrated state. */
+    uint16_t gain_q14;
+    bool     cal_valid;
+    bool     state_dirty; /* whole-unit increment since last
+                             meter-state save (CP003-05 cadence) */
+    /* --- end of persisted 72 B block --- */
+    uint32_t vrms_mv;          /* 1.0.32.7.0.255 */
+    uint32_t irms_ma;          /* 1.0.31.7.0.255 */
+    uint32_t freq_cHz;         /* 1.0.14.7.0.255 */
+    bool     tamper;           /* event log entry on rising edge */
+    uint32_t tamper_count;
+    uint32_t window_seq;
     uint32_t period_avg_q12; /* EMA of period_samples, Q12 (5bc) */
 } dlms_objects_t;
+
+#define DLMS_GAIN_Q14_ONE 16384u
+#define DLMS_GAIN_Q14_MIN 8192u    /* 0.5x */
+#define DLMS_GAIN_Q14_MAX 24576u   /* 1.5x */
 
 /* Set factory phase-calibration coefficient (microradians, signed).
  * It is the total rotation eps of the measured (P,Q) vector:
@@ -43,9 +73,15 @@ typedef struct {
  * LEADS by phi (P reads high at lagging PF, OPTION_A_PART2 sign)
  * contributes -phi. Factory procedure adjusts it until P is exact
  * at PF0.5 lag / 50 Hz; the sign is found by that procedure, not
- * assumed from the sensor datasheet. Persisted by the factory procedure
- * (sec_store provisioning is the intended home; not yet wired). */
+ * assumed from the sensor datasheet. Persisted in the meter-state
+ * record (fw/meter_state.h, CP003-05). */
 void dlms_set_phase_cal(dlms_objects_t *o, int32_t urad);
+
+/* Set gain calibration (Q14). Returns false and leaves the old
+ * value if outside DLMS_GAIN_Q14_MIN..MAX. Caller must also
+ * program RTL M_GAIN_Q14 with the same value (main.c does at
+ * boot from the restored record). */
+bool dlms_set_gain_q14(dlms_objects_t *o, uint32_t gain_q14);
 
 void dlms_init(dlms_objects_t *o);
 

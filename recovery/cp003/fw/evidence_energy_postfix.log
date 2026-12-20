@@ -1,0 +1,24 @@
+CP003-03 post-fix gcc sanitizer 2026-12-20T11:14:40+00:00
+  2000x1840W: active_import=204 p_acc_imp=31990816262701056 expect whole=204 rem=31990816262701056
+ok: 2000 windows whole units exact
+ok: fractional accumulator retains only remainder
+ok: remainder invariant 0 <= acc < 2^56
+ok: other registers untouched
+  long: A+=351317 A-=351256 R+=175655 R-=175631 (36M windows)
+ok: A+ exact long
+ok: A- exact long
+FAIL: R+ exact long (line 98)
+FAIL: R- exact long (line 100)
+ok: tiny P no frac loss
+FAIL: tiny Q no frac loss (line 112)
+ok: restored remainder crosses unit exactly
+ok: legacy whole-in-acc normalised
+ok: fault sums: remainder invariant holds
+ok: register saturates at INT64_MAX
+ok: creep window adds no active energy
+CP003 ENERGY FAILURES: 3
+exit=1
+--- clang sanitizer ---
+/usr/bin/ld: cannot find /usr/lib/llvm-23/lib/clang/23/lib/x86_64-pc-linux-gnu/libclang_rt.ubsan_standalone.a: No such file or directory
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+exit=1

@@ -1,0 +1,42 @@
+section,label,M,raw_med,raw_pass,cic_med,cic_pass,droop_med,droop_pass,note
+multibit,15lvl ideal 225Hz,32,88.604,29,,,88.604,29,raw=feedback(defective recording) droop=digital(corrected)
+multibit,15lvl dac0.5% 225Hz,32,88.957,31,,,67.202,1,raw=feedback(defective recording) droop=digital(corrected)
+multibit,15lvl dac2% 225Hz,32,89.836,29,,,55.277,0,raw=feedback(defective recording) droop=digital(corrected)
+multibit,15lvl dac0.5% 50Hz,32,87.784,27,,,60.563,0,raw=feedback(defective recording) droop=digital(corrected)
+multibit,7lvl ideal 225Hz,32,84.141,14,,,84.141,14,raw=feedback droop=digital
+multibit,7lvl dac0.5% 225Hz,32,83.97,14,,,63.854,0,raw=feedback droop=digital
+multibit,7lvl dac2% 225Hz,32,82.458,11,,,51.93,0,raw=feedback droop=digital
+onebit_main,50Hz N65536 M64 201mV,64,69.429,4,91.162,64,91.007,64,
+onebit_main,225Hz N65536 M64 201mV,64,68.473,3,91.152,64,91.102,64,
+onebit_main,475Hz N65536 M32 201mV,32,69.017,2,90.865,32,90.949,32,
+onebit_main,225Hz N262144 M32 201mV,32,75.36,4,90.736,32,90.633,32,
+onebit_main,225Hz N65536 M32 20mV,32,49.672,0,70.966,0,70.853,0,
+estimator,raw_hist_2ndhalf_rect,64,68.473,3,,,,,225Hz M64 unless N262k
+estimator,raw_full_rect,64,67.786,3,,,,,225Hz M64 unless N262k
+estimator,cic_2ndhalf,64,91.152,64,,,,,225Hz M64 unless N262k
+estimator,droop_2ndhalf,64,91.102,64,,,,,225Hz M64 unless N262k
+estimator,raw_2ndhalf_hann_hw2,64,86.093,38,,,,,225Hz M64 unless N262k
+estimator,raw_2ndhalf_blackman_hw3,64,84.86,30,,,,,225Hz M64 unless N262k
+estimator,segment_zeropad_sinc3,64,72.465,1,,,,,225Hz M64 unless N262k
+estimator,segment_circular_fir,64,68.828,3,,,,,225Hz M64 unless N262k
+estimator,continuous_linear_fir,64,91.362,64,,,,,225Hz M64 unless N262k
+estimator,truncated_then_cic_droop_N262k,32,90.671,32,,,,,225Hz M64 unless N262k
+estimator,continuous_cic_droop_N262k,32,90.633,32,,,,,225Hz M64 unless N262k
+sweep,freq 50Hz M32(subset),32,68.706,2,91.043,32,90.909,32,subset of main
+sweep,freq 225Hz M32(subset),32,69.056,2,91.124,32,90.903,32,subset of main
+sweep,freq 475Hz M32,32,69.017,2,90.865,32,90.949,32,subset of main
+sweep,freq 125Hz M32,32,69.041,2,90.979,32,90.92,32,
+sweep,amp 100mV M32,32,63.291,0,84.887,15,84.853,13,
+sweep,amp 320mV M32,32,74.238,5,94.977,32,94.878,32,
+sweep,amp 360mV M32,32,74.974,4,96.078,32,95.889,32,
+sweep,offset zero M32,32,84.462,15,90.892,32,90.797,32,
+sweep,offset +10uV M32,32,67.037,0,90.989,32,90.869,32,
+sweep,offset +100uV M32,32,79.237,4,91.006,32,91.039,32,
+sweep,offset +1mV M32,32,78.063,7,91.033,32,90.964,32,
+sweep,offset -1mV M32,32,75.089,5,90.939,32,90.855,32,
+sweep,IC zero sigma M32,32,68.989,0,90.954,32,90.938,32,
+sweep,IC large sigma M32,32,69.058,2,91.025,32,90.907,32,
+sweep,noise off sigma M32,32,71.795,3,110.238,32,107.938,32,
+sweep,dither off sigma M32,32,69.047,1,91.184,32,91.02,32,
+sweep,noise+dither off sigma M32,32,69.88,3,112.167,32,109.065,32,
+sweep,record N131072 225Hz M32,32,73.281,1,90.923,32,90.886,32,

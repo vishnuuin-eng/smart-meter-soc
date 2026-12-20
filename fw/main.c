@@ -40,7 +40,7 @@
 #define MB_PCAL_HI   11u
 #define MB_QCOUNT    12u
 #define MB_TAMPER    13u
-#define MB_PACC_LO   14u  /* dlms p_acc_imp (1e-2 kWh * 2^56) */
+#define MB_PACC_LO   14u  /* p_acc_imp remainder (CP003-03) */
 #define MB_PACC_HI   15u
 #define MB_RTC_ALARM 16u  /* RTC alarm interrupts handled (5q) */
 #define MB_UART_COUNT 17u /* UART bytes received (5r) */
@@ -69,6 +69,8 @@ static dlms_profile_t g_profile;  /* 5ad: 64x16 B SRAM ring */
 static profile_flash_t g_pf;      /* 5ae: SPI flash profile log */
 static pf_ops_t g_pf_ops;
 static uint32_t g_pf_flushed;     /* captures already written to flash */
+static uint64_t g_creep_thresh;   /* CP003-05 restored creep thresh */
+static uint32_t g_ms_seq;         /* window_seq at last state save */
 static sec_store_t g_sec;         /* 5ak: provisioning + IC store */
 static dlms_assoc_cfg_t g_assoc;  /* filled from g_sec at boot */
 /* UART RX ring: ISR enqueues, main loop runs the HDLC parser and
@@ -238,6 +240,7 @@ static int overlay_run(uint32_t slot)
     return e ? e(&g_ovl_ctx) : -1;
 }
 
+
 /* SET-normal hook for dlms_hdlc (association gating already done
  * there). Overlay missing/corrupt answers temporary-failure (2)
  * instead of dropping, so the client knows SET exists but the
@@ -290,32 +293,22 @@ static int32_t blk_hook(void *unused, dlms_hdlc_t *h, uint8_t op,
                         dlms_profile_entry_t *staging)
 {
     (void)unused;
-    uint32_t slot;
-    switch (op) {
-    case DLMS_BLK_OP_PARSE_RANGE:
-        g_ovl_ctx.kind = OVERLAY_KIND_BLK_PARSE_RANGE;
-        slot = OVERLAY_SLOT_BLK_PARSE; break;
-    case DLMS_BLK_OP_COUNT:
-        g_ovl_ctx.kind = OVERLAY_KIND_BLK_COUNT;
-        slot = OVERLAY_SLOT_BLK_COUNT; break;
-    case DLMS_BLK_OP_FETCH:
-        g_ovl_ctx.kind = OVERLAY_KIND_BLK_FETCH;
-        slot = OVERLAY_SLOT_BLK_FETCH; break;
-    case DLMS_BLK_OP_SCAN_INIT:
-        g_ovl_ctx.kind = OVERLAY_KIND_BLK_SCAN_INIT;
-        slot = OVERLAY_SLOT_BLK_FETCH; break;
-    case DLMS_BLK_OP_LAST4:
-        g_ovl_ctx.kind = OVERLAY_KIND_BLK_LAST4;
-        slot = OVERLAY_SLOT_BLK_LAST4; break;
-    case DLMS_BLK_OP_DATABLOCK:
-        g_ovl_ctx.kind = OVERLAY_KIND_BLK_DATABLOCK;
-        slot = OVERLAY_SLOT_BLK_ENCODE; break;
-    case DLMS_BLK_OP_ENCODE:
-        g_ovl_ctx.kind = OVERLAY_KIND_BLK_ENCODE;
-        slot = OVERLAY_SLOT_BLK_ENCODE; break;
-    default:
-        return -1;
-    }
+    /* CP003-06 size: arithmetic op->kind/slot mapping replaces the
+     * switch (verified against dlms_block.h/overlay_dlms.h):
+     * op 0..6, kind = op+6 except SCAN_INIT(2)->12, FETCH(3)->8;
+     * slot = BLK_PARSE + min(op,4)*0x800 (DATABLOCK/ENCODE share
+     * the ENCODE slot, SCAN_INIT/FETCH share the FETCH slot --
+     * note op order in dlms_block.h is PARSE,COUNT,SCAN,FETCH,
+     * LAST4,DATABLOCK,ENCODE, so slot index is not op for
+     * SCAN/FETCH: both map to FETCH slot index 2). */
+    if (op > DLMS_BLK_OP_ENCODE) return -1;
+    /* Packed nibbles, not tables: imem ROM is not data-readable
+     * on this SoC, so const arrays would read back garbage.
+     * kind nibbles (op0 first): 6,7,12,8,9,10,11 = 0xBA98C76;
+     * slot-index nibbles: 0,1,2,2,3,4,4 = 0x04432210. */
+    g_ovl_ctx.kind = (uint8_t)((0x0BA98C76u >> (op * 4u)) & 0xFu);
+    uint32_t slot = OVERLAY_SLOT_BLK_PARSE
+                  + ((0x04432210u >> (op * 4u)) & 0xFu) * 0x800u;
     g_ovl_ctx.hdlc = h;
     g_ovl_ctx.apdu = d; g_ovl_ctx.alen = avail;
     g_ovl_ctx.resp = resp; g_ovl_ctx.cap = cap;
@@ -323,6 +316,33 @@ static int32_t blk_hook(void *unused, dlms_hdlc_t *h, uint8_t op,
     g_ovl_ctx.blk_arg = arg; g_ovl_ctx.blk_arg2 = arg2;
     g_ovl_ctx.blk_staging = staging;
     return overlay_run(slot);
+}
+
+/* Service DLMS HDLC bytes queued by the UART ISR. Outlined from
+ * main (CP003-06): the 176 B tx buffer then lives in this frame,
+ * not main's, so overlay save/load call chains from the main loop
+ * do not stack on top of it. */
+__attribute__((noinline)) static void service_dlms(void)
+{
+    while (g_rx_tail != g_rx_head) {
+        uint8_t tx[DLMS_MAX_FRAME];
+        uint8_t b = g_rx_ring[g_rx_tail];
+        g_rx_tail = (uint8_t)((g_rx_tail + 1u) & (RX_RING_SIZE - 1u));
+        uint16_t n = dlms_hdlc_feed(&g_hdlc, &g_dlms, b, tx);
+        /* 5ak persist-before-reply: an accepted client IC (or
+         * a TX ceiling extension) must reach flash before the
+         * response leaves, so a power cut cannot resurrect a
+         * replayed counter. On failure drop the response. */
+        if (n && sec_needs_persist(&g_sec)) {
+            if (!sec_persist(&g_sec)) {
+                n = 0;
+                MAILBOX[MB_SEC_STAT] = 3u;
+            }
+            MAILBOX[MB_SEC_TX_IC] = g_sec.tx_ic;
+            MAILBOX[MB_SEC_RX_IC] = g_sec.rx_ic_last;
+        }
+        for (uint16_t k = 0; k < n; k++) uart_putc(tx[k]);
+    }
 }
 
 int main(void)
@@ -337,8 +357,8 @@ int main(void)
     g_hdlc.profile = &g_profile;
     g_hdlc.profile_flash = &g_pf;  /* 5af: selective access scans
                                     * flash once pf_init sets ready */
-    REG32(M_GAIN_Q14) = 16384u;          /* 1.0 until factory calibration */
-    REG32(M_CREEP_TH_LO) = 0u;           /* creep threshold: disabled */
+    REG32(M_GAIN_Q14) = 16384u;          /* 1.0 until cal record loads */
+    REG32(M_CREEP_TH_LO) = 0u;           /* creep disabled until load */
     REG32(M_CREEP_TH_HI) = 0u;
     REG32(M_TAMPER_TH_LO) = 0u;
     REG32(M_TAMPER_TH_HI) = 0u;
@@ -372,6 +392,24 @@ int main(void)
             } else {
                 MAILBOX[MB_PF_STAT] = 3u;
             }
+            /* CP003-05: restore calibration + energy from the
+             * meter-state record (STATE_LOAD overlay slot). No valid
+             * record / no overlay image = defined uncalibrated
+             * defaults already in g_dlms (cal_valid=false, gain
+             * 1.0, phase 3100 urad, creep disabled, energy zero),
+             * exactly the pre-CP003 behaviour. Interrupts are
+             * still off here, so the load cannot tear.
+             * g_ovl_ctx.ops (pf_init hook above) and creep_thresh
+             * (here) are set once and no other hook overwrites
+             * them; the save path relies on that -- keep it true
+             * when adding hooks. */
+            g_ovl_ctx.kind = OVERLAY_KIND_STATE_LOAD;
+            g_ovl_ctx.dlms = &g_dlms;
+            g_ovl_ctx.creep_thresh = &g_creep_thresh;
+            (void)overlay_run(OVERLAY_SLOT_STATE_LOAD);
+            REG32(M_GAIN_Q14) = g_dlms.gain_q14;
+            REG32(M_CREEP_TH_LO) = (uint32_t)g_creep_thresh;
+            REG32(M_CREEP_TH_HI) = (uint32_t)(g_creep_thresh >> 32);
             /* 5ak: DLMS security store @0x0C0000. Provisioned +
              * IC reservation persisted -> association with the
              * provisioned mechanisms. Flash present but no valid
@@ -443,26 +481,7 @@ int main(void)
     __asm__ volatile("csrs mstatus, %0" :: "r"(1u << 3));
 
     for (;;) {
-        /* Service DLMS HDLC bytes queued by the UART ISR. */
-        while (g_rx_tail != g_rx_head) {
-            uint8_t tx[DLMS_MAX_FRAME];
-            uint8_t b = g_rx_ring[g_rx_tail];
-            g_rx_tail = (uint8_t)((g_rx_tail + 1u) & (RX_RING_SIZE - 1u));
-            uint16_t n = dlms_hdlc_feed(&g_hdlc, &g_dlms, b, tx);
-            /* 5ak persist-before-reply: an accepted client IC (or
-             * a TX ceiling extension) must reach flash before the
-             * response leaves, so a power cut cannot resurrect a
-             * replayed counter. On failure drop the response. */
-            if (n && sec_needs_persist(&g_sec)) {
-                if (!sec_persist(&g_sec)) {
-                    n = 0;
-                    MAILBOX[MB_SEC_STAT] = 3u;
-                }
-                MAILBOX[MB_SEC_TX_IC] = g_sec.tx_ic;
-                MAILBOX[MB_SEC_RX_IC] = g_sec.rx_ic_last;
-            }
-            for (uint16_t k = 0; k < n; k++) uart_putc(tx[k]);
-        }
+        service_dlms();
         /* 5ae: flush captured profile entries to flash. The
          * SRAM ring holds the newest 64, so entries flushed
          * late are read back from its tail; a flush failure
@@ -484,6 +503,29 @@ int main(void)
             else
                 MAILBOX[MB_PF_STAT] = 3u;
             g_pf_flushed++;
+        }
+        /* CP003-05: persist calibration+energy at most every 60
+         * windows (120 s) and only when a whole-unit increment
+         * landed since the last save (state_dirty). Wear: 42
+         * records/sector, sectors alternate, so an erase at most
+         * every 84 min of continuous dirty saves; power-fail
+         * energy loss is bounded by 120 s + one torn record
+         * (fallback). A hardware power-fail save trigger would
+         * cut both -- flagged in CP003 report, not present here.
+         * The payload masks interrupts only for the persisted-
+         * block copy, so the record cannot tear across a window;
+         * scan/program/erase run with interrupts on. */
+        /* overlay_run gates on flash presence; absent flash just
+         * retries (and re-dirties) each cadence, no SPI traffic */
+        if (g_dlms.state_dirty
+            && g_dlms.window_seq - g_ms_seq >= 60u) {
+            g_ovl_ctx.kind = OVERLAY_KIND_STATE_SAVE;
+            g_ovl_ctx.dlms = &g_dlms;
+            /* ctx.ops + ctx.creep_thresh set once at boot (above);
+             * overlay_run gates on ops, so no flash = no deref */
+            if (overlay_run(OVERLAY_SLOT_STATE_SAVE) != 1)
+                g_dlms.state_dirty = true;   /* retry next cadence */
+            g_ms_seq = g_dlms.window_seq;
         }
         /* Sleep until the next IRQ. MIE off around the check+WFI so
          * a byte arriving in between cannot be slept through: WFI

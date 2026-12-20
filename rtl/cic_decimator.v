@@ -27,19 +27,26 @@ module cic_decimator #(parameter R=128) (
     reg signed [35:0] d1,d2,d3, c1,c2;
     reg [6:0] cnt;
     wire signed [35:0] comb_out = (i3 - d1) - d2 - d3;
-    // Only bits [21:4] of the comb are needed (18-bit output =
+    // Only bits [22:4] of the comb are needed (18-bit output =
     // comb_out >>> 4 truncated), so synthesis keeps the comb adders
-    // ~22 bits wide. For a valid bitstream from reset state
+    // ~23 bits wide. For a valid bitstream from reset state
     // |comb_out| <= R^3 = 2^21 (Hogenauer bound), hence scaled lies
-    // in [-131072, +131072] and the ONLY reachable 18-bit overflow
-    // is scaled == +131072 (comb[21:4] == 18'h20000, sustained
-    // all-ones input = modulator overrange), clamped to 131071.
-    // Two wider saturation forms were measured and rejected on PPA:
-    // 36-bit magnitude comparators +874 cells, sign-extension check
-    // +763 cells (both force full 36-bit comb adders).
+    // in [-131072, +131072]. Both endpoints truncate to
+    // comb[21:4] == 18'h20000: +131072 (sustained all-ones,
+    // modulator overrange) must clamp to +131071, while -131072
+    // (sustained all-zeros) is representable and must pass through
+    // as 18'h20000. CP003-04: the pre-fix clamp mapped BOTH to
+    // +131071, so sustained -1 read back as +full-scale (sign flip
+    // at negative overrange). comb_out[22] distinguishes them
+    // (+2^21: bit22=0; -2^21: bits[35:21] all 1, bit22=1) at the
+    // cost of one extra comb-adder bit. Two wider saturation forms
+    // were measured and rejected on PPA: 36-bit magnitude
+    // comparators +874 cells, sign-extension check +763 cells
+    // (both force full 36-bit comb adders).
     wire [17:0] trunc18 = comb_out[21:4];
     wire signed [17:0] saturated =
-        (trunc18 == 18'h20000) ? 18'sd131071 : trunc18;
+        (trunc18 == 18'h20000 && !comb_out[22]) ? 18'sd131071
+                                                : trunc18;
     always @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             i1<=0;i2<=0;i3<=0;d1<=0;d2<=0;d3<=0;c1<=0;c2<=0;cnt<=0;

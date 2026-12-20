@@ -1,0 +1,13 @@
+LVS PASS nfet_prim (layout vs golden, clean unique match)
+LVS PASS pfet_prim (layout vs golden, clean unique match)
+LVS PASS cap_prim (layout vs golden, clean unique match)
+LVS PASS res_prim (layout vs golden, clean unique match)
+LVS PASS pnp_prim (layout vs golden, clean unique match)
+LVS PASS cap_array_conn (layout vs golden, clean unique match)
+KLAYOUT nfet_prim violations=7 by_rule={'DCF.1d': 1, 'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+KLAYOUT pfet_prim violations=7 by_rule={'DCF.1d': 1, 'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+KLAYOUT cap_prim violations=6 by_rule={'DCF.1a': 1, 'DCF.1b': 1, 'PL.8': 1, 'M1.4': 1, 'M2.4': 1, 'M3.4': 1}
+KLAYOUT res_prim violations=7 by_rule={'DCF.1b': 1, 'M1.4': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+KLAYOUT pnp_prim violations=6 by_rule={'PL.8': 1, 'M2.4': 1, 'M3.4': 1, 'M4.4': 1, 'M5.4': 1, 'MT.3': 1}
+KLAYOUT cap_array_conn violations=6 by_rule={'DCF.1a': 1, 'DCF.1b': 1, 'PL.8': 1, 'M1.4': 1, 'M2.4': 1, 'M3.4': 1}
+LAYOUT LVS/KLAYOUT DONE (see per-cell lines above)

@@ -1,0 +1,255 @@
+
+Magic 8.3 revision 715 - Compiled on Fri Dec 18 06:18:43 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=4096]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology gf180mcuD ...
+10 Magic internal units = 1 Lambda
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+Scaled tech values by 10 / 1 to match internal grid scaling
+Loading gf180mcuD Device Generator Menu ...
+Loading "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp003/analog/scripts/make_primitives_ported.tcl" from command line.
+Cell nfet_prim_src couldn't be read
+No such file or directory
+Creating new cell
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.500 x 0.500   ( 0.000,  0.000), ( 0.500,  0.500)  0.250     
+lambda:    10.00 x 10.00   (  0.00,  0.00 ), ( 10.00,  10.00)  100.00    
+internal:    100 x 100     (     0,  0    ), (   100,  100  )  10000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 0.690,  5.000), ( 0.690,  5.000)
+lambda:     0.00 x 0.00    ( 13.80,  100.00), ( 13.80,  100.00)
+internal:      0 x 0       (   138,  1000 ), (   138,  1000 )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 1.500,  11.030), ( 1.500,  11.030)
+lambda:     0.00 x 0.00    ( 30.00,  220.60), ( 30.00,  220.60)
+internal:      0 x 0       (   300,  2206 ), (   300,  2206 )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 3.210,  5.000), ( 3.210,  5.000)
+lambda:     0.00 x 0.00    ( 64.20,  100.00), ( 64.20,  100.00)
+internal:      0 x 0       (   642,  1000 ), (   642,  1000 )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 1.950,  0.000), ( 1.950,  0.000)
+lambda:     0.00 x 0.00    ( 39.00,  0.00 ), ( 39.00,  0.00 )
+internal:      0 x 0       (   390,  0    ), (   390,  0    )
+PRIM nfet_prim DRC_DONE
+   Generating output for cell nfet_prim
+Extracting nfet_prim into nfet_prim.ext:
+Processing nfet_prim
+exttospice finished.
+Extracting nfet_prim into nfet_prim.ext:
+Processing nfet_prim
+exttospice finished.
+PRIM nfet_prim DONE
+Cell pfet_prim_src couldn't be read
+No such file or directory
+Creating new cell
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.500 x 0.500   ( 0.000,  0.000), ( 0.500,  0.500)  0.250     
+lambda:    10.00 x 10.00   (  0.00,  0.00 ), ( 10.00,  10.00)  100.00    
+internal:    100 x 100     (     0,  0    ), (   100,  100  )  10000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 0.690,  5.000), ( 0.690,  5.000)
+lambda:     0.00 x 0.00    ( 13.80,  100.00), ( 13.80,  100.00)
+internal:      0 x 0       (   138,  1000 ), (   138,  1000 )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 1.500,  11.030), ( 1.500,  11.030)
+lambda:     0.00 x 0.00    ( 30.00,  220.60), ( 30.00,  220.60)
+internal:      0 x 0       (   300,  2206 ), (   300,  2206 )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 3.210,  5.000), ( 3.210,  5.000)
+lambda:     0.00 x 0.00    ( 64.20,  100.00), ( 64.20,  100.00)
+internal:      0 x 0       (   642,  1000 ), (   642,  1000 )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 1.950,  0.000), ( 1.950,  0.000)
+lambda:     0.00 x 0.00    ( 39.00,  0.00 ), ( 39.00,  0.00 )
+internal:      0 x 0       (   390,  0    ), (   390,  0    )
+PRIM pfet_prim DRC_DONE
+   Generating output for cell pfet_prim
+Extracting pfet_prim into pfet_prim.ext:
+Processing pfet_prim
+exttospice finished.
+Extracting pfet_prim into pfet_prim.ext:
+Processing pfet_prim
+exttospice finished.
+PRIM pfet_prim DONE
+Cell cap_prim_src couldn't be read
+No such file or directory
+Creating new cell
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.500 x 0.500   ( 0.000,  0.000), ( 0.500,  0.500)  0.250     
+lambda:    10.00 x 10.00   (  0.00,  0.00 ), ( 10.00,  10.00)  100.00    
+internal:    100 x 100     (     0,  0    ), (   100,  100  )  10000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 5.000,  5.000), ( 5.000,  5.000)
+lambda:     0.00 x 0.00    ( 100.00,  100.00), ( 100.00,  100.00)
+internal:      0 x 0       (  1000,  1000 ), (  1000,  1000 )
+Moving label "TOP" from metal5 to mimcapcontact in cell cap_prim.
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 0.300,  15.000), ( 0.300,  15.000)
+lambda:     0.00 x 0.00    (  6.00,  300.00), (  6.00,  300.00)
+internal:      0 x 0       (    60,  3000 ), (    60,  3000 )
+PRIM cap_prim DRC_DONE
+   Generating output for cell cap_prim
+Extracting cap_prim into cap_prim.ext:
+Processing cap_prim
+exttospice finished.
+Extracting cap_prim into cap_prim.ext:
+Processing cap_prim
+exttospice finished.
+PRIM cap_prim DONE
+Cell res_prim_src couldn't be read
+No such file or directory
+Creating new cell
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.500 x 0.500   ( 0.000,  0.000), ( 0.500,  0.500)  0.250     
+lambda:    10.00 x 10.00   (  0.00,  0.00 ), ( 10.00,  10.00)  100.00    
+internal:    100 x 100     (     0,  0    ), (   100,  100  )  10000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 1.500,  0.960), ( 1.500,  0.960)
+lambda:     0.00 x 0.00    ( 30.00,  19.20), ( 30.00,  19.20)
+internal:      0 x 0       (   300,  192  ), (   300,  192  )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 1.500,  115.620), ( 1.500,  115.620)
+lambda:     0.00 x 0.00    ( 30.00,  2312.40), ( 30.00,  2312.40)
+internal:      0 x 0       (   300,  23124), (   300,  23124)
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 0.000,  5.000), ( 0.000,  5.000)
+lambda:     0.00 x 0.00    (  0.00,  100.00), (  0.00,  100.00)
+internal:      0 x 0       (     0,  1000 ), (     0,  1000 )
+PRIM res_prim DRC_DONE
+   Generating output for cell res_prim
+Extracting res_prim into res_prim.ext:
+Processing res_prim
+exttospice finished.
+Extracting res_prim into res_prim.ext:
+Processing res_prim
+exttospice finished.
+PRIM res_prim DONE
+Cell pnp_prim couldn't be read
+No such file or directory
+Creating new cell
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.500 x 0.500   ( 0.000,  0.000), ( 0.500,  0.500)  0.250     
+lambda:    10.00 x 10.00   (  0.00,  0.00 ), ( 10.00,  10.00)  100.00    
+internal:    100 x 100     (     0,  0    ), (   100,  100  )  10000     
+Cell pnp_10p00x10p00_0 read from path /home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_fd_pr/mag
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 2.500   ( 4.500, -2.000), ( 5.500,  0.500)  2.500     
+lambda:    20.00 x 50.00   ( 90.00, -40.00), ( 110.00,  10.00)  1000.00   
+internal:    200 x 500     (   900, -400  ), (  1100,  100  )  100000    
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 0.400   ( 7.000,  0.750), ( 8.000,  1.150)  0.400     
+lambda:    20.00 x 8.00    ( 140.00,  15.00), ( 160.00,  23.00)  160.00    
+internal:    200 x 80      (  1400,  150  ), (  1600,  230  )  16000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 3.150   ( 7.000, -2.000), ( 8.000,  1.150)  3.150     
+lambda:    20.00 x 63.00   ( 140.00, -40.00), ( 160.00,  23.00)  1260.00   
+internal:    200 x 630     (  1400, -400  ), (  1600,  230  )  126000    
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 1.000   ( 9.500,  9.500), ( 10.500,  10.500)  1.000     
+lambda:    20.00 x 20.00   ( 190.00,  190.00), ( 210.00,  210.00)  400.00    
+internal:    200 x 200     (  1900,  1900 ), (  2100,  2100 )  40000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 1.000   ( 9.500,  9.500), ( 10.500,  10.500)  1.000     
+lambda:    20.00 x 20.00   ( 190.00,  190.00), ( 210.00,  210.00)  400.00    
+internal:    200 x 200     (  1900,  1900 ), (  2100,  2100 )  40000     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   0.800 x 0.800   ( 9.600,  9.600), ( 10.400,  10.400)  0.640     
+lambda:    16.00 x 16.00   ( 192.00,  192.00), ( 208.00,  208.00)  256.00    
+internal:    160 x 160     (  1920,  1920 ), (  2080,  2080 )  25600     
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )  area (units^2)
+
+microns:   1.000 x 12.500  ( 9.500, -2.000), ( 10.500,  10.500)  12.500    
+lambda:    20.00 x 250.00  ( 190.00, -40.00), ( 210.00,  210.00)  5000.00   
+internal:    200 x 2500    (  1900, -400  ), (  2100,  2100 )  500000    
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 5.000, -1.000), ( 5.000, -1.000)
+lambda:     0.00 x 0.00    ( 100.00, -20.00), ( 100.00, -20.00)
+internal:      0 x 0       (  1000, -200  ), (  1000, -200  )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 7.500, -1.000), ( 7.500, -1.000)
+lambda:     0.00 x 0.00    ( 150.00, -20.00), ( 150.00, -20.00)
+internal:      0 x 0       (  1500, -200  ), (  1500, -200  )
+Root cell box:
+           width x height  (   llx,  lly  ), (   urx,  ury  )
+
+microns:   0.000 x 0.000   ( 10.000, -1.000), ( 10.000, -1.000)
+lambda:     0.00 x 0.00    ( 200.00, -20.00), ( 200.00, -20.00)
+internal:      0 x 0       (  2000, -200  ), (  2000, -200  )
+PRIM pnp_prim DRC_DONE
+   Copying output for cell pnp_10p00x10p00_0 from $PDKPATH/libs.ref/gf180mcu_fd_pr/gds/pnp_10p00x10p00.gds
+   Generating output for cell pnp_prim
+Extracting pnp_10p00x10p00_0 into /home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_fd_pr/mag/pnp_10p00x10p00_0.ext:
+Processing pnp_10p00x10p00_0
+Extracting pnp_prim into pnp_prim.ext:
+Processing pnp_prim
+exttospice finished.
+Extracting pnp_10p00x10p00_0 into /home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_fd_pr/mag/pnp_10p00x10p00_0.ext:
+Processing pnp_10p00x10p00_0
+Extracting pnp_prim into pnp_prim.ext:
+Processing pnp_prim
+exttospice finished.
+PRIM pnp_prim DONE
+PRIMITIVES_PORTED_DONE

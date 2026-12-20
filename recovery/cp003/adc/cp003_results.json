@@ -1,0 +1,1353 @@
+{
+ "config": {
+  "seed_draws": 20261220,
+  "seed_dac": 20261222,
+  "seed_longrecord_noise": 20261221,
+  "fs_hz": 819200.0,
+  "fs_mv": 400.0,
+  "sigma_offset_mv": 1.23,
+  "spec_db": 85,
+  "band_hz": 500,
+  "historical": "rect FFT, 2nd half of raw bits, bins1..band excl signal",
+  "processed": "full bits -> integer CIC -> integer droop, SNDR on 2nd half of decimated record",
+  "numpy": "1.26.4",
+  "runtime_s": 168.0
+ },
+ "multibit": [
+  {
+   "label": "15lvl ideal 225Hz",
+   "levels": 15,
+   "dac_unit_sigma": 0.0,
+   "tone_hz": 225.0,
+   "feedback": {
+    "M": 32,
+    "med": 88.604,
+    "min": 84.273,
+    "p5": 84.508,
+    "p95": 91.193,
+    "pass85": 29,
+    "pass85_pct": 90.6
+   },
+   "digital": {
+    "M": 32,
+    "med": 88.604,
+    "min": 84.273,
+    "p5": 84.508,
+    "p95": 91.193,
+    "pass85": 29,
+    "pass85_pct": 90.6
+   },
+   "feedback_processed": {
+    "M": 32,
+    "med": 91.0,
+    "min": 89.246,
+    "p5": 89.864,
+    "p95": 92.229,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "digital_processed": {
+    "M": 32,
+    "med": 91.0,
+    "min": 89.246,
+    "p5": 89.864,
+    "p95": 92.229,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "alita_fb_med": 88.604,
+   "alita_dig_med": 88.604,
+   "alita_dig_pass": 29,
+   "match_fb": true,
+   "match_dig": true,
+   "dac_err_rms_lsb": 0.0,
+   "dac_err_max_lsb": 0.0,
+   "err_seq_rms_mv_med": 0.0,
+   "overload_frac_med": 0.0
+  },
+  {
+   "label": "15lvl dac0.5% 225Hz",
+   "levels": 15,
+   "dac_unit_sigma": 0.005,
+   "tone_hz": 225.0,
+   "feedback": {
+    "M": 32,
+    "med": 88.957,
+    "min": 84.262,
+    "p5": 85.405,
+    "p95": 92.269,
+    "pass85": 31,
+    "pass85_pct": 96.9
+   },
+   "digital": {
+    "M": 32,
+    "med": 67.202,
+    "min": 53.419,
+    "p5": 58.489,
+    "p95": 78.175,
+    "pass85": 1,
+    "pass85_pct": 3.1
+   },
+   "feedback_processed": {
+    "M": 32,
+    "med": 90.978,
+    "min": 89.256,
+    "p5": 89.862,
+    "p95": 92.306,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "digital_processed": {
+    "M": 32,
+    "med": 67.252,
+    "min": 53.412,
+    "p5": 58.531,
+    "p95": 79.332,
+    "pass85": 1,
+    "pass85_pct": 3.1
+   },
+   "alita_fb_med": 88.957,
+   "alita_dig_med": 67.202,
+   "alita_dig_pass": 1,
+   "match_fb": true,
+   "match_dig": true,
+   "dac_err_rms_lsb": 0.0086,
+   "dac_err_max_lsb": 0.0263,
+   "err_seq_rms_mv_med": 0.3624,
+   "overload_frac_med": 0.0
+  },
+  {
+   "label": "15lvl dac2% 225Hz",
+   "levels": 15,
+   "dac_unit_sigma": 0.02,
+   "tone_hz": 225.0,
+   "feedback": {
+    "M": 32,
+    "med": 89.836,
+    "min": 83.147,
+    "p5": 84.221,
+    "p95": 91.151,
+    "pass85": 29,
+    "pass85_pct": 90.6
+   },
+   "digital": {
+    "M": 32,
+    "med": 55.277,
+    "min": 41.317,
+    "p5": 46.59,
+    "p95": 66.667,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "feedback_processed": {
+    "M": 32,
+    "med": 90.988,
+    "min": 89.267,
+    "p5": 89.862,
+    "p95": 92.273,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "digital_processed": {
+    "M": 32,
+    "med": 55.327,
+    "min": 41.317,
+    "p5": 46.59,
+    "p95": 66.666,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "alita_fb_med": 89.836,
+   "alita_dig_med": 55.277,
+   "alita_dig_pass": 0,
+   "match_fb": true,
+   "match_dig": true,
+   "dac_err_rms_lsb": 0.0342,
+   "dac_err_max_lsb": 0.1053,
+   "err_seq_rms_mv_med": 1.4377,
+   "overload_frac_med": 0.0
+  },
+  {
+   "label": "15lvl dac0.5% 50Hz",
+   "levels": 15,
+   "dac_unit_sigma": 0.005,
+   "tone_hz": 50.0,
+   "feedback": {
+    "M": 32,
+    "med": 87.784,
+    "min": 79.618,
+    "p5": 82.445,
+    "p95": 91.913,
+    "pass85": 27,
+    "pass85_pct": 84.4
+   },
+   "digital": {
+    "M": 32,
+    "med": 60.563,
+    "min": 52.671,
+    "p5": 56.293,
+    "p95": 66.883,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "feedback_processed": {
+    "M": 32,
+    "med": 90.955,
+    "min": 89.375,
+    "p5": 89.835,
+    "p95": 92.187,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "digital_processed": {
+    "M": 32,
+    "med": 60.576,
+    "min": 52.65,
+    "p5": 56.281,
+    "p95": 66.918,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "alita_fb_med": 87.784,
+   "alita_dig_med": 60.563,
+   "alita_dig_pass": 0,
+   "match_fb": true,
+   "match_dig": true,
+   "dac_err_rms_lsb": 0.0086,
+   "dac_err_max_lsb": 0.0263,
+   "err_seq_rms_mv_med": 0.3624,
+   "overload_frac_med": 0.0
+  },
+  {
+   "label": "7lvl ideal 225Hz",
+   "levels": 7,
+   "dac_unit_sigma": 0.0,
+   "tone_hz": 225.0,
+   "feedback": {
+    "M": 32,
+    "med": 84.141,
+    "min": 75.415,
+    "p5": 76.554,
+    "p95": 91.647,
+    "pass85": 14,
+    "pass85_pct": 43.8
+   },
+   "digital": {
+    "M": 32,
+    "med": 84.141,
+    "min": 75.415,
+    "p5": 76.554,
+    "p95": 91.647,
+    "pass85": 14,
+    "pass85_pct": 43.8
+   },
+   "feedback_processed": {
+    "M": 32,
+    "med": 90.992,
+    "min": 89.245,
+    "p5": 89.8,
+    "p95": 92.306,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "digital_processed": {
+    "M": 32,
+    "med": 90.992,
+    "min": 89.245,
+    "p5": 89.8,
+    "p95": 92.306,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dac_err_rms_lsb": 0.0,
+   "err_seq_rms_mv_med": 0.0
+  },
+  {
+   "label": "7lvl dac0.5% 225Hz",
+   "levels": 7,
+   "dac_unit_sigma": 0.005,
+   "tone_hz": 225.0,
+   "feedback": {
+    "M": 32,
+    "med": 83.97,
+    "min": 75.661,
+    "p5": 77.121,
+    "p95": 91.359,
+    "pass85": 14,
+    "pass85_pct": 43.8
+   },
+   "digital": {
+    "M": 32,
+    "med": 63.854,
+    "min": 51.603,
+    "p5": 54.382,
+    "p95": 79.611,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "feedback_processed": {
+    "M": 32,
+    "med": 90.951,
+    "min": 89.23,
+    "p5": 89.85,
+    "p95": 92.275,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "digital_processed": {
+    "M": 32,
+    "med": 63.764,
+    "min": 51.524,
+    "p5": 54.316,
+    "p95": 81.527,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "dac_err_rms_lsb": 0.0056,
+   "err_seq_rms_mv_med": 0.4969
+  },
+  {
+   "label": "7lvl dac2% 225Hz",
+   "levels": 7,
+   "dac_unit_sigma": 0.02,
+   "tone_hz": 225.0,
+   "feedback": {
+    "M": 32,
+    "med": 82.458,
+    "min": 72.915,
+    "p5": 76.298,
+    "p95": 91.234,
+    "pass85": 11,
+    "pass85_pct": 34.4
+   },
+   "digital": {
+    "M": 32,
+    "med": 51.93,
+    "min": 39.503,
+    "p5": 42.302,
+    "p95": 70.246,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "feedback_processed": {
+    "M": 32,
+    "med": 90.941,
+    "min": 89.204,
+    "p5": 89.847,
+    "p95": 92.362,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "digital_processed": {
+    "M": 32,
+    "med": 51.887,
+    "min": 39.534,
+    "p5": 42.321,
+    "p95": 70.072,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "dac_err_rms_lsb": 0.0224,
+   "err_seq_rms_mv_med": 1.9794
+  }
+ ],
+ "onebit_main": [
+  {
+   "label": "50Hz N65536 M64 201mV",
+   "tone_hz": 50.0,
+   "raw_historical": {
+    "M": 64,
+    "med": 69.429,
+    "min": 59.787,
+    "p5": 61.358,
+    "p95": 86.195,
+    "pass85": 4,
+    "pass85_pct": 6.2
+   },
+   "cic": {
+    "M": 64,
+    "med": 91.162,
+    "min": 89.37,
+    "p5": 90.162,
+    "p95": 92.619,
+    "pass85": 64,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 64,
+    "med": 91.007,
+    "min": 89.293,
+    "p5": 90.082,
+    "p95": 92.497,
+    "pass85": 64,
+    "pass85_pct": 100.0
+   },
+   "alita_raw_med": 69.43,
+   "alita_proc_med": 91.01,
+   "alita_proc_pass": 64,
+   "match_raw": true,
+   "match_proc": true,
+   "cic_range": [
+    -66829,
+    66931
+   ],
+   "droop_range": [
+    -66868,
+    66965
+   ],
+   "droop_sat_count": 0,
+   "dc_out_mv_med": 0.0903,
+   "dc_out_mv_sd": 1.1255
+  },
+  {
+   "label": "225Hz N65536 M64 201mV",
+   "tone_hz": 225.0,
+   "raw_historical": {
+    "M": 64,
+    "med": 68.473,
+    "min": 59.219,
+    "p5": 60.009,
+    "p95": 83.085,
+    "pass85": 3,
+    "pass85_pct": 4.7
+   },
+   "cic": {
+    "M": 64,
+    "med": 91.152,
+    "min": 89.337,
+    "p5": 90.01,
+    "p95": 92.79,
+    "pass85": 64,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 64,
+    "med": 91.102,
+    "min": 89.158,
+    "p5": 89.8,
+    "p95": 92.67,
+    "pass85": 64,
+    "pass85_pct": 100.0
+   },
+   "alita_raw_med": 68.47,
+   "alita_proc_med": 91.1,
+   "alita_proc_pass": 64,
+   "match_raw": true,
+   "match_proc": true,
+   "cic_range": [
+    -66460,
+    66569
+   ],
+   "droop_range": [
+    -66861,
+    66963
+   ],
+   "droop_sat_count": 0,
+   "dc_out_mv_med": 0.0901,
+   "dc_out_mv_sd": 1.1255
+  },
+  {
+   "label": "475Hz N65536 M32 201mV",
+   "tone_hz": 475.0,
+   "raw_historical": {
+    "M": 32,
+    "med": 69.017,
+    "min": 58.885,
+    "p5": 60.262,
+    "p95": 84.969,
+    "pass85": 2,
+    "pass85_pct": 6.2
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.865,
+    "min": 89.004,
+    "p5": 89.859,
+    "p95": 92.119,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.949,
+    "min": 89.15,
+    "p5": 89.937,
+    "p95": 92.304,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "alita_raw_med": 69.02,
+   "alita_proc_med": 90.95,
+   "alita_proc_pass": 32,
+   "match_raw": true,
+   "match_proc": true,
+   "cic_range": [
+    -65092,
+    64843
+   ],
+   "droop_range": [
+    -66849,
+    66586
+   ],
+   "droop_sat_count": 0,
+   "dc_out_mv_med": -0.1383,
+   "dc_out_mv_sd": 1.1826
+  },
+  {
+   "label": "225Hz N262144 M32 201mV",
+   "tone_hz": 225.0,
+   "raw_historical": {
+    "M": 32,
+    "med": 75.36,
+    "min": 65.63,
+    "p5": 67.047,
+    "p95": 89.356,
+    "pass85": 4,
+    "pass85_pct": 12.5
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.736,
+    "min": 89.378,
+    "p5": 90.21,
+    "p95": 91.34,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.633,
+    "min": 89.269,
+    "p5": 90.094,
+    "p95": 91.264,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "alita_raw_med": 75.36,
+   "alita_proc_med": 90.63,
+   "alita_proc_pass": 32,
+   "match_raw": true,
+   "match_proc": true,
+   "cic_range": [
+    -66464,
+    66205
+   ],
+   "droop_range": [
+    -66864,
+    66601
+   ],
+   "droop_sat_count": 0,
+   "dc_out_mv_med": -0.1389,
+   "dc_out_mv_sd": 1.1828
+  },
+  {
+   "label": "225Hz N65536 M32 20mV",
+   "tone_hz": 225.0,
+   "raw_historical": {
+    "M": 32,
+    "med": 49.672,
+    "min": 38.837,
+    "p5": 40.422,
+    "p95": 64.982,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "cic": {
+    "M": 32,
+    "med": 70.966,
+    "min": 69.255,
+    "p5": 69.833,
+    "p95": 72.165,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 70.853,
+    "min": 69.172,
+    "p5": 69.77,
+    "p95": 72.052,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "alita_raw_med": 49.67,
+   "alita_proc_med": 70.85,
+   "alita_proc_pass": 0,
+   "match_raw": true,
+   "match_proc": true,
+   "cic_range": [
+    -7517,
+    7401
+   ],
+   "droop_range": [
+    -7555,
+    7440
+   ],
+   "droop_sat_count": 0,
+   "dc_out_mv_med": -0.1384,
+   "dc_out_mv_sd": 1.1826
+  }
+ ],
+ "estimators": {
+  "raw_hist_2ndhalf_rect": {
+   "M": 64,
+   "med": 68.473,
+   "min": 59.219,
+   "p5": 60.009,
+   "p95": 83.085,
+   "pass85": 3,
+   "pass85_pct": 4.7
+  },
+  "raw_full_rect": {
+   "M": 64,
+   "med": 67.786,
+   "min": 59.902,
+   "p5": 61.575,
+   "p95": 83.32,
+   "pass85": 3,
+   "pass85_pct": 4.7
+  },
+  "cic_2ndhalf": {
+   "M": 64,
+   "med": 91.152,
+   "min": 89.337,
+   "p5": 90.01,
+   "p95": 92.79,
+   "pass85": 64,
+   "pass85_pct": 100.0
+  },
+  "droop_2ndhalf": {
+   "M": 64,
+   "med": 91.102,
+   "min": 89.158,
+   "p5": 89.8,
+   "p95": 92.67,
+   "pass85": 64,
+   "pass85_pct": 100.0
+  },
+  "raw_2ndhalf_hann_hw2": {
+   "M": 64,
+   "med": 86.093,
+   "min": 77.805,
+   "p5": 78.662,
+   "p95": 91.63,
+   "pass85": 38,
+   "pass85_pct": 59.4
+  },
+  "raw_2ndhalf_blackman_hw3": {
+   "M": 64,
+   "med": 84.86,
+   "min": 76.256,
+   "p5": 77.182,
+   "p95": 91.777,
+   "pass85": 30,
+   "pass85_pct": 46.9
+  },
+  "segment_zeropad_sinc3": {
+   "M": 64,
+   "med": 72.465,
+   "min": 65.09,
+   "p5": 65.796,
+   "p95": 83.5,
+   "pass85": 1,
+   "pass85_pct": 1.6
+  },
+  "segment_circular_fir": {
+   "M": 64,
+   "med": 68.828,
+   "min": 59.571,
+   "p5": 60.365,
+   "p95": 83.527,
+   "pass85": 3,
+   "pass85_pct": 4.7
+  },
+  "continuous_linear_fir": {
+   "M": 64,
+   "med": 91.362,
+   "min": 89.678,
+   "p5": 90.083,
+   "p95": 93.029,
+   "pass85": 64,
+   "pass85_pct": 100.0
+  },
+  "truncated_then_cic_droop_N262k": {
+   "M": 32,
+   "med": 90.671,
+   "min": 89.161,
+   "p5": 89.888,
+   "p95": 91.874,
+   "pass85": 32,
+   "pass85_pct": 100.0
+  },
+  "continuous_cic_droop_N262k": {
+   "M": 32,
+   "med": 90.633,
+   "min": 89.269,
+   "p5": 90.094,
+   "p95": 91.264,
+   "pass85": 32,
+   "pass85_pct": 100.0
+  },
+  "raw_inband_floor_dbc_per_bin_med": -81.26,
+  "droop_inband_floor_dbc_per_bin_med": -103.89,
+  "raw_segment_endpoint_jump_med": 0.0,
+  "droop_segment_endpoint_jump_counts_med": 14329.5,
+  "raw_oob_floor_dbc_per_bin_med_bins1025_4096": -42.25,
+  "raw_total_to_inband_noise_power_db_med": 77.47
+ },
+ "sweeps": [
+  {
+   "label": "freq 50Hz M32(subset)",
+   "raw": {
+    "M": 32,
+    "med": 68.706,
+    "min": 59.787,
+    "p5": 60.939,
+    "p95": 85.206,
+    "pass85": 2,
+    "pass85_pct": 6.2
+   },
+   "cic": {
+    "M": 32,
+    "med": 91.043,
+    "min": 89.37,
+    "p5": 90.046,
+    "p95": 92.1,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.909,
+    "min": 89.293,
+    "p5": 90.041,
+    "p95": 92.059,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   }
+  },
+  {
+   "label": "freq 225Hz M32(subset)",
+   "raw": {
+    "M": 32,
+    "med": 69.056,
+    "min": 59.219,
+    "p5": 59.992,
+    "p95": 84.02,
+    "pass85": 2,
+    "pass85_pct": 6.2
+   },
+   "cic": {
+    "M": 32,
+    "med": 91.124,
+    "min": 89.337,
+    "p5": 89.848,
+    "p95": 92.165,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.903,
+    "min": 89.158,
+    "p5": 89.73,
+    "p95": 91.939,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   }
+  },
+  {
+   "label": "freq 475Hz M32",
+   "raw": {
+    "M": 32,
+    "med": 69.017,
+    "min": 58.885,
+    "p5": 60.262,
+    "p95": 84.969,
+    "pass85": 2,
+    "pass85_pct": 6.2
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.865,
+    "min": 89.004,
+    "p5": 89.859,
+    "p95": 92.119,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.949,
+    "min": 89.15,
+    "p5": 89.937,
+    "p95": 92.304,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   }
+  },
+  {
+   "label": "freq 125Hz M32",
+   "raw": {
+    "M": 32,
+    "med": 69.041,
+    "min": 59.785,
+    "p5": 61.181,
+    "p95": 85.176,
+    "pass85": 2,
+    "pass85_pct": 6.2
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.979,
+    "min": 89.341,
+    "p5": 90.148,
+    "p95": 92.108,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.92,
+    "min": 89.361,
+    "p5": 89.922,
+    "p95": 92.062,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1384,
+   "dc_out_mv_sd": 1.1826,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "amp 100mV M32",
+   "raw": {
+    "M": 32,
+    "med": 63.291,
+    "min": 52.815,
+    "p5": 53.467,
+    "p95": 77.468,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "cic": {
+    "M": 32,
+    "med": 84.887,
+    "min": 83.189,
+    "p5": 83.823,
+    "p95": 86.117,
+    "pass85": 15,
+    "pass85_pct": 46.9
+   },
+   "droop": {
+    "M": 32,
+    "med": 84.853,
+    "min": 83.067,
+    "p5": 83.812,
+    "p95": 85.949,
+    "pass85": 13,
+    "pass85_pct": 40.6
+   },
+   "dc_out_mv_med": -0.1384,
+   "dc_out_mv_sd": 1.1826,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "amp 320mV M32",
+   "raw": {
+    "M": 32,
+    "med": 74.238,
+    "min": 63.824,
+    "p5": 66.072,
+    "p95": 89.054,
+    "pass85": 5,
+    "pass85_pct": 15.6
+   },
+   "cic": {
+    "M": 32,
+    "med": 94.977,
+    "min": 93.186,
+    "p5": 93.837,
+    "p95": 96.524,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 94.878,
+    "min": 93.14,
+    "p5": 93.89,
+    "p95": 96.468,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1384,
+   "dc_out_mv_sd": 1.1826,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "amp 360mV M32",
+   "raw": {
+    "M": 32,
+    "med": 74.974,
+    "min": 64.28,
+    "p5": 66.07,
+    "p95": 90.083,
+    "pass85": 4,
+    "pass85_pct": 12.5
+   },
+   "cic": {
+    "M": 32,
+    "med": 96.078,
+    "min": 94.356,
+    "p5": 94.903,
+    "p95": 97.384,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 95.889,
+    "min": 94.459,
+    "p5": 94.933,
+    "p95": 97.297,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1384,
+   "dc_out_mv_sd": 1.1827,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "offset zero M32",
+   "raw": {
+    "M": 32,
+    "med": 84.462,
+    "min": 58.96,
+    "p5": 59.047,
+    "p95": 91.506,
+    "pass85": 15,
+    "pass85_pct": 46.9
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.892,
+    "min": 89.346,
+    "p5": 89.727,
+    "p95": 92.597,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.797,
+    "min": 89.311,
+    "p5": 89.64,
+    "p95": 92.558,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.0014,
+   "dc_out_mv_sd": 0.0008,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "offset +10uV M32",
+   "raw": {
+    "M": 32,
+    "med": 67.037,
+    "min": 63.228,
+    "p5": 63.715,
+    "p95": 68.304,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.989,
+    "min": 89.361,
+    "p5": 89.87,
+    "p95": 92.236,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.869,
+    "min": 89.39,
+    "p5": 89.761,
+    "p95": 92.215,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": 0.0086,
+   "dc_out_mv_sd": 0.0008,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "offset +100uV M32",
+   "raw": {
+    "M": 32,
+    "med": 79.237,
+    "min": 58.638,
+    "p5": 58.872,
+    "p95": 85.226,
+    "pass85": 4,
+    "pass85_pct": 12.5
+   },
+   "cic": {
+    "M": 32,
+    "med": 91.006,
+    "min": 89.303,
+    "p5": 89.831,
+    "p95": 92.312,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 91.039,
+    "min": 89.209,
+    "p5": 89.827,
+    "p95": 92.278,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": 0.0985,
+   "dc_out_mv_sd": 0.0008,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "offset +1mV M32",
+   "raw": {
+    "M": 32,
+    "med": 78.063,
+    "min": 58.073,
+    "p5": 58.459,
+    "p95": 88.727,
+    "pass85": 7,
+    "pass85_pct": 21.9
+   },
+   "cic": {
+    "M": 32,
+    "med": 91.033,
+    "min": 89.489,
+    "p5": 89.782,
+    "p95": 92.283,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.964,
+    "min": 89.446,
+    "p5": 89.773,
+    "p95": 91.967,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": 0.9973,
+   "dc_out_mv_sd": 0.0014,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "offset -1mV M32",
+   "raw": {
+    "M": 32,
+    "med": 75.089,
+    "min": 58.811,
+    "p5": 59.035,
+    "p95": 88.491,
+    "pass85": 5,
+    "pass85_pct": 15.6
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.939,
+    "min": 89.615,
+    "p5": 89.793,
+    "p95": 92.292,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.855,
+    "min": 89.549,
+    "p5": 89.773,
+    "p95": 92.059,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -1.0004,
+   "dc_out_mv_sd": 0.0016,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "IC zero sigma M32",
+   "raw": {
+    "M": 32,
+    "med": 68.989,
+    "min": 58.481,
+    "p5": 58.982,
+    "p95": 82.515,
+    "pass85": 0,
+    "pass85_pct": 0.0
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.954,
+    "min": 89.367,
+    "p5": 89.977,
+    "p95": 92.355,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.938,
+    "min": 89.16,
+    "p5": 90.014,
+    "p95": 92.396,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1384,
+   "dc_out_mv_sd": 1.1826,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "IC large sigma M32",
+   "raw": {
+    "M": 32,
+    "med": 69.058,
+    "min": 59.211,
+    "p5": 60.491,
+    "p95": 85.032,
+    "pass85": 2,
+    "pass85_pct": 6.2
+   },
+   "cic": {
+    "M": 32,
+    "med": 91.025,
+    "min": 89.274,
+    "p5": 89.824,
+    "p95": 92.321,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.907,
+    "min": 89.309,
+    "p5": 89.903,
+    "p95": 92.257,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1383,
+   "dc_out_mv_sd": 1.1826,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "noise off sigma M32",
+   "raw": {
+    "M": 32,
+    "med": 71.795,
+    "min": 61.932,
+    "p5": 62.795,
+    "p95": 85.704,
+    "pass85": 3,
+    "pass85_pct": 9.4
+   },
+   "cic": {
+    "M": 32,
+    "med": 110.238,
+    "min": 109.007,
+    "p5": 109.347,
+    "p95": 111.726,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 107.938,
+    "min": 106.485,
+    "p5": 106.61,
+    "p95": 109.729,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1387,
+   "dc_out_mv_sd": 1.1827,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "dither off sigma M32",
+   "raw": {
+    "M": 32,
+    "med": 69.047,
+    "min": 57.745,
+    "p5": 59.126,
+    "p95": 82.54,
+    "pass85": 1,
+    "pass85_pct": 3.1
+   },
+   "cic": {
+    "M": 32,
+    "med": 91.184,
+    "min": 89.262,
+    "p5": 89.799,
+    "p95": 92.362,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 91.02,
+    "min": 89.242,
+    "p5": 89.929,
+    "p95": 92.284,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1384,
+   "dc_out_mv_sd": 1.1826,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "noise+dither off sigma M32",
+   "raw": {
+    "M": 32,
+    "med": 69.88,
+    "min": 60.072,
+    "p5": 61.469,
+    "p95": 85.724,
+    "pass85": 3,
+    "pass85_pct": 9.4
+   },
+   "cic": {
+    "M": 32,
+    "med": 112.167,
+    "min": 110.6,
+    "p5": 110.695,
+    "p95": 113.586,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 109.065,
+    "min": 106.559,
+    "p5": 107.084,
+    "p95": 110.784,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1388,
+   "dc_out_mv_sd": 1.1827,
+   "droop_sat_count": 0
+  },
+  {
+   "label": "record N131072 225Hz M32",
+   "raw": {
+    "M": 32,
+    "med": 73.281,
+    "min": 64.926,
+    "p5": 65.028,
+    "p95": 84.086,
+    "pass85": 1,
+    "pass85_pct": 3.1
+   },
+   "cic": {
+    "M": 32,
+    "med": 90.923,
+    "min": 89.892,
+    "p5": 90.116,
+    "p95": 91.839,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "droop": {
+    "M": 32,
+    "med": 90.886,
+    "min": 89.713,
+    "p5": 90.01,
+    "p95": 91.708,
+    "pass85": 32,
+    "pass85_pct": 100.0
+   },
+   "dc_out_mv_med": -0.1382,
+   "dc_out_mv_sd": 1.1827,
+   "droop_sat_count": 0
+  }
+ ],
+ "synthetic": {
+  "true_inband_sndr_db": 129.81,
+  "raw_2ndhalf_rect": {
+   "M": 32,
+   "med": 67.02,
+   "min": 57.386,
+   "p5": 58.922,
+   "p95": 84.315,
+   "pass85": 1,
+   "pass85_pct": 3.1
+  },
+  "raw_full_rect": {
+   "M": 32,
+   "med": 70.355,
+   "min": 59.65,
+   "p5": 61.271,
+   "p95": 87.752,
+   "pass85": 4,
+   "pass85_pct": 12.5
+  },
+  "continuous_cic_2ndhalf": {
+   "M": 32,
+   "med": 126.39,
+   "min": 122.015,
+   "p5": 122.463,
+   "p95": 131.237,
+   "pass85": 32,
+   "pass85_pct": 100.0
+  },
+  "continuous_cic_droop_2ndhalf": {
+   "M": 32,
+   "med": 123.732,
+   "min": 115.194,
+   "p5": 117.884,
+   "p95": 129.392,
+   "pass85": 32,
+   "pass85_pct": 100.0
+  }
+ },
+ "amp_points": [
+  [
+   20.0,
+   70.853
+  ],
+  [
+   100.0,
+   84.853
+  ],
+  [
+   201.0,
+   91.102
+  ],
+  [
+   320.0,
+   94.878
+  ]
+ ],
+ "amp_85db_threshold_mv_interp": 101.7,
+ "rtl_selection": {
+  "min": 23,
+  "median": 34,
+  "max": 15
+ },
+ "rtl_selected_sndr": {
+  "min": 89.158,
+  "median": 91.106,
+  "max": 94.664
+ }
+}

@@ -1,0 +1,21 @@
+* NGSPICE file created from cap_array_conn.ext - technology: gf180mcuD
+
+.subckt cap_array_conn cs_top cs_bot cd_top cd_bot cf_top cf_bot
+X0 cs_top cs_bot cap_mim_2f0_m4m5_noshield c_width=31.6u c_length=31.6u
+X1 cd_top cd_bot cap_mim_2f0_m4m5_noshield c_width=31.6u c_length=31.6u
+X2 cf_top cf_bot cap_mim_2f0_m4m5_noshield c_width=44.79u c_length=44.79u
+C0 cf_bot cd_bot 0.81593f
+C1 cf_bot cf_top 5.4359f
+C2 cs_bot cs_top 3.81995f
+C3 cs_bot cd_bot 0.81618f
+C4 cs_bot cd_top 0.56144f
+C5 cd_bot cd_top 3.81995f
+C6 cd_bot cf_top 0.57116f
+C7 cf_top VSUBS 19.1065f
+C8 cd_top VSUBS 10.3556f
+C9 cd_bot VSUBS 5.26509f
+C10 cs_top VSUBS 10.9956f
+C11 cs_bot VSUBS 5.99185f
+C12 cf_bot VSUBS 8.0054f
+.ends
+

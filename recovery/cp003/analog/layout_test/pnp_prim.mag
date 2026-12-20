@@ -1,0 +1,32 @@
+magic
+tech gf180mcuD
+magscale 1 5
+timestamp 1797765557
+<< checkpaint >>
+rect -1005 -1205 2301 2301
+<< metal1 >>
+rect 450 -200 550 50
+<< via1 >>
+rect 950 950 1050 1050
+rect 700 75 800 115
+<< metal2 >>
+rect 700 -200 800 75
+<< via2 >>
+rect 960 960 1040 1040
+<< metal3 >>
+rect 950 1040 1050 1050
+rect 950 960 960 1040
+rect 1040 960 1050 1040
+rect 950 -200 1050 960
+use pnp_10p00x10p00_0  dev $PDKPATH/libs.ref/gf180mcu_fd_pr/mag
+timestamp 113033531
+transform 1 0 648 0 1 648
+box -648 -648 648 648
+<< labels >>
+rlabel metal1 500 -100 500 -100 0 C
+port 1 nsew
+rlabel metal2 750 -100 750 -100 0 B
+port 2 nsew
+rlabel metal3 1000 -100 1000 -100 0 E
+port 3 nsew
+<< end >>

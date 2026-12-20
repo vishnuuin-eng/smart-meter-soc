@@ -1,0 +1,39 @@
+CP003 RTL regressions final 2026-12-20T11:28:42+00:00
+--- tb_cic_cp003 ---
+ok: sustained -1 settles -131072 = -131072
+ok: sustained +1 clamps +131071 = 131071
+ok: sustained -1 again -131072 = -131072
+ok: alternating ~0 (0)
+ok: near-FS positive 129024
+ok: near-FS negative -129024
+ok: after reset sustained -1 = -131072
+ok: en=0 no valid pulses
+TB_CIC_CP003 PASS
+recovery/cp003/fw/tb_cic_cp003.v:102: $finish called at 85030000 (1ps)
+--- tb_soc_cic ---
+CIC sample_valid pulses in 1400 clks: 10 (expect 10)
+SOC_CIC TEST PASS
+tb/tb_soc_cic.v:36: $finish called at 14055000 (1ps)
+--- tb_soc_fw ---
+  mailbox magic=c0ffee01 seq=1 after 221540 cycles, samples fed=31677
+  mb: aimp=0/0 rimp=0/0 aexp=0/0 pcal=2090968278/5365 qcnt=12800 tamper=0 pacc=3655347200/1719313
+ok: firmware booted: mailbox magic written
+ok: exactly one accepted window (window 1 dropped)
+  P_CAL=23044590511318  Q_COUNT=12800
+ok: P_CAL positive (PF0.8 lag import, gain 1.0)
+ok: Q_COUNT == WINDOW (steady-state window)
+  p_acc=7384396761934848 unrotated=7367337582813612
+ok: p_acc = (P_CAL>>8)*81843 with 5bc phase rotation (+0.23%)
+ok: active_import == p_acc>>56
+ok: active_export == 0 (import-only window)
+ok: tamper_count == 0
+  vrms=230020 mV irms=10000 mA freq=5000 cHz
+ok: Vrms object ~230000 mV
+ok: Irms object ~10000 mA
+ok: freq object == 5000 cHz
+  sleeping after 388 extra cycles
+ok: CPU running, no fault/halt
+ok: CPU back in WFI sleep after ISR (clock-gateable)
+SOC_FW TEST PASS
+tb/tb_soc_fw.v:126: $finish called at 2221315000 (1ps)
+exit=0

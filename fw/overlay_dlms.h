@@ -47,6 +47,8 @@
 #define OVERLAY_KIND_BLK_DATABLOCK   10u
 #define OVERLAY_KIND_BLK_ENCODE      11u
 #define OVERLAY_KIND_BLK_SCAN_INIT   12u
+#define OVERLAY_KIND_STATE_LOAD      13u  /* CP003-05 meter state */
+#define OVERLAY_KIND_STATE_SAVE      14u
 
 typedef struct {
     uint8_t kind;
@@ -85,6 +87,12 @@ typedef struct {
     int32_t blk_arg;               /* want / first_total / n */
     int32_t blk_arg2;              /* raw-data length (kind 10) */
     dlms_profile_entry_t *blk_staging;  /* 4-entry batch buffer */
+    /* kinds 13/14 (CP003-05 meter state): dlms points at live
+     * g_dlms for both (LOAD at boot with interrupts off; SAVE
+     * masks interrupts for the block copy inside the payload);
+     * ops is the flash vtable above. */
+    dlms_objects_t *dlms;
+    uint64_t *creep_thresh;
 } overlay_ctx_t;
 
 /* Payload entry (offset 0 in the image). Also callable directly
@@ -99,4 +107,6 @@ int overlay_blk_count_entry(void *ctx);
 int overlay_blk_fetch_entry(void *ctx);
 int overlay_blk_last4_entry(void *ctx);
 int overlay_blk_encode_entry(void *ctx);
+int overlay_state_load_entry(void *ctx);
+int overlay_state_save_entry(void *ctx);
 #endif

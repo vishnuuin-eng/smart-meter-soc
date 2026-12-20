@@ -10,11 +10,13 @@
  * at 0x0C5000 (pf_append, 5bf), AARE at 0x0C5800 (build_aare,
  * 5bf), and the CP002-06 block-transfer phases BLK_PARSE
  * 0x0C6000, BLK_COUNT 0x0C6800, BLK_FETCH 0x0C7000,
- * BLK_LAST4 0x0C7800, BLK_ENCODE 0x0C8000 (0x0C8800 reserved
- * for the future event-log overlay). Each slot: header 16 B
+ * BLK_LAST4 0x0C7800, BLK_ENCODE 0x0C8000, STATE 0x0C8800
+ * (CP003-05 meter-state load/save; this was the reserved
+ * event-log slot -- event log moves above the meter-state
+ * sectors at 0x0CA000-0x0CC000). Each slot: header 16 B
  * + payload <= 1024 B. Existing regions are unmoved
  * (flash-map compatible); event/billing logs move above
- * 0x0C9000. Factory provisioning must write all nine images;
+ * 0x0CB000. Factory provisioning must write all ten images;
  * a missing block image degrades profile-buffer GET to
  * temporary-failure, metering unaffected.
  * Header (little-endian): magic "OVL1", len u32, crc32 u32
@@ -45,6 +47,8 @@
 #define OVERLAY_SLOT_BLK_FETCH  0x0C7000u
 #define OVERLAY_SLOT_BLK_LAST4  0x0C7800u
 #define OVERLAY_SLOT_BLK_ENCODE 0x0C8000u
+#define OVERLAY_SLOT_STATE_LOAD 0x0C8800u  /* CP003-05 */
+#define OVERLAY_SLOT_STATE_SAVE 0x0C9000u  /* CP003-05 */
 #define OVERLAY_FLASH_ADDR OVERLAY_SLOT_DLMS /* 5bd name */
 #define OVERLAY_BASE       0x4C00u
 #define OVERLAY_MAX        1024u

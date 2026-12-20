@@ -1,0 +1,16 @@
+=== CP003 failing-first: CIC (pre-fix) 2026-12-20T11:14:03+00:00 ===
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/cp002/eda/bin/iverilog
+FAIL: sustained -1 settles -131072 = 131071 expect -131072
+ok: sustained +1 clamps +131071 = 131071
+FAIL: sustained -1 again -131072 = 131071 expect -131072
+ok: alternating ~0 (0)
+ok: near-FS positive 129024
+ok: near-FS negative -129024
+FAIL: after reset sustained -1 = 131071 expect -131072
+ok: en=0 no valid pulses
+TB_CIC_CP003 FAIL errors=3
+recovery/cp003/fw/tb_cic_cp003.v:102: $finish called at 85030000 (1ps)
+exit=0
+delta/window 7365870000000000 acc_before_overflow 9222069240000000000 windows_before 1252 overflow_window_1indexed 1253
+energy_kwh_at_overflow 127.95439999999999
+2^63-1 9223372036854775807

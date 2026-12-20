@@ -1,0 +1,16 @@
+* NGSPICE file created from pfet_prim.ext - technology: gf180mcuD
+
+.subckt pfet_prim D G S B
+X0 S G D B pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+C0 B G 1.11644f
+C1 B D 1.0493f
+C2 B S 1.0493f
+C3 G D 0.29578f
+C4 G S 0.29578f
+C5 D S 0.16109f
+C6 S VSUBS 0
+C7 D VSUBS 0
+C8 G VSUBS 0.12616f
+C9 B VSUBS 7.59347f
+.ends
+
