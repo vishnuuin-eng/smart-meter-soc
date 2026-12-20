@@ -19,7 +19,8 @@
  * (from/to entry, from/to selected value), scanned over the
  * flash log when ready, else the SRAM ring. Other
  * selectors/objects -> error 250.
- * Block transfer (5bf): a GET-normal on the profile buffer
+ * Block transfer (5bf, overlay-relocated CP002-06): a
+ * GET-normal on the profile buffer
  * (plain = whole buffer chronological, or selective access)
  * whose A-XDR array does not fit one APDU answers
  * GET-response-with-datablock (C4 02) block 1 and streams the
@@ -157,6 +158,22 @@ struct dlms_hdlc_s {
     uint8_t  blk_use_flash;
     uint8_t  blk_has_pending;
     uint8_t  blk_done;             /* source exhausted / past range */
+    /* Block-transfer phase hook (CP002-06): the cluster lives
+     * in SPI-flash overlay slots (fw/dlms_block.h ops); this
+     * hook runs one phase. NULL or a -1 return = overlay
+     * unavailable: profile-buffer GET answers temporary-
+     * failure, GET-next drops and aborts the transfer;
+     * metering and other GETs never depend on it. Host tests
+     * install dlms_blk_hook_direct. Staging holds one fetched
+     * batch of <=4 entries between FETCH and ENCODE phases
+     * (bss, so overlay loads cannot clobber it). */
+    int32_t (*blk_hook)(void *ctx, dlms_hdlc_t *h, uint8_t op,
+                        const uint8_t *d, uint16_t avail,
+                        uint8_t invoke, int32_t arg, int32_t arg2,
+                        uint8_t *resp, uint16_t cap,
+                        dlms_profile_entry_t *staging);
+    void *blk_hook_ctx;
+    dlms_profile_entry_t blk_staging[4];
 };
 
 void dlms_hdlc_init(dlms_hdlc_t *h);

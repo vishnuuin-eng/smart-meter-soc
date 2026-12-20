@@ -1,0 +1,22 @@
+POS PASS nfet
+POS PASS pfet
+POS PASS cap
+POS PASS res
+POS PASS res1k
+POS PASS pnp
+POS PASS cap_array_conn
+NEG PASS nfet_wrong_w (correctly rejected)
+NEG PASS nfet_gate_drain_swap (correctly rejected)
+NEG PASS nfet_bulk_wrong (correctly rejected)
+NEG PASS pfet_wrong_l (correctly rejected)
+NEG PASS cap_wrong_size (correctly rejected)
+NEG PASS cap_shorted (correctly rejected)
+NEG PASS res_wrong_length (correctly rejected)
+NEG PASS res_sub_wrong (correctly rejected)
+NEG PASS pnp_emitter_base_swap (correctly rejected)
+NEG PASS cap_array_cf_wrong (correctly rejected)
+STAGE A PASS (netgen golden pos/neg; layout not yet qualified)
+STAGE B: magic executes -- running primitive generation (bounded)
+recovery/cp002/eda/primitives/run_primitive_qualification.sh: line 73: 10545 Segmentation fault      timeout 300 magic -dnull -noconsole -rcfile "$PDK_ROOT/gf180mcuD/libs.tech/magic/gf180mcuD.magicrc" "$HERE/magic/make_primitives.tcl" > make_primitives.log 2>&1
+PRIM nfet_prim DRC_COUNT 
+STAGE B FAIL generation

@@ -1,0 +1,62 @@
+ok: SNRM -> UA exact
+ok: GET active import exact frame
+ok: GET Vrms 230000 mV, sequence numbers advance
+ok: GET Vrms scaler-unit {-3, V=35}
+ok: GET clock 2026-12-18 07:..
+ok: unknown OBIS -> error 4
+ok: wrong class -> error 9
+ok: GET with-list energy+freq
+ok: bad FCS dropped
+ok: other server address ignored
+ok: junk/idle flags ignored
+ok: resync after junk
+  window: p_acc=7367301841320768 vrms=229997 irms=9999 freq=5000
+ok: energy/window 0.1022 x1e-2 kWh (1840 W, was 0.0724)
+ok: Vrms ~230000 mV
+ok: Irms ~10000 mA
+ok: freq 5000 cHz
+ok: 10 windows -> active_import == 1
+ok: tamper counted, zero period -> freq 0
+ok: profile: no capture at 07:18 (unaligned)
+ok: profile: capture at 07:30 slot
+ok: profile: same slot not captured twice
+ok: profile: second capture at 08:00
+ok: profile: entry packs energy/V/I/freq
+ok: profile: packed timestamp round-trips
+ok: GET profile entries_in_use == 2
+ok: GET profile_entries == 64
+ok: GET capture_period == 1800 s
+ok: GET profile buffer: 2 entries, first energy 12345
+ok: GET profile buffer: second energy 12400
+ok: GET capture_objects: array of 5, clock first
+ok: profile OBIS with class 3 -> error 9
+ok: profile ring saturates at 64, captures counted
+ok: profile ring keeps newest 64 in order
+ok: block: 64-entry buffer starts datablock 1, array 64
+ok: block: wrong block number -> error 19
+ok: block: all 64 entries streamed oldest..newest
+  block: 16 blocks, 2306 raw bytes
+ok: block: GET-next after last -> error 16
+ok: block: new GET abandons transfer
+ok: selective: 5 entries captured
+ok: range 08:00-08:30 -> 2 entries 101,102
+ok: range with no matches -> empty array
+ok: range selected clock+energy -> 5 entries, last 104
+ok: unknown selected column -> error 4
+ok: entry 2..3 -> energies 101,102
+ok: entry 4..last energy-only -> 103,104
+ok: selector on register -> error 250
+ok: with-list selective + plain descriptor
+ok: flash selective: pf_init
+ok: flash: entries_in_use == 5 (SRAM empty)
+ok: flash: profile_entries == 680
+ok: flash: plain buffer datablock 1, array 5
+ok: flash: plain buffer streams 100..104
+ok: flash: range scan reads flash log
+ok: block CP002: energy-only block 1 holds 20 entries
+ok: block CP002: 64 energy-only entries streamed in order
+  block CP002: 4 blocks, 450 raw bytes
+ok: block CP002: no overlay -> temporary-failure (plain)
+ok: block CP002: no overlay -> temporary-failure (range)
+ok: block CP002: no overlay -> temporary-failure (list)
+dlms_host_test PASS

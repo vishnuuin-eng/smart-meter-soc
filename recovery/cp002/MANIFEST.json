@@ -1,0 +1,815 @@
+{
+ "source_revision": "a90b8ab147f05d48585c22c8fb4fc5afa99ad400 + CP002 working tree",
+ "files": [
+  {
+   "path": "recovery/cp002/verify_manifest.py",
+   "sha256": "d65a7f3e3a487b11de43d38b2442401ddcd26d1e21e9c649b79f84c7a86a935b",
+   "size": 661
+  },
+  {
+   "path": "recovery/cp002/adc/CP002_ADC_REPORT.md",
+   "sha256": "90a44352ff9083dacd9decce6bf89f2aec1ae891faff0136a297a56654ad1f50",
+   "size": 15251
+  },
+  {
+   "path": "recovery/cp002/adc/SHA256SUMS.cp002",
+   "sha256": "c3dc2d2a104c531e556e57af569171f40f885368fe5910f09f6d0e084dc609a4",
+   "size": 1523
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_adc.py",
+   "sha256": "ba019ea590f65bd6eaed8ca7be9b3b71098c1af8c95d941ba2ab1e951de9e58c",
+   "size": 20324
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_combined.json",
+   "sha256": "2ee2a215d3f4b6fe26465fcb13a667e085d40db1ff8c7183dcfb76e1a2c2eefe",
+   "size": 63967
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra.log",
+   "sha256": "e56c04eddc82eed80ba25df37740c166dabd0e3e1dc6739ecf6d0bd9e268cf5a",
+   "size": 4983
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra.py",
+   "sha256": "c6c8d785e27a6eabb61b80a0c127817ac8bb02d473d8d149c44230cf89a4d42b",
+   "size": 5944
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra2.log",
+   "sha256": "6e3a9799f235406e01a884930dd301f3e20335f5854ae6f146207fbcfcb4417a",
+   "size": 2769
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra2.py",
+   "sha256": "41a207e92fd6d94a9b2bab6cf9624d3a27d7f9d96d72abf0f85f8eda6d3320e1",
+   "size": 3761
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra2_results.json",
+   "sha256": "2179b9dbfd9b3a2a7da0adf2fe563e9e415e8c218e65f5a21e57e25ce37f5c64",
+   "size": 3883
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra3.log",
+   "sha256": "40ea6874be1235d374c270453334ff85ba78a946610e6dee9fdf1cdd8a20b4f4",
+   "size": 1327
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra3.py",
+   "sha256": "86cc422232faefd1bfce01edf3e14fafbbdc174484684e3d0a0c91bcaf069b5f",
+   "size": 2620
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra3_results.json",
+   "sha256": "438f77ab94f53824a90c86af48cfb1f7c1444078384f3f73721007bb58860690",
+   "size": 1112
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_extra_results.json",
+   "sha256": "8c68682cab2f07e0c4da07cfc6336eb7cea31eee9f1778ae41c017868f32b56e",
+   "size": 6966
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_resume.log",
+   "sha256": "7c589a329296bdb5509d93d7c8fe4c0f221766c58d751bee1684f18e905b0d51",
+   "size": 7858
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_resume.py",
+   "sha256": "06203164de8d16da5951bb54e615000d42c88385a423e1c724865ab3ca6be61b",
+   "size": 6271
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_resume_results.json",
+   "sha256": "452ca60cc16fc3329506b80e6b412beea0108d71a66effb49ae6a2140343ce42",
+   "size": 11033
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_run.log",
+   "sha256": "817f1c8019335bb5ae92b22853644889859385183fea35e653dd9c9d0678f0d0",
+   "size": 16548
+  },
+  {
+   "path": "recovery/cp002/adc/cp002_tables.csv",
+   "sha256": "22df46e3d2639728b84ed0481c3865fc44f1d93cd7d8d85035e1035bd0ae8511",
+   "size": 11801
+  },
+  {
+   "path": "recovery/cp002/adc/merge_evidence.py",
+   "sha256": "7d10665e14f45b1428f59c8a02bfa3535c7c5c8447f354aadccf81da87c3f5e6",
+   "size": 2023
+  },
+  {
+   "path": "recovery/cp002/adc/preserved/ADC_SPEC.md",
+   "sha256": "a2d3a92cf2df338747fcd8c02a9d77b1a5d86de4acbf9276ea44807a5aae9113",
+   "size": 2752
+  },
+  {
+   "path": "recovery/cp002/adc/preserved/M1_ADC_REPRODUCTION.md",
+   "sha256": "1618bce30361405c22dcd25c6faad5bcb5cb8c5ba2776c4197178842f36f6fc0",
+   "size": 5530
+  },
+  {
+   "path": "recovery/cp002/adc/preserved/M1_CANDIDATES.md",
+   "sha256": "49e101666543c013c6b7a04d796b9f382584a04574bdfff6439fedd62a9e379f",
+   "size": 4885
+  },
+  {
+   "path": "recovery/cp002/adc/preserved/RECOVERY_CHECKPOINT_001.md",
+   "sha256": "6dac4105f205837d6a2f4f7fcb8cbe15b5893ef000a49351a982c58386becb9b",
+   "size": 4789
+  },
+  {
+   "path": "recovery/cp002/adc/preserved/SHA256SUMS.preserved",
+   "sha256": "095b4fb1a31de8638c61eef3fb876de85cb2728dbc183fbb51d4dfc678ce67aa",
+   "size": 581
+  },
+  {
+   "path": "recovery/cp002/adc/preserved/m1_repro.py",
+   "sha256": "3deef2acb8cf7eca6c4b55aa019b1b8b0b2834516b06f269d4528e534c759015",
+   "size": 10765
+  },
+  {
+   "path": "recovery/cp002/adc/preserved/m1_results.json",
+   "sha256": "ebfaa39fb0871b577d8fbe1fd20d3bf236fd4756565cf061c9bdc60a7a5e7463",
+   "size": 4484
+  },
+  {
+   "path": "recovery/cp002/adc/preserved/sd_model.py",
+   "sha256": "ef7c29903ca5359fdf35a6f10c2e68018c33e01f6503cd7e40e2a93910dac646",
+   "size": 866
+  },
+  {
+   "path": "recovery/cp002/spec/CP002_SOURCES.md",
+   "sha256": "d8413c78cae1ca25507d06f6def5846caadf43a96433a2924a51fb06a3352140",
+   "size": 2803
+  },
+  {
+   "path": "recovery/cp002/spec/CP002_SPEC_OPTIONA_REPORT.md",
+   "sha256": "857d3c13178dbf8bd86ace94d415ca3b7bcba6fd64aa7ffc4f14bc706d86c157",
+   "size": 22918
+  },
+  {
+   "path": "recovery/cp002/spec/CP002_TRACEABILITY_UPDATE.md",
+   "sha256": "0f4bc144ce9bbb39d1ddab0e93bc94164ae6822937309b4f9e1b92dbc556eeb9",
+   "size": 4416
+  },
+  {
+   "path": "recovery/cp002/eda/CP002_EDA_ROUTING_ANALOG_REPORT.md",
+   "sha256": "3a4bfcc704626a111fbadf42a357c9e246ad7439ff1f82fca9c2e67b61ec57da",
+   "size": 17486
+  },
+  {
+   "path": "recovery/cp002/eda/logs/apt_restore_attempt.log",
+   "sha256": "debcf95694e5ae0d35d3fa64206179e1fbff1ac2d770cf076ee634fec207c637",
+   "size": 446
+  },
+  {
+   "path": "recovery/cp002/eda/logs/cap_array_klayout_audit.log",
+   "sha256": "df50592008a350fbb7dc6585c17da7875a88086dd0ae250bf678f2e92ee8fdcb",
+   "size": 559
+  },
+  {
+   "path": "recovery/cp002/eda/logs/cap_array_klayout_drc.log",
+   "sha256": "00b627a6bfcf25f827902219846f0a4419e2d670565043621819df02272a3110",
+   "size": 104563
+  },
+  {
+   "path": "recovery/cp002/eda/logs/drt_checkpoint_test.log",
+   "sha256": "b71c98bd3da4c211262622f9726fe677e8efef6ade949577e71d9fa67814c8e1",
+   "size": 1808
+  },
+  {
+   "path": "recovery/cp002/eda/logs/drt_congested_test.log",
+   "sha256": "a797088da1b5b8a2e8f55aa2f93e0304f91b47b5b1472cf6b7f87d3181dc5acc",
+   "size": 2112
+  },
+  {
+   "path": "recovery/cp002/eda/logs/env_check_core.log",
+   "sha256": "b9d5ee3147f1f6f18e97f4393ae5cd8daa8bc2852c6a9ca4f64da8a893e9b4e0",
+   "size": 672
+  },
+  {
+   "path": "recovery/cp002/eda/logs/env_check_full.log",
+   "sha256": "0a9f1ca46f624a966dbb93f1671b090d3e8bd5c28f0a57ed0d51e0a269a0d141",
+   "size": 950
+  },
+  {
+   "path": "recovery/cp002/eda/logs/env_check_full_after_apt.log",
+   "sha256": "b3f9e30d8d8b23e4414085faa9911f0811d3fa82acdb6f1a396af3d5185328d3",
+   "size": 709
+  },
+  {
+   "path": "recovery/cp002/eda/logs/env_check_full_klayout028.log",
+   "sha256": "d4d94977b6e60b074e2f09831d35738a8e4a23c64caf73d2067bfbeffdfc70fd",
+   "size": 822
+  },
+  {
+   "path": "recovery/cp002/eda/logs/fresh_init_demo.log",
+   "sha256": "fe1dff791bb91ab673a0a6790b6aa31a3705b0d4e04f3f3e539c7b4a9cb3f433",
+   "size": 813
+  },
+  {
+   "path": "recovery/cp002/eda/logs/make_primitives.log",
+   "sha256": "de27438096eff3aff1a7901b9fa8c4784627a1142e3c5078e5b67ce44f5cef0b",
+   "size": 5706
+  },
+  {
+   "path": "recovery/cp002/eda/logs/primitive_qualification.log",
+   "sha256": "92a261ac122c22c5f7d9c012e4bd8096107d05b90238c883a472293cb6c92089",
+   "size": 1014
+  },
+  {
+   "path": "recovery/cp002/eda/logs/primitive_qualification_after_apt.log",
+   "sha256": "c7e730bf333f31a40a2e05492d64130bce836b3413ecdbd4125d18293d3c73af",
+   "size": 1009
+  },
+  {
+   "path": "recovery/cp002/eda/logs/primitive_qualification_final.log",
+   "sha256": "a0aa8f751cc9236319e8bf374281a2723f3ba77a32a4c717faa4ca649ed24a31",
+   "size": 1027
+  },
+  {
+   "path": "recovery/cp002/eda/logs/restore_apt_blocked.log",
+   "sha256": "6f11d62c8e1e0375f927fcc439b5e05397d17055112f3b3386fc43594a565af1",
+   "size": 115
+  },
+  {
+   "path": "recovery/cp002/eda/logs/restore_apt_full.log",
+   "sha256": "150844c18dca102cf3c5f9f56e833dca47064ab5a89849766bd02d3aca78c189",
+   "size": 2993
+  },
+  {
+   "path": "recovery/cp002/eda/logs/smoke_core.log",
+   "sha256": "434d74d27182ac11133b3b77839fb451c296ebdaeed73d3612576837f572387e",
+   "size": 1689
+  },
+  {
+   "path": "recovery/cp002/eda/logs/smoke_full.log",
+   "sha256": "cb3cc3847ecdc0c03ac29d5224195c33acdb4b206392dde42a605b38e2e1ffc6",
+   "size": 980
+  },
+  {
+   "path": "recovery/cp002/eda/logs/smoke_full_after_apt.log",
+   "sha256": "02f844c454c7c5b0e0a4dca884196abee68df3fa5deae14cf4e4545995c6db6a",
+   "size": 1688
+  },
+  {
+   "path": "recovery/cp002/eda/logs/smoke_full_final.log",
+   "sha256": "02f844c454c7c5b0e0a4dca884196abee68df3fa5deae14cf4e4545995c6db6a",
+   "size": 1688
+  },
+  {
+   "path": "recovery/cp002/eda/logs/tb_soc_fw_compile.log",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "recovery/cp002/eda/logs/tb_soc_fw_run.log",
+   "sha256": "e88b219150202990ebd6253c183293c2880aa67e96836e9cd65f9932e793d53b",
+   "size": 919
+  },
+  {
+   "path": "recovery/cp002/eda/bin/iverilog",
+   "sha256": "172bb6e4a89ec63caf3c01c27cb126b64d86724abaea25c8f43afe2a0fbfe842",
+   "size": 324
+  },
+  {
+   "path": "recovery/cp002/eda/scripts/restore_apt_layer.sh",
+   "sha256": "7f6d94f2a126c4d6548d6d4ca1f2f92b2cd9ba14fec49c314ddd1023476e5f07",
+   "size": 3468
+  },
+  {
+   "path": "recovery/cp002/eda/evidence/routing_evidence.json",
+   "sha256": "a5d375d2cfe3e7422eb2ed2d97c8ec09c2247564cefb5de4a02456dbe8cbd9c1",
+   "size": 5429
+  },
+  {
+   "path": "recovery/cp002/eda/evidence/tool_versions.txt",
+   "sha256": "76d9802628c73c38573437152082f5e0780b6f451764082c31c40d1a32942146",
+   "size": 921
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/run_primitive_qualification.sh",
+   "sha256": "65afe6bf3715f7a0cca60038f595cb3334c172cda544be8459fb903bc6999fb9",
+   "size": 4649
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/golden/cap_array_connected.spice",
+   "sha256": "8c6b4e834d17528a9c17b0a2c76333905aa0d93d64cb83a0614a8ec28b163c47",
+   "size": 691
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/golden/cap_mim_prim.spice",
+   "sha256": "34d56ebc029415b4171d2a236e6a32e30b8882ab6a7cdebc4a5f778c50c95d40",
+   "size": 164
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/golden/nfet_03v3_prim.spice",
+   "sha256": "dbe6403ccb78b889a8a81762c9913c8dbda385a2b18e51f5e9b2c0b4d4ce33fb",
+   "size": 133
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/golden/pfet_03v3_prim.spice",
+   "sha256": "94d65406cfd5afd54d0cfe90250a76e56280a89e1bff446556adbd0d54ae1d39",
+   "size": 74
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/golden/pnp_prim.spice",
+   "sha256": "a7a6627092feb8b61787ee5a7833a0df7fa14c794cbbb28fc5ff8c7e849068ca",
+   "size": 177
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/golden/ppolyf_u_1k_prim.spice",
+   "sha256": "643a8775aadc0a5d3f8dbb6223f6930e6aed050a64dedd8b55694c4a00c66a0c",
+   "size": 82
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/golden/ppolyf_u_prim.spice",
+   "sha256": "84e08fbfda09e8468da73213dd0059705c7a4cd449d95540f951d2217ffb9e9c",
+   "size": 151
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/magic/cap_array_connected.tcl",
+   "sha256": "84890414c46f0ae7426d1ad0574a9cd417aa4140275dfd217692b48a4d8d1ffd",
+   "size": 1721
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/magic/make_primitives.tcl",
+   "sha256": "29363bc8a2d29500bc0c8cbd61ea770fddeafb9c808d3c166a1a29bbf7fefc3e",
+   "size": 1354
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/PORT_PROMOTION_NOTE.md",
+   "sha256": "14c65670cfc19002da38f1fffd984862f0394f0c99b9e4b65bef18a94f77da42",
+   "size": 696
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/cap_mim_2p0fF_2K88TD.ext",
+   "sha256": "9d28630c65233da29127fe82b09109972dcd6017eb10ca345a58175656383b4d",
+   "size": 978
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/cap_prim.ext",
+   "sha256": "ad3cf8938e088593bb8739aea2fce556bf10aa88c22e8ac7f298bad95d7111ba",
+   "size": 572
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/cap_prim.gds",
+   "sha256": "a3844969bcdc0d43942e910b7daaf322aa6f6c582b5246d610957f0ce683a678",
+   "size": 112170
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/cap_prim.klayout.log",
+   "sha256": "5ecb527e457ca8a3884d24387a4e19d3b62ca63560e2a3816163e97f5b7cd894",
+   "size": 104482
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/cap_prim.lyrdb",
+   "sha256": "9a064dd19005b84ff1a1dde5f5beed9b7db3128a7c191d26eb44b411929ae51d",
+   "size": 143193
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/cap_prim.mag",
+   "sha256": "82bc5b7998e76d3cb3711837cd7783063747282b89c62a6744e53b5d475871f5",
+   "size": 182
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/cap_prim_lvs.spice",
+   "sha256": "fd2032c1c05a84f5598771d510facd8aea30da4c2e69e6f490c39b1cdd6c0796",
+   "size": 255
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/cap_prim_pex.spice",
+   "sha256": "fd2032c1c05a84f5598771d510facd8aea30da4c2e69e6f490c39b1cdd6c0796",
+   "size": 255
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/make_primitives.log",
+   "sha256": "de27438096eff3aff1a7901b9fa8c4784627a1142e3c5078e5b67ce44f5cef0b",
+   "size": 5706
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/nfet_03v3_CGNWHU.ext",
+   "sha256": "4e9ac7cc46c03c8d41faf653593c687343ed054f5858eca6200091e1b1c19d52",
+   "size": 1327
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/nfet_prim.ext",
+   "sha256": "b876817f34dcf19851bbd7615b6ad75c7c5bf85131ac7d04302c86d12ca9d660",
+   "size": 575
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/nfet_prim.gds",
+   "sha256": "376d7299de2bdb040397dc641992b39b2ab34154fadb5f4eee3504ea0a0c2c73",
+   "size": 9240
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/nfet_prim.klayout.log",
+   "sha256": "4868ac40f4594c32bd46134559ec4a4e7e049f0363d5478f198f8ab02dd38e15",
+   "size": 104606
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/nfet_prim.lyrdb",
+   "sha256": "9dfb1ae33bc87e90e515902ee9d1c64f2662fa8b005d2ace95d7c8d784057049",
+   "size": 144354
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/nfet_prim.mag",
+   "sha256": "117e8edb4c400473b43637bcb24737d5cf4da161cf4536d7dbd500a67008572b",
+   "size": 175
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/nfet_prim_lvs.spice",
+   "sha256": "5241659f8d9dceebbcd9df10379a2814e48dba46743b515cea6fb3494f3ea844",
+   "size": 270
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/nfet_prim_pex.spice",
+   "sha256": "5241659f8d9dceebbcd9df10379a2814e48dba46743b515cea6fb3494f3ea844",
+   "size": 270
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pfet_03v3_XEEGUW.ext",
+   "sha256": "a4954de77f6bc31326ce39b7feb68de6ef301df30da9424f45db961b553339a9",
+   "size": 1594
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pfet_prim.ext",
+   "sha256": "aab18f2fc9e540d9e2d1afdcc8c2ed5a95bee422df1d0eed0a4564ad6087a199",
+   "size": 567
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pfet_prim.gds",
+   "sha256": "546b86ab0733e8a138ad5002bd7b2eab37bfdb1e8d5d79da6fafa9383891d5eb",
+   "size": 8856
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pfet_prim.klayout.log",
+   "sha256": "5f8f0a12fcb018f8d4a94c19aa940dcb50a2db57445896089461352913a272c6",
+   "size": 104594
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pfet_prim.lyrdb",
+   "sha256": "fb5496be9be75bc3952e1dbf0c8384dbb64e26a0a6ed7ac57b261460d1f7b916",
+   "size": 144410
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pfet_prim.mag",
+   "sha256": "9e085da41c1d215f962b58af824567409471d7d086e08931edff77ecc545112e",
+   "size": 175
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pfet_prim_lvs.spice",
+   "sha256": "51aaa85d90ec0c7e96d508495c588a50152c1bce3df7d36145072ce55e89e9ae",
+   "size": 263
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pfet_prim_pex.spice",
+   "sha256": "51aaa85d90ec0c7e96d508495c588a50152c1bce3df7d36145072ce55e89e9ae",
+   "size": 263
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pnp_prim.ext",
+   "sha256": "654d0a9016f5c8811ec9afff83fe5f4e9c78502f9002cb56d109bab4e5b59940",
+   "size": 565
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pnp_prim.gds",
+   "sha256": "030cfb5808fb7091c414e31e127c96be2c49967d898d6abec8171c7a77cce13f",
+   "size": 40436
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pnp_prim.klayout.log",
+   "sha256": "8add1d519251abb477a5dab0b84b07bc20c322e4eda9d6ea3c18daed18ad59b4",
+   "size": 104578
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pnp_prim.lyrdb",
+   "sha256": "102eb6c33fc3907550fee371abac0fcb2c49288685ed5bff9378e083550b62f0",
+   "size": 144343
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pnp_prim.mag",
+   "sha256": "9da7ceaefc11711fbba634d333cdb4c6d7aa2d53cc48e42571a1be6416e8797e",
+   "size": 241
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pnp_prim_lvs.spice",
+   "sha256": "99eb1d80477adb69c78a0e3c7b55b22b7221d88a5f12cb9949fc3becd28bf027",
+   "size": 204
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/pnp_prim_pex.spice",
+   "sha256": "99eb1d80477adb69c78a0e3c7b55b22b7221d88a5f12cb9949fc3becd28bf027",
+   "size": 204
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/ppolyf_u_D9GC2T.ext",
+   "sha256": "2fc4eaf29061c89a023b737906ecdf17b910e5ee34d06260020d75f1c21ccf4c",
+   "size": 1094
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/res_prim.ext",
+   "sha256": "a21f07c5f3aeea3bd0ea412a71fde3be82d3465ba5edf85531898d48017bd91f",
+   "size": 576
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/res_prim.gds",
+   "sha256": "de7c4ed37b5ecc9a51ba229f62fb73462ab3f4953fde43a94c10ae046f1cb3c5",
+   "size": 33890
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/res_prim.klayout.log",
+   "sha256": "339150330c1de2068b8982f44d764bdd0f53d6fbea20cb52e559546bc5053614",
+   "size": 104592
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/res_prim.lyrdb",
+   "sha256": "76360af158ad9fa7670198ca739479613b8f8a5b99c6b5ab8e28ec7c4dd85006",
+   "size": 144387
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/res_prim.mag",
+   "sha256": "b35a2f40d549b0e0d30762077ebec61d923c9f4b86f168e2f051f6f86527ee7a",
+   "size": 198
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/res_prim_lvs.spice",
+   "sha256": "c37bf72cce42a70ec08acbfb162d27ffba2de96f30a737af32c1f67a9e5dcfff",
+   "size": 246
+  },
+  {
+   "path": "recovery/cp002/eda/primitives/layout_test/res_prim_pex.spice",
+   "sha256": "c37bf72cce42a70ec08acbfb162d27ffba2de96f30a737af32c1f67a9e5dcfff",
+   "size": 246
+  },
+  {
+   "path": "recovery/cp002/eda/routing/parse_routing_evidence.py",
+   "sha256": "4a5bc01357d5bc89173e25e22c668f63bbbcb3454095b36e2527879b72ef1bca",
+   "size": 3768
+  },
+  {
+   "path": "recovery/cp002/eda/routing/run_drt_bounded_phase.sh",
+   "sha256": "8b69bd3b2bad0e03bbc6668918561fdbc49377cb609709449e04a6406843d7ad",
+   "size": 3132
+  },
+  {
+   "path": "recovery/cp002/eda/routing/run_drt_checkpoint_test.sh",
+   "sha256": "949efc846eeca4408f15201dced3102b6a898ae0ea0a08040036ac35c13f423f",
+   "size": 3252
+  },
+  {
+   "path": "recovery/cp002/eda/routing/run_drt_congested_test.sh",
+   "sha256": "2ae3ee427ff824ba7ec9200bd983e8651160de1dfa632df8f60a95fcd7a2d00c",
+   "size": 2546
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/after_iter0.def",
+   "sha256": "08371ba18fa19763237d2eb4bd412e9dbb57b62a46daa1a85201465a373815eb",
+   "size": 15676
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/after_iter0.odb",
+   "sha256": "94c93fd7c422f89731798621c087b8d4785690dfdd7a336bacdabd3756662176",
+   "size": 475193
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/after_phase2.odb",
+   "sha256": "bad779c0b8154df36e9a2f61202b27cf69495ae9f8756015cbc248701782f838",
+   "size": 475281
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/common.tcl",
+   "sha256": "1df9f65ebd7feec3d4dd05eb6c032e0691ff6f0483542cae71f0176e7693e49f",
+   "size": 358
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/phase1.drc",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/phase1.log",
+   "sha256": "ea5b4ba4cee01bb28eff71e408f3597b609b4c0f54e31054973f5cc30e29e581",
+   "size": 47397
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/phase1.tcl",
+   "sha256": "325a6ad2fef6d7fbd3b064622150754aa1370e580eaaeb56d4e786bd7c719a7c",
+   "size": 886
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/phase2.drc",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/phase2.log",
+   "sha256": "1b3a39394bf307c558b3d25a8c0bec0137b922412a71ef945d3dad2579acd77f",
+   "size": 39159
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/phase2.tcl",
+   "sha256": "16bf44881ced380ac3aaa0c8c039f9f7efe34c6ac0b0c6b70c5e19a2096f82f1",
+   "size": 223
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/pre_drt.odb",
+   "sha256": "b8566e90982b29bd7227eb17466dc0dc1865feb945145e82e973d200d179770c",
+   "size": 464044
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/tiny.guide",
+   "sha256": "541dd9b9486ceaf60e0f07d3ba91d2938c0ee829394b292d22d2a27d17c03113",
+   "size": 4143
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_ckpt_test/tiny.v",
+   "sha256": "547713727413eac75c862bf8a1d0712020fea1bf50dd798e62c30d7e533f3bf7",
+   "size": 2439
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/after_iter0.odb",
+   "sha256": "f646bc216a6fae8a08f39cc802cc2f6abe8e12972a81a61b8af5bc32693a25fc",
+   "size": 595511
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/common.tcl",
+   "sha256": "1df9f65ebd7feec3d4dd05eb6c032e0691ff6f0483542cae71f0176e7693e49f",
+   "size": 358
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/cong.guide",
+   "sha256": "625915ee047b96037b0dd0a95ad86f75dba114a95940f4507e13184868944c1f",
+   "size": 24132
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/cong.v",
+   "sha256": "12d973e941c2b6656fd58ce003e8d1f6212eaec58685e7a5416ed5657b82b8b9",
+   "size": 4826
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/pre_drt.odb",
+   "sha256": "00d8c75c8e175b2b51aa82025ab2e7234604748c4e9f353c0de66f9b3fb8744a",
+   "size": 534907
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/setup.log",
+   "sha256": "a7f426af86ab8b8d6d17845c4dd8fd156939a8640f542f829a3417fdd8ccbf29",
+   "size": 39610
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/setup.tcl",
+   "sha256": "69ad6ba56ed1a701e412a8d96ce63db62827383c6c27a4a9d836688cec9eb2a1",
+   "size": 568
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/single.drc",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/single.drc-1.rpt",
+   "sha256": "d2f29ec1244952b0e7e2557130002b5ba85f100ff0c299233f9a08f8056bd2a5",
+   "size": 6352
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/single.drc-2.rpt",
+   "sha256": "8945cdf74b8fa184e21895cbc30f692df200641647f13d08c6f61927786428f8",
+   "size": 3962
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/single.drc-3.rpt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/single.log",
+   "sha256": "f3f49da14b642d5f92432ffab07b721c9d02d199ba402d3e65bc2bd57a040ae0",
+   "size": 42363
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/single.tcl",
+   "sha256": "1e9d29f80964806abd046edcfebd22ab71df6cfaf649bc40244604068d5bcecb",
+   "size": 166
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/single_long.log",
+   "sha256": "60a33abf8a53bc390dd75d2912991ca7ceaf7f8d63ae6d0c8c5d29c8aed3954a",
+   "size": 43344
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/single_long.tcl",
+   "sha256": "e9cd3cf46ed3e52e298ade0ab62d5c2a87dc31fd801f33941852cb2493e9572c",
+   "size": 166
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split1.drc",
+   "sha256": "6dcad89359a1b74c08bae3e3defa4973b8641b71182d0bfb18c61e727b0d9cad",
+   "size": 6861
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split1.log",
+   "sha256": "6959942d18418eb63b969aea8bc5d6504f704083bafd860c1c23a28f04f67648",
+   "size": 39318
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split1.tcl",
+   "sha256": "e85b0720d22727ce6b55756a47bd3e64618966c43753c527791d30f76457ade2",
+   "size": 191
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split2.drc",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split2.drc-1.rpt",
+   "sha256": "8177011c4f1dbcdce15780eed489347a77cbcd93a4e20c553aacb90205ca2410",
+   "size": 6216
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split2.drc-2.rpt",
+   "sha256": "8177011c4f1dbcdce15780eed489347a77cbcd93a4e20c553aacb90205ca2410",
+   "size": 6216
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split2.drc-3.rpt",
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "size": 0
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split2.log",
+   "sha256": "971d13221d241a2128aa21dd359683a374d21f3776b8b7c48ebbf84b993655aa",
+   "size": 42306
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split2.tcl",
+   "sha256": "6f2ac692f96eb2ef636f7095c67fad63852a4369e662c59f6ef19ec33db2387d",
+   "size": 170
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split2_long.log",
+   "sha256": "0eac953eb28be680ee52df4fccbc559efde47918c6d9531290c0901a164837ac",
+   "size": 43197
+  },
+  {
+   "path": "recovery/cp002/eda/routing/drt_cong_test/split2_long.tcl",
+   "sha256": "b4a2c6735f10d3870c4065b91d51ac9e1f974a0020c48220be362d7763659284",
+   "size": 170
+  },
+  {
+   "path": "recovery/cp002/fw/AUTHENTICATED_OVERLAY_DESIGN.md",
+   "sha256": "668a0946430352f75f369969482cd553a92bbbfd2b9356e789855e5df822577d",
+   "size": 5003
+  },
+  {
+   "path": "recovery/cp002/fw/CP002_FIRMWARE_REPORT.md",
+   "sha256": "d9709ad80ca2d5209b732dec08853b8060bc9ef2049b9c4ff09a772eae74732b",
+   "size": 9496
+  },
+  {
+   "path": "recovery/cp002/fw/evidence_baseline.log",
+   "sha256": "e63525f6c41bad9f1271d8a159c3d082996593c2b5651c5badbe57c610793451",
+   "size": 2258
+  },
+  {
+   "path": "recovery/cp002/fw/evidence_dlms_host_test.log",
+   "sha256": "8fae23353d868b8b81d661134b4873d04a385395c089e577bc5213a9be634d04",
+   "size": 2442
+  },
+  {
+   "path": "recovery/cp002/fw/evidence_final_build.log",
+   "sha256": "4f0da6886e57419a6ce05554645b11d197a9a502ef516f6069d34100a3c80254",
+   "size": 5052
+  },
+  {
+   "path": "recovery/cp002/fw/evidence_host_regressions.log",
+   "sha256": "cc665b95f3bf8f5064c5d82256cc071c603a77822609181f25c89e57d2884bff",
+   "size": 590
+  },
+  {
+   "path": "recovery/cp002/fw/evidence_latency_estimate.log",
+   "sha256": "a6d03acc48883978ee9f02294c098b272b7a148cc63dcab8ad5253820167d559",
+   "size": 1596
+  },
+  {
+   "path": "recovery/RECOVERY_CHECKPOINT_002.md",
+   "sha256": "82d007251f8b4aa1d34867b9330c361f93df3594a037ad1d98eca5eed4262d4e",
+   "size": 5483
+  },
+  {
+   "path": "recovery/CLAIM_REGISTER.md",
+   "sha256": "82b1ed08509cc36088a3bac8397d89648e98af0c7f29fadbffaffdffd8612b63",
+   "size": 3704
+  },
+  {
+   "path": "recovery/DEFECT_REGISTER.md",
+   "sha256": "99a1c9fef35065095057e823d4a9a6eed26f9e2f779542deb79b75ef0d460d56",
+   "size": 4251
+  }
+ ]
+}

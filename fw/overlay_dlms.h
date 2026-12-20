@@ -38,6 +38,15 @@
 #define OVERLAY_KIND_PF_INIT 3u
 #define OVERLAY_KIND_PF_APPEND 4u
 #define OVERLAY_KIND_AARE      5u
+/* CP002-06 block-transfer phases (fw/dlms_block.h ops), one
+ * slot per phase group; see fw/overlay.h for addresses. */
+#define OVERLAY_KIND_BLK_PARSE_RANGE 6u
+#define OVERLAY_KIND_BLK_COUNT       7u
+#define OVERLAY_KIND_BLK_FETCH       8u
+#define OVERLAY_KIND_BLK_LAST4       9u
+#define OVERLAY_KIND_BLK_DATABLOCK   10u
+#define OVERLAY_KIND_BLK_ENCODE      11u
+#define OVERLAY_KIND_BLK_SCAN_INIT   12u
 
 typedef struct {
     uint8_t kind;
@@ -68,6 +77,14 @@ typedef struct {
     uint8_t aare_diag;
     uint8_t aare_context;
     int aare_include_stoc;
+    /* kinds 6-12 (block phases): hdlc/apdu/alen/resp/cap above
+     * are reused (apdu = descriptor for kind 6, resp/cap =
+     * APDU buffer for kinds 10/11, alen = staged count for
+     * kind 10); entry returns the dlms_block.h op result. */
+    uint8_t blk_invoke;
+    int32_t blk_arg;               /* want / first_total / n */
+    int32_t blk_arg2;              /* raw-data length (kind 10) */
+    dlms_profile_entry_t *blk_staging;  /* 4-entry batch buffer */
 } overlay_ctx_t;
 
 /* Payload entry (offset 0 in the image). Also callable directly
@@ -77,4 +94,9 @@ int overlay_dlms_entry(void *ctx);
 int overlay_boot_entry(void *ctx);
 int overlay_flush_entry(void *ctx);
 int overlay_aare_entry(void *ctx);
+int overlay_blk_parse_entry(void *ctx);
+int overlay_blk_count_entry(void *ctx);
+int overlay_blk_fetch_entry(void *ctx);
+int overlay_blk_last4_entry(void *ctx);
+int overlay_blk_encode_entry(void *ctx);
 #endif

@@ -1,0 +1,36 @@
+FIR |H(225Hz)| = -0.0 dB
+FIR |H(500Hz)| = -3.1 dB
+FIR |H(1000Hz)| = -99.2 dB
+FIR |H(3200Hz)| = -109.5 dB
+FIR |H(5900Hz)| = -120.9 dB
+FIR |H(6400Hz)| = -122.4 dB
+FIR |H(6900Hz)| = -123.8 dB
+FIR |H(12800Hz)| = -136.6 dB
+FIR |H(100000Hz)| = -146.1 dB
+== synthetic circular-FIR estimator (M=32) ==
+{
+ "white0.01": {
+  "true_db": 60.1,
+  "rect": 61.0,
+  "fir_circ": 61.4
+ },
+ "hp2_s0.5": {
+  "true_db": 129.2,
+  "rect": 67.0,
+  "fir_circ": 67.3
+ },
+ "hp1_s0.5": {
+  "true_db": 78.9,
+  "rect": 74.1,
+  "fir_circ": 74.7
+ }
+}
+
+== modulator bits circular-FIR decimated SNDR (M=32) ==
+zero {'rect_spec': 46.9, 'rect_med': 84.5, 'fir_spec': 50.0, 'fir_med': 84.8, 'fir_p5': 59.4, 'fir_low75': 43.8}
++10uV {'rect_spec': 0.0, 'rect_med': 67.0, 'fir_spec': 0.0, 'fir_med': 67.4, 'fir_p5': 64.1, 'fir_low75': 100.0}
++100uV {'rect_spec': 12.5, 'rect_med': 79.2, 'fir_spec': 12.5, 'fir_med': 79.6, 'fir_p5': 59.2, 'fir_low75': 25.0}
+sigma {'rect_spec': 6.2, 'rect_med': 69.1, 'fir_spec': 6.2, 'fir_med': 69.4, 'fir_p5': 60.3, 'fir_low75': 78.1}
+sigma_chop_resid0.1 {'rect_spec': 43.8, 'rect_med': 81.7, 'fir_spec': 43.8, 'fir_med': 82.2, 'fir_p5': 59.7, 'fir_low75': 40.6}
+sigma_chop_ideal {'rect_spec': 50.0, 'rect_med': 85.3, 'fir_spec': 56.2, 'fir_med': 85.6, 'fir_p5': 59.7, 'fir_low75': 28.1}
+wrote cp002_extra3_results.json runtime 27.8s

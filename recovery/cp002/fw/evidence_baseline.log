@@ -1,0 +1,65 @@
+CP002-06 baseline evidence 2026-12-20T10:45:50+00:00
+Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+Target: x86_64-pc-linux-gnu
+Thread model: posix
+InstalledDir: /usr/lib/llvm-23/bin
+Ubuntu LLD 23.1.8 (compatible with GNU linkers)
+llvm-objcopy, compatible with GNU objcopy
+riscv64-unknown-elf-gcc: NOT FOUND
+-rwxrwx--- 1 root nogroup 16182 Dec 20 10:18 fw/soc_fw.bin
+-rwxrwx--- 1 root nogroup 26396 Dec 20 10:18 fw/soc_fw.elf
+870a0866c5d91506427da8347c05d31de208784da42e3ce61de8fb2fe7bf56af  fw/soc_fw.bin
+870a0866c5d91506427da8347c05d31de208784da42e3ce61de8fb2fe7bf56af  /tmp/cp002fw/soc_fw_baseline.bin
+baseline clang rebuild: BYTE-IDENTICAL 16182 B
+fw/soc_fw.elf  :
+section                size    addr
+.text                 16182       0
+.mailbox                128   16384
+.data                     0   16512
+.bss                   2092   16512
+.riscv.attributes        63       0
+.comment                113       0
+Total                 18578
+
+
+--- nm size-sort (top)
+00002f02 00000058 t put_capture_obj
+00003734 0000005a t ghash_data
+00003d0a 0000005c t sec_rng_reseed
+000006f4 00000060 t dlms_clock
+00004538 00000060 b g_dlms
+00001c44 00000062 t inner_prim
+000032ac 00000068 t flash_read
+0000183a 0000007c t set_hook
+00004598 00000080 b g_rx_ring
+00003314 00000082 t flash_program
+00001bb0 00000094 t aarq_field
+00001a00 00000096 t div64_32
+000025b0 00000098 t blk_scan_init
+00001a96 00000098 t isqrt64
+0000320a 0000009a t read_header
+00003c60 000000aa t sec_rng
+000034a2 000000ae t dlms_aes128_encrypt
+00003d66 000000b6 t read_prov
+000022c4 000000c8 t desc_len
+0000378e 000000c8 t ghash_mul
+000018fe 000000c8 t overlay_run
+00003658 000000dc t gcm_tag
+0000357a 000000de t gcm_ctr
+00001dba 000000ee t build2
+00003856 00000102 t dlms_cipher
+00002f5a 00000108 t capture_col
+00003b10 00000124 t ic_append
+00002186 0000013e t blk_datablock
+000028da 00000140 t encode_entry
+00004618 00000144 b g_sec
+0000475c 00000150 b g_hdlc
+00003062 00000154 t datetime_bound
+000039aa 00000166 t dlms_decipher
+0000238c 00000224 t blk_parse
+00002648 00000228 t blk_next_match
+00001ea8 000002de t process_get
+00004080 00000410 b g_profile
+00002a1a 000004e8 t get_one
+000000b6 0000063e T metrology_window_isr
+00000754 000010e6 T main

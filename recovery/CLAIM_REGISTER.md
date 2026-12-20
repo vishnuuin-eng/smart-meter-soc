@@ -18,7 +18,7 @@ REPORTED-UNVERIFIED / FAILED / BLOCKED / NOT-STARTED
 | C12 | Cap array DRC-clean | VERIFIED-EVIDENCE | 5ax, adc/layout/cap_array.gds |
 | C13 | Analog LVS/PEX/post-layout | BLOCKED | no ports/routing; magic broken now |
 | C14 | SRAM PDN + core-to-pad tie | VERIFIED-EVIDENCE | 5ay/5az checker PASS; PSM abstract shapes not pass |
-| C15 | DRT convergence zero violations | FAILED/UNKNOWN | best 231@iter5, latest 1,933@iter0-40%, no run alive |
+| C15 | DRT convergence zero violations | FAILED/UNKNOWN | 259@iter4 preserved log; 231@iter5 UNVERIFIED (no file), CP002 |
 | C16 | Post-route STA ss/ff, DRC/LVS, EM/IR, DFM | NOT-STARTED (blocked by C15) | queue |
 | C17 | DLMS GET/SET/block/security suite0/HLS-GMAC | VERIFIED-EVIDENCE host+RTL | fw/*_RESULTS; tb_soc_fw not rerun 5be/5bf (no iverilog) |
 | C18 | Verilator regression 24 benches | VERIFIED-EVIDENCE historical | tb/VERILATOR_RESULTS; verilator now absent |
@@ -27,3 +27,15 @@ REPORTED-UNVERIFIED / FAILED / BLOCKED / NOT-STARTED
 | C21 | Tapeout/manufacturing entitlement GF180 open PDK | NOT-STARTED | M7 gated, owner approval |
 | C22 | Silicon yield / manufactured accuracy | NOT-STARTED | simulated only, never claim |
 | C23 | Persistent EDA env | CONDITIONAL | workspace tools+PDK survive; apt layer broken, restore script proven |
+
+## CP002 update 2026-12-20
+| C24 | Residual chop table 53.1/45.3/40.6/23.4/6.2% | REPRODUCED once exact | cp002/adc |
+| C25 | Standalone chopping complete fix | FAILED/rejected | CP001+CP002 |
+| C26 | SNDR<75 = limit-cycle locking | FAILED as proof; broadband low class | cp002/adc diagnostics |
+| C27 | 90% pass-rate requirement | REPORTED-UNVERIFIED, unapproved provisional | only m1_repro.py assert |
+| C28 | Multibit 4b 96.9% spec M=32 | REPRODUCED behavioural screening only | DEM/R-EN not verified |
+| C29 | Firmware 14,462B reserve 1,922B | REPRODUCED, regressions PASS | cp002/fw |
+| C30 | EDA env full readiness | REPRODUCED 11/11 + smoke FULL | cp002/eda |
+| C31 | True DRT checkpoint restore | FAILED/not supported OpenROAD e1af4a192d | bounded phases instead |
+| C32 | Standard numeric limits IS/IEC | BLOCKED paywalled | cp002/spec, none invented |
+| C33 | Primitive DRC/harness | REPRODUCED Stage A; layout LVS/PEX BLOCKED ports | cp002/eda |

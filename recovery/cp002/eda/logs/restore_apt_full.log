@@ -1,0 +1,50 @@
+Hit:1 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease
+Hit:4 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease
+Reading package lists...
+Reading package lists...
+Building dependency tree...
+Reading state information...
+libglu1-mesa is already the newest version (9.0.2-1.1build1).
+libglu1-mesa-dev is already the newest version (9.0.2-1.1build1).
+libglu1-mesa-dev set to manually installed.
+ruby is already the newest version (1:3.2~ubuntu1).
+ruby set to manually installed.
+verilator is already the newest version (5.020-1).
+iverilog is already the newest version (12.0-2build2).
+yosys is already the newest version (0.33-5build2).
+tcl-dev is already the newest version (8.6.14build1).
+tk-dev is already the newest version (8.6.14build1).
+libcairo2-dev is already the newest version (1.18.0-3build1).
+freeglut3-dev is already the newest version (3.4.0-1build1).
+0 upgraded, 0 newly installed, 0 to remove and 191 not upgraded.
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following packages will be upgraded:
+  klayout
+1 upgraded, 0 newly installed, 0 to remove and 191 not upgraded.
+Need to get 0 B/65.9 MB of archives.
+After this operation, 46.0 MB of additional disk space will be used.
+Get:1 /tmp/restore_apt.SRddoO/klayout.deb klayout amd64 0.30.9-1 [65.9 MB]
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 85978 files and directories currently installed.)
+Preparing to unpack .../restore_apt.SRddoO/klayout.deb ...
+Unpacking klayout (0.30.9-1) over (0.28.16-0ubuntu0.24.04.1) ...
+Setting up klayout (0.30.9-1) ...
+== post-restore readiness (full gate) ==
+PASS sys-python             SYS_PY_OK 3.12.3 1.26.4 1.11.4
+PASS venv-python            VENV_PY_OK librelane 3.0.17 klayout-db ok
+PASS ngspice                NGSPICE_OK
+PASS openroad               OR_TCL_OK
+PASS yosys                  YOSYS_OK
+PASS netgen-lvs             NETGEN_OK
+PASS iverilog               IVERILOG_OK 42
+PASS cc                     CC_OK
+PASS pdk-gf180mcuD          PDK_OK gf180mcuD rev=354ca965b3ea7bc881dc849e27f00d1e1d7a2376 symlink+SOURCES+tech+config verified
+PASS magic                  MAGIC_FUNC_OK
+PASS klayout-drc            KLAYOUT_DRC_OK
+OPT  verilator present: /usr/bin/verilator
+OPT  ruby present: /usr/bin/ruby
+OPT  xschem ABSENT (optional, not in gate)
+ENV CHECK FULL PASS

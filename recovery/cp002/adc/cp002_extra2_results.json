@@ -1,0 +1,229 @@
+{
+ "synthetic_dc": {
+  "hp2_dc0.0": {
+   "true_db": 129.2,
+   "rect": 71.0,
+   "hann": 106.3,
+   "hann_demean": 92.0,
+   "blackman_demean": 91.1,
+   "fir_dec": 43.0
+  },
+  "hp2_dc0.003": {
+   "true_db": 129.2,
+   "rect": 69.5,
+   "hann": 46.7,
+   "hann_demean": 90.5,
+   "blackman_demean": 89.6,
+   "fir_dec": 43.0
+  },
+  "hp2_dc0.00025": {
+   "true_db": 129.2,
+   "rect": 68.7,
+   "hann": 68.3,
+   "hann_demean": 89.7,
+   "blackman_demean": 88.7,
+   "fir_dec": 43.0
+  }
+ },
+ "zero": {
+  "hann_demean": {
+   "spec85_pct": 56.2,
+   "med": 91.1,
+   "p5": 79.7,
+   "low75_pct": 0.0
+  },
+  "blackman_demean": {
+   "spec85_pct": 56.2,
+   "med": 91.2,
+   "p5": 78.8,
+   "low75_pct": 0.0
+  },
+  "fir_dec": {
+   "spec85_pct": 0.0,
+   "med": 43.0,
+   "p5": 42.8,
+   "low75_pct": 100.0
+  }
+ },
+ "+10uV": {
+  "hann_demean": {
+   "spec85_pct": 75.0,
+   "med": 87.0,
+   "p5": 84.1,
+   "low75_pct": 0.0
+  },
+  "blackman_demean": {
+   "spec85_pct": 68.8,
+   "med": 86.6,
+   "p5": 83.4,
+   "low75_pct": 0.0
+  },
+  "fir_dec": {
+   "spec85_pct": 0.0,
+   "med": 43.0,
+   "p5": 42.7,
+   "low75_pct": 100.0
+  }
+ },
+ "+100uV": {
+  "hann_demean": {
+   "spec85_pct": 75.0,
+   "med": 92.2,
+   "p5": 80.1,
+   "low75_pct": 0.0
+  },
+  "blackman_demean": {
+   "spec85_pct": 75.0,
+   "med": 92.8,
+   "p5": 79.2,
+   "low75_pct": 0.0
+  },
+  "fir_dec": {
+   "spec85_pct": 0.0,
+   "med": 42.9,
+   "p5": 42.8,
+   "low75_pct": 100.0
+  }
+ },
+ "sigma": {
+  "hann_demean": {
+   "spec85_pct": 75.0,
+   "med": 88.1,
+   "p5": 80.4,
+   "low75_pct": 0.0
+  },
+  "blackman_demean": {
+   "spec85_pct": 71.9,
+   "med": 87.5,
+   "p5": 79.4,
+   "low75_pct": 0.0
+  },
+  "fir_dec": {
+   "spec85_pct": 0.0,
+   "med": 43.0,
+   "p5": 42.8,
+   "low75_pct": 100.0
+  }
+ },
+ "sigma_chop_resid0.1": {
+  "hann_demean": {
+   "spec85_pct": 59.4,
+   "med": 91.2,
+   "p5": 79.9,
+   "low75_pct": 0.0
+  },
+  "blackman_demean": {
+   "spec85_pct": 59.4,
+   "med": 91.9,
+   "p5": 79.1,
+   "low75_pct": 0.0
+  },
+  "fir_dec": {
+   "spec85_pct": 0.0,
+   "med": 43.0,
+   "p5": 42.7,
+   "low75_pct": 100.0
+  }
+ },
+ "sigma_chop_ideal": {
+  "hann_demean": {
+   "spec85_pct": 71.9,
+   "med": 91.6,
+   "p5": 80.0,
+   "low75_pct": 0.0
+  },
+  "blackman_demean": {
+   "spec85_pct": 71.9,
+   "med": 92.4,
+   "p5": 79.1,
+   "low75_pct": 0.0
+  },
+  "fir_dec": {
+   "spec85_pct": 0.0,
+   "med": 43.0,
+   "p5": 42.7,
+   "low75_pct": 100.0
+  }
+ },
+ "rows_extra2": [
+  {
+   "section": "estcheck",
+   "label": "zero rect",
+   "M": 32,
+   "lock75_pct": 43.8,
+   "spec85_pct": 46.9,
+   "med": 84.5,
+   "p5": 59.0,
+   "p95": 91.5,
+   "dc_sd_mv": 0.016,
+   "amp_err_med_pct": -0.116,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "estcheck",
+   "label": "+10uV rect",
+   "M": 32,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": 67.0,
+   "p5": 63.7,
+   "p95": 68.3,
+   "dc_sd_mv": 0.011,
+   "amp_err_med_pct": -0.116,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "estcheck",
+   "label": "+100uV rect",
+   "M": 32,
+   "lock75_pct": 25.0,
+   "spec85_pct": 12.5,
+   "med": 79.2,
+   "p5": 58.9,
+   "p95": 85.2,
+   "dc_sd_mv": 0.012,
+   "amp_err_med_pct": -0.116,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "estcheck",
+   "label": "sigma rect",
+   "M": 32,
+   "lock75_pct": 78.1,
+   "spec85_pct": 6.2,
+   "med": 69.1,
+   "p5": 60.0,
+   "p95": 84.0,
+   "dc_sd_mv": 1.184,
+   "amp_err_med_pct": -0.116,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "estcheck",
+   "label": "sigma_chop_resid0.1 rect",
+   "M": 32,
+   "lock75_pct": 40.6,
+   "spec85_pct": 43.8,
+   "med": 81.7,
+   "p5": 59.3,
+   "p95": 90.9,
+   "dc_sd_mv": 0.015,
+   "amp_err_med_pct": -0.116,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "estcheck",
+   "label": "sigma_chop_ideal rect",
+   "M": 32,
+   "lock75_pct": 28.1,
+   "spec85_pct": 50.0,
+   "med": 85.3,
+   "p5": 59.4,
+   "p95": 92.0,
+   "dc_sd_mv": 0.013,
+   "amp_err_med_pct": -0.116,
+   "max_state_med": 1.36
+  }
+ ],
+ "runtime_s": 29.4
+}

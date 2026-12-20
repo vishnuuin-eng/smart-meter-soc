@@ -1,0 +1,48 @@
+OUT=recovery/cp002/eda/routing/drt_cong_test
+setup exit=0
+single exit=0
+split1 exit=0
+split2 exit=0
+== single ==
+[INFO DRT-0195] Start 0th optimization iteration.
+[INFO DRT-0199]   Number of violations = 61.
+[INFO DRT-0195] Start 1st optimization iteration.
+[INFO DRT-0199]   Number of violations = 56.
+[INFO DRT-0195] Start 2nd optimization iteration.
+[INFO DRT-0199]   Number of violations = 35.
+SINGLE_DONE
+== split1 ==
+[INFO DRT-0195] Start 0th optimization iteration.
+[INFO DRT-0199]   Number of violations = 61.
+SPLIT1_DONE
+== split2 ==
+[INFO DRT-0195] Start 0th optimization iteration.
+[INFO DRT-0199]   Number of violations = 55.
+[INFO DRT-0195] Start 1st optimization iteration.
+[INFO DRT-0199]   Number of violations = 55.
+[INFO DRT-0195] Start 2nd optimization iteration.
+[INFO DRT-0199]   Number of violations = 55.
+SPLIT2_DONE
+total 1376
+drwxrws--- 1 root nogroup    448 Dec 20 10:54 .
+drwxrws--- 1 root nogroup    252 Dec 20 10:51 ..
+-rw-rw---- 1 root nogroup 595511 Dec 20 10:54 after_iter0.odb
+-rw-rw---- 1 root nogroup    358 Dec 20 10:53 common.tcl
+-rw-rw---- 1 root nogroup  24132 Dec 20 10:53 cong.guide
+-rw-rw---- 1 root nogroup   4826 Dec 20 10:53 cong.v
+-rw-rw---- 1 root nogroup 534907 Dec 20 10:53 pre_drt.odb
+-rw-rw---- 1 root nogroup  39610 Dec 20 10:53 setup.log
+-rw-rw---- 1 root nogroup    568 Dec 20 10:53 setup.tcl
+-rw-rw---- 1 root nogroup   3962 Dec 20 10:53 single.drc
+-rw-rw---- 1 root nogroup   6352 Dec 20 10:53 single.drc-1.rpt
+-rw-rw---- 1 root nogroup   3962 Dec 20 10:53 single.drc-2.rpt
+-rw-rw---- 1 root nogroup  42363 Dec 20 10:53 single.log
+-rw-rw---- 1 root nogroup    166 Dec 20 10:53 single.tcl
+-rw-rw---- 1 root nogroup   6861 Dec 20 10:54 split1.drc
+-rw-rw---- 1 root nogroup  39318 Dec 20 10:54 split1.log
+-rw-rw---- 1 root nogroup    191 Dec 20 10:53 split1.tcl
+-rw-rw---- 1 root nogroup   6216 Dec 20 10:54 split2.drc
+-rw-rw---- 1 root nogroup   6216 Dec 20 10:54 split2.drc-1.rpt
+-rw-rw---- 1 root nogroup   6216 Dec 20 10:54 split2.drc-2.rpt
+-rw-rw---- 1 root nogroup  42306 Dec 20 10:54 split2.log
+-rw-rw---- 1 root nogroup    170 Dec 20 10:53 split2.tcl

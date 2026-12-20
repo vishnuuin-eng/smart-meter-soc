@@ -1,0 +1,86 @@
+== 1. Residual table reproduction ONCE (M=64 seed20261220 sigma1.23mV chop_div16, f_chop=fs/32=25.6kHz) ==
+[residual] chop_div16 resid 0%                                  M=64 low<75  32.8% spec>=85  53.1% med   85.9 p5   59.3 p95   92.0 DCsd 0.014mV ampErr -0.123% maxX 1.36
+   given 53.1%/85.9dB  match=True
+[residual] chop_div16 resid 0.03%                               M=64 low<75  43.8% spec>=85  45.3% med   84.3 p5   59.2 p95   91.5 DCsd 0.016mV ampErr -0.123% maxX 1.36
+   given 45.3%/84.3dB  match=True
+[residual] chop_div16 resid 0.1%                                M=64 low<75  35.9% spec>=85  40.6% med   82.0 p5   59.3 p95   91.2 DCsd 0.015mV ampErr -0.123% maxX 1.36
+   given 40.6%/82.0dB  match=True
+[residual] chop_div16 resid 0.3%                                M=64 low<75  53.1% spec>=85  23.4% med   73.9 p5   59.3 p95   90.4 DCsd 0.015mV ampErr -0.123% maxX 1.36
+   given 23.4%/73.9dB  match=True
+[residual] chop_div16 resid 1%                                  M=64 low<75  75.0% spec>=85   6.2% med   68.7 p5   59.7 p95   85.0 DCsd 0.016mV ampErr -0.123% maxX 1.36
+   given 6.2%/68.7dB  match=True
+
+== 2a. Diagnostics runs (M=64): zero / +10uV / sigma / ideal-chop(from above) ==
+[diag] zero offset                                          M=64 low<75  37.5% spec>=85  54.7% med   86.0 p5   59.1 p95   92.1 DCsd 0.015mV ampErr -0.123% maxX 1.36
+[diag] +10uV                                                M=64 low<75 100.0% spec>=85   0.0% med   67.0 p5   63.5 p95   68.3 DCsd 0.012mV ampErr -0.123% maxX 1.36
+[diag] sigma1.23mV                                          M=64 low<75  81.2% spec>=85   4.7% med   68.5 p5   60.0 p95   83.1 DCsd 1.125mV ampErr -0.123% maxX 1.36
+{"label": "zero offset", "low<75": {"n": 24, "med_sndr": 59.6, "spur_dbc_med": -72.0, "tone_prominence_db_med": 0.3, "top3_spur_share_med": 0.167, "spectral_entropy_med": 1.0, "autocorr_peak_med": 0.16, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "mid75-85": {"n": 5, "med_sndr": 84.2, "spur_dbc_med": -92.8, "tone_prominence_db_med": 4.6, "top3_spur_share_med": 0.319, "spectral_entropy_med": 0.931, "autocorr_peak_med": 0.148, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "pass>=85": {"n": 35, "med_sndr": 89.9, "spur_dbc_med": -97.6, "tone_prominence_db_med": 5.7, "top3_spur_share_med": 0.382, "spectral_entropy_med": 0.89, "autocorr_peak_med": 0.157, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "state_repeat_frac_grid2^-10_first16": [0.0276, 0.0251, 0.026, 0.0268, 0.0275, 0.0279, 0.028, 0.0267, 0.0279, 0.0266, 0.0274, 0.0275, 0.0284, 0.0268, 0.0264, 0.0269], "state_sndr_first16": [90.7, 91.7, 90.1, 86.7, 59.6, 59.9, 90.3, 59.3, 91.4, 87.3, 89.6, 86.5, 84.7, 59.5, 82.8, 93.4]}
+{"label": "+10uV", "low<75": {"n": 64, "med_sndr": 67.0, "spur_dbc_med": -79.1, "tone_prominence_db_med": 0.6, "top3_spur_share_med": 0.176, "spectral_entropy_med": 0.999, "autocorr_peak_med": 0.156, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "mid75-85": {"n": 0}, "pass>=85": {"n": 0}, "state_repeat_frac_grid2^-10_first16": [0.0278, 0.0276, 0.0266, 0.0278, 0.0275, 0.0279, 0.0265, 0.0288, 0.0254, 0.0264, 0.0269, 0.0272, 0.0271, 0.0271, 0.0268, 0.028], "state_sndr_first16": [63.9, 67.2, 67.3, 66.5, 67.0, 68.3, 67.1, 63.8, 67.0, 63.6, 67.7, 68.0, 68.3, 64.0, 65.0, 67.5]}
+{"label": "sigma1.23mV", "low<75": {"n": 52, "med_sndr": 67.3, "spur_dbc_med": -79.1, "tone_prominence_db_med": 0.6, "top3_spur_share_med": 0.178, "spectral_entropy_med": 0.999, "autocorr_peak_med": 0.159, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "mid75-85": {"n": 9, "med_sndr": 78.3, "spur_dbc_med": -88.9, "tone_prominence_db_med": 2.2, "top3_spur_share_med": 0.237, "spectral_entropy_med": 0.983, "autocorr_peak_med": 0.159, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "pass>=85": {"n": 3, "med_sndr": 87.4, "spur_dbc_med": -96.0, "tone_prominence_db_med": 5.0, "top3_spur_share_med": 0.4, "spectral_entropy_med": 0.893, "autocorr_peak_med": 0.158, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "state_repeat_frac_grid2^-10_first16": [0.0266, 0.0284, 0.0264, 0.0267, 0.0277, 0.0273, 0.0286, 0.0275, 0.0256, 0.0259, 0.0269, 0.0269, 0.0277, 0.0257, 0.0256, 0.0276], "state_sndr_first16": [81.7, 70.0, 69.6, 64.9, 72.4, 87.4, 66.7, 79.7, 73.6, 74.2, 69.1, 68.5, 62.2, 67.5, 66.7, 67.5]}
+{"label": "ideal chop div16", "low<75": {"n": 21, "med_sndr": 59.4, "spur_dbc_med": -71.9, "tone_prominence_db_med": 0.3, "top3_spur_share_med": 0.166, "spectral_entropy_med": 1.0, "autocorr_peak_med": 0.163, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "mid75-85": {"n": 9, "med_sndr": 83.8, "spur_dbc_med": -92.7, "tone_prominence_db_med": 4.7, "top3_spur_share_med": 0.328, "spectral_entropy_med": 0.931, "autocorr_peak_med": 0.159, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "pass>=85": {"n": 34, "med_sndr": 89.9, "spur_dbc_med": -97.5, "tone_prominence_db_med": 5.6, "top3_spur_share_med": 0.378, "spectral_entropy_med": 0.895, "autocorr_peak_med": 0.16, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}}
+{"label": "resid 0.1% chop", "low<75": {"n": 23, "med_sndr": 59.6, "spur_dbc_med": -72.1, "tone_prominence_db_med": 0.3, "top3_spur_share_med": 0.167, "spectral_entropy_med": 1.0, "autocorr_peak_med": 0.16, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "mid75-85": {"n": 15, "med_sndr": 81.5, "spur_dbc_med": -90.9, "tone_prominence_db_med": 3.2, "top3_spur_share_med": 0.269, "spectral_entropy_med": 0.965, "autocorr_peak_med": 0.156, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}, "pass>=85": {"n": 26, "med_sndr": 90.0, "spur_dbc_med": -97.7, "tone_prominence_db_med": 6.1, "top3_spur_share_med": 0.401, "spectral_entropy_med": 0.882, "autocorr_peak_med": 0.159, "autocorr_lag_med": 2, "uniq_block128_med": 1.0, "uniq_block1024_med": 1.0}}
+
+== 2b. Measurement/numerical artifact checks ==
+[artifact] zero rect 2nd-half (ref)                             M=32 low<75  43.8% spec>=85  46.9% med   84.5 p5   59.0 p95   91.5 DCsd 0.016mV ampErr -0.116% maxX 1.36
+zero {"zero_first_half": {"spec85_pct": 46.9, "med": 82.7}, "zero_hann_3bin": {"spec85_pct": 100.0, "med": 91.3, "med_delta_vs_rect": 5.38}, "zero_blackman_3bin": {"spec85_pct": 0.0, "med": 19.7, "med_delta_vs_rect": -64.72}, "zero_boxcar128": {"spec85_pct": 0.0, "med": 54.4, "med_delta_vs_raw": -29.66}, "zero_sinc3_128_centred": {"spec85_pct": 9.4, "med": 75.4, "med_delta_vs_raw": -0.96}}
+[artifact] +100uV rect 2nd-half (ref)                           M=32 low<75  25.0% spec>=85  12.5% med   79.2 p5   58.9 p95   85.2 DCsd 0.012mV ampErr -0.116% maxX 1.36
++100uV {"+100uV_first_half": {"spec85_pct": 9.4, "med": 78.3}, "+100uV_hann_3bin": {"spec85_pct": 0.0, "med": 67.9, "med_delta_vs_rect": -11.44}, "+100uV_blackman_3bin": {"spec85_pct": 0.0, "med": 19.7, "med_delta_vs_rect": -59.5}, "+100uV_boxcar128": {"spec85_pct": 0.0, "med": 55.0, "med_delta_vs_raw": -24.2}, "+100uV_sinc3_128_centred": {"spec85_pct": 21.9, "med": 82.0, "med_delta_vs_raw": 3.26}}
+[artifact] zero off-coherent 237.5Hz rect                       M=32 low<75 100.0% spec>=85   0.0% med   -1.2 p5   -1.2 p95   -1.2 DCsd 0.015mV ampErr -34.696% maxX 1.36
+off-coherent {'med': -1.2, 'spec85_pct': 0.0} {'med': 16.9, 'spec85_pct': 0.0}
+[artifact] zero float32                                         M=32 low<75  31.2% spec>=85  53.1% med   86.2 p5   59.0 p95   91.7 DCsd 0.014mV ampErr -0.116% maxX 1.36
+[artifact] +100uV float32                                       M=32 low<75  34.4% spec>=85   9.4% med   77.8 p5   58.7 p95   85.2 DCsd 0.014mV ampErr -0.116% maxX 1.36
+[artifact] zero float16state                                    M=32 low<75  25.0% spec>=85  34.4% med   82.7 p5   59.5 p95   87.1 DCsd 0.011mV ampErr -0.139% maxX 1.36
+[artifact] +100uV float16state                                  M=32 low<75 100.0% spec>=85   0.0% med   69.7 p5   62.3 p95   71.9 DCsd 0.010mV ampErr -0.139% maxX 1.36
+[recordlen] 250Hz N=32768 zero                                   M=32 low<75  34.4% spec>=85  56.2% med   86.3 p5   56.7 p95   91.9 DCsd 0.029mV ampErr -0.117% maxX 1.36
+[recordlen] 250Hz N=32768 +100uV                                 M=32 low<75  40.6% spec>=85  21.9% med   79.9 p5   56.3 p95   88.0 DCsd 0.030mV ampErr -0.117% maxX 1.35
+[recordlen] 250Hz N=65536 zero                                   M=32 low<75  40.6% spec>=85  46.9% med   84.1 p5   59.3 p95   91.3 DCsd 0.015mV ampErr -0.116% maxX 1.36
+[recordlen] 250Hz N=65536 +100uV                                 M=32 low<75  31.2% spec>=85   9.4% med   78.5 p5   60.0 p95   86.4 DCsd 0.011mV ampErr -0.116% maxX 1.36
+[recordlen] 250Hz N=131072 zero                                  M=32 low<75  31.2% spec>=85  59.4% med   86.8 p5   61.9 p95   90.6 DCsd 0.007mV ampErr -0.117% maxX 1.37
+[recordlen] 250Hz N=131072 +100uV                                M=32 low<75  28.1% spec>=85   0.0% med   77.0 p5   62.6 p95   80.7 DCsd 0.005mV ampErr -0.117% maxX 1.36
+[recordlen] 250Hz N=262144 zero                                  M=32 low<75  40.6% spec>=85  50.0% med   85.5 p5   65.2 p95   90.7 DCsd 0.004mV ampErr -0.117% maxX 1.37
+[recordlen] 250Hz N=262144 +100uV                                M=32 low<75  78.1% spec>=85   0.0% med   73.8 p5   68.8 p95   75.9 DCsd 0.003mV ampErr -0.117% maxX 1.37
+
+== 2c. Bounded sweep: freq / amplitude / polarity / IC (M=32 paired) ==
+[sweep_freq] 50Hz zero                                            M=32 low<75  31.2% spec>=85  53.1% med   85.6 p5   59.3 p95   91.9 DCsd 0.013mV ampErr -0.117% maxX 1.36
+[sweep_freq] 50Hz sigma                                           M=32 low<75  75.0% spec>=85   6.2% med   68.7 p5   60.9 p95   85.2 DCsd 1.181mV ampErr -0.117% maxX 1.36
+[sweep_freq] 125Hz zero                                           M=32 low<75  46.9% spec>=85  40.6% med   82.5 p5   59.1 p95   91.2 DCsd 0.017mV ampErr -0.117% maxX 1.36
+[sweep_freq] 125Hz sigma                                          M=32 low<75  71.9% spec>=85   6.2% med   69.0 p5   61.2 p95   85.2 DCsd 1.184mV ampErr -0.117% maxX 1.36
+[sweep_freq] 225Hz zero                                           M=32 low<75  43.8% spec>=85  46.9% med   84.5 p5   59.0 p95   91.5 DCsd 0.016mV ampErr -0.116% maxX 1.36
+[sweep_freq] 225Hz sigma                                          M=32 low<75  78.1% spec>=85   6.2% med   69.1 p5   60.0 p95   84.0 DCsd 1.184mV ampErr -0.116% maxX 1.36
+[sweep_freq] 475Hz zero                                           M=32 low<75  31.2% spec>=85  50.0% med   84.9 p5   59.3 p95   91.2 DCsd 0.013mV ampErr -0.116% maxX 1.36
+[sweep_freq] 475Hz sigma                                          M=32 low<75  75.0% spec>=85   6.2% med   69.0 p5   60.3 p95   85.0 DCsd 1.183mV ampErr -0.116% maxX 1.36
+[sweep_amp] amp20mV zero                                         M=32 low<75 100.0% spec>=85   0.0% med   64.4 p5   39.1 p95   71.2 DCsd 0.015mV ampErr -0.108% maxX 0.90
+[sweep_amp] amp20mV sigma                                        M=32 low<75 100.0% spec>=85   0.0% med   49.7 p5   40.4 p95   65.0 DCsd 1.184mV ampErr -0.109% maxX 0.90
+[sweep_amp] amp100mV zero                                        M=32 low<75  25.0% spec>=85  15.6% med   80.9 p5   53.0 p95   85.5 DCsd 0.012mV ampErr -0.115% maxX 1.05
+[sweep_amp] amp100mV sigma                                       M=32 low<75  90.6% spec>=85   0.0% med   63.3 p5   53.5 p95   77.5 DCsd 1.184mV ampErr -0.115% maxX 1.06
+[sweep_amp] amp201mV zero                                        M=32 low<75  43.8% spec>=85  46.9% med   84.5 p5   59.0 p95   91.5 DCsd 0.016mV ampErr -0.116% maxX 1.36
+[sweep_amp] amp201mV sigma                                       M=32 low<75  78.1% spec>=85   6.2% med   69.1 p5   60.0 p95   84.0 DCsd 1.184mV ampErr -0.116% maxX 1.36
+[sweep_amp] amp320mV zero                                        M=32 low<75  37.5% spec>=85  62.5% med   90.6 p5   63.2 p95   96.0 DCsd 0.015mV ampErr -0.116% maxX 1.58
+[sweep_amp] amp320mV sigma                                       M=32 low<75  56.2% spec>=85  15.6% med   74.2 p5   66.1 p95   89.1 DCsd 1.183mV ampErr -0.116% maxX 1.58
+[sweep_polarity] offset +10uV                                         M=32 low<75 100.0% spec>=85   0.0% med   67.0 p5   63.7 p95   68.3 DCsd 0.011mV ampErr -0.116% maxX 1.36
+[sweep_polarity] offset -10uV                                         M=32 low<75 100.0% spec>=85   0.0% med   66.8 p5   63.9 p95   68.4 DCsd 0.011mV ampErr -0.116% maxX 1.36
+[sweep_polarity] offset +100uV                                        M=32 low<75  25.0% spec>=85  12.5% med   79.2 p5   58.9 p95   85.2 DCsd 0.012mV ampErr -0.116% maxX 1.36
+[sweep_polarity] offset -100uV                                        M=32 low<75  28.1% spec>=85   6.2% med   78.2 p5   59.5 p95   85.0 DCsd 0.012mV ampErr -0.116% maxX 1.36
+[sweep_polarity] offset +1000uV                                       M=32 low<75  34.4% spec>=85  21.9% med   78.1 p5   58.5 p95   88.7 DCsd 0.011mV ampErr -0.116% maxX 1.36
+[sweep_polarity] offset -1000uV                                       M=32 low<75  50.0% spec>=85  15.6% med   75.1 p5   59.0 p95   88.5 DCsd 0.016mV ampErr -0.116% maxX 1.37
+[sweep_ic] IC=zero zero                                         M=32 low<75  56.2% spec>=85  31.2% med   59.8 p5   59.1 p95   91.5 DCsd 0.018mV ampErr -0.116% maxX 1.37
+[sweep_ic] IC=zero +100uV                                       M=32 low<75  43.8% spec>=85   6.2% med   77.8 p5   58.9 p95   84.6 DCsd 0.016mV ampErr -0.116% maxX 1.36
+[sweep_ic] IC=random zero                                       M=32 low<75  43.8% spec>=85  46.9% med   84.5 p5   59.0 p95   91.5 DCsd 0.016mV ampErr -0.116% maxX 1.36
+[sweep_ic] IC=random +100uV                                     M=32 low<75  25.0% spec>=85  12.5% med   79.2 p5   58.9 p95   85.2 DCsd 0.012mV ampErr -0.116% maxX 1.36
+[sweep_ic] IC=large zero                                        M=32 low<75  28.1% spec>=85  59.4% med   86.6 p5   59.2 p95   91.9 DCsd 0.012mV ampErr -0.116% maxX 1.40
+[sweep_ic] IC=large +100uV                                      M=32 low<75  40.6% spec>=85   6.2% med   77.5 p5   59.0 p95   85.5 DCsd 0.015mV ampErr -0.116% maxX 1.40
+[longrecord] 225Hz N=262144 zero                                  M=32 low<75  43.8% spec>=85  50.0% med   85.6 p5   64.8 p95   90.5 DCsd 0.004mV ampErr -0.117% maxX 1.37
+   histogram <65:12% 65-75:31% 75-85:6% >=85:50%
+[longrecord] 225Hz N=262144 sigma                                 M=32 low<75  43.8% spec>=85  12.5% med   75.4 p5   67.0 p95   89.4 DCsd 1.183mV ampErr -0.117% maxX 1.37
+   histogram <65:0% 65-75:44% 75-85:44% >=85:12%
+
+== 3. Option C behavioural screening (M=32 paired; sigma unchopped + sigma chop resid0.1%) ==
+[optionC_sigma] V0 baseline 2nd a.5/.25 b.5/.25                      M=32 low<75  78.1% spec>=85   6.2% med   69.1 p5   60.0 p95   84.0 DCsd 1.184mV ampErr -0.116% maxX 1.36
+[optionC_chopresid0.1] V0 baseline 2nd a.5/.25 b.5/.25                      M=32 low<75  40.6% spec>=85  43.8% med   81.7 p5   59.3 p95   90.9 DCsd 0.015mV ampErr -0.116% maxX 1.36
+[optionC_sigma] V1 coeff a.25/.5 b.25/.5                             M=32 low<75  84.4% spec>=85   9.4% med   67.7 p5   60.5 p95   87.6 DCsd 1.179mV ampErr -0.264% maxX 0.81
+[optionC_chopresid0.1] V1 coeff a.25/.5 b.25/.5                             M=32 low<75  12.5% spec>=85  59.4% med   86.5 p5   60.0 p95   91.0 DCsd 0.008mV ampErr -0.264% maxX 0.81
+[optionC_sigma] V2 coeff a.5/.125 b.5/.125                           M=32 low<75  78.1% spec>=85   6.2% med   69.7 p5   60.2 p95   85.0 DCsd 1.181mV ampErr -0.116% maxX 1.36
+[optionC_chopresid0.1] V2 coeff a.5/.125 b.5/.125                           M=32 low<75  28.1% spec>=85  43.8% med   82.1 p5   59.1 p95   90.7 DCsd 0.012mV ampErr -0.116% maxX 1.36
+[optionC_sigma] V3 resonator g=0.01 (zero~6.5kHz)                    M=32 low<75 100.0% spec>=85   0.0% med   66.5 p5   60.1 p95   74.4 DCsd 1.174mV ampErr -0.555% maxX 1.36
+[optionC_chopresid0.1] V3 resonator g=0.01 (zero~6.5kHz)                    M=32 low<75  96.9% spec>=85   0.0% med   68.8 p5   60.5 p95   74.1 DCsd 0.017mV ampErr -0.552% maxX 1.36
+[optionC_sigma] V3b resonator g=3e-5 (zero~350Hz)                    M=32 low<75  78.1% spec>=85   9.4% med   69.3 p5   60.0 p95   87.1 DCsd 1.184mV ampErr -0.118% maxX 1.36

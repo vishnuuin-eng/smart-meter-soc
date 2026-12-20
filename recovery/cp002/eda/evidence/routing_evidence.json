@@ -1,0 +1,330 @@
+{
+ "run": "RUN_2026-12-19_20-23-14",
+ "step": "44-openroad-detailedrouting",
+ "verified_trajectory_drt0199": [
+  10355,
+  3353,
+  2806,
+  403,
+  259
+ ],
+ "iter4_verified": 259,
+ "iter5_231": "UNVERIFIED - absent from preserved log/reports, do not cite as verified",
+ "seed_or_seed": 42,
+ "seed_source": "librelane drt.tcl hardcodes -or_seed 42 (M2 'no seed' corrected CP002-05)",
+ "drt_threads": "4",
+ "drt_opt_iters": "12",
+ "drt_save_snapshots": "0",
+ "drt_save_drc_report_iters": "1",
+ "current_odb": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/pnr/runs/RUN_2026-12-19_20-23-14/40-openroad-repairantennas/1-openroad-diodeinsertion/chip_pads.odb",
+ "netlist_note": "pre-overlay-fetch-mux (5bd) historical; floorplan/density evidence only, not final netlist",
+ "hashes_sha256": {
+  "pnr/runs/RUN_2026-12-19_20-23-14/resolved.json": "175d8f785d8419b6b43e2bbcc98693b250a2f9b608cb200007cc7842c9fa7217",
+  "pnr/runs/RUN_2026-12-19_20-23-14/44-openroad-detailedrouting/config.json": "23a9794ccdaa5903983ec3fc4146393e26065d7119749f2cea2d6a0deefcd43d",
+  "pnr/runs/RUN_2026-12-19_20-23-14/44-openroad-detailedrouting/state_in.json": "0bd33a4c1d30cd8bd2060d1490c5d071d83abf4cfaf939692497720625d699b2",
+  "pnr/runs/RUN_2026-12-19_20-23-14/44-openroad-detailedrouting/openroad-detailedrouting.log": "3f94f20d65d12a8b8f22103b2d08adc9a9926994bd72f7db64f3e8166311ebfb",
+  "pnr/runs/RUN_2026-12-19_20-23-14/37-openroad-globalrouting/after_grt.guide": "fbe2b3c9e039f81323978659397898bba9881ce5cac1634973e1ae320f7538a3",
+  "pnr/runs/RUN_2026-12-19_20-23-14/40-openroad-repairantennas/1-openroad-diodeinsertion/chip_pads.odb": "c1823ccb9870069932520ef86f210cf1696fc7db1b2872080abd07661c9d059e"
+ },
+ "config_yaml_sha256": "760346bae03618b11153eafc1235237cd5e617a5382aefe427855055eb9f72e9",
+ "reports": {
+  "iter1": {
+   "count": 3353,
+   "types": {
+    "Metal Spacing": 1107,
+    "Recheck": 8,
+    "Short": 2218,
+    "NS Metal": 15,
+    "SpacingRange": 5
+   },
+   "layers": {
+    "Metal1": 5,
+    "Metal2": 3174,
+    "Metal3": 164,
+    "Metal4": 9,
+    "Metal5": 1
+   },
+   "zones": {
+    "interior/other": 2218,
+    "south_y<600": 397,
+    "keepout_edge_y575-590": 116,
+    "east_x>2669": 804,
+    "NE_tile": 102
+   },
+   "vdd_vss": 183,
+   "obstruction_src": 22,
+   "unique_nets": 2405,
+   "top_nets": [
+    [
+     "VDD",
+     136
+    ],
+    [
+     "VSS",
+     47
+    ],
+    [
+     "_00022_",
+     27
+    ],
+    [
+     "_00002_",
+     26
+    ],
+    [
+     "net4",
+     21
+    ],
+    [
+     "_00016_",
+     20
+    ],
+    [
+     "net1638",
+     20
+    ],
+    [
+     "net1384",
+     18
+    ],
+    [
+     "net1383",
+     18
+    ],
+    [
+     "net1394",
+     17
+    ],
+    [
+     "net1458",
+     17
+    ],
+    [
+     "_00003_",
+     17
+    ]
+   ]
+  },
+  "iter2": {
+   "count": 2806,
+   "types": {
+    "Short": 1882,
+    "Metal Spacing": 905,
+    "NS Metal": 10,
+    "SpacingRange": 9
+   },
+   "layers": {
+    "Metal2": 2698,
+    "Metal3": 102,
+    "Metal4": 5,
+    "Metal5": 1
+   },
+   "zones": {
+    "interior/other": 1953,
+    "south_y<600": 330,
+    "keepout_edge_y575-590": 120,
+    "east_x>2669": 591,
+    "NE_tile": 90
+   },
+   "vdd_vss": 173,
+   "obstruction_src": 17,
+   "unique_nets": 2028,
+   "top_nets": [
+    [
+     "VDD",
+     126
+    ],
+    [
+     "VSS",
+     47
+    ],
+    [
+     "_00022_",
+     23
+    ],
+    [
+     "net1394",
+     22
+    ],
+    [
+     "_00016_",
+     22
+    ],
+    [
+     "net1384",
+     20
+    ],
+    [
+     "net1281",
+     19
+    ],
+    [
+     "net1386",
+     19
+    ],
+    [
+     "net1638",
+     19
+    ],
+    [
+     "net1458",
+     18
+    ],
+    [
+     "u_core.u_soc.u_lcd.com\\[1\\]",
+     18
+    ],
+    [
+     "_00003_",
+     18
+    ]
+   ]
+  },
+  "iter3": {
+   "count": 403,
+   "types": {
+    "Short": 304,
+    "Metal Spacing": 88,
+    "NS Metal": 2,
+    "SpacingRange": 9
+   },
+   "layers": {
+    "Metal2": 338,
+    "Metal3": 65
+   },
+   "zones": {
+    "interior/other": 141,
+    "south_y<600": 115,
+    "keepout_edge_y575-590": 97,
+    "east_x>2669": 148,
+    "NE_tile": 74
+   },
+   "vdd_vss": 114,
+   "obstruction_src": 16,
+   "unique_nets": 255,
+   "top_nets": [
+    [
+     "VDD",
+     84
+    ],
+    [
+     "VSS",
+     30
+    ],
+    [
+     "_00002_",
+     15
+    ],
+    [
+     "net1208",
+     13
+    ],
+    [
+     "net1638",
+     12
+    ],
+    [
+     "net1470",
+     11
+    ],
+    [
+     "net1640",
+     9
+    ],
+    [
+     "net1203",
+     9
+    ],
+    [
+     "net1472",
+     8
+    ],
+    [
+     "_00003_",
+     8
+    ],
+    [
+     "net1354",
+     7
+    ],
+    [
+     "net1757",
+     7
+    ]
+   ]
+  },
+  "iter4": {
+   "count": 259,
+   "types": {
+    "Metal Spacing": 57,
+    "Short": 189,
+    "NS Metal": 2,
+    "SpacingRange": 11
+   },
+   "layers": {
+    "Metal2": 192,
+    "Metal3": 67
+   },
+   "zones": {
+    "south_y<600": 98,
+    "keepout_edge_y575-590": 89,
+    "interior/other": 64,
+    "east_x>2669": 97,
+    "NE_tile": 73
+   },
+   "vdd_vss": 117,
+   "obstruction_src": 13,
+   "unique_nets": 151,
+   "top_nets": [
+    [
+     "VDD",
+     87
+    ],
+    [
+     "VSS",
+     30
+    ],
+    [
+     "net1203",
+     10
+    ],
+    [
+     "net1208",
+     10
+    ],
+    [
+     "net1640",
+     9
+    ],
+    [
+     "net1638",
+     9
+    ],
+    [
+     "net515",
+     8
+    ],
+    [
+     "net1472",
+     7
+    ],
+    [
+     "clknet_leaf_4_clk",
+     6
+    ],
+    [
+     "net1643",
+     6
+    ],
+    [
+     "net1433",
+     6
+    ],
+    [
+     "net1467",
+     6
+    ]
+   ]
+  }
+ }
+}

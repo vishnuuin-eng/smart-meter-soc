@@ -1,0 +1,39 @@
+[1] env readiness gate (core)
+PASS sys-python             SYS_PY_OK 3.12.3 1.26.4 1.11.4
+PASS venv-python            VENV_PY_OK librelane 3.0.17 klayout-db ok
+PASS ngspice                NGSPICE_OK
+PASS openroad               OR_TCL_OK
+PASS yosys                  YOSYS_OK
+PASS netgen-lvs             NETGEN_OK
+PASS iverilog               IVERILOG_OK 42
+PASS cc                     CC_OK
+PASS pdk-gf180mcuD          PDK_OK gf180mcuD rev=354ca965b3ea7bc881dc849e27f00d1e1d7a2376 symlink+SOURCES+tech+config verified
+OPT  verilator ABSENT (optional, not in gate)
+OPT  ruby ABSENT (optional, not in gate)
+OPT  xschem ABSENT (optional, not in gate)
+ENV CHECK CORE ONLY PASS (magic/klayout-drc NOT checked)
+[2] metrology reference model (exact values asserted)
+PF set 1.0: P=2300.00W (expect 2300) Vrms=230.00 Irms=10.000 PF=1.0000 err=-0.0000%
+PF set 0.8: P=1840.00W (expect 1840) Vrms=230.00 Irms=10.000 PF=0.8000 err=+0.0000%
+PF set 0.5: P=1150.00W (expect 1150) Vrms=230.00 Irms=10.000 PF=0.5000 err=+0.0000%
+[3] firmware host overlay test
+ok crc32 IEEE check value
+ok valid image loads
+ok payload copied byte-exact
+ok entry offset
+ok corrupt payload rejected (CRC)
+ok bad magic rejected
+ok oversize rejected
+ok entry==len rejected
+ok odd entry rejected
+ok transport error rejected
+overlay_test PASS
+[4] firmware size within 16 KB imem
+fw/soc_fw.bin = 16182 B (spare 202 B)
+[5] tb_soc_fw on current firmware hex (iverilog wrapper, timeout 300s)
+  sleeping after 165 extra cycles
+ok: CPU running, no fault/halt
+ok: CPU back in WFI sleep after ISR (clock-gateable)
+SOC_FW TEST PASS
+tb/tb_soc_fw.v:126: $finish called at 2210285000 (1ps)
+SMOKE CORE ONLY PASS (magic/klayout-drc not exercised)

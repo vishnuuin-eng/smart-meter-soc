@@ -1,0 +1,75 @@
+== synthetic estimator validation (M=32, Nfft=32768, k9 band20) ==
+{
+ "white_s0.01": {
+  "true_db": 60.1,
+  "rect": 61.0,
+  "hann": 62.0,
+  "blackman": 62.6,
+  "sinc3dec": 61.1
+ },
+ "white_s0.1": {
+  "true_db": 40.1,
+  "rect": 40.4,
+  "hann": 42.1,
+  "blackman": 42.5,
+  "sinc3dec": 40.5
+ },
+ "hpshaped_s0.5": {
+  "true_db": 78.9,
+  "rect": 71.8,
+  "hann": 80.5,
+  "blackman": 81.5,
+  "sinc3dec": 74.5
+ },
+ "hpshaped_s2.0": {
+  "true_db": 66.9,
+  "rect": 59.1,
+  "hann": 68.3,
+  "blackman": 68.4,
+  "sinc3dec": 63.0
+ },
+ "hp2shaped_s0.5": {
+  "true_db": 129.2,
+  "rect": 69.2,
+  "hann": 106.3,
+  "blackman": 122.5,
+  "sinc3dec": 74.3
+ }
+}
+
+== windowed SNDR on modulator bits, corrected ENBW (M=32) ==
+[wincheck] zero rect                                            M=32 low<75  43.8% spec>=85  46.9% med   84.5 p5   59.0 p95   91.5 DCsd 0.016mV ampErr -0.116% maxX 1.36
+   zero hann: spec>=85 100.0% med 93.1 p5 90.8 delta_med +7.3
+   zero blackman: spec>=85 100.0% med 94.1 p5 91.1 delta_med +9.0
+   zero sinc3dec: spec>=85 9.4% med 75.4 p5 65.0
+[wincheck] +10uV rect                                           M=32 low<75 100.0% spec>=85   0.0% med   67.0 p5   63.7 p95   68.3 DCsd 0.011mV ampErr -0.116% maxX 1.36
+   +10uV hann: spec>=85 100.0% med 87.4 p5 85.7 delta_med +20.4
+   +10uV blackman: spec>=85 96.9% med 86.8 p5 85.1 delta_med +19.8
+   +10uV sinc3dec: spec>=85 0.0% med 73.0 p5 69.0
+[wincheck] +100uV rect                                          M=32 low<75  25.0% spec>=85  12.5% med   79.2 p5   58.9 p95   85.2 DCsd 0.012mV ampErr -0.116% maxX 1.36
+   +100uV hann: spec>=85 0.0% med 68.4 p5 68.2 delta_med -10.9
+   +100uV blackman: spec>=85 0.0% med 67.3 p5 67.2 delta_med -11.9
+   +100uV sinc3dec: spec>=85 21.9% med 82.0 p5 65.2
+[wincheck] sigma rect                                           M=32 low<75  78.1% spec>=85   6.2% med   69.1 p5   60.0 p95   84.0 DCsd 1.184mV ampErr -0.116% maxX 1.36
+   sigma hann: spec>=85 0.0% med 52.2 p5 40.1 delta_med -18.7
+   sigma blackman: spec>=85 0.0% med 51.2 p5 39.1 delta_med -19.7
+   sigma sinc3dec: spec>=85 3.1% med 73.9 p5 66.0
+
+== pole-placed variants (M=32) ==
+[optionC_zero] V1b 2nd poles0.7 a.18/.5 b.18/.6                     M=32 low<75   6.2% spec>=85  68.8% med   88.2 p5   71.9 p95   92.0 DCsd 0.006mV ampErr -0.451% maxX 0.87
+[optionC_sigma] V1b 2nd poles0.7 a.18/.5 b.18/.6                     M=32 low<75  75.0% spec>=85   6.2% med   69.0 p5   60.9 p95   86.4 DCsd 1.178mV ampErr -0.451% maxX 0.87
+[optionC_chopresid0.1] V1b 2nd poles0.7 a.18/.5 b.18/.6                     M=32 low<75   6.2% spec>=85  56.2% med   87.6 p5   68.2 p95   90.9 DCsd 0.006mV ampErr -0.451% maxX 0.87
+[overload] V1b 2nd poles0.7 a.18/.5 b.18/.6 amp320mV            M=16 low<75   6.2% spec>=85  93.8% med   92.7 p5   79.2 p95   95.8 DCsd 0.012mV ampErr -0.442% maxX 1.15
+[optionC_zero] V4b 3rd poles0.5 a.5/.5/.5 b.5/1.5/1.5               M=32 low<75  31.2% spec>=85  46.9% med   84.6 p5   59.3 p95   90.8 DCsd 0.014mV ampErr -0.402% maxX 3.78
+[optionC_sigma] V4b 3rd poles0.5 a.5/.5/.5 b.5/1.5/1.5               M=32 low<75  81.2% spec>=85   9.4% med   69.0 p5   59.9 p95   87.8 DCsd 1.179mV ampErr -0.402% maxX 3.78
+[optionC_chopresid0.1] V4b 3rd poles0.5 a.5/.5/.5 b.5/1.5/1.5               M=32 low<75  40.6% spec>=85  46.9% med   82.6 p5   58.9 p95   90.9 DCsd 0.015mV ampErr -0.402% maxX 3.76
+[overload] V4b 3rd poles0.5 a.5/.5/.5 b.5/1.5/1.5 amp320mV      M=16 low<75 100.0% spec>=85   0.0% med  -16.0 p5  -28.4 p95   31.1 DCsd 35.040mV ampErr -73.935% maxX 155953719.22
+[optionC_zero] V4c 3rd poles0.6 a.256/.5/.5 b.256/.96/1.2           M=32 low<75  15.6% spec>=85  68.8% med   88.5 p5   59.2 p95   91.8 DCsd 0.010mV ampErr -0.502% maxX 2.48
+[optionC_sigma] V4c 3rd poles0.6 a.256/.5/.5 b.256/.96/1.2           M=32 low<75  75.0% spec>=85   9.4% med   68.3 p5   60.4 p95   85.5 DCsd 1.182mV ampErr -0.502% maxX 2.49
+[optionC_chopresid0.1] V4c 3rd poles0.6 a.256/.5/.5 b.256/.96/1.2           M=32 low<75   9.4% spec>=85  59.4% med   87.6 p5   60.4 p95   91.0 DCsd 0.007mV ampErr -0.502% maxX 2.48
+[overload] V4c 3rd poles0.6 a.256/.5/.5 b.256/.96/1.2 amp320mV  M=16 low<75  68.8% spec>=85  31.2% med   -3.5 p5  -25.4 p95   94.5 DCsd 29.125mV ampErr -33.340% maxX 31089791.59
+[optionC_zero] V4d 3rd poles0.5 + multibit3b                        M=32 low<75   0.0% spec>=85  53.1% med   85.6 p5   75.5 p95   91.5 DCsd 0.003mV ampErr -0.402% maxX 1.89
+[optionC_sigma] V4d 3rd poles0.5 + multibit3b                        M=32 low<75  15.6% spec>=85  40.6% med   82.4 p5   73.9 p95   90.5 DCsd 1.179mV ampErr -0.402% maxX 1.89
+[optionC_chopresid0.1] V4d 3rd poles0.5 + multibit3b                        M=32 low<75   6.2% spec>=85  53.1% med   85.3 p5   74.6 p95   91.0 DCsd 0.003mV ampErr -0.402% maxX 1.89
+[overload] V4d 3rd poles0.5 + multibit3b amp320mV               M=16 low<75   0.0% spec>=85  75.0% med   92.2 p5   75.9 p95   95.4 DCsd 0.004mV ampErr -0.400% maxX 2.80
+wrote cp002_extra_results.json runtime 113.0s

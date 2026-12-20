@@ -22,6 +22,7 @@
 #include "sec_store.h"
 #include "overlay.h"
 #include "overlay_dlms.h"
+#include "dlms_block.h"  /* CP002-06 block phase ops */
 
 /* SRAM mailbox (dmem base 0x4000, word indexed). */
 #define MAILBOX      ((volatile uint32_t *)0x4000u)
@@ -277,6 +278,53 @@ static uint16_t aare_hook(void *unused, dlms_hdlc_t *h, uint8_t *resp,
     return n > 0 ? (uint16_t)n : 0u;
 }
 
+/* Block-transfer phase hook for dlms_hdlc (CP002-06): load
+ * the phase slot and run it. -1 = overlay unavailable
+ * (no flash / image missing or CRC-bad); dlms_hdlc maps that
+ * to temporary-failure / transfer abort. Payload results are
+ * never -1 (fw/dlms_block.h), so the cases cannot alias. */
+static int32_t blk_hook(void *unused, dlms_hdlc_t *h, uint8_t op,
+                        const uint8_t *d, uint16_t avail,
+                        uint8_t invoke, int32_t arg, int32_t arg2,
+                        uint8_t *resp, uint16_t cap,
+                        dlms_profile_entry_t *staging)
+{
+    (void)unused;
+    uint32_t slot;
+    switch (op) {
+    case DLMS_BLK_OP_PARSE_RANGE:
+        g_ovl_ctx.kind = OVERLAY_KIND_BLK_PARSE_RANGE;
+        slot = OVERLAY_SLOT_BLK_PARSE; break;
+    case DLMS_BLK_OP_COUNT:
+        g_ovl_ctx.kind = OVERLAY_KIND_BLK_COUNT;
+        slot = OVERLAY_SLOT_BLK_COUNT; break;
+    case DLMS_BLK_OP_FETCH:
+        g_ovl_ctx.kind = OVERLAY_KIND_BLK_FETCH;
+        slot = OVERLAY_SLOT_BLK_FETCH; break;
+    case DLMS_BLK_OP_SCAN_INIT:
+        g_ovl_ctx.kind = OVERLAY_KIND_BLK_SCAN_INIT;
+        slot = OVERLAY_SLOT_BLK_FETCH; break;
+    case DLMS_BLK_OP_LAST4:
+        g_ovl_ctx.kind = OVERLAY_KIND_BLK_LAST4;
+        slot = OVERLAY_SLOT_BLK_LAST4; break;
+    case DLMS_BLK_OP_DATABLOCK:
+        g_ovl_ctx.kind = OVERLAY_KIND_BLK_DATABLOCK;
+        slot = OVERLAY_SLOT_BLK_ENCODE; break;
+    case DLMS_BLK_OP_ENCODE:
+        g_ovl_ctx.kind = OVERLAY_KIND_BLK_ENCODE;
+        slot = OVERLAY_SLOT_BLK_ENCODE; break;
+    default:
+        return -1;
+    }
+    g_ovl_ctx.hdlc = h;
+    g_ovl_ctx.apdu = d; g_ovl_ctx.alen = avail;
+    g_ovl_ctx.resp = resp; g_ovl_ctx.cap = cap;
+    g_ovl_ctx.blk_invoke = invoke;
+    g_ovl_ctx.blk_arg = arg; g_ovl_ctx.blk_arg2 = arg2;
+    g_ovl_ctx.blk_staging = staging;
+    return overlay_run(slot);
+}
+
 int main(void)
 {
     dlms_init(&g_dlms);
@@ -284,6 +332,7 @@ int main(void)
     g_hdlc.clock_fn = dlms_clock;
     g_hdlc.set_hook = set_hook;  /* 5be: SET via overlay payload */
     g_hdlc.aare_hook = aare_hook; /* 5bf: AARE via overlay payload */
+    g_hdlc.blk_hook = blk_hook;   /* CP002-06: block via overlay */
     dlms_profile_init(&g_profile, DLMS_PROFILE_DEFAULT_PERIOD_S);
     g_hdlc.profile = &g_profile;
     g_hdlc.profile_flash = &g_pf;  /* 5af: selective access scans

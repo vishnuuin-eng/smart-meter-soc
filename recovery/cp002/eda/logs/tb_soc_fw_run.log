@@ -1,0 +1,21 @@
+  mailbox magic=c0ffee01 seq=1 after 220660 cycles, samples fed=31551
+  mb: aimp=0/0 rimp=0/0 aexp=0/0 pcal=2125078909/5365 qcnt=12800 tamper=0 pacc=1687646768/1719316
+ok: firmware booted: mailbox magic written
+ok: exactly one accepted window (window 1 dropped)
+  P_CAL=23044624621949  Q_COUNT=12800
+ok: P_CAL positive (PF0.8 lag import, gain 1.0)
+ok: Q_COUNT == WINDOW (steady-state window)
+  p_acc=7384407679136304 unrotated=7367348487984147
+ok: p_acc = (P_CAL>>8)*81843 with 5bc phase rotation (+0.23%)
+ok: active_import == p_acc>>56
+ok: active_export == 0 (import-only window)
+ok: tamper_count == 0
+  vrms=230020 mV irms=10000 mA freq=5000 cHz
+ok: Vrms object ~230000 mV
+ok: Irms object ~10000 mA
+ok: freq object == 5000 cHz
+  sleeping after 165 extra cycles
+ok: CPU running, no fault/halt
+ok: CPU back in WFI sleep after ISR (clock-gateable)
+SOC_FW TEST PASS
+tb/tb_soc_fw.v:126: $finish called at 2210285000 (1ps)

@@ -1,0 +1,116 @@
+section,label,M,lock75_pct,spec85_pct,med,p5,p95,dc_sd_mv,amp_err_med_pct,max_state_med,source
+residual,chop_div16 resid 0%,64,32.8,53.1,85.9,59.3,92.0,0.014,-0.123,1.36,cp002_run.log
+residual,chop_div16 resid 0.03%,64,43.8,45.3,84.3,59.2,91.5,0.016,-0.123,1.36,cp002_run.log
+residual,chop_div16 resid 0.1%,64,35.9,40.6,82.0,59.3,91.2,0.015,-0.123,1.36,cp002_run.log
+residual,chop_div16 resid 0.3%,64,53.1,23.4,73.9,59.3,90.4,0.015,-0.123,1.36,cp002_run.log
+residual,chop_div16 resid 1%,64,75.0,6.2,68.7,59.7,85.0,0.016,-0.123,1.36,cp002_run.log
+diag,zero offset,64,37.5,54.7,86.0,59.1,92.1,0.015,-0.123,1.36,cp002_run.log
+diag,+10uV,64,100.0,0.0,67.0,63.5,68.3,0.012,-0.123,1.36,cp002_run.log
+diag,sigma1.23mV,64,81.2,4.7,68.5,60.0,83.1,1.125,-0.123,1.36,cp002_run.log
+artifact,zero rect 2nd-half (ref),32,43.8,46.9,84.5,59.0,91.5,0.016,-0.116,1.36,cp002_run.log
+artifact,+100uV rect 2nd-half (ref),32,25.0,12.5,79.2,58.9,85.2,0.012,-0.116,1.36,cp002_run.log
+artifact,zero off-coherent 237.5Hz rect,32,100.0,0.0,-1.2,-1.2,-1.2,0.015,-34.696,1.36,cp002_run.log
+artifact,zero float32,32,31.2,53.1,86.2,59.0,91.7,0.014,-0.116,1.36,cp002_run.log
+artifact,+100uV float32,32,34.4,9.4,77.8,58.7,85.2,0.014,-0.116,1.36,cp002_run.log
+artifact,zero float16state,32,25.0,34.4,82.7,59.5,87.1,0.011,-0.139,1.36,cp002_run.log
+artifact,+100uV float16state,32,100.0,0.0,69.7,62.3,71.9,0.01,-0.139,1.36,cp002_run.log
+recordlen,250Hz N=32768 zero,32,34.4,56.2,86.3,56.7,91.9,0.029,-0.117,1.36,cp002_run.log
+recordlen,250Hz N=32768 +100uV,32,40.6,21.9,79.9,56.3,88.0,0.03,-0.117,1.35,cp002_run.log
+recordlen,250Hz N=65536 zero,32,40.6,46.9,84.1,59.3,91.3,0.015,-0.116,1.36,cp002_run.log
+recordlen,250Hz N=65536 +100uV,32,31.2,9.4,78.5,60.0,86.4,0.011,-0.116,1.36,cp002_run.log
+recordlen,250Hz N=131072 zero,32,31.2,59.4,86.8,61.9,90.6,0.007,-0.117,1.37,cp002_run.log
+recordlen,250Hz N=131072 +100uV,32,28.1,0.0,77.0,62.6,80.7,0.005,-0.117,1.36,cp002_run.log
+recordlen,250Hz N=262144 zero,32,40.6,50.0,85.5,65.2,90.7,0.004,-0.117,1.37,cp002_run.log
+recordlen,250Hz N=262144 +100uV,32,78.1,0.0,73.8,68.8,75.9,0.003,-0.117,1.37,cp002_run.log
+sweep_freq,50Hz zero,32,31.2,53.1,85.6,59.3,91.9,0.013,-0.117,1.36,cp002_run.log
+sweep_freq,50Hz sigma,32,75.0,6.2,68.7,60.9,85.2,1.181,-0.117,1.36,cp002_run.log
+sweep_freq,125Hz zero,32,46.9,40.6,82.5,59.1,91.2,0.017,-0.117,1.36,cp002_run.log
+sweep_freq,125Hz sigma,32,71.9,6.2,69.0,61.2,85.2,1.184,-0.117,1.36,cp002_run.log
+sweep_freq,225Hz zero,32,43.8,46.9,84.5,59.0,91.5,0.016,-0.116,1.36,cp002_run.log
+sweep_freq,225Hz sigma,32,78.1,6.2,69.1,60.0,84.0,1.184,-0.116,1.36,cp002_run.log
+sweep_freq,475Hz zero,32,31.2,50.0,84.9,59.3,91.2,0.013,-0.116,1.36,cp002_run.log
+sweep_freq,475Hz sigma,32,75.0,6.2,69.0,60.3,85.0,1.183,-0.116,1.36,cp002_run.log
+sweep_amp,amp20mV zero,32,100.0,0.0,64.4,39.1,71.2,0.015,-0.108,0.9,cp002_run.log
+sweep_amp,amp20mV sigma,32,100.0,0.0,49.7,40.4,65.0,1.184,-0.109,0.9,cp002_run.log
+sweep_amp,amp100mV zero,32,25.0,15.6,80.9,53.0,85.5,0.012,-0.115,1.05,cp002_run.log
+sweep_amp,amp100mV sigma,32,90.6,0.0,63.3,53.5,77.5,1.184,-0.115,1.06,cp002_run.log
+sweep_amp,amp201mV zero,32,43.8,46.9,84.5,59.0,91.5,0.016,-0.116,1.36,cp002_run.log
+sweep_amp,amp201mV sigma,32,78.1,6.2,69.1,60.0,84.0,1.184,-0.116,1.36,cp002_run.log
+sweep_amp,amp320mV zero,32,37.5,62.5,90.6,63.2,96.0,0.015,-0.116,1.58,cp002_run.log
+sweep_amp,amp320mV sigma,32,56.2,15.6,74.2,66.1,89.1,1.183,-0.116,1.58,cp002_run.log
+sweep_polarity,offset +10uV,32,100.0,0.0,67.0,63.7,68.3,0.011,-0.116,1.36,cp002_run.log
+sweep_polarity,offset -10uV,32,100.0,0.0,66.8,63.9,68.4,0.011,-0.116,1.36,cp002_run.log
+sweep_polarity,offset +100uV,32,25.0,12.5,79.2,58.9,85.2,0.012,-0.116,1.36,cp002_run.log
+sweep_polarity,offset -100uV,32,28.1,6.2,78.2,59.5,85.0,0.012,-0.116,1.36,cp002_run.log
+sweep_polarity,offset +1000uV,32,34.4,21.9,78.1,58.5,88.7,0.011,-0.116,1.36,cp002_run.log
+sweep_polarity,offset -1000uV,32,50.0,15.6,75.1,59.0,88.5,0.016,-0.116,1.37,cp002_run.log
+sweep_ic,IC=zero zero,32,56.2,31.2,59.8,59.1,91.5,0.018,-0.116,1.37,cp002_run.log
+sweep_ic,IC=zero +100uV,32,43.8,6.2,77.8,58.9,84.6,0.016,-0.116,1.36,cp002_run.log
+sweep_ic,IC=random zero,32,43.8,46.9,84.5,59.0,91.5,0.016,-0.116,1.36,cp002_run.log
+sweep_ic,IC=random +100uV,32,25.0,12.5,79.2,58.9,85.2,0.012,-0.116,1.36,cp002_run.log
+sweep_ic,IC=large zero,32,28.1,59.4,86.6,59.2,91.9,0.012,-0.116,1.4,cp002_run.log
+sweep_ic,IC=large +100uV,32,40.6,6.2,77.5,59.0,85.5,0.015,-0.116,1.4,cp002_run.log
+longrecord,225Hz N=262144 zero,32,43.8,50.0,85.6,64.8,90.5,0.004,-0.117,1.37,cp002_run.log
+longrecord,225Hz N=262144 sigma,32,43.8,12.5,75.4,67.0,89.4,1.183,-0.117,1.37,cp002_run.log
+optionC_sigma,V0 baseline 2nd a.5/.25 b.5/.25,32,78.1,6.2,69.1,60.0,84.0,1.184,-0.116,1.36,cp002_run.log
+optionC_sigma,V1 coeff a.25/.5 b.25/.5,32,84.4,9.4,67.7,60.5,87.6,1.179,-0.264,0.81,cp002_run.log
+optionC_sigma,V2 coeff a.5/.125 b.5/.125,32,78.1,6.2,69.7,60.2,85.0,1.181,-0.116,1.36,cp002_run.log
+optionC_sigma,V3 resonator g=0.01 (zero~6.5kHz),32,100.0,0.0,66.5,60.1,74.4,1.174,-0.555,1.36,cp002_run.log
+optionC_sigma,V3b resonator g=3e-5 (zero~350Hz),32,78.1,9.4,69.3,60.0,87.1,1.184,-0.118,1.36,cp002_run.log
+artifact2,zero rect ref,32,43.8,46.9,84.5,59.0,91.5,0.016,-0.116,1.36,cp002_resume_results.json
+artifact2,+100uV rect ref,32,25.0,12.5,79.2,58.9,85.2,0.012,-0.116,1.36,cp002_resume_results.json
+optionC_chopresid0.1,V3b resonator g=3e-5 (zero~350Hz),32,34.4,40.6,81.9,59.0,90.6,0.014,-0.118,1.36,cp002_resume_results.json
+optionC_sigma,V4 3rd a.5/.25/.125 b.5/.25/.125,32,100.0,0.0,-23.6,-32.7,55.3,15.108,-82.23,17510881.64,cp002_resume_results.json
+optionC_chopresid0.1,V4 3rd a.5/.25/.125 b.5/.25/.125,32,100.0,0.0,-23.3,-31.7,58.1,16.95,-82.11,17423125.99,cp002_resume_results.json
+optionC_sigma,V5 3rd a.5/.5/.5 b.5/.5/.5,32,100.0,0.0,-23.4,-30.6,56.0,15.98,-81.954,140115750.54,cp002_resume_results.json
+optionC_chopresid0.1,V5 3rd a.5/.5/.5 b.5/.5/.5,32,100.0,0.0,-23.4,-30.6,58.4,14.468,-82.005,138777172.46,cp002_resume_results.json
+optionC_sigma,V6 multibit 3b/7lvl DAC ideal,32,0.0,43.8,84.1,76.6,91.6,1.183,-0.114,0.65,cp002_resume_results.json
+optionC_chopresid0.1,V6 multibit 3b/7lvl DAC ideal,32,0.0,59.4,87.6,76.5,91.0,0.002,-0.114,0.65,cp002_resume_results.json
+optionC_sigma,V7 multibit 3b DAC unitSig0.5% noDEM,32,0.0,43.8,84.0,77.1,91.4,1.183,-0.114,0.65,cp002_resume_results.json
+optionC_chopresid0.1,V7 multibit 3b DAC unitSig0.5% noDEM,32,0.0,62.5,86.3,78.3,91.6,0.002,-0.115,0.65,cp002_resume_results.json
+optionC_sigma,V8 multibit 4b/15lvl DAC unitSig0.5% noDEM,32,0.0,96.9,89.0,85.4,92.3,1.183,-0.115,0.57,cp002_resume_results.json
+optionC_chopresid0.1,V8 multibit 4b/15lvl DAC unitSig0.5% noDEM,32,0.0,84.4,88.5,82.1,91.5,0.001,-0.115,0.57,cp002_resume_results.json
+optionC_sigma,V9 multibit 3b DAC unitSig2% noDEM,32,3.1,34.4,82.5,76.3,91.2,1.183,-0.114,0.65,cp002_resume_results.json
+optionC_chopresid0.1,V9 multibit 3b DAC unitSig2% noDEM,32,0.0,50.0,85.2,77.5,90.8,0.002,-0.115,0.65,cp002_resume_results.json
+optionC_sigma,V10 OSR x2 fs=1.6384MHz,32,56.2,12.5,74.5,67.0,87.0,1.182,-0.117,1.37,cp002_resume_results.json
+optionC_chopresid0.1,V10 OSR x2 (chop_div32),32,21.9,56.2,88.0,65.5,94.4,0.006,-0.117,1.36,cp002_resume_results.json
+optionC_zero,V4 3rd a.5/.25/.125 b.5/.25/.125,32,100.0,0.0,-23.8,-39.4,58.1,18.968,-82.667,17383192.06,cp002_resume_results.json
+optionC_zero,V6 multibit 3b/7lvl DAC ideal,32,0.0,71.9,89.1,80.5,91.9,0.001,-0.115,0.64,cp002_resume_results.json
+overload,V0 baseline amp320mV,16,50.0,50.0,76.4,60.6,95.6,0.034,-0.093,1.56,cp002_resume_results.json
+overload,V0 baseline amp360mV,16,25.0,75.0,92.7,61.8,95.4,0.024,-0.093,1.58,cp002_resume_results.json
+overload,V1 coeff amp320mV,16,12.5,87.5,92.7,60.9,96.0,0.016,-0.247,1.08,cp002_resume_results.json
+overload,V1 coeff amp360mV,16,18.8,81.2,93.6,61.8,96.9,0.021,-0.247,1.17,cp002_resume_results.json
+overload,V4 3rd mild amp320mV,16,100.0,0.0,-16.9,-26.5,32.1,29.64,-76.103,19710502.08,cp002_resume_results.json
+overload,V4 3rd mild amp360mV,16,100.0,0.0,-15.4,-29.9,33.6,28.552,-75.407,20252636.86,cp002_resume_results.json
+overload,V5 3rd strong amp320mV,16,100.0,0.0,-16.5,-29.2,32.9,31.356,-75.831,155454020.58,cp002_resume_results.json
+overload,V5 3rd strong amp360mV,16,100.0,0.0,-16.0,-25.3,30.9,31.825,-77.052,160139308.66,cp002_resume_results.json
+overload,V6 multibit3b amp320mV,16,0.0,93.8,93.1,88.3,95.7,0.002,-0.091,0.94,cp002_resume_results.json
+overload,V6 multibit3b amp360mV,16,0.0,87.5,94.1,80.3,96.8,0.003,-0.091,1.04,cp002_resume_results.json
+overload,V8 multibit4b amp320mV,16,0.0,93.8,92.6,85.1,95.7,0.001,-0.091,0.86,cp002_resume_results.json
+overload,V8 multibit4b amp360mV,16,0.0,100.0,93.2,85.3,96.7,0.002,-0.091,0.96,cp002_resume_results.json
+wincheck,zero rect,32,43.8,46.9,84.5,59.0,91.5,0.016,-0.116,1.36,cp002_extra_results.json
+wincheck,+10uV rect,32,100.0,0.0,67.0,63.7,68.3,0.011,-0.116,1.36,cp002_extra_results.json
+wincheck,+100uV rect,32,25.0,12.5,79.2,58.9,85.2,0.012,-0.116,1.36,cp002_extra_results.json
+wincheck,sigma rect,32,78.1,6.2,69.1,60.0,84.0,1.184,-0.116,1.36,cp002_extra_results.json
+optionC_zero,V1b 2nd poles0.7 a.18/.5 b.18/.6,32,6.2,68.8,88.2,71.9,92.0,0.006,-0.451,0.87,cp002_extra_results.json
+optionC_sigma,V1b 2nd poles0.7 a.18/.5 b.18/.6,32,75.0,6.2,69.0,60.9,86.4,1.178,-0.451,0.87,cp002_extra_results.json
+optionC_chopresid0.1,V1b 2nd poles0.7 a.18/.5 b.18/.6,32,6.2,56.2,87.6,68.2,90.9,0.006,-0.451,0.87,cp002_extra_results.json
+overload,V1b 2nd poles0.7 a.18/.5 b.18/.6 amp320mV,16,6.2,93.8,92.7,79.2,95.8,0.012,-0.442,1.15,cp002_extra_results.json
+optionC_zero,V4b 3rd poles0.5 a.5/.5/.5 b.5/1.5/1.5,32,31.2,46.9,84.6,59.3,90.8,0.014,-0.402,3.78,cp002_extra_results.json
+optionC_sigma,V4b 3rd poles0.5 a.5/.5/.5 b.5/1.5/1.5,32,81.2,9.4,69.0,59.9,87.8,1.179,-0.402,3.78,cp002_extra_results.json
+optionC_chopresid0.1,V4b 3rd poles0.5 a.5/.5/.5 b.5/1.5/1.5,32,40.6,46.9,82.6,58.9,90.9,0.015,-0.402,3.76,cp002_extra_results.json
+overload,V4b 3rd poles0.5 a.5/.5/.5 b.5/1.5/1.5 amp320mV,16,100.0,0.0,-16.0,-28.4,31.1,35.04,-73.935,155953719.22,cp002_extra_results.json
+optionC_zero,V4c 3rd poles0.6 a.256/.5/.5 b.256/.96/1.2,32,15.6,68.8,88.5,59.2,91.8,0.01,-0.502,2.48,cp002_extra_results.json
+optionC_sigma,V4c 3rd poles0.6 a.256/.5/.5 b.256/.96/1.2,32,75.0,9.4,68.3,60.4,85.5,1.182,-0.502,2.49,cp002_extra_results.json
+optionC_chopresid0.1,V4c 3rd poles0.6 a.256/.5/.5 b.256/.96/1.2,32,9.4,59.4,87.6,60.4,91.0,0.007,-0.502,2.48,cp002_extra_results.json
+overload,V4c 3rd poles0.6 a.256/.5/.5 b.256/.96/1.2 amp320mV,16,68.8,31.2,-3.5,-25.4,94.5,29.125,-33.34,31089791.59,cp002_extra_results.json
+optionC_zero,V4d 3rd poles0.5 + multibit3b,32,0.0,53.1,85.6,75.5,91.5,0.003,-0.402,1.89,cp002_extra_results.json
+optionC_sigma,V4d 3rd poles0.5 + multibit3b,32,15.6,40.6,82.4,73.9,90.5,1.179,-0.402,1.89,cp002_extra_results.json
+optionC_chopresid0.1,V4d 3rd poles0.5 + multibit3b,32,6.2,53.1,85.3,74.6,91.0,0.003,-0.402,1.89,cp002_extra_results.json
+overload,V4d 3rd poles0.5 + multibit3b amp320mV,16,0.0,75.0,92.2,75.9,95.4,0.004,-0.4,2.8,cp002_extra_results.json
+estcheck,zero rect,32,43.8,46.9,84.5,59.0,91.5,0.016,-0.116,1.36,cp002_extra2_results.json
+estcheck,+10uV rect,32,100.0,0.0,67.0,63.7,68.3,0.011,-0.116,1.36,cp002_extra2_results.json
+estcheck,+100uV rect,32,25.0,12.5,79.2,58.9,85.2,0.012,-0.116,1.36,cp002_extra2_results.json
+estcheck,sigma rect,32,78.1,6.2,69.1,60.0,84.0,1.184,-0.116,1.36,cp002_extra2_results.json
+estcheck,sigma_chop_resid0.1 rect,32,40.6,43.8,81.7,59.3,90.9,0.015,-0.116,1.36,cp002_extra2_results.json
+estcheck,sigma_chop_ideal rect,32,28.1,50.0,85.3,59.4,92.0,0.013,-0.116,1.36,cp002_extra2_results.json

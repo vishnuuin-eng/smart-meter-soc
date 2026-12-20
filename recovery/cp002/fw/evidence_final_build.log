@@ -1,0 +1,102 @@
+CP002-06 final build evidence 2026-12-20T10:48:11+00:00
+toolchain: Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+   text	   data	    bss	    dec	    hex	filename
+  14590	      0	   2180	  16770	   4182	fw/soc_fw.elf
+imem reserve: 1922 B (11.7% of 16 KB; CP002-06 target >= 1639 B / image <= 14745 B)
+soc_fw.hex: 16382 bytes image (4095 words), code+rodata+data-load = 14462 B
+
+toolchain: Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+fw/overlay_dlms.img: 984 B payload, entry +0, crc32 69be9a9b
+fw/overlay_boot.img: 990 B payload, entry +0, crc32 d538845e
+fw/overlay_flush.img: 1024 B payload, entry +0, crc32 cd132d38
+fw/overlay_aare.img: 648 B payload, entry +0, crc32 25346500
+fw/overlay_blk_parse.img: 930 B payload, entry +0, crc32 742663a9
+In file included from fw/overlay_blk_count.c:16:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+fw/overlay_blk_count.img: 906 B payload, entry +0, crc32 bd0acdc3
+In file included from fw/overlay_blk_fetch.c:16:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+fw/overlay_blk_fetch.img: 980 B payload, entry +0, crc32 f1279863
+In file included from fw/overlay_blk_last4.c:15:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+fw/overlay_blk_last4.img: 1018 B payload, entry +0, crc32 d3476686
+fw/overlay_blk_encode.img: 632 B payload, entry +0, crc32 dcd6760a
+overlay images: fw/overlay_dlms.img @0x0C4000, fw/overlay_boot.img @0x0C4800, fw/overlay_flush.img @0x0C5000, fw/overlay_aare.img @0x0C5800, fw/overlay_blk_parse.img @0x0C6000, fw/overlay_blk_count.img @0x0C6800, fw/overlay_blk_fetch.img @0x0C7000, fw/overlay_blk_last4.img @0x0C7800, fw/overlay_blk_encode.img @0x0C8000
+
+-rw-rw---- 1 root nogroup   664 Dec 20 10:48 fw/overlay_aare.img
+-rw-rw---- 1 root nogroup   922 Dec 20 10:48 fw/overlay_blk_count.img
+-rw-rw---- 1 root nogroup   648 Dec 20 10:48 fw/overlay_blk_encode.img
+-rw-rw---- 1 root nogroup   996 Dec 20 10:48 fw/overlay_blk_fetch.img
+-rw-rw---- 1 root nogroup  1034 Dec 20 10:48 fw/overlay_blk_last4.img
+-rw-rw---- 1 root nogroup   946 Dec 20 10:48 fw/overlay_blk_parse.img
+-rw-rw---- 1 root nogroup  1006 Dec 20 10:48 fw/overlay_boot.img
+-rw-rw---- 1 root nogroup  1000 Dec 20 10:48 fw/overlay_dlms.img
+-rw-rw---- 1 root nogroup  1040 Dec 20 10:48 fw/overlay_flush.img
+-rwxrwx--- 1 root nogroup 14462 Dec 20 10:48 fw/soc_fw.bin
+
+fw/soc_fw.elf  :
+section                size    addr
+.text                 14462       0
+.mailbox                128   16384
+.data                     0   16512
+.bss                   2180   16512
+.riscv.attributes        63       0
+.comment                113       0
+Total                 16946
+
+
+--- nm size-sort top 30
+00001d12 00000062 t inner_prim
+00002c02 00000068 t flash_read
+0000186a 0000007c t set_hook
+000045a8 00000080 b g_rx_ring
+00002c6a 00000090 t flash_program
+00001aca 00000096 t div64_32
+00001c7a 00000098 t aarq_field
+00001b60 00000098 t isqrt64
+0000192e 0000009a t blk_hook
+000035c0 000000aa t sec_rng
+00002e06 000000ae t dlms_aes128_encrypt
+000036c6 000000b6 t read_prov
+000023e2 000000c8 t desc_len
+000030f2 000000c8 t ghash_mul
+000019c8 000000c8 t overlay_run
+00002fbc 000000dc t gcm_tag
+00001e88 000000de t build2
+00002ede 000000de t gcm_ctr
+000031ba 00000102 t dlms_cipher
+00003474 00000120 t ic_append
+000022aa 00000138 t blk_datablock
+00004628 00000144 b g_sec
+000024aa 00000148 t blk_parse
+0000330e 00000166 t dlms_decipher
+0000476c 00000198 b g_hdlc
+00001f66 00000344 t process_get
+00004080 00000410 b g_profile
+00002666 0000050e t get_one
+000000b6 0000063e T metrology_window_isr
+00000754 00001116 T main
+--- block symbols resident? (expect only orchestration)
+000022aa 00000138 t blk_datablock
+00002636 00000030 t blk_esize
+0000192e 0000009a t blk_hook
+000025f2 00000044 t blk_op
+000024aa 00000148 t blk_parse

@@ -5,11 +5,18 @@
  *
  * Flash layout (CS0): boot A 0x000000, boot B 0x020000, profile
  * log 0x040000, sec_store 0x0C0000-0x0C4000, overlay sectors
- * 0x0C4000-0x0C6000 holding four 2 KB slots: DLMS at 0x0C4000
+ * 0x0C4000-0x0C9000 holding 2 KB slots: DLMS at 0x0C4000
  * (SET/TRNG/LCD, 5be), BOOT at 0x0C4800 (pf_init, 5be), FLUSH
  * at 0x0C5000 (pf_append, 5bf), AARE at 0x0C5800 (build_aare,
- * 5bf). Each slot: header 16 B + payload <= 1024 B.
- * Event/billing logs move above 0x0C6000.
+ * 5bf), and the CP002-06 block-transfer phases BLK_PARSE
+ * 0x0C6000, BLK_COUNT 0x0C6800, BLK_FETCH 0x0C7000,
+ * BLK_LAST4 0x0C7800, BLK_ENCODE 0x0C8000 (0x0C8800 reserved
+ * for the future event-log overlay). Each slot: header 16 B
+ * + payload <= 1024 B. Existing regions are unmoved
+ * (flash-map compatible); event/billing logs move above
+ * 0x0C9000. Factory provisioning must write all nine images;
+ * a missing block image degrades profile-buffer GET to
+ * temporary-failure, metering unaffected.
  * Header (little-endian): magic "OVL1", len u32, crc32 u32
  * (IEEE, payload only), entry_off u32 (byte offset in payload).
  * Integrity only, like the boot loader: signature verification
@@ -33,6 +40,11 @@
 #define OVERLAY_SLOT_BOOT  0x0C4800u
 #define OVERLAY_SLOT_FLUSH 0x0C5000u
 #define OVERLAY_SLOT_AARE   0x0C5800u
+#define OVERLAY_SLOT_BLK_PARSE  0x0C6000u
+#define OVERLAY_SLOT_BLK_COUNT  0x0C6800u
+#define OVERLAY_SLOT_BLK_FETCH  0x0C7000u
+#define OVERLAY_SLOT_BLK_LAST4  0x0C7800u
+#define OVERLAY_SLOT_BLK_ENCODE 0x0C8000u
 #define OVERLAY_FLASH_ADDR OVERLAY_SLOT_DLMS /* 5bd name */
 #define OVERLAY_BASE       0x4C00u
 #define OVERLAY_MAX        1024u

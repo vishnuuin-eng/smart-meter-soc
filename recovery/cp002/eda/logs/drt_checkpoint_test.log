@@ -1,0 +1,43 @@
+OUT=recovery/cp002/eda/routing/drt_ckpt_test
+phase1_exit=0
+phase2_exit=0
+== phase1 DRT lines ==
+[INFO GPL-1001] Global placement finished at iteration 374
+Negotiation phase 1 converged at iteration 0.
+PHASE1_PRE_DRT_DONE
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 20% with 0 violations.
+    Completing 50% with 0 violations.
+    Completing 70% with 0 violations.
+    Completing 100% with 0 violations.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0198] Complete detail routing.
+PHASE1_ITER0_DONE
+== phase2 DRT lines ==
+PHASE2_READ_DB_DONE
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 20% with 0 violations.
+    Completing 50% with 0 violations.
+    Completing 70% with 0 violations.
+    Completing 100% with 0 violations.
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0198] Complete detail routing.
+PHASE2_DONE
+total 1520
+drwxrws--- 1 root nogroup    286 Dec 20 10:47 .
+drwxrws--- 1 root nogroup    128 Dec 20 10:47 ..
+-rw-rw---- 1 root nogroup  15676 Dec 20 10:47 after_iter0.def
+-rw-rw---- 1 root nogroup 475193 Dec 20 10:47 after_iter0.odb
+-rw-rw---- 1 root nogroup 475281 Dec 20 10:47 after_phase2.odb
+-rw-rw---- 1 root nogroup    358 Dec 20 10:47 common.tcl
+-rw-rw---- 1 root nogroup      0 Dec 20 10:47 phase1.drc
+-rw-rw---- 1 root nogroup  47397 Dec 20 10:47 phase1.log
+-rw-rw---- 1 root nogroup    886 Dec 20 10:47 phase1.tcl
+-rw-rw---- 1 root nogroup      0 Dec 20 10:47 phase2.drc
+-rw-rw---- 1 root nogroup  39159 Dec 20 10:47 phase2.log
+-rw-rw---- 1 root nogroup    223 Dec 20 10:47 phase2.tcl
+-rw-rw---- 1 root nogroup 464044 Dec 20 10:47 pre_drt.odb
+-rw-rw---- 1 root nogroup   4143 Dec 20 10:47 tiny.guide
+-rw-rw---- 1 root nogroup   2439 Dec 20 10:47 tiny.v

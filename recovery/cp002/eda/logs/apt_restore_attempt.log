@@ -1,0 +1,8 @@
+date 2026-12-20T10:43:26+00:00 id uid=0(root) gid=0(root) groups=0(root)
+sudo_n_true:
+sudo_exit=0
+Reading package lists...
+E: Could not get lock /var/lib/apt/lists/lock. It is held by process 1739 (apt-get)
+E: Unable to lock directory /var/lib/apt/lists/
+apt_update_exit=100
+attempt2 restore_apt_layer.sh --i-approve-apt: BLOCKED exit4 apt lock held pid1739 system apt-get update since 10:32 UTC; root uid0 sudo-n ok; no kill/bypass/extract-deb.

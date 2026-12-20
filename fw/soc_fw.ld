@@ -48,5 +48,9 @@ SECTIONS
     __stack_top = ORIGIN(ram) + LENGTH(ram) - 0x400;
 
     ASSERT(SIZEOF(.text) + SIZEOF(.data) <= 0x4000, "firmware exceeds 16 KB imem ROM")
+    /* CP002-06: 10% imem reserve guard (image <= 14745 B,
+     * reserve >= 1639 B) restored by block-transfer overlay
+     * relocation; fail at link time if it regresses. */
+    ASSERT(SIZEOF(.text) + SIZEOF(.data) <= 14745, "firmware breaks 10% imem reserve (CP002-06)")
     ASSERT(__bss_end <= __stack_top - 0x200, "bss leaves <512 B stack below overlay window")
 }

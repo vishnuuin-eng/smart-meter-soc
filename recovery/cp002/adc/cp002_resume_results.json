@@ -1,0 +1,564 @@
+{
+ "artifacts_corrected": {
+  "zero_rect_hw0": {
+   "spec85_pct": 46.9,
+   "med": 84.2,
+   "delta_p10_p50_p90": [
+    -0.22,
+    -0.22,
+    -0.22
+   ]
+  },
+  "zero_hann_hw2": {
+   "spec85_pct": 100.0,
+   "med": 91.3,
+   "delta_p10_p50_p90": [
+    0.57,
+    5.57,
+    32.87
+   ]
+  },
+  "zero_blackman_hw3": {
+   "spec85_pct": 100.0,
+   "med": 91.7,
+   "delta_p10_p50_p90": [
+    0.44,
+    6.67,
+    33.49
+   ]
+  },
+  "zero_boxcar128": {
+   "spec85_pct": 0.0,
+   "med": 54.4,
+   "droop_corr_db": 0.0,
+   "delta_p10_p50_p90": [
+    -36.11,
+    -29.66,
+    -5.25
+   ]
+  },
+  "zero_sinc3": {
+   "spec85_pct": 9.4,
+   "med": 75.4,
+   "droop_corr_db": 0.053,
+   "delta_p10_p50_p90": [
+    -12.98,
+    -0.91,
+    6.49
+   ]
+  },
+  "zero_psd_dbc_per_bin_low<75": {
+   "1-8": -72.3,
+   "10-20": -72.3,
+   "21-64": -72.3,
+   "65-256": -72.2,
+   "257-1024": -67.2,
+   "1025-4096": -42.2,
+   "4097-16384": -32.6
+  },
+  "zero_psd_dbc_per_bin_pass>=85": {
+   "1-8": -102.0,
+   "10-20": -102.4,
+   "21-64": -101.8,
+   "65-256": -91.9,
+   "257-1024": -68.9,
+   "1025-4096": -42.2,
+   "4097-16384": -32.6
+  },
+  "+100uV_rect_hw0": {
+   "spec85_pct": 6.2,
+   "med": 79.0,
+   "delta_p10_p50_p90": [
+    -0.22,
+    -0.22,
+    -0.22
+   ]
+  },
+  "+100uV_hann_hw2": {
+   "spec85_pct": 0.0,
+   "med": 66.6,
+   "delta_p10_p50_p90": [
+    -18.33,
+    -12.68,
+    6.78
+   ]
+  },
+  "+100uV_blackman_hw3": {
+   "spec85_pct": 0.0,
+   "med": 65.0,
+   "delta_p10_p50_p90": [
+    -19.97,
+    -14.32,
+    5.15
+   ]
+  },
+  "+100uV_boxcar128": {
+   "spec85_pct": 0.0,
+   "med": 55.0,
+   "droop_corr_db": 0.0,
+   "delta_p10_p50_p90": [
+    -28.57,
+    -24.2,
+    -5.08
+   ]
+  },
+  "+100uV_sinc3": {
+   "spec85_pct": 21.9,
+   "med": 82.0,
+   "droop_corr_db": 0.053,
+   "delta_p10_p50_p90": [
+    -3.91,
+    3.31,
+    6.34
+   ]
+  },
+  "+100uV_psd_dbc_per_bin_low<75": {
+   "1-8": -72.8,
+   "10-20": -72.7,
+   "21-64": -72.8,
+   "65-256": -72.7,
+   "257-1024": -67.4,
+   "1025-4096": -42.3,
+   "4097-16384": -32.6
+  },
+  "+100uV_psd_dbc_per_bin_pass>=85": {
+   "1-8": -98.5,
+   "10-20": -98.0,
+   "21-64": -97.9,
+   "65-256": -91.4,
+   "257-1024": -69.0,
+   "1025-4096": -42.3,
+   "4097-16384": -32.6
+  },
+  "offcoh237.5_rect_hw0": {
+   "med": -1.5,
+   "spec85_pct": 0.0
+  },
+  "offcoh237.5_hann_hw2": {
+   "med": 31.7,
+   "spec85_pct": 0.0
+  },
+  "offcoh237.5_blackman_hw3": {
+   "med": 53.0,
+   "spec85_pct": 0.0
+  }
+ },
+ "rows_resume": [
+  {
+   "section": "artifact2",
+   "label": "zero rect ref",
+   "M": 32,
+   "lock75_pct": 43.8,
+   "spec85_pct": 46.9,
+   "med": 84.5,
+   "p5": 59.0,
+   "p95": 91.5,
+   "dc_sd_mv": 0.016,
+   "amp_err_med_pct": -0.116,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "artifact2",
+   "label": "+100uV rect ref",
+   "M": 32,
+   "lock75_pct": 25.0,
+   "spec85_pct": 12.5,
+   "med": 79.2,
+   "p5": 58.9,
+   "p95": 85.2,
+   "dc_sd_mv": 0.012,
+   "amp_err_med_pct": -0.116,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "optionC_chopresid0.1",
+   "label": "V3b resonator g=3e-5 (zero~350Hz)",
+   "M": 32,
+   "lock75_pct": 34.4,
+   "spec85_pct": 40.6,
+   "med": 81.9,
+   "p5": 59.0,
+   "p95": 90.6,
+   "dc_sd_mv": 0.014,
+   "amp_err_med_pct": -0.118,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "optionC_sigma",
+   "label": "V4 3rd a.5/.25/.125 b.5/.25/.125",
+   "M": 32,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -23.6,
+   "p5": -32.7,
+   "p95": 55.3,
+   "dc_sd_mv": 15.108,
+   "amp_err_med_pct": -82.23,
+   "max_state_med": 17510881.64
+  },
+  {
+   "section": "optionC_chopresid0.1",
+   "label": "V4 3rd a.5/.25/.125 b.5/.25/.125",
+   "M": 32,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -23.3,
+   "p5": -31.7,
+   "p95": 58.1,
+   "dc_sd_mv": 16.95,
+   "amp_err_med_pct": -82.11,
+   "max_state_med": 17423125.99
+  },
+  {
+   "section": "optionC_sigma",
+   "label": "V5 3rd a.5/.5/.5 b.5/.5/.5",
+   "M": 32,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -23.4,
+   "p5": -30.6,
+   "p95": 56.0,
+   "dc_sd_mv": 15.98,
+   "amp_err_med_pct": -81.954,
+   "max_state_med": 140115750.54
+  },
+  {
+   "section": "optionC_chopresid0.1",
+   "label": "V5 3rd a.5/.5/.5 b.5/.5/.5",
+   "M": 32,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -23.4,
+   "p5": -30.6,
+   "p95": 58.4,
+   "dc_sd_mv": 14.468,
+   "amp_err_med_pct": -82.005,
+   "max_state_med": 138777172.46
+  },
+  {
+   "section": "optionC_sigma",
+   "label": "V6 multibit 3b/7lvl DAC ideal",
+   "M": 32,
+   "lock75_pct": 0.0,
+   "spec85_pct": 43.8,
+   "med": 84.1,
+   "p5": 76.6,
+   "p95": 91.6,
+   "dc_sd_mv": 1.183,
+   "amp_err_med_pct": -0.114,
+   "max_state_med": 0.65
+  },
+  {
+   "section": "optionC_chopresid0.1",
+   "label": "V6 multibit 3b/7lvl DAC ideal",
+   "M": 32,
+   "lock75_pct": 0.0,
+   "spec85_pct": 59.4,
+   "med": 87.6,
+   "p5": 76.5,
+   "p95": 91.0,
+   "dc_sd_mv": 0.002,
+   "amp_err_med_pct": -0.114,
+   "max_state_med": 0.65
+  },
+  {
+   "section": "optionC_sigma",
+   "label": "V7 multibit 3b DAC unitSig0.5% noDEM",
+   "M": 32,
+   "lock75_pct": 0.0,
+   "spec85_pct": 43.8,
+   "med": 84.0,
+   "p5": 77.1,
+   "p95": 91.4,
+   "dc_sd_mv": 1.183,
+   "amp_err_med_pct": -0.114,
+   "max_state_med": 0.65
+  },
+  {
+   "section": "optionC_chopresid0.1",
+   "label": "V7 multibit 3b DAC unitSig0.5% noDEM",
+   "M": 32,
+   "lock75_pct": 0.0,
+   "spec85_pct": 62.5,
+   "med": 86.3,
+   "p5": 78.3,
+   "p95": 91.6,
+   "dc_sd_mv": 0.002,
+   "amp_err_med_pct": -0.115,
+   "max_state_med": 0.65
+  },
+  {
+   "section": "optionC_sigma",
+   "label": "V8 multibit 4b/15lvl DAC unitSig0.5% noDEM",
+   "M": 32,
+   "lock75_pct": 0.0,
+   "spec85_pct": 96.9,
+   "med": 89.0,
+   "p5": 85.4,
+   "p95": 92.3,
+   "dc_sd_mv": 1.183,
+   "amp_err_med_pct": -0.115,
+   "max_state_med": 0.57
+  },
+  {
+   "section": "optionC_chopresid0.1",
+   "label": "V8 multibit 4b/15lvl DAC unitSig0.5% noDEM",
+   "M": 32,
+   "lock75_pct": 0.0,
+   "spec85_pct": 84.4,
+   "med": 88.5,
+   "p5": 82.1,
+   "p95": 91.5,
+   "dc_sd_mv": 0.001,
+   "amp_err_med_pct": -0.115,
+   "max_state_med": 0.57
+  },
+  {
+   "section": "optionC_sigma",
+   "label": "V9 multibit 3b DAC unitSig2% noDEM",
+   "M": 32,
+   "lock75_pct": 3.1,
+   "spec85_pct": 34.4,
+   "med": 82.5,
+   "p5": 76.3,
+   "p95": 91.2,
+   "dc_sd_mv": 1.183,
+   "amp_err_med_pct": -0.114,
+   "max_state_med": 0.65
+  },
+  {
+   "section": "optionC_chopresid0.1",
+   "label": "V9 multibit 3b DAC unitSig2% noDEM",
+   "M": 32,
+   "lock75_pct": 0.0,
+   "spec85_pct": 50.0,
+   "med": 85.2,
+   "p5": 77.5,
+   "p95": 90.8,
+   "dc_sd_mv": 0.002,
+   "amp_err_med_pct": -0.115,
+   "max_state_med": 0.65
+  },
+  {
+   "section": "optionC_sigma",
+   "label": "V10 OSR x2 fs=1.6384MHz",
+   "M": 32,
+   "lock75_pct": 56.2,
+   "spec85_pct": 12.5,
+   "med": 74.5,
+   "p5": 67.0,
+   "p95": 87.0,
+   "dc_sd_mv": 1.182,
+   "amp_err_med_pct": -0.117,
+   "max_state_med": 1.37
+  },
+  {
+   "section": "optionC_chopresid0.1",
+   "label": "V10 OSR x2 (chop_div32)",
+   "M": 32,
+   "lock75_pct": 21.9,
+   "spec85_pct": 56.2,
+   "med": 88.0,
+   "p5": 65.5,
+   "p95": 94.4,
+   "dc_sd_mv": 0.006,
+   "amp_err_med_pct": -0.117,
+   "max_state_med": 1.36
+  },
+  {
+   "section": "optionC_zero",
+   "label": "V4 3rd a.5/.25/.125 b.5/.25/.125",
+   "M": 32,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -23.8,
+   "p5": -39.4,
+   "p95": 58.1,
+   "dc_sd_mv": 18.968,
+   "amp_err_med_pct": -82.667,
+   "max_state_med": 17383192.06
+  },
+  {
+   "section": "optionC_zero",
+   "label": "V6 multibit 3b/7lvl DAC ideal",
+   "M": 32,
+   "lock75_pct": 0.0,
+   "spec85_pct": 71.9,
+   "med": 89.1,
+   "p5": 80.5,
+   "p95": 91.9,
+   "dc_sd_mv": 0.001,
+   "amp_err_med_pct": -0.115,
+   "max_state_med": 0.64
+  },
+  {
+   "section": "overload",
+   "label": "V0 baseline amp320mV",
+   "M": 16,
+   "lock75_pct": 50.0,
+   "spec85_pct": 50.0,
+   "med": 76.4,
+   "p5": 60.6,
+   "p95": 95.6,
+   "dc_sd_mv": 0.034,
+   "amp_err_med_pct": -0.093,
+   "max_state_med": 1.56,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V0 baseline amp360mV",
+   "M": 16,
+   "lock75_pct": 25.0,
+   "spec85_pct": 75.0,
+   "med": 92.7,
+   "p5": 61.8,
+   "p95": 95.4,
+   "dc_sd_mv": 0.024,
+   "amp_err_med_pct": -0.093,
+   "max_state_med": 1.58,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V1 coeff amp320mV",
+   "M": 16,
+   "lock75_pct": 12.5,
+   "spec85_pct": 87.5,
+   "med": 92.7,
+   "p5": 60.9,
+   "p95": 96.0,
+   "dc_sd_mv": 0.016,
+   "amp_err_med_pct": -0.247,
+   "max_state_med": 1.08,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V1 coeff amp360mV",
+   "M": 16,
+   "lock75_pct": 18.8,
+   "spec85_pct": 81.2,
+   "med": 93.6,
+   "p5": 61.8,
+   "p95": 96.9,
+   "dc_sd_mv": 0.021,
+   "amp_err_med_pct": -0.247,
+   "max_state_med": 1.17,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V4 3rd mild amp320mV",
+   "M": 16,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -16.9,
+   "p5": -26.5,
+   "p95": 32.1,
+   "dc_sd_mv": 29.64,
+   "amp_err_med_pct": -76.103,
+   "max_state_med": 19710502.08,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V4 3rd mild amp360mV",
+   "M": 16,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -15.4,
+   "p5": -29.9,
+   "p95": 33.6,
+   "dc_sd_mv": 28.552,
+   "amp_err_med_pct": -75.407,
+   "max_state_med": 20252636.86,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V5 3rd strong amp320mV",
+   "M": 16,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -16.5,
+   "p5": -29.2,
+   "p95": 32.9,
+   "dc_sd_mv": 31.356,
+   "amp_err_med_pct": -75.831,
+   "max_state_med": 155454020.58,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V5 3rd strong amp360mV",
+   "M": 16,
+   "lock75_pct": 100.0,
+   "spec85_pct": 0.0,
+   "med": -16.0,
+   "p5": -25.3,
+   "p95": 30.9,
+   "dc_sd_mv": 31.825,
+   "amp_err_med_pct": -77.052,
+   "max_state_med": 160139308.66,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V6 multibit3b amp320mV",
+   "M": 16,
+   "lock75_pct": 0.0,
+   "spec85_pct": 93.8,
+   "med": 93.1,
+   "p5": 88.3,
+   "p95": 95.7,
+   "dc_sd_mv": 0.002,
+   "amp_err_med_pct": -0.091,
+   "max_state_med": 0.94,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V6 multibit3b amp360mV",
+   "M": 16,
+   "lock75_pct": 0.0,
+   "spec85_pct": 87.5,
+   "med": 94.1,
+   "p5": 80.3,
+   "p95": 96.8,
+   "dc_sd_mv": 0.003,
+   "amp_err_med_pct": -0.091,
+   "max_state_med": 1.04,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V8 multibit4b amp320mV",
+   "M": 16,
+   "lock75_pct": 0.0,
+   "spec85_pct": 93.8,
+   "med": 92.6,
+   "p5": 85.1,
+   "p95": 95.7,
+   "dc_sd_mv": 0.001,
+   "amp_err_med_pct": -0.091,
+   "max_state_med": 0.86,
+   "overload_frac_med": 0.0
+  },
+  {
+   "section": "overload",
+   "label": "V8 multibit4b amp360mV",
+   "M": 16,
+   "lock75_pct": 0.0,
+   "spec85_pct": 100.0,
+   "med": 93.2,
+   "p5": 85.3,
+   "p95": 96.7,
+   "dc_sd_mv": 0.002,
+   "amp_err_med_pct": -0.091,
+   "max_state_med": 0.96,
+   "overload_frac_med": 0.0
+  }
+ ],
+ "runtime_s": 204.2
+}

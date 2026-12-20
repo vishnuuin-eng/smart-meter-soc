@@ -1,0 +1,26 @@
+CP002-06 overlay latency estimate (NOT measured on hardware)
+Inputs: SPI 1 MHz polled (fw/main.c spi_init comment), CPU 16 MHz
+target (SOC_PLAN.md), overlay_load = 2 flash reads (16 B header
++ payload) each cmd+3 addr bytes, CRC32 bitwise in overlay.c.
+payload   632 B: SPI  5.25 ms + CRC32 1.90-3.16 ms = load 7.14-8.41 ms
+payload   906 B: SPI  7.44 ms + CRC32 2.72-4.53 ms = load 10.16-11.97 ms
+payload   930 B: SPI  7.63 ms + CRC32 2.79-4.65 ms = load 10.42-12.28 ms
+payload   980 B: SPI  8.03 ms + CRC32 2.94-4.90 ms = load 10.97-12.93 ms
+payload  1018 B: SPI  8.34 ms + CRC32 3.05-5.09 ms = load 11.39-13.43 ms
+payload  1024 B: SPI  8.38 ms + CRC32 3.07-5.12 ms = load 11.46-13.50 ms
+
+Phase loads per operation (worst case):
+ profile GET-normal first block: parse(range only)+count+fetch+datablock
+   (+fetch/encode per extra 4 entries in block) = 3-4 loads
+ GET-next all-columns (4/block): fetch+datablock = 2 loads
+ GET-next energy-only (20/block): 5 fetch + 1 datablock + 4 encode = 10 loads
+ with-list plain: last4+encode = 2 loads; selective: parse+scan_init
+   +fetch/encode batches (<=~5 loads at cap)
+At ~9-13 ms/load: typical block +18-26 ms, worst energy-only
+block +90-130 ms, vs HDLC frame TX 176 B @9600 baud = 183 ms
+and pre-existing first-block flash-log scan (order seconds on
+a full 21760-entry log, 5bf). Acceptable for rare profile GET;
+metering ISR never loads overlay (main-loop context only).
+Measurement method for hardware: toggle mailbox/GPIO around
+overlay_run in blk_hook, or cycle-counter read in main loop
+before/after a GET-next; compare against this estimate.
