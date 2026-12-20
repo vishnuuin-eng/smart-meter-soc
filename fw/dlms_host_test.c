@@ -154,6 +154,55 @@ static uint32_t resp_energy(int i)
          | ((uint32_t)e[19] << 8) | e[20];
 }
 
+/* ---- block transfer helpers (5bf) ---- */
+static int get_next_req(uint8_t *out, uint8_t invoke, uint32_t block_no,
+                        uint8_t ns)
+{
+    uint8_t info[3 + 7] = {0xE6, 0xE6, 0x00, 0xC0, 0x02, invoke,
+        (uint8_t)(block_no >> 24), (uint8_t)(block_no >> 16),
+        (uint8_t)(block_no >> 8), (uint8_t)block_no};
+    return tframe(out, 0x03, 0x21, (uint8_t)(0x10 | (ns << 1)),
+                  info, (int)sizeof info);
+}
+/* Parse a datablock response in tx: returns raw-data length, sets
+ * last/block_no out-params; raw bytes copied to raw[]. -1 if not datablock
+ * raw-data, -2 if datablock error (code at raw[0]). */
+static int parse_datablock(int n, uint8_t *raw, int *last,
+                           uint32_t *block_no)
+{
+    if (n < 20 || tx[11] != 0xC4 || tx[12] != 0x02) return -1;
+    *last = tx[14];
+    *block_no = ((uint32_t)tx[15] << 24) | ((uint32_t)tx[16] << 16)
+              | ((uint32_t)tx[17] << 8) | tx[18];
+    if (tx[19] == 0x01) { raw[0] = tx[20]; return -2; }
+    if (tx[19] != 0x00) return -1;
+    int off = 20, len;
+    if (tx[off] < 0x80) len = tx[off++];
+    else if (tx[off] == 0x81) { len = tx[off + 1]; off += 2; }
+    else return -1;
+    if (off + len + 3 != n) return -1;   /* + FCS(2) + flag */
+    memcpy(raw, tx + off, (size_t)len);
+    return len;
+}
+/* Energies of all-columns entries in concatenated raw array data
+ * (array hdr 2-3 B, entry 36 B, energy value at entry+17). */
+static int raw_energies(const uint8_t *raw, int len, uint32_t *out)
+{
+    int off = 1, count;
+    if (raw[off] < 0x80) count = raw[off++];
+    else if (raw[off] == 0x81) { count = raw[off + 1]; off += 2; }
+    else if (raw[off] == 0x82) {
+        count = (raw[off + 1] << 8) | raw[off + 2]; off += 3;
+    } else return -1;
+    if (raw[0] != 1 || off + count * 36 != len) return -1;
+    for (int i = 0; i < count; i++) {
+        const uint8_t *e = raw + off + i * 36;
+        out[i] = ((uint32_t)e[17] << 24) | ((uint32_t)e[18] << 16)
+               | ((uint32_t)e[19] << 8) | e[20];
+    }
+    return count;
+}
+
 /* Simulated NOR for flash-backed selective access */
 static uint8_t sim_flash[4 * PF_SECTOR_SIZE];
 static bool sim_read(void *ctx, uint32_t a, uint8_t *b, uint32_t len)
@@ -356,10 +405,54 @@ int main(void)
         CHECK(oldest && newest && newest->energy == 20069
               && oldest->energy == 20006,
               "profile ring keeps newest 64 in order");
-        /* Buffer GET caps at 4 newest entries (one HDLC frame) */
-        n = feed(frame, get_req(frame, 0x56, 7, obis_lp, 2, 7));
-        CHECK(n > 0 && n <= (int)DLMS_MAX_FRAME && tx[16] == 4,
-              "GET profile buffer caps at 4 entries/frame");
+        /* Buffer GET of 64 entries: block transfer (5bf). Block 1
+         * is a datablock (not normal), array header says 64, and
+         * GET-request-next streams the rest in order. */
+        {
+            static uint8_t raw[64 * 36 + 8];
+            static uint32_t energies[64];
+            int rawlen = 0, last = 0, blocks = 0;
+            uint32_t bno = 0;
+            n = feed(frame, get_req(frame, 0x56, 7, obis_lp, 2, 7));
+            int r = parse_datablock(n, raw, &last, &bno);
+            CHECK(r > 0 && !last && bno == 1 && raw[0] == 1
+                  && raw[1] == 64,
+                  "block: 64-entry buffer starts datablock 1, array 64");
+            rawlen += r; blocks++;
+            /* Wrong block number -> error 19, transfer survives */
+            n = feed(frame, get_next_req(frame, 0x56, 3, 0));
+            r = parse_datablock(n, raw + rawlen, &last, &bno);
+            CHECK(r == -2 && raw[rawlen] == 19 && bno == 3,
+                  "block: wrong block number -> error 19");
+            last = 0;   /* error datablock carried last-block=1 */
+            for (uint32_t want = 2; !last && want < 40; want++) {
+                n = feed(frame, get_next_req(frame, 0x56, want,
+                                             (uint8_t)(want & 7)));
+                r = parse_datablock(n, raw + rawlen, &last, &bno);
+                if (r <= 0 || bno != want) break;
+                rawlen += r; blocks++;
+            }
+            int cnt = raw_energies(raw, rawlen, energies);
+            int seq_ok = cnt == 64;
+            for (int i = 0; i < cnt; i++)
+                if (energies[i] != (uint32_t)(20006 + i)) seq_ok = 0;
+            CHECK(last && cnt == 64 && seq_ok,
+                  "block: all 64 entries streamed oldest..newest");
+            printf("  block: %d blocks, %d raw bytes\n", blocks, rawlen);
+            /* No transfer in progress any more -> error 16 */
+            n = feed(frame, get_next_req(frame, 0x56, 99, 1));
+            r = parse_datablock(n, raw, &last, &bno);
+            CHECK(r == -2 && raw[0] == 16,
+                  "block: GET-next after last -> error 16");
+            /* A new GET abandons a transfer in progress */
+            n = feed(frame, get_req(frame, 0x57, 7, obis_lp, 2, 2));
+            r = parse_datablock(n, raw, &last, &bno);
+            n = feed(frame, get_req(frame, 0x58, 3, obis_v, 2, 3));
+            n = feed(frame, get_next_req(frame, 0x57, 2, 4));
+            r = parse_datablock(n, raw, &last, &bno);
+            CHECK(r == -2 && raw[0] == 16,
+                  "block: new GET abandons transfer");
+        }
         h.profile = 0;
     }
 
@@ -483,9 +576,25 @@ int main(void)
             CHECK(n > 0 && tx[16] == 0 && tx[17] == 0
                   && tx[18] == 2 && tx[19] == 0xA8, /* 680 = 4*170 */
                   "flash: profile_entries == 680");
-            n = feed(frame, get_req(frame, 0x6A, 7, obis_lp, 2, 2));
-            CHECK(n > 0 && tx[16] == 0,
-                  "flash: plain buffer is SRAM ring (empty post-reboot)");
+            /* Plain buffer GET now reads the flash log (5bf):
+             * 5 entries exceed one APDU, so datablock 1 + next. */
+            {
+                static uint8_t raw[5 * 36 + 8];
+                static uint32_t energies[5];
+                int last = 0, rawlen;
+                uint32_t bno = 0;
+                n = feed(frame, get_req(frame, 0x6A, 7, obis_lp, 2, 2));
+                rawlen = parse_datablock(n, raw, &last, &bno);
+                CHECK(rawlen > 0 && !last && bno == 1 && raw[1] == 5,
+                      "flash: plain buffer datablock 1, array 5");
+                n = feed(frame, get_next_req(frame, 0x6A, 2, 3));
+                int r = parse_datablock(n, raw + rawlen, &last, &bno);
+                rawlen += r;
+                int cnt = raw_energies(raw, rawlen, energies);
+                CHECK(r > 0 && last && cnt == 5 && energies[0] == 100
+                      && energies[4] == 104,
+                      "flash: plain buffer streams 100..104");
+            }
             n = feed(frame, range_req(frame, 0x6B, 7,30,0, 8,0,59,
                                       0, 0, 0, 3));
             CHECK(n > 0 && tx[16] == 2 && resp_energy(0) == 100

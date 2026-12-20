@@ -17,9 +17,19 @@
  * range_descriptor (clock restricting object, from/to date-time,
  * selected_values column subset) and selector 2 entry_descriptor
  * (from/to entry, from/to selected value), scanned over the
- * flash log when ready, else the SRAM ring; one frame of entries
- * per response (block transfer still pending, so clients narrow
- * the range). Other selectors/objects -> error 250.
+ * flash log when ready, else the SRAM ring. Other
+ * selectors/objects -> error 250.
+ * Block transfer (5bf): a GET-normal on the profile buffer
+ * (plain = whole buffer chronological, or selective access)
+ * whose A-XDR array does not fit one APDU answers
+ * GET-response-with-datablock (C4 02) block 1 and streams the
+ * rest on GET-request-next (C0 02, block-number u32); raw-data
+ * fragments concatenate to the array encoding, split at entry
+ * boundaries. Small results still answer GET-response-normal.
+ * GET-with-list keeps the old one-frame truncation (the with-
+ * list form has no datablock variant). Wrong block number ->
+ * data-access-result 19, GET-next with none in progress -> 16.
+ * A new GET, SNRM/DISC or RLRQ abandons a transfer in progress.
  * Association (5aj): AARQ/AARE + RLRQ/RLRE, mechanisms 0 (none),
  * 1 (LLS password) and 5 (HLS-GMAC, suite 0) on application
  * contexts LN (2.16.756.5.8.1.1) and LN-with-ciphering (.1.3);
@@ -34,8 +44,9 @@
  * set_hook callback (overlay payload in main firmware: clock +
  * capture_period writable); plain SET needs the same association
  * state as plain GET. glo-SET / SET-with-list not yet.
- * Not yet: block transfer, dedicated-key (ded-*) APDUs,
- * segmented frames, RR/RNR supervision beyond ignoring them.
+ * Not yet: SET/ACTION block transfer, general block transfer,
+ * dedicated-key (ded-*) APDUs, segmented frames, RR/RNR
+ * supervision beyond ignoring them.
  *
  * Objects served (class 3 Register unless noted):
  *   1.0.1.8.0.255 / 2.8.0 / 3.8.0 / 4.8.0  energy A+/A-/R+/R-
@@ -45,7 +56,8 @@
  *   1.0.14.7.0.255                 freq cHz (scaler -2, unit Hz)
  *   0.0.1.0.0.255 class 8          clock, 12-byte date-time
  *   1.0.99.1.0.255 class 7 (5ad)   load profile: attr 2 buffer
- *       (newest 4 entries, or selective-access range/entry scan),
+ *       (whole buffer / selective-access scan, block transfer
+ *       5bf when it exceeds one APDU; with-list truncates),
  *       3 capture_objects, 4 capture_period, 7 entries_in_use,
  *       8 profile_entries (flash totals when the log is ready)
  * Attribute 1 = logical_name (octet-string), 2 = value,
@@ -83,7 +95,8 @@ typedef struct {
     uint32_t *rx_ic_last;          /* last accepted client IC */
 } dlms_assoc_cfg_t;
 
-typedef struct {
+typedef struct dlms_hdlc_s dlms_hdlc_t;
+struct dlms_hdlc_s {
     uint8_t  buf[DLMS_MAX_FRAME];
     uint16_t len;             /* bytes collected between flags */
     uint16_t want;            /* frame-length field, 0 = unknown */
@@ -117,9 +130,34 @@ typedef struct {
     uint16_t (*set_hook)(void *ctx, const uint8_t *apdu, uint16_t alen,
                          uint8_t *resp, uint16_t cap);
     void *set_hook_ctx;
+    /* AARE builder hook (5bf): build_aare runs from the AARE
+     * overlay slot on target; NULL drops AARQ (fail-closed).
+     * Set after init. Host tests install dlms_build_aare. */
+    uint16_t (*aare_hook)(void *ctx, dlms_hdlc_t *h, uint8_t *resp,
+                          int accepted, uint8_t diag,
+                          uint8_t context_id, int include_stoc);
+    void *aare_hook_ctx;
     uint32_t ic_tx_i, ic_rx_i;     /* fallback counters */
     uint8_t  ic_rx_valid;          /* fallback rx counter set */
-} dlms_hdlc_t;
+    /* Block-transfer state (5bf): one long GET at a time.
+     * blk_next_no = block number the next GET-request-next must
+     * carry, 0 = no transfer in progress. The iterator + one
+     * peeked entry stream the result without buffering it
+     * (SRAM PPA: ~56 B state vs a whole profile array). */
+    pf_iter_t blk_it;
+    dlms_profile_entry_t blk_pending;
+    uint32_t blk_next_no;
+    uint32_t blk_remaining;        /* entries unsent, incl. pending */
+    uint32_t blk_idx;              /* entries examined, 1-based count */
+    uint32_t blk_from, blk_to;     /* ts bounds (sel 1) or entry
+                                      bounds (sel 2; to 0 = last) */
+    uint8_t  blk_cols[5];
+    uint8_t  blk_ncols;
+    uint8_t  blk_selector;         /* 0 plain, 1 range, 2 entry */
+    uint8_t  blk_use_flash;
+    uint8_t  blk_has_pending;
+    uint8_t  blk_done;             /* source exhausted / past range */
+};
 
 void dlms_hdlc_init(dlms_hdlc_t *h);
 

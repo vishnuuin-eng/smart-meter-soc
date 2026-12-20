@@ -6,13 +6,15 @@
  * FIPS-197 / SP 800-38D vectors in dlms_crypto_test, 5ah).
  * Build+run from project/meter/:
  *   gcc -std=c99 -Wall -Wextra -O1 -o /tmp/dlms_assoc_test \
- *       fw/dlms_assoc_test.c fw/dlms_hdlc.c fw/dlms_model.c \
+ *       fw/dlms_assoc_test.c fw/dlms_hdlc.c fw/dlms_aare.c \
+ *       fw/dlms_model.c \
  *       fw/dlms_profile.c fw/profile_flash.c fw/dlms_crypto.c
  *   /tmp/dlms_assoc_test */
 #include <stdio.h>
 #include <string.h>
 #include "dlms_hdlc.h"
 #include "dlms_crypto.h"
+#include "dlms_aare.h"
 
 static int errors;
 #define CHECK(cond, msg) do { \
@@ -125,6 +127,17 @@ static int aare_result(const uint8_t *a, int n)
     return -1;
 }
 
+/* 5bf: on target build_aare runs from the AARE overlay slot;
+ * host test calls it directly through the same hook. */
+static uint16_t aare_hook_host(void *ctx, dlms_hdlc_t *h, uint8_t *resp,
+                               int accepted, uint8_t diag,
+                               uint8_t context_id, int include_stoc)
+{
+    (void)ctx;
+    return dlms_build_aare(h, resp, accepted, diag, context_id,
+                           include_stoc);
+}
+
 int main(void)
 {
     uint8_t apdu[160];
@@ -141,6 +154,8 @@ int main(void)
     tx_ic_store = 100; rx_ic_store = 0xFFFFFFFFu;
     cfg.tx_ic = &tx_ic_store; cfg.rx_ic_last = &rx_ic_store;
     dlms_hdlc_init(&h);
+    h.aare_hook = aare_hook_host; /* 5bf: overlay slot on target */
+    h.aare_hook_ctx = 0;
     h.assoc = &cfg;
     cns = 0;
 

@@ -259,12 +259,31 @@ static uint16_t set_hook(void *unused, const uint8_t *apdu, uint16_t alen,
     return 4u;
 }
 
+/* AARE builder hook for dlms_hdlc (5bf): build_aare runs in
+ * the AARE overlay slot; overlay absent returns 0 and the
+ * AARQ is dropped (association unavailable, fail-closed). */
+static uint16_t aare_hook(void *unused, dlms_hdlc_t *h, uint8_t *resp,
+                          int accepted, uint8_t diag,
+                          uint8_t context_id, int include_stoc)
+{
+    (void)unused;
+    g_ovl_ctx.kind = OVERLAY_KIND_AARE;
+    g_ovl_ctx.hdlc = h; g_ovl_ctx.resp = resp;
+    g_ovl_ctx.aare_accepted = accepted;
+    g_ovl_ctx.aare_diag = diag;
+    g_ovl_ctx.aare_context = context_id;
+    g_ovl_ctx.aare_include_stoc = include_stoc;
+    int n = overlay_run(OVERLAY_SLOT_AARE);
+    return n > 0 ? (uint16_t)n : 0u;
+}
+
 int main(void)
 {
     dlms_init(&g_dlms);
     dlms_hdlc_init(&g_hdlc);
     g_hdlc.clock_fn = dlms_clock;
     g_hdlc.set_hook = set_hook;  /* 5be: SET via overlay payload */
+    g_hdlc.aare_hook = aare_hook; /* 5bf: AARE via overlay payload */
     dlms_profile_init(&g_profile, DLMS_PROFILE_DEFAULT_PERIOD_S);
     g_hdlc.profile = &g_profile;
     g_hdlc.profile_flash = &g_pf;  /* 5af: selective access scans
@@ -405,7 +424,13 @@ int main(void)
             const dlms_profile_entry_t *e =
                 dlms_profile_get(&g_profile,
                                  (uint16_t)(g_profile.in_use - lag));
-            if (e && pf_append(&g_pf, e))
+            /* 5bf: pf_append runs from the FLUSH overlay slot
+             * (funds block transfer in imem); overlay absent
+             * degrades like an append failure (MB_PF_STAT=3,
+             * entry stays in the SRAM ring, not retried). */
+            g_ovl_ctx.kind = OVERLAY_KIND_PF_APPEND;
+            g_ovl_ctx.pf = &g_pf; g_ovl_ctx.entry = e;
+            if (e && overlay_run(OVERLAY_SLOT_FLUSH) == 1)
                 MAILBOX[MB_PF_COUNT] = pf_count(&g_pf);
             else
                 MAILBOX[MB_PF_STAT] = 3u;

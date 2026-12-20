@@ -11,7 +11,7 @@ SIZE=${SIZE:-riscv64-unknown-elf-size}
 # -Oz/-flto/-fno-jump-tables (5af): firmware outgrew 8 KB imem;
 # these recover ~300 B. --undefined keeps lib.c memcpy/memset
 # alive under LTO (compiler-generated calls have no explicit ref).
-$CC -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -DDLMS_CRYPTO_HW_AES -DPF_INIT_IN_OVERLAY \
+$CC -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -DDLMS_CRYPTO_HW_AES -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY \
     -T fw/soc_fw.ld \
     fw/boot.S fw/main.c fw/dlms_model.c fw/dlms_hdlc.c fw/dlms_profile.c fw/profile_flash.c fw/spi_flash.c fw/dlms_crypto.c fw/sec_store.c fw/overlay.c fw/lib.c \
     -lgcc -o fw/soc_fw.elf

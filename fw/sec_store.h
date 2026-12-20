@@ -11,7 +11,7 @@
  *   0x0C2000  invocation-counter log sector 0 (4 KB)
  *   0x0C3000  invocation-counter log sector 1 (4 KB, circular)
  * Ends 0x0C4000, inside the >= 1 MB part main.c already gates on.
- * Event/billing logs move above 0x0C4000.
+ * Event/billing logs move above 0x0C6000 (overlay sectors, 5bf).
  *
  * Provisioning record (128 B at sector start, commit byte last,
  * CRC-16 over the body -- integrity/anti-tear, NOT secrecy):

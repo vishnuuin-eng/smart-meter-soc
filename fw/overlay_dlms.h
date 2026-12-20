@@ -6,6 +6,12 @@
  * collect + DRBG reseed, kind 2 LCD readout draw.
  * Slot BOOT (fw/overlay_boot.c, 990 B): kind 3 profile-flash
  * pf_init alone (pf_init + helpers are 976 B of the window).
+ * Slot FLUSH (fw/overlay_flush.c, 5bf): kind 4 pf_append.
+ * Slot AARE (fw/overlay_aare.c, 5bf): kind 5 build_aare.
+ * Kinds 4/5 moved out of imem to fund DLMS block transfer
+ * (5bf); without FLUSH, profile entries stay in the SRAM ring
+ * only (MB_PF_STAT=3); without AARE, AARQ is dropped
+ * (association unavailable, fail-closed).
  * Kinds 1-3 moved out of imem to fund the overlay loader +
  * trampolines + SET hook; net imem 16,373 -> 16,351 B.
  * If an overlay image is absent/corrupt the loader returns NULL
@@ -23,12 +29,15 @@
 #define OVERLAY_DLMS_H
 #include <stdint.h>
 #include "dlms_profile.h"
+#include "dlms_hdlc.h"
 #include "profile_flash.h"
 
 #define OVERLAY_KIND_SET  0u
 #define OVERLAY_KIND_TRNG 1u
 #define OVERLAY_KIND_LCD  2u
 #define OVERLAY_KIND_PF_INIT 3u
+#define OVERLAY_KIND_PF_APPEND 4u
+#define OVERLAY_KIND_AARE      5u
 
 typedef struct {
     uint8_t kind;
@@ -50,6 +59,15 @@ typedef struct {
     profile_flash_t *pf;
     const pf_ops_t *ops;   /* base/sectors are PF_BASE_ADDR /
                               PF_SECTORS, known to the payload */
+    /* kind 4 (pf_append): entry to append to pf; return 1/0. */
+    const dlms_profile_entry_t *entry;
+    /* kind 5 (build_aare): hdlc state + resp buffer + result
+     * fields; entry returns the AARE APDU length. */
+    dlms_hdlc_t *hdlc;
+    int aare_accepted;
+    uint8_t aare_diag;
+    uint8_t aare_context;
+    int aare_include_stoc;
 } overlay_ctx_t;
 
 /* Payload entry (offset 0 in the image). Also callable directly
@@ -57,4 +75,6 @@ typedef struct {
  * and are compiled out on host. */
 int overlay_dlms_entry(void *ctx);
 int overlay_boot_entry(void *ctx);
+int overlay_flush_entry(void *ctx);
+int overlay_aare_entry(void *ctx);
 #endif

@@ -7,7 +7,7 @@
  *             (ends 0x0C0000, so a >= 1 MB part, JEDEC cap >= 0x14)
  *   0x0C0000  DLMS security store, 4 x 4 KB sectors (5ak,
  *             fw/sec_store.h; ends 0x0C4000)
- * Event/billing logs take space above 0x0C4000 later.
+ * Event/billing logs take space above 0x0C6000 later (overlay sectors 0x0C4000-0x0C6000, 5bf).
  *
  * Layout: append-only circular log. Each 4 KB sector has a 16 B
  * header (magic PROF, sector_seq, version, record size, CRC-16,

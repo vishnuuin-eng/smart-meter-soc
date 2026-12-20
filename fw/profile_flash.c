@@ -44,6 +44,10 @@ static uint32_t read_header(profile_flash_t *pf, uint16_t s, bool *io_ok)
     return get32(h+4);
 }
 
+/* write_header/refresh_oldest serve only pf_init + pf_append:
+ * excluded from the imem build when both run from overlay
+ * slots (5be/5bf), present in either payload build. */
+#if !defined(PF_INIT_IN_OVERLAY) || !defined(PF_APPEND_IN_OVERLAY)
 static bool write_header(profile_flash_t *pf, uint16_t s, uint32_t seq)
 {
     uint8_t h[HDR_SIZE];
@@ -57,6 +61,8 @@ static bool write_header(profile_flash_t *pf, uint16_t s, uint32_t seq)
     return pf->ops->program(pf->ops->ctx, sector_addr(pf, s) + 14u,
                             &commit, 1u);
 }
+
+#endif /* write_header overlay guard */
 
 /* Classify a record slot: 1 valid committed, 0 empty (all 0xFF),
  * -1 torn/uncommitted/corrupt (burned slot, skip it). */
@@ -97,6 +103,7 @@ static bool oldest_sector(profile_flash_t *pf, uint16_t *out)
 }
 
 /* Oldest retained seq: first valid record of the oldest sector. */
+#if !defined(PF_INIT_IN_OVERLAY) || !defined(PF_APPEND_IN_OVERLAY)
 static bool refresh_oldest(profile_flash_t *pf)
 {
     uint16_t oldest;
@@ -111,6 +118,8 @@ static bool refresh_oldest(profile_flash_t *pf)
     pf->oldest_seq = pf->next_seq;
     return true;
 }
+
+#endif /* refresh_oldest overlay guard */
 
 /* 5be: in the imem firmware build (PF_INIT_IN_OVERLAY) pf_init
  * is excluded and runs from the BOOT overlay slot instead
@@ -153,6 +162,10 @@ bool pf_init(profile_flash_t *pf, const pf_ops_t *ops,
 }
 #endif /* PF_INIT_IN_OVERLAY */
 
+/* 5bf: pf_append runs from the FLUSH overlay slot in the imem
+ * firmware build (PF_APPEND_IN_OVERLAY); host tests and the
+ * payload build compile it normally. */
+#ifndef PF_APPEND_IN_OVERLAY
 bool pf_append(profile_flash_t *pf, const dlms_profile_entry_t *e)
 {
     if (!pf->ready) return false;
@@ -186,6 +199,8 @@ bool pf_append(profile_flash_t *pf, const dlms_profile_entry_t *e)
     pf->next_seq++;                      /* seq consumed either way */
     return ok;
 }
+
+#endif /* PF_APPEND_IN_OVERLAY */
 
 uint32_t pf_count(const profile_flash_t *pf)
 {

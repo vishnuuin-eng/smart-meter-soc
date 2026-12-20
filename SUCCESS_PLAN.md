@@ -1081,3 +1081,31 @@ Days 1-2 metrology completion; 3-5 SoC integration; 6-7 DLMS firmware;
       Next: block transfer, event log, DRT convergence,
       post-route STA/DRC/LVS, EM/IR+DFM, phase-cal persistence
       + clang/gcc decisions. fw/SET_RESULTS.md.
+- [x] 5bf DLMS block transfer GET (2026-12-20): GET-normal on
+      profile buffer (plain = whole buffer chronological from
+      flash log if ready else SRAM; selective range/entry)
+      answers normal if it fits one APDU else datablock
+      (C4 02) block 1 + GET-request-next (C0 02) streaming,
+      raw-data = A-XDR array split at entry boundaries,
+      4 all-column entries/block. Errors 16 no-long-get /
+      19 block-number-invalid (transfer survives wrong
+      number); new GET/SNRM/DISC/RLRQ abandons. With-list
+      keeps one-frame truncation. Conformance advertises
+      block-transfer-with-get. Exact count via first scan
+      pass (pf_count torn-slot overstatement not used);
+      streaming state ~56 B bss, no result buffering.
+      Funding: pf_append -> FLUSH overlay @0x0C5000 (1024 B,
+      zero margin), build_aare -> AARE overlay @0x0C5800
+      (648 B, fw/dlms_aare.c via aare_hook; absent = AARQ
+      dropped fail-closed); sec_init overlay measured
+      1,620 B and rejected. Firmware 16,351 -> 16,182 B
+      clang (202 spare; gcc overflows 736 B, decision open),
+      bss 2,092 B. dlms_host_test block checks PASS (64
+      entries/16 blocks in order, 19/16/abandon, flash plain
+      100..104) + all host regressions PASS; tb_soc_fw not
+      rerun (no simulator on VM, RTL unchanged). R-EN ~0.40%
+      / R-SNDR FAIL dual reporting, PPA unchanged. DRT 5be
+      died iter1 start (iter0 10,355 viol); relaunched
+      detached run_5bf_drt.log iter0 10% at report.
+      Next: event log, DRT convergence, post-route STA/DRC/
+      LVS, EM/IR+DFM. fw/BLOCK_RESULTS.md.
