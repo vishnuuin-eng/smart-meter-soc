@@ -1,2 +1,2 @@
 # Next action
-REG BLOCKED G1 34/248 disposition owner; do not execute remaining 248 without forwarded approval. D-27 Ron arithmetic corrected 30.1k/241k flagged owner, acceptance freeze pending. AZ60/blind18 unapproved. Offline next: primitive qual prep, registry gaps, layout/IP contracts. Gates adoption/flicker/freeze/KLayout/RD012/3h.
+REG W120 G1 clarified PASS, G2 FAIL ss+V3+T-40 637uV, MC not spent ledger116/248 disposition owner (conditional accept+MC approve / new campaign / stop REG). D-27 Ron corrected flagged freeze pending. AZ60/blind18 unapproved. Offline contracts/layout/IP/AEIC. Gates adoption/flicker/freeze/KLayout/RD012/3h.

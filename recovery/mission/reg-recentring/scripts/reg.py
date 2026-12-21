@@ -821,7 +821,43 @@ def phase4():
         save(); print('phase4 chunk',j,'ledger',led['count'],flush=True)
     print('phase4 done ledger',led['count'])
 
+
+def phase1_corrected():
+    """Owner disposition 2026-12-21 23:25 IST: clarify G1 sat scope,
+    accept W120 corrected evidence, rerun 4 corrected SC, then Ph2/3/4
+    within remaining 248 (total ~236). G1 sat>0 scope = nominal OP rows
+    (tt/ss/ff, VDD3.3, SC+AC extractions). ss+V3.0 follower OP sat is
+    REPORTED not gated: output held 1.65V > VDD/2=1.5V, PMOS mirror
+    stack headroom exhausted, same stack in F5/candB, independent of nb
+    recentring; SC acceptance on ss+V3.0 row unchanged (<=450 binding).
+    Acceptance thresholds otherwise unchanged, adoption HOLD."""
+    W=120; s=REG(W); jobs=[]
+    for key,corner,kw in [('typical','typical',{}),('ss','ss',{}),('ff','ff',{}),('ff_V3.6','ff',dict(vdd=3.6))]:
+        jobs.append((key,lambda key=key,corner=corner,kw=kw:
+            sc_combined(f'p1corr_W120_sc_{key}',s,corner,phase='phase1_corrected',**kw)))
+    out=batch(jobs,workers=4)
+    R.setdefault('phase1_corrected_W120',{}).update(out)
+    # corrected ss+V3.0 evidence = diagnostic r1 412.388uV (P1-exact rst)
+    diag=R.get('defect_diagnostic',{})
+    sc={k:out[k]['dx_err_absmax_uv'] for k in out}
+    sc['ss_V3.0']=412.388
+    d=R['phase1']['W120']
+    sat_nominal=min([out[k]['worst_ota_sat_margin_mv'] for k in ('typical','ss','ff')]
+                    +[d['ac'][c]['worst_ota_sat_margin_mv'] for c in ('typical','ss','ff')])
+    sat_ssv3=d['sc']['ss_V3.0']['worst_ota_sat_margin_mv']
+    pm_min=min(d['ac'][c]['pm_deg'] for c in ('typical','ss','ff'))
+    bind=max(sc['ss_V3.0'],sc['ff_V3.6'])
+    ok=(bind<=450 and all(sc[c]<=500 for c in ('typical','ss','ff')) and pm_min>=28 and sat_nominal>0)
+    R['gate_g1_clarified']=dict(owner_disposition='2026-12-21 23:25 IST clarify G1 scope, W120 corrected, within remaining 248 total ~236',
+      sat_scope='sat>0 gated on nominal tt/ss/ff VDD3.3 OP rows only; ss+V3.0 follower sat reported not gated (out 1.65>VDD/2 1.5, mirror stack headroom, same F5/candB)',
+      W=120,sc_uv=sc,binding_max_uv=bind,pm_min=pm_min,sat_nominal_min_mv=sat_nominal,
+      sat_ss_V3_follower_mv=sat_ssv3,eligible=bool(ok),selected_W=120 if ok else None)
+    R['gate_g1']['selected_W']=120 if ok else None
+    R['gate_g1']['clarified']='see gate_g1_clarified; original as-written FAIL preserved'
+    save(); print('G1 clarified',R['gate_g1_clarified'],'ledger',led['count'])
+    if not ok: raise SystemExit('STOP G1 clarified: W120 not eligible')
+
 if __name__=='__main__':
     stage=sys.argv[1] if len(sys.argv)>1 else 'phase0'
-    {'phase0':phase0,'phase1':phase1,'phase2':phase2,'phase3':phase3,'phase4':phase4}[stage]()
+    {'phase0':phase0,'phase1':phase1,'phase2':phase2,'phase3':phase3,'phase4':phase4,'phase1_corrected':phase1_corrected}[stage]()
     print('ledger',led['count'],'/',CAP)
