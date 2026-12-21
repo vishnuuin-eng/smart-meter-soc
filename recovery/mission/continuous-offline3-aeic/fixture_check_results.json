@@ -1,0 +1,107 @@
+{
+  "label": "UNREGISTERED",
+  "fixture": "REG-C05-MC120",
+  "evidence": "[M] existing draws / [E] model form; CPA unknown",
+  "conditions": {
+    "tt": {
+      "n": 60,
+      "parity_ols": [
+        {
+          "parity": 0,
+          "slope_uv_per_mv": 666.6210439007516,
+          "intercept_uv": 6.760968691758862,
+          "spec_intercept_uv": 6.8,
+          "resid_max_uv": 0.38241682992151027
+        },
+        {
+          "parity": 1,
+          "slope_uv_per_mv": -666.5970646164816,
+          "intercept_uv": -10.651187304468976,
+          "spec_intercept_uv": -10.7,
+          "resid_max_uv": 0.3659625948482699
+        }
+      ],
+      "prediction_err_uv": {
+        "evaluator_K_formula": {
+          "mean_abs": 0.21736153238726144,
+          "max_abs": 0.6241747046983619,
+          "passes_spec_thresholds_mean15_max25": true
+        },
+        "naive_K_eq_r": {
+          "mean_abs": 98.13109613471681,
+          "max_abs": 308.0397420358339,
+          "passes_spec_thresholds_mean15_max25": false
+        },
+        "naive_K_eq_1_plus_r": {
+          "mean_abs": 490.9022371985904,
+          "max_abs": 1542.9602579642128,
+          "passes_spec_thresholds_mean15_max25": false
+        }
+      },
+      "offset_sigma": {
+        "n": 60,
+        "mean": 0.07966666666675559,
+        "sigma_sample_ddof1": 0.7201953987837961,
+        "sigma_population_ddof0": 0.7141685530896718,
+        "sigma_ci": [
+          0.6104621436359781,
+          0.8783949153511189
+        ]
+      }
+    },
+    "cold": {
+      "n": 60,
+      "parity_ols": [
+        {
+          "parity": 0,
+          "slope_uv_per_mv": 666.658415297611,
+          "intercept_uv": 9.02896397093707,
+          "spec_intercept_uv": 9.0,
+          "resid_max_uv": 0.9789213779605461
+        },
+        {
+          "parity": 1,
+          "slope_uv_per_mv": -666.6267458340735,
+          "intercept_uv": -14.808382777092902,
+          "spec_intercept_uv": -14.8,
+          "resid_max_uv": 0.9476292131303126
+        }
+      ],
+      "prediction_err_uv": {
+        "evaluator_K_formula": {
+          "mean_abs": 0.414395491003367,
+          "max_abs": 1.2184955507448194,
+          "passes_spec_thresholds_mean15_max25": true
+        },
+        "naive_K_eq_r": {
+          "mean_abs": 148.4349678429693,
+          "max_abs": 412.43783855006905,
+          "passes_spec_thresholds_mean15_max25": false
+        },
+        "naive_K_eq_1_plus_r": {
+          "mean_abs": 742.2983654903278,
+          "max_abs": 2061.562161449796,
+          "passes_spec_thresholds_mean15_max25": false
+        }
+      },
+      "offset_sigma": {
+        "n": 60,
+        "mean": -0.5219999999999003,
+        "sigma_sample_ddof1": 0.9542804725755376,
+        "sigma_population_ddof0": 0.9462947215323607,
+        "sigma_ci": [
+          0.8088806230950386,
+          1.1638995699566455
+        ]
+      }
+    }
+  },
+  "historical_gate": {
+    "budget_uv": 500.0,
+    "required_uv": 2364.0984000000003,
+    "verdict": "UNREACHABLE",
+    "systematic_uv": 441.28920000000005,
+    "random_3sigma_uv": 1907.8092000000001,
+    "dynamic_uv": 15.0
+  }
+}
