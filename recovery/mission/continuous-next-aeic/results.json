@@ -1,0 +1,885 @@
+{
+ "schema": "aeic-gf180-mission/continuous-next-aeic/1.0",
+ "live_evals_used": 0,
+ "ngspice_run": false,
+ "pushed": false,
+ "thresholds_unchanged": {
+  "pm_deg": 28.0,
+  "sndr_db": 85.0,
+  "sc_uv": 500.0
+ },
+ "blind_holdout": {
+  "protocol": "aeic-gf180/blind-holdout/1.0",
+  "no_refit_rule": "any constant/geometry/assumed-OP change = new protocol version + new hash; scoring this hash against refit predictions is invalid",
+  "primary_scoring": "conditional: OP gm/fu extracted first, frozen model evaluated before AC PM read",
+  "secondary_scoring": "point predictions below under declared assumed OP",
+  "thresholds_unchanged": {
+   "pm_spec_deg": 28.0,
+   "guardband_deg": 2.0
+  },
+  "assumed_op": {
+   "fu_typ_mhz": 25.0,
+   "fu_ratio": {
+    "typical": 1.0,
+    "ss": 0.988,
+    "ff": 1.036
+   },
+   "gm_ncasc_us": 148.0,
+   "gm_mcasc_ref_us": 129.0,
+   "gm_mcasc_ref_w_um": 120.0,
+   "gm_mcasc_w_exp": 0.37
+  },
+  "rows": [
+   {
+    "id": "H1-interp/typical",
+    "geometry": "H1-interp",
+    "w_fold_um": 80,
+    "w_mcasc_um": 90,
+    "corner": "typical",
+    "assumed_fu_mhz": 25.0,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 115.97,
+    "pm_pred_deg": 31.28,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     29.28,
+     33.28
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H1-interp/ss",
+    "geometry": "H1-interp",
+    "w_fold_um": 80,
+    "w_mcasc_um": 90,
+    "corner": "ss",
+    "assumed_fu_mhz": 24.7,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 115.97,
+    "pm_pred_deg": 32.48,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     30.48,
+     34.48
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H1-interp/ff",
+    "geometry": "H1-interp",
+    "w_fold_um": 80,
+    "w_mcasc_um": 90,
+    "corner": "ff",
+    "assumed_fu_mhz": 25.9,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 115.97,
+    "pm_pred_deg": 30.73,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     28.73,
+     32.73
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H2-boundary-lo/typical",
+    "geometry": "H2-boundary-lo",
+    "w_fold_um": 150,
+    "w_mcasc_um": 90,
+    "corner": "typical",
+    "assumed_fu_mhz": 25.0,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 115.97,
+    "pm_pred_deg": 29.42,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     27.42,
+     31.42
+    ],
+    "accept_call_pred_minus_gb_ge_28": false,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H2-boundary-lo/ss",
+    "geometry": "H2-boundary-lo",
+    "w_fold_um": 150,
+    "w_mcasc_um": 90,
+    "corner": "ss",
+    "assumed_fu_mhz": 24.7,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 115.97,
+    "pm_pred_deg": 30.63,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     28.63,
+     32.63
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H2-boundary-lo/ff",
+    "geometry": "H2-boundary-lo",
+    "w_fold_um": 150,
+    "w_mcasc_um": 90,
+    "corner": "ff",
+    "assumed_fu_mhz": 25.9,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 115.97,
+    "pm_pred_deg": 28.82,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     26.82,
+     30.82
+    ],
+    "accept_call_pred_minus_gb_ge_28": false,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H3-boundary-hi/typical",
+    "geometry": "H3-boundary-hi",
+    "w_fold_um": 180,
+    "w_mcasc_um": 160,
+    "corner": "typical",
+    "assumed_fu_mhz": 25.0,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 143.49,
+    "pm_pred_deg": 30.12,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     28.12,
+     32.12
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H3-boundary-hi/ss",
+    "geometry": "H3-boundary-hi",
+    "w_fold_um": 180,
+    "w_mcasc_um": 160,
+    "corner": "ss",
+    "assumed_fu_mhz": 24.7,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 143.49,
+    "pm_pred_deg": 31.24,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     29.24,
+     33.24
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H3-boundary-hi/ff",
+    "geometry": "H3-boundary-hi",
+    "w_fold_um": 180,
+    "w_mcasc_um": 160,
+    "corner": "ff",
+    "assumed_fu_mhz": 25.9,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 143.49,
+    "pm_pred_deg": 29.77,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     27.77,
+     31.77
+    ],
+    "accept_call_pred_minus_gb_ge_28": false,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H4-wide-mcasc/typical",
+    "geometry": "H4-wide-mcasc",
+    "w_fold_um": 60,
+    "w_mcasc_um": 220,
+    "corner": "typical",
+    "assumed_fu_mhz": 25.0,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 161.43,
+    "pm_pred_deg": 35.16,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     33.16,
+     37.16
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H4-wide-mcasc/ss",
+    "geometry": "H4-wide-mcasc",
+    "w_fold_um": 60,
+    "w_mcasc_um": 220,
+    "corner": "ss",
+    "assumed_fu_mhz": 24.7,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 161.43,
+    "pm_pred_deg": 36.2,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     34.2,
+     38.2
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H4-wide-mcasc/ff",
+    "geometry": "H4-wide-mcasc",
+    "w_fold_um": 60,
+    "w_mcasc_um": 220,
+    "corner": "ff",
+    "assumed_fu_mhz": 25.9,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 161.43,
+    "pm_pred_deg": 35.03,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     33.03,
+     37.03
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H5-narrow-mcasc/typical",
+    "geometry": "H5-narrow-mcasc",
+    "w_fold_um": 110,
+    "w_mcasc_um": 60,
+    "corner": "typical",
+    "assumed_fu_mhz": 25.0,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 99.82,
+    "pm_pred_deg": 30.49,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     28.49,
+     32.49
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H5-narrow-mcasc/ss",
+    "geometry": "H5-narrow-mcasc",
+    "w_fold_um": 110,
+    "w_mcasc_um": 60,
+    "corner": "ss",
+    "assumed_fu_mhz": 24.7,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 99.82,
+    "pm_pred_deg": 31.75,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     29.75,
+     33.75
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H5-narrow-mcasc/ff",
+    "geometry": "H5-narrow-mcasc",
+    "w_fold_um": 110,
+    "w_mcasc_um": 60,
+    "corner": "ff",
+    "assumed_fu_mhz": 25.9,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 99.82,
+    "pm_pred_deg": 29.75,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     27.75,
+     31.75
+    ],
+    "accept_call_pred_minus_gb_ge_28": false,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H6-wide-both/typical",
+    "geometry": "H6-wide-both",
+    "w_fold_um": 200,
+    "w_mcasc_um": 220,
+    "corner": "typical",
+    "assumed_fu_mhz": 25.0,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 161.43,
+    "pm_pred_deg": 31.45,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     29.45,
+     33.45
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H6-wide-both/ss",
+    "geometry": "H6-wide-both",
+    "w_fold_um": 200,
+    "w_mcasc_um": 220,
+    "corner": "ss",
+    "assumed_fu_mhz": 24.7,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 161.43,
+    "pm_pred_deg": 32.53,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     30.53,
+     34.53
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   },
+   {
+    "id": "H6-wide-both/ff",
+    "geometry": "H6-wide-both",
+    "w_fold_um": 200,
+    "w_mcasc_um": 220,
+    "corner": "ff",
+    "assumed_fu_mhz": 25.9,
+    "assumed_gm_ncasc_us": 148.0,
+    "assumed_gm_mcasc_us": 161.43,
+    "pm_pred_deg": 31.23,
+    "guardband_deg": 2.0,
+    "pred_interval_deg": [
+     29.23,
+     33.23
+    ],
+    "accept_call_pred_minus_gb_ge_28": true,
+    "kind": "estimated_model_only_frozen"
+   }
+  ],
+  "abstain_rows": [
+   {
+    "id": "H1-interp/fs",
+    "w_fold_um": 80,
+    "w_mcasc_um": 90,
+    "corner": "fs",
+    "prediction": "ABSTAIN",
+    "model_abstained_now": true
+   },
+   {
+    "id": "H1-interp/sf",
+    "w_fold_um": 80,
+    "w_mcasc_um": 90,
+    "corner": "sf",
+    "prediction": "ABSTAIN",
+    "model_abstained_now": true
+   },
+   {
+    "id": "H1-interp/typical_T125",
+    "w_fold_um": 80,
+    "w_mcasc_um": 90,
+    "corner": "typical_T125",
+    "prediction": "ABSTAIN",
+    "model_abstained_now": true
+   },
+   {
+    "id": "X-wmcasc-out/typical",
+    "w_fold_um": 80,
+    "w_mcasc_um": 30,
+    "corner": "typical",
+    "prediction": "ABSTAIN",
+    "model_abstained_now": true
+   },
+   {
+    "id": "X-wfold-out/typical",
+    "w_fold_um": 700,
+    "w_mcasc_um": 90,
+    "corner": "typical",
+    "prediction": "ABSTAIN",
+    "model_abstained_now": true
+   }
+  ],
+  "headroom_relational": [
+   {
+    "geometry": "H1-interp",
+    "ss_offset_mv": -107.0,
+    "ff_offset_mv": 153.0,
+    "uncertainty_mv": 50.0,
+    "kind": "relational_frozen_from_measured_typical_later"
+   },
+   {
+    "geometry": "H2-boundary-lo",
+    "ss_offset_mv": -107.0,
+    "ff_offset_mv": 153.0,
+    "uncertainty_mv": 50.0,
+    "kind": "relational_frozen_from_measured_typical_later"
+   },
+   {
+    "geometry": "H3-boundary-hi",
+    "ss_offset_mv": -107.0,
+    "ff_offset_mv": 153.0,
+    "uncertainty_mv": 50.0,
+    "kind": "relational_frozen_from_measured_typical_later"
+   },
+   {
+    "geometry": "H4-wide-mcasc",
+    "ss_offset_mv": -107.0,
+    "ff_offset_mv": 153.0,
+    "uncertainty_mv": 50.0,
+    "kind": "relational_frozen_from_measured_typical_later"
+   },
+   {
+    "geometry": "H5-narrow-mcasc",
+    "ss_offset_mv": -107.0,
+    "ff_offset_mv": 153.0,
+    "uncertainty_mv": 50.0,
+    "kind": "relational_frozen_from_measured_typical_later"
+   },
+   {
+    "geometry": "H6-wide-both",
+    "ss_offset_mv": -107.0,
+    "ff_offset_mv": 153.0,
+    "uncertainty_mv": 50.0,
+    "kind": "relational_frozen_from_measured_typical_later"
+   }
+  ],
+  "live_budget_estimate": {
+   "decks": 18,
+   "unit": "OP+AC deck per row (headroom from same OP)",
+   "status": "owner_budget_required_not_authorized",
+   "abstain_rows_live_decks": 0
+  },
+  "model_file_sha256": "807addfcf55ddb9831fd40e4ad2225fdadedb30674b4978eddfc5206e1508aa5",
+  "table_sha256": "7099356a0912f8c5e0d456205602defe3e8c46ee37bca26533278666faa58ec7"
+ },
+ "lut_regime_margins": {
+  "policy_proposed": {
+   "usable_max_pct": 2.0,
+   "caution_max_pct": 6.0
+  },
+  "examples": [
+   {
+    "qty": "gm_id_per_v",
+    "device": "nfet_03v3",
+    "corner": "typical",
+    "saturation": true,
+    "margin_pct": 0.7,
+    "components_p95_pct": {
+     "overall": 0.503,
+     "device": 0.672,
+     "corner": 0.7,
+     "regime": 0.323
+    },
+    "derate_factor": 0.99305,
+    "decision": "USABLE_WITH_MARGIN",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "gm_id_per_v",
+    "device": "nfet_03v3",
+    "corner": "typical",
+    "saturation": false,
+    "margin_pct": 1.177,
+    "components_p95_pct": {
+     "overall": 0.503,
+     "device": 0.672,
+     "corner": 0.7,
+     "regime": 1.177
+    },
+    "derate_factor": 0.98837,
+    "decision": "USABLE_WITH_MARGIN",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "gm_id_per_v",
+    "device": "pfet_03v3",
+    "corner": "ff",
+    "saturation": true,
+    "margin_pct": 0.503,
+    "components_p95_pct": {
+     "overall": 0.503,
+     "device": 0.352,
+     "corner": 0.388,
+     "regime": 0.323
+    },
+    "derate_factor": 0.995,
+    "decision": "USABLE_WITH_MARGIN",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "id_a",
+    "device": "nfet_03v3",
+    "corner": "typical",
+    "saturation": true,
+    "margin_pct": 3.044,
+    "components_p95_pct": {
+     "overall": 2.594,
+     "device": 3.044,
+     "corner": 2.425,
+     "regime": 2.594
+    },
+    "derate_factor": 0.97046,
+    "decision": "CAUTION_MARGIN_MANDATORY",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "id_a",
+    "device": "nfet_03v3",
+    "corner": "typical",
+    "saturation": false,
+    "margin_pct": 3.044,
+    "components_p95_pct": {
+     "overall": 2.594,
+     "device": 3.044,
+     "corner": 2.425,
+     "regime": 2.199
+    },
+    "derate_factor": 0.97046,
+    "decision": "CAUTION_MARGIN_MANDATORY",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "id_a",
+    "device": "pfet_03v3",
+    "corner": "ff",
+    "saturation": true,
+    "margin_pct": 3.044,
+    "components_p95_pct": {
+     "overall": 2.594,
+     "device": 2.38,
+     "corner": 3.044,
+     "regime": 2.594
+    },
+    "derate_factor": 0.97046,
+    "decision": "CAUTION_MARGIN_MANDATORY",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "gds_id_per_v",
+    "device": "nfet_03v3",
+    "corner": "typical",
+    "saturation": true,
+    "margin_pct": 5.502,
+    "components_p95_pct": {
+     "overall": 5.328,
+     "device": 5.502,
+     "corner": 3.908,
+     "regime": 4.48
+    },
+    "derate_factor": 0.94785,
+    "decision": "CAUTION_MARGIN_MANDATORY",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "gds_id_per_v",
+    "device": "nfet_03v3",
+    "corner": "typical",
+    "saturation": false,
+    "margin_pct": 20.431,
+    "components_p95_pct": {
+     "overall": 5.328,
+     "device": 5.502,
+     "corner": 3.908,
+     "regime": 20.431
+    },
+    "derate_factor": 0.83035,
+    "decision": "ABSTAIN_ESCALATE_TO_SIM",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "gds_id_per_v",
+    "device": "pfet_03v3",
+    "corner": "ff",
+    "saturation": true,
+    "margin_pct": 6.001,
+    "components_p95_pct": {
+     "overall": 5.328,
+     "device": 5.16,
+     "corner": 6.001,
+     "regime": 4.48
+    },
+    "derate_factor": 0.94339,
+    "decision": "ABSTAIN_ESCALATE_TO_SIM",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "cgg_per_w_f_um",
+    "device": "nfet_03v3",
+    "corner": "typical",
+    "saturation": true,
+    "margin_pct": 0.797,
+    "components_p95_pct": {
+     "overall": 0.559,
+     "device": 0.797,
+     "corner": 0.51,
+     "regime": 0.611
+    },
+    "derate_factor": 0.99209,
+    "decision": "USABLE_WITH_MARGIN",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "cgg_per_w_f_um",
+    "device": "nfet_03v3",
+    "corner": "typical",
+    "saturation": false,
+    "margin_pct": 0.797,
+    "components_p95_pct": {
+     "overall": 0.559,
+     "device": 0.797,
+     "corner": 0.51,
+     "regime": 0.309
+    },
+    "derate_factor": 0.99209,
+    "decision": "USABLE_WITH_MARGIN",
+    "kind": "measured_holdout_p95_envelope"
+   },
+   {
+    "qty": "cgg_per_w_f_um",
+    "device": "pfet_03v3",
+    "corner": "ff",
+    "saturation": true,
+    "margin_pct": 0.611,
+    "components_p95_pct": {
+     "overall": 0.559,
+     "device": 0.309,
+     "corner": 0.611,
+     "regime": 0.611
+    },
+    "derate_factor": 0.99393,
+    "decision": "USABLE_WITH_MARGIN",
+    "kind": "measured_holdout_p95_envelope"
+   }
+  ],
+  "pm_wiring_examples": [
+   {
+    "corner": "typical",
+    "saturation": true,
+    "lut_margin_pct": 0.7,
+    "pm_base_deg": 29.42,
+    "pm_lut_worst_deg": 29.3,
+    "lut_pm_delta_deg": 0.121,
+    "total_guardband_deg": 2.121,
+    "accept_call": false
+   },
+   {
+    "corner": "typical",
+    "saturation": false,
+    "lut_margin_pct": 1.177,
+    "pm_base_deg": 29.42,
+    "pm_lut_worst_deg": 29.22,
+    "lut_pm_delta_deg": 0.203,
+    "total_guardband_deg": 2.203,
+    "accept_call": false
+   },
+   {
+    "corner": "ss",
+    "saturation": true,
+    "lut_margin_pct": 0.672,
+    "pm_base_deg": 30.63,
+    "pm_lut_worst_deg": 30.52,
+    "lut_pm_delta_deg": 0.118,
+    "total_guardband_deg": 2.118,
+    "accept_call": true
+   },
+   {
+    "corner": "ss",
+    "saturation": false,
+    "lut_margin_pct": 1.177,
+    "pm_base_deg": 30.63,
+    "pm_lut_worst_deg": 30.43,
+    "lut_pm_delta_deg": 0.206,
+    "total_guardband_deg": 2.206,
+    "accept_call": true
+   },
+   {
+    "corner": "ff",
+    "saturation": true,
+    "lut_margin_pct": 0.672,
+    "pm_base_deg": 28.82,
+    "pm_lut_worst_deg": 28.71,
+    "lut_pm_delta_deg": 0.112,
+    "total_guardband_deg": 2.112,
+    "accept_call": false
+   },
+   {
+    "corner": "ff",
+    "saturation": false,
+    "lut_margin_pct": 1.177,
+    "pm_base_deg": 28.82,
+    "pm_lut_worst_deg": 28.62,
+    "lut_pm_delta_deg": 0.194,
+    "total_guardband_deg": 2.194,
+    "accept_call": false
+   }
+  ]
+ },
+ "cpa_reg": {
+  "event": {
+   "attempt_id": "REG-P1-83of84",
+   "task": "Regulated/replica bias campaign REG vs F5 vs candB (owner-approved cap 84)",
+   "started": "2026-12-21",
+   "outcome": "conditional_pass_research_ssV3.0_SC_FAIL_503.6uV_adoption_owner_gated",
+   "categories": {
+    "characterization": {
+     "value": 0,
+     "kind": "measured",
+     "unit": "new LUT/char points (no char decks in ledger; CP008 LUT reused)",
+     "provenance": "regulated-bias-p1/ledger.json entry names"
+    },
+    "generation_evals": {
+     "value": 15,
+     "kind": "measured",
+     "unit": "sizing/phase0/probe decks (p0+size+size2+probe)",
+     "provenance": "regulated-bias-p1/ledger.json prefix count"
+    },
+    "verification": {
+     "value": 68,
+     "kind": "measured",
+     "unit": "verify/compare decks (83 total - generation; incl 3 failed MC-loop decks)",
+     "provenance": "regulated-bias-p1/ledger.json + REPORT.md counting rule"
+    },
+    "human_time": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "hours",
+     "unknown_reason": "unrecorded"
+    },
+    "compute_wall": {
+     "value": 104.8,
+     "kind": "measured",
+     "unit": "s summed deck wall_s over 83 recorded decks (excl operator/agent overhead)",
+     "provenance": "regulated-bias-p1/results.json wall_s fields"
+    },
+    "failure_cost": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "cost",
+     "unknown_reason": "3 failed MC-loop decks + REG ss+V3.0 FAIL row counted in evals; no cost rate"
+    },
+    "n_verified_valid": {
+     "value": 0,
+     "kind": "measured",
+     "unit": "designs (REG conditional, ss+V3.0 FAIL, recentring W90-120 unverified, adoption HOLD)",
+     "provenance": "regulated-bias-p1/REPORT.md verdict"
+    }
+   }
+  },
+  "validation_errors": [],
+  "headline": {
+   "cpa": null,
+   "status": "unknown",
+   "blocking_categories": [
+    "human_time",
+    "failure_cost"
+   ]
+  },
+  "headline_unknown_reasons": [
+   "human_time",
+   "failure_cost",
+   "n_verified_valid=0 (zero denominator: CPA undefined even if categories complete)",
+   "category units heterogeneous (decks/s/hours/cost): C7 headline sum is not unit-valid until converted to a common cost unit -- precondition not enforced by validator, flagged here"
+  ],
+  "ledger_breakdown": {
+   "cap": 84,
+   "count": 83,
+   "unspent": 1,
+   "by_prefix": {
+    "ac": 11,
+    "afe3": 4,
+    "biasnoise": 2,
+    "int2": 4,
+    "mc": 3,
+    "mc2": 1,
+    "noise": 12,
+    "p0": 6,
+    "probe": 3,
+    "psrr": 3,
+    "sc": 18,
+    "size": 4,
+    "size2": 2,
+    "start": 5,
+    "tol": 5
+   },
+   "by_variant": {
+    "REG": 38,
+    "F5": 22,
+    "candB": 17,
+    "ideal_nb_phase0": 6
+   },
+   "wall_decks_recorded": 83
+  }
+ },
+ "simulator_call_reduction": {
+  "method": "baseline = simulate all candidate x corner rows; screened = model first, simulate per policy; reduction = skipped/baseline; FA = skipped-accept that actually fails spec, FR = skipped/rejected that actually passes; rates need failing candidates in sample to be estimable",
+  "measured_sample": {
+   "n_rows": 21,
+   "all_actual_pass": true,
+   "caveat": "one-sided sample (min actual PM 28.35 deg): false-accept rate is NOT estimable from it; 0 FA is absence of evidence, bounded only by rule-of-three"
+  },
+  "guardband_sweep_measured_rows": [
+   {
+    "guardband_deg": 0.0,
+    "false_accept": 0,
+    "false_reject": 0,
+    "accept_calls": 21
+   },
+   {
+    "guardband_deg": 1.0,
+    "false_accept": 0,
+    "false_reject": 1,
+    "accept_calls": 20
+   },
+   {
+    "guardband_deg": 1.5,
+    "false_accept": 0,
+    "false_reject": 2,
+    "accept_calls": 19
+   },
+   {
+    "guardband_deg": 2.0,
+    "false_accept": 0,
+    "false_reject": 3,
+    "accept_calls": 18
+   },
+   {
+    "guardband_deg": 2.5,
+    "false_accept": 0,
+    "false_reject": 7,
+    "accept_calls": 14
+   },
+   {
+    "guardband_deg": 3.0,
+    "false_accept": 0,
+    "false_reject": 9,
+    "accept_calls": 12
+   }
+  ],
+  "policy_A_safe_screening": {
+   "skip_confident_reject": 0,
+   "simulate": 21,
+   "reduction_frac": 0.0,
+   "false_reject_in_sample": 0
+  },
+  "policy_B_boundary_only": {
+   "simulate_boundary": 3,
+   "skip_confident_accept": 18,
+   "reduction_frac": 0.857,
+   "false_accept_in_sample": 0,
+   "fa_rate_95pct_upper_bound_rule_of_three": 0.1667,
+   "n_zero_fa_needed_to_claim_fa_lt_1pct_95": 299
+  },
+  "illustrative_pool": {
+   "n_grid": 361,
+   "confident_reject_frac": 0.108,
+   "boundary_frac": 0.271,
+   "confident_accept_frac": 0.62,
+   "kind": "illustrative_model_grid_assumed_op"
+  },
+  "reg_campaign_addressable": {
+   "ac_pm_decks": 11,
+   "total_decks": 83,
+   "max_addressable_frac": 0.133,
+   "note": "PM model cannot screen noise/SC/PSRR/startup/MC rows; verification matrices are not reducible by this method"
+  },
+  "recommendation": "Policy A only until blind holdout (incl. predicted-fail/boundary rows) + failing candidates bound FA; Policy B reduction is unproven at n=18 confident accepts (FA could still be ~17%)"
+ }
+}
