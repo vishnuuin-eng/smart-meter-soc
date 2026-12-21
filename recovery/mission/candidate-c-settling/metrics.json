@@ -1,0 +1,105 @@
+{
+ "verdict": "PASS bounded experimental; OWNER_APPROVAL_REQUIRED; not adopted/pushed/signoff",
+ "eval_ledger": {
+  "ablation_decks": 12,
+  "aeic_router_evals": 60,
+  "aeic_model_points": 5,
+  "shortlist_decks": 40,
+  "stress_decks_F2_F3_F3b": 24,
+  "rnb_sweep_decks": 24,
+  "total_solver_evaluations": 165,
+  "budget": 200,
+  "wall_min_approx": 35,
+  "not_counted": "diagnostics on existing A/B/C; independent verification matrix incl MC/SNDR"
+ },
+ "c_fixed_F5": {
+  "geom": {
+   "Win": 130.0,
+   "Lin": 1.8,
+   "Wfold": 110.0,
+   "Lfold": 7.9,
+   "Wmsrc": 30.0,
+   "Wmcasc": 120.0,
+   "Wncasc": 40.0,
+   "Wmbncs": 40.0,
+   "Rnb_k": 140.0
+  },
+  "gate_area_um2": [
+   3766.0,
+   707.6,
+   4473.6
+  ],
+  "sc_dx_err_uv": {
+   "typical": 11.478170333145687,
+   "ss": 11.2653509856675,
+   "ff": 11.256656483216165,
+   "typical_T125": 12.849005200543662,
+   "typical_T-40": 10.95273637991001,
+   "typical_V3.0": 8.896481918763133,
+   "ff_T125": 137.74601218691228,
+   "typical_V3.6": 25.69179491779261,
+   "ff_V3.6": 210.1768922371794
+  },
+  "sndr_201_f0": {
+   "typical_fnoicor0": {
+    "sndr_med": 88.108,
+    "sndr_min": 85.484,
+    "pass85": 32
+   },
+   "ss_fnoicor0": {
+    "sndr_med": 87.61,
+    "sndr_min": 85.082,
+    "pass85": 32
+   },
+   "ff_fnoicor0": {
+    "sndr_med": 88.549,
+    "sndr_min": 85.981,
+    "pass85": 32
+   }
+  },
+  "sndr_201_f1_tt": {
+   "sndr_med": 78.945,
+   "sndr_min": 75.581,
+   "pass85": 0
+  },
+  "sndr_20_f0_tt": {
+   "sndr_med": 67.897,
+   "sndr_min": 65.564,
+   "pass85": 0
+  },
+  "pm_deg": {
+   "typical": 31.004302069563693,
+   "ss": 30.533156640587748,
+   "ff": 29.11052077943401
+  },
+  "flicker_nd_uv_tt": 4.717075641218342,
+  "ew_nv_tt": 13.220277414807606,
+  "power_mw_tt": 0.5123382,
+  "offset_sigma_mv": {
+   "typical": 0.5649736186085341,
+   "ss": 0.6231133829246362,
+   "ff": 0.5850395017311671
+  }
+ },
+ "alternate_F2": {
+  "geom": {
+   "Win": 130.0,
+   "Lin": 1.8,
+   "Wfold": 110.0,
+   "Lfold": 7.9,
+   "Wmsrc": 30.0,
+   "Wmcasc": 120.0,
+   "Wncasc": 40.0,
+   "Wmbncs": 40.0,
+   "Rnb_k": 111.0
+  },
+  "sc_ff_uv": 358.864731559605,
+  "sc_ff_T125_uv": 843.7819671323621,
+  "sc_V3p6_uv": 1795.9094203250925
+ },
+ "baseline_SC_ff_uv": {
+  "A": 370.0468228032272,
+  "B": 431.63425213227356,
+  "C": 595.9848566186588
+ }
+}

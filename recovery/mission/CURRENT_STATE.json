@@ -1,0 +1,70 @@
+{
+ "schema": "aeic-gf180-mission/current-state/1.0",
+ "updated": "2026-12-21",
+ "mission": "AEIC-GF180 Persistent Engineering Mission; smart meter = validation platform",
+ "master_plan": "v1.1, 18 sprints, SMIC180 two-stage op-amp MVP (unchanged)",
+ "commits": {
+  "cp007_smart": "5500844",
+  "cp008_aeic_research_pushed": "632e72f",
+  "cp008_aeic_local": "0c0cdd7",
+  "cp008_smart_docs": "bb7b1a5",
+  "cp006": "d2ecd97",
+  "rd011b_remote": "286f922"
+ },
+ "smart_meter": {
+  "pdk": "GF180MCU gf180mcuD open_pdks 354ca965b3ea7bc881dc849e27f00d1e1d7a2376",
+  "die_mm": "3.3x3.3",
+  "logic_mm2": 1.037,
+  "sram_mm2": 3.109,
+  "analog_keepout_mm2": 0.33,
+  "afe_power_mw_tt": 4.77,
+  "firmware_bytes": 14718,
+  "firmware_reserve_bytes": 1666,
+  "imem_kb": 16,
+  "adc": {
+   "architecture": "1-bit 2nd-order sigma-delta, retained",
+   "sndr_spec_db": 85,
+   "band_hz": 500,
+   "provisional_amplitude_mvpk": 201,
+   "amplitude_20mv": "FAIL retained all candidates",
+   "fnoicor0": "PASS cand/candB/C estimated 87.5-88.0 dB tt",
+   "fnoicor1": "FAIL all candidates 78.5-78.9 dB tt (D-30)"
+  },
+  "candidates": {
+   "A_baseline": "80.53 dB f0 FAIL",
+   "B_candB_manual": "87.80 dB f0, 6240 um2 OTA+bias, 0.5140 mW",
+   "C_aeic": "88.00 dB f0, 4994 um2, 0.5134 mW, PM 32.4deg, ff SC settling 596uV>500uV FAIL; adoption OWNER_APPROVAL_REQUIRED"
+  },
+  "rtl_freeze": "candidate CP005-FREEZE-CANDIDATE-1 verified 33/33 hashes, form UNSIGNED, A0 not launched",
+  "routing": "DRT not converged; preserved 259 viol @iter4; 231@iter5 UNVERIFIED, do not cite",
+  "standards": "28-row matrix; numeric limits BLOCKED licensed texts (P1 list in CP007)"
+ },
+ "aeic": {
+  "registry_equations": 36,
+  "cp008_fc_equations": 17,
+  "lut_points": 40986,
+  "lut_holdout_gmid_p95_pct": 0.4,
+  "rd012": "HOLD",
+  "g0": "pending",
+  "op47": "unresolved",
+  "python313": "BLOCKED on owner PC rerun",
+  "headline_cpa": "unknown"
+ },
+ "environment": {
+  "python": "3.12.3 supplementary",
+  "scipy_lut_evaluator": "1.11.4",
+  "ngspice": "42 workspace",
+  "magic": "8.3.715 workspace PASS",
+  "klayout": "0.28.16 BLOCKED; 0.30.9 reviewed, install not approved"
+ },
+ "budgets": {
+  "candidate_c_ff_iteration": "max 200 solver evaluations or 2 h",
+  "a0_if_signed": "240 min cap, DRT iters<=2",
+  "expansion": "owner approval"
+ },
+ "paused": "3-hourly smart-meter job paused 2026-12-21; do not resume without owner instruction",
+ "verdicts": {
+  "cp007": "CONDITIONAL_PASS bounded, OWNER_APPROVAL_REQUIRED",
+  "cp008": "CONDITIONAL_PASS pilot, Candidate C conditional, OWNER_APPROVAL_REQUIRED"
+ }
+}

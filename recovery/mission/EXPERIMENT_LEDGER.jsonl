@@ -1,0 +1,6 @@
+{"id": "E-CP006-FLICKER", "date": "2026-12-20", "kind": "ngspice noise + behavioural SNDR", "result": "baseline ND 13.09uV f0 / 43.3uV f1; fold W&Lx4 ND 4.98uV f0, 87.4dB est; f1 FAIL", "ref": "cp006_flicker/"}
+{"id": "E-CP007-CAND", "date": "2026-12-20", "kind": "transistor PVT/MC/settling", "result": "cand 87.54dB f0 32/32 tt est, candB 87.80; f1 78.47/78.86 FAIL; offset sigma 0.585mV", "ref": "cp007_adc/", "commit": "5500844"}
+{"id": "E-CP008-EQ", "date": "2026-12-20", "kind": "equation registry", "result": "17 FC equations CP008-EQ01..17, tests 7/7, registry 11/11, original 19 hashes preserved", "ref": "research prototypes/rd010", "commit": "632e72f (local 0c0cdd7)"}
+{"id": "E-CP008-LUT", "date": "2026-12-20", "kind": "gm/ID characterization", "result": "40986 OP points/95s, holdout gm/ID p95 0.40%", "ref": "cp008-integration/lut/"}
+{"id": "E-CP008-C", "date": "2026-12-20", "kind": "solver-router generation + A/B/C ngspice", "result": "C 88.00dB f0 est, 4994um2, PM32.4; ff settling 596uV FAIL; f1/20mV FAIL", "ref": "cp008-integration/", "commit": "bb7b1a5"}
+{"id": "E-MISSION-VERIFY", "date": "2026-12-21", "kind": "independent re-check", "result": "see verification-backlog.md", "ref": "mission/"}
