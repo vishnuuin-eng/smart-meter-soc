@@ -1,0 +1,166 @@
+{
+ "labels": "M=recorded input, D=derived here, E=estimate, P=provisional, U=unknown",
+ "acceptance_unchanged": {
+  "sndr_db_min_f0_and_f1_201mVpk": 85.0,
+  "nd_total_budget_uv": 7.992,
+  "nd_residual_bare_uv": 7.302,
+  "nd_residual_target_uv_P": 3.5,
+  "nd_budget_20mV_uv": 0.795,
+  "sndr_20mV_if_flicker_removed_db_E": 72.77,
+  "dx_pair_avg_max_uv": 500,
+  "resid_sigma_max_mv": 0.288,
+  "note": "20mV FAIL retained, dual-reported, not a pass gate (budget<non-flicker ND)"
+ },
+ "flicker_reconciliation": {
+  "observed_nd_uv_M": {
+   "C05": 15.908154793202732,
+   "mirrorx4_Wonly": 15.471278905926601,
+   "foldx2_Wonly": 15.252458941238086,
+   "inputx2_Wonly": 10.999354746031237
+  },
+  "observed_ew_nv_M": {
+   "C05": 13.69568275773257,
+   "mirrorx4_Wonly": 16.15619566539978,
+   "foldx2_Wonly": 14.56360387073798,
+   "inputx2_Wonly": 10.972978810924344
+  },
+  "psd_ratio_vs_C05_D": {
+   "C05": 1.0,
+   "mirrorx4_Wonly": 0.9458,
+   "foldx2_Wonly": 0.9193,
+   "inputx2_Wonly": 0.4781
+  },
+  "ew_ratio_vs_C05_D": {
+   "C05": 1.0,
+   "mirrorx4_Wonly": 1.1797,
+   "foldx2_Wonly": 1.0634,
+   "inputx2_Wonly": 0.8012
+  },
+  "inputx2_implied_gm_ratio_by_input_psd_share_D": {
+   "0.0": 1.446,
+   "0.073": 1.449,
+   "0.25": 1.457,
+   "0.5": 1.481,
+   "0.9": 1.887
+  },
+  "sqrt2_gm_prediction": 1.414,
+  "cp006_input_psd_share_D": 0.073,
+  "wonly_current_source_psd_factor_ideal_D": 1.0,
+  "const_WL_area_x4_psd_factor_D": 0.25,
+  "mirror_unmodulated_share_ceiling_psd_D": {
+   "bare_7p30uv": 0.2106,
+   "target_3p5uv": 0.0484
+  },
+  "verdict": "No contradiction: A2 variants are W-only (gm/OP change), CP006 is constant-W/L area scaling. W-only fold/mirror scaling is PSD-invariant to first order; input Wx2 raises gm_in ~sqrt2 and divides ALL downstream noise. Neither A2 row is source attribution. CP006 fold-dominant stands for its baseline geometry; C05 shares are U until Phase-0 per-device + constant-W/L measurement."
+ },
+ "cic_sinc3_osr128": {
+  "fs/2": {
+   "fchop_hz": 409600.0,
+   "rejection_at_tone_db": "null (exact, R=128)",
+   "min_rejection_pm500hz_db_D": 163.3
+  },
+  "fs/4": {
+   "fchop_hz": 204800.0,
+   "rejection_at_tone_db": "null (exact, R=128)",
+   "min_rejection_pm500hz_db_D": 154.2
+  },
+  "fs/8": {
+   "fchop_hz": 102400.0,
+   "rejection_at_tone_db": "null (exact, R=128)",
+   "min_rejection_pm500hz_db_D": 138.1
+  }
+ },
+ "chop_residuals_E": {
+  "fs/2": {
+   "residual_flicker_nd_uv_D": 0.337,
+   "ripple_leakage_uv_at_1mVpk_minrej_D": 0.0,
+   "zin_if_sensor_side_Mohm_D": 0.61,
+   "clock_power_uw_8sw_0p2pF_E": 7.14
+  },
+  "fs/4": {
+   "residual_flicker_nd_uv_D": 0.477,
+   "ripple_leakage_uv_at_1mVpk_minrej_D": 0.0,
+   "zin_if_sensor_side_Mohm_D": 1.221,
+   "clock_power_uw_8sw_0p2pF_E": 3.57
+  },
+  "fs/8": {
+   "residual_flicker_nd_uv_D": 0.674,
+   "ripple_leakage_uv_at_1mVpk_minrej_D": 0.0001,
+   "zin_if_sensor_side_Mohm_D": 2.441,
+   "clock_power_uw_8sw_0p2pF_E": 1.78
+  },
+  "ripple_pk_mv_1sigma_E": [
+   0.31,
+   1.13
+  ],
+  "duty_residual_uv_eps_0p1pct_1sigma_D": 1.13,
+  "duty_residual_uv_eps_1pct_1sigma_D": 11.3,
+  "charge_inj_output_uv_dq_1_5_10fC_D": [
+   250.0,
+   1250.0,
+   2500.0
+  ],
+  "feedthrough_mv_cov_1_5fF_cnd1pF_D": [
+   3.3,
+   16.5
+  ],
+  "ron_tau_ns_20_100_300ohm_cnd1pF_D": [
+   0.02,
+   0.1,
+   0.3
+  ],
+  "white_folding_increment_uv_E": [
+   0.3,
+   1.3
+  ],
+  "total_nd_scenario_uv_E": {
+   "resid3p5_target": 4.78,
+   "sndr_resid3p5_db": 89.47,
+   "resid7p3_bare": 7.99
+  }
+ },
+ "cds_residuals_E": {
+  "ktc_nd_uv_caz_1_2_4pF_D": [
+   2.25,
+   1.59,
+   1.12
+  ],
+  "static_inj_offset_mv_dq1fC_caz2pF_D": 0.5,
+  "az_ios_fail_retained_M": "dxmax 415186uV tt Caz2pF; output-hold 863960uV; excluded from this proposal, CDS-embedded/ping-pong only"
+ },
+ "ppa_E": {
+  "chop_area_kum2_int1_x3": [
+   1,
+   3
+  ],
+  "chop_area_kum2_all6": [
+   2,
+   6
+  ],
+  "cds_pingpong_area_mm2_all6": [
+   0.03,
+   0.05
+  ],
+  "cds_caz2pf_area_kum2_all6": 9,
+  "power_delta_pct_afe": [
+   1,
+   3
+  ],
+  "note": "vs 0.33mm2 keepout, AFE roll-up 0.31-0.42mm2: no fit claim"
+ },
+ "budget_exact": {
+  "p0_attribution_ng": 6,
+  "p1a_chop_det_ng": 30,
+  "p1b_cds_screen_ng": 9,
+  "p2_mc_ng": 80,
+  "p3_qual_ng": 33,
+  "contingency_ng_inside_cap": 12,
+  "behavioural": 32,
+  "ngspice_cap_total": 170,
+  "behavioural_cap_total": 32,
+  "wall_cap_h_P": 6,
+  "unspent_expires": true,
+  "carryover": false
+ },
+ "status": "PROPOSAL ONLY, offline, no live sim spent. AZ IOS FAIL retained. fnoicor=1 + 20mV FAIL retained. Adoption/architecture HOLD, freeze invalidation on any implementation."
+}

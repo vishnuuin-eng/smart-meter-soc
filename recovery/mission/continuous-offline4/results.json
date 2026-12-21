@@ -1,0 +1,324 @@
+{
+ "label": "OFFLINE4_NO_FIT_NO_REGISTRATION_NO_LIVE",
+ "area": {
+  "label": "OFFLINE_ARITHMETIC_NO_FIT_CLAIM",
+  "r0_nominal_kum2": 396.89,
+  "keepout_kum2": 330.0,
+  "usable_reserve_kum2": 297.0,
+  "gap_nominal_vs_keepout": 66.89,
+  "gap_nominal_vs_usable": 99.89,
+  "gap_pct_of_keepout": 20.3,
+  "levers_kum2_E": {
+   "O1_REG_vs_1k": [
+    1.5,
+    6.4
+   ],
+   "O1_REG_vs_350": [
+    22.5,
+    48.4
+   ],
+   "O2_cap_dummy_25pct": [
+    12.7,
+    12.7
+   ],
+   "O2_cap_dummy_40pct": [
+    20.3,
+    20.3
+   ],
+   "O2_cap_dummy_50pct": [
+    25.4,
+    25.4
+   ],
+   "O3_decap_30_50pct": [
+    5.4,
+    15.0
+   ],
+   "O4_multiplier_4_to_3p5": [
+    0.0,
+    11.3
+   ],
+   "O5_guard_routing_3pt": [
+    8.0,
+    11.0
+   ],
+   "O5_guard_routing_5pt": [
+    13.0,
+    19.0
+   ],
+   "O5_guard_routing_8pt": [
+    21.0,
+    30.0
+   ]
+  },
+  "stacks_on_compatible_baselines": {
+   "conservative_on_R0": {
+    "total_kum2": [
+     365.89,
+     374.89
+    ],
+    "gap_vs_keepout": [
+     35.89,
+     44.89
+    ],
+    "gap_vs_usable_reserve": [
+     68.89,
+     77.89
+    ],
+    "fit_claim": false,
+    "note": "low end = low baseline minus high saving (optimistic corner pairing); no fit claimed at any end"
+   },
+   "moderate_on_R0": {
+    "total_kum2": [
+     348.89,
+     361.89
+    ],
+    "gap_vs_keepout": [
+     18.89,
+     31.89
+    ],
+    "gap_vs_usable_reserve": [
+     51.89,
+     64.89
+    ],
+    "fit_claim": false,
+    "note": "low end = low baseline minus high saving (optimistic corner pairing); no fit claimed at any end"
+   },
+   "aggressive_on_pair_included_350_reading": {
+    "total_kum2": [
+     301.89,
+     336.89
+    ],
+    "gap_vs_keepout": [
+     -28.11,
+     6.89
+    ],
+    "gap_vs_usable_reserve": [
+     4.89,
+     39.89
+    ],
+    "fit_claim": false,
+    "note": "low end = low baseline minus high saving (optimistic corner pairing); no fit claimed at any end"
+   },
+   "aggressive_on_pair_excluded_350": {
+    "total_kum2": [
+     326.89,
+     386.89
+    ],
+    "gap_vs_keepout": [
+     -3.11,
+     56.89
+    ],
+    "gap_vs_usable_reserve": [
+     29.89,
+     89.89
+    ],
+    "fit_claim": false,
+    "note": "low end = low baseline minus high saving (optimistic corner pairing); no fit claimed at any end"
+   },
+   "moderate_noO5_on_OVL45": {
+    "total_kum2": [
+     330.21,
+     337.97
+    ],
+    "gap_vs_keepout": [
+     0.21,
+     7.97
+    ],
+    "gap_vs_usable_reserve": [
+     33.21,
+     40.97
+    ],
+    "fit_claim": false,
+    "note": "low end = low baseline minus high saving (optimistic corner pairing); no fit claimed at any end"
+   },
+   "moderate_noO5_on_OVL50": {
+    "total_kum2": [
+     326.24,
+     334.0
+    ],
+    "gap_vs_keepout": [
+     -3.76,
+     4.0
+    ],
+    "gap_vs_usable_reserve": [
+     29.24,
+     37.0
+    ],
+    "fit_claim": false,
+    "note": "low end = low baseline minus high saving (optimistic corner pairing); no fit claimed at any end"
+   },
+   "moderate_on_R0_plus_AZCDS_adder": {
+    "total_kum2": [
+     357.89,
+     376.89
+    ],
+    "gap_vs_keepout": [
+     27.89,
+     46.89
+    ],
+    "gap_vs_usable_reserve": [
+     60.89,
+     79.89
+    ],
+    "fit_claim": false,
+    "note": "low end = low baseline minus high saving (optimistic corner pairing); no fit claimed at any end"
+   },
+   "moderate_on_R0_plus_pingpong_adder": {
+    "total_kum2": [
+     378.89,
+     411.89
+    ],
+    "gap_vs_keepout": [
+     48.89,
+     81.89
+    ],
+    "gap_vs_usable_reserve": [
+     81.89,
+     114.89
+    ],
+    "fit_claim": false,
+    "note": "low end = low baseline minus high saving (optimistic corner pairing); no fit claimed at any end"
+   }
+  },
+  "moderate_without_o5_kum2": [
+   23.2,
+   30.96
+  ],
+  "required_saving_from_R0": {
+   "to_keepout": [
+    66.89,
+    66.89
+   ],
+   "to_usable_reserve": [
+    99.89,
+    99.89
+   ]
+  },
+  "required_saving_from_R0_with_AZCDS": {
+   "to_keepout": [
+    75.89,
+    81.89
+   ],
+   "to_usable_reserve": [
+    108.89,
+    114.89
+   ]
+  },
+  "required_saving_from_R0_with_pingpong": {
+   "to_keepout": [
+    96.89,
+    116.89
+   ],
+   "to_usable_reserve": [
+    129.89,
+    149.89
+   ]
+  },
+  "resize_adder_P_sensitivity_kum2": {
+   "WLx1.39_share0.1": 2.86,
+   "WLx1.39_share0.2": 5.73,
+   "WLx1.39_share0.3": 8.59,
+   "WLx1.51_share0.1": 3.75,
+   "WLx1.51_share0.2": 7.49,
+   "WLx1.51_share0.3": 11.24,
+   "WLx1.92_share0.1": 6.76,
+   "WLx1.92_share0.2": 13.51,
+   "WLx1.92_share0.3": 20.27
+  },
+  "incompatible_pairings_forbidden": [
+   "aggressive_350 stack on a 1k baseline (O1 pool does not exist)",
+   "full O5 saving on an OVL-25/45/50 baseline (same routing pool)",
+   "O3 under-routing saving plus full O5 (already haircut; count once)",
+   "AZ_CDS adder and pingpong adder together (mutually exclusive)",
+   "O6/O7 booked as area savings (uncertainty retirement / constraint move)",
+   "any stack subtracted from unsigned 0.31-0.42 roll-up"
+  ]
+ },
+ "por_contract_v0p2": {
+  "advanced": "POR/brown-out only; LDO and RTC not advanced",
+  "label": "UNREGISTERED",
+  "evidence": "SYNTHETIC_ARITHMETIC_ONLY",
+  "synthetic_examples": {
+   "threshold_1p2V_1to1_divider_v": 2.4,
+   "divider_current_3p3V_2Mohm_a": 1.6499999999999999e-06,
+   "holdup_cap_10mA_5ms_0p3V_f": 0.0001666666666666667,
+   "error_budget_2p4V_synthetic_terms": {
+    "vth_v": 2.4,
+    "rss_rel": 0.013304134695650071,
+    "rss_v": 0.03192992326956017,
+    "worst_case_v": 0.06,
+    "label": "UNREGISTERED",
+    "evidence": "SYNTHETIC_ARITHMETIC_ONLY"
+   },
+   "window_check_synthetic": {
+    "hysteresis_v": 0.19999999999999973,
+    "hysteresis_positive": true,
+    "hysteresis_exceeds_ripple_plus_err": true,
+    "release_above_vmin_op_worst_case": true,
+    "assert_before_bias_invalid": null,
+    "verdict": "PASS_PARAMETRIC",
+    "label": "UNREGISTERED"
+   }
+  },
+  "unknowns_not_invented": [
+   "supply/PSU spec and vmin_op",
+   "bias-valid voltage",
+   "D-24 save time/energy",
+   "ripple assumption",
+   "RTC-rail supervision scope",
+   "Iq/area budgets (owner [P])"
+  ]
+ },
+ "dxmax_triple_gate": {
+  "label": "UNREGISTERED",
+  "evidence": "SYNTHETIC inputs; historical-class magnitudes from offline3 fixture report, not re-measured",
+  "historical_class_example": {
+   "gates": {
+    "sys": {
+     "value_uv": 441.11169757309057,
+     "limit_uv": 500.0,
+     "verdict": "PASS"
+    },
+    "rand": {
+     "value_uv": 1907.0418103537538,
+     "limit_uv": 500.0,
+     "verdict": "FAIL"
+    },
+    "dyn": {
+     "value_uv": 15.0,
+     "limit_uv": 50.0,
+     "verdict": "PASS"
+    }
+   },
+   "overall": "FAIL",
+   "composed_dxmax_uv": 2363.153507926844,
+   "k_uv_per_mv": 666.3318694457561,
+   "extra": {
+    "corner": "synthetic-cold-like",
+    "cal_state": "none",
+    "drift_uv": 0.0,
+    "sigma_n": 60,
+    "sigma_basis": "sample",
+    "sigma_policy": "sample",
+    "k_sigma": 3.0,
+    "dyn_source": "synthetic"
+   }
+  }
+ },
+ "fails_retained": [
+  "REG C05 MC FAIL (offset-dominated)",
+  "fnoicor=1 SNDR FAIL",
+  "20 mV FAIL",
+  "AFE R0 396.89 vs 330 keepout, fit unproven",
+  "chV overshoot reported",
+  "DRT not converged (259 @iter4)"
+ ],
+ "gates_untouched": [
+  "adoption HOLD",
+  "RTL freeze unsigned",
+  "KLayout install",
+  "RD-012 HOLD",
+  "3-hourly job paused",
+  "no live budget spent"
+ ]
+}
