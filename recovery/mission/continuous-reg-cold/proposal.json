@@ -1,0 +1,345 @@
+{
+ "proposal": "REG cold-compensation / W>120 / servo campaign",
+ "status": "PROPOSAL_ONLY_OFFLINE_NO_NGSPICE_NO_ADOPTION",
+ "date": "2026-12-21",
+ "clarification_plus40": {
+  "owner_text": "+40",
+  "interpretation": "likely typo",
+  "verified_row": "ss+V3.0+T-40C",
+  "verified_sc_uv": 637.2,
+  "limit_uv": 500,
+  "hot_rows_pass_uv": {
+   "ss_V3.0_T125": 110.1,
+   "ff_V3.6_T125": 140.9
+  }
+ },
+ "prior_budget": {
+  "cap": 248,
+  "spent": 116,
+  "remaining": 132,
+  "disposition": "EXPIRES_DO_NOT_SPEND_NOT_PART_OF_THIS_CAP",
+  "mc_unspent": 120
+ },
+ "mechanism": {
+  "nb_tempco_mv_per_k": -1.29,
+  "nb_v": {
+   "tt": {
+    "-40": 1.671,
+    "27": 1.583,
+    "125": 1.456
+   },
+   "ss": {
+    "-40": 1.897,
+    "27": 1.811,
+    "125": 1.689
+   },
+   "ff": {
+    "-40": 1.445,
+    "27": 1.354,
+    "125": 1.223
+   }
+  },
+  "failing_row": {
+   "condition": "ss+V3.0+T-40",
+   "sc_uv": 637.2,
+   "nb_v": 1.897,
+   "na_v": 0.652,
+   "nd1_v": 0.635,
+   "na_minus_nd1_mv": 17.9,
+   "worst_sat_mv": -309.9
+  },
+  "reference_row": {
+   "condition": "ss+V3.0+27C",
+   "sc_uv": 412.4,
+   "nb_v": 1.811,
+   "na_minus_nd1_mv": 34.2
+  },
+  "sensitivity_uv_per_mv_nb_est": 2.6,
+  "nb_reduction_needed_mv_est": {
+   "to_450uv": 72,
+   "to_500uv": 53
+  },
+  "attribution_caveat": "no identical F5/candB ss+V3.0+T-40 control row yet; filled in Phase 2"
+ },
+ "baseline_W120": {
+  "area_um2": 5347,
+  "area_cap_um2": 5400,
+  "power_tt_mw": 0.5148,
+  "power_cap_mw": 0.5323,
+  "pm_min_deg": 28.57,
+  "sndr_f0_db": {
+   "tt": 87.89,
+   "ss": 87.44,
+   "ff": 88.32
+  },
+  "bias_noise_uv_approx": [
+   67,
+   66
+  ]
+ },
+ "arms": [
+  {
+   "id": "W135",
+   "change": "Xmbncs 9u x15 (finger change)",
+   "d_nb_ss_mv_est": -7,
+   "sc_cold_uv_est": 619,
+   "area_um2": 5407,
+   "power_tt_mw_est": 0.5148,
+   "selectable_under_unchanged_caps": false,
+   "role": "diagnostic"
+  },
+  {
+   "id": "W150",
+   "change": "Xmbncs 10u x15",
+   "d_nb_ss_mv_est": -13,
+   "sc_cold_uv_est": 603,
+   "area_um2": 5467,
+   "power_tt_mw_est": 0.5148,
+   "selectable_under_unchanged_caps": false,
+   "role": "diagnostic"
+  },
+  {
+   "id": "W180",
+   "change": "Xmbncs 10u x18",
+   "d_nb_ss_mv_est": -22,
+   "sc_cold_uv_est": 580,
+   "area_um2": 5587,
+   "power_tt_mw_est": 0.5148,
+   "selectable_under_unchanged_caps": false,
+   "role": "bounding diagnostic"
+  },
+  {
+   "id": "T1",
+   "change": "Xmbnref m2->m1 (11/7.9) + Xmbncs W180",
+   "d_nb_cold_mv_est": [
+    -25,
+    -15
+   ],
+   "slope_mv_per_k_est": -1.0,
+   "sc_cold_uv_est": [
+    575,
+    600
+   ],
+   "area_um2": 5500,
+   "power_tt_mw_est": 0.5148,
+   "selectable_under_unchanged_caps": false,
+   "role": "diagnostic diode-tempco"
+  },
+  {
+   "id": "C05",
+   "change": "Xsrcn PFET 10/2 -> 5/2, nb-stack current x~0.5",
+   "d_nb_mv_est": [
+    -95,
+    -70
+   ],
+   "sc_cold_uv_est": [
+    390,
+    460
+   ],
+   "area_um2": 5337,
+   "power_tt_mw_est": 0.499,
+   "selectable_under_unchanged_caps": true,
+   "role": "leading",
+   "risk": "ff+T125 nb ~1.13-1.15V cascode saturation; nb noise up x1.2-1.4 est"
+  },
+  {
+   "id": "CLAMP",
+   "change": "soft-clamp shunt Mcl1 nb/nb/ncl/vss 10/2 m2 + Mcl2 ncl/ncl/vss/vss 11/4 m1; area offset Xmbpcs m12->m11",
+   "d_nb_cold_ss_mv_est": [
+    -90,
+    -40
+   ],
+   "sc_cold_uv_est": [
+    400,
+    530
+   ],
+   "area_um2": 5391,
+   "power_tt_mw_est": 0.5148,
+   "selectable_under_unchanged_caps": true,
+   "role": "second",
+   "risk": "shunt selectivity, nb noise injection, pb_cascp -5..-15mV est"
+  },
+  {
+   "id": "SERVO",
+   "change": "shared replica branch + 5T error amp holding replica na-nd1 ~160mV, common nb",
+   "sc_cold_uv_est": [
+    10,
+    150
+   ],
+   "area_um2_est": [
+    5950,
+    6250
+   ],
+   "power_tt_mw_est": [
+    0.564,
+    0.647
+   ],
+   "selectable_under_unchanged_caps": false,
+   "role": "conditional on owner area+power cap amendment in approval text",
+   "risk": "loop PM vs Cnb2pF+6 OTA load, amp offset/noise to nb, startup latch"
+  }
+ ],
+ "startup_root_cause": {
+  "measured_W120_1us_chV_nb_overshoot_mv": {
+   "tt": 429,
+   "ss": 456,
+   "ff": 380
+  },
+  "other_five_mv": [
+   16,
+   36
+  ],
+  "limit_mv": 50,
+  "vref_overshoot_tt_v": 2.56,
+  "vref_final_v": 1.216,
+  "cause": "bandgap-fed chV channel: bandgap startup transient on fast ramp feeds chV bias; five supply-fed replica channels clean; 100us/10ms ramps <0.4mV; no latch, finals in window",
+  "fix_in_this_campaign": false,
+  "controls_missing": "F5/candB 1us startup never run; Phase 2 fills 6 decks"
+ },
+ "nb_spread": {
+  "measured_W120_mv": {
+   "tt": 0.47,
+   "ss": 0.98,
+   "ff": 2.04,
+   "ss_V3.0": 3.86,
+   "ff_V3.6": 8.13,
+   "temp_rows": [
+    37.8,
+    75.4
+   ]
+  },
+  "limit_mv": 5,
+  "cause": "chV bandgap-fed current tempco vs supply-fed replica; controls F5/candB nominal 35-48mV fail worse",
+  "all_six_worst_sat_min_mv": 80
+ },
+ "gate_G0_owner_decision": {
+  "options": [
+   "(i) scope wording: five-channel spread/overshoot gated, chV reported + all-six sat/final/no-latch gated, bandgap-startup fix separate workstream",
+   "(ii) acceptance as written: predicted G2 FAIL on chV rows regardless of cold fix; do not approve beyond Phase1+2 (49 decks, 59 with servo)"
+  ]
+ },
+ "f5_comparison": {
+  "F5": {
+   "power_tt_mw": 0.512,
+   "gate_area_um2": 4474,
+   "resistor_layout_excluded_est_um2": [
+    4000,
+    50000
+   ],
+   "sc_ss_V3.0_uv": 7.1,
+   "sc_ss_T-40_uv": 11.0,
+   "sc_ss_V3.0_T-40_uv": null,
+   "failure_class": "R-20% ff+V3.6 FAIL, dnb/dvdd~0.989",
+   "complexity": "low"
+  },
+  "candB": {
+   "power_tt_mw": 0.515,
+   "gate_area_um2": 6240,
+   "resistors_excluded": true,
+   "sc_ss_V3.0_uv": 223.4,
+   "sc_ss_T-40_uv": 142.1,
+   "sc_ss_V3.0_T-40_uv": null,
+   "failure_class": "R+20% 795.1uV, R-20% ~2856uV FAIL",
+   "complexity": "low"
+  },
+  "recommendation": {
+   "campaign": "GO bounded, gates before reverify/MC",
+   "adoption": "HOLD",
+   "servo": "HOLD unless caps amended",
+   "F5_production": "HOLD, remains preferred research/fallback"
+  }
+ },
+ "cap": {
+  "total_max": 257,
+  "without_servo": 247,
+  "wall_clock_h": 4,
+  "counting": "every ngspice process=1 incl failures/controls/MC draws/preflight charged to contingency",
+  "phases": {
+   "phase0_offline": 0,
+   "phase1_screen_6arms_x6": 36,
+   "phase1S_servo_conditional": 10,
+   "phase2_controls_anchor": 13,
+   "phase3_reverify_selected": 66,
+   "phase4_mc_60tt_60cold": 120,
+   "phase5_contingency_inside": 12
+  },
+  "phase2_detail": {
+   "F5_sc_ssV3T-40_and_ffV36T125": 2,
+   "candB_sc_ssV3T-40_and_ffV36T125": 2,
+   "F5_startup_1us_tt_ss_ff": 3,
+   "candB_startup_1us_tt_ss_ff": 3,
+   "F5_afe3_ssT-40": 1,
+   "candB_afe3_ssT-40": 1,
+   "REG_W120_anchor_ssV3T-40_repeat_637.2pm20uv": 1
+  },
+  "phase3_detail": {
+   "sc_fresh": 15,
+   "int2": 5,
+   "ac_fresh": 8,
+   "noise_f0f1": 6,
+   "psrr_fresh": 2,
+   "biasnoise_fresh": 2,
+   "startup_afe3_9": 9,
+   "tolerance": 6,
+   "afe3_all_six_incl_ssV3T-40": 10,
+   "comparator": 3
+  }
+ },
+ "acceptance_unchanged": {
+  "sc_every_row_uv_max": 500,
+  "sc_binding_uv_max": 450,
+  "binding_rows": [
+   "ss+V3.0",
+   "ff+V3.6",
+   "ss+V3.0+T-40",
+   "ss+V3.0+T125",
+   "ff+V3.6+T125",
+   "ff+V3.6+T-40"
+  ],
+  "sc_other_target_uv": 250,
+  "int2_uv_max": 500,
+  "pm_deg_min": 28,
+  "sndr_f0_db_min": 85,
+  "sndr_f1_20mv": "FAIL retained dual-report",
+  "power_tt_mw_max": 0.5323,
+  "area_um2_max": 5400,
+  "all_six_sat_mv_min_exclusive": 0,
+  "nb_spread_mv_max": 5,
+  "tol_mirror_pm10_sc_uv_max": 500,
+  "dnb_dvdd_max": 0.01,
+  "bias_noise_tt_uv_max": [
+   209.3,
+   116.7
+  ],
+  "startup_overshoot_mv_max": 50,
+  "mc_tt_offset_sigma_mv_max": 0.7,
+  "mc_cold_sc_max60_uv_max": 500,
+  "mc_cold_mean_plus_3sigma_uv_max": 500,
+  "mc_row_change_disclosed": "MC binding row ss+V3.0 -> ss+V3.0+T-40, thresholds unchanged"
+ },
+ "gates": {
+  "G0": "owner chV scope + servo cap amendment decision before spend beyond Phase1+2",
+  "G1": "selectable: area<=5400, power<=0.5323, SC<=450 on cold/ssV3/hot-binding, tt SC<=500, PMtt>=28, sat tt>0; max cold margin, tie area then power; none => stop, no combo",
+  "G2": "any reverify acceptance failure => stop before MC",
+  "G3": "MC acceptance; failure is result not reason for more draws"
+ },
+ "stop_rules": [
+  "cap 257/247 or 4h",
+  "G0 undecided beyond Phase1+2",
+  "G1 no selectable arm",
+  "G2 acceptance failure",
+  "hash mismatch or anchor outside 637.2+/-20uV or control contradiction",
+  "contingency exhausted with invalid row",
+  "combo/new knob/topology/threshold change = new proposal",
+  "servo instability/latch kills servo arm"
+ ],
+ "all_six_disposition": "afe3 decks exercise all 6 OTAs+comparator+bandgap per invocation, per-instance extraction; Phase3 afe3 includes ss+V3.0+T-40 all-six row; startup 9 decks all-six finals/overshoot per instance; five supply-fed vs chV reported separately under G0",
+ "retained_fails": [
+  "fnoicor=1 ~78.8dB",
+  "20mV ~67.9dB",
+  "REG W120 ss+V3.0+T-40 637.2uV",
+  "chV startup overshoot 380-456mV as written",
+  "nb spread temp rows 37.8-75.4mV as written",
+  "F5/candB resistor tolerance classes"
+ ]
+}

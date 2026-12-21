@@ -1,6 +1,6 @@
 {
  "schema": "aeic-gf180-mission/current-state/1.0",
- "updated": "2026-12-21-reg-g2",
+ "updated": "2026-12-21-reg-cold-proposal",
  "mission": "AEIC-GF180 Persistent Engineering Mission; smart meter = validation platform",
  "master_plan": "v1.1, 18 sprints, SMIC180 two-stage op-amp MVP (unchanged)",
  "commits": {
@@ -23,7 +23,9 @@
   "continuous_reg_blocked_smart": "9f82ffa",
   "continuous_reg_blocked_aeic": "4fd85c6",
   "d27_correction_smart": "a331b6b",
-  "d27_correction_aeic": "186571f"
+  "d27_correction_aeic": "186571f",
+  "reg_g2_smart": "0784f2a",
+  "reg_g2_aeic": "7c64ace"
  },
  "smart_meter": {
   "pdk": "GF180MCU gf180mcuD open_pdks 354ca965b3ea7bc881dc849e27f00d1e1d7a2376",
@@ -81,7 +83,9 @@
   "regulated_bias_p1": "CONSUMED 83/84 owner approved 2026-12-21 23:01 IST; 1 unspent retired",
   "reg_recentring_proposal": "EXECUTED 116/248 owner disposition 23:25; G2 FAIL, MC120 not spent, remaining expires pending disposition",
   "az_cds_proposal": "max60 pending A4/A5",
-  "blind_holdout": "18 pending"
+  "blind_holdout": "18 pending",
+  "reg_cold_proposal": "max257 (247 w/o servo) PREPARED not approved; prior remaining132 expires unspent",
+  "reg_mc_proposal": "max203 contingent G2 pass PREPARED not approved; approve one MC route only"
  },
  "paused": "3-hourly smart-meter job paused 2026-12-21; do not resume without owner instruction",
  "verdicts": {
@@ -92,6 +96,7 @@
   "continuous_next": "CONDITIONAL_PASS offline; CPA unknown; no fit",
   "continuous_reg_blocked": "BLOCKED G1 executor template+G1 sat scope; offline D27/bg/comp/layout CONDITIONAL_PASS",
   "continuous_d27_correction": "CONDITIONAL_PASS offline; Ron 30ohm->30.1k/241k arithmetic corrected flagged owner; REG BLOCKED G1",
-  "reg_g2": "FAIL deterministic cold row; adoption HOLD"
+  "reg_g2": "FAIL deterministic cold row; adoption HOLD",
+  "reg_cold_proposal": "CONDITIONAL_PASS offline prep OWNER_APPROVAL_REQUIRED GO campaign HOLD adoption"
  }
 }

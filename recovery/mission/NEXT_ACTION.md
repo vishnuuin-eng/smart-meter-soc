@@ -1,2 +1,2 @@
 # Next action
-REG W120 G1 clarified PASS, G2 FAIL ss+V3+T-40 637uV, MC not spent ledger116/248 disposition owner (conditional accept+MC approve / new campaign / stop REG). D-27 Ron corrected flagged freeze pending. AZ60/blind18 unapproved. Offline contracts/layout/IP/AEIC. Gates adoption/flicker/freeze/KLayout/RD012/3h.
+REG cold proposal max257/247 + MC max203 prepared, owner approval + G0 chV scope pending; remaining132 expires unspent. F5 preferred, REG/adoption HOLD. Offline IP/layout/AEIC continue. Gates AZ60/blind18/flicker/freeze/KLayout/RD012/3h.
