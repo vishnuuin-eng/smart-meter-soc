@@ -1,6 +1,6 @@
 {
  "schema": "aeic-gf180-mission/current-state/1.0",
- "updated": "2026-12-21-reg-cold-proposal",
+ "updated": "2026-12-21-reg-cold-exec-offline2",
  "mission": "AEIC-GF180 Persistent Engineering Mission; smart meter = validation platform",
  "master_plan": "v1.1, 18 sprints, SMIC180 two-stage op-amp MVP (unchanged)",
  "commits": {
@@ -25,7 +25,9 @@
   "d27_correction_smart": "a331b6b",
   "d27_correction_aeic": "186571f",
   "reg_g2_smart": "0784f2a",
-  "reg_g2_aeic": "7c64ace"
+  "reg_g2_aeic": "7c64ace",
+  "reg_cold_proposal_smart": "f2a62ec",
+  "reg_cold_proposal_aeic": "4f0782b"
  },
  "smart_meter": {
   "pdk": "GF180MCU gf180mcuD open_pdks 354ca965b3ea7bc881dc849e27f00d1e1d7a2376",
@@ -51,7 +53,8 @@
    "B_candB_manual": "87.80 dB f0, 6240 um2 OTA+bias, 0.5140 mW",
    "C_aeic": "88.00 dB f0, 4994 um2, 0.5134 mW, PM 32.4deg, ff SC settling 596uV>500uV FAIL; adoption OWNER_APPROVAL_REQUIRED",
    "F5_preferred_research": "88.11dB f0, SC 11/11/11uV, max stress 210uV ff+V3.6, 4474um2, 0.5123mW; shared-bias six OTA PASS matched pair; Rnb -20% stress FAIL; production HOLD",
-   "REG_regulated_bias": "CONDITIONAL_PASS 83/84 evals, SC 10.4/7.7/9.8uV, ff+V3.6 11.2uV, tolerance class deleted, ss+V3.0 503.6uV FAIL retained, recentring W90-120 recommended, adoption HOLD"
+   "REG_regulated_bias": "CONDITIONAL_PASS 83/84 evals, SC 10.4/7.7/9.8uV, ff+V3.6 11.2uV, tolerance class deleted, ss+V3.0 503.6uV FAIL retained, recentring W90-120 recommended, adoption HOLD",
+   "REG_C05": "deterministic PASS cold432.5uV power0.4944 area5337; MC FAIL offset sigma0.720 cold max1640; adoption HOLD"
   },
   "rtl_freeze": "candidate CP005-FREEZE-CANDIDATE-1 verified 33/33 hashes, form UNSIGNED, A0 not launched",
   "routing": "DRT not converged; preserved 259 viol @iter4; 231@iter5 UNVERIFIED, do not cite",
@@ -85,7 +88,8 @@
   "az_cds_proposal": "max60 pending A4/A5",
   "blind_holdout": "18 pending",
   "reg_cold_proposal": "max257 (247 w/o servo) PREPARED not approved; prior remaining132 expires unspent",
-  "reg_mc_proposal": "max203 contingent G2 pass PREPARED not approved; approve one MC route only"
+  "reg_mc_proposal": "max203 NOT approved; Phase4 MC120 inside247 executed FAIL",
+  "reg_cold_campaign": "EXECUTED 235/247 owner approved 23:39 no servo G0(i); 12 expire"
  },
  "paused": "3-hourly smart-meter job paused 2026-12-21; do not resume without owner instruction",
  "verdicts": {
@@ -97,6 +101,8 @@
   "continuous_reg_blocked": "BLOCKED G1 executor template+G1 sat scope; offline D27/bg/comp/layout CONDITIONAL_PASS",
   "continuous_d27_correction": "CONDITIONAL_PASS offline; Ron 30ohm->30.1k/241k arithmetic corrected flagged owner; REG BLOCKED G1",
   "reg_g2": "FAIL deterministic cold row; adoption HOLD",
-  "reg_cold_proposal": "CONDITIONAL_PASS offline prep OWNER_APPROVAL_REQUIRED GO campaign HOLD adoption"
+  "reg_cold_proposal": "CONDITIONAL_PASS offline prep OWNER_APPROVAL_REQUIRED GO campaign HOLD adoption",
+  "reg_cold_exec": "CONDITIONAL deterministic PASS MC FAIL adoption blocked",
+  "offline2": "CONDITIONAL_PASS layout/AEIC/smart contracts no fit/registration"
  }
 }

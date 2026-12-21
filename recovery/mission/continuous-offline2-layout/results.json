@@ -1,0 +1,1024 @@
+{
+  "status": "offline analytic prep; NO FIT CLAIM; no layout drawn",
+  "context": "smart f2a62ec / AEIC 4f0782b (per task); cold247/257 + MC203 NOT approved; gates adoption/flicker/freeze/KLayout/RD-012/3h retained",
+  "fails_retained": [
+    "fnoicor=1 SNDR approx 78.8 dB FAIL",
+    "20 mV SNDR approx 67.9 dB FAIL",
+    "REG W60 ss+V3.0 SC 503.6 uV > 500 uV FAIL",
+    "DRT not converged to zero",
+    "AFE fit in 0.33 mm2 keepout unproven"
+  ],
+  "baseline_R0_definition": "8 BLOCKS rows + routing/guard line, overlap 0 (disjoint); excluded items listed, area [U] never zero",
+  "routing_includes": "inter-block routing channels, substrate guard ring(s), well separation, star nb/pb + shielded phi trunks, channel-slice separation",
+  "routing_excludes": "intra-cell interconnect/dummies already inside OTA multiplier or drawn cap footprint -- counting those again is exactly the overlap variant, capped in overlap_scenarios()",
+  "excluded_no_row": [
+    {
+      "item": "AZ/CDS flicker architecture",
+      "area_kum2": [
+        9.0,
+        15.0
+      ],
+      "label": "E",
+      "gate": "flicker policy + AZ60-class budget NOT approved"
+    },
+    {
+      "item": "ping-pong / branch-chop alternative",
+      "area_kum2": [
+        30.0,
+        50.0
+      ],
+      "label": "E",
+      "gate": "flicker policy; mutually exclusive w/ AZ/CDS"
+    },
+    {
+      "item": "ESD/pad/IO ring (GF180 product pins)",
+      "area_kum2": null,
+      "label": "U",
+      "gate": "MFG/pinout; TT pads do not transfer"
+    },
+    {
+      "item": "POR/LDO/PSU interface",
+      "area_kum2": null,
+      "label": "U",
+      "gate": "MFG; may sit outside AFE keepout -- undecided"
+    },
+    {
+      "item": "test/trim access, OTP/key provisioning",
+      "area_kum2": null,
+      "label": "U",
+      "gate": "security/manufacturing contracts"
+    },
+    {
+      "item": "phi clock generation + distribution drivers",
+      "area_kum2": null,
+      "label": "U",
+      "gate": "D-27/clock design; distribution trunks in routing line"
+    },
+    {
+      "item": "input mux/protection, Vref buffers",
+      "area_kum2": null,
+      "label": "U",
+      "gate": "AFE integration design"
+    },
+    {
+      "item": "digital, SRAM, relay/LCD drivers",
+      "area_kum2": null,
+      "label": "U",
+      "gate": "outside south keepout by floorplan intent [P]"
+    }
+  ],
+  "ledgers_R0": {
+    "low": {
+      "scenario": "low",
+      "baseline": "R0 disjoint",
+      "routing_overlap_fraction": 0.0,
+      "extra_kum2": 0.0,
+      "rows": [
+        {
+          "name": "bandgap+reference",
+          "group": "shared",
+          "label": "U",
+          "count": 1,
+          "area_kum2": 75.0,
+          "includes": "assumed: PNP array, servo OTA, resistor network, guard",
+          "excludes": "trim DAC/OTP interface, Vref distribution buffers, decap (decap row), startup/POR (no row) -- all [U] whether inside 75",
+          "source": "C5/P4 single point estimate, no layout, NO RANGE STATED"
+        },
+        {
+          "name": "bias_gen+replica/regulated incr.",
+          "group": "shared",
+          "label": "E",
+          "count": 1,
+          "area_kum2": 2.0,
+          "includes": "assumed: shared bias_gen devices + replica/regulated increment",
+          "excludes": "Rnb/Rpb resistor pair UNLESS variant says included; per-OTA local decap (decap row); nb/pb star routing (routing line)",
+          "source": "C5; contents ambiguous in source (see baseline_variants)"
+        },
+        {
+          "name": "decap supply+bias local",
+          "group": "shared",
+          "label": "E",
+          "count": 1,
+          "area_kum2": 18.0,
+          "includes": "supply decap + per-OTA nb/pb local decap capacitance area",
+          "excludes": "decap under routing channels (would be overlap, O3/O5); MIM vs MOS type [U]",
+          "source": "C5 (supply ~18 + bias local 1-5 pF/OTA)"
+        },
+        {
+          "name": "Int1 cap array",
+          "group": "ch",
+          "label": "M",
+          "count": 3,
+          "area_kum2": 72.072,
+          "includes": "functional Cs/Cf units + common-centroid dummy ring (12-unit tied ring) inside drawn footprint",
+          "excludes": "inter-array guard/separation (routing line); dummy sharing saving O2 not taken",
+          "source": "154x156 um drawn array per channel, DRC/LVS/PEX nominal"
+        },
+        {
+          "name": "Int2 cap array",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 18.0,
+          "includes": "assumed: functional units + own dummy ring",
+          "excludes": "shared Int1+Int2 dummy ring saving O2(b) not taken",
+          "source": "C5 scaled unit; PCell regen required, not drawn"
+        },
+        {
+          "name": "OTA x2 (Int1+Int2)",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 56.49,
+          "includes": "gate area + multiplier allowance claimed to cover dummies, wells, spacing, local interconnect/guard inside OTA cell",
+          "excludes": "shared bias_gen (bias row); cap arrays; comparator; inter-block routing/guard (routing line, unless overlap variant explicitly double-counts part of multiplier)",
+          "source": "6x F5 gate 3766 um2 ea [M] x 2.5-4.0 layout multiplier [E]"
+        },
+        {
+          "name": "comparator",
+          "group": "ch",
+          "label": "U",
+          "count": 3,
+          "area_kum2": 10.0,
+          "includes": "assumed: comparator core per channel",
+          "excludes": "preamp/latch split, offset trim, kickback isolation [U]",
+          "source": "C5; gate area unknown, not laid out"
+        },
+        {
+          "name": "switches+level shifters D-27",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 10.0,
+          "includes": "assumed: sampling/DAC switches + level shifters per channel",
+          "excludes": "phi1/phi2 clock generation + distribution (no row, [U]); AZ/CDS or chop switches (excluded adder, flicker-gated)",
+          "source": "C5; undesigned (D-27)"
+        }
+      ],
+      "subtotal_kum2": 261.56,
+      "routing_guard_gross_kum2": 52.31,
+      "routing_overlap_kum2": 0.0,
+      "routing_guard_net_kum2": 52.31,
+      "total_kum2": 313.87,
+      "total_mm2": 0.3139,
+      "keepout_kum2": 330.0,
+      "usable_strip_kum2": 297.0,
+      "reserve_target_kum2": 297.0,
+      "gap_vs_keepout_kum2": -16.13,
+      "gap_vs_usable_kum2": 16.87,
+      "gap_vs_reserve_kum2": 16.87,
+      "stated_rollup_mm2": 0.31,
+      "delta_vs_stated_kum2": 3.87,
+      "excluded_no_row_items": 8,
+      "fit_claimed": false
+    },
+    "nominal": {
+      "scenario": "nominal",
+      "baseline": "R0 disjoint",
+      "routing_overlap_fraction": 0.0,
+      "extra_kum2": 0.0,
+      "rows": [
+        {
+          "name": "bandgap+reference",
+          "group": "shared",
+          "label": "U",
+          "count": 1,
+          "area_kum2": 75.0,
+          "includes": "assumed: PNP array, servo OTA, resistor network, guard",
+          "excludes": "trim DAC/OTP interface, Vref distribution buffers, decap (decap row), startup/POR (no row) -- all [U] whether inside 75",
+          "source": "C5/P4 single point estimate, no layout, NO RANGE STATED"
+        },
+        {
+          "name": "bias_gen+replica/regulated incr.",
+          "group": "shared",
+          "label": "E",
+          "count": 1,
+          "area_kum2": 11.0,
+          "includes": "assumed: shared bias_gen devices + replica/regulated increment",
+          "excludes": "Rnb/Rpb resistor pair UNLESS variant says included; per-OTA local decap (decap row); nb/pb star routing (routing line)",
+          "source": "C5; contents ambiguous in source (see baseline_variants)"
+        },
+        {
+          "name": "decap supply+bias local",
+          "group": "shared",
+          "label": "E",
+          "count": 1,
+          "area_kum2": 24.0,
+          "includes": "supply decap + per-OTA nb/pb local decap capacitance area",
+          "excludes": "decap under routing channels (would be overlap, O3/O5); MIM vs MOS type [U]",
+          "source": "C5 (supply ~18 + bias local 1-5 pF/OTA)"
+        },
+        {
+          "name": "Int1 cap array",
+          "group": "ch",
+          "label": "M",
+          "count": 3,
+          "area_kum2": 72.072,
+          "includes": "functional Cs/Cf units + common-centroid dummy ring (12-unit tied ring) inside drawn footprint",
+          "excludes": "inter-array guard/separation (routing line); dummy sharing saving O2 not taken",
+          "source": "154x156 um drawn array per channel, DRC/LVS/PEX nominal"
+        },
+        {
+          "name": "Int2 cap array",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 27.0,
+          "includes": "assumed: functional units + own dummy ring",
+          "excludes": "shared Int1+Int2 dummy ring saving O2(b) not taken",
+          "source": "C5 scaled unit; PCell regen required, not drawn"
+        },
+        {
+          "name": "OTA x2 (Int1+Int2)",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 73.437,
+          "includes": "gate area + multiplier allowance claimed to cover dummies, wells, spacing, local interconnect/guard inside OTA cell",
+          "excludes": "shared bias_gen (bias row); cap arrays; comparator; inter-block routing/guard (routing line, unless overlap variant explicitly double-counts part of multiplier)",
+          "source": "6x F5 gate 3766 um2 ea [M] x 2.5-4.0 layout multiplier [E]"
+        },
+        {
+          "name": "comparator",
+          "group": "ch",
+          "label": "U",
+          "count": 3,
+          "area_kum2": 15.0,
+          "includes": "assumed: comparator core per channel",
+          "excludes": "preamp/latch split, offset trim, kickback isolation [U]",
+          "source": "C5; gate area unknown, not laid out"
+        },
+        {
+          "name": "switches+level shifters D-27",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 20.0,
+          "includes": "assumed: sampling/DAC switches + level shifters per channel",
+          "excludes": "phi1/phi2 clock generation + distribution (no row, [U]); AZ/CDS or chop switches (excluded adder, flicker-gated)",
+          "source": "C5; undesigned (D-27)"
+        }
+      ],
+      "subtotal_kum2": 317.51,
+      "routing_guard_gross_kum2": 79.38,
+      "routing_overlap_kum2": 0.0,
+      "routing_guard_net_kum2": 79.38,
+      "total_kum2": 396.89,
+      "total_mm2": 0.3969,
+      "keepout_kum2": 330.0,
+      "usable_strip_kum2": 297.0,
+      "reserve_target_kum2": 297.0,
+      "gap_vs_keepout_kum2": 66.89,
+      "gap_vs_usable_kum2": 99.89,
+      "gap_vs_reserve_kum2": 99.89,
+      "stated_rollup_mm2": 0.36,
+      "delta_vs_stated_kum2": 36.89,
+      "excluded_no_row_items": 8,
+      "fit_claimed": false
+    },
+    "high": {
+      "scenario": "high",
+      "baseline": "R0 disjoint",
+      "routing_overlap_fraction": 0.0,
+      "extra_kum2": 0.0,
+      "rows": [
+        {
+          "name": "bandgap+reference",
+          "group": "shared",
+          "label": "U",
+          "count": 1,
+          "area_kum2": 75.0,
+          "includes": "assumed: PNP array, servo OTA, resistor network, guard",
+          "excludes": "trim DAC/OTP interface, Vref distribution buffers, decap (decap row), startup/POR (no row) -- all [U] whether inside 75",
+          "source": "C5/P4 single point estimate, no layout, NO RANGE STATED"
+        },
+        {
+          "name": "bias_gen+replica/regulated incr.",
+          "group": "shared",
+          "label": "E",
+          "count": 1,
+          "area_kum2": 20.0,
+          "includes": "assumed: shared bias_gen devices + replica/regulated increment",
+          "excludes": "Rnb/Rpb resistor pair UNLESS variant says included; per-OTA local decap (decap row); nb/pb star routing (routing line)",
+          "source": "C5; contents ambiguous in source (see baseline_variants)"
+        },
+        {
+          "name": "decap supply+bias local",
+          "group": "shared",
+          "label": "E",
+          "count": 1,
+          "area_kum2": 30.0,
+          "includes": "supply decap + per-OTA nb/pb local decap capacitance area",
+          "excludes": "decap under routing channels (would be overlap, O3/O5); MIM vs MOS type [U]",
+          "source": "C5 (supply ~18 + bias local 1-5 pF/OTA)"
+        },
+        {
+          "name": "Int1 cap array",
+          "group": "ch",
+          "label": "M",
+          "count": 3,
+          "area_kum2": 72.072,
+          "includes": "functional Cs/Cf units + common-centroid dummy ring (12-unit tied ring) inside drawn footprint",
+          "excludes": "inter-array guard/separation (routing line); dummy sharing saving O2 not taken",
+          "source": "154x156 um drawn array per channel, DRC/LVS/PEX nominal"
+        },
+        {
+          "name": "Int2 cap array",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 36.0,
+          "includes": "assumed: functional units + own dummy ring",
+          "excludes": "shared Int1+Int2 dummy ring saving O2(b) not taken",
+          "source": "C5 scaled unit; PCell regen required, not drawn"
+        },
+        {
+          "name": "OTA x2 (Int1+Int2)",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 90.384,
+          "includes": "gate area + multiplier allowance claimed to cover dummies, wells, spacing, local interconnect/guard inside OTA cell",
+          "excludes": "shared bias_gen (bias row); cap arrays; comparator; inter-block routing/guard (routing line, unless overlap variant explicitly double-counts part of multiplier)",
+          "source": "6x F5 gate 3766 um2 ea [M] x 2.5-4.0 layout multiplier [E]"
+        },
+        {
+          "name": "comparator",
+          "group": "ch",
+          "label": "U",
+          "count": 3,
+          "area_kum2": 20.0,
+          "includes": "assumed: comparator core per channel",
+          "excludes": "preamp/latch split, offset trim, kickback isolation [U]",
+          "source": "C5; gate area unknown, not laid out"
+        },
+        {
+          "name": "switches+level shifters D-27",
+          "group": "ch",
+          "label": "E",
+          "count": 3,
+          "area_kum2": 30.0,
+          "includes": "assumed: sampling/DAC switches + level shifters per channel",
+          "excludes": "phi1/phi2 clock generation + distribution (no row, [U]); AZ/CDS or chop switches (excluded adder, flicker-gated)",
+          "source": "C5; undesigned (D-27)"
+        }
+      ],
+      "subtotal_kum2": 373.46,
+      "routing_guard_gross_kum2": 112.04,
+      "routing_overlap_kum2": 0.0,
+      "routing_guard_net_kum2": 112.04,
+      "total_kum2": 485.49,
+      "total_mm2": 0.4855,
+      "keepout_kum2": 330.0,
+      "usable_strip_kum2": 297.0,
+      "reserve_target_kum2": 297.0,
+      "gap_vs_keepout_kum2": 155.49,
+      "gap_vs_usable_kum2": 188.49,
+      "gap_vs_reserve_kum2": 188.49,
+      "stated_rollup_mm2": 0.42,
+      "delta_vs_stated_kum2": 65.49,
+      "excluded_no_row_items": 8,
+      "fit_claimed": false
+    }
+  },
+  "overlap_scenarios_nominal": {
+    "OVL-0 disjoint (R0)": {
+      "overlap_fraction_of_routing": 0.0,
+      "overlap_kum2": 0.0,
+      "total_kum2": 396.89,
+      "total_mm2": 0.3969,
+      "gap_vs_keepout_kum2": 66.89,
+      "overlap_as_fraction_of_ota_allowance": 0.0,
+      "within_ota_allowance_ceiling": true
+    },
+    "OVL-25": {
+      "overlap_fraction_of_routing": 0.25,
+      "overlap_kum2": 19.84,
+      "total_kum2": 377.04,
+      "total_mm2": 0.377,
+      "gap_vs_keepout_kum2": 47.04,
+      "overlap_as_fraction_of_ota_allowance": 0.39,
+      "within_ota_allowance_ceiling": true
+    },
+    "OVL-45 stated-mid-like": {
+      "overlap_fraction_of_routing": 0.45,
+      "overlap_kum2": 35.72,
+      "total_kum2": 361.17,
+      "total_mm2": 0.3612,
+      "gap_vs_keepout_kum2": 31.17,
+      "overlap_as_fraction_of_ota_allowance": 0.703,
+      "within_ota_allowance_ceiling": true
+    },
+    "OVL-50": {
+      "overlap_fraction_of_routing": 0.5,
+      "overlap_kum2": 39.69,
+      "total_kum2": 357.2,
+      "total_mm2": 0.3572,
+      "gap_vs_keepout_kum2": 27.2,
+      "overlap_as_fraction_of_ota_allowance": 0.781,
+      "within_ota_allowance_ceiling": true
+    },
+    "OVL-100 arithmetic bound": {
+      "overlap_fraction_of_routing": 1.0,
+      "overlap_kum2": 79.38,
+      "total_kum2": 317.51,
+      "total_mm2": 0.3175,
+      "gap_vs_keepout_kum2": -12.49,
+      "overlap_as_fraction_of_ota_allowance": 1.561,
+      "within_ota_allowance_ceiling": false
+    },
+    "_caps": {
+      "ota_multiplier_allowance_kum2": 50.84,
+      "routing_gross_kum2": 79.38,
+      "max_overlap_fraction_within_ota_ceiling": 0.64,
+      "note": "ceiling, not estimate: OTA dummies/wells/spacing/local interconnect also consume the allowance, so defensible overlap is strictly below the ceiling by an [U] amount"
+    }
+  },
+  "stated_mid_reconciliations": {
+    "r0_nominal_total_kum2": 396.89,
+    "stated_mid_kum2": 360.0,
+    "delta_kum2": 36.89,
+    "A_routing_overlap_only": {
+      "required_overlap_fraction": 0.465,
+      "required_overlap_kum2": 36.89,
+      "as_fraction_of_ota_allowance": 0.726
+    },
+    "B_routing_fraction_only": {
+      "required_routing_fraction_of_subtotal": 0.134,
+      "vs_assumed": 0.25
+    },
+    "C_subtotal_only_correlated_low": {
+      "required_subtotal_kum2": 288.0,
+      "reduction_from_midpoints_kum2": 29.51,
+      "note": "every [U]/undesigned row lands below midpoint simultaneously; bandgap alone at -29 kum2 would do it"
+    }
+  },
+  "baseline_variants_nominal": {
+    "R0 as defined (bias contents as-is, overlap 0)": {
+      "delta_vs_r0_kum2": [
+        0.0,
+        0.0
+      ],
+      "total_kum2": [
+        396.89,
+        396.89
+      ],
+      "gap_vs_keepout_kum2": [
+        66.89,
+        66.89
+      ]
+    },
+    "F5 + ppolyf_u_1k pair, pair INCLUDED in bias row": {
+      "delta_vs_r0_kum2": [
+        0.0,
+        0.0
+      ],
+      "total_kum2": [
+        396.89,
+        396.89
+      ],
+      "gap_vs_keepout_kum2": [
+        66.89,
+        66.89
+      ]
+    },
+    "F5 + ppolyf_u_1k pair, pair EXCLUDED from bias row": {
+      "delta_vs_r0_kum2": [
+        4.0,
+        8.0
+      ],
+      "total_kum2": [
+        400.89,
+        404.89
+      ],
+      "gap_vs_keepout_kum2": [
+        70.89,
+        74.89
+      ]
+    },
+    "F5 + ppolyf_u 350ohm pair, pair INCLUDED in bias row": {
+      "delta_vs_r0_kum2": [
+        0.0,
+        0.0
+      ],
+      "total_kum2": [
+        396.89,
+        396.89
+      ],
+      "gap_vs_keepout_kum2": [
+        66.89,
+        66.89
+      ]
+    },
+    "F5 + ppolyf_u 350ohm pair, pair EXCLUDED from bias row": {
+      "delta_vs_r0_kum2": [
+        25.0,
+        50.0
+      ],
+      "total_kum2": [
+        421.89,
+        446.89
+      ],
+      "gap_vs_keepout_kum2": [
+        91.89,
+        116.89
+      ]
+    },
+    "REG (pair deleted), replica incr. INCLUDED in bias row": {
+      "delta_vs_r0_kum2": [
+        0.0,
+        0.0
+      ],
+      "total_kum2": [
+        396.89,
+        396.89
+      ],
+      "gap_vs_keepout_kum2": [
+        66.89,
+        66.89
+      ]
+    },
+    "REG (pair deleted), replica incr. EXCLUDED from bias row": {
+      "delta_vs_r0_kum2": [
+        1.6,
+        2.5
+      ],
+      "total_kum2": [
+        398.49,
+        399.39
+      ],
+      "gap_vs_keepout_kum2": [
+        68.49,
+        69.39
+      ]
+    }
+  },
+  "bandgap_sensitivity_nominal": {
+    "-50%": {
+      "bandgap_kum2": 37.5,
+      "total_kum2": 350.01,
+      "gap_vs_keepout_kum2": 20.01
+    },
+    "-25%": {
+      "bandgap_kum2": 56.25,
+      "total_kum2": 373.45,
+      "gap_vs_keepout_kum2": 43.45
+    },
+    "+0%": {
+      "bandgap_kum2": 75.0,
+      "total_kum2": 396.89,
+      "gap_vs_keepout_kum2": 66.89
+    },
+    "+25%": {
+      "bandgap_kum2": 93.75,
+      "total_kum2": 420.32,
+      "gap_vs_keepout_kum2": 90.32
+    },
+    "+50%": {
+      "bandgap_kum2": 112.5,
+      "total_kum2": 443.76,
+      "gap_vs_keepout_kum2": 113.76
+    }
+  },
+  "floorplan_variants_nominal": {
+    "west_shared_SVIN": {
+      "order": "S-V-I-N",
+      "scenario": "nominal",
+      "spans_um": {
+        "S": [
+          380.0,
+          991.1
+        ],
+        "V": [
+          991.1,
+          1395.9
+        ],
+        "I": [
+          1395.9,
+          1800.7
+        ],
+        "N": [
+          1800.7,
+          2205.5
+        ]
+      },
+      "shared_width_um": 611.1,
+      "channel_width_um": 404.8,
+      "shelf_width_blocks_only_um": 1825.5,
+      "strip_width_um": 1650.0,
+      "east_overflow_blocks_only_um": 175.5,
+      "routing_shelf_width_if_in_strip_um": 441.0,
+      "east_overflow_if_routing_in_strip_um": 616.5,
+      "bias_centre_x_um": 827.2,
+      "ota_centre_x_um": {
+        "V": 1263.1,
+        "I": 1667.9,
+        "N": 2072.7
+      },
+      "bias_star_length_um": {
+        "V": 435.9,
+        "I": 840.7,
+        "N": 1245.5
+      },
+      "bias_star_max_um": 1245.5,
+      "bias_star_mean_um": 840.7,
+      "bias_star_spread_um": 809.6,
+      "shared_channel_interfaces": 1,
+      "shelf_footprint_kum2": 328.6,
+      "packing_waste_kum2": 11.09,
+      "channel_adjacencies_retained": 2,
+      "channel_adjacencies_of_possible": 2,
+      "channels_contiguous": true,
+      "routing_guard_placed": false,
+      "fit_claimed": false
+    },
+    "centre_shared_VSIN": {
+      "order": "V-S-I-N",
+      "scenario": "nominal",
+      "spans_um": {
+        "V": [
+          380.0,
+          784.8
+        ],
+        "S": [
+          784.8,
+          1395.9
+        ],
+        "I": [
+          1395.9,
+          1800.7
+        ],
+        "N": [
+          1800.7,
+          2205.5
+        ]
+      },
+      "shared_width_um": 611.1,
+      "channel_width_um": 404.8,
+      "shelf_width_blocks_only_um": 1825.5,
+      "strip_width_um": 1650.0,
+      "east_overflow_blocks_only_um": 175.5,
+      "routing_shelf_width_if_in_strip_um": 441.0,
+      "east_overflow_if_routing_in_strip_um": 616.5,
+      "bias_centre_x_um": 1232.0,
+      "ota_centre_x_um": {
+        "V": 652.0,
+        "I": 1667.9,
+        "N": 2072.7
+      },
+      "bias_star_length_um": {
+        "V": 580.0,
+        "I": 435.9,
+        "N": 840.7
+      },
+      "bias_star_max_um": 840.7,
+      "bias_star_mean_um": 618.9,
+      "bias_star_spread_um": 404.8,
+      "shared_channel_interfaces": 2,
+      "shelf_footprint_kum2": 328.6,
+      "packing_waste_kum2": 11.09,
+      "channel_adjacencies_retained": 1,
+      "channel_adjacencies_of_possible": 2,
+      "channels_contiguous": false,
+      "routing_guard_placed": false,
+      "fit_claimed": false
+    },
+    "centre_shared_VISN": {
+      "order": "V-I-S-N",
+      "scenario": "nominal",
+      "spans_um": {
+        "V": [
+          380.0,
+          784.8
+        ],
+        "I": [
+          784.8,
+          1189.6
+        ],
+        "S": [
+          1189.6,
+          1800.7
+        ],
+        "N": [
+          1800.7,
+          2205.5
+        ]
+      },
+      "shared_width_um": 611.1,
+      "channel_width_um": 404.8,
+      "shelf_width_blocks_only_um": 1825.5,
+      "strip_width_um": 1650.0,
+      "east_overflow_blocks_only_um": 175.5,
+      "routing_shelf_width_if_in_strip_um": 441.0,
+      "east_overflow_if_routing_in_strip_um": 616.5,
+      "bias_centre_x_um": 1636.8,
+      "ota_centre_x_um": {
+        "V": 652.0,
+        "I": 1056.8,
+        "N": 2072.7
+      },
+      "bias_star_length_um": {
+        "V": 984.8,
+        "I": 580.0,
+        "N": 435.9
+      },
+      "bias_star_max_um": 984.8,
+      "bias_star_mean_um": 666.9,
+      "bias_star_spread_um": 548.9,
+      "shared_channel_interfaces": 2,
+      "shelf_footprint_kum2": 328.6,
+      "packing_waste_kum2": 11.09,
+      "channel_adjacencies_retained": 1,
+      "channel_adjacencies_of_possible": 2,
+      "channels_contiguous": false,
+      "routing_guard_placed": false,
+      "fit_claimed": false
+    },
+    "east_shared_VINS": {
+      "order": "V-I-N-S",
+      "scenario": "nominal",
+      "spans_um": {
+        "V": [
+          380.0,
+          784.8
+        ],
+        "I": [
+          784.8,
+          1189.6
+        ],
+        "N": [
+          1189.6,
+          1594.4
+        ],
+        "S": [
+          1594.4,
+          2205.5
+        ]
+      },
+      "shared_width_um": 611.1,
+      "channel_width_um": 404.8,
+      "shelf_width_blocks_only_um": 1825.5,
+      "strip_width_um": 1650.0,
+      "east_overflow_blocks_only_um": 175.5,
+      "routing_shelf_width_if_in_strip_um": 441.0,
+      "east_overflow_if_routing_in_strip_um": 616.5,
+      "bias_centre_x_um": 2041.7,
+      "ota_centre_x_um": {
+        "V": 652.0,
+        "I": 1056.8,
+        "N": 1461.6
+      },
+      "bias_star_length_um": {
+        "V": 1389.7,
+        "I": 984.8,
+        "N": 580.0
+      },
+      "bias_star_max_um": 1389.7,
+      "bias_star_mean_um": 984.8,
+      "bias_star_spread_um": 809.7,
+      "shared_channel_interfaces": 1,
+      "shelf_footprint_kum2": 328.6,
+      "packing_waste_kum2": 11.09,
+      "channel_adjacencies_retained": 2,
+      "channel_adjacencies_of_possible": 2,
+      "channels_contiguous": true,
+      "routing_guard_placed": false,
+      "fit_claimed": false
+    }
+  },
+  "floorplan_variants_low": {
+    "west_shared_SVIN": {
+      "order": "S-V-I-N",
+      "scenario": "low",
+      "spans_um": {
+        "S": [
+          380.0,
+          907.8
+        ],
+        "V": [
+          907.8,
+          1236.8
+        ],
+        "I": [
+          1236.8,
+          1565.7
+        ],
+        "N": [
+          1565.7,
+          1894.7
+        ]
+      },
+      "shared_width_um": 527.8,
+      "channel_width_um": 329.0,
+      "shelf_width_blocks_only_um": 1514.7,
+      "strip_width_um": 1650.0,
+      "east_overflow_blocks_only_um": 0.0,
+      "routing_shelf_width_if_in_strip_um": 290.6,
+      "east_overflow_if_routing_in_strip_um": 155.3,
+      "bias_centre_x_um": 802.2,
+      "ota_centre_x_um": {
+        "V": 1147.4,
+        "I": 1476.4,
+        "N": 1805.4
+      },
+      "bias_star_length_um": {
+        "V": 345.2,
+        "I": 674.2,
+        "N": 1003.2
+      },
+      "bias_star_max_um": 1003.2,
+      "bias_star_mean_um": 674.2,
+      "bias_star_spread_um": 658.0,
+      "shared_channel_interfaces": 1,
+      "shelf_footprint_kum2": 272.65,
+      "packing_waste_kum2": 11.09,
+      "channel_adjacencies_retained": 2,
+      "channel_adjacencies_of_possible": 2,
+      "channels_contiguous": true,
+      "routing_guard_placed": false,
+      "fit_claimed": false
+    },
+    "centre_shared_VSIN": {
+      "order": "V-S-I-N",
+      "scenario": "low",
+      "spans_um": {
+        "V": [
+          380.0,
+          709.0
+        ],
+        "S": [
+          709.0,
+          1236.8
+        ],
+        "I": [
+          1236.8,
+          1565.7
+        ],
+        "N": [
+          1565.7,
+          1894.7
+        ]
+      },
+      "shared_width_um": 527.8,
+      "channel_width_um": 329.0,
+      "shelf_width_blocks_only_um": 1514.7,
+      "strip_width_um": 1650.0,
+      "east_overflow_blocks_only_um": 0.0,
+      "routing_shelf_width_if_in_strip_um": 290.6,
+      "east_overflow_if_routing_in_strip_um": 155.3,
+      "bias_centre_x_um": 1131.2,
+      "ota_centre_x_um": {
+        "V": 619.6,
+        "I": 1476.4,
+        "N": 1805.4
+      },
+      "bias_star_length_um": {
+        "V": 511.6,
+        "I": 345.2,
+        "N": 674.2
+      },
+      "bias_star_max_um": 674.2,
+      "bias_star_mean_um": 510.3,
+      "bias_star_spread_um": 329.0,
+      "shared_channel_interfaces": 2,
+      "shelf_footprint_kum2": 272.65,
+      "packing_waste_kum2": 11.09,
+      "channel_adjacencies_retained": 1,
+      "channel_adjacencies_of_possible": 2,
+      "channels_contiguous": false,
+      "routing_guard_placed": false,
+      "fit_claimed": false
+    }
+  },
+  "keepout_renegotiation": {
+    "low": {
+      "scenario": "low",
+      "routing_overlap_fraction": 0.0,
+      "total_kum2": 313.87,
+      "width_growth_usable_frame": {
+        "required_strip_width_um": 1743.7,
+        "delta_width_um": 93.7,
+        "delta_width_pct": 5.7,
+        "new_keepout_kum2": 348.7
+      },
+      "height_growth_usable_frame": {
+        "required_usable_height_um": 190.2,
+        "delta_usable_height_um": 10.2,
+        "required_keepout_height_um": 210.2,
+        "new_keepout_kum2": 346.9
+      },
+      "reserve_frame": {
+        "required_keepout_kum2": 348.7,
+        "delta_keepout_kum2": 18.7
+      },
+      "gross_area_frame_optimistic": {
+        "required_strip_width_um": 1569.3,
+        "delta_width_um": 0.0
+      },
+      "fit_claimed": false
+    },
+    "nominal": {
+      "scenario": "nominal",
+      "routing_overlap_fraction": 0.0,
+      "total_kum2": 396.89,
+      "width_growth_usable_frame": {
+        "required_strip_width_um": 2204.9,
+        "delta_width_um": 554.9,
+        "delta_width_pct": 33.6,
+        "new_keepout_kum2": 441.0
+      },
+      "height_growth_usable_frame": {
+        "required_usable_height_um": 240.5,
+        "delta_usable_height_um": 60.5,
+        "required_keepout_height_um": 260.5,
+        "new_keepout_kum2": 429.9
+      },
+      "reserve_frame": {
+        "required_keepout_kum2": 441.0,
+        "delta_keepout_kum2": 111.0
+      },
+      "gross_area_frame_optimistic": {
+        "required_strip_width_um": 1984.5,
+        "delta_width_um": 334.4
+      },
+      "fit_claimed": false
+    },
+    "high": {
+      "scenario": "high",
+      "routing_overlap_fraction": 0.0,
+      "total_kum2": 485.49,
+      "width_growth_usable_frame": {
+        "required_strip_width_um": 2697.2,
+        "delta_width_um": 1047.2,
+        "delta_width_pct": 63.5,
+        "new_keepout_kum2": 539.4
+      },
+      "height_growth_usable_frame": {
+        "required_usable_height_um": 294.2,
+        "delta_usable_height_um": 114.2,
+        "required_keepout_height_um": 314.2,
+        "new_keepout_kum2": 518.5
+      },
+      "reserve_frame": {
+        "required_keepout_kum2": 539.4,
+        "delta_keepout_kum2": 209.4
+      },
+      "gross_area_frame_optimistic": {
+        "required_strip_width_um": 2427.4,
+        "delta_width_um": 777.4
+      },
+      "fit_claimed": false
+    }
+  },
+  "keepout_renegotiation_nominal_ovl45": {
+    "scenario": "nominal",
+    "routing_overlap_fraction": 0.45,
+    "total_kum2": 361.17,
+    "width_growth_usable_frame": {
+      "required_strip_width_um": 2006.5,
+      "delta_width_um": 356.5,
+      "delta_width_pct": 21.6,
+      "new_keepout_kum2": 401.3
+    },
+    "height_growth_usable_frame": {
+      "required_usable_height_um": 218.9,
+      "delta_usable_height_um": 38.9,
+      "required_keepout_height_um": 238.9,
+      "new_keepout_kum2": 394.2
+    },
+    "reserve_frame": {
+      "required_keepout_kum2": 401.3,
+      "delta_keepout_kum2": 71.3
+    },
+    "gross_area_frame_optimistic": {
+      "required_strip_width_um": 1805.8,
+      "delta_width_um": 155.9
+    },
+    "fit_claimed": false
+  },
+  "saving_stacks_kum2_inputs_only": {
+    "conservative": [
+      22.0,
+      31.0
+    ],
+    "moderate": [
+      35.0,
+      48.0
+    ],
+    "aggressive_350ohm_baseline_only": [
+      60.0,
+      95.0
+    ]
+  },
+  "v1_reconciliation": {
+    "v1_nominal_total_kum2": 396.25,
+    "v2_nominal_total_kum2": 396.89,
+    "delta_kum2": 0.64,
+    "causes": [
+      "Int1 24.0 -> 24.024 kum2/ch exact drawn footprint (+0.07)",
+      "OTA 73.0 -> 73.44 kum2 exact gate x 3.25 (+0.44)",
+      "routing 25% applied to corrected subtotal (+0.13)",
+      "no input range, fraction, or scenario definition changed"
+    ]
+  }
+}

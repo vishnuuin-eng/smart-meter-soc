@@ -1,0 +1,11 @@
+* REG cold arm C05 replica bias, EXPERIMENTAL NOT ADOPTED. Area OTA+bias 5337 um2.
+.subckt bias_gen_reg_c05_exp vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xsrcn nb_cascn pb_tail vdd vdd pfet_03v3 w=5u l=2u m=1 par=1
+Xmbncs nb_cascn nb_cascn nx nx nfet_03v3 w=10u l=4u m=12 par=12
+Xmbnref nx nx vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xmbpref px px vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmbpcs pb_cascp pb_cascp px px pfet_03v3 w=10u l=4u m=12 par=12
+Xsrcp pb_cascp pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+.ends bias_gen_reg_c05_exp
