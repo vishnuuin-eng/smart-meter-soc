@@ -11,7 +11,7 @@
 Mechanism: quasi-static asymmetric error, not dynamic tail. Output CM low, NMOS cascode triode (Vds 56mV << Vdsat 121mV ff), gain collapse at low Vout. nb_cascn=VDD−I·Rnb supply-tracking flaw affects all candidates at V3.6.
 F5 = C input/fold unchanged, mirror reverted to A/B, Rnb 111k→140k.
 - SC error tt/ss/ff: **11/11/11 µV** (B 100/103/432, C 118/111/596; limit 500)
-- Stress T125/ff+125/V3.6: 13/138/26 µV (B/C fail V3.6 ~1900)
+- Stress T125/ff+125/V3.6typ/ff+V3.6: 13/138/26/210 µV (max stress 210 µV ff+V3.6, corrected Day2; 138 µV is ff+125 only) (B/C fail V3.6 ~1900)
 - SNDR f0 tt/ss/ff 88.11/87.61/88.55 dB 32/32; PM 31.0/30.5/29.1°
 - Power 0.5123 mW, gate area 4474 µm² (−28% vs B, −10% vs C, resistor excluded)
 - AEIC router abstained (model PM/headroom penalizes mcasc shrink contrary to ngspice) — declared model limitation, ngspice decided; optimizer did not certify own output.

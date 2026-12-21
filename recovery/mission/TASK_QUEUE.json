@@ -1,12 +1,13 @@
 {
  "schema": "aeic-gf180-mission/task-queue/1.0",
- "updated": "2026-12-21",
+ "updated": "2026-12-21-day2-continuous",
  "tasks": [
   {
    "id": "T1",
    "title": "Candidate C FF settling bounded iteration (<=200 evals / 2 h)",
-   "status": "authorized_bounded",
-   "gate": "adoption still owner"
+   "status": "done_165_of_200_authorization_retired",
+   "gate": "adoption still owner",
+   "ref": "candidate-c-settling/"
   },
   {
    "id": "T2",
@@ -65,6 +66,54 @@
    "id": "T12",
    "title": "RD-012 / GF180 G0",
    "status": "hold"
+  },
+  {
+   "id": "C1",
+   "title": "Regulated/replica bias bounded execution (proposal ready <=84 evals)",
+   "status": "blocked_owner_new_live_budget",
+   "ref": "day2-prep/REGULATED_BIAS_PROPOSAL.md",
+   "depends_on": [
+    "owner"
+   ]
+  },
+  {
+   "id": "C2",
+   "title": "Wire corrected AEIC evaluator into router + abstention acceptance test",
+   "status": "ready_authorized_research",
+   "ref": "day2-aeic-model/"
+  },
+  {
+   "id": "C3",
+   "title": "Analog IP backlog product blocks: switches D-27, comparator noise, bandgap (prep/design contracts)",
+   "status": "ready_prep",
+   "depends_on": []
+  },
+  {
+   "id": "C4",
+   "title": "Flicker AZ/CDS vs branch-chop bounded study proposal execution",
+   "status": "blocked_owner_architecture",
+   "ref": "day2-prep/FLICKER_CHOP_AZ_FEASIBILITY.md"
+  },
+  {
+   "id": "C5",
+   "title": "Physical: OTA/bias layout planning + primitive qualification prep (no KLayout install)",
+   "status": "ready_prep",
+   "ref": "day2-prep/PHYSICAL_PLAN.md"
+  },
+  {
+   "id": "C6",
+   "title": "Smart-meter backlog: supply PSRR D-31, creep-Q, security ROM plan",
+   "status": "ready_prep"
+  },
+  {
+   "id": "C7",
+   "title": "Self-improving: model defect holdouts expansion, CPA telemetry",
+   "status": "ready_authorized_research"
+  },
+  {
+   "id": "C8",
+   "title": "Orchestration: dependency queue, checkpoint manifest, no unchanged reports",
+   "status": "active_continuous"
   }
  ]
 }
