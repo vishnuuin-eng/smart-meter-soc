@@ -1,0 +1,1647 @@
+{
+ "label": "OFFLINE5_LAYOUT_NO_FIT_NO_LIVE",
+ "trade_R0": {
+  "area_kum2": 396.89,
+  "width_route": {
+   "strip_width_um": 2204.9,
+   "delta_width_um": 554.9,
+   "gross_keepout_kum2": 440.99
+  },
+  "height_route": {
+   "usable_height_um": 240.5,
+   "delta_usable_height_um": 60.5,
+   "gross_keepout_kum2": 429.89
+  },
+  "height_route_gross_saving_kum2": 11.1,
+  "reserve_frame_keepout_kum2": 440.99,
+  "marginal_um_width_per_um_height": -12.25,
+  "marginal_um_height_per_um_width": -0.1458,
+  "pct_of_die_area_frame": 3.64,
+  "fit_claim": false
+ },
+ "trade_R0_plus_AZ_hi": {
+  "area_kum2": 411.89,
+  "width_route": {
+   "strip_width_um": 2288.3,
+   "delta_width_um": 638.3,
+   "gross_keepout_kum2": 457.66
+  },
+  "height_route": {
+   "usable_height_um": 249.6,
+   "delta_usable_height_um": 69.6,
+   "gross_keepout_kum2": 444.89
+  },
+  "height_route_gross_saving_kum2": 12.77,
+  "reserve_frame_keepout_kum2": 457.66,
+  "marginal_um_width_per_um_height": -12.71,
+  "marginal_um_height_per_um_width": -0.1513,
+  "pct_of_die_area_frame": 3.78,
+  "fit_claim": false
+ },
+ "trade_R0_plus_pingpong_hi": {
+  "area_kum2": 446.89,
+  "width_route": {
+   "strip_width_um": 2482.7,
+   "delta_width_um": 832.7,
+   "gross_keepout_kum2": 496.54
+  },
+  "height_route": {
+   "usable_height_um": 270.8,
+   "delta_usable_height_um": 90.8,
+   "gross_keepout_kum2": 479.89
+  },
+  "height_route_gross_saving_kum2": 16.65,
+  "reserve_frame_keepout_kum2": 496.54,
+  "marginal_um_width_per_um_height": -13.79,
+  "marginal_um_height_per_um_width": -0.1641,
+  "pct_of_die_area_frame": 4.1,
+  "fit_claim": false
+ },
+ "trade_moderate_hi_E": {
+  "area_kum2": 361.89,
+  "width_route": {
+   "strip_width_um": 2010.5,
+   "delta_width_um": 360.5,
+   "gross_keepout_kum2": 402.1
+  },
+  "height_route": {
+   "usable_height_um": 219.3,
+   "delta_usable_height_um": 39.3,
+   "gross_keepout_kum2": 394.89
+  },
+  "height_route_gross_saving_kum2": 7.21,
+  "reserve_frame_keepout_kum2": 402.1,
+  "marginal_um_width_per_um_height": -11.17,
+  "marginal_um_height_per_um_width": -0.1329,
+  "pct_of_die_area_frame": 3.32,
+  "fit_claim": false
+ },
+ "iso_curve_R0": {
+  "Hu160": {
+   "required_width_um": 2480.6,
+   "gross_keepout_kum2": 446.5
+  },
+  "Hu180": {
+   "required_width_um": 2204.9,
+   "gross_keepout_kum2": 441.0
+  },
+  "Hu200": {
+   "required_width_um": 1984.5,
+   "gross_keepout_kum2": 436.6
+  },
+  "Hu220": {
+   "required_width_um": 1804.0,
+   "gross_keepout_kum2": 433.0
+  },
+  "Hu240.5": {
+   "required_width_um": 1650.3,
+   "gross_keepout_kum2": 429.9
+  },
+  "Hu260": {
+   "required_width_um": 1526.5,
+   "gross_keepout_kum2": 427.4
+  },
+  "Hu300": {
+   "required_width_um": 1323.0,
+   "gross_keepout_kum2": 423.3
+  }
+ },
+ "shelf_at_Hu180": {
+  "r2": {
+   "hu_um": 180.0,
+   "r_max_P": 2,
+   "feasible": false,
+   "infeasible_blocks": [
+    "bandgap+reference"
+   ],
+   "fit_claim": false,
+   "note": "single-shelf infeasible at this hu/r_max; needs split/stack/redraw [U], not a fit verdict"
+  },
+  "r3": {
+   "hu_um": 180.0,
+   "r_max_P": 3,
+   "feasible": true,
+   "block_widths_um": {
+    "bandgap+reference": 416.7,
+    "bias_gen+replica": 61.1,
+    "decap": 133.3,
+    "Int1_cap_array": 462.0,
+    "Int2_cap_array": 164.3,
+    "OTA_pair": 408.0,
+    "comparator": 122.5,
+    "switches_D27": 141.4
+   },
+   "blocks_width_um": 1909.3,
+   "routing_width_um": 441.0,
+   "adder_width_um": 0.0,
+   "shelf_width_um": 2350.3,
+   "overflow_vs_1650_um": 700.3,
+   "packing_waste_um": 145.4,
+   "packing_waste_kum2_at_hu": 26.16,
+   "packing_efficiency": 0.9382,
+   "fit_claim": false
+  },
+  "r4": {
+   "hu_um": 180.0,
+   "r_max_P": 4,
+   "feasible": true,
+   "block_widths_um": {
+    "bandgap+reference": 416.7,
+    "bias_gen+replica": 61.1,
+    "decap": 133.3,
+    "Int1_cap_array": 462.0,
+    "Int2_cap_array": 150.0,
+    "OTA_pair": 408.0,
+    "comparator": 106.1,
+    "switches_D27": 122.5
+   },
+   "blocks_width_um": 1859.7,
+   "routing_width_um": 441.0,
+   "adder_width_um": 0.0,
+   "shelf_width_um": 2300.7,
+   "overflow_vs_1650_um": 650.7,
+   "packing_waste_um": 95.8,
+   "packing_waste_kum2_at_hu": 17.24,
+   "packing_efficiency": 0.9584,
+   "fit_claim": false
+  },
+  "r6": {
+   "hu_um": 180.0,
+   "r_max_P": 6,
+   "feasible": true,
+   "block_widths_um": {
+    "bandgap+reference": 416.7,
+    "bias_gen+replica": 61.1,
+    "decap": 133.3,
+    "Int1_cap_array": 462.0,
+    "Int2_cap_array": 150.0,
+    "OTA_pair": 408.0,
+    "comparator": 86.6,
+    "switches_D27": 111.1
+   },
+   "blocks_width_um": 1828.8,
+   "routing_width_um": 441.0,
+   "adder_width_um": 0.0,
+   "shelf_width_um": 2269.8,
+   "overflow_vs_1650_um": 619.8,
+   "packing_waste_um": 64.9,
+   "packing_waste_kum2_at_hu": 11.67,
+   "packing_efficiency": 0.9714,
+   "fit_claim": false
+  },
+  "rNone": {
+   "hu_um": 180.0,
+   "r_max_P": null,
+   "feasible": true,
+   "block_widths_um": {
+    "bandgap+reference": 416.7,
+    "bias_gen+replica": 61.1,
+    "decap": 133.3,
+    "Int1_cap_array": 462.0,
+    "Int2_cap_array": 150.0,
+    "OTA_pair": 408.0,
+    "comparator": 83.3,
+    "switches_D27": 111.1
+   },
+   "blocks_width_um": 1825.5,
+   "routing_width_um": 441.0,
+   "adder_width_um": 0.0,
+   "shelf_width_um": 2266.5,
+   "overflow_vs_1650_um": 616.5,
+   "packing_waste_um": 61.6,
+   "packing_waste_kum2_at_hu": 11.08,
+   "packing_efficiency": 0.9728,
+   "fit_claim": false
+  }
+ },
+ "shelf_routing_frac_Hu180_r4": {
+  "f0.0": {
+   "hu_um": 180.0,
+   "r_max_P": 4.0,
+   "feasible": true,
+   "block_widths_um": {
+    "bandgap+reference": 416.7,
+    "bias_gen+replica": 61.1,
+    "decap": 133.3,
+    "Int1_cap_array": 462.0,
+    "Int2_cap_array": 150.0,
+    "OTA_pair": 408.0,
+    "comparator": 106.1,
+    "switches_D27": 122.5
+   },
+   "blocks_width_um": 1859.7,
+   "routing_width_um": 0.0,
+   "adder_width_um": 0.0,
+   "shelf_width_um": 1859.7,
+   "overflow_vs_1650_um": 209.7,
+   "packing_waste_um": 95.8,
+   "packing_waste_kum2_at_hu": 17.24,
+   "packing_efficiency": 0.9485,
+   "fit_claim": false
+  },
+  "f0.5": {
+   "hu_um": 180.0,
+   "r_max_P": 4.0,
+   "feasible": true,
+   "block_widths_um": {
+    "bandgap+reference": 416.7,
+    "bias_gen+replica": 61.1,
+    "decap": 133.3,
+    "Int1_cap_array": 462.0,
+    "Int2_cap_array": 150.0,
+    "OTA_pair": 408.0,
+    "comparator": 106.1,
+    "switches_D27": 122.5
+   },
+   "blocks_width_um": 1859.7,
+   "routing_width_um": 220.5,
+   "adder_width_um": 0.0,
+   "shelf_width_um": 2080.2,
+   "overflow_vs_1650_um": 430.2,
+   "packing_waste_um": 95.8,
+   "packing_waste_kum2_at_hu": 17.24,
+   "packing_efficiency": 0.954,
+   "fit_claim": false
+  },
+  "f1.0": {
+   "hu_um": 180.0,
+   "r_max_P": 4.0,
+   "feasible": true,
+   "block_widths_um": {
+    "bandgap+reference": 416.7,
+    "bias_gen+replica": 61.1,
+    "decap": 133.3,
+    "Int1_cap_array": 462.0,
+    "Int2_cap_array": 150.0,
+    "OTA_pair": 408.0,
+    "comparator": 106.1,
+    "switches_D27": 122.5
+   },
+   "blocks_width_um": 1859.7,
+   "routing_width_um": 441.0,
+   "adder_width_um": 0.0,
+   "shelf_width_um": 2300.7,
+   "overflow_vs_1650_um": 650.7,
+   "packing_waste_um": 95.8,
+   "packing_waste_kum2_at_hu": 17.24,
+   "packing_efficiency": 0.9584,
+   "fit_claim": false
+  }
+ },
+ "shelf_grid": {
+  "Hu154": {
+   "r2": {
+    "hu_um": 154,
+    "r_max_P": 2,
+    "feasible": false,
+    "infeasible_blocks": [
+     "bandgap+reference"
+    ],
+    "fit_claim": false,
+    "note": "single-shelf infeasible at this hu/r_max; needs split/stack/redraw [U], not a fit verdict"
+   },
+   "r3": {
+    "hu_um": 154,
+    "r_max_P": 3,
+    "feasible": false,
+    "infeasible_blocks": [
+     "bandgap+reference"
+    ],
+    "fit_claim": false,
+    "note": "single-shelf infeasible at this hu/r_max; needs split/stack/redraw [U], not a fit verdict"
+   },
+   "r4": {
+    "hu_um": 154,
+    "r_max_P": 4,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 487.0,
+     "bias_gen+replica": 71.4,
+     "decap": 155.8,
+     "Int1_cap_array": 468.0,
+     "Int2_cap_array": 175.3,
+     "OTA_pair": 476.9,
+     "comparator": 106.1,
+     "switches_D27": 129.9
+    },
+    "blocks_width_um": 2070.4,
+    "routing_width_um": 515.5,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2585.9,
+    "overflow_vs_1650_um": 935.9,
+    "packing_waste_um": 8.6,
+    "packing_waste_kum2_at_hu": 1.33,
+    "packing_efficiency": 0.9967,
+    "fit_claim": false
+   },
+   "r6": {
+    "hu_um": 154,
+    "r_max_P": 6,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 487.0,
+     "bias_gen+replica": 71.4,
+     "decap": 155.8,
+     "Int1_cap_array": 468.0,
+     "Int2_cap_array": 175.3,
+     "OTA_pair": 476.9,
+     "comparator": 97.4,
+     "switches_D27": 129.9
+    },
+    "blocks_width_um": 2061.7,
+    "routing_width_um": 515.5,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2577.2,
+    "overflow_vs_1650_um": 927.2,
+    "packing_waste_um": -0.1,
+    "packing_waste_kum2_at_hu": -0.01,
+    "packing_efficiency": 1.0,
+    "fit_claim": false
+   },
+   "rNone": {
+    "hu_um": 154,
+    "r_max_P": null,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 487.0,
+     "bias_gen+replica": 71.4,
+     "decap": 155.8,
+     "Int1_cap_array": 468.0,
+     "Int2_cap_array": 175.3,
+     "OTA_pair": 476.9,
+     "comparator": 97.4,
+     "switches_D27": 129.9
+    },
+    "blocks_width_um": 2061.7,
+    "routing_width_um": 515.5,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2577.2,
+    "overflow_vs_1650_um": 927.2,
+    "packing_waste_um": -0.1,
+    "packing_waste_kum2_at_hu": -0.01,
+    "packing_efficiency": 1.0,
+    "fit_claim": false
+   }
+  },
+  "Hu156": {
+   "r2": {
+    "hu_um": 156,
+    "r_max_P": 2,
+    "feasible": false,
+    "infeasible_blocks": [
+     "bandgap+reference"
+    ],
+    "fit_claim": false,
+    "note": "single-shelf infeasible at this hu/r_max; needs split/stack/redraw [U], not a fit verdict"
+   },
+   "r3": {
+    "hu_um": 156,
+    "r_max_P": 3,
+    "feasible": false,
+    "infeasible_blocks": [
+     "bandgap+reference"
+    ],
+    "fit_claim": false,
+    "note": "single-shelf infeasible at this hu/r_max; needs split/stack/redraw [U], not a fit verdict"
+   },
+   "r4": {
+    "hu_um": 156,
+    "r_max_P": 4,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 480.8,
+     "bias_gen+replica": 70.5,
+     "decap": 153.8,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 173.1,
+     "OTA_pair": 470.8,
+     "comparator": 106.1,
+     "switches_D27": 128.2
+    },
+    "blocks_width_um": 2045.3,
+    "routing_width_um": 508.8,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2554.1,
+    "overflow_vs_1650_um": 904.1,
+    "packing_waste_um": 10.0,
+    "packing_waste_kum2_at_hu": 1.56,
+    "packing_efficiency": 0.9961,
+    "fit_claim": false
+   },
+   "r6": {
+    "hu_um": 156,
+    "r_max_P": 6,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 480.8,
+     "bias_gen+replica": 70.5,
+     "decap": 153.8,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 173.1,
+     "OTA_pair": 470.8,
+     "comparator": 96.2,
+     "switches_D27": 128.2
+    },
+    "blocks_width_um": 2035.4,
+    "routing_width_um": 508.8,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2544.2,
+    "overflow_vs_1650_um": 894.2,
+    "packing_waste_um": 0.1,
+    "packing_waste_kum2_at_hu": 0.01,
+    "packing_efficiency": 1.0,
+    "fit_claim": false
+   },
+   "rNone": {
+    "hu_um": 156,
+    "r_max_P": null,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 480.8,
+     "bias_gen+replica": 70.5,
+     "decap": 153.8,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 173.1,
+     "OTA_pair": 470.8,
+     "comparator": 96.2,
+     "switches_D27": 128.2
+    },
+    "blocks_width_um": 2035.4,
+    "routing_width_um": 508.8,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2544.2,
+    "overflow_vs_1650_um": 894.2,
+    "packing_waste_um": 0.1,
+    "packing_waste_kum2_at_hu": 0.01,
+    "packing_efficiency": 1.0,
+    "fit_claim": false
+   }
+  },
+  "Hu180": {
+   "r2": {
+    "hu_um": 180,
+    "r_max_P": 2,
+    "feasible": false,
+    "infeasible_blocks": [
+     "bandgap+reference"
+    ],
+    "fit_claim": false,
+    "note": "single-shelf infeasible at this hu/r_max; needs split/stack/redraw [U], not a fit verdict"
+   },
+   "r3": {
+    "hu_um": 180,
+    "r_max_P": 3,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 416.7,
+     "bias_gen+replica": 61.1,
+     "decap": 133.3,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 164.3,
+     "OTA_pair": 408.0,
+     "comparator": 122.5,
+     "switches_D27": 141.4
+    },
+    "blocks_width_um": 1909.3,
+    "routing_width_um": 441.0,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2350.3,
+    "overflow_vs_1650_um": 700.3,
+    "packing_waste_um": 145.4,
+    "packing_waste_kum2_at_hu": 26.16,
+    "packing_efficiency": 0.9382,
+    "fit_claim": false
+   },
+   "r4": {
+    "hu_um": 180,
+    "r_max_P": 4,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 416.7,
+     "bias_gen+replica": 61.1,
+     "decap": 133.3,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 150.0,
+     "OTA_pair": 408.0,
+     "comparator": 106.1,
+     "switches_D27": 122.5
+    },
+    "blocks_width_um": 1859.7,
+    "routing_width_um": 441.0,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2300.7,
+    "overflow_vs_1650_um": 650.7,
+    "packing_waste_um": 95.8,
+    "packing_waste_kum2_at_hu": 17.24,
+    "packing_efficiency": 0.9584,
+    "fit_claim": false
+   },
+   "r6": {
+    "hu_um": 180,
+    "r_max_P": 6,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 416.7,
+     "bias_gen+replica": 61.1,
+     "decap": 133.3,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 150.0,
+     "OTA_pair": 408.0,
+     "comparator": 86.6,
+     "switches_D27": 111.1
+    },
+    "blocks_width_um": 1828.8,
+    "routing_width_um": 441.0,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2269.8,
+    "overflow_vs_1650_um": 619.8,
+    "packing_waste_um": 64.9,
+    "packing_waste_kum2_at_hu": 11.67,
+    "packing_efficiency": 0.9714,
+    "fit_claim": false
+   },
+   "rNone": {
+    "hu_um": 180,
+    "r_max_P": null,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 416.7,
+     "bias_gen+replica": 61.1,
+     "decap": 133.3,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 150.0,
+     "OTA_pair": 408.0,
+     "comparator": 83.3,
+     "switches_D27": 111.1
+    },
+    "blocks_width_um": 1825.5,
+    "routing_width_um": 441.0,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2266.5,
+    "overflow_vs_1650_um": 616.5,
+    "packing_waste_um": 61.6,
+    "packing_waste_kum2_at_hu": 11.08,
+    "packing_efficiency": 0.9728,
+    "fit_claim": false
+   }
+  },
+  "Hu200": {
+   "r2": {
+    "hu_um": 200,
+    "r_max_P": 2,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 375.0,
+     "bias_gen+replica": 74.2,
+     "decap": 120.0,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 201.2,
+     "OTA_pair": 367.2,
+     "comparator": 150.0,
+     "switches_D27": 173.2
+    },
+    "blocks_width_um": 1922.8,
+    "routing_width_um": 396.9,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2319.7,
+    "overflow_vs_1650_um": 669.7,
+    "packing_waste_um": 335.2,
+    "packing_waste_kum2_at_hu": 67.05,
+    "packing_efficiency": 0.8555,
+    "fit_claim": false
+   },
+   "r3": {
+    "hu_um": 200,
+    "r_max_P": 3,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 375.0,
+     "bias_gen+replica": 60.6,
+     "decap": 120.0,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 164.3,
+     "OTA_pair": 367.2,
+     "comparator": 122.5,
+     "switches_D27": 141.4
+    },
+    "blocks_width_um": 1813.0,
+    "routing_width_um": 396.9,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2209.9,
+    "overflow_vs_1650_um": 559.9,
+    "packing_waste_um": 225.5,
+    "packing_waste_kum2_at_hu": 45.09,
+    "packing_efficiency": 0.898,
+    "fit_claim": false
+   },
+   "r4": {
+    "hu_um": 200,
+    "r_max_P": 4,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 375.0,
+     "bias_gen+replica": 55.0,
+     "decap": 120.0,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 142.3,
+     "OTA_pair": 367.2,
+     "comparator": 106.1,
+     "switches_D27": 122.5
+    },
+    "blocks_width_um": 1750.1,
+    "routing_width_um": 396.9,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2147.0,
+    "overflow_vs_1650_um": 497.0,
+    "packing_waste_um": 162.5,
+    "packing_waste_kum2_at_hu": 32.51,
+    "packing_efficiency": 0.9243,
+    "fit_claim": false
+   },
+   "r6": {
+    "hu_um": 200,
+    "r_max_P": 6,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 375.0,
+     "bias_gen+replica": 55.0,
+     "decap": 120.0,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 135.0,
+     "OTA_pair": 367.2,
+     "comparator": 86.6,
+     "switches_D27": 100.0
+    },
+    "blocks_width_um": 1700.8,
+    "routing_width_um": 396.9,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2097.7,
+    "overflow_vs_1650_um": 447.7,
+    "packing_waste_um": 113.2,
+    "packing_waste_kum2_at_hu": 22.65,
+    "packing_efficiency": 0.946,
+    "fit_claim": false
+   },
+   "rNone": {
+    "hu_um": 200,
+    "r_max_P": null,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 375.0,
+     "bias_gen+replica": 55.0,
+     "decap": 120.0,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 135.0,
+     "OTA_pair": 367.2,
+     "comparator": 75.0,
+     "switches_D27": 100.0
+    },
+    "blocks_width_um": 1689.2,
+    "routing_width_um": 396.9,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2086.1,
+    "overflow_vs_1650_um": 436.1,
+    "packing_waste_um": 101.6,
+    "packing_waste_kum2_at_hu": 20.33,
+    "packing_efficiency": 0.9513,
+    "fit_claim": false
+   }
+  },
+  "Hu220": {
+   "r2": {
+    "hu_um": 220,
+    "r_max_P": 2,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 340.9,
+     "bias_gen+replica": 74.2,
+     "decap": 109.5,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 201.2,
+     "OTA_pair": 333.8,
+     "comparator": 150.0,
+     "switches_D27": 173.2
+    },
+    "blocks_width_um": 1844.8,
+    "routing_width_um": 360.8,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2205.6,
+    "overflow_vs_1650_um": 555.6,
+    "packing_waste_um": 401.6,
+    "packing_waste_kum2_at_hu": 88.35,
+    "packing_efficiency": 0.8179,
+    "fit_claim": false
+   },
+   "r3": {
+    "hu_um": 220,
+    "r_max_P": 3,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 340.9,
+     "bias_gen+replica": 60.6,
+     "decap": 109.1,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 164.3,
+     "OTA_pair": 333.8,
+     "comparator": 122.5,
+     "switches_D27": 141.4
+    },
+    "blocks_width_um": 1734.6,
+    "routing_width_um": 360.8,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2095.4,
+    "overflow_vs_1650_um": 445.4,
+    "packing_waste_um": 291.4,
+    "packing_waste_kum2_at_hu": 64.1,
+    "packing_efficiency": 0.8609,
+    "fit_claim": false
+   },
+   "r4": {
+    "hu_um": 220,
+    "r_max_P": 4,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 340.9,
+     "bias_gen+replica": 52.4,
+     "decap": 109.1,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 142.3,
+     "OTA_pair": 333.8,
+     "comparator": 106.1,
+     "switches_D27": 122.5
+    },
+    "blocks_width_um": 1669.1,
+    "routing_width_um": 360.8,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2029.9,
+    "overflow_vs_1650_um": 379.9,
+    "packing_waste_um": 225.9,
+    "packing_waste_kum2_at_hu": 49.69,
+    "packing_efficiency": 0.8887,
+    "fit_claim": false
+   },
+   "r6": {
+    "hu_um": 220,
+    "r_max_P": 6,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 340.9,
+     "bias_gen+replica": 50.0,
+     "decap": 109.1,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 122.7,
+     "OTA_pair": 333.8,
+     "comparator": 86.6,
+     "switches_D27": 100.0
+    },
+    "blocks_width_um": 1605.1,
+    "routing_width_um": 360.8,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1965.9,
+    "overflow_vs_1650_um": 315.9,
+    "packing_waste_um": 161.9,
+    "packing_waste_kum2_at_hu": 35.61,
+    "packing_efficiency": 0.9177,
+    "fit_claim": false
+   },
+   "rNone": {
+    "hu_um": 220,
+    "r_max_P": null,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 340.9,
+     "bias_gen+replica": 50.0,
+     "decap": 109.1,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 122.7,
+     "OTA_pair": 333.8,
+     "comparator": 68.2,
+     "switches_D27": 90.9
+    },
+    "blocks_width_um": 1577.6,
+    "routing_width_um": 360.8,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1938.4,
+    "overflow_vs_1650_um": 288.4,
+    "packing_waste_um": 134.4,
+    "packing_waste_kum2_at_hu": 29.56,
+    "packing_efficiency": 0.9307,
+    "fit_claim": false
+   }
+  },
+  "Hu240.5": {
+   "r2": {
+    "hu_um": 240.5,
+    "r_max_P": 2,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 311.9,
+     "bias_gen+replica": 74.2,
+     "decap": 109.5,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 201.2,
+     "OTA_pair": 331.9,
+     "comparator": 150.0,
+     "switches_D27": 173.2
+    },
+    "blocks_width_um": 1813.9,
+    "routing_width_um": 330.1,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2144.0,
+    "overflow_vs_1650_um": 494.0,
+    "packing_waste_um": 493.7,
+    "packing_waste_kum2_at_hu": 118.73,
+    "packing_efficiency": 0.7697,
+    "fit_claim": false
+   },
+   "r3": {
+    "hu_um": 240.5,
+    "r_max_P": 3,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 311.9,
+     "bias_gen+replica": 60.6,
+     "decap": 99.8,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 164.3,
+     "OTA_pair": 305.4,
+     "comparator": 122.5,
+     "switches_D27": 141.4
+    },
+    "blocks_width_um": 1667.9,
+    "routing_width_um": 330.1,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1998.0,
+    "overflow_vs_1650_um": 348.0,
+    "packing_waste_um": 347.7,
+    "packing_waste_kum2_at_hu": 83.62,
+    "packing_efficiency": 0.826,
+    "fit_claim": false
+   },
+   "r4": {
+    "hu_um": 240.5,
+    "r_max_P": 4,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 311.9,
+     "bias_gen+replica": 52.4,
+     "decap": 99.8,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 142.3,
+     "OTA_pair": 305.4,
+     "comparator": 106.1,
+     "switches_D27": 122.5
+    },
+    "blocks_width_um": 1602.4,
+    "routing_width_um": 330.1,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1932.5,
+    "overflow_vs_1650_um": 282.5,
+    "packing_waste_um": 282.2,
+    "packing_waste_kum2_at_hu": 67.87,
+    "packing_efficiency": 0.854,
+    "fit_claim": false
+   },
+   "r6": {
+    "hu_um": 240.5,
+    "r_max_P": 6,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 311.9,
+     "bias_gen+replica": 45.7,
+     "decap": 99.8,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 116.2,
+     "OTA_pair": 305.4,
+     "comparator": 86.6,
+     "switches_D27": 100.0
+    },
+    "blocks_width_um": 1527.6,
+    "routing_width_um": 330.1,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1857.7,
+    "overflow_vs_1650_um": 207.7,
+    "packing_waste_um": 207.4,
+    "packing_waste_kum2_at_hu": 49.88,
+    "packing_efficiency": 0.8884,
+    "fit_claim": false
+   },
+   "rNone": {
+    "hu_um": 240.5,
+    "r_max_P": null,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 311.9,
+     "bias_gen+replica": 45.7,
+     "decap": 99.8,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 112.3,
+     "OTA_pair": 305.4,
+     "comparator": 62.4,
+     "switches_D27": 83.2
+    },
+    "blocks_width_um": 1482.7,
+    "routing_width_um": 330.1,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1812.8,
+    "overflow_vs_1650_um": 162.8,
+    "packing_waste_um": 162.5,
+    "packing_waste_kum2_at_hu": 39.08,
+    "packing_efficiency": 0.9104,
+    "fit_claim": false
+   }
+  },
+  "Hu260": {
+   "r2": {
+    "hu_um": 260,
+    "r_max_P": 2,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 288.5,
+     "bias_gen+replica": 74.2,
+     "decap": 109.5,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 201.2,
+     "OTA_pair": 331.9,
+     "comparator": 150.0,
+     "switches_D27": 173.2
+    },
+    "blocks_width_um": 1790.5,
+    "routing_width_um": 305.3,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2095.8,
+    "overflow_vs_1650_um": 445.8,
+    "packing_waste_um": 569.3,
+    "packing_waste_kum2_at_hu": 148.02,
+    "packing_efficiency": 0.7284,
+    "fit_claim": false
+   },
+   "r3": {
+    "hu_um": 260,
+    "r_max_P": 3,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 288.5,
+     "bias_gen+replica": 60.6,
+     "decap": 92.3,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 164.3,
+     "OTA_pair": 282.5,
+     "comparator": 122.5,
+     "switches_D27": 141.4
+    },
+    "blocks_width_um": 1614.1,
+    "routing_width_um": 305.3,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1919.4,
+    "overflow_vs_1650_um": 269.4,
+    "packing_waste_um": 392.9,
+    "packing_waste_kum2_at_hu": 102.16,
+    "packing_efficiency": 0.7953,
+    "fit_claim": false
+   },
+   "r4": {
+    "hu_um": 260,
+    "r_max_P": 4,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 288.5,
+     "bias_gen+replica": 52.4,
+     "decap": 92.3,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 142.3,
+     "OTA_pair": 282.5,
+     "comparator": 106.1,
+     "switches_D27": 122.5
+    },
+    "blocks_width_um": 1548.6,
+    "routing_width_um": 305.3,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1853.9,
+    "overflow_vs_1650_um": 203.9,
+    "packing_waste_um": 327.4,
+    "packing_waste_kum2_at_hu": 85.13,
+    "packing_efficiency": 0.8234,
+    "fit_claim": false
+   },
+   "r6": {
+    "hu_um": 260,
+    "r_max_P": 6,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 288.5,
+     "bias_gen+replica": 42.8,
+     "decap": 92.3,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 116.2,
+     "OTA_pair": 282.5,
+     "comparator": 86.6,
+     "switches_D27": 100.0
+    },
+    "blocks_width_um": 1470.9,
+    "routing_width_um": 305.3,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1776.2,
+    "overflow_vs_1650_um": 126.2,
+    "packing_waste_um": 249.7,
+    "packing_waste_kum2_at_hu": 64.92,
+    "packing_efficiency": 0.8594,
+    "fit_claim": false
+   },
+   "rNone": {
+    "hu_um": 260,
+    "r_max_P": null,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 288.5,
+     "bias_gen+replica": 42.3,
+     "decap": 92.3,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 103.8,
+     "OTA_pair": 282.5,
+     "comparator": 57.7,
+     "switches_D27": 76.9
+    },
+    "blocks_width_um": 1406.0,
+    "routing_width_um": 305.3,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1711.3,
+    "overflow_vs_1650_um": 61.3,
+    "packing_waste_um": 184.8,
+    "packing_waste_kum2_at_hu": 48.05,
+    "packing_efficiency": 0.892,
+    "fit_claim": false
+   }
+  },
+  "Hu300": {
+   "r2": {
+    "hu_um": 300,
+    "r_max_P": 2,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 250.0,
+     "bias_gen+replica": 74.2,
+     "decap": 109.5,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 201.2,
+     "OTA_pair": 331.9,
+     "comparator": 150.0,
+     "switches_D27": 173.2
+    },
+    "blocks_width_um": 1752.0,
+    "routing_width_um": 264.6,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 2016.6,
+    "overflow_vs_1650_um": 366.6,
+    "packing_waste_um": 693.6,
+    "packing_waste_kum2_at_hu": 208.09,
+    "packing_efficiency": 0.656,
+    "fit_claim": false
+   },
+   "r3": {
+    "hu_um": 300,
+    "r_max_P": 3,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 250.0,
+     "bias_gen+replica": 60.6,
+     "decap": 89.4,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 164.3,
+     "OTA_pair": 271.0,
+     "comparator": 122.5,
+     "switches_D27": 141.4
+    },
+    "blocks_width_um": 1561.2,
+    "routing_width_um": 264.6,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1825.8,
+    "overflow_vs_1650_um": 175.8,
+    "packing_waste_um": 502.8,
+    "packing_waste_kum2_at_hu": 150.85,
+    "packing_efficiency": 0.7246,
+    "fit_claim": false
+   },
+   "r4": {
+    "hu_um": 300,
+    "r_max_P": 4,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 250.0,
+     "bias_gen+replica": 52.4,
+     "decap": 80.0,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 142.3,
+     "OTA_pair": 244.8,
+     "comparator": 106.1,
+     "switches_D27": 122.5
+    },
+    "blocks_width_um": 1460.1,
+    "routing_width_um": 264.6,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1724.7,
+    "overflow_vs_1650_um": 74.7,
+    "packing_waste_um": 401.7,
+    "packing_waste_kum2_at_hu": 120.52,
+    "packing_efficiency": 0.7671,
+    "fit_claim": false
+   },
+   "r6": {
+    "hu_um": 300,
+    "r_max_P": 6,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 250.0,
+     "bias_gen+replica": 42.8,
+     "decap": 80.0,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 116.2,
+     "OTA_pair": 244.8,
+     "comparator": 86.6,
+     "switches_D27": 100.0
+    },
+    "blocks_width_um": 1382.4,
+    "routing_width_um": 264.6,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1647.0,
+    "overflow_vs_1650_um": -3.0,
+    "packing_waste_um": 324.0,
+    "packing_waste_kum2_at_hu": 97.21,
+    "packing_efficiency": 0.8033,
+    "fit_claim": false
+   },
+   "rNone": {
+    "hu_um": 300,
+    "r_max_P": null,
+    "feasible": true,
+    "block_widths_um": {
+     "bandgap+reference": 250.0,
+     "bias_gen+replica": 36.7,
+     "decap": 80.0,
+     "Int1_cap_array": 462.0,
+     "Int2_cap_array": 90.0,
+     "OTA_pair": 244.8,
+     "comparator": 50.0,
+     "switches_D27": 66.7
+    },
+    "blocks_width_um": 1280.2,
+    "routing_width_um": 264.6,
+    "adder_width_um": 0.0,
+    "shelf_width_um": 1544.8,
+    "overflow_vs_1650_um": -105.2,
+    "packing_waste_um": 221.8,
+    "packing_waste_kum2_at_hu": 66.55,
+    "packing_efficiency": 0.8564,
+    "fit_claim": false
+   }
+  }
+ },
+ "height_growth_effectiveness": {
+  "r3": {
+   "r_max_P": 3,
+   "feasible": true,
+   "shelf_width_180_um": 2350.3,
+   "shelf_width_240p5_um": 1998.0,
+   "width_saved_per_um_height": 5.82,
+   "area_frame_marginal_at_180": 12.25,
+   "overflow_at_240p5_um": 348.0,
+   "packing_waste_kum2_180": 26.16,
+   "packing_waste_kum2_240p5": 83.62,
+   "fit_claim": false
+  },
+  "r4": {
+   "r_max_P": 4,
+   "feasible": true,
+   "shelf_width_180_um": 2300.7,
+   "shelf_width_240p5_um": 1932.5,
+   "width_saved_per_um_height": 6.09,
+   "area_frame_marginal_at_180": 12.25,
+   "overflow_at_240p5_um": 282.5,
+   "packing_waste_kum2_180": 17.24,
+   "packing_waste_kum2_240p5": 67.87,
+   "fit_claim": false
+  },
+  "r6": {
+   "r_max_P": 6,
+   "feasible": true,
+   "shelf_width_180_um": 2269.8,
+   "shelf_width_240p5_um": 1857.7,
+   "width_saved_per_um_height": 6.81,
+   "area_frame_marginal_at_180": 12.25,
+   "overflow_at_240p5_um": 207.7,
+   "packing_waste_kum2_180": 11.67,
+   "packing_waste_kum2_240p5": 49.88,
+   "fit_claim": false
+  },
+  "rNone": {
+   "r_max_P": null,
+   "feasible": true,
+   "shelf_width_180_um": 2266.5,
+   "shelf_width_240p5_um": 1812.8,
+   "width_saved_per_um_height": 7.5,
+   "area_frame_marginal_at_180": 12.25,
+   "overflow_at_240p5_um": 162.8,
+   "packing_waste_kum2_180": 11.08,
+   "packing_waste_kum2_240p5": 39.08,
+   "fit_claim": false
+  }
+ },
+ "required_hu_shelf": {
+  "r3": {
+   "r_max_P": 3,
+   "required_hu_um": 456.0,
+   "shelf_width_um": 1649.8,
+   "area_frame_hu_um": 240.5,
+   "fit_claim": false
+  },
+  "r4": {
+   "r_max_P": 4,
+   "required_hu_um": 342.0,
+   "shelf_width_um": 1648.9,
+   "area_frame_hu_um": 240.5,
+   "fit_claim": false
+  },
+  "r6": {
+   "r_max_P": 6,
+   "required_hu_um": 299.0,
+   "shelf_width_um": 1649.8,
+   "area_frame_hu_um": 240.5,
+   "fit_claim": false
+  },
+  "rNone": {
+   "r_max_P": null,
+   "required_hu_um": 274.0,
+   "shelf_width_um": 1647.3,
+   "area_frame_hu_um": 240.5,
+   "fit_claim": false
+  }
+ },
+ "overhead": {
+  "routing_pt_derivative_kum2_per_pt": 3.175,
+  "ota_multiplier_derivative_kum2_per_0p25_at_f25": 7.06,
+  "joint_grid_total_kum2_E": {
+   "m2.5_f15pct": 345.64,
+   "m2.5_f20pct": 360.67,
+   "m2.5_f25pct": 375.7,
+   "m2.5_f30pct": 390.73,
+   "m2.5_f35pct": 405.76,
+   "m3.0_f15pct": 358.64,
+   "m3.0_f20pct": 374.23,
+   "m3.0_f25pct": 389.82,
+   "m3.0_f30pct": 405.42,
+   "m3.0_f35pct": 421.01,
+   "m3.25_f15pct": 365.13,
+   "m3.25_f20pct": 381.01,
+   "m3.25_f25pct": 396.88,
+   "m3.25_f30pct": 412.76,
+   "m3.25_f35pct": 428.63,
+   "m3.5_f15pct": 371.63,
+   "m3.5_f20pct": 387.79,
+   "m3.5_f25pct": 403.94,
+   "m3.5_f30pct": 420.1,
+   "m3.5_f35pct": 436.26,
+   "m4.0_f15pct": 384.62,
+   "m4.0_f20pct": 401.34,
+   "m4.0_f25pct": 418.07,
+   "m4.0_f30pct": 434.79,
+   "m4.0_f35pct": 451.51
+  },
+  "note": "grid is sensitivity [P], not a saving: m=2.5/f=15% corner requires evidence (O4/O5), double-count discipline of offline4 applies",
+  "fit_claim": false
+ },
+ "guard": {
+  "interface_area_kum2": {
+   "equipotential_merge_0p6": {
+    "superblock_shelf_3": 0.324,
+    "instance_row_17": 1.836
+   },
+   "diff_potential_LV_1p4": {
+    "superblock_shelf_3": 0.756,
+    "instance_row_17": 4.284
+   },
+   "diff_potential_MV_1p7": {
+    "superblock_shelf_3": 0.918,
+    "instance_row_17": 5.202
+   },
+   "DNWELL_equipot_2p5": {
+    "superblock_shelf_3": 1.35,
+    "instance_row_17": 7.65
+   },
+   "DNWELL_diff_5p42": {
+    "superblock_shelf_3": 2.927,
+    "instance_row_17": 16.585
+   }
+  },
+  "perimeter_rings_P": {
+   "ring_t1um": {
+    "whole_strip_kum2": 3.66,
+    "note_P": "ring width t is [P]; latch-up manual rules [U]"
+   },
+   "ring_t2um": {
+    "whole_strip_kum2": 7.34,
+    "note_P": "ring width t is [P]; latch-up manual rules [U]"
+   },
+   "ring_t3um": {
+    "whole_strip_kum2": 11.02,
+    "note_P": "ring width t is [P]; latch-up manual rules [U]"
+   },
+   "ring_t5um": {
+    "whole_strip_kum2": 18.4,
+    "note_P": "ring width t is [P]; latch-up manual rules [U]"
+   }
+  },
+  "tap_density_M_deck": {
+   "pitch15um": {
+    "taps_along_1650um": 110,
+    "area_kum2_per_10um2_per_tap_P": 1.1
+   },
+   "pitch20um": {
+    "taps_along_1650um": 83,
+    "area_kum2_per_10um2_per_tap_P": 0.83
+   }
+  },
+  "fit_claim": false
+ },
+ "dummy_fingers_P": {
+  "input_pair_13f": {
+   "dummies_1_each_end_pct_row_width": 15.4,
+   "dummies_2_each_end_pct_row_width": 30.8
+  },
+  "fold_pair_11f": {
+   "dummies_1_each_end_pct_row_width": 18.2,
+   "dummies_2_each_end_pct_row_width": 36.4
+  },
+  "mirror_src_3f": {
+   "dummies_1_each_end_pct_row_width": 66.7,
+   "dummies_2_each_end_pct_row_width": 133.3
+  },
+  "mirror_casc_12f": {
+   "dummies_1_each_end_pct_row_width": 16.7,
+   "dummies_2_each_end_pct_row_width": 33.3
+  },
+  "ncasc_4f": {
+   "dummies_1_each_end_pct_row_width": 50.0,
+   "dummies_2_each_end_pct_row_width": 100.0
+  }
+ },
+ "adder_placement": {
+  "AZ_CDS": {
+   "adder": "AZ_CDS",
+   "area_kum2_E": [
+    9.0,
+    15.0
+   ],
+   "approved": false,
+   "A_in_slice_per_channel": {
+    "width_growth_um_at_Hu180": [
+     50.0,
+     83.3
+    ],
+    "per_channel_width_um": [
+     16.7,
+     27.8
+    ],
+    "interfaces_added": 0,
+    "matching": "identical per channel, adjacent OTA [P best]",
+    "risk": "slice pitch grows; Caz/switch parasitics on high-Z nodes [U]"
+   },
+   "B_shared_annex_east_west": {
+    "width_growth_um_at_Hu180": [
+     50.0,
+     83.3
+    ],
+    "interfaces_added": 1,
+    "matching": "channels see different distance/environment [E worse]",
+    "risk": "phi/star length asymmetry up to annex offset [U]"
+   },
+   "C_north_annex_full_width": {
+    "height_growth_um_at_W1650": [
+     5.5,
+     9.1
+    ],
+    "interfaces_added": 1,
+    "matching": "per-channel columns preserved if annex segmented per channel [P]",
+    "risk": "eats digital/SRAM north, thermal gradient [E]; fragmentation if annex not full-width usable [U]"
+   },
+   "D_over_block_under_routing": {
+    "frame_growth_um": [
+     0.0,
+     0.0
+    ],
+    "matching": "Caz over OTA/caps: coupling [U]",
+    "risk": "MIM/MOS stack availability + ratio/PEX evidence [U]; overlaps O3/O5 pool - count once"
+   },
+   "new_total_on_R0_kum2": [
+    405.89,
+    411.89
+   ],
+   "gap_vs_keepout_kum2": [
+    75.89,
+    81.89
+   ],
+   "fit_claim": false
+  },
+  "pingpong": {
+   "adder": "pingpong",
+   "area_kum2_E": [
+    30.0,
+    50.0
+   ],
+   "approved": false,
+   "A_in_slice_per_channel": {
+    "width_growth_um_at_Hu180": [
+     166.7,
+     277.8
+    ],
+    "per_channel_width_um": [
+     55.6,
+     92.6
+    ],
+    "interfaces_added": 0,
+    "matching": "identical per channel, adjacent OTA [P best]",
+    "risk": "slice pitch grows; Caz/switch parasitics on high-Z nodes [U]"
+   },
+   "B_shared_annex_east_west": {
+    "width_growth_um_at_Hu180": [
+     166.7,
+     277.8
+    ],
+    "interfaces_added": 1,
+    "matching": "channels see different distance/environment [E worse]",
+    "risk": "phi/star length asymmetry up to annex offset [U]"
+   },
+   "C_north_annex_full_width": {
+    "height_growth_um_at_W1650": [
+     18.2,
+     30.3
+    ],
+    "interfaces_added": 1,
+    "matching": "per-channel columns preserved if annex segmented per channel [P]",
+    "risk": "eats digital/SRAM north, thermal gradient [E]; fragmentation if annex not full-width usable [U]"
+   },
+   "D_over_block_under_routing": {
+    "frame_growth_um": [
+     0.0,
+     0.0
+    ],
+    "matching": "Caz over OTA/caps: coupling [U]",
+    "risk": "MIM/MOS stack availability + ratio/PEX evidence [U]; overlaps O3/O5 pool - count once"
+   },
+   "new_total_on_R0_kum2": [
+    426.89,
+    446.89
+   ],
+   "gap_vs_keepout_kum2": [
+    96.89,
+    116.89
+   ],
+   "fit_claim": false
+  },
+  "branch_chop_Int1x3": {
+   "adder": "branch_chop_Int1x3",
+   "area_kum2_E": [
+    1.0,
+    3.0
+   ],
+   "approved": false,
+   "A_in_slice_per_channel": {
+    "width_growth_um_at_Hu180": [
+     5.6,
+     16.7
+    ],
+    "per_channel_width_um": [
+     1.9,
+     5.6
+    ],
+    "interfaces_added": 0,
+    "matching": "identical per channel, adjacent OTA [P best]",
+    "risk": "slice pitch grows; Caz/switch parasitics on high-Z nodes [U]"
+   },
+   "B_shared_annex_east_west": {
+    "width_growth_um_at_Hu180": [
+     5.6,
+     16.7
+    ],
+    "interfaces_added": 1,
+    "matching": "channels see different distance/environment [E worse]",
+    "risk": "phi/star length asymmetry up to annex offset [U]"
+   },
+   "C_north_annex_full_width": {
+    "height_growth_um_at_W1650": [
+     0.6,
+     1.8
+    ],
+    "interfaces_added": 1,
+    "matching": "per-channel columns preserved if annex segmented per channel [P]",
+    "risk": "eats digital/SRAM north, thermal gradient [E]; fragmentation if annex not full-width usable [U]"
+   },
+   "D_over_block_under_routing": {
+    "frame_growth_um": [
+     0.0,
+     0.0
+    ],
+    "matching": "Caz over OTA/caps: coupling [U]",
+    "risk": "MIM/MOS stack availability + ratio/PEX evidence [U]; overlaps O3/O5 pool - count once"
+   },
+   "new_total_on_R0_kum2": [
+    397.89,
+    399.89
+   ],
+   "gap_vs_keepout_kum2": [
+    67.89,
+    69.89
+   ],
+   "fit_claim": false
+  },
+  "branch_chop_all6": {
+   "adder": "branch_chop_all6",
+   "area_kum2_E": [
+    2.0,
+    6.0
+   ],
+   "approved": false,
+   "A_in_slice_per_channel": {
+    "width_growth_um_at_Hu180": [
+     11.1,
+     33.3
+    ],
+    "per_channel_width_um": [
+     3.7,
+     11.1
+    ],
+    "interfaces_added": 0,
+    "matching": "identical per channel, adjacent OTA [P best]",
+    "risk": "slice pitch grows; Caz/switch parasitics on high-Z nodes [U]"
+   },
+   "B_shared_annex_east_west": {
+    "width_growth_um_at_Hu180": [
+     11.1,
+     33.3
+    ],
+    "interfaces_added": 1,
+    "matching": "channels see different distance/environment [E worse]",
+    "risk": "phi/star length asymmetry up to annex offset [U]"
+   },
+   "C_north_annex_full_width": {
+    "height_growth_um_at_W1650": [
+     1.2,
+     3.6
+    ],
+    "interfaces_added": 1,
+    "matching": "per-channel columns preserved if annex segmented per channel [P]",
+    "risk": "eats digital/SRAM north, thermal gradient [E]; fragmentation if annex not full-width usable [U]"
+   },
+   "D_over_block_under_routing": {
+    "frame_growth_um": [
+     0.0,
+     0.0
+    ],
+    "matching": "Caz over OTA/caps: coupling [U]",
+    "risk": "MIM/MOS stack availability + ratio/PEX evidence [U]; overlaps O3/O5 pool - count once"
+   },
+   "new_total_on_R0_kum2": [
+    398.89,
+    402.89
+   ],
+   "gap_vs_keepout_kum2": [
+    68.89,
+    72.89
+   ],
+   "fit_claim": false
+  }
+ },
+ "clock_power": {
+  "per_ota_uw_E": [
+   1.8,
+   7.1
+  ],
+  "int1x3_uw": [
+   5.4,
+   21.3
+  ],
+  "all6_uw": [
+   10.8,
+   42.6
+  ],
+  "pct_of_afe_4p77mW_all6": [
+   0.23,
+   0.89
+  ],
+  "pingpong_duplicate_bias_power": "[U] - OTA bias share not in sources; do not assume both OTAs biased"
+ },
+ "constraints_example_violations": [],
+ "fails_retained": [
+  "REG C05 MC FAIL",
+  "fnoicor=1 FAIL",
+  "20mV FAIL",
+  "AZ FAIL retained",
+  "AFE fit unproven"
+ ],
+ "gates": [
+  "adoption HOLD",
+  "B177 NOT approved",
+  "branch-chop 170+32 NOT approved",
+  "flicker/freeze/KLayout/RD-012/3h untouched",
+  "0 live/ngspice/MC"
+ ]
+}

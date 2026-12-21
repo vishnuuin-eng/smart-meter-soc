@@ -1,0 +1,77 @@
+{
+ "label": "OFFLINE5_IP_UNREGISTERED_NO_LIVE_NO_SPEC",
+ "ldo_synthetic": {
+  "accuracy_3p3_terms_1_0p5_0p4pct": {
+   "evidence": "SYNTHETIC_ARITHMETIC_ONLY",
+   "label": "UNREGISTERED",
+   "rss_v": 0.039185328887225125,
+   "rss_valid": true,
+   "vout_v": 3.3,
+   "worst_case_v": 0.06269999999999999
+  },
+  "cout_needed_f_50ma_2us_10mv": 9.999999999999999e-06,
+  "divider_iq_a_330k": 9.999999999999999e-06,
+  "dropout_v_100ma_2ohm": 0.2,
+  "efficiency_3p6_to_3p3_100ma_1ma_iq": 0.9075907590759076,
+  "load_step_dv_v_50ma": 0.015,
+  "psrr_cascade_40plus30_no_bypass_db": {
+   "best_db": 70,
+   "bypass": false,
+   "label": "UNREGISTERED",
+   "worst_db": 70
+  },
+  "psrr_cascade_60plus30_bypass0db": {
+   "best_db": 0.0002746762906482453,
+   "bypass": true,
+   "label": "UNREGISTERED",
+   "note": "phase unknown: bound only; bypass can cap cascade regardless of LDO PSRR",
+   "worst_db": -0.0002746676047586028
+  },
+  "vout_setpoint_v_1p2ref_r175": 3.3,
+  "window_synthetic": {
+   "headroom_margin_v": 0.10000000000000026,
+   "iq_within_budget": null,
+   "label": "UNREGISTERED",
+   "psrr_meets_d31": null,
+   "regulated_at_vin_min": true,
+   "stable_all_cout_esr_load": null,
+   "transient_within_sc_window": null,
+   "vdo_at_max_load_v": 0.2,
+   "verdict": "PASS_PARAMETRIC_HEADROOM_ONLY"
+  }
+ },
+ "rtc_synthetic": {
+  "check_startup_margin5": {
+   "current_within_always_on_budget": null,
+   "label": "UNREGISTERED",
+   "margin_vs_esr_max": 4.999999999999998,
+   "meets_margin_target": true,
+   "ppm_meets_metering_spec": null,
+   "rneg_ohm": 249999.9999999999,
+   "starts_at_all": true,
+   "switchover_glitch_safe": null,
+   "verdict": "PASS_PARAMETRIC_START_ONLY"
+  },
+  "gm_crit_s_esr50k_c25pf_margin5": 6.623379394865071e-06,
+  "loaded_freq_hz": 32770.42725925926,
+  "pulling_ppm_per_pf": -5.486968449931413,
+  "sec_per_day_20ppm": 1.7279999999999998,
+  "startup_tau_s_margin5": 0.11795338201608714,
+  "tc_ppm_k0p035_85c_t0_25": -126.00000000000001
+ },
+ "unknown_specs_U": [
+  "LDO Vin range/spectrum (PSU decision)",
+  "on-chip vs external LDO",
+  "Vout tolerance AVDD/DVDD",
+  "load inventory min/max/step",
+  "Iq budget",
+  "dropout/PSRR/transient targets (D-31 system limit)",
+  "Cout/ESR contract (pin/BOM)",
+  "compensation topology",
+  "crystal part ESR/CL/Cm/C0/drive",
+  "backup source",
+  "RTC ppm target (licensed metering spec)",
+  "temp-comp scope",
+  "POR/LDO/RTC inside AFE keepout or not (offline4 [U] row)"
+ ]
+}

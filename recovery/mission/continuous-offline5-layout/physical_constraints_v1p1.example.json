@@ -1,0 +1,116 @@
+{
+ "schema": "aeic.physical_constraints/1.1",
+ "extends": "aeic.physical_constraints/1.0 (continuous-next-physical)",
+ "ip": "AFE strip (3ch + shared), F5 preferred research, adoption HOLD",
+ "fit_claim": false,
+ "frame_trade": {
+  "w_um": 1650.0,
+  "hu_um": 180.0,
+  "guard_band_um": 20.0,
+  "r_max_P": 4.0,
+  "routing_instrip_frac": 1.0,
+  "int1_fixed_um": [
+   154.0,
+   156.0
+  ],
+  "note": "r_max/routing-frac are [P] sensitivities, declare per study; never default silently"
+ },
+ "overhead_budget": {
+  "routing_fraction_E": 0.25,
+  "ota_multiplier_E": 3.25,
+  "interface_sep_um_M_deck": {
+   "equipotential": 0.6,
+   "diff_potential": [
+    1.4,
+    1.7
+   ],
+   "dnwell_diff": 5.42
+  },
+  "tap_pitch_um_M_deck": [
+   15,
+   20
+  ],
+  "latchup_manual": {
+   "value": null,
+   "label": "U"
+  }
+ },
+ "adders": {
+  "AZ_CDS": {
+   "area_kum2_E": [
+    9.0,
+    15.0
+   ],
+   "approved": false,
+   "selected": false,
+   "placement_options": [
+    "A_in_slice",
+    "B_annex_EW",
+    "C_annex_north",
+    "D_over_block"
+   ]
+  },
+  "pingpong": {
+   "area_kum2_E": [
+    30.0,
+    50.0
+   ],
+   "approved": false,
+   "selected": false,
+   "placement_options": [
+    "A_in_slice",
+    "B_annex_EW",
+    "C_annex_north",
+    "D_over_block"
+   ]
+  },
+  "branch_chop_Int1x3": {
+   "area_kum2_E": [
+    1.0,
+    3.0
+   ],
+   "approved": false,
+   "selected": false,
+   "placement_options": [
+    "A_in_slice",
+    "B_annex_EW",
+    "C_annex_north",
+    "D_over_block"
+   ]
+  },
+  "branch_chop_all6": {
+   "area_kum2_E": [
+    2.0,
+    6.0
+   ],
+   "approved": false,
+   "selected": false,
+   "placement_options": [
+    "A_in_slice",
+    "B_annex_EW",
+    "C_annex_north",
+    "D_over_block"
+   ]
+  }
+ },
+ "matching": {
+  "dummy_fingers_each_end": {
+   "value": null,
+   "label": "U"
+  },
+  "cap_dummy_sharing_default": false,
+  "channel_orientation_identical_P": true
+ },
+ "abstain_when": [
+  "r_max or routing-frac undeclared",
+  "[U] rule value needed for a number",
+  "adder selected without approval flag",
+  "shelf infeasible at declared hu/r_max"
+ ],
+ "evidence_required": [
+  "drawn blocks O6 (bandgap/comp/switches first)",
+  "signed baseline D1-D4",
+  "DRC/LVS/PEX when layout gate opens",
+  "extracted nb star R/C"
+ ]
+}
