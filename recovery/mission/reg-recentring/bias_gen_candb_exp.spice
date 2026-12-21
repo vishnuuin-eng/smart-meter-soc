@@ -1,0 +1,11 @@
+* candB bias Rnb111k/Rpb162k fold ref40/8, EXPERIMENTAL control.
+.subckt bias_gen_candb_exp vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=8u m=4 par=4
+Rnb nb_cascn vdd 111k
+Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4 par=4
+Xmbnref nx pb_fold vss vss nfet_03v3 w=10u l=8u m=4 par=4
+Xmbpref px pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbpcs pb_cascp pb_cascp px vdd pfet_03v3 w=10u l=4u m=4 par=4
+Rpb pb_cascp vss 162k
+.ends bias_gen_candb_exp

@@ -1,0 +1,307 @@
+{
+  "status": "ANALYTIC_ONLY_NO_SIMULATOR_NO_PDK_NO_ADOPTION",
+  "labels": "process params [E/U] assumed ranges, NOT PDK-measured",
+  "contract_inputs_M": {
+    "cs_int1_f": 2e-12,
+    "cs_int2_f": 2.5e-13,
+    "vcm_v": 1.65,
+    "vin_lo_v": 0.9699999999999999,
+    "vin_hi_v": 2.33,
+    "eps_req_E": 0.00025
+  },
+  "ron_budget_ohm": {
+    "t250ns": {
+      "int1": 15071.045559652855,
+      "int2": 120568.36447722284
+    },
+    "t500ns": {
+      "int1": 30142.09111930571,
+      "int2": 241136.7289544457
+    },
+    "t1000ns": {
+      "int1": 60284.18223861142,
+      "int2": 482273.4579088914
+    },
+    "t1700ns": {
+      "int1": 102483.1098056394,
+      "int2": 819864.8784451152
+    }
+  },
+  "sizing_for_30ohm_int1": {
+    "tt_27C_3.3V": {
+      "wn_um": 47.23346828609987,
+      "wp_um": 122.80701754385964,
+      "wp_over_wn": 2.5999999999999996,
+      "ron_worst_ohm": 29.999999999999993,
+      "worst_vin": 0.9699999999999999,
+      "ron_at_vcm_ohm": 29.999999999999993,
+      "kn_prime_eff": 0.00013,
+      "kp_prime_eff": 5e-05,
+      "vthn_eff": 0.7,
+      "vthp_eff": 0.7,
+      "gate_load_f": 3.426315789473684e-13
+    },
+    "ss_27C_3.0V": {
+      "wn_um": 112.17948717948718,
+      "wp_um": 299.1452991452992,
+      "wp_over_wn": 2.666666666666667,
+      "ron_worst_ohm": 29.999999999999993,
+      "worst_vin": 2.15,
+      "ron_at_vcm_ohm": 29.999999999999993,
+      "kn_prime_eff": 8e-05,
+      "kp_prime_eff": 3e-05,
+      "vthn_eff": 0.85,
+      "vthp_eff": 0.85,
+      "gate_load_f": 8.288194444444445e-13
+    },
+    "ss_125C_3.0V": {
+      "wn_um": 139.77549667138916,
+      "wp_um": 372.73465779037116,
+      "wp_over_wn": 2.666666666666667,
+      "ron_worst_ohm": 29.999999999999993,
+      "worst_vin": 0.9699999999999999,
+      "ron_at_vcm_ohm": 30.0,
+      "kn_prime_eff": 5.2363350630083595e-05,
+      "kp_prime_eff": 1.9636256486281347e-05,
+      "vthn_eff": 0.703,
+      "vthp_eff": 0.703,
+      "gate_load_f": 1.0327079612404469e-12
+    },
+    "ss_125C_3.3V": {
+      "wn_um": 117.63576647000757,
+      "wp_um": 313.69537725335357,
+      "wp_over_wn": 2.666666666666667,
+      "ron_worst_ohm": 30.0,
+      "worst_vin": 0.9699999999999999,
+      "ron_at_vcm_ohm": 30.0,
+      "kn_prime_eff": 5.2363350630083595e-05,
+      "kp_prime_eff": 1.9636256486281347e-05,
+      "vthn_eff": 0.703,
+      "vthp_eff": 0.703,
+      "gate_load_f": 8.691322546025727e-13
+    },
+    "ff_125C_3.6V": {
+      "wn_um": 35.44136509889356,
+      "wp_um": 91.13493882572631,
+      "wp_over_wn": 2.5714285714285716,
+      "ron_worst_ohm": 30.0,
+      "worst_vin": 2.33,
+      "ron_at_vcm_ohm": 29.999999999999993,
+      "kn_prime_eff": 0.00011781753891768808,
+      "kp_prime_eff": 4.581793180132314e-05,
+      "vthn_eff": 0.403,
+      "vthp_eff": 0.403,
+      "gate_load_f": 2.5505125240810903e-13
+    }
+  },
+  "ron_vs_vin_tt_sized_ss_hot": {
+    "vin_0.500": 9.172217681797063,
+    "vin_0.970": 10.100909347037506,
+    "vin_1.251": 10.062887679189554,
+    "vin_1.650": 10.009388782667278,
+    "vin_2.049": 9.95645572690399,
+    "vin_2.330": 9.919511793730083,
+    "vin_2.800": 8.942912239752133
+  },
+  "injection_feedthrough": {
+    "int1": {
+      "wn_um": 139.77549667138916,
+      "wp_um": 372.73465779037116,
+      "inj_dv_net_at_vcm_v": 0.11256615785164345,
+      "inj_dv_nmos_v": -0.038773897496014204,
+      "inj_dv_pmos_v": 0.15134005534765765,
+      "inj_slope_v_per_v": 0.21973872872547973,
+      "inj_slope_equiv_uvrms_at_201mvpk": 31231.12777939068,
+      "feedthrough_dv_net_v": 0.09734785766804611,
+      "residual_slope_equiv_uvrms_by_mismatch_frac": {
+        "1": 31231.12777939068,
+        "0.05": 1561.5563889695338,
+        "0.01": 312.3112777939068,
+        "0.001": 31.231127779390686,
+        "0.0001": 3.123112777939068
+      },
+      "feedthrough_residual_uv_by_mismatch_frac": {
+        "1": 97347.85766804611,
+        "0.05": 4867.392883402306,
+        "0.01": 973.4785766804612,
+        "0.001": 97.34785766804612
+      }
+    },
+    "int2": {
+      "wn_um": 17.471937083923645,
+      "wp_um": 46.591832223796395,
+      "inj_dv_net_at_vcm_v": 0.11256615785164345,
+      "inj_dv_nmos_v": -0.038773897496014204,
+      "inj_dv_pmos_v": 0.15134005534765765,
+      "inj_slope_v_per_v": 0.21973872872547973,
+      "inj_slope_equiv_uvrms_at_201mvpk": 31231.12777939068,
+      "feedthrough_dv_net_v": 0.09734785766804611,
+      "residual_slope_equiv_uvrms_by_mismatch_frac": {
+        "1": 31231.12777939068,
+        "0.05": 1561.5563889695338,
+        "0.01": 312.3112777939068,
+        "0.001": 31.231127779390686,
+        "0.0001": 3.123112777939068
+      },
+      "feedthrough_residual_uv_by_mismatch_frac": {
+        "1": 97347.85766804611,
+        "0.05": 4867.392883402306,
+        "0.01": 973.4785766804612,
+        "0.001": 97.34785766804612
+      }
+    }
+  },
+  "ktc": {
+    "int1": {
+      "single_uvrms_per_sample_300K": 45.507949854942936,
+      "diff_uvrms_per_sample_300K": 64.35795988065503,
+      "diff_inband_uvrms_by_osr_E": {
+        "64": 8.044744985081879,
+        "128": 5.688493731867868,
+        "256": 4.022372492540939
+      }
+    },
+    "int2": {
+      "single_uvrms_per_sample_300K": 128.71591976131003,
+      "diff_uvrms_per_sample_300K": 182.03179941977174,
+      "diff_inband_uvrms_by_osr_E": {
+        "64": 22.753974927471468,
+        "128": 16.089489970163754,
+        "256": 11.376987463735734
+      }
+    }
+  },
+  "leakage": {
+    "int1": {
+      "budget_a_for_100uv": {
+        "t500ns": 3.999999999999999e-10,
+        "t2000ns": 9.999999999999998e-11,
+        "t10000ns": 2e-11
+      },
+      "droop_uv_at_500ns_by_ileak": {
+        "1e-09A": 250.0,
+        "1e-08A": 2500.0,
+        "1e-07A": 24999.999999999996,
+        "5e-07A": 125000.0
+      }
+    },
+    "int2": {
+      "budget_a_for_100uv": {
+        "t500ns": 4.999999999999999e-11,
+        "t2000ns": 1.2499999999999997e-11,
+        "t10000ns": 2.5e-12
+      },
+      "droop_uv_at_500ns_by_ileak": {
+        "1e-09A": 2000.0,
+        "1e-08A": 20000.0,
+        "1e-07A": 199999.99999999997,
+        "5e-07A": 1000000.0
+      }
+    }
+  },
+  "driver_level_shifter": {
+    "gate_load_one_int1_switch_f": 1.0327079612404469e-12,
+    "driver_width_um_for_50ns_ss_hot": {
+      "n": 0.13509776767922968,
+      "p": 0.3602607138112791
+    },
+    "driver_width_um_for_50ns_x12_switches_ss_hot": {
+      "n": 1.6211732121507563,
+      "p": 4.323128565735349
+    },
+    "ls_min_wn_over_wp_ratio": {
+      "ss": 2.4941135734072017,
+      "tt": 2.148760330578512,
+      "ff": 1.882222222222222
+    },
+    "dynamic_power_uw_per_switch_by_fs_assumed_E": {
+      "128000Hz": 1.4395122813322836,
+      "256000Hz": 2.879024562664567,
+      "1e+06Hz": 11.246189697908465
+    },
+    "note": "fs [U] assumed for sensitivity only; switch count/phase [U]"
+  },
+  "ron_vs_vin_ss_hot_sized_ss_hot": {
+    "vin_0.970": 29.999999999999993,
+    "vin_1.251": 29.999999999999993,
+    "vin_1.650": 30.0,
+    "vin_2.049": 29.999999999999993,
+    "vin_2.330": 29.391518131530418
+  },
+  "contract_ron_discrepancy": {
+    "contract_stated_ohm_P": 30.0,
+    "contract_formula_result_ohm": 30142.091119305704,
+    "ratio": 1004.7363706435234,
+    "status": "BLOCKED_OWNER_CORRECTION_OF_ACCEPTANCE_NUMBER"
+  },
+  "sizing_for_corrected_budget_ss_hot": {
+    "wn_um": 0.13911658894349008,
+    "wp_um": 0.3709775705159736,
+    "wp_over_wn": 2.666666666666667,
+    "ron_worst_ohm": 30142.091119305707,
+    "worst_vin": 0.9699999999999999,
+    "ron_at_vcm_ohm": 30142.091119305707
+  },
+  "practical_width_sensitivity_ss_hot_int1": {
+    "wn_1um": {
+      "wp_um": 2.666666666666667,
+      "ron_ohm": 4193.264900141675,
+      "tau_ns": 8.386529800283348,
+      "settling_residual_500ns": 1.2812004451035813e-26,
+      "inj_dv_net_at_vcm_mv": 0.8053354166666664,
+      "inj_slope_v_per_v": 0.0015720833333333335,
+      "inj_slope_equiv_uvrms_201mvpk_raw": 223.43778790366068,
+      "inj_slope_equiv_uvrms_1pct_residual": 2.2343778790366073,
+      "feedthrough_dv_net_mv": 0.7495877267502874,
+      "gate_load_ff": 7.3883333333333345
+    },
+    "wn_2um": {
+      "wp_um": 5.333333333333334,
+      "ron_ohm": 2096.6324500708374,
+      "tau_ns": 4.193264900141674,
+      "settling_residual_500ns": 1.6414745805336149e-52,
+      "inj_dv_net_at_vcm_mv": 1.6106708333333328,
+      "inj_slope_v_per_v": 0.003144166666666667,
+      "inj_slope_equiv_uvrms_201mvpk_raw": 446.87557580732135,
+      "inj_slope_equiv_uvrms_1pct_residual": 4.468755758073215,
+      "feedthrough_dv_net_mv": 1.498351813005694,
+      "gate_load_ff": 14.776666666666669
+    },
+    "wn_5um": {
+      "wp_um": 13.333333333333336,
+      "ron_ohm": 838.652980028335,
+      "tau_ns": 1.67730596005667,
+      "settling_residual_500ns": 3.452116187991401e-130,
+      "inj_dv_net_at_vcm_mv": 4.026677083333333,
+      "inj_slope_v_per_v": 0.007860416666666667,
+      "inj_slope_equiv_uvrms_201mvpk_raw": 1117.1889395183032,
+      "inj_slope_equiv_uvrms_1pct_residual": 11.171889395183033,
+      "feedthrough_dv_net_mv": 3.7397157816005993,
+      "gate_load_ff": 36.94166666666667
+    },
+    "wn_10um": {
+      "wp_um": 26.66666666666667,
+      "ron_ohm": 419.3264900141675,
+      "tau_ns": 0.838652980028335,
+      "settling_residual_500ns": 1.191710617539228e-259,
+      "inj_dv_net_at_vcm_mv": 8.053354166666667,
+      "inj_slope_v_per_v": 0.015720833333333333,
+      "inj_slope_equiv_uvrms_201mvpk_raw": 2234.3778790366064,
+      "inj_slope_equiv_uvrms_1pct_residual": 22.343778790366066,
+      "feedthrough_dv_net_mv": 7.458975634012931,
+      "gate_load_ff": 73.88333333333334
+    },
+    "wn_20um": {
+      "wp_um": 53.33333333333334,
+      "ron_ohm": 209.66324500708376,
+      "tau_ns": 0.4193264900141675,
+      "settling_residual_500ns": 0.0,
+      "inj_dv_net_at_vcm_mv": 16.106708333333334,
+      "inj_slope_v_per_v": 0.031441666666666666,
+      "inj_slope_equiv_uvrms_201mvpk_raw": 4468.755758073213,
+      "inj_slope_equiv_uvrms_1pct_residual": 44.68755758073213,
+      "feedthrough_dv_net_mv": 14.83679525222552,
+      "gate_load_ff": 147.76666666666668
+    }
+  }
+}

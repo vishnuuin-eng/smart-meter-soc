@@ -1,0 +1,213 @@
+{
+  "meta": {
+    "slice": "continuous-bg-comp analytic contracts (C3-2/C3-3)",
+    "live_or_ngspice": "none - offline analytic only",
+    "adoption": "none",
+    "push": "none",
+    "context": "smart a0eaeda AEIC 6daca23; REG248/AZ60/blind18 NOT approved (per task)",
+    "labels": "[M] measured in contracts, [E] analytic, [P] provisional, [U] unknown/abstain"
+  },
+  "bandgap": {
+    "brokaw": {
+      "t_k": 300.0,
+      "r2_over_r1": 9.403508771929825,
+      "delta_veb_v": 0.05375772229050663,
+      "coeff": 1.0,
+      "ptat_term_v": 0.5055112131177466,
+      "implied_veb_v": 0.7106887868822533,
+      "vref_v": 1.2162,
+      "coefficient_status": "coeff=1 assumed [E]; exact Brokaw coefficient from deck at execution [U]; implied Veb is derived, not measured"
+    },
+    "noise_gain": 10.403508771929825,
+    "servo_offset_per_mv_vos_v": 0.010403508771929826,
+    "psrr_dc_db_from_17mv_per_v": -35.391021572434525,
+    "psrr_contract_rounded_db": -35,
+    "supply_sensitivity_100mv": {
+      "dvdd_v": 0.1,
+      "dvref_v": 0.0017000000000000001,
+      "dvref_pct": 0.1397796415063312,
+      "energy_pct_if_vref_squared": 0.2795592830126624,
+      "status": "reconciles contract R-EN 0.28%/100mV only under energy~Vref^2 [E]; confirm exponent in C6 roll-up"
+    },
+    "tc_curvature": {
+      "eta_assumed": 3.0,
+      "vg_assumed_v": 1.17,
+      "t0_k": 300.0,
+      "veb0_implied_v": 0.7106887868822533,
+      "k_ptat_solved_v_per_k": 0.0017895573749191552,
+      "actual_ratio_ptat_slope_v_per_k": 0.0016850373770591553,
+      "slope_at_t0_v_per_k": 4.440892098500626e-14,
+      "vref_span_v": 0.0020869706960102707,
+      "box_tc_ppm_per_k": 13.727812504589842,
+      "measured_box_tc_ppm_per_k": 29.0,
+      "status": "curvature-only analytic floor [E] below measured 29 ppm/K; gap = resistor-TC mismatch, coeff/Veb error, servo drift etc [U]; not a regression pass, regress vs CP004 numbers at execution."
+    },
+    "ratio_tc_common_minus90_ppm": 0.0,
+    "trim": {
+      "full_units": 9,
+      "unit_um": 114.0,
+      "remainder_um": 46.0,
+      "dvref_per_um_v": 0.0004715589674605844,
+      "dtc_ppm_per_k_per_um": 1.292438106288945,
+      "status": "exact unit CC impossible at 9.4035 ratio [M]; segmented 9x114+46 centroid option preserves trim [M]; trim range/LSB [U]"
+    },
+    "poly_corner_plus20pct": {
+      "r_frac": 0.2,
+      "current_scale": 0.8333333333333334,
+      "dveb_v": -0.004713376847220501,
+      "trim_um_to_compensate": 9.995307421684165,
+      "status": "+/-20% poly corners [M PDK]; whether trim range covers this plus mismatch is execution item 2 [U]"
+    },
+    "poly_corner_minus20pct": {
+      "r_frac": -0.2,
+      "current_scale": 1.25,
+      "dveb_v": 0.0057687070408222315,
+      "trim_um_to_compensate": -12.233267605719773,
+      "status": "+/-20% poly corners [M PDK]; whether trim range covers this plus mismatch is execution item 2 [U]"
+    },
+    "noise_psd": "ABSTAIN: R1/R2 ohms + servo en not in contract (lengths only); output_noise_psd() ready for execution inputs",
+    "servo_mc_sigma_vref": "ABSTAIN [U]: MC Vos sigma not run; map = Vos x 10.4035",
+    "ac_psrr": "ABSTAIN [U]: unmeasured; DC -35.39 dB only"
+  },
+  "comparator": {
+    "tau_fit": {
+      "ss": {
+        "tau_ns": 11.685829831200616,
+        "intercept_c_ns": 272.10761756858767,
+        "residual_5mv_ns": 0.0,
+        "residual_20mv_ns": 0.0,
+        "dof": 0,
+        "measured_vid_range_mv": [
+          5.0,
+          20.0
+        ],
+        "status": "exact 2-point fit; residuals zero by construction, no goodness-of-fit; A_pre/t_pre not separable from 2 points"
+      },
+      "tt": {
+        "tau_ns": 4.183815618577992,
+        "intercept_c_ns": 93.23359147517334,
+        "residual_5mv_ns": 0.0,
+        "residual_20mv_ns": 0.0,
+        "dof": 0,
+        "measured_vid_range_mv": [
+          5.0,
+          20.0
+        ],
+        "status": "exact 2-point fit; residuals zero by construction, no goodness-of-fit; A_pre/t_pre not separable from 2 points"
+      },
+      "ff": {
+        "tau_ns": 2.8853900817779268,
+        "intercept_c_ns": 44.94385618977472,
+        "residual_5mv_ns": 0.0,
+        "residual_20mv_ns": 0.0,
+        "dof": 0,
+        "measured_vid_range_mv": [
+          5.0,
+          20.0
+        ],
+        "status": "exact 2-point fit; residuals zero by construction, no goodness-of-fit; A_pre/t_pre not separable from 2 points"
+      }
+    },
+    "delay_extrapolation_ss": [
+      {
+        "vid_mv": 0.1,
+        "delay_ns": 299.01523513717535,
+        "label": "EXTRAPOLATED"
+      },
+      {
+        "vid_mv": 0.5,
+        "delay_ns": 280.2076175685877,
+        "label": "EXTRAPOLATED"
+      },
+      {
+        "vid_mv": 1.0,
+        "delay_ns": 272.10761756858767,
+        "label": "EXTRAPOLATED"
+      },
+      {
+        "vid_mv": 5.0,
+        "delay_ns": 253.3,
+        "label": "INTERPOLATED"
+      },
+      {
+        "vid_mv": 10.0,
+        "delay_ns": 245.20000000000002,
+        "label": "INTERPOLATED"
+      },
+      {
+        "vid_mv": 20.0,
+        "delay_ns": 237.1,
+        "label": "INTERPOLATED"
+      }
+    ],
+    "vid_at_381ns": {
+      "ss": {
+        "delay_ns": 381.0,
+        "vid_mv": 8.976396919017628e-05,
+        "label": "EXTRAPOLATED"
+      },
+      "tt": {
+        "delay_ns": 381.0,
+        "vid_mv": 1.3454108553200382e-30,
+        "label": "EXTRAPOLATED"
+      },
+      "ff": {
+        "delay_ns": 381.0,
+        "vid_mv": 2.6212608611974093e-51,
+        "label": "EXTRAPOLATED"
+      }
+    },
+    "margin_ss_ns": 127.69999999999999,
+    "metastability_ss_at_margin": {
+      "t_resolve_ns": 127.69999999999999,
+      "tau_ns": 11.685829831200616,
+      "exp_factor": 1.7952793838035238e-05,
+      "label": "EXTRAPOLATED",
+      "status": "conditional regeneration factor only; not errors/decision without Vid distribution [U]; never measured at low rates"
+    },
+    "probit_plan": {
+      "n_per_point": 1000,
+      "se_p_at_half": 0.015811388300841896,
+      "vid_grid_in_sigma": [
+        -2.0,
+        -1.5,
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "vid_grid_mv_at_sigma_0p72": [
+        -1.44,
+        -1.08,
+        -0.72,
+        -0.36,
+        0.0,
+        0.36,
+        0.72,
+        1.08,
+        1.44
+      ],
+      "separation": "between-instance Vos spread = sigma_offset; within-instance repeated-decision sigma = sigma_noise; sigma_total^2 = sum of squares (independence assumed [E])",
+      "status": "plan only [P]; >=1000 decisions/point per contract; seeds/instance count frozen before execution"
+    },
+    "sigma_offset_mv_measured_offset_class": 0.72,
+    "sigma_noise": "ABSTAIN [U]: not separated; 0.72 mV is offset-class, not noise",
+    "kickback_budget": {
+      "cf2_f": 1e-12,
+      "q_max_100uv_c": 1e-16,
+      "q_max_500uv_c": 5e-16,
+      "headroom_after_84uv_c": 4.1599999999999996e-16,
+      "dv_per_fc_v": 0.001,
+      "status": "100uV limit provisional [P owner freezes]; headroom assumes worst-case additive residual+kickback [E]; Qkick itself [U] unmeasured"
+    },
+    "energy": {
+      "energy_pj_tt": 22.0,
+      "uw_per_mhz_per_ch": 22.0,
+      "uw_per_mhz_3ch": 66.0,
+      "status": "fs unknown [U]; multiply by fs[MHz]; ss/ff energy [U]"
+    }
+  }
+}

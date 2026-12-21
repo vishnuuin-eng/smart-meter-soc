@@ -1,4 +1,2 @@
-# Next action continuous
-
-F5 preferred research, REG conditional, adoption HOLD. P1 consumed 83/84, 1 retired. C2 done ed5d6ef 43/43.
-Next authorized: broader IP contracts execution prep, physical prep, backlog. Owner: REG recentring budget, F5/REG adoption, flicker architecture, freeze/A0, KLayout, standards, RD012, 3h paused.
+# Next action
+REG BLOCKED G1 34/248 disposition owner (clarify sat scope+W120 corrected rerun within budget / fresh cap / stop). AZ60/blind18 unapproved. Offline next: D-27 Ron contract correction owner, primitive qual prep, registry gaps. Gates adoption/flicker/freeze/KLayout/RD012/3h.
