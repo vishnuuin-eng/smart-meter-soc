@@ -1,0 +1,130 @@
+{
+ "status": "PROPOSAL_ONLY_NOT_APPROVED_NOT_RUN",
+ "live_spend_this_task": {
+  "ngspice": 0,
+  "mc": 0,
+  "behavioural": 0
+ },
+ "context": {
+  "subject": "C05 Int1-only",
+  "g0": "PASS mirror 11.40% PSD m1 / 3.98% m2, input 54.2 fold 34.4",
+  "g1_chop": "FAIL cold pair-avg 3873-5411uV all ron, tt/ss/ff/hot pass, ripple<=1.916mVpk, nochop cold 430uV PASS",
+  "g1_cds": "FAIL ping-pong dx 0.52-1.13V, cds_emb ~0.20V",
+  "retained_fails": [
+   "fnoicor=1 SNDR ~78.8dB",
+   "20mV",
+   "AZ IOS",
+   "CDS/ping-pong as decked"
+  ],
+  "adoption_freeze_rtl": "HOLD"
+ },
+ "policy_c": {
+  "policy": "c_foundry_model_validation",
+  "status": "PROPOSAL_ONLY_NOT_APPROVED_NOT_RUN",
+  "caps": {
+   "ngspice_noise_decks": 50,
+   "behavioural": 8,
+   "contingency_inside_cap": 6,
+   "wall_h": 3
+  },
+  "phases": [
+   {
+    "id": "C0",
+    "ngspice": 0,
+    "behavioural": 0,
+    "work": "foundry query pack (fnoicor percentile/lots/geometry/bias/temp qualification, as-extracted mean-vs-median, NOIA n/p identity, test-structure data)"
+   },
+   {
+    "id": "C1",
+    "ngspice": 18,
+    "behavioural": 0,
+    "work": "C05 OTA noise f0/f1 x {tt,ss,ff} x {-40,27,125}C (2x3x3): is f1/f0 ND ratio a uniform multiplier across PVT?"
+   },
+   {
+    "id": "C2",
+    "ngspice": 16,
+    "behavioural": 0,
+    "work": "const-W/L area x4 {input,fold,mirror_src,mirror_casc} x f0/f1 x {tt,cold}: share stability vs corner/setting (tt f1 rows exist [M], rerun only if deck freeze requires identical extraction)"
+   },
+   {
+    "id": "C3",
+    "ngspice": 10,
+    "behavioural": 0,
+    "work": "isolated-device flicker decks nfet/pfet_03v3: area {x1,x4} x bias {0.5x,1x} f1 + f0 ref (2x2x2+2): NOIA area/bias scaling-law consistency"
+   },
+   {
+    "id": "C4",
+    "ngspice": 0,
+    "behavioural": 8,
+    "work": "SYNTHETIC sensitivity: SNDR vs assumed flicker multiplier k in {1.0,1.25,1.52,1.75,2.0,2.5,3.0,3.37} @201mV (breakeven k*=1.52)"
+   },
+   {
+    "id": "contingency",
+    "ngspice": 6,
+    "behavioural": 0,
+    "work": "infra/extraction rerun ONLY, ledger-disclosed; no new grid points, no topology change"
+   }
+  ],
+  "stops": [
+   "C0 answer defines fnoicor=1 percentile <= breakeven-equivalent (k<=1.52 ND) -> stop C1-C3, policy (a) evidence-closed",
+   "C0 answer defines fnoicor=1 as required design corner (k~3.37) -> stop, policy (b) or spec disposition is owner's",
+   "C1 f1/f0 ratio spread >10% across PVT or C2 share shift >10pt -> stop, model not a uniform corner; auditor review before more spend",
+   "any headline C05 number contradicted -> stop and report",
+   "cap/wall reached -> stop, partial report; unspent expires, no carry-over"
+  ],
+  "acceptance": [
+   "evidence product only: fnoicor semantics + ratio/share stability table; this proposal CANNOT by itself close f1 SNDR or convert fnoicor to yield",
+   "dual-report f0/f1; 20mV FAIL retained; adoption/freeze/RTL HOLD unchanged",
+   "independent verification recomputes ND/ratio from raw, 0 extra decks"
+  ]
+ },
+ "policy_b_chop_discriminating_contingent": {
+  "status": "CONTINGENT_ON_POLICY_B_OWNER_APPROVAL_NOT_RUN",
+  "cap_ngspice": 48,
+  "rows": [
+   [
+    "ablation: gate-swap only / nd-swap only / both, cold+tt",
+    6
+   ],
+   [
+    "break-before-make dead time {0,5,20,50}ns cold (+tt ref)",
+    5
+   ],
+   [
+    "swap placement: dead-time start/mid/end + phi1-mid, cold",
+    4
+   ],
+   [
+    "nb ideal voltage source {1.458,1.683,1.791}V cold + nb decoupling cap {1,10}pF cold",
+    5
+   ],
+   [
+    "corner decomposition: ss{-40,0,27}C x Vdd{3.0,3.3} + tt-40C, ron100",
+    7
+   ],
+   [
+    "ron {100,300,1000,3000} cold+tt (window, not minimum)",
+    8
+   ],
+   [
+    "clock ramp {0.2,2,10}ns + vt {0.5,1.65} cold (overlap test)",
+    5
+   ],
+   [
+    "differential Cov mismatch {0,1,2}fF + gate-node Cov cold/tt",
+    4
+   ],
+   [
+    "controls: no-chop cold, candB-hot gain-collapse, F5-hot",
+    3
+   ],
+   [
+    "contingency infra/extraction only",
+    1
+   ]
+  ]
+ },
+ "breakeven_flicker_multiplier_vs_f0": 1.5206563823998285,
+ "owner_approval_wording_c": "Approve flicker model/foundry validation max 50 ngspice noise decks + 8 behavioural, acceptance unchanged, f1/20mV FAIL retained, adoption HOLD",
+ "owner_approval_wording_b_contingent": "Approve chop cold-swap discriminating matrix max 48 ngspice, D-27 switch-timing/headroom space only, acceptance unchanged, adoption HOLD"
+}

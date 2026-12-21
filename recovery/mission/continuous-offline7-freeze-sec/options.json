@@ -1,0 +1,911 @@
+{
+ "label": "OFFLINE7_FREEZE_SEC_DECISION_PREP",
+ "live_evals": 0,
+ "approved": false,
+ "freeze_signed": false,
+ "anchors_[M_from_offline6]": {
+  "efuse_bits_32x8": 256,
+  "efuse_area_mm2": 0.081,
+  "efuse128x8_area_mm2_[E]": 0.17,
+  "fw_reserve_b": 1666,
+  "stack_margin_b": 212,
+  "fw_bytes": 14718,
+  "logic_cells": 37030,
+  "logic_mm2": 1.037,
+  "sram_mm2": 3.109,
+  "die_mm2": 10.889999999999999,
+  "sram_bits": 163840,
+  "overlay_count": 13,
+  "vref_v": 1.216,
+  "avdd_nom_v": 3.3,
+  "sec_t_descendants_[M_graph]": 14
+ },
+ "sec_t": {
+  "frontier_max_rollback_bits": {
+   "efuse_32x8_256b_[M]": {
+    "rom_pinned_or_se_no_secret_in_efuse": {
+     "trim0b_[P]": 250,
+     "trim16b_[P]": 234,
+     "trim32b_[P]": 218,
+     "trim48b_[P]": 202,
+     "trim64b_[P]": 186
+    },
+    "hash128_or_cmac_key128": {
+     "trim0b_[P]": 122,
+     "trim16b_[P]": 106,
+     "trim32b_[P]": 90,
+     "trim48b_[P]": 74,
+     "trim64b_[P]": 58
+    },
+    "hash160": {
+     "trim0b_[P]": 90,
+     "trim16b_[P]": 74,
+     "trim32b_[P]": 58,
+     "trim48b_[P]": 42,
+     "trim64b_[P]": 26
+    },
+    "hash256": {
+     "trim0b_[P]": -6,
+     "trim16b_[P]": -22,
+     "trim32b_[P]": -38,
+     "trim48b_[P]": -54,
+     "trim64b_[P]": -70
+    }
+   },
+   "efuse_128x8_1024b_[E_class]": {
+    "rom_pinned_or_se_no_secret_in_efuse": {
+     "trim0b_[P]": 1018,
+     "trim16b_[P]": 1002,
+     "trim32b_[P]": 986,
+     "trim48b_[P]": 970,
+     "trim64b_[P]": 954
+    },
+    "hash128_or_cmac_key128": {
+     "trim0b_[P]": 890,
+     "trim16b_[P]": 874,
+     "trim32b_[P]": 858,
+     "trim48b_[P]": 842,
+     "trim64b_[P]": 826
+    },
+    "hash160": {
+     "trim0b_[P]": 858,
+     "trim16b_[P]": 842,
+     "trim32b_[P]": 826,
+     "trim48b_[P]": 810,
+     "trim64b_[P]": 794
+    },
+    "hash256": {
+     "trim0b_[P]": 762,
+     "trim16b_[P]": 746,
+     "trim32b_[P]": 730,
+     "trim48b_[P]": 714,
+     "trim64b_[P]": 698
+    }
+   }
+  },
+  "cadence_matrix_trim32_[P]": {
+   "rom_pinned": {
+    "monthly_5yr": {
+     "rollback_steps": 60,
+     "total_bits": 98,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "monthly_10yr": {
+     "rollback_steps": 120,
+     "total_bits": 158,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "monthly_15yr": {
+     "rollback_steps": 180,
+     "total_bits": 218,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "quarterly_5yr": {
+     "rollback_steps": 20,
+     "total_bits": 58,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "quarterly_10yr": {
+     "rollback_steps": 40,
+     "total_bits": 78,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "quarterly_15yr": {
+     "rollback_steps": 60,
+     "total_bits": 98,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "semiannual_5yr": {
+     "rollback_steps": 10,
+     "total_bits": 48,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "semiannual_10yr": {
+     "rollback_steps": 20,
+     "total_bits": 58,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "semiannual_15yr": {
+     "rollback_steps": 30,
+     "total_bits": 68,
+     "fits_256b": true,
+     "fits_1024b": true
+    }
+   },
+   "hash128_or_cmac128": {
+    "monthly_5yr": {
+     "rollback_steps": 60,
+     "total_bits": 226,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "monthly_10yr": {
+     "rollback_steps": 120,
+     "total_bits": 286,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "monthly_15yr": {
+     "rollback_steps": 180,
+     "total_bits": 346,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "quarterly_5yr": {
+     "rollback_steps": 20,
+     "total_bits": 186,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "quarterly_10yr": {
+     "rollback_steps": 40,
+     "total_bits": 206,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "quarterly_15yr": {
+     "rollback_steps": 60,
+     "total_bits": 226,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "semiannual_5yr": {
+     "rollback_steps": 10,
+     "total_bits": 176,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "semiannual_10yr": {
+     "rollback_steps": 20,
+     "total_bits": 186,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "semiannual_15yr": {
+     "rollback_steps": 30,
+     "total_bits": 196,
+     "fits_256b": true,
+     "fits_1024b": true
+    }
+   },
+   "hash160": {
+    "monthly_5yr": {
+     "rollback_steps": 60,
+     "total_bits": 258,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "monthly_10yr": {
+     "rollback_steps": 120,
+     "total_bits": 318,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "monthly_15yr": {
+     "rollback_steps": 180,
+     "total_bits": 378,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "quarterly_5yr": {
+     "rollback_steps": 20,
+     "total_bits": 218,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "quarterly_10yr": {
+     "rollback_steps": 40,
+     "total_bits": 238,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "quarterly_15yr": {
+     "rollback_steps": 60,
+     "total_bits": 258,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "semiannual_5yr": {
+     "rollback_steps": 10,
+     "total_bits": 208,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "semiannual_10yr": {
+     "rollback_steps": 20,
+     "total_bits": 218,
+     "fits_256b": true,
+     "fits_1024b": true
+    },
+    "semiannual_15yr": {
+     "rollback_steps": 30,
+     "total_bits": 228,
+     "fits_256b": true,
+     "fits_1024b": true
+    }
+   },
+   "hash256": {
+    "monthly_5yr": {
+     "rollback_steps": 60,
+     "total_bits": 354,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "monthly_10yr": {
+     "rollback_steps": 120,
+     "total_bits": 414,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "monthly_15yr": {
+     "rollback_steps": 180,
+     "total_bits": 474,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "quarterly_5yr": {
+     "rollback_steps": 20,
+     "total_bits": 314,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "quarterly_10yr": {
+     "rollback_steps": 40,
+     "total_bits": 334,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "quarterly_15yr": {
+     "rollback_steps": 60,
+     "total_bits": 354,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "semiannual_5yr": {
+     "rollback_steps": 10,
+     "total_bits": 304,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "semiannual_10yr": {
+     "rollback_steps": 20,
+     "total_bits": 314,
+     "fits_256b": false,
+     "fits_1024b": true
+    },
+    "semiannual_15yr": {
+     "rollback_steps": 30,
+     "total_bits": 324,
+     "fits_256b": false,
+     "fits_1024b": true
+    }
+   }
+  },
+  "rotation_slots_[P]": {
+   "hash128_x2slots": {
+    "slots": 2,
+    "slot_bits": 128,
+    "total_bits": 326,
+    "fits_256b": false,
+    "fits_1024b": true
+   },
+   "hash160_x2slots": {
+    "slots": 2,
+    "slot_bits": 160,
+    "total_bits": 390,
+    "fits_256b": false,
+    "fits_1024b": true
+   },
+   "cmac128_x2slots": {
+    "slots": 2,
+    "slot_bits": 128,
+    "total_bits": 326,
+    "fits_256b": false,
+    "fits_1024b": true
+   },
+   "hybrid_rom_slot1_plus_efuse_hash128_slot2": {
+    "slots": 1,
+    "slot_bits": 128,
+    "total_bits": 198,
+    "fits_256b": true,
+    "fits_1024b": true
+   },
+   "rom_pinned_slots_per_mask": 1
+  },
+  "rom_size_scenarios": {
+   "verify_code_3KB_[E]": {
+    "rom_bits": 24576,
+    "plus_hash32B_bits": 24832,
+    "macro_area_mm2": null,
+    "parser_code_b": null
+   },
+   "verify_code_4KB_[E]": {
+    "rom_bits": 32768,
+    "plus_hash32B_bits": 33024,
+    "macro_area_mm2": null,
+    "parser_code_b": null
+   },
+   "verify_code_6KB_[E]": {
+    "rom_bits": 49152,
+    "plus_hash32B_bits": 49408,
+    "macro_area_mm2": null,
+    "parser_code_b": null
+   },
+   "verify_code_8KB_[E]": {
+    "rom_bits": 65536,
+    "plus_hash32B_bits": 65792,
+    "macro_area_mm2": null,
+    "parser_code_b": null
+   }
+  },
+  "fw_fit_[M_reserve_E_code]": {
+   "ed25519_code_b_[E]": [
+    3000,
+    6000
+   ],
+   "imem_reserve_b_[M]": 1666,
+   "resident_verify_fits": false,
+   "aes_cmac_code_b_[E]": [
+    300,
+    600
+   ],
+   "parser_code_b": null
+  },
+  "provisioning_options_[P]": [
+   {
+    "option": "A_integrity_only",
+    "secret_location": "none",
+    "per_device_unique": false,
+    "rotation": "n/a",
+    "residual": "production claim BLOCKED without waiver"
+   },
+   {
+    "option": "B_rom_pinned_hash",
+    "secret_location": "mask ROM",
+    "per_device_unique": false,
+    "rotation": "new mask only (1 slot/mask)",
+    "residual": "ROM bug/key compromise unpatchable in field"
+   },
+   {
+    "option": "B_efuse_hash",
+    "secret_location": "eFuse per lot/device programming",
+    "per_device_unique": "possible_[P]",
+    "rotation": "only if 2nd slot reserved up front (priced)",
+    "residual": "truncation policy [P/U]; 5V program rail [U]"
+   },
+   {
+    "option": "C_cmac_key128",
+    "secret_location": "eFuse, factory-injected per device",
+    "per_device_unique": true,
+    "rotation": "only if 2nd slot reserved; rekey = new slot",
+    "residual": "verify key = sign key; injection site = cloning risk; key database custody [U]"
+   },
+   {
+    "option": "D_external_se",
+    "secret_location": "external SE",
+    "per_device_unique": true,
+    "rotation": "SE-dependent_[U]",
+    "residual": "BOM [U]; bus snooping without secure channel"
+   }
+  ]
+ },
+ "dft_scope": {
+  "bundles_at_5pct_5000pat_10MHz_[E_S]": {
+   "D0_functional_only_waiver": {
+    "scan_adder_kum2_[E]": 0.0,
+    "flops_[S]": 3703,
+    "chain_len": 0,
+    "shift_s_per_die_[S]": 0.0,
+    "shift_hours_per_1000_dies_[S]": 0.0,
+    "dedicated_pins_[P_model]": 0,
+    "coverage_pct": null
+   },
+   "D1_scan_1chain": {
+    "scan_adder_kum2_[E]": 51.85,
+    "flops_[S]": 3703,
+    "chain_len": 3703,
+    "shift_s_per_die_[S]": 1.852,
+    "shift_hours_per_1000_dies_[S]": 0.514,
+    "dedicated_pins_[P_model]": 4,
+    "coverage_pct": null
+   },
+   "D2_scan_4chain": {
+    "scan_adder_kum2_[E]": 51.85,
+    "flops_[S]": 3703,
+    "chain_len": 926,
+    "shift_s_per_die_[S]": 0.4635,
+    "shift_hours_per_1000_dies_[S]": 0.129,
+    "dedicated_pins_[P_model]": 10,
+    "coverage_pct": null
+   },
+   "D3_scan_8chain": {
+    "scan_adder_kum2_[E]": 51.85,
+    "flops_[S]": 3703,
+    "chain_len": 463,
+    "shift_s_per_die_[S]": 0.232,
+    "shift_hours_per_1000_dies_[S]": 0.064,
+    "dedicated_pins_[P_model]": 18,
+    "coverage_pct": null
+   }
+  },
+  "shift_s_sensitivity_4chain_[S]": {
+   "pat1000_tester1MHz_4chain": 0.927,
+   "pat1000_tester10MHz_4chain": 0.0927,
+   "pat1000_tester50MHz_4chain": 0.0185,
+   "pat5000_tester1MHz_4chain": 4.635,
+   "pat5000_tester10MHz_4chain": 0.4635,
+   "pat5000_tester50MHz_4chain": 0.0927,
+   "pat20000_tester1MHz_4chain": 18.54,
+   "pat20000_tester10MHz_4chain": 1.854,
+   "pat20000_tester50MHz_4chain": 0.3708
+  },
+  "scan_area_band_kum2_[E]": {
+   "3pct": 31.1,
+   "5pct": 51.8,
+   "8pct": 83.0,
+   "12pct": 124.4
+  },
+  "lbist_controller_area_kum2": null,
+  "analog_mux_area_kum2": null,
+  "analog_mux_leakage_limit": null,
+  "coverage_pct": null,
+  "mbist": {
+   "sram_bits_[M]": 163840,
+   "sram_pct_of_die_[M]": 28.55,
+   "rows": {
+    "march_6ops": {
+     "mbist_ms_at_10MHz_1op_per_cycle_[S]": 98.3,
+     "cpu_march_ms_5cyc_per_op_10MHz_[S]": 491.5,
+     "cpu_march_ms_20cyc_per_op_10MHz_[S]": 1966.1
+    },
+    "march_10ops": {
+     "mbist_ms_at_10MHz_1op_per_cycle_[S]": 163.84,
+     "cpu_march_ms_5cyc_per_op_10MHz_[S]": 819.2,
+     "cpu_march_ms_20cyc_per_op_10MHz_[S]": 3276.8
+    },
+    "march_14ops": {
+     "mbist_ms_at_10MHz_1op_per_cycle_[S]": 229.38,
+     "cpu_march_ms_5cyc_per_op_10MHz_[S]": 1146.9,
+     "cpu_march_ms_20cyc_per_op_10MHz_[S]": 4587.5
+    }
+   },
+   "macro_test_interface": null,
+   "mbist_controller_area_kum2": null,
+   "retention_pause_ms": null
+  }
+ },
+ "por": {
+  "holdup": {
+   "matrix": {
+    "C47uF_dV0.2V": {
+     "charge_uc_[S]": 9.4,
+     "save_ms_at_10mA_[S]": 0.94,
+     "save_ms_at_50mA_[S]": 0.19
+    },
+    "C47uF_dV0.3V": {
+     "charge_uc_[S]": 14.1,
+     "save_ms_at_10mA_[S]": 1.41,
+     "save_ms_at_50mA_[S]": 0.28
+    },
+    "C47uF_dV0.5V": {
+     "charge_uc_[S]": 23.5,
+     "save_ms_at_10mA_[S]": 2.35,
+     "save_ms_at_50mA_[S]": 0.47
+    },
+    "C100uF_dV0.2V": {
+     "charge_uc_[S]": 20.0,
+     "save_ms_at_10mA_[S]": 2.0,
+     "save_ms_at_50mA_[S]": 0.4
+    },
+    "C100uF_dV0.3V": {
+     "charge_uc_[S]": 30.0,
+     "save_ms_at_10mA_[S]": 3.0,
+     "save_ms_at_50mA_[S]": 0.6
+    },
+    "C100uF_dV0.5V": {
+     "charge_uc_[S]": 50.0,
+     "save_ms_at_10mA_[S]": 5.0,
+     "save_ms_at_50mA_[S]": 1.0
+    },
+    "C220uF_dV0.2V": {
+     "charge_uc_[S]": 44.0,
+     "save_ms_at_10mA_[S]": 4.4,
+     "save_ms_at_50mA_[S]": 0.88
+    },
+    "C220uF_dV0.3V": {
+     "charge_uc_[S]": 66.0,
+     "save_ms_at_10mA_[S]": 6.6,
+     "save_ms_at_50mA_[S]": 1.32
+    },
+    "C220uF_dV0.5V": {
+     "charge_uc_[S]": 110.0,
+     "save_ms_at_10mA_[S]": 11.0,
+     "save_ms_at_50mA_[S]": 2.2
+    },
+    "C470uF_dV0.2V": {
+     "charge_uc_[S]": 94.0,
+     "save_ms_at_10mA_[S]": 9.4,
+     "save_ms_at_50mA_[S]": 1.88
+    },
+    "C470uF_dV0.3V": {
+     "charge_uc_[S]": 141.0,
+     "save_ms_at_10mA_[S]": 14.1,
+     "save_ms_at_50mA_[S]": 2.82
+    },
+    "C470uF_dV0.5V": {
+     "charge_uc_[S]": 235.0,
+     "save_ms_at_10mA_[S]": 23.5,
+     "save_ms_at_50mA_[S]": 4.7
+    },
+    "C1000uF_dV0.2V": {
+     "charge_uc_[S]": 200.0,
+     "save_ms_at_10mA_[S]": 20.0,
+     "save_ms_at_50mA_[S]": 4.0
+    },
+    "C1000uF_dV0.3V": {
+     "charge_uc_[S]": 300.0,
+     "save_ms_at_10mA_[S]": 30.0,
+     "save_ms_at_50mA_[S]": 6.0
+    },
+    "C1000uF_dV0.5V": {
+     "charge_uc_[S]": 500.0,
+     "save_ms_at_10mA_[S]": 50.0,
+     "save_ms_at_50mA_[S]": 10.0
+    }
+   },
+   "derating_[P_scenarios]": {
+    "50mA_5ms_dV0.3_eff1.0": {
+     "effective_uf_[S]": 833.3,
+     "nominal_uf_at_effective_frac_[S]": 833.3
+    },
+    "50mA_5ms_dV0.3_eff0.7": {
+     "effective_uf_[S]": 833.3,
+     "nominal_uf_at_effective_frac_[S]": 1190.5
+    },
+    "50mA_5ms_dV0.3_eff0.5": {
+     "effective_uf_[S]": 833.3,
+     "nominal_uf_at_effective_frac_[S]": 1666.7
+    }
+   }
+  },
+  "window_examples_[S]": {
+   "synth_A_vmin3.0_ripple25m_err25m_hyst75m_sep100m_[S]": {
+    "window_v": 0.3,
+    "consumed_v": 0.25,
+    "slack_v": 0.05,
+    "feasible_as_stated": true
+   },
+   "synth_B_same_but_sep530m_470uF_class_[S]": {
+    "window_v": 0.3,
+    "consumed_v": 0.68,
+    "slack_v": -0.38,
+    "feasible_as_stated": false
+   },
+   "synth_C_vmin2.7_ripple50m_err50m_hyst150m_sep530m_[S]": {
+    "window_v": 0.6,
+    "consumed_v": 0.83,
+    "slack_v": -0.23,
+    "feasible_as_stated": false
+   }
+  },
+  "divider_[P_Iq_S_leak]": {
+   "iq_1uA_[P]": {
+    "r_total_ohm": 3300000,
+    "power_uw": 3.3,
+    "leak_err_mv_at_vth2.7_leak10nA_[S]": 6.0,
+    "leak_err_mv_at_vth2.7_leak100nA_[S]": 60.0,
+    "leak_err_mv_at_vth2.7_leak1uA_[S]": 600.0
+   },
+   "iq_2uA_[P]": {
+    "r_total_ohm": 1650000,
+    "power_uw": 6.6,
+    "leak_err_mv_at_vth2.7_leak10nA_[S]": 3.0,
+    "leak_err_mv_at_vth2.7_leak100nA_[S]": 30.0,
+    "leak_err_mv_at_vth2.7_leak1uA_[S]": 300.0
+   },
+   "iq_5uA_[P]": {
+    "r_total_ohm": 660000,
+    "power_uw": 16.5,
+    "leak_err_mv_at_vth2.7_leak10nA_[S]": 1.2,
+    "leak_err_mv_at_vth2.7_leak100nA_[S]": 12.0,
+    "leak_err_mv_at_vth2.7_leak1uA_[S]": 120.0
+   },
+   "iq_10uA_[P]": {
+    "r_total_ohm": 330000,
+    "power_uw": 33.0,
+    "leak_err_mv_at_vth2.7_leak10nA_[S]": 0.6,
+    "leak_err_mv_at_vth2.7_leak100nA_[S]": 6.0,
+    "leak_err_mv_at_vth2.7_leak1uA_[S]": 60.0
+   }
+  },
+  "hysteresis_floor_form_[P]": "deltaV > ripple_pp + 2*err_total",
+  "threshold_values": null
+ },
+ "owner_inputs_exact": {
+  "SEC-T": [
+   {
+    "id": "SEC-T1",
+    "input": "threat scope: board-access attacker in/out; invasive + side-channel in/out (explicit)",
+    "unit": "enum",
+    "unlocks": "option A/B/C/D admissibility",
+    "if_missing": "no option can be ruled in or out"
+   },
+   {
+    "id": "SEC-T2",
+    "input": "option pick A/B/C/D; if B: hash in ROM vs eFuse and truncation length if eFuse",
+    "unit": "enum+bits",
+    "unlocks": "eFuse/ROM sizing, SEC-FIT, SEC-PROV",
+    "if_missing": "all options stay priced, none designed"
+   },
+   {
+    "id": "SEC-T3",
+    "input": "signed-update cadence x service life (updates/yr, years) = rollback steps promised",
+    "unit": "steps",
+    "unlocks": "unary rollback bits; 256b vs 1024b eFuse class",
+    "if_missing": "eFuse size undecidable (offline6 finding 2)"
+   },
+   {
+    "id": "SEC-T4",
+    "input": "trim-bit ceiling shared with SEC budget (max bits analog trim may claim)",
+    "unit": "bits",
+    "unlocks": "frontier row in sec_frontier",
+    "if_missing": "32b [P] placeholder only; C/B-128 break if trim>90b at 32 rollback steps (corrects offline6 '>58b' slip: 58b was the spare at trim=32, not the break-even)"
+   },
+   {
+    "id": "SEC-T5",
+    "input": "key-rotation policy: slots reserved (1/2), per-batch vs fleet-wide key, compromise response",
+    "unit": "enum+slots",
+    "unlocks": "ROM (1 slot/mask) vs eFuse slots",
+    "if_missing": "rotation assumed impossible; state it or reserve it"
+   },
+   {
+    "id": "SEC-T6",
+    "input": "provisioning site + who holds signing/device keys (factory, test house, in-house HSM)",
+    "unit": "enum",
+    "unlocks": "SEC-PROV ordering, cloning-risk acceptance for C",
+    "if_missing": "lifecycle drill cannot be written"
+   },
+   {
+    "id": "SEC-T7",
+    "input": "boot-time budget for hash+verify",
+    "unit": "ms",
+    "unlocks": "SEC-FIT acceptance (14.7-147ms [S] band)",
+    "if_missing": "latency measured later has no pass/fail"
+   }
+  ],
+  "DFT-SCOPE": [
+   {
+    "id": "DFT-1",
+    "input": "scope pick: none-waiver / scan / scan+MBIST / +analog mux / LBIST",
+    "unit": "enum",
+    "unlocks": "RTL/netlist change set before freeze",
+    "if_missing": "freeze prices DFT blind (31-124 kum2 [E] band)"
+   },
+   {
+    "id": "DFT-2",
+    "input": "sort-time budget per die and tester clock",
+    "unit": "s/die, MHz",
+    "unlocks": "chain count + pattern budget",
+    "if_missing": "shift time swings >100x across [S] scenarios"
+   },
+   {
+    "id": "DFT-3",
+    "input": "dedicated DFT pin budget",
+    "unit": "pins",
+    "unlocks": "max chains (2/chain+2 shared [P model])",
+    "if_missing": "chain count capped by unknown pad ring [U]"
+   },
+   {
+    "id": "DFT-4",
+    "input": "coverage target + who sets it (customer/internal/waiver)",
+    "unit": "% or waiver",
+    "unlocks": "ATPG pattern count; acceptance for M2",
+    "if_missing": "coverage stays null; no % claimable"
+   },
+   {
+    "id": "DFT-5",
+    "input": "SRAM macro test-interface documentation (foundry/OCD doc or written absence)",
+    "unit": "document",
+    "unlocks": "MBIST vs CPU-March fallback choice",
+    "if_missing": "MBIST row BLOCKED; 28.6% of die functional-only"
+   },
+   {
+    "id": "DFT-6",
+    "input": "analog observable list + leakage limit into sense path",
+    "unit": "list, nA",
+    "unlocks": "analog mux scope",
+    "if_missing": "mux matrix only, no sizing (leakage [U])"
+   },
+   {
+    "id": "DFT-7",
+    "input": "retention/pause test requirement for SRAM",
+    "unit": "ms or none",
+    "unlocks": "MBIST/CPU-March total test time",
+    "if_missing": "test time quoted without retention term"
+   }
+  ],
+  "POR": [
+   {
+    "id": "POR-1",
+    "input": "vmin_op: lowest rail voltage at which logic/analog must still work",
+    "unit": "V",
+    "unlocks": "threshold window (por_window_check)",
+    "if_missing": "no threshold number is derivable"
+   },
+   {
+    "id": "POR-2",
+    "input": "PSU/LDO ripple_pp at POR sense point + bypass register (D-31)",
+    "unit": "mVpp",
+    "unlocks": "hysteresis floor > ripple + 2*err",
+    "if_missing": "hysteresis stays an inequality"
+   },
+   {
+    "id": "POR-3",
+    "input": "D-24 save budget: current x time, and accept-loss yes/no",
+    "unit": "mA, ms, bool",
+    "unlocks": "warn-fall separation + board cap class",
+    "if_missing": "833uF-class surprise stays hidden in board BOM"
+   },
+   {
+    "id": "POR-4",
+    "input": "board cap ceiling (max uF / size / cost the board accepts) + derating assumption",
+    "unit": "uF, frac",
+    "unlocks": "separation feasible or save budget must shrink",
+    "if_missing": "cap options unpriced against board"
+   },
+   {
+    "id": "POR-5",
+    "input": "POR Iq budget (always-on current)",
+    "unit": "uA",
+    "unlocks": "divider R_total + leakage-error row",
+    "if_missing": "1-10uA [P] band; area/noise untraded"
+   },
+   {
+    "id": "POR-6",
+    "input": "bias_valid voltage + RTC-rail supervision scope (supervised or not)",
+    "unit": "V, bool",
+    "unlocks": "por_n release contract across IP",
+    "if_missing": "interface freeze only, sequencing [P]"
+   },
+   {
+    "id": "POR-7",
+    "input": "threshold programmability: fixed divider vs trim/register bits (bits charged to SEC-T4 budget)",
+    "unit": "enum+bits",
+    "unlocks": "whether threshold values may post-date freeze",
+    "if_missing": "values must freeze with the divider"
+   }
+  ]
+ },
+ "proposals_not_approved": [
+  {
+   "id": "O7-SEC-DECIDE",
+   "kind": "offline",
+   "cap": "0 live; owner fills SEC-T1..T7 form (this package) + 1-page signed disposition",
+   "approved": false,
+   "prereq": "none",
+   "unlocks": "SEC-T (14 descendants [M graph])",
+   "stop": "any field blank -> that row stays [U], no default assumed",
+   "acceptance": "every field enum/number or explicit waiver text"
+  },
+  {
+   "id": "O7-EFUSE-ROM-PAPER",
+   "kind": "offline",
+   "cap": "0 live; 10 PDK/foundry inventory checks (eFuse 32x8+128x8, ROM macro classes, 5V program rail, program time/current, read disturb)",
+   "approved": false,
+   "prereq": "SEC-T2 shortlist (refines O6-EFUSE-PAPER, not additive)",
+   "unlocks": "ROM vs eFuse area/program costing [M]",
+   "stop": "PDK silent -> foundry-query list, no invented macro",
+   "acceptance": "each check answered with doc ref or [U]+query"
+  },
+  {
+   "id": "O7-SEC-FIT",
+   "kind": "live-builds",
+   "cap": "max 6 target builds + 3 host suites (same ceiling as O6-SEC-FIT, not additive)",
+   "approved": false,
+   "prereq": "SEC-T2 + SEC-T7 boot budget",
+   "unlocks": "parser+verify code/stack/cycles measured",
+   "stop": "toolchain unavailable -> BLOCKED, no install",
+   "acceptance": "code+stack vs 1666B/212B [M]; latency vs SEC-T7"
+  },
+  {
+   "id": "O7-DFT-DECIDE",
+   "kind": "offline",
+   "cap": "0 live; owner fills DFT-1..DFT-7 form",
+   "approved": false,
+   "prereq": "none",
+   "unlocks": "DFT-SCOPE pick or written functional-only waiver",
+   "stop": "DFT-5 doc absent -> MBIST row stays BLOCKED",
+   "acceptance": "scope enum + budgets or waiver text"
+  },
+  {
+   "id": "O7-DFT-FEAS",
+   "kind": "live-synthesis",
+   "cap": "max 4 synth runs / 120 min, no PnR, no ATPG install (same ceiling as O6-DFT-FEAS/M2)",
+   "approved": false,
+   "prereq": "DFT-1 shortlist incl. waiver option",
+   "unlocks": "scan area/timing delta [E]->[M]; flop count [U]->[M]",
+   "stop": "SRAM interface undocumented -> MBIST row BLOCKED, scan rows still reported",
+   "acceptance": "delta vs 37030-cell/1.037mm2 [M] baseline; coverage still null without ATPG"
+  },
+  {
+   "id": "O7-CPU-MARCH-PAPER",
+   "kind": "offline",
+   "cap": "0 live; 1 design note: CPU-driven March via functional SRAM port (test-mode entry, lock interaction with SEC-T, code size estimate [E])",
+   "approved": false,
+   "prereq": "DFT-5 outcome (only if no macro test mode)",
+   "unlocks": "SRAM screening fallback without MBIST macro risk",
+   "stop": "test-mode entry conflicts DFT lock -> requirement record only",
+   "acceptance": "time table vs DFT-2 budget; lock ordering fenced"
+  },
+  {
+   "id": "O7-POR-DECIDE",
+   "kind": "offline",
+   "cap": "0 live; owner fills POR-1..POR-7 form; window checker rerun on stated numbers",
+   "approved": false,
+   "prereq": "PSU/LDO + D-24 owners named",
+   "unlocks": "POR thresholds derivable; board cap class priced",
+   "stop": "window slack <0 -> owner moves a term; no silent relaxation",
+   "acceptance": "por_window_check feasible_as_stated on owner numbers"
+  },
+  {
+   "id": "O7-POR-SIM",
+   "kind": "live-ngspice",
+   "cap": "max 12 ngspice decks (divider+comparator threshold/hysteresis/Iq at tt/ss/ff x 2 supply points), 0 MC",
+   "approved": false,
+   "prereq": "O7-POR-DECIDE complete + POR-7 programmability pick",
+   "unlocks": "threshold error err term [U]->measured; hysteresis check",
+   "stop": "owner numbers incomplete -> do not spend; decks unspent expire",
+   "acceptance": "err vs POR-2 inequality; Iq vs POR-5; no adoption claim"
+  },
+  {
+   "id": "O7-LIFECYCLE-DRILL",
+   "kind": "offline",
+   "cap": "16 host/paper cases, test keys only, 0 RTL (same ceiling as O6, not additive)",
+   "approved": false,
+   "prereq": "SEC-T2/T6 + DFT-1 picks",
+   "unlocks": "provisioning/DFT-lock ordering evidence",
+   "stop": "case needs RTL -> requirement record only",
+   "acceptance": "forbidden orderings fenced; FA path defined"
+  }
+ ],
+ "fails_retained": [
+  "production security FAIL (CRC != authentication)",
+  "fnoicor=1 FAIL",
+  "20 mV FAIL",
+  "REG C05 MC FAIL",
+  "DRT not converged (259)",
+  "AFE fit unproven",
+  "CPA unknown",
+  "coverage_pct null (no ATPG)",
+  "die_slack_claim null"
+ ],
+ "die_slack_claim": null
+}

@@ -1,2 +1,2 @@
 # Next action
-Owner: cold purpose/sigma/cal pick + B extraction redesign; flicker policy a/b/c (+chop cold-swap design if c); SEC-T/DFT-SCOPE/POR inputs. No live/adoption/architecture until approval. Offline IP/layout/AEIC continue. Gates freeze/KLayout/RD012/3h.
+Owner: B v2 cap177 + cold purpose/sigma/cal/Vos-scale picks; flicker policy a/b/c (rec c cap50+8, a interim, b cap48 contingent); SEC-T/DFT/POR 21 inputs. No live/adoption/architecture/freeze until approval. Offline continue. Gates KLayout/RD012/3h.
