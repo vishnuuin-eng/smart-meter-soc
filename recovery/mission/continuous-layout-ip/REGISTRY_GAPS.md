@@ -50,14 +50,16 @@ design + characterisation, in that order.
   resistance in series — GAP-SW-05 coupling).
 - Holdout: fit on tt/27 °C Vin sweep at 2 geometries; holdout =
   ss/hot + ff/cold Vin sweeps at a third geometry, blind. Failing-
-  first: predict Ron ≤30 Ω Int1 budget [E] at ss/hot before running.
+  first: predict Ron ≤30.1 kΩ Int1 budget [E, arithmetic corrected
+  2026-12-21; superseded text said ≤30 Ω, 1005× error] at ss/hot.
 - Metric: max |Ron_model − Ron_sim|/Ron_sim over Vin; provisional
   ≤10% [P] and no sign error on budget pass/fail.
 
 ### GAP-SW-02 Settling residual (switch + OTA in series)
 - Form: τ = Ron·Cs; ε = exp(−t_phase/τ); requirement
-  Ron ≤ t_phase/(Cs·ln(1/ε_req)); ε_req=2.5e-4 ⇒ Ron ≤ ~30 Ω at
-  t_phase≈500 ns, Cs=2 pF [E]. OTA settling adds in series — this
+  Ron ≤ t_phase/(Cs·ln(1/ε_req)); ε_req=2.5e-4 ⇒ Ron ≤ **30.1 kΩ**
+  at t_phase≈500 ns, Cs=2 pF [E arithmetic corrected 2026-12-21;
+  superseded ~30 Ω preserved in correction note]. OTA settling adds in series — this
   equation alone must never certify SC ≤500 µV.
 - Fence: t_phase from adc_timing deck at execution [U here — do not
   assume fs]; Cs ∈ {2 pF Int1, 0.25 pF Int2} classes.

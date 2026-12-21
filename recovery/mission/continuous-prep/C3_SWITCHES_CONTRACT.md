@@ -1,6 +1,19 @@
 # C3-1 Sampling switches + level shifters — design contract (D-27)
 
-**Prep only. No switch designed, no deck run.** Priority P0 product:
+**Prep only. No switch designed, no deck run.**
+
+> **ARITHMETIC CORRECTION 2026-12-21 (flagged to owner, acceptance freeze
+> still owner-gated):** §3/§4 previously stated Ron ≤ ~30 Ω. Its own
+> formula gives 500 ns/(2 pF·ln 4000) = **30.1 kΩ Int1** (241 kΩ Int2
+> at 0.25 pF) — a 1005× arithmetic error, superseded below and preserved
+> here for audit. This corrects arithmetic only; it does **not** freeze
+> acceptance, relax any product spec, or authorize switch design/live
+> decks. Caveats: series-switch count, switch pole inside OTA loop
+> (τ≈8.4 ns ⇒ ~19 MHz at Wn=1 µm [E]), and DAC/reference path remain
+> [U] and must be measured under a separately approved budget. Sizing
+> driver is charge injection/feedthrough, not Ron. See
+> `continuous-d27/SWITCH_ANALYTIC_SIZING.md` §1 and
+> `continuous-d27-correction/CORRECTION_NOTE.md`. Priority P0 product:
 largest analog gap; blocks AFE integration [M defect register].
 
 ## 1. Current evidence
@@ -39,9 +52,11 @@ owner gate. Confirm interface freeze first (CP006 note [M]).
 - Settling: τ = Ron·Cs; residual ε = exp(−t_phase/τ) (+ OTA settling
   in series). Requirement form: Ron ≤ t_phase/(Cs·ln(1/ε_req)).
   With Cs=2 pF, ε_req=2.5e-4 (≈500 µV on 2 V step [E]) ⇒ ln≈8.3;
-  if t_phase≈500 ns [E from harness sampling], Ron ≤ ~30 Ω at ss/hot
-  [E]. Ideal 20 Ω in sims is therefore **not** automatically safe
-  margin — sizing must prove Ron(Vin) ≤ budget at worst corner.
+  if t_phase≈500 ns [E from harness sampling], Ron ≤ **30.1 kΩ** at
+  ss/hot [E arithmetic, corrected 2026-12-21; superseded text said
+  ~30 Ω]. Ideal 20 Ω in sims is ~1500× inside this switch-only
+  settling budget; sizing must still prove Ron(Vin), injection,
+  feedthrough and OTA-loop interaction at worst corner.
 - Charge injection: ΔV = α·Qch/Cs, Qch = W·L·Cox·(Vgs−Vth),
   α≈0.5 split [E, layout/clock-slope dependent]; signal-dependent
   part d(ΔV)/dVin is the distortion term; constant part = offset,
@@ -63,7 +78,7 @@ owner gate. Confirm interface freeze first (CP006 note [M]).
 ## 4. Acceptance [P — owner freezes numbers before execution]
 | Metric | Provisional acceptance | Basis |
 |---|---|---|
-| Ron(Vin) ss/hot, full Vin range | ≤30 Ω Int1 path; Int2 scaled by Cs ratio | §3 settling [E] |
+| Ron(Vin) ss/hot, full Vin range | ≤30.1 kΩ Int1 path; ≤241 kΩ Int2 (corrected arithmetic, owner freeze pending) | §3 settling [E] |
 | SC dx err with real switches, tt/ss/ff + ff+125/V3.6 | ≤500 µV (preserved) | Day-2 harness [M] |
 | Signal-dependent injection residual | ≤2 µVrms equiv. in-band contribution | ND budget: total for 85 dB @201 mVpk ≈8 µVrms [E]; OTA ND 4.72 [M] leaves limited headroom |
 | Feedthrough residual (diff.) | reported µV vs Vin/CM; budget TBD owner | [U] |

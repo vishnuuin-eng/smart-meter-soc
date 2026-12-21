@@ -1,0 +1,51 @@
+{
+ "evidence": "E/U analytic, no layout/fit claim",
+ "ron_budget_ohm": {
+  "int1_500ns_2pf": 30142,
+  "int2_500ns_0p25pf": 241137,
+  "superseded_ohm": 30,
+  "ratio": 1005
+ },
+ "rows": [
+  {
+   "case": "practical Wn1",
+   "wn_um": 1,
+   "wp_um": 2.7,
+   "gate_um2": 1.29,
+   "layout_cell_um2_factor3_5": [
+    3.9,
+    6.5
+   ],
+   "x24_switches_mm2_factor4": 0.00012
+  },
+  {
+   "case": "practical Wn2",
+   "wn_um": 2,
+   "wp_um": 5.3,
+   "gate_um2": 2.55,
+   "layout_cell_um2_factor3_5": [
+    7.7,
+    12.8
+   ],
+   "x24_switches_mm2_factor4": 0.00025
+  },
+  {
+   "case": "superseded 30ohm ss/hot",
+   "wn_um": 140,
+   "wp_um": 373,
+   "gate_um2": 179.55,
+   "layout_cell_um2_factor3_5": [
+    538.6,
+    897.7
+   ],
+   "x24_switches_mm2_factor4": 0.01724
+  }
+ ],
+ "unknowns": [
+  "switch count/phase",
+  "fs",
+  "LS/driver area",
+  "guard-ring rules (KLayout blocked)",
+  "matching residual"
+ ]
+}

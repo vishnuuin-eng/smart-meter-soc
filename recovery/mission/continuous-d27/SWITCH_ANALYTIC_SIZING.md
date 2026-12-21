@@ -19,6 +19,11 @@ Vthn=|Vthp| = 0.85/0.70/0.55 V; Cox=4.9 fF/µm²; Cov=0.30 fF/µm; L=0.35 µm.
 Hot [E]: k′∝T^−1.5, dVth/dT=−1.5 mV/K ⇒ ss/125 °C: k′n=52.4, k′p=19.6 µA/V²,
 Vth=0.703 V.
 
+**Correction applied 2026-12-21:** contract §3/§4 and REGISTRY_GAPS
+GAP-SW-01/02 arithmetic corrected to 30.1 kΩ/241 kΩ, flagged to
+owner; acceptance freeze and any live characterisation remain
+gated. Historical 30 Ω analysis below preserved as superseded.
+
 ## 1. Headline finding — contract Ron acceptance is 1000× off its own formula
 
 **FAIL / BLOCKED (owner correction of the [P] acceptance number).**
