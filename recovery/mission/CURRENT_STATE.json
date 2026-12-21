@@ -1,6 +1,6 @@
 {
  "schema": "aeic-gf180-mission/current-state/1.0",
- "updated": "2026-12-21-day2",
+ "updated": "2026-12-21-continuous",
  "mission": "AEIC-GF180 Persistent Engineering Mission; smart meter = validation platform",
  "master_plan": "v1.1, 18 sprints, SMIC180 two-stage op-amp MVP (unchanged)",
  "commits": {
@@ -12,7 +12,10 @@
   "rd011b_remote": "286f922",
   "day1_smart": "8f55186",
   "day1_aeic": "942add2",
-  "day2_aeic_local": "84acc6e"
+  "day2_aeic_local": "84acc6e",
+  "day2_smart": "219fcf9",
+  "day2_aeic_pushed": "c02b51c",
+  "c2_aeic_local": "ed5d6ef"
  },
  "smart_meter": {
   "pdk": "GF180MCU gf180mcuD open_pdks 354ca965b3ea7bc881dc849e27f00d1e1d7a2376",
@@ -37,7 +40,8 @@
    "A_baseline": "80.53 dB f0 FAIL",
    "B_candB_manual": "87.80 dB f0, 6240 um2 OTA+bias, 0.5140 mW",
    "C_aeic": "88.00 dB f0, 4994 um2, 0.5134 mW, PM 32.4deg, ff SC settling 596uV>500uV FAIL; adoption OWNER_APPROVAL_REQUIRED",
-   "F5_preferred_research": "88.11dB f0, SC 11/11/11uV, max stress 210uV ff+V3.6, 4474um2, 0.5123mW; shared-bias six OTA PASS matched pair; Rnb -20% stress FAIL; production HOLD"
+   "F5_preferred_research": "88.11dB f0, SC 11/11/11uV, max stress 210uV ff+V3.6, 4474um2, 0.5123mW; shared-bias six OTA PASS matched pair; Rnb -20% stress FAIL; production HOLD",
+   "REG_regulated_bias": "CONDITIONAL_PASS 83/84 evals, SC 10.4/7.7/9.8uV, ff+V3.6 11.2uV, tolerance class deleted, ss+V3.0 503.6uV FAIL retained, recentring W90-120 recommended, adoption HOLD"
   },
   "rtl_freeze": "candidate CP005-FREEZE-CANDIDATE-1 verified 33/33 hashes, form UNSIGNED, A0 not launched",
   "routing": "DRT not converged; preserved 259 viol @iter4; 231@iter5 UNVERIFIED, do not cite",
@@ -65,12 +69,14 @@
   "candidate_c_ff_iteration": "CONSUMED 165/200 complete; unused 35 retired, not new budget",
   "a0_if_signed": "240 min cap",
   "expansion": "owner approval",
-  "continuous_mission": "workstreams 1-8 within existing authorization, checkpoint meaningful milestones only"
+  "continuous_mission": "workstreams 1-8 within existing authorization, checkpoint meaningful milestones only",
+  "regulated_bias_p1": "CONSUMED 83/84 owner approved 2026-12-21 23:01 IST; 1 unspent retired"
  },
  "paused": "3-hourly smart-meter job paused 2026-12-21; do not resume without owner instruction",
  "verdicts": {
   "cp007": "CONDITIONAL_PASS bounded, OWNER_APPROVAL_REQUIRED",
   "cp008": "CONDITIONAL_PASS pilot, Candidate C conditional, OWNER_APPROVAL_REQUIRED",
-  "day2": "CONDITIONAL_PASS shared-bias + model corrections; F5 preferred research, adoption HOLD"
+  "day2": "CONDITIONAL_PASS shared-bias + model corrections; F5 preferred research, adoption HOLD",
+  "continuous": "C2 router VERIFIED 43/43, holdout max1.80deg; C3/C5/C6 prep; C7 holdout/CPA unknown; P1 CONDITIONAL_PASS"
  }
 }

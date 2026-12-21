@@ -1,0 +1,44 @@
+start_REG_1us
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.subckt bias_x vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xsrcn nb_cascn pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbncs nb_cascn nb_cascn nx nx nfet_03v3 w=10u l=4u m=6 par=6
+Xmbnref nx nx vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xmbpref px px vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmbpcs pb_cascp pb_cascp px px pfet_03v3 w=10u l=4u m=12 par=12
+Xsrcp pb_cascp pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+.ends bias_x
+.subckt ota_x inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.ends ota_x
+
+Vdd vdd 0 PWL(0 0 1e-06 3.3 2.3e-05 3.3)
+Bpb pb_tail 0 I={12u*min(max(v(vdd),0)/3.3,1)}
+Bnb 0 pb_fold I={12u*min(max(v(vdd),0)/3.3,1)}
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_x
+Vin inp 0 DC 1.65
+Xota inp out out vdd 0 pb_tail pb_fold nb_cascn ota_x
+Cl out 0 1p
+Cnb nb_cascn 0 2p
+Cpb pb_cascp 0 2p
+.tran 1e-08 2.3e-05 0 1e-08 uic
+.ic v(out)=0 v(nb_cascn)=0 v(pb_cascp)=0
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/regulated-bias-p1/decks/start_REG_1us.raw v(vdd) v(nb_cascn) v(pb_cascp) v(out) v(pb_tail) v(pb_fold)
+.endc
+.end

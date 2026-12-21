@@ -1,0 +1,46 @@
+ac_REG_ff_V3.6
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.subckt bias_x vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xsrcn nb_cascn pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbncs nb_cascn nb_cascn nx nx nfet_03v3 w=10u l=4u m=6 par=6
+Xmbnref nx nx vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xmbpref px px vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmbpcs pb_cascp pb_cascp px px pfet_03v3 w=10u l=4u m=12 par=12
+Xsrcp pb_cascp pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+.ends bias_x
+.subckt ota_x inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.ends ota_x
+Vdd vdd 0 3.6
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_x
+
+Va inp 0 DC 1.65 AC 0.5
+Vb innsrc 0 DC 0 AC -0.5
+Cac innsrc inn 10n
+Lservo out inn 100
+Xota inp inn out vdd 0 pb_tail pb_fold nb_cascn ota_x
+Cl out 0 1p
+.control
+op
+print i(vdd) v(out)
+ac dec 20 1k 10g
+setplot ac1
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/regulated-bias-p1/decks/ac_REG_ff_V3.6_ac.raw v(out)
+.endc
+.end

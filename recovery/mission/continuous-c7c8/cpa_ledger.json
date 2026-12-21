@@ -1,0 +1,184 @@
+{
+ "schema": "aeic-gf180-mission/c7-cpa-telemetry/1.0",
+ "headline_cpa": "unknown",
+ "attempts": [
+  {
+   "attempt_id": "CP008-C",
+   "task": "AEIC router generation Candidate C (5 ngspice-feedback iterations)",
+   "started": "2026-12-20",
+   "outcome": "conditional_candidate_ff_settling_FAIL_not_adopted",
+   "categories": {
+    "characterization": {
+     "value": 40986,
+     "kind": "measured",
+     "unit": "lut_op_points_95s_wall",
+     "provenance": "cp008-integration/CP008_PILOT_REPORT.md Part2"
+    },
+    "generation_evals": {
+     "value": 8277,
+     "kind": "measured",
+     "unit": "evaluator_calls (154066 LUT predict, 174395 equation evals)",
+     "provenance": "CP008_PILOT_REPORT.md Part3"
+    },
+    "verification": {
+     "value": 3,
+     "kind": "measured",
+     "unit": "candidates A/B/C identical-condition ngspice matrix",
+     "provenance": "CP008_PILOT_REPORT.md Part4"
+    },
+    "human_time": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "hours",
+     "unknown_reason": "unrecorded"
+    },
+    "compute_wall": {
+     "value": 668,
+     "kind": "measured",
+     "unit": "s generation wall (+95s LUT char)",
+     "provenance": "CP008_PILOT_REPORT.md Part3"
+    },
+    "failure_cost": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "cost",
+     "unknown_reason": "C1-C4 failed iterations counted in evals; no cost rate"
+    },
+    "n_verified_valid": {
+     "value": 0,
+     "kind": "measured",
+     "unit": "designs (C conditional, ff settling FAIL; adoption owner-gated)",
+     "provenance": "CP008 verdict"
+    }
+   },
+   "validation_errors": [],
+   "headline": {
+    "cpa": null,
+    "status": "unknown",
+    "blocking_categories": [
+     "human_time",
+     "failure_cost"
+    ]
+   }
+  },
+  {
+   "attempt_id": "DAY1-F5",
+   "task": "Candidate C FF settling bounded iteration -> F5 experimental",
+   "started": "2026-12-21",
+   "outcome": "preferred_research_candidate_production_HOLD",
+   "categories": {
+    "characterization": {
+     "value": 0,
+     "kind": "measured",
+     "unit": "new points (reused CP008 LUT/equations)",
+     "provenance": "mission/DAILY_REPORT_2026-12-21.md"
+    },
+    "generation_evals": {
+     "value": 165,
+     "kind": "measured",
+     "unit": "solver evaluations of 200 authorized (12 ablation+60 router-abstain+5 model+40 shortlist+24 stress+24 rnb sweep); 35 retired unused",
+     "provenance": "candidate-c-settling/metrics.json eval_ledger"
+    },
+    "verification": {
+     "value": 322,
+     "kind": "measured",
+     "unit": "decks on disk incl diagnostics+independent verify matrix+MC (not in 165)",
+     "provenance": "candidate-c-settling/decks count 2026-12-21"
+    },
+    "human_time": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "hours",
+     "unknown_reason": "unrecorded"
+    },
+    "compute_wall": {
+     "value": 35,
+     "kind": "measured",
+     "unit": "min approx (metrics.json wall_min_approx; router abstain 10.0s of it)",
+     "provenance": "candidate-c-settling/metrics.json+router_results.json"
+    },
+    "failure_cost": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "cost",
+     "unknown_reason": "router abstained 60/60 evals; no cost rate"
+    },
+    "n_verified_valid": {
+     "value": 0,
+     "kind": "measured",
+     "unit": "designs (F5 research-only, adoption HOLD)",
+     "provenance": "Day1 verdict"
+    }
+   },
+   "validation_errors": [],
+   "headline": {
+    "cpa": null,
+    "status": "unknown",
+    "blocking_categories": [
+     "human_time",
+     "failure_cost"
+    ]
+   }
+  },
+  {
+   "attempt_id": "DAY2-SHARED-BIAS",
+   "task": "F5 shared-bias six-OTA qualification + AEIC model-defect corrections",
+   "started": "2026-12-21",
+   "outcome": "conditional_pass_research_adoption_HOLD",
+   "categories": {
+    "characterization": {
+     "value": 0,
+     "kind": "measured",
+     "unit": "new points",
+     "provenance": "mission/DAILY_REPORT_2026-12-21-DAY2.md"
+    },
+    "generation_evals": {
+     "value": 0,
+     "kind": "measured",
+     "unit": "solver evals (qualification, not generation)",
+     "provenance": "day2-shared-bias/REPORT.md"
+    },
+    "verification": {
+     "value": 238,
+     "kind": "measured",
+     "unit": "cell decks + 800 MC trials + afe3 OP/comp/tran per report (300 decks on disk incl extras; counts not reconciled here)",
+     "provenance": "day2-shared-bias/REPORT.md"
+    },
+    "human_time": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "hours",
+     "unknown_reason": "unrecorded"
+    },
+    "compute_wall": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "s",
+     "unknown_reason": "not totalled in report (afe3 tran ~232s/variant recorded)"
+    },
+    "failure_cost": {
+     "value": null,
+     "kind": "unknown",
+     "unit": "cost",
+     "unknown_reason": "Rnb-20% stress FAIL retained; no cost rate"
+    },
+    "n_verified_valid": {
+     "value": 0,
+     "kind": "measured",
+     "unit": "designs (adoption HOLD)",
+     "provenance": "Day2 verdict"
+    }
+   },
+   "validation_errors": [],
+   "headline": {
+    "cpa": null,
+    "status": "unknown",
+    "blocking_categories": [
+     "human_time",
+     "compute_wall",
+     "failure_cost"
+    ]
+   }
+  }
+ ]
+}

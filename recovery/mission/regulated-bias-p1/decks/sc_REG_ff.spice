@@ -1,0 +1,58 @@
+sc_REG_ff
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.subckt bias_x vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xsrcn nb_cascn pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbncs nb_cascn nb_cascn nx nx nfet_03v3 w=10u l=4u m=6 par=6
+Xmbnref nx nx vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xmbpref px px vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmbpcs pb_cascp pb_cascp px px pfet_03v3 w=10u l=4u m=12 par=12
+Xsrcp pb_cascp pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+.ends bias_x
+.subckt ota_x inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.ends ota_x
+Vdd vdd 0 3.3
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_x
+
+Vcm vcm 0 1.65
+Xota vcm n1 out vdd 0 pb_tail pb_fold nb_cascn ota_x
+Cs ns nb1 2p
+Cd nd nb1 2p
+Cf out n1 4p
+Cl out 0 1p
+.model swmod sw(vt=0.5 vh=0.05 ron=20 roff=1e10)
+S1 ns vin phi1 0 swmod
+S2 ns vcm phi2 0 swmod
+S3 nb1 vcm phi1 0 swmod
+S1d nd vdac phi1 0 swmod
+S2d nd vcm phi2 0 swmod
+S4 nb1 n1 phi2 0 swmod
+Srst out n1 rst 0 swmod
+Vin vin 0 PWL(0 2.05 1220.703n 2.05 1221.703n 1.25 2441.406n 1.25 2442.406n 2.05 3662.109n 2.05 3663.109n 1.25 4882.812n 1.25 4883.812n 2.05 6103.516n 2.05 6104.516n 1.25 7324.219n 1.25 7325.219n 2.05 8544.922n 2.05 8545.922n 1.25 9765.625n 1.25 9766.625n 2.05 10986.328n 2.05 10987.328n 1.25 12207.031n 1.25 12208.031n 2.05 13427.734n 2.05 13428.734n 1.25 14648.438n 1.25)
+Vdac vdac 0 1.65
+Vphi1 phi1 0 PULSE(0 3.3 0 2n 2n 534n 1220.7031n)
+Vphi2 phi2 0 PULSE(0 3.3 610n 2n 2n 534n 1220.7031n)
+Vrst rst 0 PULSE(0 3.3 0 2n 2n 40n 2.92969e-05)
+.ic v(out)=1.65 v(n1)=1.65 v(ns)=1.65 v(nd)=1.65 v(nb1)=1.65
+.tran 0.5n 1.46484e-05 0 0.5n uic
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/regulated-bias-p1/decks/sc_REG_ff.raw v(out)
+.endc
+.end
