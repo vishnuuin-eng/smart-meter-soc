@@ -1,0 +1,96 @@
+toolchain: Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+cflags: --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -fno-jump-tables -ffunction-sections -fdata-sections -ffreestanding -nostdlib -nostartfiles -fstack-usage -Wall -Wextra
+== compile authz.c ==
+clang: warning: argument unused during compilation: '-nostartfiles' [-Wunused-command-line-argument]
+compile authz rc=0
+== compile audit.c ==
+clang: warning: argument unused during compilation: '-nostartfiles' [-Wunused-command-line-argument]
+compile audit rc=0
+== compile keychange.c ==
+clang: warning: argument unused during compilation: '-nostartfiles' [-Wunused-command-line-argument]
+compile keychange rc=0
+== link (gc-sections, undefined roots, map) ==
+link rc=0
+== llvm-size -A authz.o ==
+authz.o  :
+section                           size   addr
+.text                                0      0
+.text.authz_decide                 126      0
+.text.authz_channel_allowed         34      0
+.text.authz_is_mutating             28      0
+.text.authz_mutation_trace_ok      106      0
+.rodata.k_cmds                      40      0
+.comment                            87      0
+.note.GNU-stack                      0      0
+.riscv.attributes                   63      0
+.llvm_addrsig                        0      0
+Total                              484
+
+
+size authz rc=0
+== llvm-size -A audit.o ==
+audit.o  :
+section                      size   addr
+.text                           0      0
+.text.audit_init               26      0
+.text.audit_ready              34      0
+.text.audit_reserve           134      0
+.text.audit_commit            146      0
+.text.audit_note_denied        16      0
+.text.audit_denied_count       10      0
+.text.audit_head_slot          10      0
+.bss..L_MergedGlobals          56      0
+.comment                       87      0
+.note.GNU-stack                 0      0
+.riscv.attributes              63      0
+.llvm_addrsig                   1      0
+Total                         583
+
+
+size audit rc=0
+== llvm-size -A keychange.o ==
+keychange.o  :
+section                       size   addr
+.text                            0      0
+.text.counter_fresh_check       36      0
+.text.keychange_init            18      0
+.text.keychange_begin           38      0
+.text.keychange_commit          36      0
+.comment                        87      0
+.note.GNU-stack                  0      0
+.riscv.attributes               63      0
+.llvm_addrsig                    0      0
+Total                          278
+
+
+size keychange rc=0
+== llvm-size -A hostbuild.elf ==
+hostbuild.elf  :
+section               size    addr
+.rodata                 40   65780
+.text                  792   69916
+.bss                    56   74804
+.comment               113       0
+.riscv.attributes       63       0
+Total                 1064
+
+
+size elf rc=0
+== stack usage (.su) ==
+audit.c:22:audit_init	0	static
+audit.c:32:audit_ready	0	static
+audit.c:36:audit_reserve	32	static
+audit.c:56:audit_commit	16	static
+audit.c:75:audit_note_denied	0	static
+audit.c:76:audit_denied_count	0	static
+audit.c:77:audit_head_slot	0	static
+authz.c:21:authz_decide	0	static
+authz.c:45:authz_channel_allowed	0	static
+authz.c:51:authz_is_mutating	0	static
+authz.c:59:authz_mutation_trace_ok	0	static
+keychange.c:8:counter_fresh_check	0	static
+keychange.c:20:keychange_init	0	static
+keychange.c:27:keychange_begin	0	static
+keychange.c:39:keychange_commit	0	static
+su rc=0
+BUILD_STATUS=0
