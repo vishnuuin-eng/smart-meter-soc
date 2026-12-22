@@ -1,0 +1,69 @@
+char L=1.0
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vd d 0 1.65
+Vg g 0 0.55
+Xdut d g 0 0 nfet_03v3 w=10u l=1.0u m=1 par=1
+.control
+alter Vg = 0.55
+op
+echo PT 0.55
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 0.6
+op
+echo PT 0.6
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 0.65
+op
+echo PT 0.65
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 0.7
+op
+echo PT 0.7
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 0.75
+op
+echo PT 0.75
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 0.8
+op
+echo PT 0.8
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 0.85
+op
+echo PT 0.85
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 0.9
+op
+echo PT 0.9
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 0.95
+op
+echo PT 0.95
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 1.0
+op
+echo PT 1.0
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 1.05
+op
+echo PT 1.05
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 1.1
+op
+echo PT 1.1
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 1.15
+op
+echo PT 1.15
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 1.2
+op
+echo PT 1.2
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+alter Vg = 1.25
+op
+echo PT 1.25
+print @m.xdut.m0[id] @m.xdut.m0[gm] @m.xdut.m0[gds] @m.xdut.m0[vth] @m.xdut.m0[vdsat]
+.endc
+.end

@@ -1,0 +1,11 @@
+* NGSPICE file created from nmos_mirror_abba_flat.ext - technology: gf180mcuD
+
+.subckt nmos_mirror_abba_flat IREF IOUT VSS
+X0 VSS IREF IOUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X1 VSS IREF IOUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X2 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=35.2p ps=0.16704m w=10u l=2u
+X3 VSS IREF IREF VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X4 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=2u
+X5 VSS IREF IREF VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+.ends
+

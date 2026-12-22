@@ -1,0 +1,18 @@
+* MISSION003 slice C correction golden: matched NMOS mirror, common-centroid D A B B A A B B A A B B A D
+* A (ref, diode) 6x W10/L2, B (out) 6x W10/L2 (Wtot=60u/2u per side), dummies D/G/S/B=VSS.
+.subckt nmos_mirror_abba IREF IOUT VSS
+XA1 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA2 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA3 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA4 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA5 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA6 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB1 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB2 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB3 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB4 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB5 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB6 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XD1 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XD2 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+.ends

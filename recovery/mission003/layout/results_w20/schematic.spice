@@ -1,0 +1,10 @@
+* MISSION003 slice C golden: matched NMOS mirror ABBA + end dummies
+* A (ref, diode) 2x W10/L2, B (out) 2x W10/L2, dummies D/G/S/B=VSS.
+.subckt nmos_mirror_abba IREF IOUT VSS
+XA1 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA2 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB1 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB2 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XD1 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XD2 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+.ends

@@ -1,0 +1,527 @@
+{
+ "variants": {
+  "nominal": {
+   "variant": "nominal",
+   "magic_drc_zero_lines": 2,
+   "magic_drc_error_lines": [
+    "Total DRC errors found: 0",
+    "Total DRC errors found: 0"
+   ],
+   "lvs_pass": true,
+   "lvs_match_line": [
+    "Netlists match uniquely.",
+    "Final result: Circuits match uniquely."
+   ],
+   "devices": [
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    }
+   ],
+   "device_count": 6,
+   "pex_caps": 3,
+   "pex_cap_total_fF": 23.231
+  },
+  "D006_missing_contact": {
+   "variant": "D006_missing_contact",
+   "magic_drc_zero_lines": 2,
+   "magic_drc_error_lines": [
+    "Total DRC errors found: 0",
+    "Total DRC errors found: 0"
+   ],
+   "lvs_pass": false,
+   "lvs_match_line": [
+    "nfet_03v3 (6->4)                           |nfet_03v3 (6->3) **Mismatch**",
+    "Number of devices: 4 **Mismatch**          |Number of devices: 3 **Mismatch**",
+    "Number of nets: 4 **Mismatch**             |Number of nets: 3 **Mismatch**",
+    "NET mismatches: Class fragments follow (with fanout counts):"
+   ],
+   "devices": [
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "a_1302_150#",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    }
+   ],
+   "device_count": 6,
+   "pex_caps": 0,
+   "pex_cap_total_fF": 0
+  },
+  "D007_missing_via": {
+   "variant": "D007_missing_via",
+   "magic_drc_zero_lines": 2,
+   "magic_drc_error_lines": [
+    "Total DRC errors found: 0",
+    "Total DRC errors found: 0"
+   ],
+   "lvs_pass": false,
+   "lvs_match_line": [
+    "nfet_03v3 (6->4)                           |nfet_03v3 (6->3) **Mismatch**",
+    "Number of devices: 4 **Mismatch**          |Number of devices: 3 **Mismatch**",
+    "Number of nets: 4 **Mismatch**             |Number of nets: 3 **Mismatch**",
+    "NET mismatches: Class fragments follow (with fanout counts):"
+   ],
+   "devices": [
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "a_2502_150#",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    }
+   ],
+   "device_count": 6,
+   "pex_caps": 0,
+   "pex_cap_total_fF": 0
+  },
+  "D008_floating_dummy": {
+   "variant": "D008_floating_dummy",
+   "magic_drc_zero_lines": 2,
+   "magic_drc_error_lines": [
+    "Total DRC errors found: 0",
+    "Total DRC errors found: 0"
+   ],
+   "lvs_pass": false,
+   "lvs_match_line": [
+    "Number of nets: 5 **Mismatch**             |Number of nets: 3 **Mismatch**",
+    "NET mismatches: Class fragments follow (with fanout counts):",
+    "Net: a_6190_58#                            |(no matching net)",
+    "Net: a_6102_150#                           |(no matching net)"
+   ],
+   "devices": [
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "a_6190_58#",
+     "s": "a_6102_150#",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "a_190_58#",
+     "s": "a_102_150#",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    }
+   ],
+   "device_count": 6,
+   "pex_caps": 0,
+   "pex_cap_total_fF": 0
+  },
+  "D009_broken_guard": {
+   "variant": "D009_broken_guard",
+   "magic_drc_zero_lines": 2,
+   "magic_drc_error_lines": [
+    "Total DRC errors found: 0",
+    "Total DRC errors found: 0"
+   ],
+   "lvs_pass": false,
+   "lvs_match_line": [
+    "Number of nets: 4 **Mismatch**             |Number of nets: 3 **Mismatch**",
+    "NET mismatches: Class fragments follow (with fanout counts):",
+    "Net: a_n36_n36#                            |(no matching net)",
+    "Netlists do not match."
+   ],
+   "devices": [
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "a_n36_n36#",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "a_n36_n36#",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "a_n36_n36#",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "a_n36_n36#",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "a_n36_n36#",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "a_n36_n36#",
+     "w": "10u",
+     "l": "2u"
+    }
+   ],
+   "device_count": 6,
+   "pex_caps": 0,
+   "pex_cap_total_fF": 0
+  },
+  "D010_wrong_net": {
+   "variant": "D010_wrong_net",
+   "magic_drc_zero_lines": 2,
+   "magic_drc_error_lines": [
+    "Total DRC errors found: 0",
+    "Total DRC errors found: 0"
+   ],
+   "lvs_pass": false,
+   "lvs_match_line": [
+    "Netlists match uniquely with property errors.",
+    "Final result: Circuits match uniquely."
+   ],
+   "devices": [
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IOUT",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    }
+   ],
+   "device_count": 6,
+   "pex_caps": 0,
+   "pex_cap_total_fF": 0
+  },
+  "D011_short": {
+   "variant": "D011_short",
+   "magic_drc_zero_lines": 2,
+   "magic_drc_error_lines": [
+    "Total DRC errors found: 0",
+    "Total DRC errors found: 0"
+   ],
+   "lvs_pass": false,
+   "lvs_match_line": [
+    "Number of nets: 2 **Mismatch**             |Number of nets: 3 **Mismatch**",
+    "NET mismatches: Class fragments follow (with fanout counts):",
+    "(no matching net)                          |Net: IOUT",
+    "Netlists do not match."
+   ],
+   "devices": [
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "VSS",
+     "s": "VSS",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    },
+    {
+     "d": "VSS",
+     "g": "IREF",
+     "s": "IREF",
+     "b": "VSS",
+     "w": "10u",
+     "l": "2u"
+    }
+   ],
+   "device_count": 6,
+   "pex_caps": 0,
+   "pex_cap_total_fF": 0
+  }
+ },
+ "geometry_readback": {
+  "source": "nmos_mirror_abba_flat.mag (Magic flat cell, internal units, 200/um)",
+  "rect_counts_by_layer": {
+   "pwell": 6,
+   "nmos": 6,
+   "ndiff": 48,
+   "ndiffc": 12,
+   "psubdiff": 96,
+   "psubdiffcont": 24,
+   "polysilicon": 48,
+   "polycontact": 12,
+   "metal1": 258,
+   "via1": 48,
+   "metal2": 216,
+   "via2": 24,
+   "metal3": 33
+  },
+  "labels": [
+   {
+    "layer": "metal3",
+    "x_um": -1.5,
+    "y_um": 15.4,
+    "name": "IREF"
+   },
+   {
+    "layer": "metal3",
+    "x_um": -1.5,
+    "y_um": 14.200000000000001,
+    "name": "IOUT"
+   },
+   {
+    "layer": "metal3",
+    "x_um": -1.5,
+    "y_um": 13.0,
+    "name": "VSS"
+   }
+  ],
+  "bbox_um": [
+   -2.0,
+   -0.3,
+   35.0,
+   15.700000000000001
+  ],
+  "bbox_area_um2": 592.0
+ },
+ "klayout_drc": {
+  "total": 0,
+  "by_rule": {},
+  "deck_error": true,
+  "verdict": "BLOCKED_KLAYOUT_0.28_HEAP_LOST"
+ }
+}

@@ -1,0 +1,84 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Class mut_D007_missing_via_flat (0):  Merged 10 parallel devices.
+Class nmos_mirror_abba (1):  Merged 11 parallel devices.
+Subcircuit summary:
+Circuit 1: mut_D007_missing_via_flat       |Circuit 2: nmos_mirror_abba                
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (14->4)                          |nfet_03v3 (14->3) **Mismatch**             
+Number of devices: 4 **Mismatch**          |Number of devices: 3 **Mismatch**          
+Number of nets: 4 **Mismatch**             |Number of nets: 3 **Mismatch**             
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: mut_D007_missing_via_flat       |Circuit 2: nmos_mirror_abba                
+
+---------------------------------------------------------------------------------------
+Net: IOUT                                  |Net: IOUT                                  
+  nfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 1                      
+                                           |                                           
+Net: IREF                                  |Net: IREF                                  
+  nfet_03v3/2 = 3                          |  nfet_03v3/2 = 2                          
+  nfet_03v3/(1|3) = 1                      |  nfet_03v3/(1|3) = 1                      
+                                           |                                           
+Net: VSS                                   |Net: VSS                                   
+  nfet_03v3/(1|3) = 5                      |  nfet_03v3/(1|3) = 4                      
+  nfet_03v3/4 = 4                          |  nfet_03v3/4 = 3                          
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |                                           
+Net: a_2502_150#                           |(no matching net)                          
+  nfet_03v3/(1|3) = 1                      |                                           
+---------------------------------------------------------------------------------------
+DEVICE mismatches: Class fragments follow (with node fanout counts):
+Circuit 1: mut_D007_missing_via_flat       |Circuit 2: nmos_mirror_abba                
+
+---------------------------------------------------------------------------------------
+Instance: nfet_03v3:0                      |Instance: nfet_03v3:A1                     
+  (1,3) = (10,1)                           |  (1,3) = (8,3)                            
+  2 = 4                                    |  2 = 3                                    
+  4 = 10                                   |  4 = 8                                    
+                                           |                                           
+Instance: nfet_03v3:1                      |Instance: nfet_03v3:B1                     
+  (1,3) = (10,4)                           |  (1,3) = (8,1)                            
+  2 = 4                                    |  2 = 3                                    
+  4 = 10                                   |  4 = 8                                    
+                                           |                                           
+Instance: nfet_03v3:2                      |Instance: nfet_03v3:D1                     
+  (1,3) = (10,1)                           |  (1,3) = (8,8)                            
+  2 = 4                                    |  2 = 8                                    
+  4 = 10                                   |  4 = 8                                    
+                                           |                                           
+Instance: nfet_03v3:4                      |(no matching instance)                     
+  (1,3) = (10,10)                          |                                           
+  2 = 10                                   |                                           
+  4 = 10                                   |                                           
+                                           |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: mut_D007_missing_via_flat       |Circuit 2: nmos_mirror_abba                
+-------------------------------------------|-------------------------------------------
+VSS                                        |IOUT **Mismatch**                          
+IREF                                       |IREF                                       
+IOUT                                       |(no matching pin)                          
+(no pin, node is IOUT)                     |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for mut_D007_missing_via_flat and nmos_mirror_abba altered to match.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

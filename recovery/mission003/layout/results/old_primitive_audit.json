@@ -1,0 +1,80 @@
+{
+ "source": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/continuous-autonomous002-physical-adc/physical_adc.py",
+ "checks": {
+  "classification_drc_lvs_pex": [
+   "NOT_RUN",
+   "NOT_RUN",
+   "NOT_RUN"
+  ],
+  "qualified": false,
+  "layers_present": [
+   "COMP",
+   "Contact",
+   "Metal1",
+   "Poly2",
+   "Pplus"
+  ],
+  "has_Nplus_implant": false,
+  "has_Via1": false,
+  "has_labels_or_nets": false,
+  "rect_fields": [
+   "layer",
+   "x0",
+   "y0",
+   "x1",
+   "y1",
+   "tag"
+  ],
+  "finger_rects": [
+   {
+    "tag": "finger_A",
+    "w": 2.0,
+    "h": 10.0
+   },
+   {
+    "tag": "finger_A",
+    "w": 2.0,
+    "h": 10.0
+   }
+  ],
+  "contact_rects": [
+   {
+    "tag": "dummy_tie",
+    "x0": 0.8,
+    "y0": -1.2,
+    "x1": 1.2,
+    "y1": -0.8
+   },
+   {
+    "tag": "tie_A",
+    "x0": 4.8,
+    "y0": -1.2,
+    "x1": 5.2,
+    "y1": -0.8
+   },
+   {
+    "tag": "tie_A",
+    "x0": 8.8,
+    "y0": -1.2,
+    "x1": 9.2,
+    "y1": -0.8
+   }
+  ],
+  "dummy_tie_is_only_a_contact_rect_below_active": true,
+  "guard_taps": 12,
+  "notes": [
+   "centroid coincidence audited in x; y identical by construction",
+   "dummy fingers tied (never floating); tie net = quiet rail [P]",
+   "NOT a foundry PCell; finger W/L are placeholders [U]"
+  ]
+ },
+ "verdict": {
+  "D006_missing_contact": "UNDETECTABLE_OLD: contacts are single 0.4um rects below the active stripe, not on S/D diffusion; no extraction exists to flag an omission",
+  "D007_missing_via": "UNDETECTABLE_OLD: no Via1 layer anywhere in matched_pair_abba; no metal2 routing",
+  "D008_floating_dummy": "UNDETECTABLE_OLD: dummy 'tie' is an unlabelled contact rect; no net, so floating vs tied is indistinguishable",
+  "D009_broken_guard": "UNDETECTABLE_OLD: guard is COMP+Pplus+Metal1 rects with no body net/label; continuity never extracted",
+  "D010_wrong_net": "UNDETECTABLE_OLD: model has no nets at all (Rect fields layer/coords/tag only)",
+  "D011_short": "UNDETECTABLE_OLD: no connectivity extraction; a shorting rect changes only rect count",
+  "structural": "abstract Poly2 fingers (2x10um) on one COMP stripe: no Nplus, no S/D separation, no channel device -> nothing for LVS to recognise; DRC/LVS/PEX NOT_RUN, qualified=false in its own classification"
+ }
+}

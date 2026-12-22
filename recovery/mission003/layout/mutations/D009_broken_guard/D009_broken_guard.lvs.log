@@ -1,0 +1,51 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Class mut_D009_broken_guard_flat (0):  Merged 11 parallel devices.
+Class nmos_mirror_abba (1):  Merged 11 parallel devices.
+Subcircuit summary:
+Circuit 1: mut_D009_broken_guard_flat      |Circuit 2: nmos_mirror_abba                
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (14->3)                          |nfet_03v3 (14->3)                          
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 4 **Mismatch**             |Number of nets: 3 **Mismatch**             
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: mut_D009_broken_guard_flat      |Circuit 2: nmos_mirror_abba                
+
+---------------------------------------------------------------------------------------
+Net: VSS                                   |Net: VSS                                   
+  nfet_03v3/(1|3) = 4                      |  nfet_03v3/(1|3) = 4                      
+  nfet_03v3/2 = 1                          |  nfet_03v3/2 = 1                          
+                                           |  nfet_03v3/4 = 3                          
+                                           |                                           
+Net: a_n36_n36#                            |(no matching net)                          
+  nfet_03v3/4 = 3                          |                                           
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: mut_D009_broken_guard_flat      |Circuit 2: nmos_mirror_abba                
+-------------------------------------------|-------------------------------------------
+VSS                                        |VSS                                        
+IREF                                       |IREF                                       
+IOUT                                       |IOUT                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

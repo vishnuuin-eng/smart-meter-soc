@@ -1,0 +1,281 @@
+{
+ "schema": "aeic-gf180-mission/task-queue/1.0",
+ "updated": "2026-12-22-mission002",
+ "tasks": [
+  {
+   "id": "T1",
+   "title": "Candidate C FF settling bounded iteration (<=200 evals / 2 h)",
+   "status": "done_165_of_200_authorization_retired",
+   "gate": "adoption still owner",
+   "ref": "candidate-c-settling/"
+  },
+  {
+   "id": "T2",
+   "title": "Flicker fnoicor=1 research (analysis only)",
+   "status": "done_2026-12-21",
+   "ref": "mission/flicker/FLICKER_FNOICOR1_REPORT.md"
+  },
+  {
+   "id": "T3",
+   "title": "CP008 independent verification + backlog prep",
+   "status": "done_2026-12-21",
+   "ref": "mission/verification-backlog.md"
+  },
+  {
+   "id": "T4",
+   "title": "Owner decisions: C vs candB, flicker-corner policy, RTL freeze/A0, KLayout",
+   "status": "blocked_owner"
+  },
+  {
+   "id": "T5",
+   "title": "Sampling switches + level shifters design/qual (D-27)",
+   "status": "ready_prep_only"
+  },
+  {
+   "id": "T6",
+   "title": "Supply-noise PSRR quantification (D-31)",
+   "status": "ready_prep_only"
+  },
+  {
+   "id": "T7",
+   "title": "Comparator noise/metastability re-measure",
+   "status": "ready_prep_only"
+  },
+  {
+   "id": "T8",
+   "title": "Analog IP backlog execution (product blocks first)",
+   "status": "queued",
+   "ref": "mission/verification-backlog.md"
+  },
+  {
+   "id": "T9",
+   "title": "Physical flow prep: OTA layout/PEX plan, A0 readiness (no signing/live/install)",
+   "status": "prep_only"
+  },
+  {
+   "id": "T10",
+   "title": "Owner PC Python 3.13 rerun -> RD-011B sign-off re-decision",
+   "status": "blocked_owner"
+  },
+  {
+   "id": "T11",
+   "title": "P1 licensed standards procurement + limits",
+   "status": "blocked_owner_expenditure"
+  },
+  {
+   "id": "T12",
+   "title": "RD-012 / GF180 G0",
+   "status": "hold"
+  },
+  {
+   "id": "C1",
+   "title": "Regulated/replica bias bounded execution (proposal ready <=84 evals)",
+   "status": "done_83_of_84_conditional_pass_recentring_owner",
+   "ref": "day2-prep/REGULATED_BIAS_PROPOSAL.md",
+   "depends_on": [
+    "owner"
+   ]
+  },
+  {
+   "id": "C2",
+   "title": "Wire corrected AEIC evaluator into router + abstention acceptance test",
+   "status": "done_2026-12-21_continuous",
+   "ref": "day2-aeic-model/"
+  },
+  {
+   "id": "C3",
+   "title": "Analog IP backlog product blocks: switches D-27, comparator noise, bandgap (prep/design contracts)",
+   "status": "done_2026-12-21_continuous",
+   "depends_on": []
+  },
+  {
+   "id": "C4",
+   "title": "Flicker AZ/CDS vs branch-chop bounded study proposal execution",
+   "status": "blocked_owner_architecture",
+   "ref": "day2-prep/FLICKER_CHOP_AZ_FEASIBILITY.md"
+  },
+  {
+   "id": "C5",
+   "title": "Physical: OTA/bias layout planning + primitive qualification prep (no KLayout install)",
+   "status": "done_2026-12-21_continuous",
+   "ref": "day2-prep/PHYSICAL_PLAN.md"
+  },
+  {
+   "id": "C6",
+   "title": "Smart-meter backlog: supply PSRR D-31, creep-Q, security ROM plan",
+   "status": "done_2026-12-21_continuous"
+  },
+  {
+   "id": "C7",
+   "title": "Self-improving: model defect holdouts expansion, CPA telemetry",
+   "status": "done_2026-12-21_continuous"
+  },
+  {
+   "id": "C8",
+   "title": "Orchestration: dependency queue, checkpoint manifest, no unchanged reports",
+   "status": "active_continuous"
+  },
+  {
+   "id": "C9",
+   "title": "REG recentring W90-120 + bounded reverify + individual-deck MC",
+   "status": "done_G2_FAIL_116_of_248_MC_not_spent_disposition_owner"
+  },
+  {
+   "id": "C10",
+   "title": "AZ/CDS max60",
+   "status": "blocked_owner_A4_A5"
+  },
+  {
+   "id": "C11",
+   "title": "Blind holdout 18",
+   "status": "blocked_owner"
+  },
+  {
+   "id": "C12",
+   "title": "Offline D-27/bandgap/comparator/layout",
+   "status": "done_2026-12-21_offline"
+  },
+  {
+   "id": "C13",
+   "title": "D-27 Ron arithmetic correction + switch layout primitive prep",
+   "status": "done_2026-12-21_offline_owner_freeze_pending",
+   "ref": "continuous-d27-correction/"
+  },
+  {
+   "id": "C14",
+   "title": "REG cold-fix campaign max257/247",
+   "status": "done_235_of_247_C05_det_PASS_MC_FAIL_adoption_owner",
+   "ref": "continuous-reg-cold/PROPOSAL.md"
+  },
+  {
+   "id": "C15",
+   "title": "REG MC max203 contingent G2 pass (one MC route only)",
+   "status": "blocked_owner_not_approved_MC203",
+   "ref": "continuous-reg-cold/MC_PROPOSAL.md"
+  },
+  {
+   "id": "C16",
+   "title": "Offline2 layout/AEIC/smart",
+   "status": "done_2026-12-21"
+  },
+  {
+   "id": "C17",
+   "title": "MC SC extraction/offset contract disposition",
+   "status": "blocked_owner"
+  },
+  {
+   "id": "C18",
+   "title": "B151+A2 207 execution",
+   "status": "done_B_stop10_A2_stop60_owner_next"
+  },
+  {
+   "id": "C19",
+   "title": "Offline3 layout/AEIC/smart",
+   "status": "done_2026-12-22"
+  },
+  {
+   "id": "C20",
+   "title": "B redesign quasi-static gate + cold spec/cal",
+   "status": "blocked_owner"
+  },
+  {
+   "id": "C21",
+   "title": "Branch-chop/CDS bounded proposal",
+   "status": "blocked_owner"
+  },
+  {
+   "id": "C22",
+   "title": "D31-1 max22 / CHV-1 max66 proposals",
+   "status": "blocked_owner"
+  },
+  {
+   "id": "C23",
+   "title": "B v2 cap177 + policy C cap50+8 execution",
+   "status": "done_B_PhaseA_FAIL_27_policyC_PASS_44plus8_owner_next"
+  },
+  {
+   "id": "C24",
+   "title": "Offline8 SEC/DFT/POR layout/IP AEIC",
+   "status": "done_2026-12-22"
+  },
+  {
+   "id": "C25",
+   "title": "Offline9/10 + Next Mission (noise k<=1.320, AFE overflow)",
+   "status": "done_2026-12-22_conditional_pass_pushed_5144ccb_f3a0025"
+  },
+  {
+   "id": "C26",
+   "title": "Extraction chain R A' cap12 / diagnostic cap8 / T19 / U18 / UG19",
+   "status": "done_FAIL_STOP_preserved_UG0_stop_accepted_PhaseB_HOLD"
+  },
+  {
+   "id": "C27",
+   "title": "OP-1 cap1 extraction",
+   "status": "done_PASS_1_of_1_foundry_send_not_authorized"
+  },
+  {
+   "id": "C28",
+   "title": "CHV26 cap26 startup root cause",
+   "status": "done_24_of_26_root_cause_confirmed"
+  },
+  {
+   "id": "C29",
+   "title": "Host-build cap1 + POR bias_valid",
+   "status": "done_PASS_bounded_reserve_5.1pct"
+  },
+  {
+   "id": "C30",
+   "title": "POR42 amended 42-run diagnostic plan",
+   "status": "blocked_owner_fills_and_execution_approval",
+   "ref": "continuous-por42-amended/"
+  },
+  {
+   "id": "C31",
+   "title": "Autonomous convergence root cause + SCR/stagger extraction contract",
+   "status": "done_24_of_24_contract_adoption_decision_pending",
+   "ref": "continuous-autonomous-convergence/"
+  },
+  {
+   "id": "C32",
+   "title": "Autonomous startup soft-start screen (Cpg) + flicker/20mV analysis",
+   "status": "done_18_of_18_screen_PASS_Cpg20_not_POR42",
+   "ref": "continuous-autonomous-startup/"
+  },
+  {
+   "id": "C33",
+   "title": "Autonomous agents registry + KPI dashboard + AFE layout feasibility",
+   "status": "done_offline_conditional_pass_no_fit",
+   "ref": "continuous-autonomous-agents/"
+  },
+  {
+   "id": "C34",
+   "title": "Apply SCR+stagger to C05 tt/cold + candB/F5 controls, re-derive K/Q",
+   "status": "done_mission002"
+  },
+  {
+   "id": "C35",
+   "title": "Cpg 10/15pF AFE3 all-six-feed screen + servo AC/PSRR + brownout",
+   "status": "ready_proposal_separate_approval_if_POR42_path_chosen"
+  },
+  {
+   "id": "C36",
+   "title": "Refresh KPI/ledgers beyond offline8 baseline",
+   "status": "done_mission002"
+  },
+  {
+   "id": "M002-AUTH",
+   "title": "Typed authorization deny-default",
+   "status": "done"
+  },
+  {
+   "id": "M002-LAYOUT",
+   "title": "Layout primitives GDS, DRC/LVS/PEX next",
+   "status": "done_geometry_only"
+  },
+  {
+   "id": "M002-LOOP",
+   "title": "Autonomous loop demo mirror",
+   "status": "done_conditional"
+  }
+ ]
+}

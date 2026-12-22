@@ -1,0 +1,241 @@
+{
+ "schema": "mission003-a/auth-slice/1.0",
+ "context_commits": {
+  "smart": "9436657",
+  "aeic": "01e603e"
+ },
+ "failing_first": {
+  "schema": "mission003-a/failing-first/1.0",
+  "context_commits": {
+   "smart": "9436657",
+   "aeic": "01e603e"
+  },
+  "cases": [
+   {
+    "id": "D001",
+    "name": "typed_auth_not_bound_to_dispatch_tool_substitution",
+    "defect_present": true,
+    "evidence": [
+     "SUBSTITUTED_TOOL"
+    ]
+   },
+   {
+    "id": "D002",
+    "name": "in_memory_replay_and_caller_asserted_budget",
+    "defect_present": true,
+    "evidence": [
+     "REPLAYED_AFTER_RESTART"
+    ]
+   },
+   {
+    "id": "D003",
+    "name": "legacy_scheduler_and_keyword_gate_live",
+    "defect_present": true,
+    "evidence": {
+     "gated_por42": null,
+     "chief_next": "C8",
+     "chief_keys": [
+      "blocked_or_hold",
+      "label",
+      "next",
+      "ready",
+      "verdict"
+     ]
+    }
+   },
+   {
+    "id": "D004",
+    "name": "agents_manifest_mismatch",
+    "defect_present": true,
+    "evidence": {
+     "mismatched": [
+      "agents.py"
+     ]
+    }
+   },
+   {
+    "id": "D005",
+    "name": "kpi_hardcoded_snapshot",
+    "defect_present": true,
+    "evidence": {
+     "hardcoded_claim": "26/48",
+     "as_file_recomputed": "31/51"
+    }
+   },
+   {
+    "id": "D012",
+    "name": "pga_noise_reference_plane",
+    "defect_present": true,
+    "evidence": {
+     "old_sndr20_db": 89.44,
+     "correct_sndr20_db": 86.25,
+     "old_nd_uv": 0.4773,
+     "correct_nd_uv": 0.6884,
+     "add_nd_uv_plane": "PGA input-referred (assumed; see pga_noise.py)"
+    }
+   },
+   {
+    "id": "D013",
+    "name": "review_package_missing_replay_manifest",
+    "defect_present": true,
+    "evidence": {
+     "auth002_files": [
+      "REPORT.md",
+      "authorization.py",
+      "kpi_recompute.py",
+      "reproduce_failing_first.py",
+      "results.json",
+      "run_all.py",
+      "test_authorization.py",
+      "test_kpi.py"
+     ]
+    }
+   }
+  ],
+  "all_defects_reproduced": true
+ },
+ "tests": {
+  "run": 22,
+  "failures": 0,
+  "errors": 0,
+  "ok": true,
+  "output_tail": [
+   "Ran 22 tests in 0.075s",
+   "",
+   "OK"
+  ]
+ },
+ "kpi": {
+  "schema": "mission003-a/kpi-snapshot/1.0",
+  "source": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/TASK_QUEUE.json",
+  "source_sha256": "4ea282ac97ee6f6148c6c8525e321f17ba3827fc54c7d07791e060cde64735c0",
+  "queue_updated_stamp": "2026-12-22-mission002",
+  "tasks": {
+   "total": 51,
+   "done": 31,
+   "done_frac": 0.6078,
+   "by_status_prefix": {
+    "active": 1,
+    "blocked": 12,
+    "done": 31,
+    "hold": 1,
+    "prep": 1,
+    "queued": 1,
+    "ready": 4
+   },
+   "blocked_or_hold": 13,
+   "duplicate_ids": [],
+   "done_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C7",
+    "C9",
+    "C12",
+    "C13",
+    "C14",
+    "C16",
+    "C18",
+    "C19",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C36",
+    "M002-AUTH",
+    "M002-LAYOUT",
+    "M002-LOOP"
+   ]
+  },
+  "snapshot": "31/51",
+  "note": "as-file count only; not a quality claim. No hardcoded snapshot (D005).",
+  "claim_check": {
+   "claimed": "26/48",
+   "recomputed": "31/51",
+   "verified": false
+  }
+ },
+ "pga_noise_correction": {
+  "schema": "mission003-a/pga-noise-correction/1.0",
+  "anchors": {
+   "sndr_f1_db": 78.6,
+   "nd_nonflicker_uv": 3.25,
+   "flicker_nd_uv": 16.3793
+  },
+  "formula_corrected": "nd_in^2 = ((fl*fr)^2+(nf*nff)^2)/g^2 + add_in^2",
+  "superseded": "pga_x8_plus_chop_adc sndr20 89.44 dB [S] -> 86.25 dB [S] if 0.5 uV is PGA input-referred; margin 4.44 -> 1.25 dB",
+  "caveat": "If 0.5 uV were ADC-plane, old value stands; plane must be confirmed by PGA design spec before any pass claim. Screening [S] only; 20 mV FAIL on silicon path retained.",
+  "rows": [
+   {
+    "option": "pga_chopped_x8",
+    "gain": 8,
+    "add_nd_uv": 0.4,
+    "add_plane_assumed": "pga_input",
+    "nd20_old_uv": 2.0879,
+    "sndr20_old_db_S": 76.62,
+    "nd20_corrected_uv": 2.1253,
+    "sndr20_corrected_db_S": 76.46,
+    "passes_20mv_85db_S": false,
+    "margin_db_S": -8.54
+   },
+   {
+    "option": "pga_chopped_x10",
+    "gain": 10,
+    "add_nd_uv": 0.5,
+    "add_plane_assumed": "pga_input",
+    "nd20_old_uv": 1.6706,
+    "sndr20_old_db_S": 78.55,
+    "nd20_corrected_uv": 1.7431,
+    "sndr20_corrected_db_S": 78.18,
+    "passes_20mv_85db_S": false,
+    "margin_db_S": -6.82
+   },
+   {
+    "option": "pga_x8_plus_chop_adc",
+    "gain": 8,
+    "add_nd_uv": 0.5,
+    "add_plane_assumed": "pga_input",
+    "nd20_old_uv": 0.4773,
+    "sndr20_old_db_S": 89.44,
+    "nd20_corrected_uv": 0.6884,
+    "sndr20_corrected_db_S": 86.25,
+    "passes_20mv_85db_S": true,
+    "margin_db_S": 1.25
+   }
+  ]
+ },
+ "manifest_files": {
+  "REPORT.md": "807d8cdaf8641b86b329227eb526845f713fd2a80ffe9b5a35c32e4b6a98a633",
+  "TASK_QUEUE_snapshot.json": "4ea282ac97ee6f6148c6c8525e321f17ba3827fc54c7d07791e060cde64735c0",
+  "TRUST_BOUNDARY.md": "d0a1db44d0ecb9a9d338bcab3b867936b6310383734c71a58c1443a39cb6e407",
+  "execution_control.py": "5c837bda287cf38e296157390b59f350ccf84fe666f52897f5e22c95f23b07b0",
+  "kpi_snapshot.py": "9cccd7d7fca06eb45e697c2ed632152f90815a0871872857e6c0e0af440ebad2",
+  "pga_noise.py": "2bc4a3bf00fccf781bb9808c12ca24d6931571b3ed7e4c23955b76a0f9de510c",
+  "replay.py": "900da4ecd0f78283f2f14fe170e5434e2155264b4db06e4bb6626eb8617241e8",
+  "reproduce_failing_first.py": "d6f0191fb13faf0e1b8c43d2634dbbf8be30e1039f1c3860e3e0c76af8b05db9",
+  "test_execution_control.py": "8d29f61555d6ec14d44b5753a59e6961e7d6956e02ec7b9715d4af5d8ea67e8a",
+  "test_kpi_pga.py": "e74b62051ae9a37c4d7cfeae76a67375e3fc66581977a7a5642c230e70b8feab"
+ },
+ "defects": {
+  "D001": "fixed_in_module_dispatch_binding",
+  "D002": "fixed_durable_sqlite_jsonl_replay_budget",
+  "D003": "fixed_legacy_retired_in_module_proposal_only_scheduler",
+  "D004": "reproduced_agents_manifest_mismatch_parent_must_regenerate_on_promotion",
+  "D005": "fixed_no_hardcoded_snapshot_31_of_51_as_file",
+  "D012": "fixed_plane_explicit_86.25_not_89.44_if_input_referred",
+  "D013": "fixed_replay_py_plus_manifest"
+ },
+ "verdict": "PASS"
+}

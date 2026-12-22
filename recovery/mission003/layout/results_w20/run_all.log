@@ -1,0 +1,78 @@
+generated ['nominal', 'D006_missing_contact', 'D007_missing_via', 'D008_floating_dummy', 'D009_broken_guard', 'D010_wrong_net', 'D011_short']
+old-primitive audit: 0
+nominal magic_drc_clean_lines=2 lvs=PASS
+D006_missing_contact magic_drc_clean_lines=2 lvs=FAIL
+D007_missing_via magic_drc_clean_lines=2 lvs=FAIL
+D008_floating_dummy magic_drc_clean_lines=2 lvs=FAIL
+D009_broken_guard magic_drc_clean_lines=2 lvs=FAIL
+D010_wrong_net magic_drc_clean_lines=2 lvs=FAIL
+D011_short magic_drc_clean_lines=2 lvs=FAIL
+pex_extract exit=0
+klayout exit=1
+gds_readback exit=0
+pex_sim exit=0
+{
+ "schem_sim": {
+  "v_iref_at_100uA": 1.04273,
+  "i_iout_at_vout0p8": -9.96609e-05,
+  "ratio_iout_iref": 0.996609
+ },
+ "pex_sim": {
+  "v_iref_at_100uA": 1.04273,
+  "i_iout_at_vout0p8": -9.96609e-05,
+  "ratio_iout_iref": 0.996609
+ }
+}
+nominal                  DRCzero=2 LVS=PASS devs=6 pex_caps=3 (23.231fF)
+D006_missing_contact     DRCzero=2 LVS=FAIL devs=6 pex_caps=0 (0fF)
+D007_missing_via         DRCzero=2 LVS=FAIL devs=6 pex_caps=0 (0fF)
+D008_floating_dummy      DRCzero=2 LVS=FAIL devs=6 pex_caps=0 (0fF)
+D009_broken_guard        DRCzero=2 LVS=FAIL devs=6 pex_caps=0 (0fF)
+D010_wrong_net           DRCzero=2 LVS=FAIL devs=6 pex_caps=0 (0fF)
+D011_short               DRCzero=2 LVS=FAIL devs=6 pex_caps=0 (0fF)
+{
+ "source": "nmos_mirror_abba_flat.mag (Magic flat cell, internal units, 200/um)",
+ "rect_counts_by_layer": {
+  "pwell": 6,
+  "nmos": 6,
+  "ndiff": 48,
+  "ndiffc": 12,
+  "psubdiff": 96,
+  "psubdiffcont": 24,
+  "polysilicon": 48,
+  "polycontact": 12,
+  "metal1": 258,
+  "via1": 48,
+  "metal2": 216,
+  "via2": 24,
+  "metal3": 33
+ },
+ "labels": [
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 15.4,
+   "name": "IREF"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 14.200000000000001,
+   "name": "IOUT"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 13.0,
+   "name": "VSS"
+  }
+ ],
+ "bbox_um": [
+  -2.0,
+  -0.3,
+  35.0,
+  15.700000000000001
+ ],
+ "bbox_area_um2": 592.0
+}
+klayout_drc {'total': 0, 'by_rule': {}, 'deck_error': True, 'verdict': 'BLOCKED_KLAYOUT_0.28_HEAP_LOST'}

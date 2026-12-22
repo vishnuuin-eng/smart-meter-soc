@@ -1,0 +1,21 @@
+* schem_sim
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Iref vdd IREF 100u
+Vdd vdd 0 3.3
+Vout IOUT 0 0.8
+Vss VSS 0 0
+XA1 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA2 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB1 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB2 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XD1 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XD2 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+.control
+op
+echo OP_VIREF $&v(IREF)
+echo OP_IIOUT $&i(Vout)
+dc Vout 0.2 2.0 0.2
+wrdata schem_sim_dc.txt v(IREF) i(Vout)
+.endc
+.end

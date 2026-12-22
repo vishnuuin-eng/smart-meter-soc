@@ -1,0 +1,91 @@
+mirror2
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vdd vdd 0 3.3
+Iref vdd ref 0.0001
+Xref ref ref 0 0 nfet_03v3 w=9.125u l=1.5u m=4 par=4
+Xout out ref 0 0 nfet_03v3 w=9.125u l=1.5u m=4 par=4
+Vout out 0 0.1
+.control
+alter Vout = 0.1
+op
+echo PT 0.1
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 0.2
+op
+echo PT 0.2
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 0.3
+op
+echo PT 0.3
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 0.4
+op
+echo PT 0.4
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 0.6
+op
+echo PT 0.6
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 0.9
+op
+echo PT 0.9
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.2
+op
+echo PT 1.2
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.55
+op
+echo PT 1.55
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.6
+op
+echo PT 1.6
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.625
+op
+echo PT 1.625
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.64
+op
+echo PT 1.64
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.65
+op
+echo PT 1.65
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.66
+op
+echo PT 1.66
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.675
+op
+echo PT 1.675
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.7
+op
+echo PT 1.7
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 1.75
+op
+echo PT 1.75
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 2.0
+op
+echo PT 2.0
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 2.5
+op
+echo PT 2.5
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 3.0
+op
+echo PT 3.0
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+alter Vout = 3.3
+op
+echo PT 3.3
+print v(ref) i(vout) i(vdd) @m.xref.m0[vth] @m.xref.m0[vdsat] @m.xout.m0[gds] @m.xout.m0[gm] @m.xout.m0[id]
+.endc
+.end

@@ -1,0 +1,46 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Class mut_D010_wrong_net_flat (0):  Merged 11 parallel devices.
+Class nmos_mirror_abba (1):  Merged 11 parallel devices.
+Subcircuit summary:
+Circuit 1: mut_D010_wrong_net_flat         |Circuit 2: nmos_mirror_abba                
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (14->3)                          |nfet_03v3 (14->3)                          
+Number of devices: 3                       |Number of devices: 3                       
+Number of nets: 3                          |Number of nets: 3                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely with property errors.
+nfet_03v3:0 vs. nfet_03v3:A1:
+ w circuit1: 7e-05   circuit2: 6e-05   (circuit2 = 85.71% of circuit1; delta=15.4%, cutoff=1%)
+nfet_03v3:2 vs. nfet_03v3:B1:
+ w circuit1: 5e-05   circuit2: 6e-05   (circuit2 = 120% of circuit1; delta=18.2%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: mut_D010_wrong_net_flat         |Circuit 2: nmos_mirror_abba                
+-------------------------------------------|-------------------------------------------
+IOUT                                       |IOUT                                       
+IREF                                       |IREF                                       
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes mut_D010_wrong_net_flat and nmos_mirror_abba are equivalent.
+
+Final result: Circuits match uniquely.
+Property errors were found.
+
+The following cells had property errors:
+ mut_D010_wrong_net_flat

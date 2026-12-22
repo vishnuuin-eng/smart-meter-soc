@@ -1,0 +1,25 @@
+* pex_sim
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Iref vdd IREF 100u
+Vdd vdd 0 3.3
+Vout IOUT 0 0.8
+Vss VSS 0 0
+.option scale=5n
+X0 IOUT IREF VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=400
+X1 IOUT IREF VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=400
+X2 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=1.408u ps=0.03341 w=2000 l=400
+X3 IREF IREF VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=400
+X4 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=400
+X5 IREF IREF VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=400
+C0 IREF IOUT 4.36934f
+C1 IOUT VSS 5.95829f
+C2 IREF VSS 12.9035f
+.control
+op
+echo OP_VIREF $&v(IREF)
+echo OP_IIOUT $&i(Vout)
+dc Vout 0.2 2.0 0.2
+wrdata pex_sim_dc.txt v(IREF) i(Vout)
+.endc
+.end
