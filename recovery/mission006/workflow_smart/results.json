@@ -1,0 +1,1549 @@
+{
+  "mission": "006 slice D",
+  "claim_level": "transistor-level ngspice OP on GF180MCU nfet_03v3, typical corner; sizing-workflow evidence only, not silicon, not production IP",
+  "evaluator": "ngspice-42, GF180MCU sm141064 typical, design.ngspice defaults (fnoicor=0; OP only, no noise claim)",
+  "protocol": {
+    "seen_seed": 6006,
+    "holdout_seed": 9001,
+    "n_seen": 18,
+    "n_holdout_interp": 6,
+    "n_holdout_extrap": 4,
+    "train_solve_budget_per_task": 36,
+    "holdout_budget_per_task_all_methods": 14,
+    "equal_budget": true,
+    "same_local_search_all_methods": true,
+    "acceptance": "fresh ngspice eval + contracts.accept, independent of search penalty and model"
+  },
+  "freeze": {
+    "learned_freeze_hash": "f1da84ee7180edabb286e6bfe63fdcc23de78edc61bd5de693ba3573e69b5186",
+    "learned_train_manifest_hash": "e6df06b17695fc63bb0be3fd019ec55cf6ce7b5380c8222528a7aea337c6e7aa",
+    "shuffled_freeze_hash": "f2479a10125c160f1c0003c25ad176ba49c63ece57a45727e41322e4645b2550",
+    "frozen_before_holdout_generation": true
+  },
+  "eval_counts": {
+    "seen_task_generation_evals": 18,
+    "training_solve_sim_evals": 421,
+    "holdout_task_generation_evals": 10,
+    "holdout_solve_plus_acceptance_sim_evals": 311,
+    "total_sim_evals": 761
+  },
+  "training_records": [
+    {
+      "task_id": "seen-00",
+      "queries": 35,
+      "evals_to_first_feasible": 25,
+      "label_w_um": 5.769498103804868,
+      "label_l_um": 2.013752707470477
+    },
+    {
+      "task_id": "seen-01",
+      "queries": 28,
+      "evals_to_first_feasible": 19,
+      "label_w_um": 17.332530178673952,
+      "label_l_um": 1.0
+    },
+    {
+      "task_id": "seen-02",
+      "queries": 28,
+      "evals_to_first_feasible": null,
+      "label_w_um": 23.396468519259916,
+      "label_l_um": 1.1051709180756477
+    },
+    {
+      "task_id": "seen-03",
+      "queries": 31,
+      "evals_to_first_feasible": 17,
+      "label_w_um": 3.8674102345450123,
+      "label_l_um": 0.9048374180359595
+    },
+    {
+      "task_id": "seen-04",
+      "queries": 26,
+      "evals_to_first_feasible": 16,
+      "label_w_um": 4.723665527410148,
+      "label_l_um": 1.0
+    },
+    {
+      "task_id": "seen-05",
+      "queries": 36,
+      "evals_to_first_feasible": null,
+      "label_w_um": 4.493289641172217,
+      "label_l_um": 1.1618342427282833
+    },
+    {
+      "task_id": "seen-06",
+      "queries": 27,
+      "evals_to_first_feasible": 14,
+      "label_w_um": 63.598195226018305,
+      "label_l_um": 1.0
+    },
+    {
+      "task_id": "seen-07",
+      "queries": 32,
+      "evals_to_first_feasible": 28,
+      "label_w_um": 3.867410234545013,
+      "label_l_um": 0.6703200460356393
+    },
+    {
+      "task_id": "seen-08",
+      "queries": 35,
+      "evals_to_first_feasible": 21,
+      "label_w_um": 63.59819522601836,
+      "label_l_um": 2.013752707470477
+    },
+    {
+      "task_id": "seen-09",
+      "queries": 28,
+      "evals_to_first_feasible": 20,
+      "label_w_um": 20.137527074704764,
+      "label_l_um": 0.8187307530779818
+    },
+    {
+      "task_id": "seen-10",
+      "queries": 34,
+      "evals_to_first_feasible": 12,
+      "label_w_um": 17.332530178673952,
+      "label_l_um": 0.9048374180359595
+    },
+    {
+      "task_id": "seen-11",
+      "queries": 34,
+      "evals_to_first_feasible": 16,
+      "label_w_um": 7.7880078307140534,
+      "label_l_um": 1.4190675485932573
+    },
+    {
+      "task_id": "seen-12",
+      "queries": 23,
+      "evals_to_first_feasible": null,
+      "label_w_um": 23.396468519259905,
+      "label_l_um": 1.0
+    },
+    {
+      "task_id": "seen-13",
+      "queries": 28,
+      "evals_to_first_feasible": 20,
+      "label_w_um": 3.3287108369807954,
+      "label_l_um": 1.0
+    },
+    {
+      "task_id": "seen-14",
+      "queries": 36,
+      "evals_to_first_feasible": null,
+      "label_w_um": 4.274149319487267,
+      "label_l_um": 1.568312185490169
+    },
+    {
+      "task_id": "seen-15",
+      "queries": 34,
+      "evals_to_first_feasible": 16,
+      "label_w_um": 19.155408290138965,
+      "label_l_um": 0.9048374180359595
+    },
+    {
+      "task_id": "seen-16",
+      "queries": 24,
+      "evals_to_first_feasible": 16,
+      "label_w_um": 11.051709180756479,
+      "label_l_um": 1.0
+    },
+    {
+      "task_id": "seen-17",
+      "queries": 27,
+      "evals_to_first_feasible": 18,
+      "label_w_um": 5.220457767610161,
+      "label_l_um": 1.0
+    }
+  ],
+  "seen_tasks": [
+    {
+      "task_id": "seen-00",
+      "id_target_a": 9.31848e-06,
+      "vg_v": 0.8642079757066974,
+      "vd_v": 2.0644271166584693,
+      "temp_c": 27.0,
+      "gm_id_min_per_v": 7.8484688489968315,
+      "rout_min_ohm": 4009301.5796648227,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-01",
+      "id_target_a": 0.000385777,
+      "vg_v": 1.2378036128965249,
+      "vd_v": 1.7132983298452482,
+      "temp_c": -20.0,
+      "gm_id_min_per_v": 3.0361996697573987,
+      "rout_min_ohm": 101980.46054375981,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-02",
+      "id_target_a": 0.000124438,
+      "vg_v": 0.910319498866277,
+      "vd_v": 2.383910602292141,
+      "temp_c": 85.0,
+      "gm_id_min_per_v": 5.16743117054276,
+      "rout_min_ohm": 700396.5995745092,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-03",
+      "id_target_a": 2.8328e-05,
+      "vg_v": 0.9737845448008674,
+      "vd_v": 2.2202268536319116,
+      "temp_c": 27.0,
+      "gm_id_min_per_v": 5.375790737079921,
+      "rout_min_ohm": 1874032.2380395748,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-04",
+      "id_target_a": 3.27333e-05,
+      "vg_v": 0.9599720582142649,
+      "vd_v": 1.9440146779962801,
+      "temp_c": 85.0,
+      "gm_id_min_per_v": 4.644114708874449,
+      "rout_min_ohm": 1765614.6546016333,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-05",
+      "id_target_a": 3.8995e-05,
+      "vg_v": 1.020435985347061,
+      "vd_v": 2.348907128953645,
+      "temp_c": 85.0,
+      "gm_id_min_per_v": 3.9247801000128217,
+      "rout_min_ohm": 2912999.624951299,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-06",
+      "id_target_a": 0.000776898,
+      "vg_v": 1.092513391100554,
+      "vd_v": 2.0974284798033893,
+      "temp_c": 27.0,
+      "gm_id_min_per_v": 3.869905701906814,
+      "rout_min_ohm": 53020.16091618838,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-07",
+      "id_target_a": 0.000134029,
+      "vg_v": 1.2640029764991598,
+      "vd_v": 2.366469740778083,
+      "temp_c": -20.0,
+      "gm_id_min_per_v": 2.926569622992039,
+      "rout_min_ohm": 477569.17290988873,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-08",
+      "id_target_a": 0.000251887,
+      "vg_v": 1.0030335973953572,
+      "vd_v": 2.089347326011789,
+      "temp_c": -20.0,
+      "gm_id_min_per_v": 5.889712450424199,
+      "rout_min_ohm": 125232.65879892488,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-09",
+      "id_target_a": 0.00061095,
+      "vg_v": 1.2966911690259817,
+      "vd_v": 1.5348080240267312,
+      "temp_c": 27.0,
+      "gm_id_min_per_v": 2.5215762337343484,
+      "rout_min_ohm": 79017.02816957055,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-10",
+      "id_target_a": 0.000173838,
+      "vg_v": 1.0253974582913092,
+      "vd_v": 1.673454766412715,
+      "temp_c": 85.0,
+      "gm_id_min_per_v": 3.9545991095157564,
+      "rout_min_ohm": 369090.5148351319,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-11",
+      "id_target_a": 2.88417e-05,
+      "vg_v": 0.9344238003605588,
+      "vd_v": 1.806079029812818,
+      "temp_c": 27.0,
+      "gm_id_min_per_v": 6.093676863707756,
+      "rout_min_ohm": 1683402.4931190924,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-12",
+      "id_target_a": 0.000117811,
+      "vg_v": 0.896201157843242,
+      "vd_v": 2.0556466445086254,
+      "temp_c": 85.0,
+      "gm_id_min_per_v": 5.446470193784961,
+      "rout_min_ohm": 593982.9526892578,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-13",
+      "id_target_a": 6.47479e-05,
+      "vg_v": 1.2034003696401694,
+      "vd_v": 1.8058841021756298,
+      "temp_c": -20.0,
+      "gm_id_min_per_v": 3.380982240350652,
+      "rout_min_ohm": 888500.91015812,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-14",
+      "id_target_a": 4.27174e-05,
+      "vg_v": 1.1452329140134414,
+      "vd_v": 1.5511107788895522,
+      "temp_c": 85.0,
+      "gm_id_min_per_v": 3.0670757115367513,
+      "rout_min_ohm": 2746290.7910004053,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-15",
+      "id_target_a": 0.000233049,
+      "vg_v": 1.0700446337596505,
+      "vd_v": 2.15423137521598,
+      "temp_c": 85.0,
+      "gm_id_min_per_v": 3.5675952267548885,
+      "rout_min_ohm": 305491.59325321816,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-16",
+      "id_target_a": 0.000106061,
+      "vg_v": 1.0360507490180875,
+      "vd_v": 1.7820857205822618,
+      "temp_c": 27.0,
+      "gm_id_min_per_v": 4.514773573698156,
+      "rout_min_ohm": 392412.7004370496,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "seen-17",
+      "id_target_a": 3.53613e-05,
+      "vg_v": 0.9621473292788515,
+      "vd_v": 2.2664513972690634,
+      "temp_c": 85.0,
+      "gm_id_min_per_v": 4.595583307174793,
+      "rout_min_ohm": 1869032.2384698235,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    }
+  ],
+  "holdout_tasks": [
+    {
+      "task_id": "holdout-interp-00",
+      "id_target_a": 4.6559e-05,
+      "vg_v": 1.1038041026361312,
+      "vd_v": 1.9692771585259683,
+      "temp_c": 70.0,
+      "gm_id_min_per_v": 3.404454563027556,
+      "rout_min_ohm": 1203157.6873504512,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-interp-01",
+      "id_target_a": 0.00126533,
+      "vg_v": 1.1471981831022868,
+      "vd_v": 1.669516487535125,
+      "temp_c": 70.0,
+      "gm_id_min_per_v": 3.097852734069373,
+      "rout_min_ohm": 32994.72496834569,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-interp-02",
+      "id_target_a": 0.000176257,
+      "vg_v": 1.2913718108792478,
+      "vd_v": 1.6912490429860743,
+      "temp_c": 70.0,
+      "gm_id_min_per_v": 2.474082164112631,
+      "rout_min_ohm": 605075.0671255153,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-interp-03",
+      "id_target_a": 0.000168653,
+      "vg_v": 1.1778519861112002,
+      "vd_v": 1.6202231631354729,
+      "temp_c": 50.0,
+      "gm_id_min_per_v": 3.0955820530912583,
+      "rout_min_ohm": 461414.2346291383,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-interp-04",
+      "id_target_a": 0.000491971,
+      "vg_v": 1.2105287097417727,
+      "vd_v": 1.6473346851137491,
+      "temp_c": 0.0,
+      "gm_id_min_per_v": 3.1911637068038563,
+      "rout_min_ohm": 136434.25659531725,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-interp-05",
+      "id_target_a": 0.000135511,
+      "vg_v": 1.1357480423075648,
+      "vd_v": 1.9268994705260045,
+      "temp_c": 70.0,
+      "gm_id_min_per_v": 3.183629373261211,
+      "rout_min_ohm": 395706.5835682841,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-extrap-00",
+      "id_target_a": 0.00153465,
+      "vg_v": 1.4277285949786829,
+      "vd_v": 2.1850219636875003,
+      "temp_c": 125.0,
+      "gm_id_min_per_v": 1.8476962173785556,
+      "rout_min_ohm": 57646.43997204148,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-extrap-01",
+      "id_target_a": 0.00141268,
+      "vg_v": 1.4039364631329425,
+      "vd_v": 1.6158547165389403,
+      "temp_c": -40.0,
+      "gm_id_min_per_v": 2.473916952176006,
+      "rout_min_ohm": 83501.11839310448,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-extrap-02",
+      "id_target_a": 0.0014819,
+      "vg_v": 1.3750947806373814,
+      "vd_v": 1.4434343101564928,
+      "temp_c": 125.0,
+      "gm_id_min_per_v": 2.0255982185032733,
+      "rout_min_ohm": 55461.963492162526,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    },
+    {
+      "task_id": "holdout-extrap-03",
+      "id_target_a": 0.00109185,
+      "vg_v": 1.4362125031859385,
+      "vd_v": 1.6381451827348674,
+      "temp_c": 125.0,
+      "gm_id_min_per_v": 1.8725704080230803,
+      "rout_min_ohm": 83034.23709180889,
+      "sat_margin_min_v": 0.1,
+      "id_tol_frac": 0.05
+    }
+  ],
+  "holdout_records": {
+    "baseline": [
+      {
+        "task_id": "holdout-interp-00",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 4.4932896411722165,
+        "final_l_um": 1.4918246976412703,
+        "final_area_um2": 6.703200460356394,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.16928198629695657,
+          "gm_id_per_v": 3.809020254722397,
+          "rout_ohm": 2605747.758405491,
+          "sat_margin_v": 1.5488891585259683,
+          "area_um2": 6.703200460356394
+        }
+      },
+      {
+        "task_id": "holdout-interp-01",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 11,
+        "evals_to_first_feasible": 11,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 81.8730753077982,
+        "final_l_um": 1.0,
+        "final_area_um2": 81.8730753077982,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.027961085250488016,
+          "gm_id_per_v": 3.4849221513069635,
+          "rout_ohm": 63350.0788708482,
+          "sat_margin_v": 1.212779487535125,
+          "area_um2": 81.8730753077982
+        }
+      },
+      {
+        "task_id": "holdout-interp-02",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 6.7032004603563955,
+        "final_l_um": 1.0,
+        "final_area_um2": 6.7032004603563955,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": false,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.11829317417180585,
+          "gm_id_per_v": 2.688797801900815,
+          "rout_ohm": 542375.8230553115,
+          "sat_margin_v": 1.1264790429860743,
+          "area_um2": 6.7032004603563955
+        }
+      },
+      {
+        "task_id": "holdout-interp-03",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 10.0,
+        "final_l_um": 1.0,
+        "final_area_um2": 10.0,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": false,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.00023124403360741397,
+          "gm_id_per_v": 3.413973395300311,
+          "rout_ohm": 457575.8546373025,
+          "sat_margin_v": 1.162288163135473,
+          "area_um2": 10.0
+        }
+      },
+      {
+        "task_id": "holdout-interp-04",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 27.182818284590457,
+        "final_l_um": 1.2214027581601699,
+        "final_area_um2": 33.20116922736548,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.07890709005205598,
+          "gm_id_per_v": 3.5553490999688844,
+          "rout_ohm": 195111.67216556394,
+          "sat_margin_v": 1.2151326851137492,
+          "area_um2": 33.20116922736548
+        }
+      },
+      {
+        "task_id": "holdout-interp-05",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 10.0,
+        "final_l_um": 1.0,
+        "final_area_um2": 10.0,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.0663119599146933,
+          "gm_id_per_v": 3.5632712097829025,
+          "rout_ohm": 574788.621484449,
+          "sat_margin_v": 1.4788924705260045,
+          "area_um2": 10.0
+        }
+      },
+      {
+        "task_id": "holdout-extrap-00",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 3,
+        "evals_to_first_feasible": 3,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 49.53032424395114,
+        "final_l_um": 1.0,
+        "final_area_um2": 49.53032424395114,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.03295213892418469,
+          "gm_id_per_v": 2.0563109805401325,
+          "rout_ohm": 75993.03903762416,
+          "sat_margin_v": 1.4545469636875004,
+          "area_um2": 49.53032424395114
+        }
+      },
+      {
+        "task_id": "holdout-extrap-01",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 33.201169227365476,
+        "final_l_um": 1.0,
+        "final_area_um2": 33.201169227365476,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": false,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.08798878726958681,
+          "gm_id_per_v": 2.607949517999348,
+          "rout_ohm": 66422.67404401167,
+          "sat_margin_v": 1.1027467165389404,
+          "area_um2": 33.201169227365476
+        }
+      },
+      {
+        "task_id": "holdout-extrap-02",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 49.53032424395114,
+        "final_l_um": 1.0,
+        "final_area_um2": 49.53032424395114,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.11171469059990546,
+          "gm_id_per_v": 2.203410946936605,
+          "rout_ohm": 56676.16937106455,
+          "sat_margin_v": 0.7524653101564928,
+          "area_um2": 49.53032424395114
+        }
+      },
+      {
+        "task_id": "holdout-extrap-03",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 33.201169227365476,
+        "final_l_um": 1.0,
+        "final_area_um2": 33.201169227365476,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.07815176077300001,
+          "gm_id_per_v": 2.0354488733457856,
+          "rout_ohm": 85926.89339909605,
+          "sat_margin_v": 0.9013271827348674,
+          "area_um2": 33.201169227365476
+        }
+      }
+    ],
+    "learned": [
+      {
+        "task_id": "holdout-interp-00",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 2.7545388646314826,
+        "start_l_um": 0.705630798859505,
+        "final_w_um": 2.7545388646314826,
+        "final_l_um": 0.705630798859505,
+        "final_area_um2": 1.9436874595394669,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": false,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.02841555875340962,
+          "gm_id_per_v": 3.750219289085669,
+          "rout_ohm": 1155173.270214666,
+          "sat_margin_v": 1.5534441585259682,
+          "area_um2": 1.9436874595394669
+        }
+      },
+      {
+        "task_id": "holdout-interp-01",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 1,
+        "evals_to_first_feasible": 1,
+        "start_w_um": 87.11177242906953,
+        "start_l_um": 1.0257536869026238,
+        "final_w_um": 87.11177242906953,
+        "final_l_um": 1.0257536869026238,
+        "final_area_um2": 89.35522174174041,
+        "abstained": false,
+        "extrapolation": true,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.010345127358080353,
+          "gm_id_per_v": 3.4872811752006383,
+          "rout_ohm": 62167.79086755152,
+          "sat_margin_v": 1.212031487535125,
+          "area_um2": 89.35522174174041
+        }
+      },
+      {
+        "task_id": "holdout-interp-02",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 7.4245482454935114,
+        "start_l_um": 0.9991376869392207,
+        "final_w_um": 7.4245482454935114,
+        "final_l_um": 0.9991376869392207,
+        "final_area_um2": 7.418145960571036,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": false,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.021122565344922406,
+          "gm_id_per_v": 2.688872917801709,
+          "rout_ohm": 491697.68459560326,
+          "sat_margin_v": 1.1263940429860742,
+          "area_um2": 7.418145960571036
+        }
+      },
+      {
+        "task_id": "holdout-interp-03",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 1,
+        "evals_to_first_feasible": 1,
+        "start_w_um": 10.816381655160262,
+        "start_l_um": 1.095547775017679,
+        "final_w_um": 10.816381655160262,
+        "final_l_um": 1.095547775017679,
+        "final_area_um2": 11.849862856052864,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.004120887265568918,
+          "gm_id_per_v": 3.4238261946438993,
+          "rout_ohm": 493079.62742903345,
+          "sat_margin_v": 1.1594011631354728,
+          "area_um2": 11.849862856052864
+        }
+      },
+      {
+        "task_id": "holdout-interp-04",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 1,
+        "evals_to_first_feasible": 1,
+        "start_w_um": 33.36118880630081,
+        "start_l_um": 1.4302707161486146,
+        "final_w_um": 33.36118880630081,
+        "final_l_um": 1.4302707161486146,
+        "final_area_um2": 47.715531405557,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.026395864796908697,
+          "gm_id_per_v": 3.5662703424950677,
+          "rout_ohm": 200952.91874066825,
+          "sat_margin_v": 1.218396685113749,
+          "area_um2": 47.715531405557
+        }
+      },
+      {
+        "task_id": "holdout-interp-05",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 1,
+        "evals_to_first_feasible": 1,
+        "start_w_um": 7.636234148508252,
+        "start_l_um": 0.7697248735254327,
+        "final_w_um": 7.636234148508252,
+        "final_l_um": 0.7697248735254327,
+        "final_area_um2": 5.877799364171104,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.03169484396100675,
+          "gm_id_per_v": 3.536214468620803,
+          "rout_ohm": 473920.17288607906,
+          "sat_margin_v": 1.4871004705260045,
+          "area_um2": 5.877799364171104
+        }
+      },
+      {
+        "task_id": "holdout-extrap-00",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 3,
+        "evals_to_first_feasible": 3,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 49.53032424395114,
+        "final_l_um": 1.0,
+        "final_area_um2": 49.53032424395114,
+        "abstained": true,
+        "extrapolation": true,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.03295213892418469,
+          "gm_id_per_v": 2.0563109805401325,
+          "rout_ohm": 75993.03903762416,
+          "sat_margin_v": 1.4545469636875004,
+          "area_um2": 49.53032424395114
+        }
+      },
+      {
+        "task_id": "holdout-extrap-01",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": 14,
+        "start_w_um": 70.67778274404527,
+        "start_l_um": 2.2679750568347647,
+        "final_w_um": 78.11103004278765,
+        "final_l_um": 2.2679750568347647,
+        "final_area_um2": 177.15386780071333,
+        "abstained": false,
+        "extrapolation": true,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.030742984964748032,
+          "gm_id_per_v": 2.7376159768149386,
+          "rout_ohm": 94622.59776879914,
+          "sat_margin_v": 1.0964057165389403,
+          "area_um2": 177.15386780071333
+        }
+      },
+      {
+        "task_id": "holdout-extrap-02",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 49.53032424395114,
+        "final_l_um": 1.0,
+        "final_area_um2": 49.53032424395114,
+        "abstained": true,
+        "extrapolation": true,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.11171469059990546,
+          "gm_id_per_v": 2.203410946936605,
+          "rout_ohm": 56676.16937106455,
+          "sat_margin_v": 0.7524653101564928,
+          "area_um2": 49.53032424395114
+        }
+      },
+      {
+        "task_id": "holdout-extrap-03",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 33.201169227365476,
+        "final_l_um": 1.0,
+        "final_area_um2": 33.201169227365476,
+        "abstained": true,
+        "extrapolation": true,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.07815176077300001,
+          "gm_id_per_v": 2.0354488733457856,
+          "rout_ohm": 85926.89339909605,
+          "sat_margin_v": 0.9013271827348674,
+          "area_um2": 33.201169227365476
+        }
+      }
+    ],
+    "shuffled": [
+      {
+        "task_id": "holdout-interp-00",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 16.470243555833644,
+        "start_l_um": 0.7080507575318753,
+        "final_w_um": 2.2290050766047407,
+        "final_l_um": 0.7080507575318753,
+        "final_area_um2": 1.5782487330323824,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.17553856397259382,
+          "gm_id_per_v": 3.740260146250856,
+          "rout_ohm": 1408799.9278694438,
+          "sat_margin_v": 1.5524671585259684,
+          "area_um2": 1.5782487330323824
+        }
+      },
+      {
+        "task_id": "holdout-interp-01",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 17.29836369837507,
+        "start_l_um": 1.61977430702006,
+        "final_w_um": 100.0,
+        "final_l_um": 1.0857671880490323,
+        "final_area_um2": 108.57671880490322,
+        "abstained": false,
+        "extrapolation": true,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.10059826290374829,
+          "gm_id_per_v": 3.49245307406184,
+          "rout_ohm": 59590.139023794334,
+          "sat_margin_v": 1.2104164875351249,
+          "area_um2": 108.57671880490322
+        }
+      },
+      {
+        "task_id": "holdout-interp-02",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 24.281371937116965,
+        "start_l_um": 0.7599040086669423,
+        "final_w_um": 4.9023244462370545,
+        "final_l_um": 0.7599040086669423,
+        "final_area_um2": 3.725295998481486,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": false,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.17936876265907165,
+          "gm_id_per_v": 2.6449855505316573,
+          "rout_ohm": 443268.30587286176,
+          "sat_margin_v": 1.139299042986074,
+          "area_um2": 3.725295998481486
+        }
+      },
+      {
+        "task_id": "holdout-interp-03",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 14.079294298580269,
+        "start_l_um": 0.8870301913267197,
+        "final_w_um": 9.437633202373641,
+        "final_l_um": 0.8870301913267197,
+        "final_area_um2": 8.371465585172894,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": false,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.05091519273300804,
+          "gm_id_per_v": 3.400299029564432,
+          "rout_ohm": 393562.88544565096,
+          "sat_margin_v": 1.166439163135473,
+          "area_um2": 8.371465585172894
+        }
+      },
+      {
+        "task_id": "holdout-interp-04",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 8.363814212310388,
+        "start_l_um": 1.4040152328247573,
+        "final_w_um": 27.76884110491616,
+        "final_l_um": 0.9411395555018301,
+        "final_area_um2": 26.134354774281743,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": false,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.1846450298899731,
+          "gm_id_per_v": 3.5206095972793925,
+          "rout_ohm": 125765.59807830167,
+          "sat_margin_v": 1.2233406851137492,
+          "area_um2": 26.134354774281743
+        }
+      },
+      {
+        "task_id": "holdout-interp-05",
+        "kind": "interpolation",
+        "budget_cap": 14,
+        "queries": 3,
+        "evals_to_first_feasible": 3,
+        "start_w_um": 18.228703501252262,
+        "start_l_um": 0.875568474409692,
+        "final_w_um": 8.190684461417646,
+        "final_l_um": 0.875568474409692,
+        "final_area_um2": 7.1715050982546185,
+        "abstained": false,
+        "extrapolation": false,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.015245994790090922,
+          "gm_id_per_v": 3.549552249990633,
+          "rout_ohm": 556947.925368978,
+          "sat_margin_v": 1.4829194705260045,
+          "area_um2": 7.1715050982546185
+        }
+      },
+      {
+        "task_id": "holdout-extrap-00",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 3,
+        "evals_to_first_feasible": 3,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 49.53032424395114,
+        "final_l_um": 1.0,
+        "final_area_um2": 49.53032424395114,
+        "abstained": true,
+        "extrapolation": true,
+        "acceptance_passed": true,
+        "acceptance_checks": {
+          "id_within_tol": true,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.03295213892418469,
+          "gm_id_per_v": 2.0563109805401325,
+          "rout_ohm": 75993.03903762416,
+          "sat_margin_v": 1.4545469636875004,
+          "area_um2": 49.53032424395114
+        }
+      },
+      {
+        "task_id": "holdout-extrap-01",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 2.2508294914546285,
+        "start_l_um": 2.749802337063858,
+        "final_w_um": 100.0,
+        "final_l_um": 2.749802337063858,
+        "final_area_um2": 274.9802337063858,
+        "abstained": false,
+        "extrapolation": true,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": 0.0973610442563071,
+          "gm_id_per_v": 2.7554411631897406,
+          "rout_ohm": 99475.76273041074,
+          "sat_margin_v": 1.0981317165389402,
+          "area_um2": 274.9802337063858
+        }
+      },
+      {
+        "task_id": "holdout-extrap-02",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 49.53032424395114,
+        "final_l_um": 1.0,
+        "final_area_um2": 49.53032424395114,
+        "abstained": true,
+        "extrapolation": true,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.11171469059990546,
+          "gm_id_per_v": 2.203410946936605,
+          "rout_ohm": 56676.16937106455,
+          "sat_margin_v": 0.7524653101564928,
+          "area_um2": 49.53032424395114
+        }
+      },
+      {
+        "task_id": "holdout-extrap-03",
+        "kind": "extrapolation",
+        "budget_cap": 14,
+        "queries": 14,
+        "evals_to_first_feasible": null,
+        "start_w_um": 10.0,
+        "start_l_um": 1.0,
+        "final_w_um": 33.201169227365476,
+        "final_l_um": 1.0,
+        "final_area_um2": 33.201169227365476,
+        "abstained": true,
+        "extrapolation": true,
+        "acceptance_passed": false,
+        "acceptance_checks": {
+          "id_within_tol": false,
+          "gm_id_ok": true,
+          "rout_ok": true,
+          "saturation_ok": true,
+          "bounds_ok": true
+        },
+        "acceptance_margins": {
+          "id_err_frac": -0.07815176077300001,
+          "gm_id_per_v": 2.0354488733457856,
+          "rout_ohm": 85926.89339909605,
+          "sat_margin_v": 0.9013271827348674,
+          "area_um2": 33.201169227365476
+        }
+      }
+    ]
+  },
+  "summary": {
+    "baseline": {
+      "tasks": 10,
+      "acceptance_passed": 2,
+      "queries_total": 126,
+      "queries_mean": 12.6,
+      "evals_to_first_feasible_mean_uncensored": 7,
+      "evals_to_first_feasible_median_uncensored": 7.0,
+      "censored_never_feasible": 8,
+      "cost_per_task_censored_at_cap": 12.6,
+      "mean_final_area_um2_feasible": 65.70169977587467,
+      "abstentions": 0,
+      "extrapolation_predictions": 0
+    },
+    "learned": {
+      "tasks": 10,
+      "acceptance_passed": 6,
+      "queries_total": 77,
+      "queries_mean": 7.7,
+      "evals_to_first_feasible_mean_uncensored": 3.5,
+      "evals_to_first_feasible_median_uncensored": 1.0,
+      "censored_never_feasible": 4,
+      "cost_per_task_censored_at_cap": 7.7,
+      "mean_final_area_um2_feasible": 63.58043456869764,
+      "abstentions": 3,
+      "extrapolation_predictions": 5
+    },
+    "shuffled": {
+      "tasks": 10,
+      "acceptance_passed": 2,
+      "queries_total": 118,
+      "queries_mean": 11.8,
+      "evals_to_first_feasible_mean_uncensored": 3,
+      "evals_to_first_feasible_median_uncensored": 3.0,
+      "censored_never_feasible": 8,
+      "cost_per_task_censored_at_cap": 11.8,
+      "mean_final_area_um2_feasible": 28.35091467110288,
+      "abstentions": 3,
+      "extrapolation_predictions": 5
+    }
+  },
+  "paired_vs_baseline": {
+    "learned": {
+      "discordant_win_vs_baseline": 4,
+      "discordant_lose_vs_baseline": 0,
+      "mcnemar_exact_two_sided_p": 0.125,
+      "non_abstained_tasks": 7,
+      "non_abstained_passed": 5,
+      "baseline_passed_on_same_subset": 1,
+      "first_query_feasible": 4
+    },
+    "shuffled": {
+      "discordant_win_vs_baseline": 1,
+      "discordant_lose_vs_baseline": 1,
+      "mcnemar_exact_two_sided_p": 1.0,
+      "non_abstained_tasks": 7,
+      "non_abstained_passed": 1,
+      "baseline_passed_on_same_subset": 1,
+      "first_query_feasible": 0
+    }
+  },
+  "amortisation": {
+    "training_cost_sim_evals_incl_task_generation": 439,
+    "saving_per_holdout_task_censored": 4.8999999999999995,
+    "break_even_tasks": 89.59183673469389,
+    "note": "break-even counts simulator evals only; human, failure and integration cost excluded, so cost per valid design remains UNKNOWN in full terms"
+  },
+  "must_fail_controls": {
+    "shrunk_w_control_rejected": true,
+    "shrunk_w_control_checks": {
+      "id_within_tol": false,
+      "gm_id_ok": true,
+      "rout_ok": true,
+      "saturation_ok": true,
+      "bounds_ok": true
+    },
+    "nan_sizing_rejected_at_boundary": true,
+    "out_of_bounds_sizing_rejected_at_boundary": true
+  },
+  "smartmeter_blockers": {
+    "recorded": {
+      "chop_cold_err_mv": [
+        3.9,
+        5.4
+      ],
+      "nochop_control_mv": 0.43,
+      "flicker_sndr_db_fnoicor1": [
+        78.5,
+        78.7
+      ],
+      "sndr_target_db": 85.0,
+      "flicker_k_max": 1.319582,
+      "flicker_f1_multiplier": 3.38,
+      "sndr_20mv_db": 70.9,
+      "sndr_20mv_ceiling_db": 72.77,
+      "afe_area_mm2": 0.396,
+      "afe_keepout_mm2": 0.33,
+      "afe_strip_overflow_um": 175.5,
+      "afe_expanded_frame_overflow_um": 66.0,
+      "por_nb_overshoot_mv": [
+        332.0,
+        407.0
+      ],
+      "por_nb_ideal_feed_mv": [
+        10.0,
+        48.0
+      ],
+      "por_vref_peak_v": [
+        2.32,
+        2.73
+      ],
+      "por_vref_final_v": 1.216,
+      "cpg20_nb_overshoot_mv": [
+        0.0,
+        0.7
+      ],
+      "cpg20_vref_peak_v": [
+        1.216,
+        1.219
+      ],
+      "cpg20_settling_us": 4.71,
+      "f5_sndr_db": 88.11,
+      "f5_pm_deg": 31.0,
+      "reg_mc_offset_sigma_mv": 0.72,
+      "reg_mc_offset_sigma_limit_mv": 0.7
+    },
+    "derived": {
+      "chop_cold_vs_control_ratio": [
+        9.069767441860465,
+        12.558139534883722
+      ],
+      "flicker_sndr_shortfall_db": [
+        6.299999999999997,
+        6.5
+      ],
+      "flicker_noise_power_reduction_needed_x": [
+        4.2657951880159235,
+        4.466835921509632
+      ],
+      "sndr_20mv_shortfall_db": 14.099999999999994,
+      "sndr_20mv_ceiling_shortfall_db": 12.230000000000004,
+      "signal_power_ratio_201mv_vs_20mv_db": 20.043321235130158,
+      "afe_area_over_keepout_pct": 19.999999999999996,
+      "afe_area_gap_mm2": 0.066,
+      "por_vref_overshoot_ratio": [
+        1.907894736842105,
+        2.245065789473684
+      ],
+      "por_nb_overshoot_removed_by_ideal_feed_pct": [
+        85.54216867469879,
+        97.54299754299754
+      ],
+      "reg_mc_sigma_over_limit_pct": 2.857142857142869
+    },
+    "blockers": [
+      {
+        "id": "SM-1 chop-cold",
+        "status": "FAIL retained; no new campaign in this slice",
+        "recorded": "branch-chop/CDS G1 cold error 3.9-5.4 mV vs 430 uV no-chop control (derived: 9.1-12.6x worse)",
+        "root_cause": "Mechanism, evidenced: chopping as implemented trades DC offset for a cold swap-settling / charge-injection error that exceeds the offset it removes at the cold corner; standalone chopping was already shown not to be a complete fix, and auto-zero destroys integrator state in this topology. Hypothesis, not yet discriminated: how much of the cold error is switch charge injection vs OTA settling after the swap vs bias-node disturbance. The no-chop control passing at 430 uV localises the defect to the chop network, not the core OTA.",
+        "next_evidence": "Offline (routine): error decomposition proposal separating injection, settling tail and bias disturbance with must-fail controls, prepared before any live budget is requested. Any live chop campaign needs its own approval; flicker policy (SM-2) decides whether chopping is needed at all.",
+        "reserved_gate": "none touched; live campaign = new approval"
+      },
+      {
+        "id": "SM-2 flicker (fnoicor=1)",
+        "status": "FAIL retained for all candidates; policy C/A/B-v2 as approved 2026-12-22; foundry pack corrected but unsent",
+        "recorded": "SNDR ~78.5-78.7 dB vs 85 dB at fnoicor=1 (derived shortfall 6.3-6.5 dB, i.e. ~4.3-4.5x noise-power reduction needed at fixed signal); corrected grid closure needs model multiplier k<=1.320 (min k_max 1.319582, ss/125C); f1 3.38x",
+        "root_cause": "Two separable causes must not be conflated: (1) model uncertainty - fnoicor=1 is the PDK worst-case noise switch, fnoicor=0 as-extracted; which one silicon follows is a foundry/model question, and the breakeven k<=1.320 quantifies exactly how much model pessimism the design can absorb; (2) design margin - even the interim fnoicor=0 path has no demonstrated 6+ dB of extra noise headroom, so a foundry answer of 'worst case is real' forces guardband sizing or architecture change (chopping, SM-1), not a paperwork fix. Note for this slice: the holdout workflow evaluator is OP-only and its fnoicor default enters no result; it is not flicker evidence either way.",
+        "next_evidence": "Owner-reserved: foundry send (S1 channel + OWNER_FILL). Routine meanwhile: keep policy A interim reporting dual (fnoicor 0 and 1) so no checkpoint silently picks the favourable model.",
+        "reserved_gate": "foundry send NOT authorized; screen14 unapproved"
+      },
+      {
+        "id": "SM-3 20 mV low-amplitude SNDR",
+        "status": "FAIL retained; spec unchanged in this slice",
+        "recorded": "~70.9 dB at 20 mV, ceiling 72.77 dB, vs 85 dB (derived shortfall 14.1 dB, ceiling shortfall 12.2 dB); pass point is provisional at 201 mVpk",
+        "root_cause": "Architecture/noise-floor ceiling, not a sizing miss: derived signal-power ratio 201 mV vs 20 mV is 20.0 dB, so a noise floor that passes at 201 mV with ~3 dB margin (F5 88.11 dB) must fail at 20 mV unless the floor itself drops by >12 dB. The recorded ceiling (72.77 dB) sitting above the achieved 70.9 dB says ~1.9 dB is implementation loss and the rest is the floor. Closing it needs a different lever (gain/PGA range, OSR/loop order, input-referred noise) - an architecture/spec decision, explicitly not taken here. Energy-accuracy (R-EN worst 0.387% vs proposed 0.5%) already holds and must stay dual-reported so the proxy spec and the product metric are not conflated.",
+        "next_evidence": "Routine: costed options paper (PGA gain stepping vs OSR vs noise sizing) with PPA per option. Owner: any amplitude/spec redefinition.",
+        "reserved_gate": "spec/amplitude change = owner only"
+      },
+      {
+        "id": "SM-4 AFE area fit",
+        "status": "NO FIT CLAIM; unchanged in this slice",
+        "recorded": "AFE nominal 0.396 mm2 vs 0.33 mm2 keepout (derived: +20.0%, gap 0.066 mm2); strip overflow +175.5 um, expanded frame +66 um north; balanced +5% sizing is a fragile arithmetic pass (5,397.67 um2, 2.33 um2 spare, grid rounding breaks the cap)",
+        "root_cause": "Shelf-packing, not just area arithmetic: block heights do not divide the keepout dimension, so growing one dimension buys less than the area product suggests, and overhead discipline alone was already shown unable to close the gap. The fragile +5% pass proves the point - 2.33 um2 of spare is not a layout margin, it is rounding noise. Real closure needs placed-block evidence (Mission 003/004 mirror layouts are the method proof) applied to AFE sub-blocks, or a keepout/floorplan decision.",
+        "next_evidence": "Routine: sub-block layout primitives with DRC/LVS per block and a shelf pack from placed heights. Owner: keepout/die change if placed evidence still overflows.",
+        "reserved_gate": "floorplan/keepout change = owner; A0/freeze HOLD"
+      },
+      {
+        "id": "SM-5 POR / startup overshoot",
+        "status": "Root cause confirmed earlier; containment screened; qualification NOT done; POR42 still owner-reserved",
+        "recorded": "nb overshoot 332-407 mV @1 us baseline vs 10-48 mV with ideal feed (derived: ideal feed removes ~86-98%); vref peaks 2.32-2.73 V vs 1.216 V final (derived 1.9-2.2x); Cpg 20 pF soft-start screen: nb ~0 mV tt / 0.7 mV ss, vref peak ~1.216/1.219 V, settling ~4.71 us (preliminary screening only)",
+        "root_cause": "Mechanism, evidenced by the ideal-feed experiment: the bandgap startup transient drives the overshoot through the ibp/ibn bias feed; it is not a POR-logic defect. Two different fixes must stay separate: POR/bias_valid gating contains the consequence (no conversion/relay before bias_valid) but does not cure the raw overshoot, which still FAILs its <=50 mV limit by 6.6-8.1x ungated; the Cpg soft-start attacks the cause and screened well, but a screen at tt/ss is not qualification across ramp rates, temperature and mismatch. Conflating containment with cure is the failure mode to avoid in reporting.",
+        "next_evidence": "Owner-reserved: POR42 execution (owner fills L3/L9/topology T/acceptance/checker interval still open) and any production adoption of Cpg. Routine: keep the 42-run plan and Cpg proposal staged and current; no execution.",
+        "reserved_gate": "POR42, adoption, Phase B147 all HOLD"
+      }
+    ],
+    "campaigns_run_in_this_slice": 0,
+    "spec_changes_in_this_slice": 0,
+    "reserved_gates_touched": []
+  },
+  "wall_time_s": 54.9
+}
