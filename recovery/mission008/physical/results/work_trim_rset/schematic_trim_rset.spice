@@ -1,0 +1,34 @@
+* MISSION008 trim_rset base0.80x + binary bypass segments, switches W60/L0.5
+.subckt trim_rset X VSS T32 T16 T8 T4 T2 T1 T05
+XRB X N0 VSS ppolyf_u r_length=109.6u r_width=4u
+XRS32 N0 N1 VSS ppolyf_u r_length=43.84u r_width=4u
+XSWS32_1 N0 T32 N1 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS32_2 N0 T32 N1 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS32_3 N0 T32 N1 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XRS16 N1 N2 VSS ppolyf_u r_length=21.92u r_width=4u
+XSWS16_1 N1 T16 N2 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS16_2 N1 T16 N2 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS16_3 N1 T16 N2 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XRS8 N2 N3 VSS ppolyf_u r_length=10.96u r_width=4u
+XSWS8_1 N2 T8 N3 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS8_2 N2 T8 N3 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS8_3 N2 T8 N3 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XRS4 N3 N4 VSS ppolyf_u r_length=5.48u r_width=4u
+XSWS4_1 N3 T4 N4 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS4_2 N3 T4 N4 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS4_3 N3 T4 N4 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XRS2 N4 N5 VSS ppolyf_u r_length=2.74u r_width=4u
+XSWS2_1 N4 T2 N5 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS2_2 N4 T2 N5 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS2_3 N4 T2 N5 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XRS1 N5 N6 VSS ppolyf_u r_length=1.37u r_width=4u
+XSWS1_1 N5 T1 N6 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS1_2 N5 T1 N6 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS1_3 N5 T1 N6 VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XRS05 N6 VSS VSS ppolyf_u r_length=1u r_width=4u
+XSWS05_1 N6 T05 VSS VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS05_2 N6 T05 VSS VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWS05_3 N6 T05 VSS VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWD1 VSS VSS VSS VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+XSWD2 VSS VSS VSS VSS nfet_03v3 w=20u l=0.5u m=1 par=1
+.ends

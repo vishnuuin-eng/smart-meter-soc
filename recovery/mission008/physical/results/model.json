@@ -1,0 +1,271 @@
+{
+ "servo_amp": {
+  "cell": "servo_amp",
+  "nseq": [
+   "D",
+   "M1",
+   "M2",
+   "TAIL",
+   "M2",
+   "M1",
+   "D"
+  ],
+  "pseq": [
+   "D",
+   "M3",
+   "M4",
+   "M4",
+   "M3",
+   "D"
+  ],
+  "buses": {
+   "VSS": 11.9,
+   "TAIL": 13.0,
+   "D1": 14.1,
+   "PG": 15.2,
+   "X": 16.3,
+   "VREF": 17.4,
+   "VBTAIL": 18.5,
+   "VDD": 19.6
+  },
+  "centroids": {
+   "nD": {
+    "n": 2,
+    "cx": 17.5
+   },
+   "nM1": {
+    "n": 2,
+    "cx": 17.5
+   },
+   "nM2": {
+    "n": 2,
+    "cx": 17.5
+   },
+   "nTAIL": {
+    "n": 1,
+    "cx": 17.5
+   },
+   "pD": {
+    "n": 2,
+    "cx": 21.0
+   },
+   "pM3": {
+    "n": 2,
+    "cx": 21.0
+   },
+   "pM4": {
+    "n": 2,
+    "cx": 21.0
+   }
+  },
+  "bbox_um": [
+   -2.0,
+   -0.3,
+   44.0,
+   32.3
+  ],
+  "bbox_area_um2": 1499.5999999999997,
+  "sizing": "M1/M2 W20/L2, M3/M4 W20/L4, tail W10/L1.5"
+ },
+ "diffpair_nmos": {
+  "cell": "diffpair_nmos",
+  "nseq": [
+   "D",
+   "M1",
+   "M2",
+   "TAIL",
+   "TAIL",
+   "M2",
+   "M1",
+   "D"
+  ],
+  "pseq": [
+   "D",
+   "M3",
+   "M4",
+   "M4",
+   "M3",
+   "D"
+  ],
+  "buses": {
+   "VSS": 11.9,
+   "TAIL": 13.0,
+   "D1": 14.1,
+   "OUT": 15.2,
+   "INP": 16.3,
+   "INN": 17.4,
+   "VBTAIL": 18.5,
+   "VDD": 19.6
+  },
+  "centroids": {
+   "nD": {
+    "n": 2,
+    "cx": 20.0
+   },
+   "nM1": {
+    "n": 2,
+    "cx": 20.0
+   },
+   "nM2": {
+    "n": 2,
+    "cx": 20.0
+   },
+   "nTAIL": {
+    "n": 2,
+    "cx": 20.0
+   },
+   "pD": {
+    "n": 2,
+    "cx": 21.0
+   },
+   "pM3": {
+    "n": 2,
+    "cx": 21.0
+   },
+   "pM4": {
+    "n": 2,
+    "cx": 21.0
+   }
+  },
+  "bbox_um": [
+   -2.0,
+   -0.3,
+   44.0,
+   32.3
+  ],
+  "bbox_area_um2": 1499.5999999999997,
+  "sizing": "M1/M2 W20/L2, M3/M4 W20/L4, tail W20/L1.5"
+ },
+ "comp_rc": {
+  "cell": "comp_rc",
+  "buses": {
+   "X": -2.0,
+   "M": -3.2,
+   "PG": -4.4,
+   "VSS": -5.6
+  },
+  "bbox_um": [
+   -2.0,
+   -5.9,
+   51.0,
+   35.3
+  ],
+  "bbox_area_um2": 2183.6,
+  "sizing": "cap_mim_2p0fF 32x32um ~2.05pF series ppolyf_u_1k w2 nx4 seg25.84 len~99u R~50k"
+ },
+ "trim_rset": {
+  "cell": "trim_rset",
+  "buses": {
+   "X": -2.0,
+   "N0": -3.15,
+   "N1": -4.3,
+   "N2": -5.449999999999999,
+   "N3": -6.6,
+   "N4": -7.75,
+   "N5": -8.899999999999999,
+   "N6": -10.049999999999999,
+   "VSS": -11.2
+  },
+  "gate_buses": {
+   "T32": -50.0,
+   "T16": -50.0,
+   "T8": -50.0,
+   "T4": -50.0,
+   "T2": -50.0,
+   "T1": -50.0,
+   "T05": -50.0
+  },
+  "seg_info": {
+   "S32": {
+    "pct": 32,
+    "target_len_um": 43.84,
+    "seg_um": 23.2,
+    "style": "snake_nx2"
+   },
+   "S16": {
+    "pct": 16,
+    "target_len_um": 21.92,
+    "seg_um": 12.24,
+    "style": "snake_nx2"
+   },
+   "S8": {
+    "pct": 8,
+    "target_len_um": 10.96,
+    "seg_um": 6.76,
+    "style": "snake_nx2"
+   },
+   "S4": {
+    "pct": 4,
+    "target_len_um": 5.48,
+    "seg_um": 4.02,
+    "style": "snake_nx2"
+   },
+   "S2": {
+    "pct": 2,
+    "target_len_um": 2.74,
+    "seg_um": 2.74,
+    "style": "straight_nx1"
+   },
+   "S1": {
+    "pct": 1,
+    "target_len_um": 1.37,
+    "seg_um": 1.37,
+    "style": "straight_nx1"
+   },
+   "S05": {
+    "pct": 0.5,
+    "target_len_um": 1.0,
+    "seg_um": 0.7,
+    "style": "straight_nx1"
+   }
+  },
+  "base_len_um": 109.60000000000001,
+  "base_seg_um": 29.84,
+  "bbox_um": [
+   -2.0,
+   -50.3,
+   107.0,
+   33.03
+  ],
+  "bbox_area_um2": 9082.97,
+  "sizing": "base0.80x + bypass segs 32/16/8/4/2/1/0.5% Rnom, switches W60/L0.5"
+ },
+ "clamp_valid": {
+  "cell": "clamp_valid",
+  "nseq": [
+   "D",
+   "DETN",
+   "DETN",
+   "INVN",
+   "KEEP",
+   "CLAMP",
+   "D"
+  ],
+  "pseq": [
+   "D",
+   "DETSW",
+   "DETP",
+   "INVP",
+   "D",
+   "D"
+  ],
+  "buses": {
+   "VSS": 11.9,
+   "VALID_N": 13.0,
+   "VALID": 14.1,
+   "X": 15.2,
+   "CLD": 16.3,
+   "PG": 17.4,
+   "DETVDD": 18.5,
+   "VDD": 19.6
+  },
+  "bbox_um": [
+   -2.0,
+   -0.3,
+   49.5,
+   32.3
+  ],
+  "bbox_area_um2": 1678.8999999999996,
+  "sizing": "detector PMOS W10/L2 NMOS W20/L1.5 trip~1.05V, keeper/clamp W10/L1.5, Rclamp50k"
+ }
+}

@@ -1,0 +1,366 @@
+timestamp 1797966725
+version 8.3
+tech gf180mcuD
+style ngspice()
+scale 1000 1 0.5
+resistclasses 1000000 3250000 6300 7000 6300 7000 7300 1000000 60000 185000 60000 185000 6300 7000 6300 7000 6800 7300 350000 310000 1000000 90 90 90 90 40
+use nfet_03v3_SL64KN n0_D 1 0 340 0 1 1150
+use nfet_03v3_SL64KN n1_DETN 1 0 1260 0 1 1150
+use nfet_03v3_SL64KN n2_DETN 1 0 2180 0 1 1150
+use nfet_03v3_SL64KN n3_INVN 1 0 3100 0 1 1150
+use nfet_03v3_SL64KN n4_KEEP 1 0 4020 0 1 1150
+use nfet_03v3_SL64KN n5_CLAMP 1 0 4940 0 1 1150
+use nfet_03v3_SL64KN n6_D 1 0 5860 0 1 1150
+use pfet_03v3_TFNU3B p2_DETP 1 0 2390 0 -1 5250
+use pfet_03v3_TFNU3B p0_D 1 0 390 0 -1 5250
+use pfet_03v3_TFNU3B p1_DETSW 1 0 1390 0 -1 5250
+use pfet_03v3_TFNU3B p4_D 1 0 4390 0 -1 5250
+use pfet_03v3_TFNU3B p3_INVP 1 0 3390 0 -1 5250
+use pfet_03v3_TFNU3B p5_D 1 0 5390 0 -1 5250
+use ppolyf_u_1k_8EK9WZ rclamp 1 0 8296 0 1 2843
+port "PG" 2 -300 3480 -300 3480 m3
+port "VSS" 4 -300 2380 -300 2380 m3
+port "X" 1 -300 3040 -300 3040 m3
+port "VALID" 5 -300 2820 -300 2820 m3
+port "VDD" 3 -300 3920 -300 3920 m3
+node "PG" 12 1677.79 -300 3480 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12000 440 272000 6960 1236000 20840 0 0 0 0
+node "CLD" 15 2476.63 4680 170 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 247200 4600 357600 9260 1236000 20840 0 0 0 0
+node "VSS" 41 9637.17 -300 2380 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2099400 41720 769600 22280 1236000 20840 0 0 0 0
+node "X" 13 1275.39 -300 3040 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 28800 1200 158400 4440 1242400 21160 101600 2700 0 0
+node "VALID" 18 2504.83 -300 2820 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 489600 9120 140800 4160 1250400 21520 248000 6520 0 0
+node "VALID_N" 24 4027.89 1000 170 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 969600 17840 247200 7300 1250400 21520 283200 7400 0 0
+node "DETVDD" 14 1967.75 1080 4270 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 451800 8320 16000 720 1252000 21560 116800 3240 0 0
+node "VDD" 46 9232.28 -300 3920 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1889400 37120 131200 6000 1367200 26840 664800 19340 0 0
+substrate "VSUBS" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "VALID_N" "DETVDD" 344.694
+cap "VALID_N" "CLD" 429.11
+cap "VALID_N" "VSS" 6089.72
+cap "VALID_N" "VALID" 5242.31
+cap "VALID_N" "X" 990.415
+cap "VALID_N" "PG" 203.694
+cap "VALID_N" "VDD" 603.002
+cap "DETVDD" "CLD" 6.41494
+cap "DETVDD" "VSS" 4.83732
+cap "DETVDD" "VALID" 497.743
+cap "DETVDD" "X" 233.846
+cap "DETVDD" "PG" 4094.83
+cap "DETVDD" "VDD" 5379.96
+cap "CLD" "VSS" 804.193
+cap "CLD" "VALID" 313.476
+cap "CLD" "X" 4292.2
+cap "CLD" "PG" 4187.04
+cap "CLD" "VDD" 24.6961
+cap "VSS" "VALID" 721.662
+cap "VSS" "X" 320.203
+cap "VSS" "PG" 243.713
+cap "VSS" "VDD" 4.39775
+cap "VALID" "X" 4474.06
+cap "VALID" "PG" 212.7
+cap "VALID" "VDD" 651.817
+cap "X" "PG" 136
+cap "X" "VDD" 97.5231
+cap "PG" "VDD" 40.2999
+cap "n2_DETN/a_n376_n1186#" "n2_DETN/a_n238_n1000#" 53.9112
+cap "n2_DETN/a_n376_n1186#" "n1_DETN/a_n150_n1092#" 0.850192
+cap "n3_INVN/a_n376_n1186#" "n4_KEEP/a_n238_n1000#" -315.102
+cap "n3_INVN/a_n376_n1186#" "n1_DETN/a_n150_n1092#" 16.8921
+cap "n3_INVN/a_n376_n1186#" "n2_DETN/a_n150_n1092#" 16.0419
+cap "n4_KEEP/a_n238_n1000#" "n1_DETN/a_n150_n1092#" 35.908
+cap "n4_KEEP/a_n238_n1000#" "n2_DETN/a_n150_n1092#" 36.7582
+cap "n1_DETN/a_n150_n1092#" "n2_DETN/a_n150_n1092#" 1.70038
+cap "n5_CLAMP/a_n376_n1186#" "n5_CLAMP/a_n150_n1092#" 137.82
+cap "n5_CLAMP/a_n376_n1186#" "n4_KEEP/a_n150_n1092#" 3.44464
+cap "n5_CLAMP/a_n150_n1092#" "n2_DETN/a_n150_n1092#" 0.850192
+cap "n5_CLAMP/a_n150_n1092#" "n4_KEEP/a_n150_n1092#" 36.7582
+cap "n6_D/a_n376_n1186#" "n4_KEEP/a_n150_n1092#" 16.0419
+cap "n6_D/a_n376_n1186#" "n5_CLAMP/a_n150_n1092#" -101.441
+cap "n6_D/a_n376_n1186#" "n5_CLAMP/a_n238_n1000#" 3.44464
+cap "n4_KEEP/a_n150_n1092#" "n5_CLAMP/a_n150_n1092#" 38.4586
+cap "n5_CLAMP/a_n150_n1092#" "n5_CLAMP/a_n238_n1000#" 35.908
+cap "n6_D/a_n376_n1186#" "n5_CLAMP/a_n150_n1092#" 0.850192
+cap "n6_D/a_n376_n1186#" "rclamp/a_n920_n2667#" -1.47576
+cap "rclamp/a_n1132_n2879#" "rclamp/a_n920_n2667#" 36.694
+cap "rclamp/a_n1132_n2879#" "rclamp/a_520_n2667#" -0.00140736
+cap "rclamp/a_n920_n2667#" "rclamp/a_520_n2667#" -0.517387
+cap "rclamp/a_n1132_n2879#" "rclamp/a_n920_n2667#" 0.925585
+cap "rclamp/a_n1132_n2879#" "rclamp/a_520_n2667#" 53.9263
+cap "rclamp/a_n920_n2667#" "rclamp/a_520_n2667#" -0.564058
+cap "p0_D/a_n200_n1092#" "n2_DETN/a_n376_n1186#" 0.537563
+cap "n2_DETN/a_n376_n1186#" "n2_DETN/a_n238_n1000#" 44.7626
+cap "n2_DETN/a_n376_n1186#" "p1_DETSW/a_n288_n1000#" 1.05952
+cap "n2_DETN/a_n376_n1186#" "p2_DETP/a_n200_n1092#" 3.31663
+cap "n2_DETN/a_n376_n1186#" "p1_DETSW/a_n200_n1092#" 4.15852
+cap "n2_DETN/a_n376_n1186#" "CLD" 1.84103
+cap "n2_DETN/a_n376_n1186#" "PG" 1.30317
+cap "p0_D/a_n200_n1092#" "n3_INVN/a_n376_n1186#" 0.814364
+cap "p0_D/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 0.75976
+cap "n3_INVN/a_n376_n1186#" "p3_INVP/a_n200_n1092#" -118.087
+cap "n3_INVN/a_n376_n1186#" "p1_DETSW/a_n288_n1000#" 1.75186
+cap "n3_INVN/a_n376_n1186#" "p2_DETP/a_n200_n1092#" 193.892
+cap "n3_INVN/a_n376_n1186#" "p1_DETSW/a_n200_n1092#" 7.00886
+cap "n3_INVN/a_n376_n1186#" "CLD" 3.09751
+cap "n3_INVN/a_n376_n1186#" "PG" 2.17738
+cap "p3_INVP/a_n200_n1092#" "p1_DETSW/a_n288_n1000#" -0.235266
+cap "p3_INVP/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 78.7562
+cap "p3_INVP/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" -1.16184
+cap "p3_INVP/a_n200_n1092#" "CLD" -0.549679
+cap "p3_INVP/a_n200_n1092#" "PG" -0.404404
+cap "p1_DETSW/a_n288_n1000#" "p2_DETP/a_n200_n1092#" 0.0797613
+cap "p2_DETP/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" 0.452868
+cap "p2_DETP/a_n200_n1092#" "CLD" 0.0120906
+cap "p2_DETP/a_n200_n1092#" "PG" 0.0458427
+cap "p5_D/a_n200_n1092#" "n5_CLAMP/a_n376_n1186#" 0.677807
+cap "p5_D/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 0.469331
+cap "n5_CLAMP/a_n376_n1186#" "p3_INVP/a_n200_n1092#" 207.562
+cap "n5_CLAMP/a_n376_n1186#" "p1_DETSW/a_n288_n1000#" 1.32694
+cap "n5_CLAMP/a_n376_n1186#" "p2_DETP/a_n200_n1092#" 5.09838
+cap "n5_CLAMP/a_n376_n1186#" "p1_DETSW/a_n200_n1092#" 53.645
+cap "n5_CLAMP/a_n376_n1186#" "n5_CLAMP/a_n238_n1000#" 2.39649
+cap "n5_CLAMP/a_n376_n1186#" "PG" 1.67795
+cap "p3_INVP/a_n200_n1092#" "p1_DETSW/a_n288_n1000#" -0.011828
+cap "p3_INVP/a_n200_n1092#" "p2_DETP/a_n200_n1092#" -1.00197
+cap "p3_INVP/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" 36.0253
+cap "p3_INVP/a_n200_n1092#" "n5_CLAMP/a_n238_n1000#" -0.0855678
+cap "p3_INVP/a_n200_n1092#" "PG" -0.0444793
+cap "p1_DETSW/a_n288_n1000#" "p1_DETSW/a_n200_n1092#" -0.117633
+cap "p2_DETP/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" -0.390061
+cap "p1_DETSW/a_n200_n1092#" "n5_CLAMP/a_n238_n1000#" -0.274839
+cap "p1_DETSW/a_n200_n1092#" "PG" -0.202202
+cap "p5_D/a_n200_n1092#" "n6_D/a_n376_n1186#" 0.778244
+cap "p5_D/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 0.451984
+cap "n6_D/a_n376_n1186#" "p2_DETP/a_n200_n1092#" 4.12264
+cap "n6_D/a_n376_n1186#" "p2_DETP/a_200_n1000#" 1.64551
+cap "n6_D/a_n376_n1186#" "n4_KEEP/a_n150_n1092#" 100.768
+cap "n6_D/a_n376_n1186#" "p3_INVP/a_n200_n1092#" 42.5879
+cap "n6_D/a_n376_n1186#" "n5_CLAMP/a_n238_n1000#" 49.6509
+cap "n6_D/a_n376_n1186#" "PG" 2.10998
+cap "p2_DETP/a_n200_n1092#" "n4_KEEP/a_n150_n1092#" -0.0416253
+cap "p2_DETP/a_n200_n1092#" "p3_INVP/a_n200_n1092#" -0.301666
+cap "p2_DETP/a_n200_n1092#" "n5_CLAMP/a_n238_n1000#" -0.13002
+cap "p2_DETP/a_200_n1000#" "n4_KEEP/a_n150_n1092#" 0.0273831
+cap "p2_DETP/a_200_n1000#" "p3_INVP/a_n200_n1092#" -0.051039
+cap "p2_DETP/a_200_n1000#" "n5_CLAMP/a_n238_n1000#" -0.117633
+cap "n4_KEEP/a_n150_n1092#" "p3_INVP/a_n200_n1092#" 34.893
+cap "n4_KEEP/a_n150_n1092#" "n5_CLAMP/a_n238_n1000#" -0.252788
+cap "n4_KEEP/a_n150_n1092#" "PG" 0.0229213
+cap "p3_INVP/a_n200_n1092#" "n5_CLAMP/a_n238_n1000#" 37.3237
+cap "p3_INVP/a_n200_n1092#" "PG" -0.11188
+cap "n5_CLAMP/a_n238_n1000#" "PG" -0.202202
+cap "p5_D/a_n200_n1092#" "n6_D/a_n376_n1186#" 0.537563
+cap "n6_D/a_n376_n1186#" "n5_CLAMP/a_n150_n1092#" 6.1169
+cap "n6_D/a_n376_n1186#" "n4_KEEP/a_n150_n1092#" 3.75672
+cap "n6_D/a_n376_n1186#" "rclamp/a_n920_n2667#" 1.39919
+cap "n6_D/a_n376_n1186#" "X" 2.45069
+cap "n6_D/a_n376_n1186#" "PG" 1.16332
+cap "n6_D/a_n376_n1186#" "DETVDD" 0.978159
+cap "rclamp/a_n1132_n2879#" "rclamp/a_n920_n2667#" 24.5435
+cap "rclamp/a_n1132_n2879#" "VALID_N" 22.8669
+cap "rclamp/a_n1132_n2879#" "rclamp/a_520_n2667#" 39.758
+cap "rclamp/a_n1132_n2879#" "VALID_N" 12.0094
+cap "rclamp/a_n1132_n2879#" "VALID_N" 7.33198
+cap "p0_D/a_n200_n1092#" "n0_D/a_n150_n1092#" 0.137709
+cap "p0_D/a_n200_n1092#" "n1_DETN/a_n238_n1000#" 1.21861
+cap "p0_D/a_n200_n1092#" "p1_DETSW/a_n288_n1000#" 7.65354
+cap "p0_D/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 2.24191
+cap "p0_D/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" 1.62096
+cap "p0_D/a_n200_n1092#" "CLD" 3.24653
+cap "p0_D/a_n200_n1092#" "PG" 4.92915
+cap "p0_D/a_n200_n1092#" "n0_D/a_n150_n1092#" 0.0274552
+cap "p0_D/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 13.6286
+cap "p0_D/a_n200_n1092#" "p1_DETSW/a_n288_n1000#" 20.9912
+cap "p0_D/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 24.3542
+cap "p0_D/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" 39.9318
+cap "p0_D/a_n200_n1092#" "CLD" 4.68815
+cap "p0_D/a_n200_n1092#" "PG" 7.11795
+cap "n0_D/a_n150_n1092#" "p1_DETSW/a_n288_n1000#" 0.151736
+cap "n0_D/a_n150_n1092#" "p1_DETSW/a_n200_n1092#" 0.353507
+cap "p3_INVP/a_n200_n1092#" "p1_DETSW/a_n288_n1000#" 0.00605076
+cap "p3_INVP/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 0.0312505
+cap "p1_DETSW/a_n288_n1000#" "p2_DETP/a_n200_n1092#" 0.399053
+cap "p2_DETP/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" 4.17389
+cap "p5_D/a_n200_n1092#" "n1_DETN/a_n376_n1186#" 0.247704
+cap "p5_D/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 39.7046
+cap "p5_D/a_n200_n1092#" "p1_DETSW/a_n288_n1000#" 19.8692
+cap "p5_D/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 21.4948
+cap "p5_D/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" 14.003
+cap "p5_D/a_n200_n1092#" "n5_CLAMP/a_n238_n1000#" 4.68815
+cap "p5_D/a_n200_n1092#" "PG" 7.11795
+cap "n1_DETN/a_n376_n1186#" "p2_DETP/a_n200_n1092#" 0.0388101
+cap "n1_DETN/a_n376_n1186#" "p1_DETSW/a_n200_n1092#" 0.195135
+cap "p3_INVP/a_n200_n1092#" "p1_DETSW/a_n200_n1092#" 3.59374
+cap "p5_D/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 2.56671
+cap "p5_D/a_n200_n1092#" "n6_D/a_n150_n1092#" 0.309162
+cap "p5_D/a_n200_n1092#" "p2_DETP/a_200_n1000#" 9.48354
+cap "p5_D/a_n200_n1092#" "n4_KEEP/a_n150_n1092#" 2.75808
+cap "p5_D/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 1.28021
+cap "p5_D/a_n200_n1092#" "n5_CLAMP/a_n238_n1000#" 6.49512
+cap "p5_D/a_n200_n1092#" "PG" 6.10773
+cap "p5_D/a_n200_n1092#" "n6_D/a_n150_n1092#" 1.32448
+cap "p5_D/a_n200_n1092#" "n5_CLAMP/a_n150_n1092#" 0.865517
+cap "p5_D/a_n200_n1092#" "n4_KEEP/a_n150_n1092#" 1.15128
+cap "p5_D/a_n200_n1092#" "n5_CLAMP/a_n238_n1000#" 2.30584
+cap "p5_D/a_n200_n1092#" "X" 1.59231
+cap "p5_D/a_n200_n1092#" "PG" 3.50092
+cap "p5_D/a_n200_n1092#" "DETVDD" 5.43591
+cap "p5_D/a_n200_n1092#" "n6_D/a_n150_n1092#" 32.7178
+cap "n6_D/a_n150_n1092#" "CLD" 32.5685
+cap "n6_D/a_n150_n1092#" "PG" 23.3495
+cap "n6_D/a_n150_n1092#" "VALID" 22.8669
+cap "n6_D/a_n150_n1092#" "X" 22.8669
+cap "n6_D/a_n150_n1092#" "DETVDD" 23.3495
+cap "rclamp/a_n1132_n2879#" "CLD" 12.0094
+cap "rclamp/a_n1132_n2879#" "PG" 34.7282
+cap "rclamp/a_n1132_n2879#" "VALID" 12.0094
+cap "rclamp/a_n1132_n2879#" "X" 12.0094
+cap "rclamp/a_n1132_n2879#" "DETVDD" 12.5329
+cap "rclamp/a_n1132_n2879#" "VDD" 17.5953
+cap "rclamp/a_n1132_n2879#" "PG" 7.33198
+cap "rclamp/a_n1132_n2879#" "VALID" 7.33198
+cap "rclamp/a_n1132_n2879#" "X" 7.33198
+cap "rclamp/a_n1132_n2879#" "CLD" 7.33198
+cap "rclamp/a_n1132_n2879#" "DETVDD" 7.33198
+cap "rclamp/a_n1132_n2879#" "VDD" 10.396
+cap "p1_DETSW/w_n450_n1210#" "p1_DETSW/a_n288_n1000#" -60.3053
+cap "p1_DETSW/w_n450_n1210#" "p1_DETSW/a_n200_n1092#" 0.202578
+cap "p1_DETSW/w_n450_n1210#" "p2_DETP/a_n288_n1000#" 0.0901867
+cap "p1_DETSW/w_n450_n1210#" "p2_DETP/a_n200_n1092#" -0.527257
+cap "p1_DETSW/w_n450_n1210#" "CLD" -0.7792
+cap "p1_DETSW/w_n450_n1210#" "PG" -1.22864
+cap "p3_INVP/w_n450_n1210#" "p1_DETSW/a_n288_n1000#" -54.5371
+cap "p3_INVP/w_n450_n1210#" "p3_INVP/a_n288_n1000#" 57.962
+cap "p3_INVP/w_n450_n1210#" "p3_INVP/a_n200_n1092#" -9.15162
+cap "p3_INVP/w_n450_n1210#" "p2_DETP/a_n200_n1092#" 4.41007
+cap "p3_INVP/w_n450_n1210#" "CLD" -0.559518
+cap "p3_INVP/w_n450_n1210#" "PG" -0.815095
+cap "p1_DETSW/a_n288_n1000#" "p3_INVP/a_n288_n1000#" 58.2406
+cap "p1_DETSW/a_n288_n1000#" "p3_INVP/a_n200_n1092#" -51.956
+cap "p1_DETSW/a_n288_n1000#" "p2_DETP/a_n200_n1092#" -0.329555
+cap "p1_DETSW/a_n288_n1000#" "CLD" -0.33075
+cap "p1_DETSW/a_n288_n1000#" "PG" -0.48183
+cap "p3_INVP/a_n288_n1000#" "p3_INVP/a_n200_n1092#" -0.160181
+cap "p3_INVP/a_n288_n1000#" "p2_DETP/a_n200_n1092#" 1.53337
+cap "p3_INVP/a_n288_n1000#" "CLD" 0.111067
+cap "p3_INVP/a_n288_n1000#" "PG" 0.0682829
+cap "p3_INVP/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 58.1585
+cap "p3_INVP/a_n200_n1092#" "CLD" -0.33075
+cap "p3_INVP/a_n200_n1092#" "PG" -0.48183
+cap "p2_DETP/a_n200_n1092#" "CLD" 0.0355568
+cap "p2_DETP/a_n200_n1092#" "PG" 0.00196145
+cap "p5_D/a_n200_n1092#" "p1_DETSW/a_n288_n1000#" 42.0124
+cap "p5_D/a_n200_n1092#" "p3_INVP/a_n288_n1000#" -9.39972
+cap "p5_D/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 58.3473
+cap "p5_D/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 6.70637
+cap "p5_D/a_n200_n1092#" "CLD" -0.780018
+cap "p5_D/a_n200_n1092#" "PG" -1.13631
+cap "p1_DETSW/a_n288_n1000#" "p3_INVP/a_n288_n1000#" -103.443
+cap "p1_DETSW/a_n288_n1000#" "p3_INVP/a_n200_n1092#" -51.4152
+cap "p1_DETSW/a_n288_n1000#" "p2_DETP/a_n200_n1092#" 45.3825
+cap "p1_DETSW/a_n288_n1000#" "CLD" -0.33075
+cap "p1_DETSW/a_n288_n1000#" "PG" -0.48183
+cap "p3_INVP/a_n288_n1000#" "p3_INVP/a_n200_n1092#" 58.5953
+cap "p3_INVP/a_n288_n1000#" "p2_DETP/a_n200_n1092#" -0.297459
+cap "p3_INVP/a_n288_n1000#" "CLD" -0.33075
+cap "p3_INVP/a_n288_n1000#" "PG" -0.48183
+cap "p3_INVP/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 1.32258
+cap "p3_INVP/a_n200_n1092#" "CLD" 0.111067
+cap "p3_INVP/a_n200_n1092#" "PG" 0.0682829
+cap "p2_DETP/a_n200_n1092#" "CLD" 0.0755106
+cap "p2_DETP/a_n200_n1092#" "PG" 0.0663215
+cap "p5_D/w_n450_n1210#" "p2_DETP/a_n200_n1092#" -0.642446
+cap "p5_D/w_n450_n1210#" "p2_DETP/a_200_n1000#" -2.78675
+cap "p5_D/w_n450_n1210#" "p3_INVP/a_n288_n1000#" -0.463219
+cap "p5_D/w_n450_n1210#" "p3_INVP/a_n200_n1092#" 0.675306
+cap "p5_D/w_n450_n1210#" "CLD" -1.38657
+cap "p5_D/w_n450_n1210#" "PG" -1.70629
+cap "p5_D/w_n450_n1210#" "rclamp/a_n1132_n2879#" 18.5587
+cap "p5_D/w_n450_n1210#" "VALID_N" 0.0849912
+cap "p5_D/w_n450_n1210#" "VALID" -0.206899
+cap "p5_D/w_n450_n1210#" "CLD" -0.460979
+cap "p5_D/w_n450_n1210#" "X" -0.299075
+cap "p5_D/w_n450_n1210#" "PG" -0.763042
+cap "p5_D/w_n450_n1210#" "DETVDD" -1.33911
+cap "p5_D/w_n450_n1210#" "rclamp/a_n1132_n2879#" 18.6228
+cap "p1_DETSW/w_n450_n1210#" "p1_DETSW/a_n288_n1000#" -30.233
+cap "p1_DETSW/w_n450_n1210#" "p1_DETSW/a_n200_n1092#" 0.879328
+cap "p3_INVP/w_n450_n1210#" "p1_DETSW/a_n288_n1000#" -30.1223
+cap "p3_INVP/w_n450_n1210#" "p1_DETSW/a_n200_n1092#" 15.555
+cap "p3_INVP/w_n450_n1210#" "p2_DETP/a_n288_n1000#" -4.66863
+cap "p3_INVP/w_n450_n1210#" "p2_DETP/a_n200_n1092#" 1.52205
+cap "p1_DETSW/a_n288_n1000#" "p1_DETSW/a_n200_n1092#" 25.2717
+cap "p1_DETSW/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 1.75866
+cap "p2_DETP/a_n288_n1000#" "p2_DETP/a_n200_n1092#" 25.2717
+cap "p2_DETP/a_n288_n1000#" "p2_DETP/a_200_n1000#" -27.8433
+cap "p5_D/a_n200_n1092#" "p2_DETP/a_n200_n1092#" 1.76055
+cap "p5_D/a_n200_n1092#" "p2_DETP/a_200_n1000#" 55.3312
+cap "p5_D/a_n200_n1092#" "p3_INVP/a_n288_n1000#" 0.110714
+cap "p5_D/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 15.555
+cap "p2_DETP/a_n288_n1000#" "p2_DETP/a_200_n1000#" -27.8433
+cap "p2_DETP/a_n200_n1092#" "p2_DETP/a_200_n1000#" 11.393
+cap "p2_DETP/a_n200_n1092#" "p3_INVP/a_n200_n1092#" 1.75866
+cap "p2_DETP/a_200_n1000#" "p3_INVP/a_n288_n1000#" -60.466
+cap "p3_INVP/a_n288_n1000#" "p3_INVP/a_n200_n1092#" 25.2717
+cap "p5_D/w_n450_n1210#" "p3_INVP/a_n200_n1092#" 0.879328
+cap "p5_D/w_n450_n1210#" "rclamp/a_n1132_n2879#" 2.19023
+cap "p5_D/w_n450_n1210#" "rclamp/a_n1132_n2879#" 2.22381
+merge "p5_D/w_n450_n1210#" "p5_D/a_200_n1000#" -14093.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -765440 -34844 0 0 -228000 -3920 0 0 0 0
+merge "p5_D/a_200_n1000#" "p5_D/a_n200_n1092#"
+merge "p5_D/a_n200_n1092#" "p5_D/a_n288_n1000#"
+merge "p5_D/a_n288_n1000#" "p4_D/w_n450_n1210#"
+merge "p4_D/w_n450_n1210#" "p4_D/a_n200_n1092#"
+merge "p4_D/a_n200_n1092#" "p4_D/a_200_n1000#"
+merge "p4_D/a_200_n1000#" "p4_D/a_n288_n1000#"
+merge "p4_D/a_n288_n1000#" "p3_INVP/w_n450_n1210#"
+merge "p3_INVP/w_n450_n1210#" "p3_INVP/a_200_n1000#"
+merge "p3_INVP/a_200_n1000#" "p2_DETP/w_n450_n1210#"
+merge "p2_DETP/w_n450_n1210#" "p1_DETSW/w_n450_n1210#"
+merge "p1_DETSW/w_n450_n1210#" "p1_DETSW/a_200_n1000#"
+merge "p1_DETSW/a_200_n1000#" "p0_D/w_n450_n1210#"
+merge "p0_D/w_n450_n1210#" "p0_D/a_n200_n1092#"
+merge "p0_D/a_n200_n1092#" "p0_D/a_200_n1000#"
+merge "p0_D/a_200_n1000#" "p0_D/a_n288_n1000#"
+merge "p0_D/a_n288_n1000#" "VDD"
+merge "p5_D/VSUBS" "p3_INVP/VSUBS" -11527.8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -860200 -39148 0 0 -60000 -1120 0 0 0 0
+merge "p3_INVP/VSUBS" "p4_D/VSUBS"
+merge "p4_D/VSUBS" "p1_DETSW/VSUBS"
+merge "p1_DETSW/VSUBS" "p0_D/VSUBS"
+merge "p0_D/VSUBS" "p2_DETP/VSUBS"
+merge "p2_DETP/VSUBS" "rclamp/a_n1132_n2879#"
+merge "rclamp/a_n1132_n2879#" "n6_D/a_n376_n1186#"
+merge "n6_D/a_n376_n1186#" "n6_D/a_150_n1000#"
+merge "n6_D/a_150_n1000#" "n6_D/a_n238_n1000#"
+merge "n6_D/a_n238_n1000#" "n6_D/a_n150_n1092#"
+merge "n6_D/a_n150_n1092#" "n5_CLAMP/a_n376_n1186#"
+merge "n5_CLAMP/a_n376_n1186#" "n5_CLAMP/a_150_n1000#"
+merge "n5_CLAMP/a_150_n1000#" "n4_KEEP/a_150_n1000#"
+merge "n4_KEEP/a_150_n1000#" "n4_KEEP/a_n376_n1186#"
+merge "n4_KEEP/a_n376_n1186#" "n3_INVN/a_n376_n1186#"
+merge "n3_INVN/a_n376_n1186#" "n3_INVN/a_150_n1000#"
+merge "n3_INVN/a_150_n1000#" "n2_DETN/a_n376_n1186#"
+merge "n2_DETN/a_n376_n1186#" "n2_DETN/a_150_n1000#"
+merge "n2_DETN/a_150_n1000#" "n1_DETN/a_n376_n1186#"
+merge "n1_DETN/a_n376_n1186#" "n1_DETN/a_150_n1000#"
+merge "n1_DETN/a_150_n1000#" "n0_D/a_n376_n1186#"
+merge "n0_D/a_n376_n1186#" "VSUBS"
+merge "VSUBS" "n0_D/a_150_n1000#"
+merge "n0_D/a_150_n1000#" "n0_D/a_n238_n1000#"
+merge "n0_D/a_n238_n1000#" "n0_D/a_n150_n1092#"
+merge "n0_D/a_n150_n1092#" "VSS"
+merge "p3_INVP/a_n200_n1092#" "p2_DETP/a_n288_n1000#" -2896.44 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -377200 -17044 0 0 -396000 -6720 0 0 0 0
+merge "p2_DETP/a_n288_n1000#" "n5_CLAMP/a_n150_n1092#"
+merge "n5_CLAMP/a_n150_n1092#" "n4_KEEP/a_n238_n1000#"
+merge "n4_KEEP/a_n238_n1000#" "n3_INVN/a_n150_n1092#"
+merge "n3_INVN/a_n150_n1092#" "n2_DETN/a_n238_n1000#"
+merge "n2_DETN/a_n238_n1000#" "n1_DETN/a_n238_n1000#"
+merge "n1_DETN/a_n238_n1000#" "VALID_N"
+merge "p3_INVP/a_n288_n1000#" "p1_DETSW/a_n200_n1092#" -1750.2 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -191360 -8688 0 0 -396000 -6720 0 0 0 0
+merge "p1_DETSW/a_n200_n1092#" "n4_KEEP/a_n150_n1092#"
+merge "n4_KEEP/a_n150_n1092#" "n3_INVN/a_n238_n1000#"
+merge "n3_INVN/a_n238_n1000#" "VALID"
+merge "p2_DETP/a_200_n1000#" "p1_DETSW/a_n288_n1000#" -1964.66 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -180320 -8024 0 0 -1236000 -20840 -80000 -2160 0 0
+merge "p1_DETSW/a_n288_n1000#" "DETVDD"
+merge "p2_DETP/a_n200_n1092#" "n2_DETN/a_n150_n1092#" -614.769 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -16560 -996 0 0 -564000 -9520 0 0 0 0
+merge "n2_DETN/a_n150_n1092#" "n1_DETN/a_n150_n1092#"
+merge "n1_DETN/a_n150_n1092#" "X"
+merge "rclamp/a_n920_n2667#" "n5_CLAMP/a_n238_n1000#" -1752.29 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -95680 -4344 -92800 -2480 -1236000 -20840 0 0 0 0
+merge "n5_CLAMP/a_n238_n1000#" "CLD"
+merge "rclamp/a_520_n2667#" "PG" -1019.18 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5520 -332 -64000 -1680 -1236000 -20840 0 0 0 0

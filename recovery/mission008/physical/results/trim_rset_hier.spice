@@ -1,0 +1,72 @@
+* NGSPICE file created from trim_rset.ext - technology: gf180mcuD
+
+.subckt nfet_03v3_PSWDZZ a_n138_n2000# a_n50_n2092# a_50_n2000# a_n276_n2186#
+X0 a_50_n2000# a_n50_n2092# a_n138_n2000# a_n276_n2186# nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+.ends
+
+.subckt ppolyf_u_M2YDKX a_n1032_n2615# a_40_n2423# a_n840_n2423#
+X0 a_40_n2423# a_n840_n2423# a_n1032_n2615# ppolyf_u r_width=4u r_length=43.84u
+.ends
+
+.subckt ppolyf_u_CHCQ5A a_n1912_n3279# a_n1720_n3087# a_920_n3087#
+X0 a_920_n3087# a_n1720_n3087# a_n1912_n3279# ppolyf_u r_width=4u r_length=0.1096m
+.ends
+
+.subckt ppolyf_u_PWLR94 a_n400_137# a_n592_n431# a_n400_n239#
+X0 a_n400_137# a_n400_n239# a_n592_n431# ppolyf_u r_width=4u r_length=1.37u
+.ends
+
+.subckt ppolyf_u_TBKTR6 a_n592_n568# a_n400_n376# a_n400_274#
+X0 a_n400_274# a_n400_n376# a_n592_n568# ppolyf_u r_width=4u r_length=2.74u
+.ends
+
+.subckt ppolyf_u_AXSZ5N a_n840_n505# a_40_n505# a_n1032_n697#
+X0 a_40_n505# a_n840_n505# a_n1032_n697# ppolyf_u r_width=4u r_length=5.48u
+.ends
+
+.subckt ppolyf_u_RRG46L a_n592_n394# a_n400_100# a_n400_n202#
+X0 a_n400_100# a_n400_n202# a_n592_n394# ppolyf_u r_width=4u r_length=1u
+.ends
+
+.subckt ppolyf_u_Z57R43 a_n1032_n1519# a_40_n1327# a_n840_n1327#
+X0 a_40_n1327# a_n840_n1327# a_n1032_n1519# ppolyf_u r_width=4u r_length=21.92u
+.ends
+
+.subckt ppolyf_u_YVFJDR a_n1032_n971# a_n840_n779# a_40_n779#
+X0 a_40_n779# a_n840_n779# a_n1032_n971# ppolyf_u r_width=4u r_length=10.96u
+.ends
+
+.subckt trim_rset X VSS T32 T16 T8 T4 T2 T1 T05
+Xsw22_D VSS VSS VSS VSS nfet_03v3_PSWDZZ
+Xsw21_S05 N6 T05 VSS VSS nfet_03v3_PSWDZZ
+Xrs32 VSS N1 N0 ppolyf_u_M2YDKX
+Xrbase VSS X N0 ppolyf_u_CHCQ5A
+Xrs1 N5 VSS N6 ppolyf_u_PWLR94
+Xsw5_S16 N1 T16 N2 VSS nfet_03v3_PSWDZZ
+Xrs2 VSS N5 N4 ppolyf_u_TBKTR6
+Xsw14_S2 N4 T2 N5 VSS nfet_03v3_PSWDZZ
+Xsw17_S1 N5 T1 N6 VSS nfet_03v3_PSWDZZ
+Xsw1_S32 N0 T32 N1 VSS nfet_03v3_PSWDZZ
+Xrs4 N3 N4 VSS ppolyf_u_AXSZ5N
+Xsw11_S4 N3 T4 N4 VSS nfet_03v3_PSWDZZ
+Xsw7_S8 N2 T8 N3 VSS nfet_03v3_PSWDZZ
+Xrs05 VSS N6 VSS ppolyf_u_RRG46L
+Xrs16 VSS N2 N1 ppolyf_u_Z57R43
+Xsw0_D VSS VSS VSS VSS nfet_03v3_PSWDZZ
+Xrs8 VSS N2 N3 ppolyf_u_YVFJDR
+Xsw20_S05 N6 T05 VSS VSS nfet_03v3_PSWDZZ
+Xsw4_S16 N1 T16 N2 VSS nfet_03v3_PSWDZZ
+Xsw18_S1 N5 T1 N6 VSS nfet_03v3_PSWDZZ
+Xsw15_S2 N4 T2 N5 VSS nfet_03v3_PSWDZZ
+Xsw12_S4 N3 T4 N4 VSS nfet_03v3_PSWDZZ
+Xsw8_S8 N2 T8 N3 VSS nfet_03v3_PSWDZZ
+Xsw3_S32 N0 T32 N1 VSS nfet_03v3_PSWDZZ
+Xsw13_S2 N4 T2 N5 VSS nfet_03v3_PSWDZZ
+Xsw16_S1 N5 T1 N6 VSS nfet_03v3_PSWDZZ
+Xsw6_S16 N1 T16 N2 VSS nfet_03v3_PSWDZZ
+Xsw19_S05 N6 T05 VSS VSS nfet_03v3_PSWDZZ
+Xsw10_S4 N3 T4 N4 VSS nfet_03v3_PSWDZZ
+Xsw9_S8 N2 T8 N3 VSS nfet_03v3_PSWDZZ
+Xsw2_S32 N0 T32 N1 VSS nfet_03v3_PSWDZZ
+.ends
+

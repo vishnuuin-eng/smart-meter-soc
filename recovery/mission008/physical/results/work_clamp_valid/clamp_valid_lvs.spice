@@ -1,0 +1,19 @@
+* NGSPICE file created from clamp_valid_flat.ext - technology: gf180mcuD
+
+.subckt clamp_valid_flat X PG VDD VSS VALID
+X0 VSS VALID_N CLD VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X1 VSS X VALID_N VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X2 VDD VDD VDD VDD pfet_03v3 ad=4.4p pd=20.88u as=35.2p ps=0.16704m w=10u l=2u
+X3 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=39.6p ps=0.18792m w=10u l=1.5u
+X4 VSS VALID VALID_N VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X5 VSS X VALID_N VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X6 VDD VDD VDD VDD pfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=2u
+X7 VDD VDD VDD VDD pfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=2u
+X8 VDD VALID_N VALID VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X9 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=1.5u
+X10 DETVDD X VALID_N VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X11 VSS VALID_N VALID VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X12 VDD VALID DETVDD VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X13 PG CLD VSS ppolyf_u_1k r_width=2u r_length=99u
+.ends
+

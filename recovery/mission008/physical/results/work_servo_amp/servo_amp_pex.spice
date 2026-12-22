@@ -1,0 +1,18 @@
+* NGSPICE file created from servo_amp_flat.ext - technology: gf180mcuD
+
+.subckt servo_amp_flat VDD VSS X VREF PG VBTAIL
+X0 VSS VBTAIL TAIL VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X1 VDD D1 D1 VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+X2 VDD D1 PG VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+X3 TAIL VREF PG VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X4 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=22p ps=0.1044m w=10u l=2u
+X5 VDD VDD VDD VDD pfet_03v3 ad=4.4p pd=20.88u as=35.2p ps=0.16704m w=10u l=4u
+X6 VDD VDD VDD VDD pfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=4u
+X7 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=2u
+X8 TAIL X D1 VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X9 TAIL X D1 VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X10 TAIL VREF PG VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X11 VDD D1 PG VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+X12 VDD D1 D1 VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+.ends
+

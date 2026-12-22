@@ -1,0 +1,19 @@
+* NGSPICE file created from diffpair_nmos_flat.ext - technology: gf180mcuD
+
+.subckt diffpair_nmos_flat VDD VSS INP INN OUT VBTAIL
+X0 VSS VBTAIL TAIL VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X1 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=26.4p ps=0.12528m w=10u l=2u
+X2 VDD D1 D1 VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+X3 VDD D1 OUT VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+X4 TAIL INN OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X5 TAIL INP D1 VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X6 VDD VDD VDD VDD pfet_03v3 ad=4.4p pd=20.88u as=35.2p ps=0.16704m w=10u l=4u
+X7 VDD VDD VDD VDD pfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=4u
+X8 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=2u
+X9 TAIL INP D1 VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X10 TAIL INN OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X11 VSS VBTAIL TAIL VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X12 VDD D1 OUT VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+X13 VDD D1 D1 VDD pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+.ends
+

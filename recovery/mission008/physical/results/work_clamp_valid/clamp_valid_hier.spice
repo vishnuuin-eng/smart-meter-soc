@@ -1,0 +1,31 @@
+* NGSPICE file created from clamp_valid.ext - technology: gf180mcuD
+
+.subckt nfet_03v3_SL64KN a_150_n1000# a_n238_n1000# a_n150_n1092# a_n376_n1186#
+X0 a_150_n1000# a_n150_n1092# a_n238_n1000# a_n376_n1186# nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+.ends
+
+.subckt pfet_03v3_TFNU3B a_200_n1000# a_n288_n1000# a_n200_n1092# w_n450_n1210#
+X0 a_200_n1000# a_n200_n1092# a_n288_n1000# w_n450_n1210# pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+.ends
+
+.subckt ppolyf_u_1k_8EK9WZ a_n920_n2667# a_520_n2667# a_n1132_n2879#
+X0 a_520_n2667# a_n920_n2667# a_n1132_n2879# ppolyf_u_1k r_width=2u r_length=99u
+.ends
+
+.subckt clamp_valid X PG VDD VSS VALID
+Xn4_KEEP VSS VALID_N VALID VSS nfet_03v3_SL64KN
+Xp0_D VDD VDD VDD VDD pfet_03v3_TFNU3B
+Xn6_D VSS VSS VSS VSS nfet_03v3_SL64KN
+Xn1_DETN VSS VALID_N X VSS nfet_03v3_SL64KN
+Xp3_INVP VDD VALID VALID_N VDD pfet_03v3_TFNU3B
+Xn3_INVN VSS VALID VALID_N VSS nfet_03v3_SL64KN
+Xn5_CLAMP VSS CLD VALID_N VSS nfet_03v3_SL64KN
+Xrclamp CLD PG VSS ppolyf_u_1k_8EK9WZ
+Xp5_D VDD VDD VDD VDD pfet_03v3_TFNU3B
+Xn0_D VSS VSS VSS VSS nfet_03v3_SL64KN
+Xp2_DETP DETVDD VALID_N X VDD pfet_03v3_TFNU3B
+Xp1_DETSW VDD DETVDD VALID VDD pfet_03v3_TFNU3B
+Xn2_DETN VSS VALID_N X VSS nfet_03v3_SL64KN
+Xp4_D VDD VDD VDD VDD pfet_03v3_TFNU3B
+.ends
+

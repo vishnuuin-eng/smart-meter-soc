@@ -1,0 +1,1128 @@
+{
+ "mission": "MISSION008 slice B physical servo/trim cells + integrated qualification + diff pair layout",
+ "verdict": "CONDITIONAL_PASS",
+ "verdict_basis": "5/5 new cells Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; integrated extracted (mission007 cascode+pmirror + mission008 servo/comp/trim/clamp) one-point-trim PVT err within +-2%; startup clean tt; diffpair post-layout matches schem. Conditional: KLayout foundry DRC BLOCKED, bandgap not laid out (ideal Vref), no top-level abutment/routing between cells, no mismatch MC/noise/PSRR/loop-PM, production adoption not approved.",
+ "cells": {
+  "servo_amp": {
+   "sizing": "M1/M2 W20/L2, M3/M4 W20/L4, tail W10/L1.5",
+   "gds_bbox_um": [
+    -2.0,
+    -0.3,
+    44.0,
+    32.34
+   ],
+   "gds_area_um2": 1501.4,
+   "gds_sha256": "c80f24715e47a9fc25332fc616f4da0f58ae25d4d12520e591cd3367bf2b1f62",
+   "magic_drc_hier_flat_zero_count": 2,
+   "netgen_lvs": "PASS unique",
+   "pex_stats": {
+    "cap": {
+     "n_caps": 15,
+     "cap_total_fF": 130.51,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 13
+    },
+    "rpex": {
+     "n_caps": 15,
+     "cap_total_fF": 130.51,
+     "n_res": 32,
+     "r_total_ohm": 9992.6,
+     "r_max_ohm": 4419.9,
+     "n_dev": 13
+    }
+   }
+  },
+  "comp_rc": {
+   "sizing": "cap_mim_2p0fF 32x32um ~2.05pF series ppolyf_u_1k w2 nx4 seg25.84 len~99u R~50k",
+   "gds_bbox_um": [
+    -2.0,
+    -5.9,
+    51.0,
+    35.300000000000004
+   ],
+   "gds_area_um2": 2183.6,
+   "gds_sha256": "77db7ac79190711b447a2c8c29cc7506f537c8a6d185050b19fdfd79650821ed",
+   "magic_drc_hier_flat_zero_count": 2,
+   "netgen_lvs": "PASS unique",
+   "pex_stats": {
+    "cap": {
+     "n_caps": 5,
+     "cap_total_fF": 40.59,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 2
+    },
+    "rpex": {
+     "n_caps": 5,
+     "cap_total_fF": 40.59,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 2
+    }
+   }
+  },
+  "trim_rset": {
+   "sizing": "base0.80x + bypass segs 32/16/8/4/2/1/0.5% Rnom, switches W60/L0.5",
+   "gds_bbox_um": [
+    -2.0,
+    -50.300000000000004,
+    107.0,
+    32.730000000000004
+   ],
+   "gds_area_um2": 9050.3,
+   "gds_sha256": "feefe779a821a635b7528153d2b093a4358c7c641396cbab3cb5093a943ffa1f",
+   "magic_drc_hier_flat_zero_count": 2,
+   "netgen_lvs": "PASS unique",
+   "pex_stats": {
+    "cap": {
+     "n_caps": 22,
+     "cap_total_fF": 289.0,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 31
+    },
+    "rpex": {
+     "n_caps": 22,
+     "cap_total_fF": 289.0,
+     "n_res": 222,
+     "r_total_ohm": 163328.2,
+     "r_max_ohm": 57243.0,
+     "n_dev": 31
+    }
+   }
+  },
+  "clamp_valid": {
+   "sizing": "detector PMOS W10/L2 NMOS W20/L1.5 trip~1.05V, keeper/clamp W10/L1.5, Rclamp50k",
+   "gds_bbox_um": [
+    -2.0,
+    -0.3,
+    49.5,
+    32.34
+   ],
+   "gds_area_um2": 1681.0,
+   "gds_sha256": "2142c8e0bdd2d0baf86230fa2ef5fbbc132a0a36e23201a51b6f8e69236b80dd",
+   "magic_drc_hier_flat_zero_count": 2,
+   "netgen_lvs": "PASS unique",
+   "pex_stats": {
+    "cap": {
+     "n_caps": 15,
+     "cap_total_fF": 108.03,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 14
+    },
+    "rpex": {
+     "n_caps": 15,
+     "cap_total_fF": 108.03,
+     "n_res": 62,
+     "r_total_ohm": 24299.3,
+     "r_max_ohm": 4850.1,
+     "n_dev": 14
+    }
+   }
+  },
+  "diffpair_nmos": {
+   "sizing": "M1/M2 W20/L2, M3/M4 W20/L4, tail W20/L1.5",
+   "gds_bbox_um": [
+    -2.0,
+    -0.3,
+    44.0,
+    32.34
+   ],
+   "gds_area_um2": 1501.4,
+   "gds_sha256": "49396f40003e33f3997416f0c47e4263136d4d218177ffcbb8d7c61922a94dce",
+   "magic_drc_hier_flat_zero_count": 2,
+   "netgen_lvs": "PASS unique",
+   "pex_stats": {
+    "cap": {
+     "n_caps": 15,
+     "cap_total_fF": 133.92,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 14
+    },
+    "rpex": {
+     "n_caps": 15,
+     "cap_total_fF": 133.92,
+     "n_res": 36,
+     "r_total_ohm": 10405.1,
+     "r_max_ohm": 4419.9,
+     "n_dev": 14
+    }
+   }
+  }
+ },
+ "area_summary_um2": {
+  "new_cells_total": 15917.7,
+  "product_cells_excl_standalone_diffpair": 14416.3,
+  "mission007_cascode_plus_pmirror": 5131.6,
+  "integrated_product_estimate": 19547.9,
+  "note": "Sum of cell GDS bboxes; no top-level floorplan/abutment yet. Trim cell dominates and is uncompacted."
+ },
+ "integrated": {
+  "pex_stats": {
+   "ws_cascode_gensplit": {
+    "cap": {
+     "n_caps": 13,
+     "cap_total_fF": 278.25,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 46
+    },
+    "rpex": {
+     "n_caps": 16,
+     "cap_total_fF": 214.64,
+     "n_res": 246,
+     "r_total_ohm": 104151.1,
+     "r_max_ohm": 13853.9,
+     "n_dev": 46
+    }
+   },
+   "pmirror_ratio": {
+    "cap": {
+     "n_caps": 12,
+     "cap_total_fF": 199.42,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 17
+    },
+    "rpex": {
+     "n_caps": 28,
+     "cap_total_fF": 166.85,
+     "n_res": 66,
+     "r_total_ohm": 2175.6,
+     "r_max_ohm": 676.9,
+     "n_dev": 17
+    }
+   },
+   "servo_amp": {
+    "cap": {
+     "n_caps": 15,
+     "cap_total_fF": 130.51,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 13
+    },
+    "rpex": {
+     "n_caps": 15,
+     "cap_total_fF": 130.51,
+     "n_res": 32,
+     "r_total_ohm": 9992.6,
+     "r_max_ohm": 4419.9,
+     "n_dev": 13
+    }
+   },
+   "comp_rc": {
+    "cap": {
+     "n_caps": 5,
+     "cap_total_fF": 40.59,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 2
+    },
+    "rpex": {
+     "n_caps": 5,
+     "cap_total_fF": 40.59,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 2
+    }
+   },
+   "trim_rset": {
+    "cap": {
+     "n_caps": 22,
+     "cap_total_fF": 289.0,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 31
+    },
+    "rpex": {
+     "n_caps": 22,
+     "cap_total_fF": 289.0,
+     "n_res": 222,
+     "r_total_ohm": 163328.2,
+     "r_max_ohm": 57243.0,
+     "n_dev": 31
+    }
+   },
+   "clamp_valid": {
+    "cap": {
+     "n_caps": 15,
+     "cap_total_fF": 108.03,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 14
+    },
+    "rpex": {
+     "n_caps": 15,
+     "cap_total_fF": 108.03,
+     "n_res": 62,
+     "r_total_ohm": 24299.3,
+     "r_max_ohm": 4850.1,
+     "n_dev": 14
+    }
+   },
+   "diffpair_nmos": {
+    "cap": {
+     "n_caps": 15,
+     "cap_total_fF": 133.92,
+     "n_res": 0,
+     "r_total_ohm": 0,
+     "r_max_ohm": 0,
+     "n_dev": 14
+    },
+    "rpex": {
+     "n_caps": 15,
+     "cap_total_fF": 133.92,
+     "n_res": 36,
+     "r_total_ohm": 10405.1,
+     "r_max_ohm": 4419.9,
+     "n_dev": 14
+    }
+   }
+  },
+  "nominal_code_tt27": {
+   "schem": {
+    "name": "nom_schem",
+    "kind": "schem",
+    "code": 87,
+    "code_bits": "1010111",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21586,
+    "pg_V": 1.93622,
+    "top_V": 0.888014,
+    "vb_V": 1.20656,
+    "valid_V": 3.3,
+    "iout_uA": 392.956,
+    "itop_uA": 98.193,
+    "ivb_uA": 122.535,
+    "ix_uA": 98.023,
+    "idd_uA": 343.648,
+    "err_pct": -1.761,
+    "igen_ratio": 1.2479,
+    "x_minus_vref_mV": -0.34,
+    "rout_secant_kohm": 4704.2,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   },
+   "cap": {
+    "name": "nom_cap",
+    "kind": "cap",
+    "code": 87,
+    "code_bits": "1010111",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21586,
+    "pg_V": 1.93622,
+    "top_V": 0.888014,
+    "vb_V": 1.20656,
+    "valid_V": 3.3,
+    "iout_uA": 392.956,
+    "itop_uA": 98.193,
+    "ivb_uA": 122.535,
+    "ix_uA": 98.023,
+    "idd_uA": 343.648,
+    "err_pct": -1.761,
+    "igen_ratio": 1.2479,
+    "x_minus_vref_mV": -0.34,
+    "rout_secant_kohm": 4704.2,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   },
+   "rpex": {
+    "name": "nom_rpex",
+    "kind": "rpex",
+    "code": 87,
+    "code_bits": "1010111",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21587,
+    "pg_V": 1.93479,
+    "top_V": 0.891408,
+    "vb_V": 1.2091,
+    "valid_V": 3.3,
+    "iout_uA": 393.093,
+    "itop_uA": 98.115,
+    "ivb_uA": 122.483,
+    "ix_uA": 97.94,
+    "idd_uA": 344.087,
+    "err_pct": -1.7267,
+    "igen_ratio": 1.2484,
+    "x_minus_vref_mV": -0.33,
+    "rout_secant_kohm": 4524.6,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   }
+  },
+  "trim_search": {
+   "typical": {
+    "best": {
+     "name": "sweep_typical_091",
+     "kind": "schem",
+     "code": 91,
+     "code_bits": "1011011",
+     "corner": "typical",
+     "rescorner": "res_typical",
+     "temp": 27,
+     "vdd": 3.3,
+     "x_V": 1.21585,
+     "pg_V": 1.93004,
+     "top_V": 0.890457,
+     "vb_V": 1.21228,
+     "valid_V": 3.3,
+     "iout_uA": 400.727,
+     "itop_uA": 100.136,
+     "ivb_uA": 124.957,
+     "ix_uA": 99.964,
+     "idd_uA": 350.434,
+     "err_pct": 0.1818,
+     "igen_ratio": 1.2479,
+     "x_minus_vref_mV": -0.35
+    },
+    "coverage": {
+     "max_gap_pct": 1.092,
+     "err_min": -31.0888,
+     "err_max": 21.986
+    },
+    "nominal_code_row": {
+     "name": "sweep_typical_087",
+     "kind": "schem",
+     "code": 87,
+     "code_bits": "1010111",
+     "corner": "typical",
+     "rescorner": "res_typical",
+     "temp": 27,
+     "vdd": 3.3,
+     "x_V": 1.21586,
+     "pg_V": 1.93622,
+     "top_V": 0.888014,
+     "vb_V": 1.20656,
+     "valid_V": 3.3,
+     "iout_uA": 392.956,
+     "itop_uA": 98.193,
+     "ivb_uA": 122.535,
+     "ix_uA": 98.023,
+     "idd_uA": 343.648,
+     "err_pct": -1.761,
+     "igen_ratio": 1.2479,
+     "x_minus_vref_mV": -0.34
+    }
+   },
+   "ss": {
+    "best": {
+     "name": "sweep_ss_124",
+     "kind": "schem",
+     "code": 124,
+     "code_bits": "1111100",
+     "corner": "ss",
+     "rescorner": "res_ss",
+     "temp": 27,
+     "vdd": 3.3,
+     "x_V": 1.21582,
+     "pg_V": 1.78109,
+     "top_V": 1.00754,
+     "vb_V": 1.34355,
+     "valid_V": 3.3,
+     "iout_uA": 399.269,
+     "itop_uA": 99.782,
+     "ivb_uA": 124.49,
+     "ix_uA": 99.668,
+     "idd_uA": 348.834,
+     "err_pct": -0.1827,
+     "igen_ratio": 1.2476,
+     "x_minus_vref_mV": -0.38
+    },
+    "coverage": {
+     "max_gap_pct": 0.889,
+     "err_min": -42.4703,
+     "err_max": 1.888
+    },
+    "nominal_code_row": {
+     "name": "sweep_ss_087",
+     "kind": "schem",
+     "code": 87,
+     "code_bits": "1010111",
+     "corner": "ss",
+     "rescorner": "res_ss",
+     "temp": 27,
+     "vdd": 3.3,
+     "x_V": 1.21587,
+     "pg_V": 1.84311,
+     "top_V": 0.983025,
+     "vb_V": 1.28623,
+     "valid_V": 3.3,
+     "iout_uA": 328.115,
+     "itop_uA": 81.993,
+     "ivb_uA": 102.318,
+     "ix_uA": 81.888,
+     "idd_uA": 286.868,
+     "err_pct": -17.9712,
+     "igen_ratio": 1.2479,
+     "x_minus_vref_mV": -0.33
+    }
+   },
+   "ff": {
+    "best": {
+     "name": "sweep_ff_041",
+     "kind": "schem",
+     "code": 41,
+     "code_bits": "0101001",
+     "corner": "ff",
+     "rescorner": "res_ff",
+     "temp": 27,
+     "vdd": 3.3,
+     "x_V": 1.21587,
+     "pg_V": 2.08058,
+     "top_V": 0.77304,
+     "vb_V": 1.08085,
+     "valid_V": 3.3,
+     "iout_uA": 400.014,
+     "itop_uA": 99.946,
+     "ivb_uA": 124.74,
+     "ix_uA": 99.718,
+     "idd_uA": 349.875,
+     "err_pct": 0.0035,
+     "igen_ratio": 1.2481,
+     "x_minus_vref_mV": -0.33
+    },
+    "coverage": {
+     "max_gap_pct": 1.4087,
+     "err_min": -14.1213,
+     "err_max": 51.885
+    },
+    "nominal_code_row": {
+     "name": "sweep_ff_087",
+     "kind": "schem",
+     "code": 87,
+     "code_bits": "1010111",
+     "corner": "ff",
+     "rescorner": "res_ff",
+     "temp": 27,
+     "vdd": 3.3,
+     "x_V": 1.21583,
+     "pg_V": 2.0158,
+     "top_V": 0.798607,
+     "vb_V": 1.14075,
+     "valid_V": 3.3,
+     "iout_uA": 489.518,
+     "itop_uA": 122.325,
+     "ivb_uA": 152.64,
+     "ix_uA": 122.061,
+     "idd_uA": 428.066,
+     "err_pct": 22.3795,
+     "igen_ratio": 1.2478,
+     "x_minus_vref_mV": -0.37
+    }
+   }
+  },
+  "pvt_cap_bestcode": [
+   {
+    "name": "pvt_cap_typical_-40",
+    "kind": "cap",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": -40,
+    "vdd": 3.3,
+    "x_V": 1.2159,
+    "pg_V": 1.93761,
+    "top_V": 0.921661,
+    "vb_V": 1.18957,
+    "valid_V": 3.3,
+    "iout_uA": 397.96,
+    "itop_uA": 99.446,
+    "ivb_uA": 124.126,
+    "ix_uA": 99.285,
+    "idd_uA": 348.09,
+    "err_pct": -0.51,
+    "igen_ratio": 1.2482,
+    "x_minus_vref_mV": -0.3
+   },
+   {
+    "name": "pvt_cap_typical_27",
+    "kind": "cap",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21585,
+    "pg_V": 1.93004,
+    "top_V": 0.890457,
+    "vb_V": 1.21228,
+    "valid_V": 3.3,
+    "iout_uA": 400.727,
+    "itop_uA": 100.136,
+    "ivb_uA": 124.957,
+    "ix_uA": 99.964,
+    "idd_uA": 350.434,
+    "err_pct": 0.1818,
+    "igen_ratio": 1.2479,
+    "x_minus_vref_mV": -0.35,
+    "rout_secant_kohm": 4708.2,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   },
+   {
+    "name": "pvt_cap_typical_125",
+    "kind": "cap",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 125,
+    "vdd": 3.3,
+    "x_V": 1.21579,
+    "pg_V": 1.93341,
+    "top_V": 0.843917,
+    "vb_V": 1.23959,
+    "valid_V": 3.3,
+    "iout_uA": 400.392,
+    "itop_uA": 100.047,
+    "ivb_uA": 124.805,
+    "ix_uA": 99.857,
+    "idd_uA": 350.042,
+    "err_pct": 0.098,
+    "igen_ratio": 1.2475,
+    "x_minus_vref_mV": -0.41
+   },
+   {
+    "name": "pvt_cap_ss_-40",
+    "kind": "cap",
+    "code": 124,
+    "code_bits": "1111100",
+    "corner": "ss",
+    "rescorner": "res_ss",
+    "temp": -40,
+    "vdd": 3.3,
+    "x_V": 1.21588,
+    "pg_V": 1.79184,
+    "top_V": 1.03705,
+    "vb_V": 1.31685,
+    "valid_V": 3.3,
+    "iout_uA": 396.783,
+    "itop_uA": 99.161,
+    "ivb_uA": 123.75,
+    "ix_uA": 99.06,
+    "idd_uA": 346.753,
+    "err_pct": -0.8042,
+    "igen_ratio": 1.248,
+    "x_minus_vref_mV": -0.32
+   },
+   {
+    "name": "pvt_cap_ss_27",
+    "kind": "cap",
+    "code": 124,
+    "code_bits": "1111100",
+    "corner": "ss",
+    "rescorner": "res_ss",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21582,
+    "pg_V": 1.78109,
+    "top_V": 1.00754,
+    "vb_V": 1.34355,
+    "valid_V": 3.3,
+    "iout_uA": 399.269,
+    "itop_uA": 99.782,
+    "ivb_uA": 124.49,
+    "ix_uA": 99.668,
+    "idd_uA": 348.834,
+    "err_pct": -0.1827,
+    "igen_ratio": 1.2476,
+    "x_minus_vref_mV": -0.38,
+    "rout_secant_kohm": 5026.5,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   },
+   {
+    "name": "pvt_cap_ss_125",
+    "kind": "cap",
+    "code": 124,
+    "code_bits": "1111100",
+    "corner": "ss",
+    "rescorner": "res_ss",
+    "temp": 125,
+    "vdd": 3.3,
+    "x_V": 1.21576,
+    "pg_V": 1.78047,
+    "top_V": 0.963218,
+    "vb_V": 1.37642,
+    "valid_V": 3.3,
+    "iout_uA": 398.5,
+    "itop_uA": 99.586,
+    "ivb_uA": 124.197,
+    "ix_uA": 99.452,
+    "idd_uA": 348.045,
+    "err_pct": -0.375,
+    "igen_ratio": 1.2471,
+    "x_minus_vref_mV": -0.44
+   },
+   {
+    "name": "pvt_cap_ff_-40",
+    "kind": "cap",
+    "code": 41,
+    "code_bits": "0101001",
+    "corner": "ff",
+    "rescorner": "res_ff",
+    "temp": -40,
+    "vdd": 3.3,
+    "x_V": 1.21593,
+    "pg_V": 2.08466,
+    "top_V": 0.806324,
+    "vb_V": 1.0623,
+    "valid_V": 3.3,
+    "iout_uA": 396.545,
+    "itop_uA": 99.082,
+    "ivb_uA": 123.688,
+    "ix_uA": 98.865,
+    "idd_uA": 346.915,
+    "err_pct": -0.8637,
+    "igen_ratio": 1.2483,
+    "x_minus_vref_mV": -0.27
+   },
+   {
+    "name": "pvt_cap_ff_27",
+    "kind": "cap",
+    "code": 41,
+    "code_bits": "0101001",
+    "corner": "ff",
+    "rescorner": "res_ff",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21587,
+    "pg_V": 2.08058,
+    "top_V": 0.77304,
+    "vb_V": 1.08085,
+    "valid_V": 3.3,
+    "iout_uA": 400.014,
+    "itop_uA": 99.946,
+    "ivb_uA": 124.74,
+    "ix_uA": 99.718,
+    "idd_uA": 349.875,
+    "err_pct": 0.0035,
+    "igen_ratio": 1.2481,
+    "x_minus_vref_mV": -0.33,
+    "rout_secant_kohm": 4461.2,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   },
+   {
+    "name": "pvt_cap_ff_125",
+    "kind": "cap",
+    "code": 41,
+    "code_bits": "0101001",
+    "corner": "ff",
+    "rescorner": "res_ff",
+    "temp": 125,
+    "vdd": 3.3,
+    "x_V": 1.21581,
+    "pg_V": 2.08802,
+    "top_V": 0.724062,
+    "vb_V": 1.10275,
+    "valid_V": 3.3,
+    "iout_uA": 400.7,
+    "itop_uA": 100.107,
+    "ivb_uA": 124.905,
+    "ix_uA": 99.864,
+    "idd_uA": 350.366,
+    "err_pct": 0.175,
+    "igen_ratio": 1.2477,
+    "x_minus_vref_mV": -0.39
+   }
+  ],
+  "rpex_bestcode_27": [
+   {
+    "name": "rpex_typical_27",
+    "kind": "rpex",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21586,
+    "pg_V": 1.92857,
+    "top_V": 0.893954,
+    "vb_V": 1.21489,
+    "valid_V": 3.3,
+    "iout_uA": 400.866,
+    "itop_uA": 100.055,
+    "ivb_uA": 124.902,
+    "ix_uA": 99.878,
+    "idd_uA": 350.884,
+    "err_pct": 0.2165,
+    "igen_ratio": 1.2483,
+    "x_minus_vref_mV": -0.34,
+    "rout_secant_kohm": 4526.2,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   },
+   {
+    "name": "rpex_ss_27",
+    "kind": "rpex",
+    "code": 124,
+    "code_bits": "1111100",
+    "corner": "ss",
+    "rescorner": "res_ss",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21583,
+    "pg_V": 1.77974,
+    "top_V": 1.01096,
+    "vb_V": 1.34604,
+    "valid_V": 3.3,
+    "iout_uA": 399.275,
+    "itop_uA": 99.672,
+    "ivb_uA": 124.398,
+    "ix_uA": 99.554,
+    "idd_uA": 349.113,
+    "err_pct": -0.1813,
+    "igen_ratio": 1.2481,
+    "x_minus_vref_mV": -0.37,
+    "rout_secant_kohm": 4839.5,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   },
+   {
+    "name": "rpex_ff_27",
+    "kind": "rpex",
+    "code": 41,
+    "code_bits": "0101001",
+    "corner": "ff",
+    "rescorner": "res_ff",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": 1.21589,
+    "pg_V": 2.0791,
+    "top_V": 0.776509,
+    "vb_V": 1.08345,
+    "valid_V": 3.3,
+    "iout_uA": 400.175,
+    "itop_uA": 99.865,
+    "ivb_uA": 124.688,
+    "ix_uA": 99.633,
+    "idd_uA": 350.364,
+    "err_pct": 0.0438,
+    "igen_ratio": 1.2486,
+    "x_minus_vref_mV": -0.31,
+    "rout_secant_kohm": 4283.7,
+    "comp_rout500_V": 0.5,
+    "comp98_V": 0.35
+   }
+  ],
+  "supply_cap_tt": [
+   {
+    "name": "supply_cap_3.0",
+    "kind": "cap",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.0,
+    "x_V": 1.21585,
+    "pg_V": 1.62938,
+    "top_V": 0.89049,
+    "vb_V": 1.21228,
+    "valid_V": 3.0,
+    "iout_uA": 400.824,
+    "itop_uA": 100.16,
+    "ivb_uA": 124.957,
+    "ix_uA": 99.963,
+    "idd_uA": 350.462,
+    "err_pct": 0.206,
+    "igen_ratio": 1.2476,
+    "x_minus_vref_mV": -0.35
+   },
+   {
+    "name": "supply_cap_3.6",
+    "kind": "cap",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.6,
+    "x_V": 1.21584,
+    "pg_V": 2.23055,
+    "top_V": 0.890434,
+    "vb_V": 1.21227,
+    "valid_V": 3.6,
+    "iout_uA": 400.657,
+    "itop_uA": 100.119,
+    "ivb_uA": 124.956,
+    "ix_uA": 99.963,
+    "idd_uA": 350.416,
+    "err_pct": 0.1642,
+    "igen_ratio": 1.2481,
+    "x_minus_vref_mV": -0.36
+   }
+  ],
+  "startup_cap_tt": [
+   {
+    "name": "start_cap_ramp1u",
+    "kind": "cap",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": -2.31133e-44,
+    "pg_V": -9.75977e-34,
+    "top_V": -3.99827e-27,
+    "vb_V": 1.81326e-39,
+    "valid_V": -3.49114e-10,
+    "iout_uA": 0.0,
+    "itop_uA": 0.0,
+    "ivb_uA": 0.0,
+    "ix_uA": 0.0,
+    "idd_uA": 0.0,
+    "x_minus_vref_mV": -1216.2,
+    "tran_final_iout_uA": 400.73,
+    "tran_peak_iout_uA": 402.57,
+    "tran_peak_ratio": 1.005,
+    "tran_settle_2pct_us": 1.007,
+    "tran_valid_assert_us": 0.56,
+    "tran_max_x_V": 1.2387,
+    "tran_min_pg_V": -0.0,
+    "tran_max_idd_mA": 0.352
+   },
+   {
+    "name": "start_cap_ramp20u",
+    "kind": "cap",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": -2.31133e-44,
+    "pg_V": -9.75977e-34,
+    "top_V": -3.99827e-27,
+    "vb_V": 1.81326e-39,
+    "valid_V": -3.49114e-10,
+    "iout_uA": 0.0,
+    "itop_uA": 0.0,
+    "ivb_uA": 0.0,
+    "ix_uA": 0.0,
+    "idd_uA": 0.0,
+    "x_minus_vref_mV": -1216.2,
+    "tran_final_iout_uA": 400.73,
+    "tran_peak_iout_uA": 400.75,
+    "tran_peak_ratio": 1.0,
+    "tran_settle_2pct_us": 19.681,
+    "tran_valid_assert_us": 10.022,
+    "tran_max_x_V": 1.2171,
+    "tran_min_pg_V": -0.0,
+    "tran_max_idd_mA": 0.351
+   },
+   {
+    "name": "start_cap_ramp100u",
+    "kind": "cap",
+    "code": 91,
+    "code_bits": "1011011",
+    "corner": "typical",
+    "rescorner": "res_typical",
+    "temp": 27,
+    "vdd": 3.3,
+    "x_V": -2.31133e-44,
+    "pg_V": -9.75977e-34,
+    "top_V": -3.99827e-27,
+    "vb_V": 1.81326e-39,
+    "valid_V": -3.49114e-10,
+    "iout_uA": 0.0,
+    "itop_uA": 0.0,
+    "ivb_uA": 0.0,
+    "ix_uA": 0.0,
+    "idd_uA": 0.0,
+    "x_minus_vref_mV": -1216.2,
+    "tran_final_iout_uA": 400.73,
+    "tran_peak_iout_uA": 400.73,
+    "tran_peak_ratio": 1.0,
+    "tran_settle_2pct_us": 98.06,
+    "tran_valid_assert_us": 50.06,
+    "tran_max_x_V": 1.2161,
+    "tran_min_pg_V": -0.0,
+    "tran_max_idd_mA": 0.35
+   }
+  ],
+  "diffpair": {
+   "schem": {
+    "kind": "schem",
+    "out_V": 1.75216,
+    "tail_V": 0.566152,
+    "d1_V": 1.75216,
+    "idd_uA": 78.062,
+    "show": {
+     "m.xdpm4_1.m0": {
+      "id": 1.95154e-05,
+      "gm": 4.72674e-05,
+      "gds": 7.97531e-08,
+      "vdsat": 0.558871,
+      "vgs": 1.54784,
+      "vds": 1.54784
+     },
+     "m.xdpm1_1.m0": {
+      "id": 1.95154e-05,
+      "gm": 0.000152426,
+      "gds": 2.76611e-07,
+      "vdsat": 0.218623,
+      "vgs": 1.08385,
+      "vds": 1.18601
+     }
+    },
+    "gm_total_uS": 304.85,
+    "rout_kohm": 1403.1,
+    "gain_dc_est": 427.73,
+    "ac_gain_1hz": 427.333,
+    "ac_gain_db_1hz": 52.62,
+    "ugb_hz_approx": 39810717.1
+   },
+   "cap": {
+    "kind": "cap",
+    "out_V": 1.75216,
+    "tail_V": 0.566152,
+    "d1_V": 1.75216,
+    "idd_uA": 78.062,
+    "show": {
+     "m.xdp3.m0": {
+      "id": 1.95154e-05,
+      "gm": 4.72674e-05,
+      "gds": 7.97531e-08,
+      "vdsat": 0.558871,
+      "vgs": 1.54784,
+      "vds": 1.54784
+     },
+     "m.xdp5.m0": {
+      "id": 1.95154e-05,
+      "gm": 0.000152426,
+      "gds": 2.76611e-07,
+      "vdsat": 0.218623,
+      "vgs": 1.08385,
+      "vds": 1.18601
+     }
+    },
+    "gm_total_uS": 304.85,
+    "rout_kohm": 1403.1,
+    "gain_dc_est": 427.73,
+    "ac_gain_1hz": 427.333,
+    "ac_gain_db_1hz": 52.62,
+    "ugb_hz_approx": 39810717.1
+   },
+   "rpex": {
+    "kind": "rpex",
+    "out_V": 1.74898,
+    "tail_V": 0.566347,
+    "d1_V": 1.75279,
+    "idd_uA": 77.942,
+    "show": {
+     "m.xdp3.m0": {
+      "id": 1.94858e-05,
+      "gm": 4.72343e-05,
+      "gds": 7.94083e-08,
+      "vdsat": 0.558428,
+      "vgs": 1.54721,
+      "vds": 1.55102
+     },
+     "m.xdp5.m0": {
+      "id": 1.94886e-05,
+      "gm": 0.000152311,
+      "gds": 2.76309e-07,
+      "vdsat": 0.218486,
+      "vgs": 1.08365,
+      "vds": 1.18644
+     }
+    },
+    "gm_total_uS": 304.62,
+    "rout_kohm": 1405.6,
+    "gain_dc_est": 428.18,
+    "ac_gain_1hz": 427.402,
+    "ac_gain_db_1hz": 52.62,
+    "ugb_hz_approx": 39810717.1
+   }
+  }
+ },
+ "trim_coverage_gaps": {
+  "typical": {
+   "max_gap_pct": 1.092,
+   "gap_straddling_zero_pct": 0.735,
+   "err_range_pct": [
+    -31.0888,
+    21.986
+   ]
+  },
+  "ss": {
+   "max_gap_pct": 0.889,
+   "gap_straddling_zero_pct": 0.867,
+   "err_range_pct": [
+    -42.4703,
+    1.888
+   ]
+  },
+  "ff": {
+   "max_gap_pct": 1.409,
+   "gap_straddling_zero_pct": 0.609,
+   "err_range_pct": [
+    -14.1213,
+    51.885
+   ]
+  }
+ },
+ "pvt_err_range_pct": [
+  -0.8637,
+  0.1818
+ ],
+ "klayout_foundry_drc": {
+  "status": "BLOCKED",
+  "version": "KLayout 0.28.16 (/usr/bin/klayout)",
+  "deck": "~/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc",
+  "deck_sha256": "a2c8ad1def424dce84acdba01774da047d4faff413260fe0f466836da1caf7c1",
+  "command": "klayout -b -r ~/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=$PWD/results/servo_amp.gds -rd report=$PWD/logs/klayout_servo_amp.lyrdb -rd run_mode=flat -rd threads=1 -rd workers=1",
+  "exit_code": 1,
+  "error": "undefined method `evaluate_nets' for RuleFramework::DeckEnv at antenna deck ANT.16_i_ANT.2 (gf180mcu.drc:190); deck/tool mismatch, same class as mission006. No install attempted (owner-gated). Magic DRC 0 is not foundry signoff.",
+  "log": "logs/klayout_servo_amp.log"
+ },
+ "measurement_corrections": [
+  "Extracted ad/as/pd/ps are scale units: pd/ps x0.005, ad/as x0.005^2 applied in sim parser. Unconverted pd=4.176m inflated junction caps ~200x, producing a fake ~250 Hz diffpair pole and fake servo-loop oscillation/startup latch-off in first runs; both disappeared after correction. DC trim/PVT numbers were unaffected.",
+  "Detector static crowbar 109 uA at X=1.216 V measured; DETSW PMOS disconnects detector after VALID asserts, keeper holds VALID_N. Integrated IDD 452.8 -> 343.6 uA at nominal code tt27 cap-PEX."
+ ],
+ "remains": [
+  "Bandgap not laid out: Vref ideal 1.2162 V, hi-Z source loading (~93.8 kohm mission007/ref) not included; servo input gate load only.",
+  "No top-level abutment/routing between cells: integration is extracted-netlist level, inter-cell interconnect parasitics absent.",
+  "Mismatch Monte Carlo post-trim not run; servo offset sensitivity 0.082%/mV (mission007/ref) not re-qualified with layout mismatch.",
+  "Noise, PSRR, loop phase margin not run; stability evidence is step/startup tran only.",
+  "Trim S05 effective step 0.73% not 0.5% (min straight length 1.0 um); gap straddling zero 0.61-0.87%, worst-case quantization ~+-0.44%.",
+  "KLayout foundry DRC BLOCKED; antenna/density/latchup/EM/aging not run.",
+  "Trim cell 9050 um2 uncompacted; floorplan compaction is next PPA lever.",
+  "Production adoption / freeze / tapeout not approved (owner gates unchanged)."
+ ],
+ "replay": [
+  "bash src/run_layout.sh",
+  "python3 src/sim_integrated.py"
+ ]
+}

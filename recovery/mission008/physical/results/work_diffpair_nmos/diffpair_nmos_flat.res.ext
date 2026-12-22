@@ -1,0 +1,64 @@
+scale 1000 1 0.5
+rnode "VSS.t12" 0 0 1390 2300 0
+rnode "VSS.t13" 0 0 2390 2300 0
+rnode "VSS.t0" 0 0 3340 2300 0
+rnode "VSS.t2" 0 0 4340 2300 0
+rnode "VSS.t14" 0 0 5390 2300 0
+rnode "VSS.t15" 0 0 6390 2300 0
+rnode "VSS.t9" 0 0 7390 2300 0
+rnode "VSS.t1" 0 0 3540 2380 0
+rnode "VSS.t3" 0 0 4540 2380 0
+rnode "VSS.n0" 0 0 5780 2380 0
+rnode "VSS.t11" 0 0 7140 2380 0
+rnode "VSS.t8" 0 0 7390 2380 0
+rnode "VSS.t10" 0 0 7640 2380 0
+rnode "VSS.n1" 0 0 6780 1150 0
+rnode "VSS.t5" 0 0 390 2300 0
+rnode "VSS.t6" 0 0 640 2380 0
+rnode "VSS.t4" 0 0 390 2380 0
+rnode "VSS.t7" 0 0 140 2380 0
+rnode "VSS" 0 0 -300 2380 0
+resist "VSS.t0" "VSS.t13" 219.268
+resist "VSS.t2" "VSS.t0" 319.565
+resist "VSS.t14" "VSS.t2" 316.064
+resist "VSS.t12" "VSS.t1" 30.7278
+resist "VSS.t5" "VSS.t1" 246.067
+resist "VSS.t6" "VSS.t1" 2.38342
+resist "VSS.t0" "VSS.t1" 13.125
+resist "VSS.t13" "VSS.t1" 15.7803
+resist "VSS.t5" "VSS.t13" 4419.86
+resist "VSS.t6" "VSS.t13" 46.0996
+resist "VSS.n1" "VSS.t11" 26.7762
+resist "VSS.n1" "VSS.n0" 73.3861
+resist "VSS.t15" "VSS.t11" 31.389
+resist "VSS.t15" "VSS.n0" 84.0184
+resist "VSS.t2" "VSS.t3" 12.7705
+resist "VSS.t0" "VSS.t3" 79.6316
+resist "VSS.t5" "VSS.t6" 11.8531
+resist "VSS.t12" "VSS.t6" 19.4092
+resist "VSS.n0" "VSS.t2" 98.2564
+resist "VSS.t14" "VSS.n1" 708.354
+resist "VSS.t10" "VSS.n1" 2759.42
+resist "VSS.t9" "VSS.t10" 11.2367
+resist "VSS.t14" "VSS.n0" 11.1764
+resist "VSS.t12" "VSS.t5" 195.959
+resist "VSS.t13" "VSS.t12" 159.494
+resist "VSS.t15" "VSS.t14" 297.229
+resist "VSS.t9" "VSS.n1" 189.469
+resist "VSS.n1" "VSS.t15" 2.48813
+resist "VSS.t11" "VSS.n0" 1.03944
+resist "VSS.n0" "VSS.t3" 0.937746
+resist "VSS.t3" "VSS.t1" 0.75606
+resist "VSS.t10" "VSS.t8" 0.1875
+resist "VSS.t8" "VSS.t11" 0.1875
+resist "VSS.t4" "VSS.t6" 0.1875
+resist "VSS.t7" "VSS.t4" 0.1875
+resist "VSS" "VSS.t7" 0.33
+device msubckt nfet_03v3 190 150 191 151  "VSS.t5" "VSS.t4" 800 0 "VSS.t6" 2000 0 "VSS.t7" 2000 176000,4176
+device msubckt nfet_03v3 1190 150 1191 151  "VSS.t12" "INP" 800 0 "D1" 2000 176000,4176 "TAIL" 2000 176000,4176
+device msubckt nfet_03v3 2190 150 2191 151  "VSS.t13" "INN" 800 0 "OUT" 2000 176000,4176 "TAIL" 2000 176000,4176
+device msubckt nfet_03v3 3190 150 3191 151  "VSS.t0" "VBTAIL" 600 0 "TAIL" 2000 176000,4176 "VSS.t1" 2000 176000,4176
+device msubckt nfet_03v3 4190 150 4191 151  "VSS.t2" "VBTAIL" 600 0 "TAIL" 2000 176000,4176 "VSS.t3" 2000 176000,4176
+device msubckt nfet_03v3 5190 150 5191 151  "VSS.t14" "INN" 800 0 "OUT" 2000 176000,4176 "TAIL" 2000 176000,4176
+device msubckt nfet_03v3 6190 150 6191 151  "VSS.t15" "INP" 800 0 "D1" 2000 176000,4176 "TAIL" 2000 176000,4176
+device msubckt nfet_03v3 7190 150 7191 151  "VSS.t9" "VSS.t8" 800 0 "VSS.t10" 2000 0 "VSS.t11" 2000 176000,4176

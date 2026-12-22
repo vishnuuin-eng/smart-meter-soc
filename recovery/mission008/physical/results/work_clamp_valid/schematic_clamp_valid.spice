@@ -1,0 +1,17 @@
+* MISSION008 clamp_valid detector+keeper+PG clamp via 50k
+.subckt clamp_valid X PG VDD VSS VALID
+XDETP VALID_N X DETVDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XDETSW DETVDD VALID VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XDETN1 VALID_N X VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XDETN2 VALID_N X VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XINVP VALID VALID_N VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XINVN VALID VALID_N VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XKEEP VALID_N VALID VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XCLAMP CLD VALID_N VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XRCLAMP CLD PG VSS ppolyf_u_1k r_length=99u r_width=2u
+XND1 VSS VSS VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XND2 VSS VSS VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XPD1 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPD2 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPD3 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+.ends

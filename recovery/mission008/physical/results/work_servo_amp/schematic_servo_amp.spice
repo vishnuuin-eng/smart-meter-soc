@@ -1,0 +1,16 @@
+* MISSION008 servo_amp NMOS pair W20/L2 PMOS mirror W20/L4 tail W10/L1.5
+.subckt servo_amp X VREF PG VDD VSS VBTAIL
+XM1_1 D1 X TAIL VSS nfet_03v3 w=10u l=2u m=1 par=1
+XM1_2 D1 X TAIL VSS nfet_03v3 w=10u l=2u m=1 par=1
+XM2_1 PG VREF TAIL VSS nfet_03v3 w=10u l=2u m=1 par=1
+XM2_2 PG VREF TAIL VSS nfet_03v3 w=10u l=2u m=1 par=1
+XTAIL_1 TAIL VBTAIL VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XND1 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XND2 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XM3_1 D1 D1 VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XM3_2 D1 D1 VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XM4_1 PG D1 VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XM4_2 PG D1 VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XPD1 VDD VDD VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XPD2 VDD VDD VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+.ends

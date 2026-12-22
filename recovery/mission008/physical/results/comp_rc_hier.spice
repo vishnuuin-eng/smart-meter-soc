@@ -1,0 +1,15 @@
+* NGSPICE file created from comp_rc.ext - technology: gf180mcuD
+
+.subckt cap_mim_2p0fF_X75SUK m4_n3320_n3200# m4_n3440_n3320#
+X0 m4_n3320_n3200# m4_n3440_n3320# cap_mim_2f0_m4m5_noshield c_width=32u c_length=32u
+.ends
+
+.subckt ppolyf_u_1k_8EK9WZ a_n920_n2667# a_520_n2667# a_n1132_n2879#
+X0 a_520_n2667# a_n920_n2667# a_n1132_n2879# ppolyf_u_1k r_width=2u r_length=99u
+.ends
+
+.subckt comp_rc PG X VSS
+Xcdev M X cap_mim_2p0fF_X75SUK
+Xrdev M PG VSS ppolyf_u_1k_8EK9WZ
+.ends
+

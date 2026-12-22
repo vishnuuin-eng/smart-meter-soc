@@ -1,0 +1,31 @@
+* NGSPICE file created from diffpair_nmos.ext - technology: gf180mcuD
+
+.subckt nfet_03v3_DA94CU a_200_n1000# a_n288_n1000# a_n200_n1092# a_n426_n1186#
+X0 a_200_n1000# a_n200_n1092# a_n288_n1000# a_n426_n1186# nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+.ends
+
+.subckt nfet_03v3_SL64KN a_150_n1000# a_n238_n1000# a_n150_n1092# a_n376_n1186#
+X0 a_150_n1000# a_n150_n1092# a_n238_n1000# a_n376_n1186# nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+.ends
+
+.subckt pfet_03v3_HEG8AV a_n400_n1092# w_n650_n1210# a_400_n1000# a_n488_n1000#
+X0 a_400_n1000# a_n400_n1092# a_n488_n1000# w_n650_n1210# pfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=4u
+.ends
+
+.subckt diffpair_nmos VDD VSS INP INN OUT VBTAIL
+Xn6_M1 TAIL D1 INP VSS nfet_03v3_DA94CU
+Xn4_TAIL VSS TAIL VBTAIL VSS nfet_03v3_SL64KN
+Xp0_D VDD VDD VDD VDD pfet_03v3_HEG8AV
+Xp2_M4 D1 VDD VDD OUT pfet_03v3_HEG8AV
+Xn3_TAIL VSS TAIL VBTAIL VSS nfet_03v3_SL64KN
+Xn1_M1 TAIL D1 INP VSS nfet_03v3_DA94CU
+Xp5_D VDD VDD VDD VDD pfet_03v3_HEG8AV
+Xn0_D VSS VSS VSS VSS nfet_03v3_DA94CU
+Xp3_M4 D1 VDD VDD OUT pfet_03v3_HEG8AV
+Xn7_D VSS VSS VSS VSS nfet_03v3_DA94CU
+Xn2_M2 TAIL OUT INN VSS nfet_03v3_DA94CU
+Xn5_M2 TAIL OUT INN VSS nfet_03v3_DA94CU
+Xp4_M3 D1 VDD VDD D1 pfet_03v3_HEG8AV
+Xp1_M3 D1 VDD VDD D1 pfet_03v3_HEG8AV
+.ends
+
