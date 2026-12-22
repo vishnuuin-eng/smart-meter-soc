@@ -1,0 +1,282 @@
+timestamp 1797964543
+version 8.3
+tech gf180mcuD
+style ngspice()
+scale 1000 1 0.5
+resistclasses 1000000 3250000 6300 7000 6300 7000 7300 1000000 60000 185000 60000 185000 6300 7000 6300 7000 6800 7300 350000 310000 1000000 90 90 90 90 40
+use pfet_03v3_TFNU3B u0_D 1 0 390 0 1 1150
+use pfet_03v3_TFNU3B u1_GEN 1 0 1390 0 1 1150
+use pfet_03v3_TFNU3B u2_TOP 1 0 2390 0 1 1150
+use pfet_03v3_TFNU3B u3_REF 1 0 3390 0 1 1150
+use pfet_03v3_TFNU3B u4_REF 1 0 4390 0 1 1150
+use pfet_03v3_TFNU3B u5_TOP 1 0 5390 0 1 1150
+use pfet_03v3_TFNU3B u6_GEN 1 0 6390 0 1 1150
+use pfet_03v3_TFNU3B u7_D 1 0 7390 0 1 1150
+use pfet_03v3_TFNU3B u8_GEN 1 0 8390 0 1 1150
+use pfet_03v3_TFNU3B u9_D 1 0 9390 0 1 1150
+use pfet_03v3_TFNU3B u16_D 1 0 16390 0 1 1150
+use pfet_03v3_TFNU3B u15_GEN 1 0 15390 0 1 1150
+use pfet_03v3_TFNU3B u14_TOP 1 0 14390 0 1 1150
+use pfet_03v3_TFNU3B u13_REF 1 0 13390 0 1 1150
+use pfet_03v3_TFNU3B u12_REF 1 0 12390 0 1 1150
+use pfet_03v3_TFNU3B u11_TOP 1 0 11390 0 1 1150
+use pfet_03v3_TFNU3B u10_GEN 1 0 10390 0 1 1150
+port "X" 3 -300 3080 -300 3080 m3
+port "TOP" 4 -300 3320 -300 3320 m3
+port "VB" 5 -300 3560 -300 3560 m3
+port "PG" 2 -300 2840 -300 2840 m3
+port "VDD" 1 -300 2600 -300 2600 m3
+node "X" 25 4180.75 -300 3080 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 940800 16640 355200 9520 2088000 35040 0 0 0 0
+node "TOP" 26 4487.64 -300 3320 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 940800 16640 432000 11440 2088000 35040 0 0 0 0
+node "VB" 31 8477.4 -300 3560 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1176000 20800 636000 16700 2088000 35040 0 0 0 0
+node "PG" 31 2964.25 -300 2840 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 83200 4160 780000 21580 2088000 35040 0 0 0 0
+node "VDD" 89 20480.9 -300 2600 m3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4740400 93740 1915200 54600 2088000 35040 0 0 0 0
+substrate "VSUBS" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "VDD" "PG" 8710.27
+cap "VDD" "X" 2108.47
+cap "VDD" "TOP" 2081.58
+cap "VDD" "VB" 2584.8
+cap "PG" "X" 7084.88
+cap "PG" "TOP" 1035.97
+cap "PG" "VB" 1241.91
+cap "X" "TOP" 6356.78
+cap "X" "VB" 358.891
+cap "TOP" "VB" 6478.98
+cap "u1_GEN/w_n450_n1210#" "u1_GEN/a_n288_n1000#" -51.2646
+cap "u1_GEN/w_n450_n1210#" "u2_TOP/a_n200_n1092#" 0.879328
+cap "u3_REF/w_n450_n1210#" "u1_GEN/a_n288_n1000#" -59.7761
+cap "u3_REF/w_n450_n1210#" "u3_REF/a_n200_n1092#" 25.0026
+cap "u3_REF/w_n450_n1210#" "u2_TOP/a_n288_n1000#" -63.8282
+cap "u1_GEN/a_n288_n1000#" "u3_REF/a_n200_n1092#" 39.3693
+cap "u3_REF/a_n200_n1092#" "u2_TOP/a_n288_n1000#" 39.3693
+cap "u4_REF/w_n450_n1210#" "u5_TOP/a_n200_n1092#" 43.6803
+cap "u4_REF/w_n450_n1210#" "u2_TOP/a_n288_n1000#" -47.2126
+cap "u4_REF/w_n450_n1210#" "u3_REF/a_n288_n1000#" -111.041
+cap "u4_REF/w_n450_n1210#" "u4_REF/a_n288_n1000#" -51.2646
+cap "u5_TOP/a_n200_n1092#" "u3_REF/a_n288_n1000#" 39.3693
+cap "u6_GEN/w_n450_n1210#" "u6_GEN/a_n200_n1092#" 24.1233
+cap "u6_GEN/w_n450_n1210#" "u4_REF/a_n288_n1000#" -59.7761
+cap "u6_GEN/w_n450_n1210#" "u5_TOP/a_n288_n1000#" -63.8282
+cap "u6_GEN/a_n200_n1092#" "u4_REF/a_n288_n1000#" 39.3693
+cap "u6_GEN/a_n200_n1092#" "u5_TOP/a_n288_n1000#" -153.325
+cap "u7_D/w_n450_n1210#" "u6_GEN/a_n200_n1092#" 217.936
+cap "u7_D/w_n450_n1210#" "u5_TOP/a_n288_n1000#" -47.2126
+cap "u7_D/w_n450_n1210#" "u6_GEN/a_n288_n1000#" -63.8282
+cap "u6_GEN/a_n200_n1092#" "u6_GEN/a_n288_n1000#" 39.3693
+cap "u9_D/a_n288_n1000#" "u8_GEN/a_n200_n1092#" -171.617
+cap "u9_D/a_n288_n1000#" "u6_GEN/a_n288_n1000#" -47.2126
+cap "u9_D/a_n288_n1000#" "u8_GEN/a_n288_n1000#" -51.2646
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n200_n1092#" 25.2392
+cap "u10_GEN/w_n450_n1210#" "u8_GEN/a_n288_n1000#" -59.7761
+cap "u10_GEN/a_n200_n1092#" "u8_GEN/a_n288_n1000#" 39.3693
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n200_n1092#" 24.3599
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n288_n1000#" -111.041
+cap "u10_GEN/w_n450_n1210#" "u11_TOP/a_n288_n1000#" -51.2646
+cap "u10_GEN/a_n200_n1092#" "u10_GEN/a_n288_n1000#" 39.3693
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n200_n1092#" 24.1233
+cap "u10_GEN/w_n450_n1210#" "u11_TOP/a_n288_n1000#" -59.7761
+cap "u10_GEN/w_n450_n1210#" "u12_REF/a_n288_n1000#" -63.8282
+cap "u10_GEN/a_n200_n1092#" "u11_TOP/a_n288_n1000#" 39.3693
+cap "u10_GEN/a_n200_n1092#" "u12_REF/a_n288_n1000#" -153.325
+cap "u10_GEN/w_n450_n1210#" "u11_TOP/a_n200_n1092#" 217.056
+cap "u10_GEN/w_n450_n1210#" "u12_REF/a_n288_n1000#" -47.2126
+cap "u10_GEN/w_n450_n1210#" "u13_REF/a_n288_n1000#" -63.8282
+cap "u11_TOP/a_n200_n1092#" "u13_REF/a_n288_n1000#" 39.3693
+cap "u12_REF/w_n450_n1210#" "u12_REF/a_n200_n1092#" -150.775
+cap "u12_REF/w_n450_n1210#" "u13_REF/a_n288_n1000#" -47.2126
+cap "u12_REF/w_n450_n1210#" "u14_TOP/a_n288_n1000#" -111.041
+cap "u12_REF/w_n450_n1210#" "u15_GEN/a_n288_n1000#" -51.2646
+cap "u12_REF/a_n200_n1092#" "u14_TOP/a_n288_n1000#" 39.3693
+cap "u13_REF/w_n450_n1210#" "u14_TOP/a_n200_n1092#" 24.3599
+cap "u13_REF/w_n450_n1210#" "u15_GEN/a_n288_n1000#" -59.7761
+cap "u14_TOP/a_n200_n1092#" "u15_GEN/a_n288_n1000#" 39.3693
+cap "u1_GEN/w_n450_n1210#" "u1_GEN/a_n288_n1000#" -33.9213
+cap "u1_GEN/w_n450_n1210#" "u2_TOP/a_n200_n1092#" 2.97066
+cap "u1_GEN/w_n450_n1210#" "u2_TOP/a_n288_n1000#" 1.96508
+cap "u1_GEN/w_n450_n1210#" "X" 2.9454
+cap "u3_REF/w_n450_n1210#" "u1_GEN/a_n288_n1000#" 27.6031
+cap "u3_REF/w_n450_n1210#" "u3_REF/a_n200_n1092#" 122.952
+cap "u3_REF/w_n450_n1210#" "u2_TOP/a_n288_n1000#" 24.4631
+cap "u3_REF/w_n450_n1210#" "u3_REF/a_n288_n1000#" 4.66901
+cap "u1_GEN/a_n288_n1000#" "u3_REF/a_n200_n1092#" 45.3011
+cap "u1_GEN/a_n288_n1000#" "u2_TOP/a_n288_n1000#" -0.266457
+cap "u1_GEN/a_n288_n1000#" "u3_REF/a_n288_n1000#" -0.121573
+cap "u3_REF/a_n200_n1092#" "u2_TOP/a_n288_n1000#" 45.5425
+cap "u3_REF/a_n200_n1092#" "u3_REF/a_n288_n1000#" 0.351668
+cap "u2_TOP/a_n288_n1000#" "u3_REF/a_n288_n1000#" -0.121573
+cap "u4_REF/w_n450_n1210#" "u1_GEN/a_n288_n1000#" 1.85921
+cap "u4_REF/w_n450_n1210#" "u5_TOP/a_n200_n1092#" 144.113
+cap "u4_REF/w_n450_n1210#" "u5_TOP/a_n288_n1000#" -28.9663
+cap "u4_REF/w_n450_n1210#" "u4_REF/a_n288_n1000#" -41.1373
+cap "u1_GEN/a_n288_n1000#" "u5_TOP/a_n200_n1092#" 0.267995
+cap "u1_GEN/a_n288_n1000#" "u4_REF/a_n288_n1000#" -0.182535
+cap "u5_TOP/a_n200_n1092#" "u5_TOP/a_n288_n1000#" 0.331348
+cap "u5_TOP/a_n200_n1092#" "u4_REF/a_n288_n1000#" 45.8237
+cap "u5_TOP/a_n288_n1000#" "u4_REF/a_n288_n1000#" -0.251767
+cap "u6_GEN/w_n450_n1210#" "u6_GEN/a_n200_n1092#" 90.0642
+cap "u6_GEN/w_n450_n1210#" "u4_REF/a_n288_n1000#" 27.8894
+cap "u6_GEN/w_n450_n1210#" "u5_TOP/a_n288_n1000#" 23.9661
+cap "u6_GEN/w_n450_n1210#" "u6_GEN/a_n288_n1000#" 1.78358
+cap "u6_GEN/a_n200_n1092#" "u4_REF/a_n288_n1000#" 45.3151
+cap "u6_GEN/a_n200_n1092#" "u5_TOP/a_n288_n1000#" -83.7423
+cap "u6_GEN/a_n200_n1092#" "u6_GEN/a_n288_n1000#" 0.180076
+cap "u4_REF/a_n288_n1000#" "u5_TOP/a_n288_n1000#" -0.37334
+cap "u4_REF/a_n288_n1000#" "u6_GEN/a_n288_n1000#" -0.182535
+cap "u5_TOP/a_n288_n1000#" "u6_GEN/a_n288_n1000#" -0.182535
+cap "u7_D/w_n450_n1210#" "u4_REF/a_n288_n1000#" 4.63862
+cap "u7_D/w_n450_n1210#" "u6_GEN/a_n200_n1092#" 278.226
+cap "u7_D/w_n450_n1210#" "u5_TOP/a_n288_n1000#" -28.6106
+cap "u7_D/w_n450_n1210#" "u8_GEN/a_n288_n1000#" 23.7552
+cap "u4_REF/a_n288_n1000#" "u6_GEN/a_n200_n1092#" 0.485589
+cap "u4_REF/a_n288_n1000#" "u8_GEN/a_n288_n1000#" -0.121573
+cap "u6_GEN/a_n200_n1092#" "u5_TOP/a_n288_n1000#" -0.493853
+cap "u6_GEN/a_n200_n1092#" "u8_GEN/a_n288_n1000#" 45.5763
+cap "u5_TOP/a_n288_n1000#" "u8_GEN/a_n288_n1000#" -0.0839222
+cap "u9_D/a_n288_n1000#" "u5_TOP/a_n288_n1000#" 2.17335
+cap "u9_D/a_n288_n1000#" "u8_GEN/a_n200_n1092#" -115.121
+cap "u9_D/a_n288_n1000#" "u8_GEN/a_n288_n1000#" -65.4655
+cap "u9_D/a_n288_n1000#" "X" 3.28035
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n200_n1092#" 95.5486
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n288_n1000#" 27.4972
+cap "u10_GEN/w_n450_n1210#" "X" 4.40644
+cap "u10_GEN/w_n450_n1210#" "TOP" 2.90621
+cap "u10_GEN/a_n200_n1092#" "u10_GEN/a_n288_n1000#" 45.2245
+cap "u10_GEN/a_n200_n1092#" "X" 0.249519
+cap "u10_GEN/a_n200_n1092#" "TOP" 0.211449
+cap "u10_GEN/a_n288_n1000#" "X" -0.121573
+cap "u10_GEN/a_n288_n1000#" "TOP" -0.0839222
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n288_n1000#" -7.87371
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n200_n1092#" 91.7409
+cap "u10_GEN/w_n450_n1210#" "u11_TOP/a_n288_n1000#" -31.805
+cap "u10_GEN/w_n450_n1210#" "u12_REF/a_n288_n1000#" 4.26569
+cap "u10_GEN/a_n288_n1000#" "u10_GEN/a_n200_n1092#" 45.2245
+cap "u10_GEN/a_n288_n1000#" "u11_TOP/a_n288_n1000#" -0.0839222
+cap "u10_GEN/a_n288_n1000#" "u12_REF/a_n288_n1000#" -0.121573
+cap "u10_GEN/a_n200_n1092#" "u11_TOP/a_n288_n1000#" 0.398768
+cap "u10_GEN/a_n200_n1092#" "u12_REF/a_n288_n1000#" 0.249519
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n288_n1000#" 1.78358
+cap "u10_GEN/w_n450_n1210#" "u10_GEN/a_n200_n1092#" 90.0642
+cap "u10_GEN/w_n450_n1210#" "u11_TOP/a_n288_n1000#" 26.9246
+cap "u10_GEN/w_n450_n1210#" "u12_REF/a_n288_n1000#" 24.9308
+cap "u10_GEN/a_n288_n1000#" "u10_GEN/a_n200_n1092#" 0.180076
+cap "u10_GEN/a_n288_n1000#" "u11_TOP/a_n288_n1000#" -0.182535
+cap "u10_GEN/a_n288_n1000#" "u12_REF/a_n288_n1000#" -0.182535
+cap "u10_GEN/a_n200_n1092#" "u11_TOP/a_n288_n1000#" 45.2738
+cap "u10_GEN/a_n200_n1092#" "u12_REF/a_n288_n1000#" -83.7009
+cap "u11_TOP/a_n288_n1000#" "u12_REF/a_n288_n1000#" -0.37334
+cap "u10_GEN/w_n450_n1210#" "u11_TOP/a_n288_n1000#" 3.04545
+cap "u10_GEN/w_n450_n1210#" "u11_TOP/a_n200_n1092#" 277.16
+cap "u10_GEN/w_n450_n1210#" "u12_REF/a_n288_n1000#" -6.00245
+cap "u10_GEN/w_n450_n1210#" "u15_GEN/a_n288_n1000#" 2.11512
+cap "u11_TOP/a_n288_n1000#" "u11_TOP/a_n200_n1092#" 0.600066
+cap "u11_TOP/a_n288_n1000#" "u12_REF/a_n288_n1000#" -0.251767
+cap "u11_TOP/a_n200_n1092#" "u12_REF/a_n288_n1000#" 44.8185
+cap "u11_TOP/a_n200_n1092#" "u15_GEN/a_n288_n1000#" 0.33685
+cap "u12_REF/a_n288_n1000#" "u15_GEN/a_n288_n1000#" -0.182535
+cap "u12_REF/w_n450_n1210#" "u12_REF/a_n288_n1000#" -28.286
+cap "u12_REF/w_n450_n1210#" "u12_REF/a_n200_n1092#" -33.4004
+cap "u12_REF/w_n450_n1210#" "u14_TOP/a_n288_n1000#" -8.04569
+cap "u12_REF/w_n450_n1210#" "u15_GEN/a_n288_n1000#" -33.961
+cap "u12_REF/a_n288_n1000#" "u12_REF/a_n200_n1092#" 0.249519
+cap "u12_REF/a_n288_n1000#" "u14_TOP/a_n288_n1000#" -0.121573
+cap "u12_REF/a_n200_n1092#" "u14_TOP/a_n288_n1000#" 45.2636
+cap "u12_REF/a_n200_n1092#" "u15_GEN/a_n288_n1000#" 0.359627
+cap "u14_TOP/a_n288_n1000#" "u15_GEN/a_n288_n1000#" -0.182535
+cap "u13_REF/w_n450_n1210#" "u14_TOP/a_n200_n1092#" 94.6693
+cap "u13_REF/w_n450_n1210#" "u14_TOP/a_n288_n1000#" 2.90621
+cap "u13_REF/w_n450_n1210#" "u15_GEN/a_n288_n1000#" 27.4972
+cap "u13_REF/w_n450_n1210#" "X" 4.40644
+cap "u14_TOP/a_n200_n1092#" "u14_TOP/a_n288_n1000#" 0.211449
+cap "u14_TOP/a_n200_n1092#" "u15_GEN/a_n288_n1000#" 45.2245
+cap "u14_TOP/a_n200_n1092#" "X" 0.249519
+cap "u14_TOP/a_n288_n1000#" "u15_GEN/a_n288_n1000#" -0.0839222
+cap "u15_GEN/a_n288_n1000#" "X" -0.121573
+cap "u15_GEN/w_n450_n1210#" "u15_GEN/a_n288_n1000#" 0.610467
+cap "u15_GEN/w_n450_n1210#" "u15_GEN/a_n200_n1092#" 2.04588
+cap "u15_GEN/w_n450_n1210#" "X" 1.30519
+cap "u15_GEN/w_n450_n1210#" "TOP" 0.87007
+merge "u15_GEN/a_n200_n1092#" "u14_TOP/a_n200_n1092#" -1267.95 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -47840 -3276 0 0 0 0 0 0 0 0
+merge "u14_TOP/a_n200_n1092#" "u13_REF/a_n200_n1092#"
+merge "u13_REF/a_n200_n1092#" "u11_TOP/a_n200_n1092#"
+merge "u11_TOP/a_n200_n1092#" "u12_REF/a_n200_n1092#"
+merge "u12_REF/a_n200_n1092#" "u10_GEN/a_n200_n1092#"
+merge "u10_GEN/a_n200_n1092#" "u8_GEN/a_n200_n1092#"
+merge "u8_GEN/a_n200_n1092#" "u6_GEN/a_n200_n1092#"
+merge "u6_GEN/a_n200_n1092#" "u5_TOP/a_n200_n1092#"
+merge "u5_TOP/a_n200_n1092#" "u4_REF/a_n200_n1092#"
+merge "u4_REF/a_n200_n1092#" "u3_REF/a_n200_n1092#"
+merge "u3_REF/a_n200_n1092#" "u2_TOP/a_n200_n1092#"
+merge "u2_TOP/a_n200_n1092#" "u1_GEN/a_n200_n1092#"
+merge "u1_GEN/a_n200_n1092#" "PG"
+merge "u16_D/w_n450_n1210#" "u16_D/a_200_n1000#" -35728.1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1970640 -89544 0 0 0 0 0 0 0 0
+merge "u16_D/a_200_n1000#" "u15_GEN/w_n450_n1210#"
+merge "u15_GEN/w_n450_n1210#" "u15_GEN/a_200_n1000#"
+merge "u15_GEN/a_200_n1000#" "u16_D/a_n288_n1000#"
+merge "u16_D/a_n288_n1000#" "u16_D/a_n200_n1092#"
+merge "u16_D/a_n200_n1092#" "u14_TOP/w_n450_n1210#"
+merge "u14_TOP/w_n450_n1210#" "u14_TOP/a_200_n1000#"
+merge "u14_TOP/a_200_n1000#" "u12_REF/w_n450_n1210#"
+merge "u12_REF/w_n450_n1210#" "u12_REF/a_200_n1000#"
+merge "u12_REF/a_200_n1000#" "u13_REF/w_n450_n1210#"
+merge "u13_REF/w_n450_n1210#" "u13_REF/a_200_n1000#"
+merge "u13_REF/a_200_n1000#" "u11_TOP/w_n450_n1210#"
+merge "u11_TOP/w_n450_n1210#" "u11_TOP/a_200_n1000#"
+merge "u11_TOP/a_200_n1000#" "u10_GEN/w_n450_n1210#"
+merge "u10_GEN/w_n450_n1210#" "u10_GEN/a_200_n1000#"
+merge "u10_GEN/a_200_n1000#" "u9_D/w_n450_n1210#"
+merge "u9_D/w_n450_n1210#" "u9_D/a_200_n1000#"
+merge "u9_D/a_200_n1000#" "u9_D/a_n288_n1000#"
+merge "u9_D/a_n288_n1000#" "u9_D/a_n200_n1092#"
+merge "u9_D/a_n200_n1092#" "u8_GEN/w_n450_n1210#"
+merge "u8_GEN/w_n450_n1210#" "u8_GEN/a_200_n1000#"
+merge "u8_GEN/a_200_n1000#" "u7_D/w_n450_n1210#"
+merge "u7_D/w_n450_n1210#" "u7_D/a_200_n1000#"
+merge "u7_D/a_200_n1000#" "u7_D/a_n288_n1000#"
+merge "u7_D/a_n288_n1000#" "u7_D/a_n200_n1092#"
+merge "u7_D/a_n200_n1092#" "u6_GEN/w_n450_n1210#"
+merge "u6_GEN/w_n450_n1210#" "u6_GEN/a_200_n1000#"
+merge "u6_GEN/a_200_n1000#" "u5_TOP/w_n450_n1210#"
+merge "u5_TOP/w_n450_n1210#" "u5_TOP/a_200_n1000#"
+merge "u5_TOP/a_200_n1000#" "u4_REF/w_n450_n1210#"
+merge "u4_REF/w_n450_n1210#" "u4_REF/a_200_n1000#"
+merge "u4_REF/a_200_n1000#" "u3_REF/w_n450_n1210#"
+merge "u3_REF/w_n450_n1210#" "u3_REF/a_200_n1000#"
+merge "u3_REF/a_200_n1000#" "u2_TOP/w_n450_n1210#"
+merge "u2_TOP/w_n450_n1210#" "u2_TOP/a_200_n1000#"
+merge "u2_TOP/a_200_n1000#" "u1_GEN/w_n450_n1210#"
+merge "u1_GEN/w_n450_n1210#" "u1_GEN/a_200_n1000#"
+merge "u1_GEN/a_200_n1000#" "u0_D/w_n450_n1210#"
+merge "u0_D/w_n450_n1210#" "u0_D/a_200_n1000#"
+merge "u0_D/a_200_n1000#" "u0_D/a_n288_n1000#"
+merge "u0_D/a_n288_n1000#" "u0_D/a_n200_n1092#"
+merge "u0_D/a_n200_n1092#" "VDD"
+merge "u16_D/VSUBS" "u14_TOP/VSUBS" 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+merge "u14_TOP/VSUBS" "u15_GEN/VSUBS"
+merge "u15_GEN/VSUBS" "u13_REF/VSUBS"
+merge "u13_REF/VSUBS" "u12_REF/VSUBS"
+merge "u12_REF/VSUBS" "u10_GEN/VSUBS"
+merge "u10_GEN/VSUBS" "u11_TOP/VSUBS"
+merge "u11_TOP/VSUBS" "u9_D/VSUBS"
+merge "u9_D/VSUBS" "u8_GEN/VSUBS"
+merge "u8_GEN/VSUBS" "u7_D/VSUBS"
+merge "u7_D/VSUBS" "u6_GEN/VSUBS"
+merge "u6_GEN/VSUBS" "u5_TOP/VSUBS"
+merge "u5_TOP/VSUBS" "u4_REF/VSUBS"
+merge "u4_REF/VSUBS" "u3_REF/VSUBS"
+merge "u3_REF/VSUBS" "u2_TOP/VSUBS"
+merge "u2_TOP/VSUBS" "u1_GEN/VSUBS"
+merge "u1_GEN/VSUBS" "u0_D/VSUBS"
+merge "u0_D/VSUBS" "VSUBS"
+merge "u15_GEN/a_n288_n1000#" "u10_GEN/a_n288_n1000#" -8259.21 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -450800 -20060 -352000 -9200 -2088000 -35040 0 0 0 0
+merge "u10_GEN/a_n288_n1000#" "u8_GEN/a_n288_n1000#"
+merge "u8_GEN/a_n288_n1000#" "u6_GEN/a_n288_n1000#"
+merge "u6_GEN/a_n288_n1000#" "u1_GEN/a_n288_n1000#"
+merge "u1_GEN/a_n288_n1000#" "VB"
+merge "u13_REF/a_n288_n1000#" "u12_REF/a_n288_n1000#" -3809.81 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -360640 -16048 -128000 -3520 -2088000 -35040 0 0 0 0
+merge "u12_REF/a_n288_n1000#" "u4_REF/a_n288_n1000#"
+merge "u4_REF/a_n288_n1000#" "u3_REF/a_n288_n1000#"
+merge "u3_REF/a_n288_n1000#" "X"
+merge "u14_TOP/a_n288_n1000#" "u11_TOP/a_n288_n1000#" -4116.69 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -360640 -16048 -204800 -5440 -2088000 -35040 0 0 0 0
+merge "u11_TOP/a_n288_n1000#" "u5_TOP/a_n288_n1000#"
+merge "u5_TOP/a_n288_n1000#" "u2_TOP/a_n288_n1000#"
+merge "u2_TOP/a_n288_n1000#" "TOP"

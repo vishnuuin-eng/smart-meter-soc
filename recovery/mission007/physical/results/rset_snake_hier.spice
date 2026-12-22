@@ -1,0 +1,10 @@
+* NGSPICE file created from rset_snake.ext - technology: gf180mcuD
+
+.subckt ppolyf_u_ZHV9SF a_n1912_n3965# a_n1720_n3773# a_920_n3773#
+X0 a_920_n3773# a_n1720_n3773# a_n1912_n3965# ppolyf_u r_width=4u r_length=0.13704m
+.ends
+
+.subckt rset_snake X VSS
+Xdev VSS X VSS ppolyf_u_ZHV9SF
+.ends
+

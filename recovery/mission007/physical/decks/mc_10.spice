@@ -1,0 +1,98 @@
+* mc_10
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-12 gmin=1e-11 itl1=500
+.nodeset v(PG)=1.93 v(XR)=1.2162 v(TOPC)=0.89 v(VBC)=1.21
+.param sw_stat_mismatch=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27
+Vdd vdd 0 3.3
+Vss VSS 0 0
+Vout OUT 0 1.65
+VsenseTOP TOPP TOPC 0
+VsenseVB VBP VBC 0
+VsenseX XP XR 0
+Bpg PG 0 V={1.93+0.6*tanh(50*(v(XR)-1.2162)/0.6)}
+Cpg PG 0 1p
+XwsBR1 ws_MIDR TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBR2 ws_MIDR TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBR3 ws_MIDR TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBR4 ws_MIDR TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO1 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO2 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO3 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO4 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO5 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO6 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO7 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO8 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO9 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO10 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO11 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO12 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO13 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO14 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO15 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsBO16 ws_MIDO TOPC VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCR1 TOPC VBC ws_MIDR VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCR2 TOPC VBC ws_MIDR VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCR3 TOPC VBC ws_MIDR VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCR4 TOPC VBC ws_MIDR VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO1 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO2 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO3 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO4 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO5 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO6 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO7 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO8 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO9 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO10 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO11 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO12 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO13 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO14 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO15 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsCO16 OUT VBC ws_MIDO VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsGEN1 VBC VBC VSS VSS nfet_03v3 w=2.5u l=1.5u m=1 par=1
+XwsGEN2 VBC VBC VSS VSS nfet_03v3 w=2.5u l=1.5u m=1 par=1
+XwsGEN3 VBC VBC VSS VSS nfet_03v3 w=2.5u l=1.5u m=1 par=1
+XwsGEN4 VBC VBC VSS VSS nfet_03v3 w=2.5u l=1.5u m=1 par=1
+XwsD1 VSS VSS VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XwsD2 VSS VSS VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XpmPREF1 XP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPREF2 XP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPREF3 XP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPREF4 XP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPTOP1 TOPP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPTOP2 TOPP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPTOP3 TOPP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPTOP4 TOPP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPGEN1 VBP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPGEN2 VBP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPGEN3 VBP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPGEN4 VBP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPGEN5 VBP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPD1 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPD2 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPD3 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XpmPD4 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XrsRSET XR VSS VSS ppolyf_u r_length=137u r_width=4u
+.control
+op
+echo OP_X $&v(XR)
+echo OP_PG $&v(PG)
+echo OP_TOP $&v(TOPC)
+echo OP_VB $&v(VBC)
+echo OP_MIDR $&v(ws_MIDR)
+echo OP_IOUT $&i(Vout)
+echo OP_ITOP $&i(VsenseTOP)
+echo OP_IVB $&i(VsenseVB)
+echo OP_IX $&i(VsenseX)
+echo OP_IDD $&i(Vdd)
+echo OP_VTH_BR $&@m.xwsbr1.m0[vth]
+echo OP_VTH_CR $&@m.xwscr1.m0[vth]
+echo OP_VTH_GEN $&@m.xwsgen1.m0[vth]
+echo OP_VTH_REF $&@m.xpmpref1.m0[vth]
+.endc
+.end

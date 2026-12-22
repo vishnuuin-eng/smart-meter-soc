@@ -1,3 +1,7 @@
+# MISSION005 PROMOTED: legacy execution path retired here; typed
+# boundary is sibling execution_control.py (ExecutionControl.dispatch,
+# durable replay/budget). Source: mission004/auth guarded copy.
+# Repo copies elsewhere not synced by this slice (PROVENANCE.md).
 """Typed, deny-default authorization for the AEIC-GF180 mission (MISSION002-A).
 
 Replaces the keyword checker in continuous-autonomous-agents/agents.py, whose
@@ -299,6 +303,10 @@ def decide(req, *, mission_id, mission_scope, now, authorizations=()):
                         req.action_id.value, False, req.digest(), req.expires_at)
 
     # --- execution checks ---
+    # MISSION004: legacy execution path retired (forged Decision / callable
+    # substitution / restart replay, B3). Proposal above still allowed.
+    return _deny("legacy_execution_retired_use_mission004_execution_control",
+                 req, verdict="OWNER_APPROVAL_REQUIRED" if req.action_id in RESERVED else "DENY")
     if req.expires_at <= now:
         return _deny("stale_request_expired", req)
     if req.budget_requested <= 0:
@@ -358,23 +366,8 @@ class Executor:
         self.log = []          # tamper-evident: each entry hash-chains the last
 
     def execute(self, decision, req, fn, *, now):
-        if not isinstance(decision, Decision) or decision.verdict != "ALLOW_EXECUTION" \
-                or not decision.execution_ready:
-            raise ExecutionDenied(f"decision_not_executable:{getattr(decision, 'verdict', None)}")
-        if decision.request_digest != req.digest():
-            raise ExecutionDenied("request_substituted_after_decision")
-        if not _aware(now) or decision.expires_at is None or now >= decision.expires_at:
-            raise ExecutionDenied("decision_expired_at_execution_boundary")
-        if decision.request_digest in self._used_digests:
-            raise ExecutionDenied("decision_replay_single_use_only")
-        self._used_digests.add(decision.request_digest)
-        result = fn()
-        prev = self.log[-1]["entry_hash"] if self.log else "GENESIS"
-        entry = {"action_id": decision.action_id, "request_digest": decision.request_digest,
-                 "executed_at": now.isoformat(), "prev_hash": prev}
-        entry["entry_hash"] = _sha(_canonical(entry))
-        self.log.append(entry)
-        return result
+        # MISSION004: retired; any callable/decision is denied here.
+        raise ExecutionDenied("legacy_executor_retired_use_mission004_execution_control")
 
 
 # --- scheduler: proposal-only ----------------------------------------------

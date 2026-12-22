@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "strong_baseline": {
+      "runs": 60,
+      "acceptance_passed": 32,
+      "pass_rate": 0.5333333333333333,
+      "queries_total": 1881,
+      "sim_evals_total": 1840,
+      "mean_censored_cost": 31.35,
+      "median_censored_cost": 40.0,
+      "evals_to_first_feasible_mean_uncensored": 23.78125,
+      "censored_never_feasible": 28,
+      "first_query_feasible": 0,
+      "abstentions": 0,
+      "extrapolation_predictions": 0,
+      "mean_final_area_um2_feasible": 99.20596075421263
+    },
+    "learned": {
+      "runs": 60,
+      "acceptance_passed": 49,
+      "pass_rate": 0.8166666666666667,
+      "queries_total": 772,
+      "sim_evals_total": 757,
+      "mean_censored_cost": 12.866666666666667,
+      "median_censored_cost": 1.0,
+      "evals_to_first_feasible_mean_uncensored": 6.775510204081633,
+      "censored_never_feasible": 11,
+      "first_query_feasible": 36,
+      "abstentions": 18,
+      "extrapolation_predictions": 22,
+      "mean_final_area_um2_feasible": 65.68782866057322
+    },
+    "shuffled": {
+      "runs": 60,
+      "acceptance_passed": 29,
+      "pass_rate": 0.48333333333333334,
+      "queries_total": 1865,
+      "sim_evals_total": 1824,
+      "mean_censored_cost": 31.083333333333332,
+      "median_censored_cost": 40.0,
+      "evals_to_first_feasible_mean_uncensored": 21.551724137931036,
+      "censored_never_feasible": 31,
+      "first_query_feasible": 0,
+      "abstentions": 18,
+      "extrapolation_predictions": 22,
+      "mean_final_area_um2_feasible": 104.41498310759724
+    }
+  },
+  "paired": {
+    "learned": {
+      "n_pairs": 60,
+      "n_tasks": 30,
+      "mean_saving_evals_censored": 18.483333333333334,
+      "median_saving_evals_censored": 17.0,
+      "cluster_bootstrap_95ci_mean_saving": [
+        13.066666666666666,
+        24
+      ],
+      "wilcoxon_signed_rank_p": 5.214925741637618e-08,
+      "pass_discordant_win_vs_baseline": 17,
+      "pass_discordant_lose_vs_baseline": 0,
+      "mcnemar_exact_two_sided_p": 1.52587890625e-05,
+      "pairs_saving_positive": 38,
+      "pairs_saving_zero": 22,
+      "pairs_saving_negative": 0
+    },
+    "shuffled": {
+      "n_pairs": 60,
+      "n_tasks": 30,
+      "mean_saving_evals_censored": 0.26666666666666666,
+      "median_saving_evals_censored": 0.0,
+      "cluster_bootstrap_95ci_mean_saving": [
+        -1.3833333333333333,
+        1.8666666666666667
+      ],
+      "wilcoxon_signed_rank_p": 0.5332898951121643,
+      "pass_discordant_win_vs_baseline": 2,
+      "pass_discordant_lose_vs_baseline": 5,
+      "mcnemar_exact_two_sided_p": 0.453125,
+      "pairs_saving_positive": 5,
+      "pairs_saving_zero": 49,
+      "pairs_saving_negative": 6
+    }
+  },
+  "amortisation": {
+    "training_cost_sim_evals_incl_task_generation": 2145,
+    "training_cost_queries": 2196,
+    "mean_saving_per_task_evals_censored": 18.483333333333334,
+    "saving_95ci": [
+      13.066666666666666,
+      24
+    ],
+    "break_even_tasks_at_point_estimate": 116.05049594229034,
+    "break_even_tasks_at_ci_low": 164.15816326530611,
+    "note": "simulator evals only; human/failure/integration cost excluded, full cost per valid design UNKNOWN. Mission 006 break-even was ~89.6 tasks vs a weak baseline; this is vs the strong baseline."
+  },
+  "promotion_criterion_met": true,
+  "eval_counts": {
+    "seen_task_generation_sim_evals": 36,
+    "training_solve_sim_evals": 2109,
+    "training_solve_queries": 2160,
+    "holdout_task_generation_sim_evals": 30,
+    "holdout_solve_plus_acceptance_sim_evals": 4601,
+    "total_single_device_sim_evals": 6777,
+    "cross_family_sim_evals": 492,
+    "grand_total_sim_evals": 7269
+  },
+  "controls": {
+    "shrunk_w_control_rejected": true,
+    "shrunk_w_control_checks": {
+      "id_within_tol": false,
+      "gm_id_ok": true,
+      "rout_ok": true,
+      "saturation_ok": true,
+      "bounds_ok": true
+    },
+    "nan_sizing_rejected_at_boundary": true,
+    "out_of_bounds_sizing_rejected_at_boundary": true
+  },
+  "cross_family_passed": "6/6",
+  "cross_family_etf": [
+    71,
+    68,
+    91,
+    116,
+    51,
+    83
+  ],
+  "wall_time_s": 1126.0
+}

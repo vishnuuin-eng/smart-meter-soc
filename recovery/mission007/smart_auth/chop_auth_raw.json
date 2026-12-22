@@ -1,0 +1,207 @@
+{
+ "schema": "mission007/smart_auth/1.0",
+ "ngspice_cap": 5,
+ "ngspice_invocations": 5,
+ "chop_new": {
+  "chop_cold_bbm20_idealnb1450": {
+   "pair_avg_uv": [
+    489.6700365267792,
+    489.561722676779,
+    489.4595911060229,
+    489.35606635924773
+   ],
+   "pair_avg_signed_mean_uv": 489.5118541672072,
+   "pair_avg_absmax_uv": 489.6700365267792,
+   "ripple_pk_mv": 0.009063661195851693,
+   "preswap_nd_c_diff_mV": [
+    -2.0236109156619997,
+    -1.7582180871646425,
+    -2.0250669436844837,
+    -1.7595029392428185
+   ],
+   "asym_mean_mV": -1.891599721438486,
+   "gate_500uv_pass": true,
+   "nb_V": 1.45,
+   "wall_s": 239.31,
+   "rc": 0
+  },
+  "chop_cold_bbm20_idealnb1580": {
+   "pair_avg_uv": [
+    35.93960264447471,
+    35.905001159908245,
+    35.87009379890649,
+    35.834850902305426
+   ],
+   "pair_avg_signed_mean_uv": 35.887387126398714,
+   "pair_avg_absmax_uv": 35.93960264447471,
+   "ripple_pk_mv": 0.0119787318699216,
+   "preswap_nd_c_diff_mV": [
+    -35.90937927868276,
+    -35.63192832198059,
+    -35.909496252426784,
+    -35.63202595112047
+   ],
+   "asym_mean_mV": -35.77070745105265,
+   "gate_500uv_pass": true,
+   "nb_V": 1.58,
+   "wall_s": 120.68,
+   "rc": 0
+  },
+  "chop_cold_bbm20_idealnb1610": {
+   "pair_avg_uv": [
+    -125.88585253769935,
+    -125.86003822978587,
+    -125.83433337876039,
+    -124.55454733240057
+   ],
+   "pair_avg_signed_mean_uv": -125.53369286966154,
+   "pair_avg_absmax_uv": 125.88585253769935,
+   "ripple_pk_mv": 0.008954178975562058,
+   "preswap_nd_c_diff_mV": [
+    -55.698723003511866,
+    -55.41854777726773,
+    -55.69830894031214,
+    -55.41820260511954
+   ],
+   "asym_mean_mV": -55.55844558155282,
+   "gate_500uv_pass": true,
+   "nb_V": 1.61,
+   "wall_s": 232.4,
+   "rc": 0
+  },
+  "chop_cold_bbm20_idealnb1650": {
+   "pair_avg_uv": [
+    141.0993567998453,
+    143.84475460516023,
+    143.78147522531305,
+    143.7051804377143
+   ],
+   "pair_avg_signed_mean_uv": 143.10769176700822,
+   "pair_avg_absmax_uv": 143.84475460516023,
+   "ripple_pk_mv": 0.03286781535111195,
+   "preswap_nd_c_diff_mV": [
+    -85.91070604340689,
+    -85.62746890217332,
+    -85.91117968560435,
+    -85.62786078900287
+   ],
+   "asym_mean_mV": -85.76930385504686,
+   "gate_500uv_pass": true,
+   "nb_V": 1.65,
+   "wall_s": 245.0,
+   "rc": 0
+  },
+  "chop_cold_bbm20_idealnb1700": {
+   "pair_avg_uv": [
+    -223.23860368356208,
+    -223.18986367908522,
+    -223.14157890734876,
+    -223.0932265007146
+   ],
+   "pair_avg_signed_mean_uv": -223.16581819267765,
+   "pair_avg_absmax_uv": 223.23860368356208,
+   "ripple_pk_mv": 0.028665638701463877,
+   "preswap_nd_c_diff_mV": [
+    -127.61198967332055,
+    -127.32422666960407,
+    -127.61123309417688,
+    -127.32359484811084
+   ],
+   "asym_mean_mV": -127.46776107130309,
+   "gate_500uv_pass": true,
+   "nb_V": 1.7,
+   "wall_s": 243.94,
+   "rc": 0
+  }
+ },
+ "stage_auth": {
+  "continuous-autonomous-agents/agents.py": {
+   "sha256": "3fb4aa24c963e04ec84a9e742d972911ac6a9c8daedbba463ab5a9d7f084ef09",
+   "git_blob": "0d21c97c4ba031152c3d27a2107f37d84a9e0ee8",
+   "size": 13372,
+   "live_match": true,
+   "mission005_record_match": true
+  },
+  "continuous-autonomous-agents/execution_control.py": {
+   "sha256": "df937161ca63c818496305361c400a9a08ad944a8a1723f9ccc93fe6110ee0e1",
+   "git_blob": "820dea41605a7fe6942fb5736f2a7093745e0d24",
+   "size": 32602,
+   "live_match": true,
+   "mission005_record_match": true
+  },
+  "continuous-autonomous-agents/kpi.py": {
+   "sha256": "1e1afadc0adf3cb0a53948d2a93349588d678849d90bb7d41eed23245fa9338d",
+   "git_blob": "90fbfe279c7b78919f0849d52b43a7ef78d590f3",
+   "size": 6230,
+   "live_match": true,
+   "mission005_record_match": true
+  },
+  "continuous-autonomous002-aeic-loop/aeic_loop/agents.py": {
+   "sha256": "529c291c3592afb87c8b3ab723b76cda28cc8726980d51bc07620d798ea0ef03",
+   "git_blob": "88635096580075c7e19039a0f4970c9f16b5ad8e",
+   "size": 18758,
+   "live_match": true,
+   "mission005_record_match": true
+  },
+  "continuous-autonomous002-aeic-loop/aeic_loop/execution_control.py": {
+   "sha256": "df937161ca63c818496305361c400a9a08ad944a8a1723f9ccc93fe6110ee0e1",
+   "git_blob": "820dea41605a7fe6942fb5736f2a7093745e0d24",
+   "size": 32602,
+   "live_match": true,
+   "mission005_record_match": true
+  },
+  "continuous-autonomous002-aeic-loop/aeic_loop/loop.py": {
+   "sha256": "d13683aafe9893b71c24994a64a087b1936aa2ab76341f9a49be52b1789a4402",
+   "git_blob": "6f8bea8fc5426bb6e8c4d45a0f0bc0a697cb99ee",
+   "size": 13877,
+   "live_match": true,
+   "mission005_record_match": true
+  },
+  "continuous-autonomous002-auth/authorization.py": {
+   "sha256": "ac33b097ba46d511dbe3ba97663f7dc529dca65f8277e93941a773a68792232a",
+   "git_blob": "0f60e989afc35317f5284b2598d413a87f4f3420",
+   "size": 19009,
+   "live_match": true,
+   "mission005_record_match": true
+  },
+  "continuous-autonomous002-auth/execution_control.py": {
+   "sha256": "df937161ca63c818496305361c400a9a08ad944a8a1723f9ccc93fe6110ee0e1",
+   "git_blob": "820dea41605a7fe6942fb5736f2a7093745e0d24",
+   "size": 32602,
+   "live_match": true,
+   "mission005_record_match": true
+  }
+ },
+ "live_auth_absent_from_stage": [
+  {
+   "path": "continuous-autonomous-agents/authorization.py",
+   "sha256": "ac33b097ba46d511dbe3ba97663f7dc529dca65f8277e93941a773a68792232a",
+   "size": 19009
+  },
+  {
+   "path": "continuous-autonomous002-auth/aeic_portable/authorization.py",
+   "sha256": "ac33b097ba46d511dbe3ba97663f7dc529dca65f8277e93941a773a68792232a",
+   "size": 19009
+  },
+  {
+   "path": "continuous-autonomous002-aeic-loop/aeic_portable/aeic_loop/execution_control.py",
+   "sha256": "df937161ca63c818496305361c400a9a08ad944a8a1723f9ccc93fe6110ee0e1",
+   "size": 32602
+  },
+  {
+   "path": "continuous-autonomous002-auth/aeic_portable/execution_control.py",
+   "sha256": "df937161ca63c818496305361c400a9a08ad944a8a1723f9ccc93fe6110ee0e1",
+   "size": 32602
+  },
+  {
+   "path": "continuous-autonomous002-aeic-loop/aeic_portable/aeic_loop/agents.py",
+   "sha256": "529c291c3592afb87c8b3ab723b76cda28cc8726980d51bc07620d798ea0ef03",
+   "size": 18758
+  },
+  {
+   "path": "continuous-autonomous002-aeic-loop/aeic_portable/aeic_loop/loop.py",
+   "sha256": "d13683aafe9893b71c24994a64a087b1936aa2ab76341f9a49be52b1789a4402",
+   "size": 13877
+  }
+ ]
+}

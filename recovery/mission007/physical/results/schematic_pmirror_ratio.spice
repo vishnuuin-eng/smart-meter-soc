@@ -1,0 +1,20 @@
+* MISSION007 ratio-track PMOS mirror REF4 TOP4 GEN5 D4 W10/L2
+.subckt pmirror_ratio VDD PG X TOP VB
+XPREF1 X PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPREF2 X PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPREF3 X PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPREF4 X PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPTOP1 TOP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPTOP2 TOP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPTOP3 TOP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPTOP4 TOP PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPGEN1 VB PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPGEN2 VB PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPGEN3 VB PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPGEN4 VB PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPGEN5 VB PG VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPD1 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPD2 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPD3 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+XPD4 VDD VDD VDD VDD pfet_03v3 w=10u l=2u m=1 par=1
+.ends
