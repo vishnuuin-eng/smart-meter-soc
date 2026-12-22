@@ -1,0 +1,23 @@
+mirror_m005
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vdd vdd 0 3.3
+Iref ref 0 100.0e-6
+Xref ref ref vdd vdd pfet_03v3 w=9.363636363636363u l=1.0u m=11 par=11
+Xout out ref vdd vdd pfet_03v3 w=9.80952380952381u l=1.0u m=21 par=21
+Vout out 0 1.6
+.control
+alter Vout = 1.6
+op
+echo PT 1.6
+print v(ref) i(vout) @m.xref.m0[vth] @m.xout.m0[gds] @m.xout.m0[gm]
+alter Vout = 1.65
+op
+echo PT 1.65
+print v(ref) i(vout) @m.xref.m0[vth] @m.xout.m0[gds] @m.xout.m0[gm]
+alter Vout = 1.7
+op
+echo PT 1.7
+print v(ref) i(vout) @m.xref.m0[vth] @m.xout.m0[gds] @m.xout.m0[gm]
+.endc
+.end

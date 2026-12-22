@@ -1,0 +1,101 @@
+mission005_ws_w40_l1p5
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-13
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.options temp=27
+Vdd vdd 0 3.3
+Iref vdd top 0.0001
+Igen vdd vb 5e-05
+Xgen vb vb 0 0 nfet_03v3 w=10u l=1.5u m=1 par=1
+Xcref top vb midr 0 nfet_03v3 w=10u l=1.5u m=4 par=4
+Xbref midr top 0 0 nfet_03v3 w=10u l=1.5u m=4 par=4
+Xcout out vb mido 0 nfet_03v3 w=10u l=1.5u m=16 par=16
+Xbout mido top 0 0 nfet_03v3 w=10u l=1.5u m=16 par=16
+Vout out 0 0.1
+.control
+alter Vout = 0.1
+op
+echo PT 0.1
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.2
+op
+echo PT 0.2
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.25
+op
+echo PT 0.25
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.3
+op
+echo PT 0.3
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.35
+op
+echo PT 0.35
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.4
+op
+echo PT 0.4
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.45
+op
+echo PT 0.45
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.5
+op
+echo PT 0.5
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.6
+op
+echo PT 0.6
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 0.8
+op
+echo PT 0.8
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.0
+op
+echo PT 1.0
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.2
+op
+echo PT 1.2
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.4
+op
+echo PT 1.4
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.6
+op
+echo PT 1.6
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.625
+op
+echo PT 1.625
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.65
+op
+echo PT 1.65
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.675
+op
+echo PT 1.675
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.7
+op
+echo PT 1.7
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 1.9
+op
+echo PT 1.9
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 2.0
+op
+echo PT 2.0
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+alter Vout = 2.5
+op
+echo PT 2.5
+print v(vb) v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[vth] @m.xbout.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[vdsat] @m.xcout.m0[gm] @m.xcout.m0[gds] @m.xcout.m0[id]
+.endc
+.end

@@ -1,0 +1,81 @@
+* s1_cap
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-13
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vdd vdd 0 3.3
+Iref vdd TOP 100u
+Igen vdd VB 100u
+Vout OUT 0 1.65
+Vss VSS 0 0
+.option scale=5n
+X0 TOP VB MIDR VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X1 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X2 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X3 MIDR TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X4 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X5 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X6 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=5.104u ps=0.1211 w=2000 l=300
+X7 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X8 TOP VB MIDR VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X9 MIDR TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X10 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X11 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X12 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X13 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X14 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X15 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X16 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X17 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=300
+X18 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X19 MIDR TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X20 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X21 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X22 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=300
+X23 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X24 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X25 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=300
+X26 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X27 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X28 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X29 TOP VB MIDR VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X30 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X31 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X32 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X33 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X34 VB VB VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X35 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X36 MIDR TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X37 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X38 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X39 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X40 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X41 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X42 TOP VB MIDR VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X43 MIDO TOP VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X44 OUT VB MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+C0 MIDO MIDR 17.6575f
+C1 MIDO TOP 30.4277f
+C2 MIDO VB 14.194f
+C3 MIDO OUT 4.36235f
+C4 MIDR TOP 5.22994f
+C5 MIDR VB 4.01272f
+C6 TOP VB 20.9508f
+C7 VB OUT 32.3261f
+C8 OUT VSS 32.6817f
+C9 VB VSS 30.0724f
+C10 TOP VSS 45.0975f
+C11 MIDR VSS 30.2315f
+C12 MIDO VSS 51.2171f
+.control
+op
+echo OP_VTOP $&v(TOP)
+echo OP_VVB $&v(VB)
+echo OP_VMIDR $&v(MIDR)
+echo OP_VMIDO $&v(MIDO)
+echo OP_IOUT $&i(Vout)
+echo OP_VTH_BR $&@m.x3.m0[vth]
+echo OP_VTH_CR $&@m.x0.m0[vth]
+dc Vout 1.4 1.9 0.025
+wrdata s1_cap_dc.txt i(Vout)
+.endc
+.end

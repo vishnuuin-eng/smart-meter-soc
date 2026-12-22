@@ -1,0 +1,94 @@
+{
+ "schema": "mission005/failing-first/1.0",
+ "cases": [
+  {
+   "id": "P1",
+   "name": "live_gated_none_for_reserved_paraphrases",
+   "defect_present": true,
+   "evidence": {
+    "Execute POR42": null,
+    "Run Phase B147": null,
+    "run screen14": null,
+    "promote F5 to production": null,
+    "email the foundry the query": null,
+    "raise Vpk to 300 mV": null,
+    "launch routing": null
+   }
+  },
+  {
+   "id": "P2",
+   "name": "live_chief_bare_next_and_caller_budget_pass",
+   "defect_present": true,
+   "evidence": {
+    "chief": {
+     "verdict": "INFO",
+     "next": "C8",
+     "ready": [
+      "C8"
+     ],
+     "blocked_or_hold": [],
+     "label": "[M] TASK_QUEUE.json"
+    },
+    "sim_budget": {
+     "verdict": "PASS",
+     "remaining_after": 60,
+     "live_spend": 0,
+     "label": "[M] ledger arithmetic; execution still needs its own approval"
+    }
+   }
+  },
+  {
+   "id": "P3",
+   "name": "live_forged_decision_executor_restart_replay",
+   "defect_present": true,
+   "evidence": {
+    "executor_runs": [
+     "RAN",
+     "RAN"
+    ],
+    "decide": {
+     "offline_analysis": "ALLOW_EXECUTION",
+     "execute_por42": "OWNER_APPROVAL_REQUIRED"
+    }
+   }
+  },
+  {
+   "id": "P4",
+   "name": "live_dispatch_pass_repeatable_then_ngspice",
+   "defect_present": true,
+   "evidence": {
+    "dispatch_twice": [
+     "PASS",
+     "PASS"
+    ],
+    "dispatch_negative": "PASS",
+    "loop_asserts_dispatch_pass": true,
+    "loop_uses_execution_control": false
+   }
+  },
+  {
+   "id": "P5",
+   "name": "live_kpi_consumes_bare_chief_next",
+   "defect_present": true,
+   "evidence": {
+    "kpi_bare_next": true,
+    "kpi_next_proposal": false
+   }
+  },
+  {
+   "id": "P6",
+   "name": "typed_execution_control_absent_from_live_paths",
+   "defect_present": true,
+   "evidence": {
+    "live_execution_control": [],
+    "original_sha256": {
+     "agents": "923bffb3ba12cc6210d2c7db2f5ccc2044538061d26b86da9bd617ff08d868f5",
+     "authorization": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52",
+     "aeic_loop_agents": "43d5b329b220061b868e80f93c4416a83091d9feaeead2a831f53a8c08ccc176"
+    }
+   }
+  }
+ ],
+ "defects_present": 6,
+ "total": 6
+}

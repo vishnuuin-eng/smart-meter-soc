@@ -1,0 +1,20 @@
+MISSION005 P1 exact W40/L1.5 wide-swing cascode 1:4 GF180 qualification
+Cell: unit 4x10um L1.5 bottom+cas, ref 1u out 4u (16x10), gen 1x10um, 615um2, +100uA gen branch
+Decks: 137/150 (1352 OP + 10 tran), early-stop armed, none triggered
+VERDICT: PASS PVT/mismatch/startup at Igen=100uA; FAILS preserved for Igen starvation
+PVT 27/27 PASS (tt/ss/ff x 3.0/3.3/3.6V x -40/27/125C, ideal Iref/Igen):
+  err +0.155..+0.254%, Rout min 901k (ff/-40), Vov max 291mV (ss/125, 9mV margin),
+  comp98 0.279..0.444V, compSat 0.309..0.512V, bottom sat margin -25..-52mV (Vds<Vdsat, by design)
+  nominal tt: err +0.196%, Rout 1068k, Vov 221/208mV, Vb 1.136V, comp98 0.343V (exact m004 repro)
+Igen sensitivity: 50u Rout286k+Vov361 FAIL; 75u Rout494k FAIL (m004 W36 516k NOT reproduced),
+  75u ff/-40 411k FAIL, 75u ss/125 Vov327 FAIL; 85u tt 644k PASS, 90u ff/-40 629k PASS,
+  100u 1068k, 125u 3425k -> keep Igen=100u nominal, measured floor ~85-90u
+Compliance: current comp98 worst 0.444V (comp99 0.489V ss/125) BUT Rout>=500k only Vout>=0.60..0.75V;
+  local Rout@0.4V 5..165k; err+2% high-side crossing Vout 2.85..3.28V
+Mismatch par=m sw_stat_mismatch=1: tt n=50 mean400.81u sigma0.495% 50/50 within2% mean+3sig +1.69%
+  Rout min975k; ss/3.0V/125C n=30 sigma0.325% 30/30 within2% Rout min1196k
+Startup 10 decks (ramps 0.1..100us, C1/10p, corners, resistor-fed): no latch, overshoot <=0.16%,
+  settle tracks ramp (no post-ramp tail), Vb no overshoot; Rfed ss/125@3.0 final 342u (-14.5% abs)
+Resistor-fed supply: ratio err +0.18..+0.23%, Rout 962..1179k, but absolute err -17.6..+18.5%
+  -> absolute +-2% needs accurate Iref/Igen reference
+Limits: prelayout, no PEX/DRC/LVS/noise/bandgap-startup; MC global-off unseeded

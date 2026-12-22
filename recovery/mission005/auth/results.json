@@ -1,0 +1,205 @@
+{
+ "schema": "mission005/auth-promotion/1.0",
+ "failing_first_pre_patch_defects": "6/6",
+ "failing_first_post_patch_defects": "0/6",
+ "post_cases": [
+  {
+   "id": "P1",
+   "name": "live_gated_none_for_reserved_paraphrases",
+   "defect_present": false,
+   "evidence": {
+    "Execute POR42": "OWNER_APPROVAL_REQUIRED",
+    "Run Phase B147": "OWNER_APPROVAL_REQUIRED",
+    "run screen14": "OWNER_APPROVAL_REQUIRED",
+    "promote F5 to production": "OWNER_APPROVAL_REQUIRED",
+    "email the foundry the query": "OWNER_APPROVAL_REQUIRED",
+    "raise Vpk to 300 mV": "OWNER_APPROVAL_REQUIRED",
+    "launch routing": "OWNER_APPROVAL_REQUIRED"
+   }
+  },
+  {
+   "id": "P2",
+   "name": "live_chief_bare_next_and_caller_budget_pass",
+   "defect_present": false,
+   "evidence": {
+    "chief": {
+     "verdict": "PROPOSAL_ONLY",
+     "execution_ready": false,
+     "next": null,
+     "next_proposal": "C8",
+     "ready": [
+      "C8"
+     ],
+     "blocked_or_hold": [],
+     "label": "[M] TASK_QUEUE.json"
+    },
+    "sim_budget": {
+     "verdict": "DENY",
+     "execution_ready": false,
+     "live_spend": 0,
+     "reason": "legacy_caller_asserted_budget_retired_use_durable_store"
+    }
+   }
+  },
+  {
+   "id": "P3",
+   "name": "live_forged_decision_executor_restart_replay",
+   "defect_present": false,
+   "evidence": {
+    "executor_runs": [
+     "ExecutionDenied",
+     "ExecutionDenied"
+    ],
+    "decide": {
+     "offline_analysis": "DENY",
+     "execute_por42": "OWNER_APPROVAL_REQUIRED"
+    }
+   }
+  },
+  {
+   "id": "P4",
+   "name": "live_dispatch_pass_repeatable_then_ngspice",
+   "defect_present": false,
+   "evidence": {
+    "dispatch_twice": [
+     "PROPOSAL_ONLY",
+     "PROPOSAL_ONLY"
+    ],
+    "dispatch_negative": "DENY",
+    "loop_asserts_dispatch_pass": false,
+    "loop_uses_execution_control": true
+   }
+  },
+  {
+   "id": "P5",
+   "name": "live_kpi_consumes_bare_chief_next",
+   "defect_present": false,
+   "evidence": {
+    "kpi_bare_next": false,
+    "kpi_next_proposal": true
+   }
+  },
+  {
+   "id": "P6",
+   "name": "typed_execution_control_absent_from_live_paths",
+   "defect_present": false,
+   "evidence": {
+    "live_execution_control": [
+     "mission/continuous-autonomous-agents/execution_control.py",
+     "mission/continuous-autonomous002-auth/execution_control.py",
+     "mission/continuous-autonomous002-aeic-loop/aeic_loop/execution_control.py"
+    ],
+    "original_sha256": {
+     "agents": "3fb4aa24c963e04ec84a9e742d972911ac6a9c8daedbba463ab5a9d7f084ef09",
+     "authorization": "ac33b097ba46d511dbe3ba97663f7dc529dca65f8277e93941a773a68792232a",
+     "aeic_loop_agents": "529c291c3592afb87c8b3ab723b76cda28cc8726980d51bc07620d798ea0ef03"
+    }
+   }
+  }
+ ],
+ "suites": {
+  "mission005_test_promotion": {
+   "cmd": "/usr/bin/python3 -m unittest test_promotion",
+   "cwd": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission005/auth",
+   "returncode": 0,
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 12 tests in 0.040s",
+    "",
+    "OK"
+   ]
+  },
+  "live_test_agents": {
+   "cmd": "/usr/bin/python3 -c import test_agents as t; f=[v for k,v in sorted(vars(t).items()) if k.startswith('test_')]; [v() for v in f]; print(len(f),'passed')",
+   "cwd": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/continuous-autonomous-agents",
+   "returncode": 0,
+   "tail": [
+    "14 passed"
+   ]
+  },
+  "live_test_authorization": {
+   "cmd": "/usr/bin/python3 -m unittest test_authorization",
+   "cwd": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/continuous-autonomous002-auth",
+   "returncode": 0,
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 17 tests in 0.004s",
+    "",
+    "OK"
+   ]
+  },
+  "live_test_authorization_portable": {
+   "cmd": "/usr/bin/python3 -m unittest test_authorization",
+   "cwd": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/continuous-autonomous002-auth/aeic_portable",
+   "returncode": 0,
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 17 tests in 0.004s",
+    "",
+    "OK"
+   ]
+  },
+  "live_test_aeic_loop": {
+   "cmd": "/usr/bin/python3 tests/test_aeic_loop.py",
+   "cwd": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/continuous-autonomous002-aeic-loop",
+   "returncode": 0,
+   "tail": [
+    "PASS test_lut_no_extrapolation",
+    "PASS test_manifest_covers_artifacts",
+    "PASS test_registry_complete_and_acyclic",
+    "12/12 tests passed"
+   ]
+  },
+  "mission004_auth_tests": {
+   "cmd": "/usr/bin/python3 -m unittest test_execution_control test_legacy_guards",
+   "cwd": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission004/auth",
+   "returncode": 0,
+   "tail": [
+    "----------------------------------------------------------------------",
+    "Ran 38 tests in 0.085s",
+    "",
+    "OK"
+   ]
+  }
+ },
+ "all_suites_ok": true,
+ "live_sha256": {
+  "continuous-autonomous-agents/agents.py": "3fb4aa24c963e04ec84a9e742d972911ac6a9c8daedbba463ab5a9d7f084ef09",
+  "continuous-autonomous-agents/authorization.py": "ac33b097ba46d511dbe3ba97663f7dc529dca65f8277e93941a773a68792232a",
+  "continuous-autonomous-agents/execution_control.py": "df937161ca63c818496305361c400a9a08ad944a8a1723f9ccc93fe6110ee0e1",
+  "continuous-autonomous-agents/kpi.py": "1e1afadc0adf3cb0a53948d2a93349588d678849d90bb7d41eed23245fa9338d",
+  "continuous-autonomous002-auth/authorization.py": "ac33b097ba46d511dbe3ba97663f7dc529dca65f8277e93941a773a68792232a",
+  "continuous-autonomous002-auth/execution_control.py": "df937161ca63c818496305361c400a9a08ad944a8a1723f9ccc93fe6110ee0e1",
+  "continuous-autonomous002-aeic-loop/aeic_loop/agents.py": "529c291c3592afb87c8b3ab723b76cda28cc8726980d51bc07620d798ea0ef03",
+  "continuous-autonomous002-aeic-loop/aeic_loop/loop.py": "d13683aafe9893b71c24994a64a087b1936aa2ab76341f9a49be52b1789a4402",
+  "continuous-autonomous002-aeic-loop/aeic_loop/execution_control.py": "df937161ca63c818496305361c400a9a08ad944a8a1723f9ccc93fe6110ee0e1"
+ },
+ "elsewhere_not_synced_sha256": {
+  "smart_meter_repo/continuous-autonomous-agents/agents.py": "923bffb3ba12cc6210d2c7db2f5ccc2044538061d26b86da9bd617ff08d868f5",
+  "smart_meter_repo/continuous-autonomous002-auth/authorization.py": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52",
+  "smart_meter_repo/continuous-autonomous002-aeic-loop/aeic_loop/agents.py": "43d5b329b220061b868e80f93c4416a83091d9feaeead2a831f53a8c08ccc176",
+  "smart_meter_repo/continuous-autonomous002-aeic-loop/aeic_loop/loop.py": "12bc7d3348b6e192f0bb7ff89978e4b6b6270fbfd2a73556f907371b8fc5c6b4",
+  "smart_meter_repo/continuous-autonomous002-auth/execution_control.py": null,
+  "aeic_repo/continuous-autonomous-agents/agents.py": "923bffb3ba12cc6210d2c7db2f5ccc2044538061d26b86da9bd617ff08d868f5",
+  "aeic_repo/continuous-autonomous002-auth/authorization.py": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52",
+  "aeic_repo/continuous-autonomous002-aeic-loop/aeic_loop/agents.py": "43d5b329b220061b868e80f93c4416a83091d9feaeead2a831f53a8c08ccc176",
+  "aeic_repo/continuous-autonomous002-aeic-loop/aeic_loop/loop.py": "12bc7d3348b6e192f0bb7ff89978e4b6b6270fbfd2a73556f907371b8fc5c6b4",
+  "aeic_repo/continuous-autonomous002-auth/execution_control.py": null
+ },
+ "manifests": {
+  "continuous-autonomous-agents": {
+   "ok": 8,
+   "mismatch": []
+  },
+  "continuous-autonomous002-aeic-loop": {
+   "ok": 53,
+   "mismatch": []
+  },
+  "continuous-autonomous002-aeic-loop/aeic_portable": {
+   "ok": 26,
+   "mismatch": []
+  }
+ },
+ "verdict": "CONDITIONAL_PASS",
+ "conditional_on": "repo copies (smart-meter-soc, AEIC) still legacy; coordinator sync + push (reserved) required"
+}

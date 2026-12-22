@@ -1,0 +1,21 @@
+mission005_startup
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-13
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.options temp=27
+Vdd vdd 0 PWL(0 0 1e-06 3.3 2.1e-05 3.3)
+Iref vdd top PWL(0 0 1e-06 0.0001 2.1e-05 0.0001)
+Igen vdd vb PWL(0 0 1e-06 0.0001 2.1e-05 0.0001)
+Xgen vb vb 0 0 nfet_03v3 w=10u l=1.5u m=1 par=1
+Xcref top vb midr 0 nfet_03v3 w=10u l=1.5u m=4 par=4
+Xbref midr top 0 0 nfet_03v3 w=10u l=1.5u m=4 par=4
+Xcout outd vb mido 0 nfet_03v3 w=10u l=1.5u m=16 par=16
+Xbout mido top 0 0 nfet_03v3 w=10u l=1.5u m=16 par=16
+Vsense out outd 0
+Rload vdd out 4125.0
+Cload out 0 1p
+.control
+tran 1e-08 2.1e-05
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission005/elec/logs/start_ramp1u_tt_C1p.dat time v(vdd) v(vb) v(top) v(midr) v(mido) v(out) i(vsense)
+.endc
+.end

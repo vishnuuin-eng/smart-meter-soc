@@ -1,0 +1,40 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Class ws_cascode_2row_flat (0):  Merged 40 parallel devices.
+Class ws_cascode_2row (1):  Merged 40 parallel devices.
+Subcircuit summary:
+Circuit 1: ws_cascode_2row_flat            |Circuit 2: ws_cascode_2row                 
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (46->6)                          |nfet_03v3 (46->6)                          
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: ws_cascode_2row_flat            |Circuit 2: ws_cascode_2row                 
+-------------------------------------------|-------------------------------------------
+OUT                                        |OUT                                        
+VB                                         |VB                                         
+TOP                                        |TOP                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ws_cascode_2row_flat and ws_cascode_2row are equivalent.
+
+Final result: Circuits match uniquely.
+.

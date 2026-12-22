@@ -1,0 +1,70 @@
+char_m005
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vdd vdd 0 3.3
+Vg vg 0 0
+Vout out 0 1.65
+X1 out vg vdd vdd pfet_03v3 w=60.0u l=3.0u m=1 par=1
+.control
+alter Vg = 2.6
+op
+echo PT 2.6
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.55
+op
+echo PT 2.55
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.5
+op
+echo PT 2.5
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.45
+op
+echo PT 2.45
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.4
+op
+echo PT 2.4
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.35
+op
+echo PT 2.35
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.3
+op
+echo PT 2.3
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.25
+op
+echo PT 2.25
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.2
+op
+echo PT 2.2
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.15
+op
+echo PT 2.15
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.1
+op
+echo PT 2.1
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.05
+op
+echo PT 2.05
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 2.0
+op
+echo PT 2.0
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 1.95
+op
+echo PT 1.95
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+alter Vg = 1.9
+op
+echo PT 1.9
+print @m.x1.m0[id] @m.x1.m0[gds] @m.x1.m0[vth]
+.endc
+.end

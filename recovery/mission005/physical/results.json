@@ -1,0 +1,248 @@
+{
+ "task": "MISSION005 P2/P3 physical: KLayout foundry DRC diagnose/retry, extresist R-PEX, compact two-row layout vs single-row 4449um2",
+ "verdict": "CONDITIONAL_PASS_P2P3__FOUNDRY_SIGNOFF_BLOCKED",
+ "tools": {
+  "klayout": "0.28.16 /usr/bin/klayout",
+  "magic": "8.3.715",
+  "deck_sha256": "a2c8ad1def424dce84acdba01774da047d4faff413260fe0f466836da1caf7c1",
+  "installs": "none"
+ },
+ "klayout": {
+  "classification": "BLOCKED_KLAYOUT_DECK_TOOL_MISMATCH",
+  "minimal_deep": "exit1 Heap lost DeepShapeStore Region::edges at V1.1",
+  "minimal_flat_noant": "exit1 undefined method interacting EdgePairs at cup/CUP.2",
+  "cascode_flat_all_noant": {
+   "decks_completed": 69,
+   "items": 0,
+   "crash": "cup interacting"
+  },
+  "cascode_tiling_noant": {
+   "decks_started": 75,
+   "items": {
+    "M1.4": 1,
+    "M2.4": 1,
+    "M3.4": 1,
+    "M4.4": 1,
+    "M5.4": 1,
+    "MT.3": 1
+   },
+   "crash": "size_inside df_13_lv"
+  },
+  "cascode_flat_via": {
+   "exit": 0,
+   "decks": 45,
+   "items": 0
+  },
+  "cascode_flat_beol_noant_nocup": {
+   "decks_started": 69,
+   "items": {
+    "M1.2a": 765,
+    "M2.2a": 230
+   },
+   "crash": "mslot6 RdbCategory each_sub_category"
+  },
+  "cascode_flat_feol_noant": {
+   "decks_started": 19,
+   "items": 0,
+   "crash": "size_inside df_13_lv"
+  },
+  "single_pcell_flat_beol": {
+   "exit": 0,
+   "items": 0
+  },
+  "exclusion_loop": "8 attempts work/kl_excl_hist.json; size_inside + nets-no-extractor crashes; stopped, core FEOL exclusion destroys coverage",
+  "antenna": "evaluate_nets undefined in deck tree (antenna.rb:29,39) - never runs on 0.28.16"
+ },
+ "rpex_single_row": {
+  "n_res": 353,
+  "schem": {
+   "iout_uA": 400.785,
+   "err_pct": 0.1963,
+   "rout_deriv_kohm": 1080.99,
+   "rout_secant_kohm": 1070.6,
+   "vtop_V": 0.897298,
+   "vvb_V": 1.13638,
+   "vmidr_V": 0.181955,
+   "vmido_V": 0.18309,
+   "vov_bottom_mV": 220.59
+  },
+  "cap": {
+   "iout_uA": 400.785,
+   "err_pct": 0.1963,
+   "rout_deriv_kohm": 1080.99,
+   "rout_secant_kohm": 1070.6,
+   "vtop_V": 0.897298,
+   "vvb_V": 1.13638,
+   "vmidr_V": 0.181955,
+   "vmido_V": 0.18309,
+   "vov_bottom_mV": 220.59,
+   "kinds": {
+    "CR": 4,
+    "CO": 16,
+    "BO": 16,
+    "BR": 4,
+    "D": 4,
+    "GEN": 1
+   },
+   "n_caps": 13,
+   "n_res": 0,
+   "cap_total_fF": 318.461,
+   "r_total_ohm": 0,
+   "r_max_ohm": 0
+  },
+  "rpex": {
+   "iout_uA": 399.968,
+   "err_pct": -0.008,
+   "rout_deriv_kohm": 1100.72,
+   "rout_secant_kohm": 1090.72,
+   "vtop_V": 0.905081,
+   "vvb_V": 1.14611,
+   "vmidr_V": null,
+   "vmido_V": null,
+   "vov_bottom_mV": 228.38,
+   "kinds": {
+    "CR": 4,
+    "CO": 16,
+    "BO": 16,
+    "BR": 4,
+    "D": 4,
+    "GEN": 1
+   },
+   "n_caps": 22,
+   "n_res": 353,
+   "cap_total_fF": 174.155,
+   "r_total_ohm": 104395.576,
+   "r_max_ohm": 35741.2
+  },
+  "delta_err_pp_r_vs_cap": -0.2043
+ },
+ "tworow": {
+  "design": "23x2 pitch4.6um row1 upsidedown shared metal3 buses row1 stubs metal4 rotational pair symmetry D=5 46dev",
+  "bbox_um": [
+   -2.0,
+   -0.3,
+   106.2,
+   32.6
+  ],
+  "area_um2": 3559.8,
+  "area_vs_single_pct": -20.0,
+  "centroids_um": {
+   "BR": [
+    52.3,
+    16.0
+   ],
+   "BO": [
+    52.3,
+    16.0
+   ],
+   "CR": [
+    52.3,
+    16.0
+   ],
+   "CO": [
+    52.3,
+    16.0
+   ],
+   "GEN": [
+    52.3,
+    5.75
+   ],
+   "D": [
+    52.3,
+    18.05
+   ]
+  },
+  "magic_drc_hier_flat": [
+   0,
+   0
+  ],
+  "lvs": "PASS unique 46 devices",
+  "klayout_flat_via": {
+   "exit": 0,
+   "items": 0
+  },
+  "klayout_flat_beol_noant_nocup": {
+   "exit": 0,
+   "decks": 69,
+   "items": 0
+  },
+  "klayout_flat_all_noant": {
+   "decks_completed": 69,
+   "items": 0,
+   "crash": "cup interacting"
+  },
+  "klayout_flat_feol_noant": {
+   "decks_started": 19,
+   "items": 0,
+   "crash": "size_inside df_13_lv"
+  },
+  "gds": "results/tworow/ws_cascode_2row.gds",
+  "gds_sha256": "22428659f19659ea041eecfa3bae673059b0d40cba984a84722a690dcd70864c",
+  "schem": {
+   "iout_uA": 400.785,
+   "err_pct": 0.1963,
+   "rout_deriv_kohm": 1080.99,
+   "rout_secant_kohm": 1070.6,
+   "vtop_V": 0.897298,
+   "vvb_V": 1.13638,
+   "vmidr_V": 0.181955,
+   "vmido_V": 0.18309,
+   "vov_bottom_mV": 220.59
+  },
+  "cap": {
+   "iout_uA": 400.785,
+   "err_pct": 0.1963,
+   "rout_deriv_kohm": 1080.99,
+   "rout_secant_kohm": 1070.6,
+   "vtop_V": 0.897298,
+   "vvb_V": 1.13638,
+   "vmidr_V": 0.181955,
+   "vmido_V": 0.18309,
+   "vov_bottom_mV": 220.59,
+   "kinds": {
+    "BO": 16,
+    "BR": 4,
+    "CO": 16,
+    "CR": 4,
+    "D": 5,
+    "GEN": 1
+   },
+   "n_caps": 13,
+   "n_res": 0,
+   "cap_total_fF": 271.34
+  },
+  "rpex": {
+   "iout_uA": 401.188,
+   "err_pct": 0.297,
+   "rout_deriv_kohm": 1066.46,
+   "rout_secant_kohm": 1056.51,
+   "vtop_V": 0.90102,
+   "vvb_V": 1.14033,
+   "vmidr_V": null,
+   "vmido_V": null,
+   "vov_bottom_mV": 224.33,
+   "kinds": {
+    "BO": 16,
+    "BR": 4,
+    "CO": 16,
+    "CR": 4,
+    "D": 5,
+    "GEN": 1
+   },
+   "n_caps": 16,
+   "n_res": 254,
+   "cap_total_fF": 207.45
+  }
+ },
+ "single_row_ref": {
+  "area_um2": 4449.2,
+  "gds_sha256": "2c1f40a83f709027fe99b9d943be6cbdd34b03386b0de3cff47103670ae4f042"
+ },
+ "limits": [
+  "foundry signoff BLOCKED: antenna/cup/FEOL/deep never completed on KLayout 0.28.16; BEOL+via clean != signoff",
+  "single tt/27C post-layout point, no PVT/MC post-layout",
+  "extresist lumped R, not field solver; largest R on dummy/body paths",
+  "R-PEX err layout-dependent +-0.2pp class; -0.008% single-row is cancellation at this bias, not accuracy guarantee",
+  "no production adoption/freeze implication"
+ ]
+}
