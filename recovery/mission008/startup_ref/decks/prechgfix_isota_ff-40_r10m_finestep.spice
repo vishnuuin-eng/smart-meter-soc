@@ -1,0 +1,54 @@
+m008startup ff T-40
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.options temp=-40 numdgt=10 abstol=1e-13
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/bias_gen.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/bias_gen_lp.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/ota_fc_v3.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/bandgap.spice
+Vdd vdd 0 PWL(0 0 1u 0 10001.0u 3.3 10151.0u 3.3)
+Ven en 0 PWL(0 0 10021.0u 0 10022.0u 3.3 10151.0u 3.3)
+Venb enb 0 PWL(0 3.3 10021.0u 3.3 10022.0u 0 10151.0u 0)
+Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsibn ibnx ibn 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xsvgen vdd 0 spb_tail spb_fold snb_cascn bias_gen_lp
+XRspb spb_tail 0 vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRsnb vdd spb_fold 0 ppolyf_u_1k r_length=3264u r_width=4u
+Xsv vs vref pg2o vdd 0 spb_tail spb_fold snb_cascn ota_fc_v3
+Sota pg2o pg2 en 0 swmod
+Xmpset vs pg2 vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+XRset vs 0 vdd ppolyf_u r_length=556.00u r_width=4u
+Xmpref tref pg2 vdd vdd pfet_03v3 w=10u l=2u m=16 par=16
+Xmpgen tgen pg2 vdd vdd pfet_03v3 w=10u l=2u m=18 par=18
+Vsref tref top 0
+Vsgen tgen vb 0
+Vdel top topd 0
+Vdelg vb vbd 0
+Xgen vb vb 0 0 nfet_03v3 w=10u l=1.5u m=1 par=1
+Xcref top vb midr 0 nfet_03v3 w=10u l=1.5u m=4 par=4
+Xbref midr top 0 0 nfet_03v3 w=10u l=1.5u m=4 par=4
+Xcout out vb mido 0 nfet_03v3 w=10u l=1.5u m=16 par=16
+Xbout mido top 0 0 nfet_03v3 w=10u l=1.5u m=16 par=16
+Xrep pgrep pgrep vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+XRrep pgrep 0 vdd ppolyf_u r_length=1024u r_width=4u
+Spre pg2 pgrep enb 0 swmod
+Rcomp pg2 ncomp 50k
+Ccomp ncomp vs 2p
+Vout out 0 1.65
+.model swmod SW(Ron=100 Roff=1e12 Vt=1.65 Vh=0.1)
+.tran 0.25u 10141.0u
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission008/startup_ref/logs/prechgfix_isota_ff-40_r10m_finestep.raw v(vdd) v(en) v(vref) v(vs) v(pg2) v(top) v(vb) i(vsref) i(vdel) i(vdelg) i(vout) i(vdd)
+.endc
+.end

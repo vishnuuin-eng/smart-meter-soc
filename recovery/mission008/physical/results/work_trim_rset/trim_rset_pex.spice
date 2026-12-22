@@ -1,0 +1,36 @@
+* NGSPICE file created from trim_rset_flat.ext - technology: gf180mcuD
+
+.subckt trim_rset_flat X VSS T32 T16 T8 T4 T2 T1 T05
+X0 N4 N3 VSS ppolyf_u r_width=4u r_length=5.48u
+X1 N3 T8 N2 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X2 N6 T1 N5 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X3 N1 T32 N0 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X4 N4 T4 N3 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X5 N2 T16 N1 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X6 VSS VSS VSS VSS nfet_03v3 ad=8.8p pd=40.88u as=61.59999p ps=0.28616m w=20u l=0.5u
+X7 N5 T2 N4 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X8 N3 T8 N2 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X9 N1 T32 N0 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X10 VSS T05 N6 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X11 N1 N0 VSS ppolyf_u r_width=4u r_length=43.84u
+X12 N4 N5 VSS ppolyf_u r_width=4u r_length=2.74u
+X13 N5 N6 VSS ppolyf_u r_width=4u r_length=1.37u
+X14 N5 T2 N4 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X15 N2 T16 N1 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X16 N6 T1 N5 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X17 N4 T4 N3 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X18 N1 T32 N0 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X19 VSS T05 N6 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X20 N0 X VSS ppolyf_u r_width=4u r_length=0.1096m
+X21 N2 N1 VSS ppolyf_u r_width=4u r_length=21.92u
+X22 N3 T8 N2 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X23 N6 VSS VSS ppolyf_u r_width=4u r_length=1u
+X24 N6 T1 N5 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X25 N3 N2 VSS ppolyf_u r_width=4u r_length=10.96u
+X26 VSS VSS VSS VSS nfet_03v3 ad=8.8p pd=40.88u as=0 ps=0 w=20u l=0.5u
+X27 N5 T2 N4 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X28 N4 T4 N3 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X29 N2 T16 N1 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+X30 VSS T05 N6 VSS nfet_03v3 ad=8.8p pd=40.88u as=8.8p ps=40.88u w=20u l=0.5u
+.ends
+
