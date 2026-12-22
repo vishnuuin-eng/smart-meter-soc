@@ -1,0 +1,31 @@
+{
+ "caps": {
+  "total": 18,
+  "contingency": 1
+ },
+ "counts": {
+  "total": 2
+ },
+ "entries": [
+  {
+   "n": 1,
+   "plan_n": 1,
+   "name": "u_F5_hot_im05_ultraR",
+   "status": "done",
+   "t_start": 1797912402.959868,
+   "rc": 1,
+   "wall_s": 56.214
+  },
+  {
+   "n": 2,
+   "plan_n": 1,
+   "name": "u_F5_hot_im05_ultraM",
+   "status": "done",
+   "t_start": 1797912459.184178,
+   "rc": 1,
+   "wall_s": 54.783
+  }
+ ],
+ "counting_rule": "every ngspice invocation=1 vs cap18 pre-incremented incl failures; contingency1 only deck1 timestep abort; unspent expires no carry-over",
+ "approval": "owner approved U18 cap18 only 2026-12-22 09:35 IST; offline13 REPORT exact decks/gates/stop; F6 FAIL retained PhaseB147 HOLD limits500/500/50"
+}

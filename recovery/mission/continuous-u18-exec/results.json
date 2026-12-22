@@ -1,0 +1,535 @@
+{
+ "phase0": {
+  "approval": "owner approved U18 cap18 only 2026-12-22 09:35 IST; offline13 REPORT exact decks/gates/stop; F6 FAIL retained PhaseB147 HOLD limits500/500/50",
+  "cap": 18,
+  "contingency": 1,
+  "plan": [
+   [
+    1,
+    "u_F5_hot_im05_ultraR",
+    "F5",
+    "hot",
+    -0.5,
+    "UR",
+    "U"
+   ],
+   [
+    2,
+    "u_C05_cold_base_tol1",
+    "C05",
+    "cold",
+    0.0,
+    "TOL1",
+    "U"
+   ],
+   [
+    3,
+    "u_C05_cold_base_ultra",
+    "C05",
+    "cold",
+    0.0,
+    "UR",
+    "U"
+   ],
+   [
+    4,
+    "u_C05_tt_base",
+    "C05",
+    "tt",
+    0.0,
+    "TOL1",
+    "TB"
+   ],
+   [
+    5,
+    "u_C05_tt_ip1494",
+    "C05",
+    "tt",
+    1.493502,
+    "TOL1",
+    "TB"
+   ],
+   [
+    6,
+    "u_C05_tt_im1494",
+    "C05",
+    "tt",
+    -1.493502,
+    "TOL1",
+    "TB"
+   ],
+   [
+    7,
+    "u_C05_cold_ip2257",
+    "C05",
+    "cold",
+    2.256561,
+    "TOL1",
+    "TB"
+   ],
+   [
+    8,
+    "u_C05_cold_im2257",
+    "C05",
+    "cold",
+    -2.256561,
+    "TOL1",
+    "TB"
+   ],
+   [
+    9,
+    "u_candB_tt_base",
+    "candB",
+    "tt",
+    0.0,
+    "TOL1",
+    "TB"
+   ],
+   [
+    10,
+    "u_candB_tt_ip05",
+    "candB",
+    "tt",
+    0.5,
+    "TOL1",
+    "TB"
+   ],
+   [
+    11,
+    "u_candB_tt_im05",
+    "candB",
+    "tt",
+    -0.5,
+    "TOL1",
+    "TB"
+   ],
+   [
+    12,
+    "u_F5_tt_base",
+    "F5",
+    "tt",
+    0.0,
+    "TOL1",
+    "TB"
+   ],
+   [
+    13,
+    "u_F5_tt_ip1",
+    "F5",
+    "tt",
+    1.0,
+    "TOL1",
+    "TB"
+   ],
+   [
+    14,
+    "u_F5_tt_im1",
+    "F5",
+    "tt",
+    -1.0,
+    "TOL1",
+    "TB"
+   ],
+   [
+    15,
+    "u_F5_cold_base",
+    "F5",
+    "cold",
+    0.0,
+    "TOL1",
+    "TB"
+   ],
+   [
+    16,
+    "u_candB_cold_base",
+    "candB",
+    "cold",
+    0.0,
+    "TOL1",
+    "TB"
+   ],
+   [
+    17,
+    "u_candB_hot_base",
+    "candB",
+    "hot",
+    0.0,
+    "TOL1",
+    "TB"
+   ]
+  ],
+  "selfcheck": [
+   {
+    "deck": "u_F5_hot_im05_ultraR",
+    "ref": "continuous-b-v2-exec/decks/a_inj_F5_hot_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_C05_cold_base_tol1",
+    "ref": "continuous-b-v2-exec/decks/a_inj_C05_cold_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_C05_cold_base_ultra",
+    "ref": "continuous-b-v2-exec/decks/a_inj_C05_cold_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_C05_tt_base",
+    "ref": "continuous-b-v2-exec/decks/a_inj_C05_tt_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_C05_tt_ip1494",
+    "ref": "continuous-b-v2-exec/decks/a_inj_C05_tt_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_C05_tt_im1494",
+    "ref": "continuous-b-v2-exec/decks/a_inj_C05_tt_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_C05_cold_ip2257",
+    "ref": "continuous-b-v2-exec/decks/a_inj_C05_cold_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_C05_cold_im2257",
+    "ref": "continuous-b-v2-exec/decks/a_inj_C05_cold_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_candB_tt_base",
+    "ref": "continuous-b-v2-exec/decks/a_inj_candB_tt_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_candB_tt_ip05",
+    "ref": "continuous-b-v2-exec/decks/a_inj_candB_tt_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_candB_tt_im05",
+    "ref": "continuous-b-v2-exec/decks/a_inj_candB_tt_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_F5_tt_base",
+    "ref": "continuous-b-triple-exec/decks/p1_sc_F5_tt_a10.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_F5_tt_ip1",
+    "ref": "continuous-b-triple-exec/decks/p1_sc_F5_tt_a10.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_F5_tt_im1",
+    "ref": "continuous-b-triple-exec/decks/p1_sc_F5_tt_a10.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_F5_cold_base",
+    "ref": "continuous-b-v2-exec/decks/a_inj_F5_cold_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_candB_cold_base",
+    "ref": "continuous-b-v2-exec/decks/a_inj_candB_cold_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_candB_hot_base",
+    "ref": "continuous-b-v2-exec/decks/a_inj_candB_hot_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_F5_hot_im05_ultraM",
+    "ref": "continuous-b-v2-exec/decks/a_inj_F5_hot_ip1.spice",
+    "unexpected": []
+   },
+   {
+    "deck": "u_C05_cold_base_ultra",
+    "ref": "continuous-b-v2-exec/decks/a_inj_C05_cold_ip1.spice",
+    "unexpected": []
+   }
+  ],
+  "hashes": {
+   "proposal_report_sha256": "f7736b2c2a9b25afb667aaa4093d0c46e6b45ed827249a8e5f046fd5f695f60e",
+   "proposal_json_sha256": "8a4a9cedfcd32ae045cd23c4e67b56d59b25b5cf7a3a4eccdbb0e6773bebea41",
+   "run_aprime_sha256": "4ada74458efdde6d8e2a4a4cc6ac52d6afe4c204a03a26218560bcb2f30c43b9",
+   "cap8_results_sha256": "ca0c2af1aad5802020cb3b756ba231279fd080be9f2313057adcc014178abfb5",
+   "cap8_tight_deck_sha256": "730711b2ae8780ee1c8d79dc1406086c92c1d09b484a1e471850b0c48b016750",
+   "cap8_tight_raw_sha256": "aa21a7803dfe93683bd0538daa206afada3611b806a8e7f2802b9e6bacbdb9d6",
+   "bv2_results_sha256": "c86a1730f63beea5ff071985c17d890965ab927b84a27906652a25184ee0e67e"
+  },
+  "reused_cap8_deck7": {
+   "e_long_uv": [
+    -983.8929466315371,
+    -198.49961006351836,
+    -987.5678958229383,
+    -203.62380664901147,
+    -991.2410061470589,
+    -208.7471331820301,
+    -994.9120995330074,
+    -213.8693459914909
+   ],
+   "D_uv": 20.711909468396072,
+   "tail_absmax_uv": 4.948940368398894
+  },
+  "retained": "F6 FAIL retained; PhaseB147 HOLD whatever U18 outcome; adoption/architecture/freeze HOLD; F5 preferred research candB fallback; fnoicor1/20mV/tt sigma FAIL retained; PPA unchanged die3.3 logic1.037 SRAM3.109 AFE4.77mW FW14718 CPA unknown"
+ },
+ "decks": {
+  "tol_F5_hot_base": {
+   "subj": "F5",
+   "corner": "hot",
+   "vinj_mv": 0.0,
+   "tol": "TOL1",
+   "stage": "TA",
+   "rc": 0,
+   "wall_s": 33.164,
+   "deck_sha256": "f08e369c3d733dfc6c3109229e2dd9b12877937c7687474e9299d64492010a9b",
+   "D_uv": 18.58064875781548,
+   "tail_uv": [
+    -4.9429309416648834,
+    -4.93790594902066,
+    -4.943014245029076,
+    -4.937998432375025,
+    -4.94309725018735,
+    -4.938090046424577,
+    -4.943179545024975,
+    -4.9381820603766755
+   ],
+   "tail_absmax_uv": 4.943179545024975,
+   "dxmax_long_uv": 675.5387926594136,
+   "dxmax_sample_uv": 694.0614788717992,
+   "raw_columns": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)"
+   ],
+   "out_sample_v": [
+    1.5359410897210577,
+    1.3366429236102868,
+    1.5361512751809545,
+    1.3368467275679252,
+    1.536356101429308,
+    1.3370501629081797,
+    1.5365605567567804,
+    1.3372532305435039,
+    1.536764642079554,
+    1.3374559313840542,
+    1.5369683583107925,
+    1.3376582663364442
+   ],
+   "e_sample_uv": [
+    -490.6261386173338,
+    -694.0614788717992,
+    -489.6061513993133,
+    -692.6737867234966,
+    -488.5884639498905,
+    -691.2893045001866,
+    -487.5730732616934,
+    -689.9080256517753
+   ],
+   "out_mid_v": [
+    1.5359505580859267,
+    1.3366237983249625,
+    1.5361557464690214,
+    1.3368276654314823,
+    1.5363605628725645,
+    1.3370311637592749,
+    1.5365650083847795,
+    1.337234294220654,
+    1.5367690839216488,
+    1.337437057726304,
+    1.5369727903965569,
+    1.337639455183028
+   ],
+   "e_mid_uv": [
+    -467.10255891785346,
+    -670.600886710393,
+    -466.1553744954028,
+    -669.2858358746112,
+    -465.2102990053142,
+    -667.9738046551643,
+    -464.2673297470812,
+    -666.664786471094
+   ],
+   "out_long_v": [
+    1.5359534092728724,
+    1.336631587064518,
+    1.5361585923607999,
+    1.336835449136955,
+    1.5363634036470954,
+    1.3370389424397549,
+    1.5365678440510144,
+    1.3372420678853214,
+    1.536771914489066,
+    1.3374448263837675,
+    1.5369756158744754,
+    1.3376472188430069
+   ],
+   "e_long_uv": [
+    -472.04548985951834,
+    -675.5387926594136,
+    -471.09838874043186,
+    -674.2238343069862,
+    -470.15339625550155,
+    -672.9118947015888,
+    -469.21050929210617,
+    -671.6029685314707
+   ],
+   "reused_from": "continuous-t19-exec",
+   "spend": 0
+  },
+  "tol_F5_hot_ip05": {
+   "subj": "F5",
+   "corner": "hot",
+   "vinj_mv": 0.5,
+   "tol": "TOL1",
+   "stage": "TA",
+   "rc": 0,
+   "wall_s": 33.979,
+   "deck_sha256": "a01a1dd82e86f8e454ab27b11c083ba69cb3dff67afe82a3b2599be304cb41a0",
+   "D_uv": 17.549863041921302,
+   "tail_uv": [
+    -4.95631816810338,
+    -4.926868302002049,
+    -4.956804737776821,
+    -4.92740681123928,
+    -4.957291312779333,
+    -4.927944095012435,
+    -4.957776389646895,
+    -4.928479865995541
+   ],
+   "tail_absmax_uv": 4.957776389646895,
+   "dxmax_long_uv": 1152.787983320025,
+   "dxmax_sample_uv": 1170.0037892299897,
+   "raw_columns": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)"
+   ],
+   "out_sample_v": [
+    1.5369902542644207,
+    1.3381814648034953,
+    1.538197703257098,
+    1.3393757907940949,
+    1.5393979930241644,
+    1.3405679968133943,
+    1.5405961350930666,
+    1.3417580952993213,
+    1.5417921413415079,
+    1.3429460985166253,
+    1.5429860238172635,
+    1.3441320188853239
+   ],
+   "e_sample_uv": [
+    22.20223006949018,
+    -1170.0037892299897,
+    28.138279672240696,
+    -1161.9602062547528,
+    34.04604218654184,
+    -1153.9571751174037,
+    39.925300638177234,
+    -1145.9950680604013
+   ],
+   "out_mid_v": [
+    1.5369997182713955,
+    1.33816294305519,
+    1.5382021105137114,
+    1.3393576349362235,
+    1.539402343347503,
+    1.340550204462521,
+    1.5406004289661979,
+    1.3417406640337866,
+    1.5417963792359455,
+    1.3429290258760374,
+    1.5429902061946346,
+    1.344115302369899
+   ],
+   "e_mid_uv": [
+    44.70841127951486,
+    -1147.861115018023,
+    50.22450367681009,
+    -1140.235067588702,
+    55.71520215891246,
+    -1132.6466400918832,
+    61.180318597198195,
+    -1125.0961752645171
+   ],
+   "out_long_v": [
+    1.5370025682423298,
+    1.338170718644625,
+    1.5382049302727334,
+    1.3393653810244315,
+    1.539405133117543,
+    1.340557921100863,
+    1.540603188799802,
+    1.341748351274202,
+    1.541799109185048,
+    1.342936683769235,
+    1.5429929063114425,
+    1.344122930966573
+   ],
+   "e_long_uv": [
+    39.75209311141148,
+    -1152.787983320025,
+    45.26769893903327,
+    -1145.1624743999412,
+    50.75791084613313,
+    -1137.5745841868957,
+    56.2225422075513,
+    -1130.0246551305127
+   ],
+   "reused_from": "continuous-t19-exec",
+   "spend": 0
+  },
+  "u_F5_hot_im05_ultraR": {
+   "error": "ngspice rc=1",
+   "subj": "F5",
+   "corner": "hot",
+   "vinj_mv": -0.5,
+   "tol": "UR",
+   "stage": "U",
+   "rc": 1,
+   "wall_s": 56.214,
+   "deck_sha256": "26a863a85f8f3ff761ed5c6fa2998924f0e28ba55576ea4ec38e68e71a11ea99"
+  },
+  "u_F5_hot_im05_ultraM": {
+   "error": "ngspice rc=1",
+   "subj": "F5",
+   "corner": "hot",
+   "vinj_mv": -0.5,
+   "tol": "UM",
+   "stage": "U",
+   "rc": 1,
+   "wall_s": 54.783,
+   "deck_sha256": "72f12a559d103ba89d4554db712981303a594903ed455e7b28a450129ce75fc9"
+  }
+ },
+ "gates": {},
+ "rows": {},
+ "stopped": [
+  "u_F5_hot_im05_ultraM: ngspice rc=1 contingency STOP"
+ ],
+ "gate": {
+  "verdict": "FAIL",
+  "complete_planned": false,
+  "bundle_used": null,
+  "stopping_failures": [
+   "u_F5_hot_im05_ultraM: ngspice rc=1 contingency STOP"
+  ],
+  "spent": 2,
+  "cap": 18,
+  "expired_unspent": 16,
+  "gates": {},
+  "phaseB147": "HOLD; fresh owner decision required even if U18 PASS, re-priced TOL1",
+  "claim_if_pass": "C05 tt/cold gated extraction at TOL1 only; hot/candB/F5 MC unclaimed",
+  "retained": "F6 FAIL retained; PhaseB147 HOLD whatever U18 outcome; adoption/architecture/freeze HOLD; F5 preferred research candB fallback; fnoicor1/20mV/tt sigma FAIL retained; PPA unchanged die3.3 logic1.037 SRAM3.109 AFE4.77mW FW14718 CPA unknown"
+ }
+}
