@@ -1,0 +1,164 @@
+{
+ "ngspice_invocations_by_verify": 0,
+ "checks": [
+  {
+   "check": "ledger counts = entries",
+   "pass_": true,
+   "detail": "{'total': 8, 'planned': 8, 'contingency': 0} entries=8"
+  },
+  {
+   "check": "ledger within cap12",
+   "pass_": true,
+   "detail": "{'total': 8, 'planned': 8, 'contingency': 0}"
+  },
+  {
+   "check": "contingency accounting",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "check": "all entries done rc0",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "check": "results decks = ledger names",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "check": "continuous-b-v2-exec manifest",
+   "pass_": true,
+   "detail": "mismatches=[]"
+  },
+  {
+   "check": "continuous-b-triple-exec manifest",
+   "pass_": true,
+   "detail": "mismatches=[]"
+  },
+  {
+   "check": "ap_inj_C05_cold_im05 Vinj line",
+   "pass_": true,
+   "detail": "Vinj inp_ota vcm -0.0005"
+  },
+  {
+   "check": "ap_inj_C05_cold_im05 raw e_long/D/tail recompute",
+   "pass_": true,
+   "detail": "D=9.6059 tail=5.0227"
+  },
+  {
+   "check": "ap_inj_C05_cold_ip05 Vinj line",
+   "pass_": true,
+   "detail": "Vinj inp_ota vcm 0.0005"
+  },
+  {
+   "check": "ap_inj_C05_cold_ip05 raw e_long/D/tail recompute",
+   "pass_": true,
+   "detail": "D=9.5540 tail=5.0019"
+  },
+  {
+   "check": "ap_inj_C05_tt_im05 Vinj line",
+   "pass_": true,
+   "detail": "Vinj inp_ota vcm -0.0005"
+  },
+  {
+   "check": "ap_inj_C05_tt_im05 raw e_long/D/tail recompute",
+   "pass_": true,
+   "detail": "D=9.8429 tail=5.0118"
+  },
+  {
+   "check": "ap_inj_C05_tt_ip05 Vinj line",
+   "pass_": true,
+   "detail": "Vinj inp_ota vcm 0.0005"
+  },
+  {
+   "check": "ap_inj_C05_tt_ip05 raw e_long/D/tail recompute",
+   "pass_": true,
+   "detail": "D=9.8350 tail=5.0129"
+  },
+  {
+   "check": "ap_inj_F5_hot_im05 Vinj line",
+   "pass_": true,
+   "detail": "Vinj inp_ota vcm -0.0005"
+  },
+  {
+   "check": "ap_inj_F5_hot_im05 raw e_long/D/tail recompute",
+   "pass_": true,
+   "detail": "D=20.6446 tail=4.9489"
+  },
+  {
+   "check": "ap_inj_F5_hot_ip05 Vinj line",
+   "pass_": true,
+   "detail": "Vinj inp_ota vcm 0.0005"
+  },
+  {
+   "check": "ap_inj_F5_hot_ip05 raw e_long/D/tail recompute",
+   "pass_": true,
+   "detail": "D=17.6271 tail=4.9577"
+  },
+  {
+   "check": "ap_inj_candB_tt_im05 Vinj line",
+   "pass_": true,
+   "detail": "Vinj inp_ota vcm -0.0005"
+  },
+  {
+   "check": "ap_inj_candB_tt_im05 raw e_long/D/tail recompute",
+   "pass_": true,
+   "detail": "D=8.0315 tail=4.9818"
+  },
+  {
+   "check": "ap_inj_candB_tt_ip05 Vinj line",
+   "pass_": true,
+   "detail": "Vinj inp_ota vcm 0.0005"
+  },
+  {
+   "check": "ap_inj_candB_tt_ip05 raw e_long/D/tail recompute",
+   "pass_": true,
+   "detail": "D=8.2988 tail=4.9891"
+  },
+  {
+   "check": "C05_cold K/F1/F2/F3/F5/E_comb recompute",
+   "pass_": true,
+   "detail": "K_row=997.9062 F1ev=0.0510 F1od=0.0527 m_max=0.0113 F2=0.1295 F3=0.2300 F5=0.1125 E_comb=5.9751"
+  },
+  {
+   "check": "C05_tt K/F1/F2/F3/F5/E_comb recompute",
+   "pass_": true,
+   "detail": "K_row=999.3518 F1ev=0.0506 F1od=0.0517 m_max=0.2016 F2=0.0841 F3=1.7988 F5=0.0832 E_comb=7.2820"
+  },
+  {
+   "check": "F5_hot K/F1/F2/F3/F5/E_comb recompute",
+   "pass_": true,
+   "detail": "K_row=924.5522 F1ev=2.8292 F1od=3.8112 m_max=63.0647 F2=18.8711 F3=562.6752 F5=12.8664 E_comb=613.2062"
+  },
+  {
+   "check": "F6 verdict recompute",
+   "pass_": true,
+   "detail": "m_max=63.0647 accept=[7.827,31.310]"
+  },
+  {
+   "check": "candB_tt K/F1/F2/F3/F5/E_comb recompute",
+   "pass_": true,
+   "detail": "K_row=993.4693 F1ev=1.2183 F1od=1.8306 m_max=0.6729 F2=34.9445 F3=6.0041 F5=16.1966 E_comb=59.1812"
+  },
+  {
+   "check": "gate verdict consistent",
+   "pass_": true,
+   "detail": "FAIL"
+  },
+  {
+   "check": "holdout not run after stop (if stopped)",
+   "pass_": true,
+   "detail": "rows=['C05_cold', 'C05_tt', 'F5_hot', 'candB_tt']"
+  }
+ ],
+ "n_checks": 30,
+ "n_pass": 30,
+ "verdict": "PASS",
+ "gate_verdict": "FAIL",
+ "counts": {
+  "total": 8,
+  "planned": 8,
+  "contingency": 0
+ }
+}

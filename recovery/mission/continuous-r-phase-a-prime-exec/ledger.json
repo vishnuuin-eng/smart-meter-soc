@@ -1,0 +1,104 @@
+{
+ "caps": {
+  "total": 12,
+  "planned": 10,
+  "contingency": 2
+ },
+ "counts": {
+  "total": 8,
+  "planned": 8,
+  "contingency": 0
+ },
+ "entries": [
+  {
+   "n": 1,
+   "name": "ap_inj_C05_tt_ip05",
+   "kind": "ngspice",
+   "contingency": false,
+   "reason": null,
+   "status": "done",
+   "t_start": 1797909928.5843961,
+   "rc": 0,
+   "wall_s": 19.337
+  },
+  {
+   "n": 2,
+   "name": "ap_inj_C05_tt_im05",
+   "kind": "ngspice",
+   "contingency": false,
+   "reason": null,
+   "status": "done",
+   "t_start": 1797909928.585141,
+   "rc": 0,
+   "wall_s": 20.534
+  },
+  {
+   "n": 3,
+   "name": "ap_inj_C05_cold_ip05",
+   "kind": "ngspice",
+   "contingency": false,
+   "reason": null,
+   "status": "done",
+   "t_start": 1797909956.7661507,
+   "rc": 0,
+   "wall_s": 19.568
+  },
+  {
+   "n": 4,
+   "name": "ap_inj_C05_cold_im05",
+   "kind": "ngspice",
+   "contingency": false,
+   "reason": null,
+   "status": "done",
+   "t_start": 1797909956.766945,
+   "rc": 0,
+   "wall_s": 19.687
+  },
+  {
+   "n": 5,
+   "name": "ap_inj_candB_tt_ip05",
+   "kind": "ngspice",
+   "contingency": false,
+   "reason": null,
+   "status": "done",
+   "t_start": 1797909977.655228,
+   "rc": 0,
+   "wall_s": 17.711
+  },
+  {
+   "n": 6,
+   "name": "ap_inj_candB_tt_im05",
+   "kind": "ngspice",
+   "contingency": false,
+   "reason": null,
+   "status": "done",
+   "t_start": 1797909977.6559327,
+   "rc": 0,
+   "wall_s": 17.615
+  },
+  {
+   "n": 7,
+   "name": "ap_inj_F5_hot_ip05",
+   "kind": "ngspice",
+   "contingency": false,
+   "reason": null,
+   "status": "done",
+   "t_start": 1797909996.6922731,
+   "rc": 0,
+   "wall_s": 16.966
+  },
+  {
+   "n": 8,
+   "name": "ap_inj_F5_hot_im05",
+   "kind": "ngspice",
+   "contingency": false,
+   "reason": null,
+   "status": "done",
+   "t_start": 1797909996.6930065,
+   "rc": 0,
+   "wall_s": 17.4
+  }
+ ],
+ "counting_rule": "every ngspice invocation=1 vs cap12, pre-incremented before run, incl failures; 10 planned + 2 contingency infra/extraction ONLY, never result retry; no version probes; unspent expires, no carry-over (Bv2 27/177 Phase A FAIL retained)",
+ "approval": "owner approved R Phase A' cap12 only, Phase B147 HOLD (task statement 2026-12-22); prep continuous-next-mission/task1-2/R_PHASE_A_PRIME_PREP.md; limits Q/D 500/500 unchanged; F5 preferred research, candB fallback, C05 gated subject"
+}
