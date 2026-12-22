@@ -1,0 +1,521 @@
+{
+ "offline_only": true,
+ "simulator_runs": 0,
+ "push": false,
+ "cap8_dir": "continuous-r-diagnostic-cap8-exec",
+ "verdict": "CAP8_EVIDENCE_CONFIRMED_G3_FAIL_TOLERANCE_SENSITIVITY",
+ "recomputed": {
+  "diag_F5_hot_i0": {
+   "points": 79629,
+   "vars": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)"
+   ],
+   "e_long_uv": [
+    -472.75433611743136,
+    -677.7818471908614,
+    -471.7995210424264,
+    -676.456341147047,
+    -470.8468304155944,
+    -675.1338795146222,
+    -469.8962620824365,
+    -673.814455433519
+   ],
+   "D_uv": 18.65869014694431,
+   "tail_absmax_uv": 4.94309343834766
+  },
+  "diag_F5_hot_im01": {
+   "points": 79628,
+   "vars": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)"
+   ],
+   "e_long_uv": [
+    -575.1218468590946,
+    -582.3606889606148,
+    -575.0880972482108,
+    -582.3137966921022,
+    -575.054409159892,
+    -582.266990640401,
+    -575.0207830013676,
+    -582.2202704140467
+   ],
+   "D_uv": 18.8668273921611,
+   "tail_absmax_uv": 4.940174368917042
+  },
+  "diag_F5_hot_im025": {
+   "points": 79612,
+   "vars": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)"
+   ],
+   "e_long_uv": [
+    -728.6766280785728,
+    -439.244399057126,
+    -730.0282339651187,
+    -441.1247557477016,
+    -731.3781030280908,
+    -443.002902510925,
+    -732.7262247805444,
+    -444.8788263471948
+   ],
+   "D_uv": 19.576447005675846,
+   "tail_absmax_uv": 4.943297578163822
+  },
+  "diag_F5_hot_ip01": {
+   "points": 79611,
+   "vars": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)"
+   ],
+   "e_long_uv": [
+    -370.3887853821475,
+    -773.2113640000482,
+    -368.5150265955728,
+    -770.6123633700046,
+    -366.6462264145243,
+    -768.020590947105,
+    -364.78239001108693,
+    -765.4360405203175
+   ],
+   "D_uv": 18.451152562715095,
+   "tail_absmax_uv": 4.94601261880058
+  },
+  "diag_F5_hot_im04": {
+   "points": 79606,
+   "vars": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)"
+   ],
+   "e_long_uv": [
+    -882.2354043925285,
+    -296.14633242097676,
+    -760.1982599250712,
+    -299.155189449174,
+    -762.3648358965895,
+    -302.16160064938657,
+    -764.5291413179156,
+    -305.1655127606634
+   ],
+   "D_uv": 20.20341069797206,
+   "tail_absmax_uv": 4.94660763616929
+  },
+  "diag_F5_hot_im05_nodes": {
+   "points": 79606,
+   "vars": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)",
+    "v(xota.na)",
+    "v(xota.nd1)",
+    "v(xota.nd2)",
+    "v(xota.nb)",
+    "v(xota.no)",
+    "v(xota.nt)"
+   ],
+   "e_long_uv": [
+    -859.9503552040866,
+    -199.94848817500576,
+    -863.051677656046,
+    -204.25472560253732,
+    -866.1507384196132,
+    -208.55915939904656,
+    -869.2473955059232,
+    -212.86163985695384
+   ],
+   "D_uv": 20.644639964650935,
+   "tail_absmax_uv": 4.948869036569533
+  },
+  "diag_F5_hot_im05_tight": {
+   "points": 395973,
+   "vars": [
+    "time",
+    "v(out)",
+    "v(n1)",
+    "v(nb_cascn)"
+   ],
+   "e_long_uv": [
+    -983.8929466315371,
+    -198.49961006351836,
+    -987.5678958229383,
+    -203.62380664901147,
+    -991.2410061470589,
+    -208.7471331820301,
+    -994.9120995330074,
+    -213.8693459914909
+   ],
+   "D_uv": 20.711909468396072,
+   "tail_absmax_uv": 4.948940368398894
+  }
+ },
+ "gates_recomputed": {
+  "G0_deck1_absmax_uv": 0.04126985198024613,
+  "G0_deck6_absmax_uv": 0.0,
+  "G0_overall": "INCOMPLETE (deck8 diag_C05_tt_i0 not run, 1 unspent expired)",
+  "G1": "PASS",
+  "G1_deck4_absmax_uv": 0.2516775079453737,
+  "G2_shift_uv": [
+   -0.06674546524368452,
+   -0.28695387261905125,
+   124.62112344144862,
+   0.3155705315726891,
+   125.06783881010006,
+   0.8649409232395442,
+   125.47767223893834,
+   1.3594968437669763
+  ],
+  "G2": "PASS",
+  "G3": "FAIL (stopping)",
+  "G3_tight_even_shift_uv": [
+   0.6256027709205227,
+   0.5027957452608689,
+   0.3345048908975059,
+   0.11875979666331204
+  ],
+  "G3_default_even_shift_uv": [
+   124.56819419837109,
+   125.01901391215324,
+   125.42477261834324,
+   125.78346382374752
+  ],
+  "G3_level_dev_uv": [
+   258.4123564819407,
+   256.09973050588763,
+   256.8369190945052,
+   254.59965616381197,
+   255.29734134588367,
+   253.16576970513262,
+   253.80499651728172,
+   251.80959893433828,
+   252.37123385912776,
+   250.5426277272793,
+   251.00729469551553,
+   249.37621433052115
+  ],
+  "node_H4_minus_H2_long_uv": {
+   "v(xota.na)": 0.04243806683845719,
+   "v(xota.nd1)": 0.016810259184651954,
+   "v(xota.nd2)": -11.38071921658046,
+   "v(xota.nb)": 0.02391793962885913,
+   "v(xota.no)": -0.3205501797332033,
+   "v(xota.nt)": 0.005559908533570024,
+   "v(n1)": 0.02716241498390559,
+   "v(nb_cascn)": 0.00019958812380593827
+  }
+ },
+ "ledger": {
+  "spent": 7,
+  "cap": 8,
+  "expired_unspent": 1,
+  "contingency": 0
+ },
+ "manifest_files": 27,
+ "tolerance_fence_fixtures_synthetic": [
+  {
+   "fixture": "S1 vanishing shift (cap8-like)",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "FAIL_TOLERANCE_SENSITIVE",
+   "expected_guarded": "FAIL_TOLERANCE_SENSITIVE",
+   "naive_leak": true
+  },
+  {
+   "fixture": "S2 persistent shift both tolerances",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "PASS_PHYSICAL_SHIFT_TOLERANCE_INVARIANT",
+   "expected_guarded": "PASS_PHYSICAL_SHIFT_TOLERANCE_INVARIANT",
+   "naive_leak": false
+  },
+  {
+   "fixture": "S3 no shift both tolerances",
+   "naive": "ACCEPT_NO_SHIFT",
+   "guarded": "PASS_NO_SHIFT_TOLERANCE_INVARIANT",
+   "expected_guarded": "PASS_NO_SHIFT_TOLERANCE_INVARIANT",
+   "naive_leak": false
+  },
+  {
+   "fixture": "S4 missing paired tight deck",
+   "naive": "ACCEPT_NO_SHIFT",
+   "guarded": "ABSTAIN_NO_PAIRED_TIGHT_DECK",
+   "expected_guarded": "ABSTAIN_NO_PAIRED_TIGHT_DECK",
+   "naive_leak": true
+  },
+  {
+   "fixture": "S5 tight metadata incomplete",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "ABSTAIN_TOLERANCE_METADATA_INCOMPLETE",
+   "expected_guarded": "ABSTAIN_TOLERANCE_METADATA_INCOMPLETE",
+   "naive_leak": false
+  },
+  {
+   "fixture": "S6 tight not strictly tighter",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "ABSTAIN_TIGHT_NOT_STRICTLY_TIGHTER",
+   "expected_guarded": "ABSTAIN_TIGHT_NOT_STRICTLY_TIGHTER",
+   "naive_leak": false
+  },
+  {
+   "fixture": "S7 partial agreement (60 uV move)",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "FAIL_TOLERANCE_SENSITIVE",
+   "expected_guarded": "FAIL_TOLERANCE_SENSITIVE",
+   "naive_leak": true
+  },
+  {
+   "fixture": "S8 odd-parity shift",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "FAIL_ODD_PARITY_SHIFT",
+   "expected_guarded": "FAIL_ODD_PARITY_SHIFT",
+   "naive_leak": false
+  },
+  {
+   "fixture": "S9 NaN tight shift",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "ABSTAIN_NONFINITE_OR_SHAPE",
+   "expected_guarded": "ABSTAIN_NONFINITE_OR_SHAPE",
+   "naive_leak": false
+  },
+  {
+   "fixture": "S10 pair Vinj mismatch",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "ABSTAIN_PAIR_MISMATCH",
+   "expected_guarded": "ABSTAIN_PAIR_MISMATCH",
+   "naive_leak": false
+  },
+  {
+   "fixture": "S11 column-swap magnitude",
+   "naive": "REJECT",
+   "guarded": "ABSTAIN_IMPLAUSIBLE_MAGNITUDE",
+   "expected_guarded": "ABSTAIN_IMPLAUSIBLE_MAGNITUDE",
+   "naive_leak": false
+  },
+  {
+   "fixture": "S12 sign-flip under tightening",
+   "naive": "ACCEPT_PHYSICAL_SHIFT",
+   "guarded": "FAIL_TOLERANCE_SENSITIVE",
+   "expected_guarded": "FAIL_TOLERANCE_SENSITIVE",
+   "naive_leak": true
+  },
+  {
+   "fixture": "S13 bool shift value",
+   "naive": "ACCEPT_NO_SHIFT",
+   "guarded": "ABSTAIN_NONFINITE_OR_SHAPE",
+   "expected_guarded": "ABSTAIN_NONFINITE_OR_SHAPE",
+   "naive_leak": false
+  }
+ ],
+ "cap8_through_fence": {
+  "naive": "ACCEPT_PHYSICAL_SHIFT",
+  "guarded": "FAIL_TOLERANCE_SENSITIVE"
+ },
+ "checks": [
+  {
+   "check": "manifest 27 files hash-match, only MANIFEST unlisted",
+   "pass": true,
+   "detail": "n=27 bad=[] unlisted=['MANIFEST.sha256']"
+  },
+  {
+   "check": "phase0 provenance hashes match files on disk",
+   "pass": true,
+   "detail": "{'offline11_report_sha256': True, 'offline11_results_sha256': True, 'run_aprime_sha256': True, 'harness2_sha256': True}"
+  },
+  {
+   "check": "predictions == offline11 diagnostic_predictions (pre-registered)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ledger 7/8, contingency 0, entries sequential rc=0",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ledger names == results decks == spice/raw/log files; deck8 absent everywhere",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "deck text: tight options+maxstep only on deck7, default tran elsewhere",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "deck text: Vinj matches plan for all 7 decks",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "phase0 selfcheck unexpected diffs empty for all 8 planned decks",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "diag_F5_hot_i0: raw idx/monotonic, out+e sample/mid/long exact, D/tail recomputed",
+   "pass": true,
+   "detail": "pts=79629 D=18.659 tail=4.943 maxerr=0.0"
+  },
+  {
+   "check": "diag_F5_hot_im01: raw idx/monotonic, out+e sample/mid/long exact, D/tail recomputed",
+   "pass": true,
+   "detail": "pts=79628 D=18.867 tail=4.940 maxerr=0.0"
+  },
+  {
+   "check": "diag_F5_hot_im025: raw idx/monotonic, out+e sample/mid/long exact, D/tail recomputed",
+   "pass": true,
+   "detail": "pts=79612 D=19.576 tail=4.943 maxerr=0.0"
+  },
+  {
+   "check": "diag_F5_hot_ip01: raw idx/monotonic, out+e sample/mid/long exact, D/tail recomputed",
+   "pass": true,
+   "detail": "pts=79611 D=18.451 tail=4.946 maxerr=0.0"
+  },
+  {
+   "check": "diag_F5_hot_im04: raw idx/monotonic, out+e sample/mid/long exact, D/tail recomputed",
+   "pass": true,
+   "detail": "pts=79606 D=20.203 tail=4.947 maxerr=0.0"
+  },
+  {
+   "check": "diag_F5_hot_im05_nodes: raw idx/monotonic, out+e sample/mid/long exact, D/tail recomputed",
+   "pass": true,
+   "detail": "pts=79606 D=20.645 tail=4.949 maxerr=0.0"
+  },
+  {
+   "check": "diag_F5_hot_im05_tight: raw idx/monotonic, out+e sample/mid/long exact, D/tail recomputed",
+   "pass": true,
+   "detail": "pts=395973 D=20.712 tail=4.949 maxerr=0.0"
+  },
+  {
+   "check": "G0 deck1 PASS recomputed (<=5 uV)",
+   "pass": true,
+   "detail": "absmax=0.0413 uV"
+  },
+  {
+   "check": "G0 deck6 PASS recomputed (<=1 uV); G0 overall INCOMPLETE (deck8 not run)",
+   "pass": true,
+   "detail": "absmax=0.0000 uV"
+  },
+  {
+   "check": "G1 PASS recomputed: -0.1/-0.25 even on unshifted, >=50 below shifted; +0.1 on line",
+   "pass": true,
+   "detail": "dev_range=[-0.255,-0.003] deck4_absmax=0.252 uV"
+  },
+  {
+   "check": "G2 PASS recomputed: shift_0<=25 and shift_6>=50",
+   "pass": true,
+   "detail": "shift=[-0.07, -0.29, 124.62, 0.32, 125.07, 0.86, 125.48, 1.36]"
+  },
+  {
+   "check": "G3 FAIL recomputed: tight even shift <50, ~124 uV from 124.6 (stopping gate)",
+   "pass": true,
+   "detail": "tight_even=[0.626, 0.503, 0.335, 0.119] default_even=[124.568, 125.019, 125.425, 125.783]"
+  },
+  {
+   "check": "G3 level_dev recomputed exact; onset H0 (dev>=50 at k=0), ~249-258 uV all k",
+   "pass": true,
+   "detail": "range=[249.4,258.4] uV"
+  },
+  {
+   "check": "deck6 node H2/H4 long values exact; only nd2 moves >1 uV (-11.4), rest <=0.33",
+   "pass": true,
+   "detail": "{'v(xota.na)': 0.042, 'v(xota.nd1)': 0.017, 'v(xota.nd2)': -11.381, 'v(xota.nb)': 0.024, 'v(xota.no)': -0.321, 'v(xota.nt)': 0.006, 'v(n1)': 0.027, 'v(nb_cascn)': 0.0}"
+  },
+  {
+   "check": "extraction defect disclosed: original e ~-199.8 mV (v(n1) column), 0 extra ngspice",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stored verification.json 23/23 ALL_PASS (but see REPORT: it trusts stored gate verdicts/D/tail; this script recomputes them)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "retained state unchanged in results: F6 FAIL, Phase B147 HOLD, limits 500/500/50",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "fixture S1 vanishing shift (cap8-like): guarded=FAIL_TOLERANCE_SENSITIVE (naive ACCEPTs = failing-first leak)",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=FAIL_TOLERANCE_SENSITIVE"
+  },
+  {
+   "check": "fixture S2 persistent shift both tolerances: guarded=PASS_PHYSICAL_SHIFT_TOLERANCE_INVARIANT",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=PASS_PHYSICAL_SHIFT_TOLERANCE_INVARIANT"
+  },
+  {
+   "check": "fixture S3 no shift both tolerances: guarded=PASS_NO_SHIFT_TOLERANCE_INVARIANT",
+   "pass": true,
+   "detail": "naive=ACCEPT_NO_SHIFT guarded=PASS_NO_SHIFT_TOLERANCE_INVARIANT"
+  },
+  {
+   "check": "fixture S4 missing paired tight deck: guarded=ABSTAIN_NO_PAIRED_TIGHT_DECK (naive ACCEPTs = failing-first leak)",
+   "pass": true,
+   "detail": "naive=ACCEPT_NO_SHIFT guarded=ABSTAIN_NO_PAIRED_TIGHT_DECK"
+  },
+  {
+   "check": "fixture S5 tight metadata incomplete: guarded=ABSTAIN_TOLERANCE_METADATA_INCOMPLETE",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=ABSTAIN_TOLERANCE_METADATA_INCOMPLETE"
+  },
+  {
+   "check": "fixture S6 tight not strictly tighter: guarded=ABSTAIN_TIGHT_NOT_STRICTLY_TIGHTER",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=ABSTAIN_TIGHT_NOT_STRICTLY_TIGHTER"
+  },
+  {
+   "check": "fixture S7 partial agreement (60 uV move): guarded=FAIL_TOLERANCE_SENSITIVE (naive ACCEPTs = failing-first leak)",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=FAIL_TOLERANCE_SENSITIVE"
+  },
+  {
+   "check": "fixture S8 odd-parity shift: guarded=FAIL_ODD_PARITY_SHIFT",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=FAIL_ODD_PARITY_SHIFT"
+  },
+  {
+   "check": "fixture S9 NaN tight shift: guarded=ABSTAIN_NONFINITE_OR_SHAPE",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=ABSTAIN_NONFINITE_OR_SHAPE"
+  },
+  {
+   "check": "fixture S10 pair Vinj mismatch: guarded=ABSTAIN_PAIR_MISMATCH",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=ABSTAIN_PAIR_MISMATCH"
+  },
+  {
+   "check": "fixture S11 column-swap magnitude: guarded=ABSTAIN_IMPLAUSIBLE_MAGNITUDE",
+   "pass": true,
+   "detail": "naive=REJECT guarded=ABSTAIN_IMPLAUSIBLE_MAGNITUDE"
+  },
+  {
+   "check": "fixture S12 sign-flip under tightening: guarded=FAIL_TOLERANCE_SENSITIVE (naive ACCEPTs = failing-first leak)",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=FAIL_TOLERANCE_SENSITIVE"
+  },
+  {
+   "check": "fixture S13 bool shift value: guarded=ABSTAIN_NONFINITE_OR_SHAPE",
+   "pass": true,
+   "detail": "naive=ACCEPT_NO_SHIFT guarded=ABSTAIN_NONFINITE_OR_SHAPE"
+  },
+  {
+   "check": "cap8 measured record through guarded fence = FAIL_TOLERANCE_SENSITIVE (naive would ACCEPT_PHYSICAL_SHIFT)",
+   "pass": true,
+   "detail": "naive=ACCEPT_PHYSICAL_SHIFT guarded=FAIL_TOLERANCE_SENSITIVE"
+  }
+ ],
+ "n_pass": 39,
+ "n": 39,
+ "retained": "F6 FAIL retained; Phase B147 HOLD; adoption/architecture/freeze HOLD; F5 preferred research, candB fallback; limits 500/500/50 unchanged; PPA unchanged (die 3.3x3.3, logic 1.037, SRAM 3.109, AFE 4.77 mW, FW 14718 B, CPA unknown)"
+}
