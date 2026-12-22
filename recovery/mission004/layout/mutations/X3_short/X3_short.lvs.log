@@ -1,0 +1,51 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Class mut_X3_short_flat (0):  Merged 39 parallel devices.
+Class ws_cascode_1to4 (1):  Merged 39 parallel devices.
+Subcircuit summary:
+Circuit 1: mut_X3_short_flat               |Circuit 2: ws_cascode_1to4                 
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (45->6)                          |nfet_03v3 (45->6)                          
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 5 **Mismatch**             |Number of nets: 6 **Mismatch**             
+---------------------------------------------------------------------------------------
+NET mismatches: Class fragments follow (with fanout counts):
+Circuit 1: mut_X3_short_flat               |Circuit 2: ws_cascode_1to4                 
+
+---------------------------------------------------------------------------------------
+Net: VB                                    |Net: VB                                    
+  nfet_03v3/2 = 3                          |  nfet_03v3/2 = 3                          
+  nfet_03v3/(1|3) = 2                      |  nfet_03v3/(1|3) = 1                      
+                                           |                                           
+(no matching net)                          |Net: OUT                                   
+                                           |  nfet_03v3/(1|3) = 1                      
+---------------------------------------------------------------------------------------
+Netlists do not match.
+Port matching may fail to disambiguate symmetries.
+
+Subcircuit pins:
+Circuit 1: mut_X3_short_flat               |Circuit 2: ws_cascode_1to4                 
+-------------------------------------------|-------------------------------------------
+VB                                         |VB                                         
+VSS                                        |VSS                                        
+TOP                                        |TOP                                        
+(no pin, node is VB)                       |OUT                                        
+---------------------------------------------------------------------------------------
+Cell pin lists for mut_X3_short_flat and ws_cascode_1to4 altered to match.
+
+Final result: Netlists do not match.
+Port matching may fail to disambiguate symmetries.

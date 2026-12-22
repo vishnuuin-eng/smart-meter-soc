@@ -1,0 +1,67 @@
+date 2026-12-22T17:48:18+00:00
+KLayout 0.28.16
+/usr/bin/klayout
+8.3.715
+******
+** ngspice-42 : Circuit level simulation program
+Python 3.12.3
+a2c8ad1def424dce84acdba01774da047d4faff413260fe0f466836da1caf7c1  /home/hatch/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc
+b7e1ac7fa937de309ddf804d28d75a2e5c8baca21775a91b29babb822883870f  /home/hatch/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/via.rb
+4f18b50fda76df03f7aef2fa121ce33dd16d654cf1e37e0c2ef2ae58ec99c24f  /home/hatch/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/drc/options.rb
+f479825c3b9593c3018e4760d1bcfc690ba47ccbb7b4f8cb6dbdba8f2d6f2ad1  /home/hatch/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/drc/generic_layers.rb
+4909f7d395f1f5e9fc0c74449d625815d285e7419b82ba46467a5ed400c0ec14  /home/hatch/workspace/pdk/gf180mcuD/libs.tech/magic/gf180mcuD-extract.tech
+736ca9d3fd8cc58b6ba8476e953a665c5a85050ae903deae6ea0aff2172a1ab8  /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission004/physical/work/nmos_mirror_abba.gds
+variant A
+a2c8ad1def424dce84acdba01774da047d4faff413260fe0f466836da1caf7c1  /home/hatch/workspace/pdk/gf180mcuA/libs.tech/klayout/tech/drc/gf180mcu.drc
+b7e1ac7fa937de309ddf804d28d75a2e5c8baca21775a91b29babb822883870f  /home/hatch/workspace/pdk/gf180mcuA/libs.tech/klayout/tech/drc/rule_decks/via.rb
+variant B
+a2c8ad1def424dce84acdba01774da047d4faff413260fe0f466836da1caf7c1  /home/hatch/workspace/pdk/gf180mcuB/libs.tech/klayout/tech/drc/gf180mcu.drc
+b7e1ac7fa937de309ddf804d28d75a2e5c8baca21775a91b29babb822883870f  /home/hatch/workspace/pdk/gf180mcuB/libs.tech/klayout/tech/drc/rule_decks/via.rb
+variant C
+a2c8ad1def424dce84acdba01774da047d4faff413260fe0f466836da1caf7c1  /home/hatch/workspace/pdk/gf180mcuC/libs.tech/klayout/tech/drc/gf180mcu.drc
+b7e1ac7fa937de309ddf804d28d75a2e5c8baca21775a91b29babb822883870f  /home/hatch/workspace/pdk/gf180mcuC/libs.tech/klayout/tech/drc/rule_decks/via.rb
+variant D
+a2c8ad1def424dce84acdba01774da047d4faff413260fe0f466836da1caf7c1  /home/hatch/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/drc/gf180mcu.drc
+b7e1ac7fa937de309ddf804d28d75a2e5c8baca21775a91b29babb822883870f  /home/hatch/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/drc/rule_decks/via.rb
+# Licensed under the Apache License, Version 2.0 (the "License");
+# frozen_string_literal: true
+
+################################################################################################
+# Copyright 2023 GlobalFoundries PDK Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     https://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+################################################################################################
+
+################################################################################################
+# INPUT OPTIONS
+################################################################################################
+#
+# See help:
+#   klayout -b -r gf180mcu.drc -rd help=true
+#
+################################################################################################
+
+#=======================================================================================================================
+#--------------------------------------------- GF 0.18um MCU DRC RULE DECK ---------------------------------------------
+#=======================================================================================================================
+require 'logger'
+require 'etc'
+require 'set'
+
+# ---- framework ----
+require_relative 'rule_framework'
+
+require_relative 'generic_layers'
+require_relative 'options'
+require_relative 'connectivity'
+gf180mcu

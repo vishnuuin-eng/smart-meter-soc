@@ -1,0 +1,207 @@
+generated ['nominal', 'X1_missing_via', 'X2_wrong_net', 'X3_short', 'X4_floating_dummy', 'X5_broken_guard'] counts {'BR': 4, 'BO': 16, 'CR': 4, 'CO': 16, 'GEN': 1, 'D': 4}
+nominal magic_drc_clean_lines=2 lvs=PASS
+X1_missing_via magic_drc_clean_lines=2 lvs=FAIL
+X2_wrong_net magic_drc_clean_lines=2 lvs=FAIL
+X3_short magic_drc_clean_lines=2 lvs=FAIL
+X4_floating_dummy magic_drc_clean_lines=2 lvs=FAIL
+X5_broken_guard magic_drc_clean_lines=2 lvs=FAIL
+pex_extract exit=0
+gds_readback exit=0
+{
+ "gds": "results/ws_cascode_1to4.gds",
+ "dbu_um": 0.001,
+ "cells": {
+  "ws_cascode_1to4_flat": {
+   "shapes_by_layer": {
+    "204/0": 45,
+    "22/0": 225,
+    "32/0": 135,
+    "31/0": 450,
+    "30/0": 45,
+    "33/0": 4770,
+    "34/0": 810,
+    "35/0": 180,
+    "36/0": 540,
+    "38/0": 180,
+    "42/0": 8,
+    "42/10": 4
+   },
+   "bbox_um": [
+    -2.0,
+    -0.3,
+    225.0,
+    19.3
+   ]
+  }
+ }
+}
+pex_sim exit=0
+{
+ "pex_device_kinds": {
+  "CR": 4,
+  "CO": 16,
+  "BO": 16,
+  "BR": 4,
+  "D": 4,
+  "GEN": 1
+ },
+ "schem_sim": {
+  "conditions": {
+   "iref_uA": 100,
+   "igen_uA": 100,
+   "vout_V": 1.65,
+   "corner": "typical/tt",
+   "temp_C": 27
+  },
+  "vtop_V": 0.897298,
+  "vvb_V": 1.13638,
+  "vmidr_V": 0.181955,
+  "vmido_V": 0.18309,
+  "iout_uA": 400.785,
+  "iout_err_pct_vs_400uA": 0.1963,
+  "ratio_iout_iref": 4.00785,
+  "rout_deriv_kohm": 1080.99,
+  "rout_secant_pm250mV_kohm": 1070.6,
+  "vth_bottom_V": 0.676707,
+  "vov_bottom_mV": 220.59,
+  "vth_cascode_V": 0.744953,
+  "vov_cascode_mV": 209.47,
+  "dc_sweep_iout_uA": {
+   "1.4": 400.5475,
+   "1.425": 400.572,
+   "1.45": 400.5961,
+   "1.475": 400.6202,
+   "1.5": 400.6441,
+   "1.525": 400.6679,
+   "1.55": 400.6915,
+   "1.575": 400.715,
+   "1.6": 400.7384,
+   "1.625": 400.7617,
+   "1.65": 400.7849,
+   "1.675": 400.8079,
+   "1.7": 400.8309,
+   "1.725": 400.8539,
+   "1.75": 400.8768,
+   "1.775": 400.8996,
+   "1.8": 400.9225,
+   "1.825": 400.9454,
+   "1.85": 400.9683,
+   "1.875": 400.9914,
+   "1.9": 401.0145
+  }
+ },
+ "pex_sim": {
+  "conditions": {
+   "iref_uA": 100,
+   "igen_uA": 100,
+   "vout_V": 1.65,
+   "corner": "typical/tt",
+   "temp_C": 27
+  },
+  "vtop_V": 0.897298,
+  "vvb_V": 1.13638,
+  "vmidr_V": 0.181955,
+  "vmido_V": 0.18309,
+  "iout_uA": 400.785,
+  "iout_err_pct_vs_400uA": 0.1963,
+  "ratio_iout_iref": 4.00785,
+  "rout_deriv_kohm": 1080.99,
+  "rout_secant_pm250mV_kohm": 1070.6,
+  "vth_bottom_V": 0.676707,
+  "vov_bottom_mV": 220.59,
+  "vth_cascode_V": 0.744953,
+  "vov_cascode_mV": 209.47,
+  "dc_sweep_iout_uA": {
+   "1.4": 400.5475,
+   "1.425": 400.572,
+   "1.45": 400.5961,
+   "1.475": 400.6202,
+   "1.5": 400.6441,
+   "1.525": 400.6679,
+   "1.55": 400.6915,
+   "1.575": 400.715,
+   "1.6": 400.7384,
+   "1.625": 400.7617,
+   "1.65": 400.7849,
+   "1.675": 400.8079,
+   "1.7": 400.8309,
+   "1.725": 400.8539,
+   "1.75": 400.8768,
+   "1.775": 400.8996,
+   "1.8": 400.9225,
+   "1.825": 400.9454,
+   "1.85": 400.9683,
+   "1.875": 400.9914,
+   "1.9": 401.0145
+  }
+ }
+}
+nominal              DRCzero=2 LVS=PASS devs=45 pex_caps=13 (318.461fF)
+X1_missing_via       DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+X2_wrong_net         DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+X3_short             DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+X4_floating_dummy    DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+X5_broken_guard      DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+{
+ "source": "ws_cascode_1to4_flat.mag (internal units, 200/um)",
+ "rect_counts_by_layer": {
+  "pwell": 45,
+  "nmos": 45,
+  "ndiff": 360,
+  "ndiffc": 90,
+  "psubdiff": 720,
+  "psubdiffcont": 180,
+  "polysilicon": 360,
+  "polycontact": 90,
+  "metal1": 1935,
+  "via1": 405,
+  "metal2": 1620,
+  "via2": 180,
+  "metal3": 198
+ },
+ "labels": [
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 16.6,
+   "name": "TOP"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 19.0,
+   "name": "OUT"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 17.8,
+   "name": "VB"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 13.0,
+   "name": "VSS"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 14.200000000000001,
+   "name": "MIDR"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 15.4,
+   "name": "MIDO"
+  }
+ ],
+ "bbox_um": [
+  -2.0,
+  -0.3,
+  225.0,
+  19.3
+ ],
+ "bbox_area_um2": 4449.2
+}

@@ -1,0 +1,458 @@
+{
+ "task": "Mission004 layout wide-swing cascode 1:4 W40/L1.5 bottom+cascode units ref1 out4 + Vb diode W10/L1.5",
+ "verdict": "PASS_MAGIC_DRC_LVS_PEX_SIM",
+ "design": {
+  "finger": "gf180mcu::nfet_03v3 W10/L1.5 PCell",
+  "unit": "W40/L1.5 = 4 fingers",
+  "counts": {
+   "BR": 4,
+   "BO": 16,
+   "CR": 4,
+   "CO": 16,
+   "GEN": 1,
+   "D": 4
+  },
+  "seq": [
+   "D",
+   "D",
+   "BO",
+   "CO",
+   "BR",
+   "BO",
+   "CO",
+   "BO",
+   "CO",
+   "CR",
+   "BO",
+   "CO",
+   "BO",
+   "CO",
+   "BR",
+   "BO",
+   "CO",
+   "BO",
+   "CO",
+   "CR",
+   "BO",
+   "CO",
+   "GEN",
+   "CO",
+   "BO",
+   "CR",
+   "CO",
+   "BO",
+   "CO",
+   "BO",
+   "BR",
+   "CO",
+   "BO",
+   "CO",
+   "BO",
+   "CR",
+   "CO",
+   "BO",
+   "CO",
+   "BO",
+   "BR",
+   "CO",
+   "BO",
+   "D",
+   "D"
+  ],
+  "pitch_um": 5.0,
+  "centroids": {
+   "BR": {
+    "indices": [
+     4,
+     14,
+     30,
+     40
+    ],
+    "mean_index": 22.0,
+    "centroid_x_um": 111.7
+   },
+   "BO": {
+    "indices": [
+     2,
+     5,
+     7,
+     10,
+     12,
+     15,
+     17,
+     20,
+     24,
+     27,
+     29,
+     32,
+     34,
+     37,
+     39,
+     42
+    ],
+    "mean_index": 22.0,
+    "centroid_x_um": 111.7
+   },
+   "CR": {
+    "indices": [
+     9,
+     19,
+     25,
+     35
+    ],
+    "mean_index": 22.0,
+    "centroid_x_um": 111.7
+   },
+   "CO": {
+    "indices": [
+     3,
+     6,
+     8,
+     11,
+     13,
+     16,
+     18,
+     21,
+     23,
+     26,
+     28,
+     31,
+     33,
+     36,
+     38,
+     41
+    ],
+    "mean_index": 22.0,
+    "centroid_x_um": 111.7
+   },
+   "GEN": {
+    "indices": [
+     22
+    ],
+    "mean_index": 22.0,
+    "centroid_x_um": 111.7
+   },
+   "D": {
+    "indices": [
+     0,
+     1,
+     43,
+     44
+    ],
+    "mean_index": 22.0,
+    "centroid_x_um": 111.7
+   }
+  },
+  "buses_y_um": {
+   "VSS": 13.0,
+   "MIDR": 14.2,
+   "MIDO": 15.4,
+   "TOP": 16.6,
+   "VB": 17.8,
+   "OUT": 19.0
+  },
+  "bbox_um": [
+   -2.0,
+   -0.3,
+   225.0,
+   19.3
+  ],
+  "bbox_area_um2": 4449.200000000001,
+  "pins": [
+   "TOP",
+   "OUT",
+   "VB",
+   "VSS"
+  ],
+  "internal_nets": [
+   "MIDR",
+   "MIDO"
+  ]
+ },
+ "magic_drc": {
+  "hier_and_flat_zero_lines": 2,
+  "error_lines": [
+   "Total DRC errors found: 0",
+   "Total DRC errors found: 0"
+  ]
+ },
+ "lvs": {
+  "pass_": true,
+  "match_lines": [
+   "Netlists match uniquely.",
+   "Final result: Circuits match uniquely."
+  ],
+  "device_count": 45
+ },
+ "klayout_foundry_drc": "BLOCKED: klayout binary absent (apt layer wiped by VM restart); GDS readback via pnr-venv klayout.db only. Not a pass.",
+ "gds": {
+  "gds": "results/ws_cascode_1to4.gds",
+  "dbu_um": 0.001,
+  "cells": {
+   "ws_cascode_1to4_flat": {
+    "shapes_by_layer": {
+     "204/0": 45,
+     "22/0": 225,
+     "32/0": 135,
+     "31/0": 450,
+     "30/0": 45,
+     "33/0": 4770,
+     "34/0": 810,
+     "35/0": 180,
+     "36/0": 540,
+     "38/0": 180,
+     "42/0": 8,
+     "42/10": 4
+    },
+    "bbox_um": [
+     -2.0,
+     -0.3,
+     225.0,
+     19.3
+    ]
+   }
+  }
+ },
+ "pex": {
+  "cap_only": true,
+  "extracted_R": false,
+  "caps": [
+   {
+    "name": "C0",
+    "a": "MIDO",
+    "b": "MIDR",
+    "fF": 17.6575
+   },
+   {
+    "name": "C1",
+    "a": "MIDO",
+    "b": "TOP",
+    "fF": 30.4277
+   },
+   {
+    "name": "C2",
+    "a": "MIDO",
+    "b": "VB",
+    "fF": 14.194
+   },
+   {
+    "name": "C3",
+    "a": "MIDO",
+    "b": "OUT",
+    "fF": 4.36235
+   },
+   {
+    "name": "C4",
+    "a": "MIDR",
+    "b": "TOP",
+    "fF": 5.22994
+   },
+   {
+    "name": "C5",
+    "a": "MIDR",
+    "b": "VB",
+    "fF": 4.01272
+   },
+   {
+    "name": "C6",
+    "a": "TOP",
+    "b": "VB",
+    "fF": 20.9508
+   },
+   {
+    "name": "C7",
+    "a": "VB",
+    "b": "OUT",
+    "fF": 32.3261
+   },
+   {
+    "name": "C8",
+    "a": "OUT",
+    "b": "VSS",
+    "fF": 32.6817
+   },
+   {
+    "name": "C9",
+    "a": "VB",
+    "b": "VSS",
+    "fF": 30.0724
+   },
+   {
+    "name": "C10",
+    "a": "TOP",
+    "b": "VSS",
+    "fF": 45.0975
+   },
+   {
+    "name": "C11",
+    "a": "MIDR",
+    "b": "VSS",
+    "fF": 30.2315
+   },
+   {
+    "name": "C12",
+    "a": "MIDO",
+    "b": "VSS",
+    "fF": 51.2171
+   }
+  ],
+  "cap_total_fF": 318.461,
+  "device_kinds": {
+   "CR": 4,
+   "CO": 16,
+   "BO": 16,
+   "BR": 4,
+   "D": 4,
+   "GEN": 1
+  }
+ },
+ "postlayout_ngspice": {
+  "pex_device_kinds": {
+   "CR": 4,
+   "CO": 16,
+   "BO": 16,
+   "BR": 4,
+   "D": 4,
+   "GEN": 1
+  },
+  "schem_sim": {
+   "conditions": {
+    "iref_uA": 100,
+    "igen_uA": 100,
+    "vout_V": 1.65,
+    "corner": "typical/tt",
+    "temp_C": 27
+   },
+   "vtop_V": 0.897298,
+   "vvb_V": 1.13638,
+   "vmidr_V": 0.181955,
+   "vmido_V": 0.18309,
+   "iout_uA": 400.785,
+   "iout_err_pct_vs_400uA": 0.1963,
+   "ratio_iout_iref": 4.00785,
+   "rout_deriv_kohm": 1080.99,
+   "rout_secant_pm250mV_kohm": 1070.6,
+   "vth_bottom_V": 0.676707,
+   "vov_bottom_mV": 220.59,
+   "vth_cascode_V": 0.744953,
+   "vov_cascode_mV": 209.47,
+   "dc_sweep_iout_uA": {
+    "1.4": 400.5475,
+    "1.425": 400.572,
+    "1.45": 400.5961,
+    "1.475": 400.6202,
+    "1.5": 400.6441,
+    "1.525": 400.6679,
+    "1.55": 400.6915,
+    "1.575": 400.715,
+    "1.6": 400.7384,
+    "1.625": 400.7617,
+    "1.65": 400.7849,
+    "1.675": 400.8079,
+    "1.7": 400.8309,
+    "1.725": 400.8539,
+    "1.75": 400.8768,
+    "1.775": 400.8996,
+    "1.8": 400.9225,
+    "1.825": 400.9454,
+    "1.85": 400.9683,
+    "1.875": 400.9914,
+    "1.9": 401.0145
+   }
+  },
+  "pex_sim": {
+   "conditions": {
+    "iref_uA": 100,
+    "igen_uA": 100,
+    "vout_V": 1.65,
+    "corner": "typical/tt",
+    "temp_C": 27
+   },
+   "vtop_V": 0.897298,
+   "vvb_V": 1.13638,
+   "vmidr_V": 0.181955,
+   "vmido_V": 0.18309,
+   "iout_uA": 400.785,
+   "iout_err_pct_vs_400uA": 0.1963,
+   "ratio_iout_iref": 4.00785,
+   "rout_deriv_kohm": 1080.99,
+   "rout_secant_pm250mV_kohm": 1070.6,
+   "vth_bottom_V": 0.676707,
+   "vov_bottom_mV": 220.59,
+   "vth_cascode_V": 0.744953,
+   "vov_cascode_mV": 209.47,
+   "dc_sweep_iout_uA": {
+    "1.4": 400.5475,
+    "1.425": 400.572,
+    "1.45": 400.5961,
+    "1.475": 400.6202,
+    "1.5": 400.6441,
+    "1.525": 400.6679,
+    "1.55": 400.6915,
+    "1.575": 400.715,
+    "1.6": 400.7384,
+    "1.625": 400.7617,
+    "1.65": 400.7849,
+    "1.675": 400.8079,
+    "1.7": 400.8309,
+    "1.725": 400.8539,
+    "1.75": 400.8768,
+    "1.775": 400.8996,
+    "1.8": 400.9225,
+    "1.825": 400.9454,
+    "1.85": 400.9683,
+    "1.875": 400.9914,
+    "1.9": 401.0145
+   }
+  }
+ },
+ "prelayout_reference": {
+  "source": "mission004/cascode_elec WS_L1p5_W40 tt",
+  "err_pct": 0.2,
+  "rout_secant_kohm": 1068,
+  "rout_deriv_kohm": 1087,
+  "vb_V": 1.136,
+  "vov_bottom_mV": 221,
+  "vov_cascode_mV": 208
+ },
+ "mutations": {
+  "X1_missing_via": {
+   "defect": "omit m3c via on first CO drain stub",
+   "magic_drc_zero_lines": 2,
+   "lvs_pass": false,
+   "detected": true
+  },
+  "X2_wrong_net": {
+   "defect": "first BO drain via lands on MIDR bus instead of MIDO",
+   "magic_drc_zero_lines": 2,
+   "lvs_pass": false,
+   "detected": true
+  },
+  "X3_short": {
+   "defect": "metal3 bridge OUT-VB",
+   "magic_drc_zero_lines": 2,
+   "lvs_pass": false,
+   "detected": true
+  },
+  "X4_floating_dummy": {
+   "defect": "dummy D/G/S stubs omitted",
+   "magic_drc_zero_lines": 2,
+   "lvs_pass": false,
+   "detected": true
+  },
+  "X5_broken_guard": {
+   "defect": "all guard/body ties omitted",
+   "magic_drc_zero_lines": 2,
+   "lvs_pass": false,
+   "detected": true
+  }
+ },
+ "limits": [
+  "Magic DRC != foundry signoff (KLayout deck BLOCKED)",
+  "PEX cap-only, no extracted R: DC err/Rout are device-lambda only, routing-R ratio error unmeasured; schem and PEX identical at DC",
+  "single tt/27C point; no PVT/MC post-layout",
+  "single-row bus layout bbox 4449um2 vs 615um2 gate area: area-inefficient, matching-first; mid nodes are long buses (MIDO-VSS 51.2fF, MIDR-VSS 30.2fF)",
+  "bottom Vds~0.18V edge of saturation (wide-swing), Rout Vb-sensitive per cascode_elec"
+ ],
+ "replay": "bash src/run_all.sh"
+}

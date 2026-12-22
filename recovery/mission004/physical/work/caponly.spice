@@ -1,0 +1,30 @@
+* caponly
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Iref vdd IREF 100u
+Vdd vdd 0 3.3
+Vout IOUT 0 1.65
+Vss VSS 0 0
+XA1 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB2 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB3 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA4 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA5 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB6 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB7 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA8 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA9 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB10 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB11 IOUT IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA12 IREF IREF VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+C0 IREF IOUT 11.3046f
+C1 IOUT VSS 15.6319f
+C2 IREF VSS 37.4368f
+.control
+op
+echo OP_VIREF $&v(IREF)
+echo OP_IIOUT $&i(Vout)
+dc Vout 1.55 1.75 0.01
+wrdata caponly_dc.txt v(IREF) i(Vout)
+.endc
+.end

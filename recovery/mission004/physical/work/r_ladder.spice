@@ -1,0 +1,96 @@
+* r_ladder
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Iref vdd IREF 100u
+Vdd vdd 0 3.3
+Vout IOUT 0 1.65
+Vss VSS 0 0
+Rbus_VSS_0 VSS VSS_0 1.6050
+Rbus_VSS_1 VSS_0 VSS_1 0.9000
+Rbus_VSS_2 VSS_1 VSS_2 0.9000
+Rbus_VSS_3 VSS_2 VSS_3 0.9000
+Rbus_VSS_4 VSS_3 VSS_4 0.9000
+Rbus_VSS_5 VSS_4 VSS_5 0.9000
+Rbus_VSS_6 VSS_5 VSS_6 0.9000
+Rbus_VSS_7 VSS_6 VSS_7 0.9000
+Rbus_VSS_8 VSS_7 VSS_8 0.9000
+Rbus_VSS_9 VSS_8 VSS_9 0.9000
+Rbus_VSS_10 VSS_9 VSS_10 0.9000
+Rbus_VSS_11 VSS_10 VSS_11 0.9000
+Rbus_IOUT_0 IOUT IOUT_0 2.1300
+Rbus_IOUT_1 IOUT_0 IOUT_1 0.9000
+Rbus_IOUT_2 IOUT_1 IOUT_2 2.7000
+Rbus_IOUT_3 IOUT_2 IOUT_3 0.9000
+Rbus_IOUT_4 IOUT_3 IOUT_4 2.7000
+Rbus_IOUT_5 IOUT_4 IOUT_5 0.9000
+Rbus_IREF_0 IREF IREF_0 1.2300
+Rbus_IREF_1 IREF_0 IREF_1 0.9000
+Rbus_IREF_2 IREF_1 IREF_2 0.9000
+Rbus_IREF_3 IREF_2 IREF_3 0.9000
+Rbus_IREF_4 IREF_3 IREF_4 0.9000
+Rbus_IREF_5 IREF_4 IREF_5 0.9000
+Rbus_IREF_6 IREF_5 IREF_6 0.9000
+Rbus_IREF_7 IREF_6 IREF_7 0.9000
+Rbus_IREF_8 IREF_7 IREF_8 0.9000
+Rbus_IREF_9 IREF_8 IREF_9 0.9000
+Rbus_IREF_10 IREF_9 IREF_10 0.9000
+Rbus_IREF_11 IREF_10 IREF_11 0.9000
+Rd1 IREF_0 d1 13.133
+Rs1 s1 VSS_0 12.592
+Rg1 IREF_0 g1 13.133
+XA1 d1 g1 s1 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd2 IOUT_0 d2 12.863
+Rs2 s2 VSS_1 12.592
+Rg2 IREF_1 g2 13.133
+XB2 d2 g2 s2 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd3 IOUT_1 d3 12.863
+Rs3 s3 VSS_2 12.592
+Rg3 IREF_2 g3 13.133
+XB3 d3 g3 s3 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd4 IREF_3 d4 13.133
+Rs4 s4 VSS_3 12.592
+Rg4 IREF_3 g4 13.133
+XA4 d4 g4 s4 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd5 IREF_4 d5 13.133
+Rs5 s5 VSS_4 12.592
+Rg5 IREF_4 g5 13.133
+XA5 d5 g5 s5 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd6 IOUT_2 d6 12.863
+Rs6 s6 VSS_5 12.592
+Rg6 IREF_5 g6 13.133
+XB6 d6 g6 s6 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd7 IOUT_3 d7 12.863
+Rs7 s7 VSS_6 12.592
+Rg7 IREF_6 g7 13.133
+XB7 d7 g7 s7 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd8 IREF_7 d8 13.133
+Rs8 s8 VSS_7 12.592
+Rg8 IREF_7 g8 13.133
+XA8 d8 g8 s8 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd9 IREF_8 d9 13.133
+Rs9 s9 VSS_8 12.592
+Rg9 IREF_8 g9 13.133
+XA9 d9 g9 s9 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd10 IOUT_4 d10 12.863
+Rs10 s10 VSS_9 12.592
+Rg10 IREF_9 g10 13.133
+XB10 d10 g10 s10 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd11 IOUT_5 d11 12.863
+Rs11 s11 VSS_10 12.592
+Rg11 IREF_10 g11 13.133
+XB11 d11 g11 s11 VSS nfet_03v3 w=10u l=2u m=1 par=1
+Rd12 IREF_11 d12 13.133
+Rs12 s12 VSS_11 12.592
+Rg12 IREF_11 g12 13.133
+XA12 d12 g12 s12 VSS nfet_03v3 w=10u l=2u m=1 par=1
+C0 IREF IOUT 11.3046f
+C1 IOUT VSS 15.6319f
+C2 IREF VSS 37.4368f
+.control
+op
+echo OP_VIREF $&v(IREF)
+echo OP_IIOUT $&i(Vout)
+dc Vout 1.55 1.75 0.01
+wrdata r_ladder_dc.txt v(IREF) i(Vout)
+.endc
+.end

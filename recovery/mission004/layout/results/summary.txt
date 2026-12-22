@@ -1,0 +1,69 @@
+nominal              DRCzero=2 LVS=PASS devs=45 pex_caps=13 (318.461fF)
+X1_missing_via       DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+X2_wrong_net         DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+X3_short             DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+X4_floating_dummy    DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+X5_broken_guard      DRCzero=2 LVS=FAIL devs=45 pex_caps=0 (0fF)
+{
+ "source": "ws_cascode_1to4_flat.mag (internal units, 200/um)",
+ "rect_counts_by_layer": {
+  "pwell": 45,
+  "nmos": 45,
+  "ndiff": 360,
+  "ndiffc": 90,
+  "psubdiff": 720,
+  "psubdiffcont": 180,
+  "polysilicon": 360,
+  "polycontact": 90,
+  "metal1": 1935,
+  "via1": 405,
+  "metal2": 1620,
+  "via2": 180,
+  "metal3": 198
+ },
+ "labels": [
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 16.6,
+   "name": "TOP"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 19.0,
+   "name": "OUT"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 17.8,
+   "name": "VB"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 13.0,
+   "name": "VSS"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 14.200000000000001,
+   "name": "MIDR"
+  },
+  {
+   "layer": "metal3",
+   "x_um": -1.5,
+   "y_um": 15.4,
+   "name": "MIDO"
+  }
+ ],
+ "bbox_um": [
+  -2.0,
+  -0.3,
+  225.0,
+  19.3
+ ],
+ "bbox_area_um2": 4449.2
+}

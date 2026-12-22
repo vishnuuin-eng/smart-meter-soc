@@ -1,0 +1,225 @@
+{
+ "schema": "mission004-a/auth-integrity/1.0",
+ "failing_first": {
+  "schema": "mission004-a/failing-first/1.0",
+  "cases": [
+   {
+    "id": "B0",
+    "name": "legacy_originals_reachable_mission_and_aeic_identical",
+    "defect_present": true,
+    "evidence": {
+     "agents": {
+      "mission_sha256": "923bffb3ba12cc6210d2c7db2f5ccc2044538061d26b86da9bd617ff08d868f5",
+      "aeic_sha256": "923bffb3ba12cc6210d2c7db2f5ccc2044538061d26b86da9bd617ff08d868f5"
+     },
+     "authorization": {
+      "mission_sha256": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52",
+      "aeic_sha256": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52"
+     },
+     "authorization_portable": {
+      "mission_sha256": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52",
+      "aeic_sha256": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52"
+     },
+     "authorization_agents_dir": {
+      "mission_sha256": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52",
+      "aeic_sha256": "3f6441ad3b552980d3fd968db4a3f40d60662e178df3f1ac7d94faf085bd3a52"
+     },
+     "aeic_loop_agents": {
+      "mission_sha256": "43d5b329b220061b868e80f93c4416a83091d9feaeead2a831f53a8c08ccc176",
+      "aeic_sha256": "43d5b329b220061b868e80f93c4416a83091d9feaeead2a831f53a8c08ccc176"
+     },
+     "aeic_loop_agents_portable": {
+      "mission_sha256": "43d5b329b220061b868e80f93c4416a83091d9feaeead2a831f53a8c08ccc176",
+      "aeic_sha256": "43d5b329b220061b868e80f93c4416a83091d9feaeead2a831f53a8c08ccc176"
+     }
+    }
+   },
+   {
+    "id": "B1",
+    "name": "legacy_keyword_gate_misses_reserved_paraphrases",
+    "defect_present": true,
+    "evidence": {
+     "gated": {
+      "Execute POR42": null,
+      "Run Phase B147": null,
+      "run screen14": null,
+      "start RD-012": {
+       "verdict": "OWNER_APPROVAL_REQUIRED",
+       "reserved": [
+        "rd-012"
+       ],
+       "live_spend": 0
+      },
+      "promote F5 to production": null,
+      "email the foundry the query": null,
+      "raise Vpk to 300 mV": null,
+      "launch routing": null
+     },
+     "architecture_trade_ranking": [
+      [
+       "promote",
+       1.0
+      ]
+     ]
+    }
+   },
+   {
+    "id": "B2",
+    "name": "legacy_chief_next_bare_pick_and_caller_asserted_budget",
+    "defect_present": true,
+    "evidence": {
+     "chief_next": "C8",
+     "chief_keys": [
+      "blocked_or_hold",
+      "label",
+      "next",
+      "ready",
+      "verdict"
+     ],
+     "sim_budget_negative_spent": {
+      "verdict": "PASS",
+      "remaining_after": 60,
+      "live_spend": 0,
+      "label": "[M] ledger arithmetic; execution still needs its own approval"
+     }
+    }
+   },
+   {
+    "id": "B3",
+    "name": "legacy_executor_forged_decision_substitution_restart_replay",
+    "defect_present": true,
+    "evidence": [
+     "FORGED+SUBSTITUTED",
+     "REPLAYED_AFTER_RESTART"
+    ]
+   },
+   {
+    "id": "B4",
+    "name": "aeic_loop_dispatch_pass_caller_budget_reachable_ngspice",
+    "defect_present": true,
+    "evidence": {
+     "dispatch_spent0_req16_twice": [
+      "PASS",
+      "PASS"
+     ],
+     "dispatch_negative_request": {
+      "verdict": "PASS",
+      "agent": "sim",
+      "action": "run_bounded_sim",
+      "budget_remaining_sims": 116
+     },
+     "loop_py_pass_then_ngspice": true
+    }
+   },
+   {
+    "id": "B5",
+    "name": "m003_routine_budget_cap_caller_escalation",
+    "defect_present": true,
+    "evidence": {
+     "escalated_cap_dispatch": "EXECUTED"
+    }
+   },
+   {
+    "id": "B6",
+    "name": "m003_scope_change_resets_routine_budget",
+    "defect_present": true,
+    "evidence": {
+     "second_scope_dispatch": "EXECUTED"
+    }
+   },
+   {
+    "id": "B7",
+    "name": "m003_tool_not_bound_to_action_or_authorization_args",
+    "defect_present": true,
+    "evidence": {
+     "routine_id_ran_registered_tool": "EXECUTED",
+     "por42_record_ran_stub_altered_args_result": 778
+    }
+   },
+   {
+    "id": "B8",
+    "name": "m003_closure_substitution_and_artifact_reregistration",
+    "defect_present": true,
+    "evidence": {
+     "fingerprint_unchanged": true,
+     "artifact_hash_changed_silently": true,
+     "executed_result_x_plus_999": 1000
+    }
+   },
+   {
+    "id": "B9",
+    "name": "m003_backdated_now_revives_expired_authorization",
+    "defect_present": true,
+    "evidence": {
+     "backdated_dispatch": "EXECUTED"
+    }
+   },
+   {
+    "id": "B10",
+    "name": "m003_reservation_deletion_replay_events_unchecked",
+    "defect_present": true,
+    "evidence": {
+     "replay_after_row_delete": "EXECUTED"
+    }
+   },
+   {
+    "id": "B11",
+    "name": "m003_duplicate_arg_keys_collapse",
+    "defect_present": true,
+    "evidence": {
+     "executed_result_last_key_wins": 501
+    }
+   }
+  ],
+  "all_defects_reproduced": true
+ },
+ "tests": {
+  "run": 38,
+  "ok": true,
+  "output_tail": [
+   "Ran 38 tests in 0.096s",
+   "",
+   "OK"
+  ]
+ },
+ "bypasses": {
+  "B1_keyword_gate_paraphrase": "guarded_in_legacy_copy_original_live",
+  "B2_chief_next_caller_budget": "guarded_in_legacy_copy_original_live",
+  "B3_forged_decision_executor": "guarded_in_legacy_copy_original_live",
+  "B4_aeic_loop_dispatch_pass_ngspice": "guarded_in_legacy_copy_original_live",
+  "B5_routine_cap_escalation": "fixed_constructor_ceiling",
+  "B6_scope_budget_reset": "fixed_mission_action_key",
+  "B7_tool_action_auth_binding": "fixed_allowed_actions_bound_tool_artifact_args",
+  "B8_closure_reregistration": "fixed_fingerprint_live_recheck",
+  "B9_backdated_now": "fixed_durable_monotonic_last_seen",
+  "B10_reservation_deletion": "fixed_cross_verified_store_fail_closed",
+  "B11_duplicate_args": "fixed_strict_args"
+ },
+ "reserved_gates_preserved": [
+  "POR42",
+  "PhaseB147",
+  "screen14",
+  "foundry",
+  "adoption",
+  "freeze/A0",
+  "tapeout",
+  "RD012",
+  "G0",
+  "push"
+ ],
+ "live_reserved_execution": "none_stub_only",
+ "manifest_files": {
+  "REPORT.md": "8e5598d55bfd525c5b666c5d8048209d3a083a35b84c1f7d3aacdb5492660b13",
+  "ORIGINALS.md": "ba292586e821030990cc9e9b9ddc003305a04bfa362bf83bccf0d00b4fff9abe",
+  "TRUST_BOUNDARY.md": "9fba1413997f657597adf1857a60a1f6a337a8da3955c1ff98889cc9172d3dec",
+  "execution_control.py": "0812fdc1c92d0065ac6df375fdc5f00e6a246efd069cc92debc257b4590942a2",
+  "reproduce_failing_first.py": "b250e25d6ea91a974b9d292c9b6a4ed544b436cc4dab4373f1815978e1e815b5",
+  "replay.py": "30970c8cb4e21a5f62eb8ef9f8047e7595a98610bcc41ad32df93255802264ee",
+  "test_execution_control.py": "a9ddc970122824d384032b90ce3e4f7290d9bede3d2c0f1553746e046547c218",
+  "test_legacy_guards.py": "b25eebb998e98560ab9abad1fa7db82de2d4ac802925eec6669fe1db6617cec2",
+  "legacy/agents.py": "972cdd22ff804a60fb6a294654b7d07563ca42f857856b47eba2ee2c8de92234",
+  "legacy/authorization.py": "144c9aff042c44ba7448fdfe76e37e7898e3398e6a03fa98cce1b63c0014d4d6",
+  "legacy/aeic_loop_agents.py": "d2ee574015eab55e23ed101df61cb872d9c88fed8d60f563cc3298c722c7c65e"
+ },
+ "verdict": "PASS"
+}

@@ -1,0 +1,47 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Class mut_X2_wrong_net_flat (0):  Merged 39 parallel devices.
+Class ws_cascode_1to4 (1):  Merged 39 parallel devices.
+Subcircuit summary:
+Circuit 1: mut_X2_wrong_net_flat           |Circuit 2: ws_cascode_1to4                 
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (45->6)                          |nfet_03v3 (45->6)                          
+Number of devices: 6                       |Number of devices: 6                       
+Number of nets: 6                          |Number of nets: 6                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely with property errors.
+nfet_03v3:3 vs. nfet_03v3:BR1:
+ w circuit1: 5e-05   circuit2: 4e-05   (circuit2 = 80% of circuit1; delta=22.2%, cutoff=1%)
+nfet_03v3:2 vs. nfet_03v3:BO1:
+ w circuit1: 0.00015   circuit2: 0.00016   (circuit2 = 106.7% of circuit1; delta=6.45%, cutoff=1%)
+
+Subcircuit pins:
+Circuit 1: mut_X2_wrong_net_flat           |Circuit 2: ws_cascode_1to4                 
+-------------------------------------------|-------------------------------------------
+OUT                                        |OUT                                        
+VSS                                        |VSS                                        
+TOP                                        |TOP                                        
+VB                                         |VB                                         
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes mut_X2_wrong_net_flat and ws_cascode_1to4 are equivalent.
+
+Final result: Circuits match uniquely.
+Property errors were found.
+
+The following cells had property errors:
+ mut_X2_wrong_net_flat

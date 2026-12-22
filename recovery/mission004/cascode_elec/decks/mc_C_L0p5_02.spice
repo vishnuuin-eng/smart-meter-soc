@@ -1,0 +1,19 @@
+cascode1to4
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-13
+.param sw_stat_mismatch=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+Vdd vdd 0 3.3
+Iref vdd top 0.0001
+Xcref top top midr 0 nfet_03v3 w=6.0u l=0.5u m=2 par=2
+Xbref midr midr 0 0 nfet_03v3 w=6.0u l=0.5u m=2 par=2
+Xcout out top mido 0 nfet_03v3 w=9.6u l=0.5u m=5 par=5
+Xbout mido midr 0 0 nfet_03v3 w=9.6u l=0.5u m=5 par=5
+Vout out 0 1.65
+.control
+alter Vout = 1.65
+op
+echo PT 1.65
+print v(top) v(midr) v(mido) i(vout) i(vdd) @m.xbref.m0[vth] @m.xbref.m0[vdsat] @m.xbout.m0[gm] @m.xbout.m0[gds] @m.xbout.m0[id] @m.xcout.m0[vth] @m.xcout.m0[gm] @m.xcout.m0[gds]
+.endc
+.end
