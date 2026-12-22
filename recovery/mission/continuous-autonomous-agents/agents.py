@@ -1,3 +1,7 @@
+# MISSION005 PROMOTED: legacy execution path retired here; typed
+# boundary is sibling execution_control.py (ExecutionControl.dispatch,
+# durable replay/budget). Source: mission004/auth guarded copy.
+# Repo copies elsewhere not synced by this slice (PROVENANCE.md).
 """Shared-infra autonomous agent capabilities for the AEIC-GF180 mission.
 
 Offline analytic/prep only: no live ngspice/MC/build spend, no push, and every
@@ -26,10 +30,18 @@ def _load(name, rel):
     return mod
 
 def abstain(reason): return {"verdict": "ABSTAIN", "reason": reason, "live_spend": 0}
+_RESERVED_HINTS = RESERVED + ("por42", "por 42", "phase b147", "phase-b147",
+    "screen14", "screen 14", "promote", "production", "foundry", "freeze",
+    "a0", "rd-012", "rd012", "g0", "tapeout", "amplitude", "vpk", "routing")
 def gated(action):
-    a = action.lower()
-    hit = [r for r in RESERVED if r in a]
-    return {"verdict": "OWNER_APPROVAL_REQUIRED", "reserved": hit, "live_spend": 0} if hit else None
+    # MISSION004: deny-default; free text never authorizes, never None.
+    a = str(action).lower()
+    hit = [r for r in _RESERVED_HINTS if r in a]
+    if hit:
+        return {"verdict": "OWNER_APPROVAL_REQUIRED", "reserved": hit,
+                "live_spend": 0, "execution_ready": False}
+    return {"verdict": "DENY", "reason": "free_text_is_not_authorization",
+            "live_spend": 0, "execution_ready": False}
 
 # --- chief / architecture / research -------------------------------------
 def chief_next(tasks):
@@ -38,7 +50,9 @@ def chief_next(tasks):
     blocked = [t for t in tasks if t["status"].startswith(("blocked", "hold"))]
     rank = {"active": 0, "ready": 1, "prep": 2, "queued": 3}
     ready.sort(key=lambda t: rank.get(t["status"].split("_")[0], 9))
-    return {"verdict": "INFO", "next": ready[0]["id"] if ready else None,
+    # MISSION004: proposal-only; no bare "next" execution pick.
+    return {"verdict": "PROPOSAL_ONLY", "execution_ready": False, "next": None,
+            "next_proposal": ready[0]["id"] if ready else None,
             "ready": [t["id"] for t in ready], "blocked_or_hold": [t["id"] for t in blocked],
             "label": "[M] TASK_QUEUE.json"}
 
@@ -47,7 +61,7 @@ def architecture_trade(options, weights):
     if abs(sum(weights.values()) - 1.0) > 1e-9: return abstain("weights must sum to 1")
     scored, excluded = [], []
     for o in options:
-        if gated(o.get("action", "")): excluded.append(o["name"]); continue
+        if gated(o.get("action", ""))["verdict"] == "OWNER_APPROVAL_REQUIRED": excluded.append(o["name"]); continue
         if any(k not in o["scores"] for k in weights): return abstain(f"{o['name']} missing score [U]")
         scored.append((o["name"], round(sum(weights[k] * o["scores"][k] for k in weights), 6)))
     scored.sort(key=lambda x: -x[1])
@@ -93,14 +107,9 @@ def opt_pareto(candidates, keys):
             "abstained": [c["name"] for c in candidates if c not in usable], "label": "[M] caller metrics"}
 
 def sim_budget(cap, spent, requested, prior_unspent=0):
-    """Bounded-budget gate: unspent budget expires, never carries over."""
-    if requested <= 0: return abstain("non-positive request")
-    if spent + requested > cap:
-        return {"verdict": "FAIL", "reason": f"cap {cap} would be exceeded "
-                f"(spent {spent}+req {requested}); prior unspent {prior_unspent} expired, not reusable",
-                "live_spend": 0}
-    return {"verdict": "PASS", "remaining_after": cap - spent - requested, "live_spend": 0,
-            "label": "[M] ledger arithmetic; execution still needs its own approval"}
+    # MISSION004: caller-asserted budget retired; durable store decides.
+    return {"verdict": "DENY", "execution_ready": False, "live_spend": 0,
+            "reason": "legacy_caller_asserted_budget_retired_use_durable_store"}
 
 # --- verify / failure / physver -------------------------------------------
 def verify_claims(text):

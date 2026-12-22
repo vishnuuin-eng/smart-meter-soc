@@ -1,3 +1,7 @@
+# MISSION005 PROMOTED: legacy execution path retired here; typed
+# boundary is sibling execution_control.py (ExecutionControl.dispatch,
+# durable replay/budget). Source: mission004/auth guarded copy.
+# Repo copies elsewhere not synced by this slice (PROVENANCE.md).
 """Typed registry for the 17 AEIC agents (MISSION002 workstream D).
 
 Transforms continuous-autonomous-agents/agents.py (name/domain/capability/
@@ -279,23 +283,28 @@ def validate_registry(registry=REGISTRY):
 
 
 def dispatch(agent_name, action, spent_sims=0, requested_sims=0):
-    """Authorization + budget gate checked before any agent executes."""
+    """MISSION004 guarded: proposal/owner verdicts only, never PASS.
+    Execution requires typed ExecutionControl.dispatch with durable
+    replay/budget; caller-asserted spent_sims is not authority."""
     spec = REGISTRY.get(agent_name)
     if spec is None:
-        return {"verdict": "ABSTAIN", "reason": f"unknown agent {agent_name!r}", "live_spend": 0}
+        return {"verdict": "ABSTAIN", "reason": f"unknown agent {agent_name!r}",
+                "live_spend": 0, "execution_ready": False}
+    if (not isinstance(spent_sims, int) or isinstance(spent_sims, bool)
+            or not isinstance(requested_sims, int)
+            or isinstance(requested_sims, bool)
+            or spent_sims < 0 or requested_sims < 0):
+        return {"verdict": "DENY", "agent": agent_name, "action": action,
+                "reason": "invalid_or_negative_budget", "live_spend": 0,
+                "execution_ready": False}
     allowed = set(spec.auth_scope) | {EXTRA_AUTH.get(agent_name, "")}
     if action in RESERVED or action not in allowed:
-        if True:  # allowlist: anything not explicitly allowed escalates
-            return {"verdict": "OWNER_APPROVAL_REQUIRED", "agent": agent_name,
-                    "action": action, "reserved_gates": list(spec.reserved_gates),
-                    "live_spend": 0}
-    if requested_sims > 0 and spent_sims + requested_sims > spec.budget.max_live_sims:
-        return {"verdict": "FAIL", "agent": agent_name,
-                "reason": f"sim budget cap {spec.budget.max_live_sims} exceeded "
-                          f"(spent {spent_sims}+req {requested_sims}); unspent expires",
-                "live_spend": 0}
-    return {"verdict": "PASS", "agent": agent_name, "action": action,
-            "budget_remaining_sims": spec.budget.max_live_sims - spent_sims - requested_sims}
+        return {"verdict": "OWNER_APPROVAL_REQUIRED", "agent": agent_name,
+                "action": action, "reserved_gates": list(spec.reserved_gates),
+                "live_spend": 0, "execution_ready": False}
+    return {"verdict": "PROPOSAL_ONLY", "agent": agent_name, "action": action,
+            "reason": "legacy_dispatch_retired_use_typed_execution_control",
+            "live_spend": 0, "execution_ready": False}
 
 
 def registry_json():

@@ -73,7 +73,7 @@ def render_md(k):
              f"| AFE power tt / logic | {s['afe_power_mw_tt']} mW / {s['logic_mm2']} mm2 |",
              f"| AEIC equations / LUT points / holdout p95 | {e['registry_equations']} / {e['lut_points']} / {e['lut_holdout_gmid_p95_pct']}% |",
              f"| Headline CPA | {e['headline_cpa']} [U] |",
-             f"| Chief next unblocked | {k['chief_next']['next']} (ready {k['chief_next']['ready']}) |", "",
+             f"| Chief next proposal (not execution) | {k['chief_next']['next_proposal']} (ready {k['chief_next']['ready']}) |", "",
              "## AFE layout feasibility (reuse of continuous-layout-ip/area_ledger.py)", "",
              "| Scenario | Total mm2 | Gap vs 0.33 keepout (kum2) | Gap vs reserve (kum2) | Verdict |",
              "|---|---|---|---|---|"]
@@ -91,4 +91,5 @@ if __name__ == "__main__":
     (here / "KPI_DASHBOARD.md").write_text(render_md(k))
     print(json.dumps({"tasks": k["tasks"], "approvals_pending": k["approvals"]["pending_owner"],
                       "afe_nominal_gap_kum2": k["afe_layout"]["nominal"]["gap_kum2"],
-                      "chief_next": k["chief_next"]["next"]}, indent=1))
+                      "chief_next_proposal": k["chief_next"]["next_proposal"],
+                      "execution_ready": False}, indent=1))

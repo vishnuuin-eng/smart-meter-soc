@@ -10,14 +10,36 @@ final candidate. Promotion stays blocked: DRC/LVS/PEX NOT_RUN (no PDK deck).
 """
 from __future__ import annotations
 import hashlib, json, math, re
+from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from . import agents as A
 from .circuit import (PARAMS, REQ, analytic, check, holdout_cases, characterize_lut,
                       layout_geometry, run_ngspice)
 from .knowledge import KnowledgeBase
 from .promotion import evaluate_candidate, fresh_holdout
+from . import execution_control as EC
 
 SIM_BUDGET_CAP = 4  # ngspice runs for the whole demo; unspent expires
+
+def _ngspice_tool(W_um, L_um, outdir, tag):
+    metrics, status = run_ngspice(W_um, L_um, outdir, tag)
+    return {"metrics": metrics, "status": status}
+
+def _run_ngspice_typed(ctl, binding, W_um, L_um, outdir, tag):
+    """MISSION005: sole ngspice path = typed dispatch (durable budget/replay).
+    Legacy A.dispatch is proposal-only and must never gate execution."""
+    now = datetime.now(timezone.utc)
+    req = EC.ActionRequest(
+        EC.ActionId.ROUTINE_SIMULATION, EC.Mode.EXECUTION, "aeic-loop-demo",
+        frozenset({"aeic_loop_demo"}), SIM_BUDGET_CAP, 1,
+        now + timedelta(hours=1), tool_id="run_ngspice",
+        tool_fingerprint=binding["tool_fingerprint"],
+        artifact_sha256=binding["artifact_sha256"],
+        args=(("W_um", W_um), ("L_um", L_um),
+              ("outdir", str(outdir)), ("tag", tag)))
+    out = ctl.dispatch(req, now=now)["result"]
+    return out["metrics"], out["status"]
 
 
 def _stage(trace, stage, agent, verdict, detail, label):
@@ -67,6 +89,14 @@ def run_loop(outdir):
     out = Path(outdir); (out / "ngspice").mkdir(parents=True, exist_ok=True)
     trace, kb = [], KnowledgeBase(out / "knowledge")
     sims_spent = 0
+    ctl = EC.ExecutionControl(
+        out / "auth_store.sqlite", mission_id="aeic-loop-demo",
+        mission_scope={"aeic_loop_demo"},
+        routine_budget_caps={EC.ActionId.ROUTINE_SIMULATION: SIM_BUDGET_CAP})
+    binding = ctl.register_tool(
+        "run_ngspice", _ngspice_tool,
+        allowed_actions={EC.ActionId.ROUTINE_SIMULATION},
+        artifact_path=Path(__file__).parent / "circuit.py")
 
     # 1 requirements / 2 architecture / 3 equation
     _stage(trace, "requirements", "chief", "INFO",
@@ -102,9 +132,7 @@ def run_loop(outdir):
     W0, L0 = 25.0, 1.0
     m0 = analytic(W0, L0)
     _stage(trace, "sizing_initial", "analog", "INFO", m0, "[E]")
-    gate = A.dispatch("sim", "run_bounded_sim", spent_sims=sims_spent, requested_sims=1)
-    assert gate["verdict"] == "PASS", gate
-    sim0, status0 = run_ngspice(W0, L0, out / "ngspice", "initial")
+    sim0, status0 = _run_ngspice_typed(ctl, binding, W0, L0, out / "ngspice", "initial")
     sims_spent += 1 if status0 == "RAN" else 0
     _stage(trace, "simulation_initial", "sim", "INFO" if status0 == "RAN" else "NOT_RUN",
            {"status": status0, "metrics": sim0}, "[M]" if status0 == "RAN" else "[U]")
@@ -145,9 +173,7 @@ def run_loop(outdir):
             "note": "disclosed holdout is now regression, no longer unseen; fresh holdout guards final"}, "[E]")
 
     # 6b final sim + 12 independent verify
-    gate = A.dispatch("sim", "run_bounded_sim", spent_sims=sims_spent, requested_sims=1)
-    assert gate["verdict"] == "PASS", gate
-    sim2, status2 = run_ngspice(best2["W_um"], best2["L_um"], out / "ngspice", "final")
+    sim2, status2 = _run_ngspice_typed(ctl, binding, best2["W_um"], best2["L_um"], out / "ngspice", "final")
     sims_spent += 1 if status2 == "RAN" else 0
     _stage(trace, "simulation_final", "sim", "INFO" if status2 == "RAN" else "NOT_RUN",
            {"status": status2, "metrics": sim2, "analytic": best2}, "[M]" if status2 == "RAN" else "[U]")

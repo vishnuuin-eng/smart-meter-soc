@@ -1,0 +1,398 @@
+mission006_sliceB
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-13
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.options temp=27
+Vdd vdd 0 3.3
+Iref vdd TOP 100u
+Igen vdd VB 110u
+Vout OUT 0 1.65
+Vss VSS 0 0
+.option scale=5n
+X0 MIDO.t11 TOP VSS.t7 VSS.t6 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X1 MIDR.t0 TOP VSS.t33 VSS.t32 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X2 MIDO.t5 TOP VSS.t23 VSS.t22 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X3 MIDO.t12 TOP VSS.t9 VSS.t8 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X4 OUT VB MIDO.t18 VSS.t16 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X5 OUT VB MIDO.t28 VSS.t8 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X6 OUT VB MIDO.t17 VSS.t2 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X7 OUT VB MIDO.t22 VSS.t24 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X8 MIDO.t14 TOP VSS.t13 VSS.t12 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X9 TOP VB MIDR.t4 VSS.t32 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X10 MIDO.t10 TOP VSS.t5 VSS.t4 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X11 OUT VB MIDO.t30 VSS.t12 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X12 MIDO.t8 TOP VSS.t29 VSS.t28 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X13 OUT VB MIDO.t16 VSS.t0 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X14 OUT VB MIDO.t21 VSS.t22 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X15 VSS.t44 VSS.t42 VSS.t45 VSS.t43 nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=300
+X16 OUT VB MIDO.t24 VSS.t28 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X17 MIDR.t2 TOP VSS.t37 VSS.t36 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X18 VSS.t44 VSS.t42 VSS.t45 VSS.t43 nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=300
+X19 OUT VB MIDO.t19 VSS.t18 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X20 MIDO.t6 TOP VSS.t25 VSS.t24 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X21 TOP VB MIDR.t6 VSS.t36 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X22 OUT VB MIDO.t20 VSS.t20 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X23 MIDO.t15 TOP VSS.t15 VSS.t14 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X24 TOP VB MIDR.t7 VSS.t38 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X25 MIDR.t3 TOP VSS.t39 VSS.t38 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X26 MIDO.t0 TOP VSS.t1 VSS.t0 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X27 MIDR.t1 TOP VSS.t35 VSS.t34 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X28 MIDO.t3 TOP VSS.t19 VSS.t18 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X29 OUT VB MIDO.t29 VSS.t10 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X30 MIDO.t13 TOP VSS.t11 VSS.t10 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X31 OUT VB MIDO.t26 VSS.t4 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X32 MIDO.t7 TOP VSS.t27 VSS.t26 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X33 VB VB VSS.t41 VSS.t40 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X34 MIDO.t4 TOP VSS.t21 VSS.t20 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X35 VSS.t41 VSS.t48 VSS.t50 VSS.t40 nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=300
+X36 OUT VB MIDO.t25 VSS.t30 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X37 VSS.t53 VSS.t51 VSS.t54 VSS.t52 nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=300
+X38 MIDO.t1 TOP VSS.t3 VSS.t2 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X39 TOP VB MIDR.t5 VSS.t34 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X40 MIDO.t2 TOP VSS.t17 VSS.t16 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X41 MIDO.t9 TOP VSS.t31 VSS.t30 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X42 VSS.t53 VSS.t51 VSS.t54 VSS.t52 nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=2000 l=300
+X43 OUT VB MIDO.t23 VSS.t26 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X44 OUT VB MIDO.t27 VSS.t6 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+X45 OUT VB MIDO.t31 VSS.t14 nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=2000 l=300
+C0 MIDR.n0 MIDO.n0 8.86335f
+C1 MIDR.n0 VB 3.31596f
+C2 MIDR.n0 TOP 4.73389f
+C3 MIDO.n0 VB 12.214f
+C4 MIDO.n0 OUT 6.38854f
+C5 MIDO.n0 TOP 20.1793f
+C6 VB OUT 19.4602f
+C7 VB TOP 12.1325f
+R0 VSS.t43 VSS.n42 1.39189
+R1 VSS.n40 VSS.t0 1.39509
+R2 VSS.n38 VSS.t2 1.39509
+R3 VSS.n36 VSS.t16 1.39509
+R4 VSS.n34 VSS.t18 1.39509
+R5 VSS.n32 VSS.t32 1.39509
+R6 VSS.n30 VSS.t20 1.39509
+R7 VSS.n28 VSS.t22 1.39509
+R8 VSS.n26 VSS.t34 1.39509
+R9 VSS.n24 VSS.t24 1.39509
+R10 VSS.n22 VSS.t26 1.39509
+R11 VSS.n20 VSS.t40 1.39509
+R12 VSS.n18 VSS.t28 1.39509
+R13 VSS.n16 VSS.t30 1.39509
+R14 VSS.n14 VSS.t36 1.39509
+R15 VSS.n12 VSS.t4 1.39509
+R16 VSS.n10 VSS.t6 1.39509
+R17 VSS.n8 VSS.t38 1.39509
+R18 VSS.n6 VSS.t8 1.39509
+R19 VSS.n4 VSS.t10 1.39509
+R20 VSS.n2 VSS.t12 1.39509
+R21 VSS.n0 VSS.t14 1.39509
+R22 VSS.n43 VSS.t1 0.5855
+R23 VSS.n41 VSS.t3 0.5855
+R24 VSS.n39 VSS.t17 0.5855
+R25 VSS.n37 VSS.t19 0.5855
+R26 VSS.n35 VSS.t33 0.5855
+R27 VSS.n33 VSS.t21 0.5855
+R28 VSS.n31 VSS.t23 0.5855
+R29 VSS.n29 VSS.t35 0.5855
+R30 VSS.n27 VSS.t25 0.5855
+R31 VSS.n25 VSS.t27 0.5855
+R32 VSS.n21 VSS.t29 0.5855
+R33 VSS.n19 VSS.t31 0.5855
+R34 VSS.n17 VSS.t37 0.5855
+R35 VSS.n15 VSS.t5 0.5855
+R36 VSS.n13 VSS.t7 0.5855
+R37 VSS.n11 VSS.t39 0.5855
+R38 VSS.n9 VSS.t9 0.5855
+R39 VSS.n7 VSS.t11 0.5855
+R40 VSS.n5 VSS.t13 0.5855
+R41 VSS.n3 VSS.t15 0.5855
+R42 VSS VSS.t45 0.3305
+R43 VSS.n23 VSS.t50 0.2855
+R44 VSS.n1 VSS.t54 0.2855
+R45 VSS.t45 VSS.t42 0.1505
+R46 VSS.t42 VSS.t44 0.1505
+R47 VSS.t48 VSS.t50 0.1505
+R48 VSS.t41 VSS.t48 0.1505
+R49 VSS.t51 VSS.t54 0.1505
+R50 VSS.t53 VSS.t51 0.1505
+R51 VSS.t44 VSS.n43 0.1055
+R52 VSS.n41 VSS.t1 0.1055
+R53 VSS.n39 VSS.t3 0.1055
+R54 VSS.n37 VSS.t17 0.1055
+R55 VSS.n35 VSS.t19 0.1055
+R56 VSS.n33 VSS.t33 0.1055
+R57 VSS.n31 VSS.t21 0.1055
+R58 VSS.n29 VSS.t23 0.1055
+R59 VSS.n27 VSS.t35 0.1055
+R60 VSS.n25 VSS.t25 0.1055
+R61 VSS.n23 VSS.t27 0.1055
+R62 VSS.n21 VSS.t41 0.1055
+R63 VSS.n19 VSS.t29 0.1055
+R64 VSS.n17 VSS.t31 0.1055
+R65 VSS.n15 VSS.t37 0.1055
+R66 VSS.n13 VSS.t5 0.1055
+R67 VSS.n11 VSS.t7 0.1055
+R68 VSS.n9 VSS.t39 0.1055
+R69 VSS.n7 VSS.t9 0.1055
+R70 VSS.n5 VSS.t11 0.1055
+R71 VSS.n3 VSS.t13 0.1055
+R72 VSS.n1 VSS.t15 0.1055
+R73 VSS.n40 VSS.n41 15.1222
+R74 VSS.n38 VSS.n39 15.1222
+R75 VSS.n36 VSS.n37 15.1222
+R76 VSS.n34 VSS.n35 15.1222
+R77 VSS.n32 VSS.n33 15.1222
+R78 VSS.n30 VSS.n31 15.1222
+R79 VSS.n28 VSS.n29 15.1222
+R80 VSS.n26 VSS.n27 15.1222
+R81 VSS.n24 VSS.n25 15.1222
+R82 VSS.n22 VSS.n23 15.1222
+R83 VSS.n20 VSS.n21 15.1222
+R84 VSS.n18 VSS.n19 15.1222
+R85 VSS.n16 VSS.n17 15.1222
+R86 VSS.n14 VSS.n15 15.1222
+R87 VSS.n12 VSS.n13 15.1222
+R88 VSS.n10 VSS.n11 15.1222
+R89 VSS.n8 VSS.n9 15.1222
+R90 VSS.n6 VSS.n7 15.1222
+R91 VSS.n4 VSS.n5 15.1222
+R92 VSS.n2 VSS.n3 15.1222
+R93 VSS.n0 VSS.n1 15.1222
+R94 VSS.t52 VSS.t53 7.46441
+R95 VSS.n42 VSS.n43 15.1041
+R96 VSS.n43 VSS.t43 13.2073
+R97 VSS.n41 VSS.t0 13.2385
+R98 VSS.n39 VSS.t2 13.2385
+R99 VSS.n37 VSS.t16 13.2385
+R100 VSS.n35 VSS.t18 13.2385
+R101 VSS.n33 VSS.t32 13.2385
+R102 VSS.n31 VSS.t20 13.2385
+R103 VSS.n29 VSS.t22 13.2385
+R104 VSS.n27 VSS.t34 13.2385
+R105 VSS.n25 VSS.t24 13.2385
+R106 VSS.n23 VSS.t26 13.2385
+R107 VSS.n21 VSS.t40 13.2385
+R108 VSS.n19 VSS.t28 13.2385
+R109 VSS.n17 VSS.t30 13.2385
+R110 VSS.n15 VSS.t36 13.2385
+R111 VSS.n13 VSS.t4 13.2385
+R112 VSS.n11 VSS.t6 13.2385
+R113 VSS.n9 VSS.t38 13.2385
+R114 VSS.n7 VSS.t8 13.2385
+R115 VSS.n5 VSS.t10 13.2385
+R116 VSS.n3 VSS.t12 13.2385
+R117 VSS.n1 VSS.t14 13.2385
+R118 VSS.t53 VSS.n0 2143.28
+R119 VSS.t52 VSS.n0 128.175
+R120 VSS.n0 VSS.n2 406.065
+R121 VSS.n1 VSS.n2 3759.86
+R122 VSS.t14 VSS.n2 180.261
+R123 VSS.n2 VSS.n4 406.065
+R124 VSS.n3 VSS.n4 3759.86
+R125 VSS.t12 VSS.n4 180.261
+R126 VSS.n4 VSS.n6 406.065
+R127 VSS.n5 VSS.n6 3759.86
+R128 VSS.t10 VSS.n6 180.261
+R129 VSS.n6 VSS.n8 406.065
+R130 VSS.n7 VSS.n8 3759.86
+R131 VSS.t8 VSS.n8 180.261
+R132 VSS.n8 VSS.n10 406.065
+R133 VSS.n9 VSS.n10 3759.86
+R134 VSS.t38 VSS.n10 180.261
+R135 VSS.n10 VSS.n12 406.065
+R136 VSS.n11 VSS.n12 3759.86
+R137 VSS.t6 VSS.n12 180.261
+R138 VSS.n12 VSS.n14 406.065
+R139 VSS.n13 VSS.n14 3759.86
+R140 VSS.t4 VSS.n14 180.261
+R141 VSS.n14 VSS.n16 406.065
+R142 VSS.n15 VSS.n16 3759.86
+R143 VSS.t36 VSS.n16 180.261
+R144 VSS.n16 VSS.n18 406.065
+R145 VSS.n17 VSS.n18 3759.86
+R146 VSS.t30 VSS.n18 180.261
+R147 VSS.n18 VSS.n20 406.065
+R148 VSS.n19 VSS.n20 3759.86
+R149 VSS.t28 VSS.n20 180.261
+R150 VSS.n20 VSS.n22 406.065
+R151 VSS.n21 VSS.n22 3759.86
+R152 VSS.t40 VSS.n22 180.261
+R153 VSS.n22 VSS.n24 406.065
+R154 VSS.n23 VSS.n24 3759.86
+R155 VSS.t26 VSS.n24 180.261
+R156 VSS.n24 VSS.n26 406.065
+R157 VSS.n25 VSS.n26 3759.86
+R158 VSS.t24 VSS.n26 180.261
+R159 VSS.n26 VSS.n28 406.065
+R160 VSS.n27 VSS.n28 3759.86
+R161 VSS.t34 VSS.n28 180.261
+R162 VSS.n28 VSS.n30 406.065
+R163 VSS.n29 VSS.n30 3759.86
+R164 VSS.t22 VSS.n30 180.261
+R165 VSS.n30 VSS.n32 406.065
+R166 VSS.n31 VSS.n32 3759.86
+R167 VSS.t20 VSS.n32 180.261
+R168 VSS.n32 VSS.n34 406.065
+R169 VSS.n33 VSS.n34 3759.86
+R170 VSS.t32 VSS.n34 180.261
+R171 VSS.n34 VSS.n36 406.065
+R172 VSS.n35 VSS.n36 3759.86
+R173 VSS.t18 VSS.n36 180.261
+R174 VSS.n36 VSS.n38 406.065
+R175 VSS.n37 VSS.n38 3759.86
+R176 VSS.t16 VSS.n38 180.261
+R177 VSS.n38 VSS.n40 406.065
+R178 VSS.n39 VSS.n40 3759.86
+R179 VSS.t2 VSS.n40 180.261
+R180 VSS.n40 VSS.n42 406.065
+R181 VSS.n41 VSS.n42 3759.86
+R182 VSS.t0 VSS.n42 180.261
+R183 MIDR.t3 MIDR.t7 20.8268
+R184 MIDR.n0 MIDR.t1 20.8268
+R185 MIDR.t7 MIDR.t6 1.7705
+R186 MIDR.t6 MIDR.t2 0.3005
+R187 MIDR.n0 MIDR.t0 14.0456
+R188 MIDR.n0 MIDR.t4 25.9276
+R189 MIDR.t0 MIDR.t4 165.762
+R190 MIDR.t2 MIDR.n0 4.24447
+R191 MIDR.t2 MIDR.t5 156.74
+R192 MIDR.n0 MIDR.t5 12.2458
+R193 MIDO.t15 MIDO.n14 20.5568
+R194 MIDO.n0 MIDO.t1 20.5568
+R195 MIDO.n2 MIDO.t3 20.5568
+R196 MIDO.n4 MIDO.t5 20.5568
+R197 MIDO.n6 MIDO.t7 20.5568
+R198 MIDO.n8 MIDO.t9 20.5568
+R199 MIDO.n10 MIDO.t11 20.5568
+R200 MIDO.n12 MIDO.t13 20.5568
+R201 MIDO.n14 MIDO.t31 11.6502
+R202 MIDO.n13 MIDO.t14 11.2868
+R203 MIDO.n11 MIDO.t12 11.2868
+R204 MIDO.n9 MIDO.t10 11.2868
+R205 MIDO.n7 MIDO.t8 11.2868
+R206 MIDO.n5 MIDO.t6 11.2868
+R207 MIDO.n3 MIDO.t4 11.2868
+R208 MIDO.n1 MIDO.t2 11.2868
+R209 MIDO.n0 MIDO.t0 12.1959
+R210 MIDO.n0 MIDO.t16 21.7043
+R211 MIDO.t0 MIDO.t16 644.787
+R212 MIDO.n1 MIDO.n0 0.700809
+R213 MIDO.n1 MIDO.t17 26.4948
+R214 MIDO.n0 MIDO.t17 20.3808
+R215 MIDO.n2 MIDO.n1 0.696174
+R216 MIDO.n2 MIDO.t18 47.8158
+R217 MIDO.n1 MIDO.t18 36.7815
+R218 MIDO.n3 MIDO.n2 1.40905
+R219 MIDO.n3 MIDO.t19 53.2892
+R220 MIDO.n2 MIDO.t19 14.8029
+R221 MIDO.n4 MIDO.n3 0.696174
+R222 MIDO.n4 MIDO.t20 47.8158
+R223 MIDO.n3 MIDO.t20 36.7815
+R224 MIDO.n5 MIDO.n4 1.40905
+R225 MIDO.n5 MIDO.t21 53.2892
+R226 MIDO.n4 MIDO.t21 14.8029
+R227 MIDO.n6 MIDO.n5 0.696174
+R228 MIDO.n6 MIDO.t22 47.8158
+R229 MIDO.n5 MIDO.t22 36.7815
+R230 MIDO.n7 MIDO.n6 1.40905
+R231 MIDO.n7 MIDO.t23 53.2892
+R232 MIDO.n6 MIDO.t23 14.8029
+R233 MIDO.n8 MIDO.n7 0.696174
+R234 MIDO.n8 MIDO.t24 47.8158
+R235 MIDO.n7 MIDO.t24 36.7815
+R236 MIDO.n9 MIDO.n8 1.40905
+R237 MIDO.n9 MIDO.t25 53.2892
+R238 MIDO.n8 MIDO.t25 14.8029
+R239 MIDO.n10 MIDO.n9 0.696174
+R240 MIDO.n10 MIDO.t26 47.8158
+R241 MIDO.n9 MIDO.t26 36.7815
+R242 MIDO.n11 MIDO.n10 1.40905
+R243 MIDO.n11 MIDO.t27 53.2892
+R244 MIDO.n10 MIDO.t27 14.8029
+R245 MIDO.n12 MIDO.n11 0.696174
+R246 MIDO.n12 MIDO.t28 47.8158
+R247 MIDO.n11 MIDO.t28 36.7815
+R248 MIDO.n13 MIDO.n12 0.700809
+R249 MIDO.n13 MIDO.t29 26.4948
+R250 MIDO.n12 MIDO.t29 20.3808
+R251 MIDO.n14 MIDO.n13 0.696174
+R252 MIDO.n14 MIDO.t30 47.8158
+R253 MIDO.n13 MIDO.t30 36.7815
+C8 TOP VSS 43.0115f
+C9 OUT VSS 30.5337f
+C10 VB VSS 28.3649f
+C11 MIDR.t0 VSS 2.12416f
+C12 MIDR.n0 VSS 5.20888f
+C13 MIDR.t2 VSS 3.15315f
+C14 MIDR.t6 VSS 2.63267f
+C15 MIDR.t7 VSS 5.13271f
+.control
+alter Vout = 0.25
+op
+echo PT 0.25
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.3
+op
+echo PT 0.3
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.35
+op
+echo PT 0.35
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.4
+op
+echo PT 0.4
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.45
+op
+echo PT 0.45
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.5
+op
+echo PT 0.5
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.55
+op
+echo PT 0.55
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.6
+op
+echo PT 0.6
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.65
+op
+echo PT 0.65
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.7
+op
+echo PT 0.7
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.75
+op
+echo PT 0.75
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.8
+op
+echo PT 0.8
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 0.9
+op
+echo PT 0.9
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 1.0
+op
+echo PT 1.0
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 1.4
+op
+echo PT 1.4
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 1.65
+op
+echo PT 1.65
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+alter Vout = 1.9
+op
+echo PT 1.9
+print v(VB) v(TOP) v(MIDR.t4) v(MIDO.t18) i(Vout) @m.x1.m0[vth] @m.x1.m0[vdsat] @m.x0.m0[vth] @m.x0.m0[vdsat] @m.x0.m0[gm] @m.x0.m0[gds] @m.x9.m0[vth] @m.x9.m0[vdsat] @m.x4.m0[vth] @m.x4.m0[vdsat] @m.x4.m0[gm] @m.x4.m0[gds] @m.x33.m0[vth] @m.x33.m0[vdsat] @m.x33.m0[gm]
+.endc
+.end
