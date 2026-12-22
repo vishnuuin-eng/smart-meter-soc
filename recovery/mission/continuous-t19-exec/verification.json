@@ -1,0 +1,76 @@
+{
+ "checks": [
+  {
+   "check": "ledger_spent_3_cap19",
+   "pass_": true,
+   "detail": "{'total': 3}"
+  },
+  {
+   "check": "entries_3_rc",
+   "pass_": true,
+   "detail": "[0, 0, 1]"
+  },
+  {
+   "check": "gate_fail_stopped",
+   "pass_": true,
+   "detail": "{'verdict': 'FAIL', 'complete_all_19': False, 'stopping_failures': ['tol_F5_hot_im05_ultra: ngspice rc=1 contingency0 STOP'], 'spent': 3, 'cap': 19, 'expired_unspent': 16, 'gates': {}, 'phaseB147': 'HOLD; fresh owner decision required even if T19 PASS, re-priced TOL1', 'claim_if_pass': 'C05 tt/cold gated extraction at TOL1 only; hot/candB/F5 MC unclaimed', 'retained': 'F6 FAIL retained; PhaseB147 HOLD whatever T19 outcome; adoption/architecture/freeze HOLD; F5 preferred research candB fallback; fnoicor1/20mV/tt sigma FAIL retained; PPA unchanged die3.3 logic1.037 SRAM3.109 AFE4.77mW FW14718 CPA unknown'}"
+  },
+  {
+   "check": "tol_F5_hot_base_col_vout",
+   "pass_": true,
+   "detail": "['time', 'v(out)', 'v(n1)', 'v(nb_cascn)']"
+  },
+  {
+   "check": "tol_F5_hot_base_e_recompute",
+   "pass_": true,
+   "detail": "maxdev=0uV"
+  },
+  {
+   "check": "tol_F5_hot_ip05_col_vout",
+   "pass_": true,
+   "detail": "['time', 'v(out)', 'v(n1)', 'v(nb_cascn)']"
+  },
+  {
+   "check": "tol_F5_hot_ip05_e_recompute",
+   "pass_": true,
+   "detail": "maxdev=0uV"
+  },
+  {
+   "check": "ultra_timestep_too_small",
+   "pass_": true,
+   "detail": ""
+  },
+  {
+   "check": "ultra_error_recorded",
+   "pass_": true,
+   "detail": "ngspice rc=1"
+  },
+  {
+   "check": "no_TB_decks_run",
+   "pass_": true,
+   "detail": "['tol_F5_hot_base', 'tol_F5_hot_ip05', 'tol_F5_hot_im05_ultra']"
+  },
+  {
+   "check": "phaseB_hold",
+   "pass_": true,
+   "detail": ""
+  }
+ ],
+ "all_pass": true,
+ "diagnostic_not_gate": {
+  "m_max_uv": 0.3440320295311494,
+  "midpoint_uv": [
+   -0.02493690054450326,
+   -0.10500403235801059,
+   -0.051709701520678664,
+   -0.16930621749008878,
+   -0.08815139496135771,
+   -0.24896398287410193,
+   -0.1342693706218938,
+   -0.3440320295311494
+  ],
+  "K_row": 986.3029992987493,
+  "Q_uv": 673.6139237259332,
+  "note": "diagnostic only, T2 gate never evaluated because T-A stopped at deck3; not a pass claim"
+ }
+}

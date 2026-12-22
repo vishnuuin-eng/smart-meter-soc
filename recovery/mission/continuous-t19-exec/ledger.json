@@ -1,0 +1,40 @@
+{
+ "caps": {
+  "total": 19,
+  "contingency": 0
+ },
+ "counts": {
+  "total": 3
+ },
+ "entries": [
+  {
+   "n": 1,
+   "plan_n": 1,
+   "name": "tol_F5_hot_base",
+   "status": "done",
+   "t_start": 1797911744.298394,
+   "rc": 0,
+   "wall_s": 33.164
+  },
+  {
+   "n": 2,
+   "plan_n": 2,
+   "name": "tol_F5_hot_ip05",
+   "status": "done",
+   "t_start": 1797911778.940083,
+   "rc": 0,
+   "wall_s": 33.979
+  },
+  {
+   "n": 3,
+   "plan_n": 3,
+   "name": "tol_F5_hot_im05_ultra",
+   "status": "done",
+   "t_start": 1797911814.3030875,
+   "rc": 1,
+   "wall_s": 56.594
+  }
+ ],
+ "counting_rule": "every ngspice invocation=1 vs cap19 pre-incremented incl failures; contingency0 no retry; unspent expires no carry-over",
+ "approval": "owner approved tolerance-fence T19 cap19 only 2026-12-22 09:24 IST; offline12 REPORT exact decks/gates/stop; F6 FAIL retained PhaseB147 HOLD limits500/500/50"
+}
