@@ -1,0 +1,39 @@
+[
+ {
+  "vpk_mV": 201.0,
+  "nd_for_85dB_uVrms": 7.992,
+  "sndr_if_nd_3p25uV": 92.82
+ },
+ {
+  "vpk_mV": 100.0,
+  "nd_for_85dB_uVrms": 3.976,
+  "sndr_if_nd_3p25uV": 86.75
+ },
+ {
+  "vpk_mV": 50.0,
+  "nd_for_85dB_uVrms": 1.988,
+  "sndr_if_nd_3p25uV": 80.73
+ },
+ {
+  "vpk_mV": 20.0,
+  "nd_for_85dB_uVrms": 0.795,
+  "sndr_if_nd_3p25uV": 72.77
+ },
+ {
+  "pga8_input_noise_uV": 0.3,
+  "total_nd_uV": 0.505,
+  "sndr_20mV": 88.94
+ },
+ {
+  "pga8_input_noise_uV": 0.5,
+  "total_nd_uV": 0.644,
+  "sndr_20mV": 86.83
+ },
+ {
+  "pga8_input_noise_uV": 0.8,
+  "total_nd_uV": 0.897,
+  "sndr_20mV": 83.95
+ }
+]
+20mV 85dB requires nd <= 0.795 uVrms; current ceiling nd 3.25uV gap x 4.09
+PGA gain needed if pga noise 0.5: solve hypot(.5,3.25/G)<=0.795 -> G>= 5.26

@@ -1,0 +1,6 @@
+# ADC noise budget (analytic, SM-RECOVERY-008)
+Measured anchors: 201mVpk SNDR ~91dB f0 (C05 87.9), fnoicor=1 78.5-78.7 FAIL, 20mV ~70.9 FAIL, zero-flicker ceiling 72.77dB (nd~3.25uVrms assumed floor).
+Analytic (adc_budget.json): 85dB requires nd <=7.99uV @201mV, 3.98 @100mV, 1.99 @50mV, 0.795 @20mV. Gap at 20mV = 4.09x in voltage. No OTA resizing alone plausibly closes 4x nd without ~16x power/area (thermal) — architecture (gain ranging) required IF 85dB@20mV is product-mandatory (owner-unconfirmed; provisional point is 201mVpk).
+PGAx8: total nd = hypot(nd_pga_in, 3.25/8). nd_pga=0.5uV -> 0.644uV -> 86.83dB analytic (Mission003 corrected estimate 86.25dB with its assumptions; difference = nd assumptions, both ESTIMATED not measured). nd_pga must be <=0.69uV for 85dB at gain8; gain>=5.26 if nd_pga=0.5. PGA+chop is only both-closure candidate; chop cold FAIL gates it.
+Dominant at 20mV: input-referred noise floor (thermal+flicker), not quantization (shaped, ~91dB at 201mV implies quant+thermal nd consistent). Flicker dominates f1 corner (mult 3.38x, closure k<=1.320).
+Next bounded batch (<=24 sims, after Mission008): PGA transistor screen noise/offset/ripple at tt/ss/ff x chop on/off, acceptance nd_pga<=0.69uV, offset, headroom at 201mV bypass. NOT executed in this checkpoint (single-terminal, Mission008 running).
