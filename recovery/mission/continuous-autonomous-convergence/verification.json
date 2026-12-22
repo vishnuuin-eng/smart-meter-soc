@@ -1,0 +1,109 @@
+{
+ "checks": [
+  {
+   "name": "ledger cap",
+   "pass": true,
+   "detail": "spent=24/24"
+  },
+  {
+   "name": "ledger entries = results decks",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no duplicate deck names",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "bx_scr_x8 abort at phi1 edge",
+   "pass": true,
+   "detail": "t=23602ns cycle=7 node=vdd#branch"
+  },
+  {
+   "name": "bx8_stiff_pbfold abort at phi1 edge",
+   "pass": true,
+   "detail": "t=23602ns cycle=7 node=xota.nd1"
+  },
+  {
+   "name": "bx8_vh02 abort at phi1 edge",
+   "pass": true,
+   "detail": "t=20316ns cycle=6 node=pb_fold"
+  },
+  {
+   "name": "bx8_clock20n abort at phi1 edge",
+   "pass": true,
+   "detail": "t=20316ns cycle=6 node=pb_fold"
+  },
+  {
+   "name": "bx8_gmin1e10 abort at phi1 edge",
+   "pass": true,
+   "detail": "t=20316ns cycle=6 node=pb_fold"
+  },
+  {
+   "name": "bx8_vntol1e7 abort at phi1 edge",
+   "pass": true,
+   "detail": "t=23602ns cycle=7 node=vdd#branch"
+  },
+  {
+   "name": "bx8_gshunt abort at phi1 edge",
+   "pass": true,
+   "detail": "t=23602ns cycle=7 node=vdd#branch"
+  },
+  {
+   "name": "cross-tol spread TOL1/TOL2/gear <=10uV",
+   "pass": true,
+   "detail": "spread=0.0139uV {'tol2': -979.2084388660638, 'tol1': -979.2039910139772, 'gear_tol2': -979.1945462305773, 'default': -854.0270731474675}"
+  },
+  {
+   "name": "default tol shift reproduced >50uV",
+   "pass": true,
+   "detail": "shift=125.18uV"
+  },
+  {
+   "name": "x4 cycle1 vs tight j7 <=10uV",
+   "pass": true,
+   "detail": "cycle1=-213.742 ref=-213.869 diff=0.127uV"
+  },
+  {
+   "name": "stagger cycle1 vs exact cycle1 <=10uV",
+   "pass": true,
+   "detail": "stagger=-213.826 exact=-213.742 diff=-0.083uV"
+  },
+  {
+   "name": "stagger cycle1 tail <=50uV",
+   "pass": true,
+   "detail": "tail=-7.899uV"
+  },
+  {
+   "name": "stagger cycle1 D <=500uV",
+   "pass": true,
+   "detail": "D=13.079uV"
+  },
+  {
+   "name": "K positive ~986uV/mV archived",
+   "pass": true,
+   "detail": "K=973.90uV/mV"
+  },
+  {
+   "name": "midpoint resid <=10uV",
+   "pass": true,
+   "detail": "mid=-0.050uV e-=-213.83 e0=-700.73 e+=-1187.73"
+  },
+  {
+   "name": "follower err_long small",
+   "pass": true,
+   "detail": "err=0.879uV"
+  }
+ ],
+ "all_pass": true,
+ "cross_tol_e_long_uv": {
+  "tol2": -979.2084388660638,
+  "tol1": -979.2039910139772,
+  "gear_tol2": -979.1945462305773,
+  "default": -854.0270731474675
+ },
+ "cross_tol_spread_uv": 0.013892635486513427,
+ "K_cycle1_uv_per_mv": 973.900262017491,
+ "midpoint_resid_uv": -0.04978051837417752
+}

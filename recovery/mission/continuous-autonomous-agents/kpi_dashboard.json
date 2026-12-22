@@ -1,0 +1,206 @@
+{
+ "schema": "aeic-gf180-mission/kpi-baseline/1.0",
+ "source_updated": {
+  "task_queue": "2026-12-22-offline8",
+  "current_state": "2026-12-22-offline8-bv2-policyc"
+ },
+ "tasks": {
+  "total": 36,
+  "by_status_prefix": {
+   "done": 18,
+   "blocked": 11,
+   "ready": 3,
+   "queued": 1,
+   "prep": 1,
+   "hold": 1,
+   "active": 1
+  },
+  "done_frac": 0.5,
+  "blocked_or_hold": 12
+ },
+ "approvals": {
+  "total": 26,
+  "by_status_prefix": {
+   "pending": 16,
+   "hold": 1,
+   "paused": 1,
+   "consumed": 1,
+   "authorized": 1,
+   "executed": 6
+  },
+  "pending_owner": 16
+ },
+ "experiments_logged": 6,
+ "claims": {
+  "verdict": "INFO",
+  "claim_rows": 39,
+  "class_mentions": {
+   "REPRODUCED": 12,
+   "VERIFIED-EVIDENCE": 11,
+   "REPORTED-UNVERIFIED": 2,
+   "FAILED": 7,
+   "BLOCKED": 3,
+   "NOT-STARTED": 5,
+   "RETIRED": 1
+  },
+  "label": "[M] register text"
+ },
+ "defects": {
+  "verdict": "INFO",
+  "defect_rows": 32,
+  "by_severity": {
+   "Critical": 4,
+   "Major": 22,
+   "Minor": 6
+  },
+  "closed_mentions": [
+   "D-03",
+   "D-05",
+   "D-10",
+   "D-13",
+   "D-15",
+   "D-18",
+   "D-23"
+  ],
+  "label": "[M] register text"
+ },
+ "budgets_spent_cap": [
+  {
+   "budget": "candidate_c_ff_iteration",
+   "spent": 165,
+   "cap": 200
+  },
+  {
+   "budget": "regulated_bias_p1",
+   "spent": 83,
+   "cap": 84
+  },
+  {
+   "budget": "reg_recentring_proposal",
+   "spent": 116,
+   "cap": 248
+  },
+  {
+   "budget": "reg_cold_campaign",
+   "spent": 235,
+   "cap": 247
+  },
+  {
+   "budget": "b_split_151",
+   "spent": 10,
+   "cap": 151
+  },
+  {
+   "budget": "a2_az_cds_207",
+   "spent": 60,
+   "cap": 207
+  },
+  {
+   "budget": "b_triple_proposal",
+   "spent": 28,
+   "cap": 177
+  },
+  {
+   "budget": "branch_chop_cds_proposal",
+   "spent": 45,
+   "cap": 170
+  },
+  {
+   "budget": "b_redesign_v2_proposal",
+   "spent": 27,
+   "cap": 177
+  },
+  {
+   "budget": "flicker_policy_c_proposal",
+   "spent": 44,
+   "cap": 50
+  }
+ ],
+ "budget_utilisation": 0.475,
+ "smart_meter": {
+  "die_mm": "3.3x3.3",
+  "logic_mm2": 1.037,
+  "afe_power_mw_tt": 4.77,
+  "fw": {
+   "verdict": "PASS",
+   "fw_bytes": 14718,
+   "reserve_bytes": 1666,
+   "reserve_pct": 10.17,
+   "label": "[M] CURRENT_STATE"
+  },
+  "adc_sndr_spec_db": 85,
+  "routing": "DRT not converged; preserved 259 viol @iter4; 231@iter5 UNVERIFIED, do not cite",
+  "rtl_freeze": "candidate CP005-FREEZE-CANDIDATE-1 verified 33/33 hashes, form UNSIGNED, A0 not launched"
+ },
+ "aeic": {
+  "registry_equations": 36,
+  "lut_points": 40986,
+  "lut_holdout_gmid_p95_pct": 0.4,
+  "rd012": "HOLD",
+  "headline_cpa": "unknown"
+ },
+ "afe_layout": {
+  "low": {
+   "verdict": "CONDITIONAL",
+   "scenario": "low",
+   "total_mm2": 0.3132,
+   "keepout_mm2": 0.33,
+   "gap_kum2": -16.8,
+   "gap_vs_reserve_kum2": 16.2,
+   "fit_claimed": false,
+   "label": "[E]/[U] ledger rows; no layout drawn"
+  },
+  "nominal": {
+   "verdict": "FAIL",
+   "scenario": "nominal",
+   "total_mm2": 0.3962,
+   "keepout_mm2": 0.33,
+   "gap_kum2": 66.25,
+   "gap_vs_reserve_kum2": 99.25,
+   "fit_claimed": false,
+   "label": "[E]/[U] ledger rows; no layout drawn"
+  },
+  "high": {
+   "verdict": "FAIL",
+   "scenario": "high",
+   "total_mm2": 0.4849,
+   "keepout_mm2": 0.33,
+   "gap_kum2": 154.9,
+   "gap_vs_reserve_kum2": 187.9,
+   "fit_claimed": false,
+   "label": "[E]/[U] ledger rows; no layout drawn"
+  }
+ },
+ "chief_next": {
+  "verdict": "INFO",
+  "next": "C8",
+  "ready": [
+   "C8",
+   "T5",
+   "T6",
+   "T7",
+   "T9",
+   "T8"
+  ],
+  "blocked_or_hold": [
+   "T4",
+   "T10",
+   "T11",
+   "T12",
+   "C4",
+   "C10",
+   "C11",
+   "C15",
+   "C17",
+   "C20",
+   "C21",
+   "C22"
+  ],
+  "label": "[M] TASK_QUEUE.json"
+ },
+ "caveats": [
+  "Ledgers lag later offline16+/POR42/CHV26 work recorded outside these files; baseline is exactly what these ledgers say, labelled [M] as-file.",
+  "Headline CPA unknown [U]; no cost KPI claimed.",
+  "AFE areas [E]/[U] ledger rows, no layout drawn; fit NOT claimed."
+ ]
+}

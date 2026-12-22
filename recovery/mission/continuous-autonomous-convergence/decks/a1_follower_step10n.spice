@@ -1,0 +1,45 @@
+a1_follower_step10n
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.options temp=125
+.options reltol=3e-6 abstol=3e-13 vntol=3e-8
+.subckt bias_x vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Rnb nb_cascn vdd 140k
+Xmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=4 par=4
+Xmbnref nx pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xmbpref px pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbpcs pb_cascp pb_cascp px vdd pfet_03v3 w=10u l=4u m=4 par=4
+Rpb pb_cascp vss 162k
+.ends bias_x
+.subckt ota_x inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.ends ota_x
+Vdd vdd 0 3.6
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_x
+* follower F5_hot ff125 V3.6 inp 1.45->1.85 ramp10n Cl5p
+Vinp inp 0 PWL(0 1.45 600n 1.45 610n 1.85 3860n 1.85)
+Xota inp out out vdd 0 pb_tail pb_fold nb_cascn ota_x
+Cl out 0 5p
+.ic v(out)=1.45 v(nb_cascn)=1.91676225 v(pb_fold)=0.73877566 v(pb_tail)=2.60202989 v(pb_cascp)=1.93054546 v(xota.na)=2.09462929 v(xota.nd1)=1.34127264 v(xota.nd2)=1.34050411 v(xota.nb)=2.80529303 v(xota.no)=2.80499788 v(xota.nt)=2.41620820 v(xbg.nx)=1.0 v(xbg.px)=2.6
+.tran 0.5n 3860n 0 0.05n uic
+.control
+set numdgt=10
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/continuous-autonomous-convergence/decks/a1_follower_step10n.raw v(out) v(inp) v(nb_cascn) v(pb_fold) v(pb_tail) v(xota.nd1) v(xota.nd2) v(xota.na) v(xota.nb) v(xota.no) v(xota.nt)
+.endc
+.end

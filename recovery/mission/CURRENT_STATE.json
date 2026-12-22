@@ -1,6 +1,6 @@
 {
  "schema": "aeic-gf180-mission/current-state/1.0",
- "updated": "2026-12-22-offline8-bv2-policyc",
+ "updated": "2026-12-22-autonomous-checkpoint",
  "mission": "AEIC-GF180 Persistent Engineering Mission; smart meter = validation platform",
  "master_plan": "v1.1, 18 sprints, SMIC180 two-stage op-amp MVP (unchanged)",
  "commits": {
@@ -33,7 +33,24 @@
   "b_chop_offline6_smart": "593f050",
   "b_chop_offline6_aeic": "f62dd3b",
   "offline7_smart": "0cdb311",
-  "offline7_aeic": "e6a4afb"
+  "offline7_aeic": "e6a4afb",
+  "offline8_9_10_push_smart": "5144ccb",
+  "offline8_9_10_push_aeic": "f3a0025",
+  "extraction_chain_smart": "e262f8e",
+  "extraction_chain_aeic": "f2785762",
+  "auth_requests_smart": "f386704",
+  "auth_requests_aeic": "9b6ef6a",
+  "op1_smart": "498f5f4",
+  "op1_aeic": "fc1ab8f",
+  "chv26_smart": "e4aff76",
+  "chv26_aeic": "8e9d531",
+  "hostbuild_smart": "53b60bb",
+  "hostbuild_aeic": "872d879",
+  "por42_plan_smart": "efd96e1",
+  "por42_plan_aeic": "56a8ce0",
+  "por42_amended_smart": "4ca0c92",
+  "por42_amended_aeic": "f0981c3",
+  "autonomous_checkpoint": "THIS_COMMIT successor of 4ca0c92 (smart) / f0981c3 (AEIC); see CONTINUOUS_AUTONOMOUS_REPORT_2026-12-22.md"
  },
  "smart_meter": {
   "pdk": "GF180MCU gf180mcuD open_pdks 354ca965b3ea7bc881dc849e27f00d1e1d7a2376",
@@ -101,7 +118,17 @@
   "b_triple_proposal": "EXECUTED 28/177 owner 00:42 IST Phase1 FAIL Phase2 blocked unspent expires",
   "branch_chop_cds_proposal": "EXECUTED 45/170+0/32 owner 00:42 G1 FAIL both arms unspent expires",
   "b_redesign_v2_proposal": "EXECUTED PhaseA 27/177 FAIL owner 01:03 IST, PhaseB 0/147 not authorised, unspent expires",
-  "flicker_policy_c_proposal": "EXECUTED 44/50+8/8 owner 01:03 IST CONDITIONAL_PASS, A interim, contingency0/6 unspent6 expires, C0 pack not sent"
+  "flicker_policy_c_proposal": "EXECUTED 44/50+8/8 owner 01:03 IST CONDITIONAL_PASS, A interim, contingency0/6 unspent6 expires, C0 pack not sent",
+  "r_phase_a_prime_cap12": "EXECUTED FAIL 8/12 F6 midpoint falsified; Phase B HOLD",
+  "r_diagnostic_cap8": "EXECUTED G3-FAIL 7/8 tolerance fence required",
+  "t19_cap19_u18_cap18_ug19_cap19": "ALL STOPPED ngspice timestep-too-small at pb_fold, no circuit verdict, no retry; UG0-stop accepted, extraction qualification closed on that deck family",
+  "op1_cap1": "EXECUTED PASS 1/1, 19/19 devices saturation margins >0; foundry send NOT authorized",
+  "chv26_cap26": "EXECUTED 24/26; startup nb overshoot root cause CONFIRMED bandgap startup transient via ibp/ibn (332-407mV@1us -> ideal feed 10-48mV)",
+  "hostbuild_cap1": "EXECUTED PASS fit 838B vs 1666B reserve, 828B left, reserve 5.1%, exclusions mean real cost higher",
+  "por42": "AMENDED plan only, execution RESERVED owner approval + owner fills (L3/L9/topology T/acceptance/checker interval); raw <=50mV retained FAIL 6.6-8.1x",
+  "autonomous_convergence": "EXECUTED 24/24 ngspice; root cause = Vin 1ns step coincident with phi1 edge + ultra tolerance bundle; SCR+stagger/ramp50 extraction trustworthy (cycle>=1, spread 0.014uV); contract adoption decision pending, Phase B147 not licensed",
+  "autonomous_startup": "EXECUTED 18/18 screen decks (NOT POR42); Cpg20pF pg->vdd PASS screen nb 0.0/0.7mV typ/ss, vref peak~final; Cpg10pF unmeasured sweet spot; fit ABSTAIN",
+  "autonomous_agents": "OFFLINE CONDITIONAL_PASS; 17-agent registry tests 14/14, AEIC prototypes/autonomous tests 5/5, KPI baseline as-file offline8, AFE nominal 0.396mm2 overflow +66.25kum2 no fit"
  },
  "paused": "3-hourly smart-meter job paused 2026-12-21; do not resume without owner instruction",
  "verdicts": {
@@ -120,6 +147,23 @@
   "offline3": "CONDITIONAL_PASS sigma-split/dxmax-unregistered/D31-chV-cal; no fit/registration",
   "b_chop_offline6": "B Phase1 FAIL extraction; chop/CDS G1 FAIL cold/topology; offline6 freeze prep CONDITIONAL_PASS; adoption HOLD",
   "offline7": "CONDITIONAL_PASS offline proposals B177v2/chop-policy-c50+8-b48/SEC-DFT-POR; 0 live; OWNER_APPROVAL_REQUIRED",
-  "offline8_bv2_policyc": "CONDITIONAL_PASS evidence; B PhaseA FAIL, policyC pass, offline8 SEC/layout/AEIC pass; OWNER_APPROVAL_REQUIRED adoption HOLD"
+  "offline8_bv2_policyc": "CONDITIONAL_PASS evidence; B PhaseA FAIL, policyC pass, offline8 SEC/layout/AEIC pass; OWNER_APPROVAL_REQUIRED adoption HOLD",
+  "offline9_10_next_mission": "CONDITIONAL_PASS; noise closure k<=1.320 (min k_max 1.319582 ss/125C), AFE strip overflow retained",
+  "extraction_chain": "FAIL/STOP preserved; UG0-stop accepted 2026-12-22, revival only via different deck/measurement",
+  "op1": "PASS extraction 1/1; foundry send NOT authorized (S1+OWNER_FILL separate)",
+  "chv26": "Root cause CONFIRMED; POR/bias_valid gating contains, does not cure raw overshoot",
+  "hostbuild_por": "Host-build PASS bounded; POR42 amended diagnostic plan awaiting owner fills + execution approval",
+  "autonomous_checkpoint": "CONDITIONAL_PASS evidence: convergence root cause + trustworthy SCR+stagger extraction; Cpg soft-start screen PASS (not POR42/production); agents/KPI offline pass; adoption/architecture/freeze/Phase B147/foundry/screen14/POR42-execution HOLD; fnoicor=1 and 20mV FAIL retained; PPA unchanged, CPA unknown"
+ },
+ "autonomous_checkpoint": {
+  "dirs": [
+   "continuous-autonomous-convergence",
+   "continuous-autonomous-startup",
+   "continuous-autonomous-agents"
+  ],
+  "aeic_extra": "prototypes/autonomous",
+  "excluded_from_push_zip": "*.raw (convergence raws 3.6GB local under MANIFEST.sha256) and __pycache__/*.pyc; text decks/logs/results/scripts/reports included",
+  "ppa": "unchanged: die 3.3x3.3mm, logic 1.037mm2, SRAM 3.109mm2, AFE 4.77mW tt, FW 14718B, CPA unknown",
+  "candidates": "F5 PREFERRED_RESEARCH_CANDIDATE, candB fallback, production adoption HOLD"
  }
 }

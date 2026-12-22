@@ -1,0 +1,104 @@
+* Bandgap reference + bias distribution for GF180MCU sigma-delta ADC
+* (3.3V devices). Opamp-servoed Brokaw core (ota_fc_v3 as the servo
+* amplifier, milestone 5w) using vertical PNPs, feeding
+* bias_gen.spice and the
+* comparator tails (comp_latch.spice) with regulated currents -- no
+* ideal sources, no hand-set voltages in the signal path.
+*
+* Core: opamp forces nt1 = nt2 (servo error ~pg/Aol ~ 2.3V/65dB
+* ~1.3mV, absorbed by the R1 trim). Then Veb1 = Veb2 + I*R1 with
+* Veb1-Veb2 = Vt*ln(8) => I = Vt*ln(8)/R1 (PTAT) by construction.
+*   Q1 pnp_10p00x10p00 x1 (e=nt1, b=c=vss), Mp1 mirror to nt1
+*   Q2 pnp_10p00x10p00 x8 PARALLEL behind R1 (e=e2), Mp2 to nt2
+*     NOTE: par= does NOT scale Is in this PDK ngspice subckt
+*     (measured: par=8 identical to par=1) -- area ratios use
+*     parallel instances, like w*m fingers for MOS.
+*   Q3 x1 behind R2 -> Vref = Veb3 + I*R2 (~1.2V, R2 trimmed in
+*     sim for zero TC; hi-Z load only, output at top of R2)
+*   R1/R2: ppolyf_u (350 ohm/sq tt, TC1=-9e-5/K near-zero TC).
+*     R1 = 114u/4u (28.5 sq, ~10.0k), R2 = 1072u/4u (268 sq,
+*     ~93.8k); W=4u serpentines. Re-trimmed in 5w for the
+*     zero-offset v3 servo: R1 sets Icore=6.0uA (ibp=12uA),
+*     R2/R1=9.40 sets zero TC at Vref~1.216V (the old v2-servo
+*     trim R1=128u/R2=893u, ratio 6.98, only zeroed TC because
+*     the v2 offset itself was PTAT -- see BANDGAP_LP_RESULTS.md).
+* Polarity: ota out rises with (inp-inn); inp=nt2, inn=nt1 gives
+* negative feedback (nt1>nt2 -> pg falls -> I rises -> nt2 catches
+* up). Finite-gain residual and PNP beta TC (tbf1=4.3e-3/K
+* compresses dVbe vs T: measured 44->58mV over -40..125C in the
+* diode-Mp1 iteration vs ideal Vt*ln8 42->71mV) are absorbed by
+* the R1/R2 trims; residual bow measured in PVT sims.
+*
+* Opamp bias (breaks the bandgap<->bias_gen circularity): a
+* bias_gen_lp instance whose two reference diodes are resistor-fed
+* at ~3uA (milestone 5w: was 12uA into bias_gen + ota_fc_v2,
+* ~154uA of this block's 256uA supply; the servo only holds a DC
+* core so ~kHz loop bandwidth suffices). XRpb pb_tail->vss ~716k
+* sinks ~3uA from the PMOS diode; XRnb vdd->pb_fold ~816k pushes
+* ~3uA into the NMOS diode; both ppolyf_u_1k (1k ohm/sq) so the
+* 4x resistance costs no extra poly area vs the old 179k/204k
+* ppolyf_u. ota_fc_v3 (step 5m) replaces v2 as servo: its
+* systematic offset is ~0mV vs v2's +9.5mV, which had inflated
+* Icore +16% and was trimmed into R1/R2 -- R1/R2 re-trimmed in
+* 5w (see BANDGAP_LP_RESULTS.md). Resistor-fed bias varies with
+* VDD/PVT -- the servo absorbs it (gain/offset move, nt1=nt2
+* still enforced).
+*
+* Outputs (unit W10u L2u m1 = Icore ~6uA, gates = pg from opamp):
+* PMOS diode loads (pb_tail, comp pb_t1) need a current SINK to
+* vss; NMOS diode loads (pb_fold, comp pb_t2) need a SOURCE.
+*   ibp  NMOS sink m2   -> 12uA out of bias_gen pb_tail node
+*   ibn  PMOS source m2 -> 12uA into bias_gen pb_fold node
+*   icp1 NMOS sink m4   -> 24uA out of comp stage-1 tail diode
+*        node pb_t1 (design 25uA at W10u L2u m1)
+*   icn2 PMOS source m3 -> 18uA into comp stage-2 tail diode
+*        node pb_t2 (design 15uA; +20% eval current, documented)
+*   NMOS mirror diode Mn0 is fed by PMOS mirror Mp6 (1x).
+*
+* Startup: seed resistor Rseed (2M ppolyf_u_1k, vdd->nt1). At the
+* degenerate point nt1 rises to ~Veb1(1.3uA) ~0.62V while nt2=0;
+* the opamp drives pg down, mirrors turn on, servo locks. At the
+* operating point Rseed adds (vdd-nt1)/2M ~1.3uA to Ie1 only --
+* systematic dVbe shift (~Vt*ln(1+1.3/6) ~ +5mV) absorbed by the
+* R1 trim. (Failed iterations measured: cap-coupled starter
+* needs fast dV/dt; separate Mp0+Rsu reference gives Rsu-set
+* flat current; common-top loses Ie1=I_R1; diode-connected Mp1
+* without opamp biases at Mp1 load-line current ~176uA, not
+* dVbe/R1. See BANDGAP_RESULTS.md.)
+
+.subckt bandgap_pgclamp vdd vss vref ibp ibn icp1 icn2
+* ---- servo opamp (ota_fc_v3, Ibias=3uA) + resistor-fed bias_gen_lp ----
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_fc_v3
+* ---- branch 1: Mp1 mirror + Q1 x1 (e=nt1) ----
+Xmp1 nt1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xq1 vss vss nt1 pnp_10p00x10p00
+* ---- branch 2: Mp2 mirror + R1 + Q2 x8 parallel (e=e2) ----
+Xmp2 nt2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+* ---- branch 3: Mp3 mirror + R2 + Q3 x1; Vref at top of R2 ----
+Xmp3 vref pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+XR2 vref e3 vdd ppolyf_u r_length=1072u r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+* ---- PMOS current sources (into NMOS diode loads) ----
+Xmp6 nn pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmp7 ibn pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmp8 icn2 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+* ---- NMOS current sinks (out of PMOS diode loads) ----
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=2u m=4 par=4
+* ---- startup seed (2M: 2000 sq @1k ohm/sq ppolyf_u_1k) ----
+XRseed vdd nt1 vss ppolyf_u_1k r_length=8000u r_width=4u
+Xpgcl pg pg vdd vdd pfet_03v3 w=2u l=20u m=1
+.ends bandgap
