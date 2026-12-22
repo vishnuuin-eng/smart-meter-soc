@@ -1,0 +1,142 @@
+{
+ "checks": {
+  "F1_no_stale": {
+   "pass": true,
+   "detail": "[]"
+  },
+  "F1_ratio_tt": {
+   "pass": true,
+   "detail": "3.3741730233836873"
+  },
+  "F1_ratio_mean_range": {
+   "pass": true,
+   "detail": ""
+  },
+  "F1_sndr_78p7": {
+   "pass": true,
+   "detail": ""
+  },
+  "F1_share_input": {
+   "pass": true,
+   "detail": "rec 54.21/51.88"
+  },
+  "F1_share_fold": {
+   "pass": true,
+   "detail": "rec 34.39/33.52"
+  },
+  "F1_share_mirror_src": {
+   "pass": true,
+   "detail": "rec 11.40/11.79"
+  },
+  "F1_area_factor": {
+   "pass": true,
+   "detail": "4.919"
+  },
+  "F1_breakeven": {
+   "pass": true,
+   "detail": "1.5197488842342646"
+  },
+  "F2_fingers_bulk": {
+   "pass": true,
+   "detail": ""
+  },
+  "F2_unrecorded_flagged": {
+   "pass": true,
+   "detail": "19"
+  },
+  "F3_provenance": {
+   "pass": true,
+   "detail": ""
+  },
+  "F3_pdk_rev_owner_fill": {
+   "pass": true,
+   "detail": ""
+  },
+  "F3_current_state_pdk": {
+   "pass": true,
+   "detail": ""
+  },
+  "F3_current_state_retained": {
+   "pass": true,
+   "detail": ""
+  },
+  "F4_questions": {
+   "pass": true,
+   "detail": ""
+  },
+  "F5_branches": {
+   "pass": true,
+   "detail": ""
+  },
+  "F6_sender_placeholders": {
+   "pass": true,
+   "detail": ""
+  },
+  "F6_sheet_owner_fill": {
+   "pass": true,
+   "detail": ""
+  },
+  "redaction_pack": {
+   "pass": true,
+   "detail": "{'forbidden_hits': [], 'amber_present': ['smart-meter', '85 dB', '201 mV', '130/1.8', '110/7.9', '30/2', '120/4', '40/4', '48 \u00b5A', '60 \u00b5A', '1.52', 'chopping'], 'emails': [], 'urls': [], 'public_safe': False}"
+  },
+  "redaction_annex": {
+   "pass": true,
+   "detail": "{'forbidden_hits': [], 'amber_present': ['85 dB', '201 mV', '130/1.8', '110/7.9', '30/2', '120/4', '1.52'], 'emails': [], 'urls': [], 'public_safe': False}"
+  },
+  "private_nda_only": {
+   "pass": true,
+   "detail": ""
+  },
+  "not_sent_hold": {
+   "pass": true,
+   "detail": ""
+  },
+  "annex_c4_k1.0": {
+   "pass": true,
+   "detail": "87.79"
+  },
+  "annex_c4_k1.52": {
+   "pass": true,
+   "detail": "85.0"
+  },
+  "annex_c4_k3.37": {
+   "pass": true,
+   "detail": "78.7"
+  }
+ },
+ "all_pass": true,
+ "n_checks": 26,
+ "owner_fill_pack": [
+  "Every `OWNER_FILL` field must be completed and approved by the owner",
+  "- Sender (person / organisation / role): `OWNER_FILL`",
+  "- Recipient organisation + named contact / ticket route: `OWNER_FILL`",
+  "aggregator): `OWNER_FILL`",
+  "- Confidentiality marking + NDA reference: `OWNER_FILL`",
+  "- Reply deadline + escalation contact: `OWNER_FILL`",
+  "- Volume / timeline context to disclose (none / range / exact): `OWNER_FILL`",
+  "- PDK revision string approved for disclosure: `OWNER_FILL`",
+  "approved for disclosure: `OWNER_FILL`.",
+  "- Simulator: ngspice version `OWNER_FILL` (confirm version string to",
+  "`OWNER_FILL` if disclosure of the derivation is approved.",
+  "| mirror source (ref + out) | pfet_03v3 | 30/2 | m3 | vdd | `OWNER_FILL` \u2014 not recorded, see below |",
+  "| mirror cascode (each) | pfet_03v3 | 120/4 | m12 | its source node | `OWNER_FILL` \u2014 not recorded |",
+  "| NMOS cascode (each) | nfet_03v3 | 40/4 | m4 | its source node | `OWNER_FILL` \u2014 not recorded |",
+  "| tail source | pfet_03v3 | 80/2 | m8 | vdd | `OWNER_FILL` \u2014 not recorded |",
+  "`OWNER_FILL` (flicker decks were run at 3.3 V only).",
+  "separate owner approval, or owner-supplied values: `OWNER_FILL`.",
+  "## Decision mapping (pre-agreed; disposition owner: `OWNER_FILL`)",
+  "owner: `OWNER_FILL`."
+ ],
+ "owner_fill_annex": [
+  "marking: `OWNER_FILL` (see pack header)."
+ ],
+ "owner_fill_sheet_count": 15,
+ "public_safe": false,
+ "sent": false,
+ "live_spend": {
+  "ngspice": 0,
+  "mc": 0,
+  "behavioural": 0
+ }
+}

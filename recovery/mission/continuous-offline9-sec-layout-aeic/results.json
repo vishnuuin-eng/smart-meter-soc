@@ -1,0 +1,372 @@
+{
+ "comparator": {
+  "tt": {
+   "tau_ns_2pt_fit_S": 4.184,
+   "delay_ns_extrapolated_S": {
+    "0.1": 102.9,
+    "0.5": 96.1,
+    "1": 93.2,
+    "2": 90.3,
+    "5": 86.5,
+    "20": 80.7,
+    "50": 76.9
+   },
+   "margin_to_381ns_at_5mV_M": 294.5,
+   "vid_floor_mv_for_381ns_S": 0.0
+  },
+  "ss": {
+   "tau_ns_2pt_fit_S": 11.686,
+   "delay_ns_extrapolated_S": {
+    "0.1": 299.0,
+    "0.5": 280.2,
+    "1": 272.1,
+    "2": 264.0,
+    "5": 253.3,
+    "20": 237.1,
+    "50": 226.4
+   },
+   "margin_to_381ns_at_5mV_M": 127.7,
+   "vid_floor_mv_for_381ns_S": 9e-05
+  },
+  "ff": {
+   "tau_ns_2pt_fit_S": 2.885,
+   "delay_ns_extrapolated_S": {
+    "0.1": 51.6,
+    "0.5": 46.9,
+    "1": 44.9,
+    "2": 42.9,
+    "5": 40.3,
+    "20": 36.3,
+    "50": 33.7
+   },
+   "margin_to_381ns_at_5mV_M": 340.7,
+   "vid_floor_mv_for_381ns_S": 0.0
+  },
+  "metastability": {
+   "ss_margin_ns_M": 127.69999999999999,
+   "exp(-margin/tau_ss)_S": 1.7952793838035238e-05,
+   "note": "P(err)~P(|Vid|<Vmeta)*factor; Vid distribution + Vmeta [U]; factor alone is NOT an error rate. 2-pt fit has 0 dof: tau/A_pre/t_pre not separable until log sweep (C3 S5.1)."
+  },
+  "kickback_budget": {
+   "dV_allow_uV_P": 100,
+   "Cf2_pF_M": 1.0,
+   "Qkick_max_fC_S": 0.09999999999999999,
+   "note": "0.1 fC ceiling at [P] 100uV; measured Qkick [U]."
+  },
+  "energy": {
+   "pJ_per_decision_tt_M": 22,
+   "power_uW_3ch_at_fs_S": {
+    "4000": 0.26,
+    "8000": 0.53,
+    "16000": 1.06,
+    "64000": 4.22
+   },
+   "fs_U": null
+  },
+  "offset_noise": {
+   "sigma_offset_mV_M": 0.72,
+   "sigma_noise_mV_U": null,
+   "sigma_total_mV_if_noise_S": {
+    "0.1": 0.727,
+    "0.25": 0.762,
+    "0.5": 0.877,
+    "1.0": 1.232
+   },
+   "note": "offset-class 0.72 must not be relabelled noise (C3)."
+  }
+ },
+ "priority": {
+  "base_score_P": {
+   "comparator": 22,
+   "switch_D27": 20,
+   "bandgap_bias": 17,
+   "chop_az_cds": 14,
+   "por": 17,
+   "two_stage_miller": 17
+  },
+  "rank_range_weight_sweep_S": {
+   "comparator": [
+    1,
+    1
+   ],
+   "switch_D27": [
+    2,
+    2
+   ],
+   "two_stage_miller": [
+    3,
+    5
+   ],
+   "bandgap_bias": [
+    3,
+    4
+   ],
+   "por": [
+    3,
+    5
+   ],
+   "chop_az_cds": [
+    6,
+    6
+   ]
+  },
+  "offline8_score_cited": {
+   "comparator": 12,
+   "switch": 11,
+   "bandgap_bias": 10
+  }
+ },
+ "o1": {
+  "cases": {
+   "1k_lo": {
+    "pair_kum2_E": 4,
+    "net_subtotal_kum2_E": [
+     1.47,
+     2.42
+    ],
+    "total_relief_x1.25routing_S": [
+     1.83,
+     3.02
+    ],
+    "pct_of_gap66.89_S": [
+     2.7,
+     4.5
+    ],
+    "pair_exceeds_bias_row_high20": false
+   },
+   "1k_hi": {
+    "pair_kum2_E": 8,
+    "net_subtotal_kum2_E": [
+     5.47,
+     6.42
+    ],
+    "total_relief_x1.25routing_S": [
+     6.83,
+     8.02
+    ],
+    "pct_of_gap66.89_S": [
+     10.2,
+     12.0
+    ],
+    "pair_exceeds_bias_row_high20": false
+   },
+   "350_lo": {
+    "pair_kum2_E": 25,
+    "net_subtotal_kum2_E": [
+     22.47,
+     23.42
+    ],
+    "total_relief_x1.25routing_S": [
+     28.09,
+     29.27
+    ],
+    "pct_of_gap66.89_S": [
+     42.0,
+     43.8
+    ],
+    "pair_exceeds_bias_row_high20": true
+   },
+   "350_hi": {
+    "pair_kum2_E": 50,
+    "net_subtotal_kum2_E": [
+     47.47,
+     48.42
+    ],
+    "total_relief_x1.25routing_S": [
+     59.34,
+     60.52
+    ],
+    "pct_of_gap66.89_S": [
+     88.7,
+     90.5
+    ],
+    "pair_exceeds_bias_row_high20": true
+   }
+  },
+  "breakeven_pair_kum2_E": [
+   1.58,
+   2.53
+  ],
+  "double_count_flag": "350 pair 25-50 > entire bias_gen row high 20: roll-up cannot contain the full pair, so booking 22.5-48.4 against R0 double-counts unless baseline restated (D1). 1k pair 4-8 fits inside row range.",
+  "bookable": false,
+  "gate": "signed baseline D1 + REG adoption (HOLD, MC FAIL retained)"
+ },
+ "o2": {
+  "array_kum2_ch_M": 24.024,
+  "functional_kum2_ch_E": 7.09,
+  "dummy_kum2_ch_E": 16.93,
+  "implied_ring_width_um_S": 35.4,
+  "one_shared_side_kum2_S": 5.52,
+  "a_3ch_row_2_interfaces_kum2_S": 11.04,
+  "a_pct_of_dummy_pool_S": 21.7,
+  "c_edge_only_2_outer_sides_removed_kum2_S": 11.04,
+  "prior_fraction_cases_kum2_E": {
+   "0.25": 12.7,
+   "0.4": 20.3,
+   "0.5": 25.4,
+   "1.0": 50.8
+  },
+  "full_deletion_total_relief_S": 63.5,
+  "full_deletion_closes_gap": false,
+  "note": "Even 100% dummy deletion (matching basis destroyed, rejected) relieves 63.5 < 66.89 gap. Geometry case (a) ~2 shared sides is far below 40% pool case: 40% needs Int1+Int2 combined array (b) or narrower ring redesign, not adjacency alone [S]. Ring width uniform assumption."
+ },
+ "stacks": {
+  "need_subtotal_cut_kum2": 53.51,
+  "combos_S": {
+   "O1_1k_mid+O2_25%_haircut0%": {
+    "total_relief_kum2_S": 20.8,
+    "residual_gap_S": 46.1,
+    "residual_vs_reserve_S": 79.1
+   },
+   "O1_1k_mid+O2_25%_haircut20%": {
+    "total_relief_kum2_S": 16.6,
+    "residual_gap_S": 50.2,
+    "residual_vs_reserve_S": 83.2
+   },
+   "O1_1k_mid+O2_40%_haircut0%": {
+    "total_relief_kum2_S": 30.3,
+    "residual_gap_S": 36.6,
+    "residual_vs_reserve_S": 69.6
+   },
+   "O1_1k_mid+O2_40%_haircut20%": {
+    "total_relief_kum2_S": 24.3,
+    "residual_gap_S": 42.6,
+    "residual_vs_reserve_S": 75.6
+   },
+   "O1_1k_mid+O2_50%_haircut0%": {
+    "total_relief_kum2_S": 36.7,
+    "residual_gap_S": 30.2,
+    "residual_vs_reserve_S": 63.2
+   },
+   "O1_1k_mid+O2_50%_haircut20%": {
+    "total_relief_kum2_S": 29.3,
+    "residual_gap_S": 37.5,
+    "residual_vs_reserve_S": 70.5
+   },
+   "O1_350_mid+O2_25%_haircut0%": {
+    "total_relief_kum2_S": 60.2,
+    "residual_gap_S": 6.7,
+    "residual_vs_reserve_S": 39.7
+   },
+   "O1_350_mid+O2_25%_haircut20%": {
+    "total_relief_kum2_S": 48.1,
+    "residual_gap_S": 18.7,
+    "residual_vs_reserve_S": 51.7
+   },
+   "O1_350_mid+O2_40%_haircut0%": {
+    "total_relief_kum2_S": 69.7,
+    "residual_gap_S": -2.8,
+    "residual_vs_reserve_S": 30.2
+   },
+   "O1_350_mid+O2_40%_haircut20%": {
+    "total_relief_kum2_S": 55.8,
+    "residual_gap_S": 11.1,
+    "residual_vs_reserve_S": 44.1
+   },
+   "O1_350_mid+O2_50%_haircut0%": {
+    "total_relief_kum2_S": 76.1,
+    "residual_gap_S": -9.2,
+    "residual_vs_reserve_S": 23.8
+   },
+   "O1_350_mid+O2_50%_haircut20%": {
+    "total_relief_kum2_S": 60.8,
+    "residual_gap_S": 6.0,
+    "residual_vs_reserve_S": 39.0
+   },
+   "O2_geometry_a_only": {
+    "total_relief_kum2_S": 13.8,
+    "residual_gap_S": 53.1
+   }
+  },
+  "fit_claimed": false,
+  "caveat": "Residual<=0 in a combo is arithmetic on [E] pools, NOT fit: [U] rows excluded, baseline unsigned, adoption HOLD, matching/PEX/MC unproven."
+ },
+ "comms_proof": {
+  "combos": 1600,
+  "policy_violations": 0,
+  "wired_through_violations": 1383,
+  "note": "Proves [P] policy logic only. DLMS suite0/HLS-GMAC verified [M] is authentication primitive; T-07 stays High because role authorization at dispatch, key-change SET wiring [M not wired], counter/audit enforcement are unscoped [U]. Licensed DLMS profile [U D-06]."
+ },
+ "comms_sizing": {
+  "counter_wrap_years_S": {
+   "16bit@100/day": 1.79,
+   "32bit@100/day": 117589.8,
+   "32bit@10000/day": 1175.9
+  },
+  "audit_log_KB_S": {
+   "256entries_x32B": 8.0,
+   "1024entries_x32B": 32.0,
+   "1024entries_x64B": 64.0,
+   "4096entries_x64B": 256.0
+  },
+  "audit_retention_days_S": {
+   "1024entries@10/day": 102.4,
+   "1024entries@100/day": 10.2,
+   "4096entries@100/day": 41.0
+  },
+  "imem_reserve_B_M": 1666,
+  "authz_code_size_B_U": null,
+  "note": "NOR capacity / log medium / event rate [U]; sizes are scenario arithmetic for owner picks, not a design."
+ },
+ "dft": {
+  "shift_time_s_die_S": {
+   "1chain": 1.85,
+   "4chain": 0.46,
+   "8chain": 0.23
+  },
+  "pins_P": {
+   "1chain": 4,
+   "4chain": 10,
+   "8chain": 18
+  },
+  "hours_per_1000_dies_S": {
+   "1chain": 0.51,
+   "4chain": 0.13,
+   "8chain": 0.06
+  },
+  "scan_area_kum2_E": 51.9,
+  "coverage_U": null,
+  "cpu_march_s_die_S": [
+   0.82,
+   3.28
+  ],
+  "mbist_ms_die_S": 164,
+  "sram_pct_die_M": 28.6
+ },
+ "por": {
+  "illustrative_S": {
+   "roomy": {
+    "verdict": "PASS",
+    "slack_V": 0.15
+   },
+   "tight": {
+    "verdict": "FAIL",
+    "slack_V": -0.05
+   },
+   "owner_inputs_absent": {
+    "verdict": "ABSTAIN",
+    "missing_U": [
+     "vmin_op",
+     "ripple_pp",
+     "hyst",
+     "warn_sep",
+     "tol"
+    ],
+    "slack_V": null
+   }
+  },
+  "holdup_uF_effective_M_anchor": 833,
+  "derated_nominal_uF_S": {
+   "0.7": 1190,
+   "0.5": 1666
+  },
+  "note": "Scenario volts are [S] illustrations of the inequality, not thresholds; POR-1..7 values remain owner [U]."
+ },
+ "fit_claimed": false,
+ "adoption_claimed": false,
+ "live_spend": {
+  "ngspice": 0,
+  "mc": 0,
+  "builds": 0
+ }
+}

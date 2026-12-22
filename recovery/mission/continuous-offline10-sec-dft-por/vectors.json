@@ -1,0 +1,321 @@
+{
+ "sec": [
+  {
+   "name": "relay_ok",
+   "cmd": "relay_control",
+   "role": 2,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": true,
+   "expect_deny_mask": 0
+  },
+  {
+   "name": "relay_noauth",
+   "cmd": "relay_control",
+   "role": 2,
+   "auth_ok": false,
+   "counter_fresh": true,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": false,
+   "expect_deny_mask": 4
+  },
+  {
+   "name": "relay_role1",
+   "cmd": "relay_control",
+   "role": 1,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": false,
+   "expect_deny_mask": 8
+  },
+  {
+   "name": "relay_replay",
+   "cmd": "relay_control",
+   "role": 2,
+   "auth_ok": true,
+   "counter_fresh": false,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": false,
+   "expect_deny_mask": 16
+  },
+  {
+   "name": "relay_audit_full",
+   "cmd": "relay_control",
+   "role": 2,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": false,
+   "brownout": false,
+   "expect_allow": false,
+   "expect_deny_mask": 32
+  },
+  {
+   "name": "relay_brownout",
+   "cmd": "relay_control",
+   "role": 2,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": true,
+   "brownout": true,
+   "expect_allow": false,
+   "expect_deny_mask": 128
+  },
+  {
+   "name": "read_brownout_ok",
+   "cmd": "read_energy",
+   "role": 1,
+   "auth_ok": true,
+   "counter_fresh": false,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": false,
+   "brownout": true,
+   "expect_allow": true,
+   "expect_deny_mask": 0
+  },
+  {
+   "name": "cal_operator_denied",
+   "cmd": "cal_write",
+   "role": 2,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": false,
+   "expect_deny_mask": 8
+  },
+  {
+   "name": "key_change_admin_ok",
+   "cmd": "key_change",
+   "role": 3,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": true,
+   "expect_deny_mask": 0
+  },
+  {
+   "name": "trim_field_factory_denied",
+   "cmd": "trim_write",
+   "role": 4,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "LOCKED_FIELD",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": false,
+   "expect_deny_mask": 2
+  },
+  {
+   "name": "trim_virgin_factory_ok",
+   "cmd": "trim_write",
+   "role": 4,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "VIRGIN",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": true,
+   "expect_deny_mask": 0
+  },
+  {
+   "name": "decommissioned_read_denied",
+   "cmd": "read_energy",
+   "role": 4,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "DECOMMISSIONED",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": false,
+   "expect_deny_mask": 1
+  },
+  {
+   "name": "unknown_cmd",
+   "cmd": "erase_all",
+   "role": 4,
+   "auth_ok": true,
+   "counter_fresh": true,
+   "lifecycle": "VIRGIN",
+   "audit_ready": true,
+   "brownout": false,
+   "expect_allow": false,
+   "expect_deny_mask": 64
+  }
+ ],
+ "dft_fsm_traces": [
+  {
+   "name": "dft_happy_exit_via_reset",
+   "states": [
+    "FIELD_RUN",
+    "TEST_REQ",
+    "ZEROIZE",
+    "TEST_ACTIVE",
+    "RESET_REQUIRED",
+    "BOOT_VERIFY",
+    "FIELD_RUN"
+   ],
+   "expect_ok": true,
+   "why": "ok"
+  },
+  {
+   "name": "dft_scan_then_resume_illegal",
+   "states": [
+    "FIELD_RUN",
+    "TEST_REQ",
+    "ZEROIZE",
+    "TEST_ACTIVE",
+    "FIELD_RUN"
+   ],
+   "expect_ok": false,
+   "why": "illegal TEST_ACTIVE->FIELD_RUN"
+  },
+  {
+   "name": "dft_por_kills_test",
+   "states": [
+    "TEST_ACTIVE",
+    "POR_HELD",
+    "BOOT_VERIFY",
+    "LOCKED_OUT"
+   ],
+   "expect_ok": true,
+   "why": "ok"
+  }
+ ],
+ "por_traces": [
+  {
+   "name": "por_warn_save_restore_intent",
+   "states": [
+    "FIELD_RUN",
+    "WARN_SAVE",
+    "WARN_SAVED",
+    "BROWNOUT",
+    "BACKUP",
+    "WAIT_BIAS",
+    "BOOT_VERIFY",
+    "FIELD_RUN"
+   ],
+   "relay_pulses_in": [
+    "FIELD_RUN"
+   ],
+   "saves_in": [
+    "WARN_SAVE"
+   ],
+   "expect_ok": true,
+   "why": "ok"
+  },
+  {
+   "name": "por_relay_on_holdup_illegal",
+   "states": [
+    "FIELD_RUN",
+    "WARN_SAVE",
+    "BROWNOUT"
+   ],
+   "relay_pulses_in": [
+    "WARN_SAVE"
+   ],
+   "saves_in": [
+    "WARN_SAVE"
+   ],
+   "expect_ok": false,
+   "why": "relay actuation in WARN_SAVE: forbidden (holdup energy)"
+  },
+  {
+   "name": "por_backup_exhausted_time_invalid",
+   "states": [
+    "BROWNOUT",
+    "BACKUP",
+    "BACKUP_EXHAUSTED",
+    "WAIT_BIAS",
+    "BOOT_VERIFY",
+    "FIELD_RUN"
+   ],
+   "relay_pulses_in": [],
+   "saves_in": [],
+   "expect_ok": true,
+   "why": "ok"
+  },
+  {
+   "name": "por_double_save_one_warn_illegal",
+   "states": [
+    "FIELD_RUN",
+    "WARN_SAVE",
+    "WARN_SAVED",
+    "BROWNOUT"
+   ],
+   "relay_pulses_in": [],
+   "saves_in": [
+    "WARN_SAVE",
+    "WARN_SAVE"
+   ],
+   "expect_ok": false,
+   "why": "more saves than WARN entries (save-once latch)"
+  }
+ ],
+ "mutation_traces": [
+  {
+   "name": "mutation_happy",
+   "events": [
+    "RECEIVED",
+    "AUTHZ_OK",
+    "AUDIT_RESERVED",
+    "COUNTER_PERSISTED",
+    "EXECUTED",
+    "AUDIT_COMMITTED",
+    "REPLIED"
+   ],
+   "expect_ok": true,
+   "why": "ok"
+  },
+  {
+   "name": "mutation_denied_no_side_effect",
+   "events": [
+    "RECEIVED",
+    "DENIED"
+   ],
+   "expect_ok": true,
+   "why": "denied, no side effect"
+  },
+  {
+   "name": "mutation_execute_before_persist_illegal",
+   "events": [
+    "RECEIVED",
+    "AUTHZ_OK",
+    "EXECUTED",
+    "COUNTER_PERSISTED",
+    "AUDIT_RESERVED",
+    "AUDIT_COMMITTED",
+    "REPLIED"
+   ],
+   "expect_ok": false,
+   "why": "out-of-order or repeated phase"
+  },
+  {
+   "name": "mutation_reply_before_audit_illegal",
+   "events": [
+    "RECEIVED",
+    "AUTHZ_OK",
+    "AUDIT_RESERVED",
+    "COUNTER_PERSISTED",
+    "EXECUTED",
+    "REPLIED"
+   ],
+   "expect_ok": false,
+   "why": "missing AUDIT_COMMITTED"
+  }
+ ]
+}

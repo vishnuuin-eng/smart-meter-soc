@@ -1,6 +1,6 @@
 {
  "schema": "aeic-gf180-mission/current-state/1.0",
- "updated": "2026-12-22-offline7",
+ "updated": "2026-12-22-offline8-bv2-policyc",
  "mission": "AEIC-GF180 Persistent Engineering Mission; smart meter = validation platform",
  "master_plan": "v1.1, 18 sprints, SMIC180 two-stage op-amp MVP (unchanged)",
  "commits": {
@@ -31,7 +31,9 @@
   "mc_contract_smart": "003f770",
   "mc_contract_aeic": "8173315",
   "b_chop_offline6_smart": "593f050",
-  "b_chop_offline6_aeic": "f62dd3b"
+  "b_chop_offline6_aeic": "f62dd3b",
+  "offline7_smart": "0cdb311",
+  "offline7_aeic": "e6a4afb"
  },
  "smart_meter": {
   "pdk": "GF180MCU gf180mcuD open_pdks 354ca965b3ea7bc881dc849e27f00d1e1d7a2376",
@@ -98,8 +100,8 @@
   "a2_az_cds_207": "EXECUTED 60/207 Phase1 FAIL Phase2 0/147 stop, unspent expires",
   "b_triple_proposal": "EXECUTED 28/177 owner 00:42 IST Phase1 FAIL Phase2 blocked unspent expires",
   "branch_chop_cds_proposal": "EXECUTED 45/170+0/32 owner 00:42 G1 FAIL both arms unspent expires",
-  "b_redesign_v2_proposal": "cap177 fresh (A30+B147) NOT approved",
-  "flicker_policy_c_proposal": "cap50+8 NOT approved; policy-b discriminating cap48 contingent"
+  "b_redesign_v2_proposal": "EXECUTED PhaseA 27/177 FAIL owner 01:03 IST, PhaseB 0/147 not authorised, unspent expires",
+  "flicker_policy_c_proposal": "EXECUTED 44/50+8/8 owner 01:03 IST CONDITIONAL_PASS, A interim, contingency0/6 unspent6 expires, C0 pack not sent"
  },
  "paused": "3-hourly smart-meter job paused 2026-12-21; do not resume without owner instruction",
  "verdicts": {
@@ -117,6 +119,7 @@
   "b_a2_exec": "B FAIL control gate quasi-static asymptote; A2 Phase1 FAIL AZ, chop probe credible; adoption HOLD",
   "offline3": "CONDITIONAL_PASS sigma-split/dxmax-unregistered/D31-chV-cal; no fit/registration",
   "b_chop_offline6": "B Phase1 FAIL extraction; chop/CDS G1 FAIL cold/topology; offline6 freeze prep CONDITIONAL_PASS; adoption HOLD",
-  "offline7": "CONDITIONAL_PASS offline proposals B177v2/chop-policy-c50+8-b48/SEC-DFT-POR; 0 live; OWNER_APPROVAL_REQUIRED"
+  "offline7": "CONDITIONAL_PASS offline proposals B177v2/chop-policy-c50+8-b48/SEC-DFT-POR; 0 live; OWNER_APPROVAL_REQUIRED",
+  "offline8_bv2_policyc": "CONDITIONAL_PASS evidence; B PhaseA FAIL, policyC pass, offline8 SEC/layout/AEIC pass; OWNER_APPROVAL_REQUIRED adoption HOLD"
  }
 }

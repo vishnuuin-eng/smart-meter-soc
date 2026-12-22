@@ -1,0 +1,10 @@
+{"proposal":"offline9-foundry follow-ups (none approved, 0 spent, nothing sent)",
+ "status":"PROPOSAL_ONLY_NOT_APPROVED_NOT_SENT","adoption":"HOLD","policy":"A interim, f1+20mV FAIL retained",
+ "owner_inputs_needed":["S1-S5 channel pick + SEND_DECISION_SHEET fields (recipient, identity, NDA status, deadline D1/D2, sender)",
+  "approve F1-F6 pack corrections + clean C1/C2/C4 annex (never attach internal REPORT.md)",
+  "fallback pick at D2 if silent: guardband sizing / policy-B chop fresh approval / spec disposition / test structures",
+  "test-structure vendor quotes for 8 costing lines + MPW/package/lab availability (no prices asserted)"],
+ "proposals":[
+  {"id":"O9-SEND","cap":"0 live; external send only on signed sheet","work":"apply F1-F6, re-run redaction scan, send via owner-chosen S1/S2/S3/S5","stop":"any forbidden hit or unsigned sheet => do not send"},
+  {"id":"O9-FALLBACK","cap":"0 live until owner pick","work":"D1 escalation Q1+Q8 only; D2 owner disposition per REPORT s4 ladder","stop":"silence never converts to f1 closure; dual-report f0/f1"},
+  {"id":"O9-TESTSTRUCT","cap":"quoting only, no spend","work":"15-DUT matrix + OTA/SC replicas, n=59 p95 / n=299 p99 sizing, parametric costing with real quotes","stop":"no layout/tapeout without DRC gate + separate owner approval"}]}

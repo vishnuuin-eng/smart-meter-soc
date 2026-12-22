@@ -1,0 +1,173 @@
+{
+ "labels": "M=recorded policy-C, D=derived here, P=proposed, U=unknown/quote",
+ "breakeven": {
+  "flicker_allow_uv": 7.299150635519177,
+  "k_star": 1.5197065657962059
+ },
+ "ratio_check": {
+  "f1_over_f0": 3.3741411617738915,
+  "recorded_tt": 3.374,
+  "recorded_mean_pvt": 3.371,
+  "pack_claims_3p38": true
+ },
+ "sndr_at_k": {
+  "1": 87.79,
+  "1.52": 85.0,
+  "2": 82.93,
+  "2.5": 81.16,
+  "3.371": 78.7
+ },
+ "guardband_area_factor": {
+  "1.52": 1.0,
+  "1.75": 1.326,
+  "2": 1.732,
+  "2.5": 2.706,
+  "3": 3.897,
+  "3.371": 4.92
+ },
+ "sample_size_percentile_bound_95conf": {
+  "p0.9": 29,
+  "p0.95": 59,
+  "p0.99": 299,
+  "p0.999": 2995
+ },
+ "sample_size_mean_10pct": {
+  "cv0.3": 35,
+  "cv0.5": 97,
+  "cv1.0": 385
+ },
+ "redaction_scan_pack": {
+  "forbidden_hits": [],
+  "amber_present": [
+   "smart-meter",
+   "85 dB",
+   "201 mV",
+   "130/1.8",
+   "110/7.9",
+   "30/2",
+   "120/4",
+   "40/4",
+   "48 \u00b5A",
+   "60 \u00b5A",
+   "1.52",
+   "chopping"
+  ],
+  "emails": [],
+  "urls": [],
+  "public_safe_as_is": false
+ },
+ "pack_words": 659,
+ "test_structure_dut_count": 15,
+ "test_structure_duts": [
+  {
+   "device": "pfet_03v3 input",
+   "geom_um": "130/1.8",
+   "area_scale": 0.25,
+   "id_ua_nom": 48
+  },
+  {
+   "device": "pfet_03v3 input",
+   "geom_um": "130/1.8",
+   "area_scale": 1.0,
+   "id_ua_nom": 48
+  },
+  {
+   "device": "pfet_03v3 input",
+   "geom_um": "130/1.8",
+   "area_scale": 4.0,
+   "id_ua_nom": 48
+  },
+  {
+   "device": "nfet_03v3 fold",
+   "geom_um": "110/7.9",
+   "area_scale": 0.25,
+   "id_ua_nom": 60
+  },
+  {
+   "device": "nfet_03v3 fold",
+   "geom_um": "110/7.9",
+   "area_scale": 1.0,
+   "id_ua_nom": 60
+  },
+  {
+   "device": "nfet_03v3 fold",
+   "geom_um": "110/7.9",
+   "area_scale": 4.0,
+   "id_ua_nom": 60
+  },
+  {
+   "device": "pfet_03v3 mirror_src",
+   "geom_um": "30/2",
+   "area_scale": 0.25,
+   "id_ua_nom": null
+  },
+  {
+   "device": "pfet_03v3 mirror_src",
+   "geom_um": "30/2",
+   "area_scale": 1.0,
+   "id_ua_nom": null
+  },
+  {
+   "device": "pfet_03v3 mirror_src",
+   "geom_um": "30/2",
+   "area_scale": 4.0,
+   "id_ua_nom": null
+  },
+  {
+   "device": "pfet_03v3 mirror_casc",
+   "geom_um": "120/4",
+   "area_scale": 0.25,
+   "id_ua_nom": null
+  },
+  {
+   "device": "pfet_03v3 mirror_casc",
+   "geom_um": "120/4",
+   "area_scale": 1.0,
+   "id_ua_nom": null
+  },
+  {
+   "device": "pfet_03v3 mirror_casc",
+   "geom_um": "120/4",
+   "area_scale": 4.0,
+   "id_ua_nom": null
+  },
+  {
+   "device": "nfet_03v3 cascode",
+   "geom_um": "40/4",
+   "area_scale": 0.25,
+   "id_ua_nom": null
+  },
+  {
+   "device": "nfet_03v3 cascode",
+   "geom_um": "40/4",
+   "area_scale": 1.0,
+   "id_ua_nom": null
+  },
+  {
+   "device": "nfet_03v3 cascode",
+   "geom_um": "40/4",
+   "area_scale": 4.0,
+   "id_ua_nom": null
+  }
+ ],
+ "costing_no_quotes": {
+  "known_subtotal": 0.0,
+  "missing_inputs": [
+   "mpw_or_mask_share",
+   "wafer_lot_share",
+   "package_per_die",
+   "pcb_and_fixture",
+   "lab_rate_per_hour",
+   "lna_psd_analyser_access",
+   "design_rate_per_hour",
+   "respins_or_remeasure"
+  ],
+  "complete": false
+ },
+ "sent": false,
+ "live_spend": {
+  "ngspice": 0,
+  "mc": 0,
+  "behavioural": 0
+ }
+}

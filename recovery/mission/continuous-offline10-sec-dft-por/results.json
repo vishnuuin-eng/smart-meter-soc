@@ -1,0 +1,78 @@
+{
+ "sec_exhaustive": {
+  "combos": 3200,
+  "violations": 0,
+  "allowed": 217,
+  "note": "offline9 space was 1600 (no brownout); 3200 here. Policy logic only; no RTL/FW verified."
+ },
+ "dft_exhaustive": {
+  "combos_per_policy": {
+   "P1": 256,
+   "P2": 256
+  },
+  "violations": {
+   "P1": 0,
+   "P2": 0
+  },
+  "note": "offline8 space 1024/policy; 256 here (requests folded). Contract logic only; RTL formal still required."
+ },
+ "por_window_owner_absent": {
+  "verdict": "ABSTAIN",
+  "missing_U": [
+   "vmin_op",
+   "ripple_pp",
+   "hyst",
+   "warn_sep",
+   "tol"
+  ],
+  "slack_V": null
+ },
+ "holdup_nominal_uF_S": {
+  "0.7": 1190,
+  "0.5": 1666
+ },
+ "budget": {
+  "die_mm2_S": 10.89,
+  "logic_mm2_M": 1.037,
+  "sram_mm2_M": 3.109,
+  "sram_pct_die_S": 28.5,
+  "logic_plus_sram_mm2_S": 4.146,
+  "die_remainder_mm2_S": 6.744,
+  "die_remainder_note": "AFE keepout/pads/routing/unknowns live here; die slack is null [U], NOT this number",
+  "scan_kum2_E": 51.9,
+  "scan_pct_logic_S": 5.0,
+  "scan_pct_die_S": 0.48,
+  "fw_bytes_M": 14718,
+  "fw_reserve_B_M": 1666,
+  "fw_reserve_pct_imem_S": 10.2,
+  "fw_verdict": "ABSTAIN: addition sizes [U] (no build)",
+  "fw_additions_b_U": {
+   "authz_dispatch": null,
+   "audit_log": null,
+   "key_change_set": null,
+   "cpu_march": null
+  },
+  "area_verdict": "ABSTAIN: interlock/POR/MBIST area [U] (no synth)",
+  "dft_pins_P": null,
+  "pin_verdict": "ABSTAIN: pad budget [U] (DFT-3)"
+ },
+ "mmio_windows_M": {
+  "0x0": "metrology",
+  "0x100": "rtc",
+  "0x200": "uart",
+  "0x300": "spi",
+  "0x400": "lcd",
+  "0x500": "relay",
+  "0x600": "aes128",
+  "0x700": "trng"
+ },
+ "mmio_free_windows_M": [],
+ "fit_claimed": false,
+ "adoption_claimed": false,
+ "live_spend": {
+  "ngspice": 0,
+  "mc": 0,
+  "builds": 0,
+  "synth": 0
+ }
+}

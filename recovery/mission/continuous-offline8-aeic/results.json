@@ -1,0 +1,241 @@
+{
+ "coverage": {
+  "derivative_coverage": "80/118",
+  "equations_no_derivative": [
+   "leeson_phase_noise",
+   "quantization_snr_db"
+  ],
+  "gap_spec_count": 15,
+  "inputs_no_bounds": 1,
+  "inputs_no_hi_bound": 107,
+  "inputs_total": 118,
+  "inputs_with_hi": 11,
+  "mapping_errors": [],
+  "rd009_public_defs_total": 116,
+  "rd009_unregistered_total": 98,
+  "registry_equations": 36,
+  "registry_families": {
+   "adc": 5,
+   "amplifier": 22,
+   "clock": 1,
+   "power": 3,
+   "reference": 1,
+   "sram": 4
+  }
+ },
+ "cpa_v2_headline": {
+  "cpa": null,
+  "ttvd_s": null,
+  "unknown_reasons": [
+   "cost.char missing/unknown-provenance",
+   "cost.opt missing/unknown-provenance",
+   "cost.verify missing/unknown-provenance",
+   "cost.human missing/unknown-provenance",
+   "cost.fail missing/unknown-provenance",
+   "human_time_s unrecorded (headline CPA unknown)",
+   "n_verified_valid=0: CPA undefined, report spend only",
+   "ttvd right-censored: no valid design yet, TTVD unknown (censored_at_s is a lower bound, not TTVD)"
+  ]
+ },
+ "cpa_v2_synthetic": {
+  "basis": "synthetic_illustrative ONLY",
+  "cpa_S": 6000.0,
+  "ttvd_s_S": 12600.0
+ },
+ "headline_cpa": "UNKNOWN",
+ "headline_ttvd": "UNKNOWN_CENSORED",
+ "label": "OFFLINE8_AEIC [M counts / E mapping / S synthetic / P envelope]",
+ "leak_cases": {
+  "cpa1_evals_bool": {
+   "guarded": "v0.2 validator (test_offline8)",
+   "unguarded": "ACCEPTED {'schema': 'aeic-cpa-telemetry/0.1', 'n_reuse': 1, 'cpa': 5.0, 'run_id': 'x', 'task': 't',"
+  },
+  "cpa1_fail_but_valid": {
+   "guarded": "v0.2 validator (test_offline8)",
+   "unguarded": "ACCEPTED {'schema': 'aeic-cpa-telemetry/0.1', 'n_reuse': 1, 'cpa': 5.0, 'run_id': 'x', 'task': 't',"
+  },
+  "cpa1_false_accept99": {
+   "guarded": "v0.2 validator (test_offline8)",
+   "unguarded": "ACCEPTED {'schema': 'aeic-cpa-telemetry/0.1', 'n_reuse': 1, 'cpa': 5.0, 'run_id': 'x', 'task': 't',"
+  },
+  "cpa1_hetero_units": {
+   "guarded": "v0.2 validator (test_offline8)",
+   "unguarded": "ACCEPTED {'schema': 'aeic-cpa-telemetry/0.1', 'n_reuse': 1, 'cpa': 5.0, 'run_id': 'x', 'task': 't',"
+  },
+  "cpa1_nreuse_bool": {
+   "guarded": "v0.2 validator (test_offline8)",
+   "unguarded": "ACCEPTED {'schema': 'aeic-cpa-telemetry/0.1', 'n_reuse': True, 'cpa': 5.0, 'run_id': 'x', 'task': '"
+  },
+  "dxmax_cancel_100V": {
+   "guarded": "GuardAbstain: GUARD_ABSTAIN[ENVELOPE_P]: |vos_sys|=100 > [P] 0.0025 (individual fence; cancellation does",
+   "unguarded": "ACCEPTED DxmaxResult(dxmax_uv=10.0, dx_signed_uv=(10.0, -10.0), k_uv_per_mv=666.3505888295323, vos_"
+  },
+  "dxmax_extra_kw": {
+   "guarded": "GuardAbstain: GUARD_ABSTAIN[KWSET]: unknown kwargs ['zzz'] (prior evaluator silently ignores)",
+   "unguarded": "ACCEPTED DxmaxResult(dxmax_uv=431.1240898051504, dx_signed_uv=(-431.1240898051504, 431.124089805150"
+  },
+  "dxmax_mutated_nan_Q": {
+   "guarded": "GuardAbstain: GUARD_ABSTAIN[NONFINITE]: vos_sys=nan not finite numeric (revalidated at call time)",
+   "unguarded": "ACCEPTED DxmaxResult(dxmax_uv=nan, dx_signed_uv=(nan, nan), k_uv_per_mv=666.3505888295323, vos_tota"
+  },
+  "sens_budget_nan": {
+   "guarded": "GuardAbstain: GUARD_ABSTAIN[NONFINITE]: budget=nan must be int>=1 (NaN budget was accepted)",
+   "unguarded": "ACCEPTED {'label': 'UNREGISTERED_SYNTHETIC', 'x': [0.0, 0.0, 0.0, 0.0], 'margins': {'gain': -0.5572"
+  },
+  "sens_trust_nan": {
+   "guarded": "GuardAbstain: GUARD_ABSTAIN[NONFINITE]: trust=nan not finite numeric (revalidated at call time)",
+   "unguarded": "ACCEPTED {'label': 'UNREGISTERED_SYNTHETIC', 'x': [0.0, 0.0, 0.0, 0.0], 'margins': {'gain': -0.5572"
+  },
+  "triple_extra_kw": {
+   "guarded": "GuardAbstain: GUARD_ABSTAIN[KWSET]: unknown kwargs ['zzz'] (prior evaluator silently ignores)",
+   "unguarded": "ACCEPTED TripleGateResult(gates={'sys': {'value_uv': 441.1240898051504, 'limit_uv': 500.0, 'verdict"
+  },
+  "triple_k1e308_inf_gate": {
+   "guarded": "GuardAbstain: GUARD_ABSTAIN[ENVELOPE_P]: k_sigma=1e+308 absurd [P]",
+   "unguarded": "ACCEPTED TripleGateResult(gates={'sys': {'value_uv': 441.1240898051504, 'limit_uv': 500.0, 'verdict"
+  },
+  "triple_sigma_1e6V": {
+   "guarded": "GuardAbstain: GUARD_ABSTAIN[ENVELOPE_P]: |sigma_rand|=1e+06 > [P] 0.01 (individual fence; cancellation d",
+   "unguarded": "ACCEPTED TripleGateResult(gates={'sys': {'value_uv': 441.1240898051504, 'limit_uv': 500.0, 'verdict"
+  }
+ },
+ "live_evals": 0,
+ "registry_sweep": {
+  "accepted_examples": [
+   [
+    "intrinsic_gain",
+    "ro_ohm",
+    "1e+308",
+    "Q",
+    "1e+305",
+    "1"
+   ],
+   [
+    "pelgrom_sigma_vth",
+    "a_vt_v_um",
+    "1e+308",
+    "Q",
+    "3.162277660168379e+307",
+    "V"
+   ],
+   [
+    "pelgrom_sigma_vth",
+    "wl_um2",
+    "1e+308",
+    "Q",
+    "5e-157",
+    "V"
+   ],
+   [
+    "bandgap_vref",
+    "vbe_v",
+    "0",
+    "Q",
+    "0.537577222914123",
+    "V"
+   ],
+   [
+    "bandgap_vref",
+    "vbe_v",
+    "-1",
+    "Q",
+    "-0.462422777085877",
+    "V"
+   ],
+   [
+    "bandgap_vref",
+    "vbe_v",
+    "1e+308",
+    "Q",
+    "1e+308",
+    "V"
+   ],
+   [
+    "bandgap_vref",
+    "vbe_v",
+    "-1e+308",
+    "Q",
+    "-1e+308",
+    "V"
+   ],
+   [
+    "bandgap_vref",
+    "k_ratio",
+    "1e+308",
+    "Q",
+    "5.3757722291412294e+306",
+    "V"
+   ]
+  ],
+  "cases": 2950,
+  "guarded_abstain": 2922,
+  "guarded_accepted": 28,
+  "guarded_base_points_pass": "36/36",
+  "note": "unguarded accepted=72 incl 1e308 absurd + legit 0 terms; guarded accepted=28, all zero-contributor terms (enumerated), 0 absurd-magnitude; envelope [P] owner-freeze",
+  "unguarded_abstain": 2878,
+  "unguarded_accepted": 72,
+  "unguarded_crash_other": 0
+ },
+ "top_ranked_families": [
+  [
+   "comparator",
+   12,
+   0,
+   "product"
+  ],
+  [
+   "chop_az_cds",
+   11,
+   0,
+   "product"
+  ],
+  [
+   "switch_level_shifter",
+   11,
+   0,
+   "product"
+  ],
+  [
+   "two_stage_miller",
+   11,
+   1,
+   "platform"
+  ],
+  [
+   "lut_extension",
+   11,
+   0,
+   "platform"
+  ],
+  [
+   "por",
+   11,
+   0,
+   "product"
+  ],
+  [
+   "bandgap_bias",
+   10,
+   2,
+   "product"
+  ],
+  [
+   "ref_buffer_vcm_dac",
+   10,
+   0,
+   "product"
+  ],
+  [
+   "sc_integrator_dxmax",
+   9,
+   3,
+   "product"
+  ],
+  [
+   "layout_parasitic",
+   9,
+   0,
+   "platform"
+  ]
+ ]
+}

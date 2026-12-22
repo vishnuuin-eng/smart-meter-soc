@@ -1,0 +1,654 @@
+{
+ "label": "OFFLINE8_SEC_DFT_POR",
+ "live_evals": 0,
+ "approved": false,
+ "freeze_signed": false,
+ "anchors": {
+  "efuse_bits_32x8": 256,
+  "b_hybrid_efuse_bits_trim32_rb32": 198,
+  "scan5pct_kum2_E": 51.9,
+  "sram_pct_of_die": 28.6,
+  "avdd_nom_v": 3.3,
+  "holdup_50mA_5ms_dV0.3_effective_uF": 833.3,
+  "owner_inputs_pending_from_offline7": 21,
+  "production_security": "FAIL (CRC != authentication) [M retained]",
+  "coverage_pct": null,
+  "relay_type": null,
+  "rtc_backup_source": null,
+  "rtc_always_on_current_uA": null,
+  "save_storage_medium": null,
+  "dlms_auth_scope": null,
+  "magnetic_tamper_sensor": null
+ },
+ "threat_matrix_[P_ratings]": [
+  {
+   "id": "T-01",
+   "threat": "Unsigned/malicious firmware via update interface",
+   "asset": "FW integrity, metrology",
+   "attacker": "board/update-port access",
+   "countermeasure_[P]": "RoT verify before execute (hash-pinned or CMAC); CRC alone rejected",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "L",
+    "B_hyb": "L",
+    "C": "L",
+    "D": "L"
+   },
+   "verification": "negative tests: unsigned/bit-flipped image must not boot; boot-path code review",
+   "evidence": "[M] today CRC-only=FAIL; verify path [U]",
+   "owner_gate": "SEC-T1,T2,T7"
+  },
+  {
+   "id": "T-02",
+   "threat": "Rollback to old vulnerable firmware",
+   "asset": "FW integrity",
+   "attacker": "board/update-port access",
+   "countermeasure_[P]": "unary eFuse rollback counter, monotonic, checked pre-execute",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "L",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "lifecycle drill: replay N-1 image after counter advance must refuse",
+   "evidence": "[P] frontier sized offline7; counter RTL [U]",
+   "owner_gate": "SEC-T3,T4"
+  },
+  {
+   "id": "T-03",
+   "threat": "Scan-chain extraction of keys/registers",
+   "asset": "keys, energy registers",
+   "attacker": "board access to DFT pins",
+   "countermeasure_[P]": "DFT interlock sec.2: scan denied when locked/secrets present",
+   "residual_[P]": {
+    "A": "M",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "H",
+    "D": "L"
+   },
+   "verification": "exhaustive FSM invariant proof (this pkg) + RTL formal/negative test later",
+   "evidence": "[P] contract only; scan RTL [U]",
+   "owner_gate": "SEC-T1,DFT-1,O8-SEC-1"
+  },
+  {
+   "id": "T-04",
+   "threat": "Debug halt / SRAM read of secrets",
+   "asset": "keys in SRAM, session state",
+   "attacker": "board access to debug port",
+   "countermeasure_[P]": "debug lock same interlock as scan; zeroize before any auth-unlock",
+   "residual_[P]": {
+    "A": "M",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "H",
+    "D": "L"
+   },
+   "verification": "negative test per lifecycle state; zeroization readback check",
+   "evidence": "[P] contract only; debug port existence [U]",
+   "owner_gate": "SEC-T1,DFT-1,O8-SEC-1"
+  },
+  {
+   "id": "T-05",
+   "threat": "eFuse secret readback via test/provisioning interface",
+   "asset": "hash/key material",
+   "attacker": "board/test access",
+   "countermeasure_[P]": "secret slots write-only from any external interface; read path fused off at lock",
+   "residual_[P]": {
+    "A": "L",
+    "B_rom": "L",
+    "B_hyb": "M",
+    "C": "H",
+    "D": "L"
+   },
+   "verification": "interface audit + readback attempt in every lifecycle state",
+   "evidence": "[P]; eFuse macro read modes [U]",
+   "owner_gate": "SEC-T2,DFT-5-analog,O8-SEC-2"
+  },
+  {
+   "id": "T-06",
+   "threat": "Provisioning cloning / fleet-key compromise",
+   "asset": "fleet trust",
+   "attacker": "factory/test-house insider or key DB breach",
+   "countermeasure_[P]": "per-device keys (C/D) or one field rotation slot (B_hyb); ROM-only cannot rotate",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "H",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "provisioning audit; compromise-response drill (rotation actually exercised)",
+   "evidence": "[P]; custody [U]",
+   "owner_gate": "SEC-T5,T6"
+  },
+  {
+   "id": "T-07",
+   "threat": "Unauthorised DLMS relay disconnect/connect, tariff/TOU change",
+   "asset": "supply control, billing",
+   "attacker": "remote/comms access",
+   "countermeasure_[P]": "authenticated DLMS association + role separation; relay command audit log",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "H",
+    "B_hyb": "H",
+    "C": "H",
+    "D": "H"
+   },
+   "verification": "protocol negative tests: unauthenticated/wrong-role commands refused+logged",
+   "evidence": "[U] DLMS auth scope not in packages; RoT options do NOT close this row",
+   "owner_gate": "O8-SEC-3"
+  },
+  {
+   "id": "T-08",
+   "threat": "Energy-register tamper via torn/replayed brownout save",
+   "asset": "billing registers",
+   "attacker": "supply manipulation (dip timing)",
+   "countermeasure_[P]": "atomic A/B save record: seq+CRC, torn write detectable, replay of older seq refused",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "dip-injection sweep across save window; torn/replayed record must be rejected",
+   "evidence": "[P] contract sec.3; save medium [U]",
+   "owner_gate": "POR-3,O8-POR-1"
+  },
+  {
+   "id": "T-09",
+   "threat": "RTC time manipulation / silent wrong time (TOU fraud)",
+   "asset": "time-of-use billing",
+   "attacker": "supply removal, set-time command, backup exhaustion",
+   "countermeasure_[P]": "authenticated set-time; time_valid=0 on backup exhaustion (offline5-ip), billing flags invalid-time intervals",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "backup-exhaustion test; unauthenticated set-time refused; invalid-time flag in load profile",
+   "evidence": "[P] RTC contract; backup source/current [U]",
+   "owner_gate": "POR-6,O8-POR-2"
+  },
+  {
+   "id": "T-10",
+   "threat": "Voltage glitch skips boot verify / POR sequencing",
+   "asset": "FW integrity",
+   "attacker": "board access, supply control",
+   "countermeasure_[P]": "verify result latched redundantly; por_n assert on bias-invalid dip; no execute before verify-done",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "fault-injection campaign on bench silicon (future, HW [U]); offline: sequencing review only",
+   "evidence": "[P]; glitch sensitivity [U], cannot be closed offline",
+   "owner_gate": "SEC-T1,O8-SEC-4"
+  },
+  {
+   "id": "T-11",
+   "threat": "Calibration/trim manipulation -> under-registration",
+   "asset": "metrology accuracy",
+   "attacker": "comms or DFT analog-mux access",
+   "countermeasure_[P]": "authenticated cal commands; analog mux denied/observable-whitelist when locked; cal constants integrity-checked",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "unauthenticated cal write refused; mux access matrix test per lifecycle",
+   "evidence": "[P]; observable list/leakage [U] (DFT-6)",
+   "owner_gate": "DFT-6,O8-SEC-3"
+  },
+  {
+   "id": "T-12",
+   "threat": "Metrology bypass (neutral-current / magnetic tamper)",
+   "asset": "energy measurement",
+   "attacker": "installation access",
+   "countermeasure_[P]": "neutral-current anti-tamper (prior work); magnetic sensor scope TBD",
+   "residual_[P]": {
+    "A": "M",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "tamper-event logging test per IS 16444 scope [owner/licensed spec]",
+   "evidence": "neutral-current [M prior]; magnetic sensor [U]",
+   "owner_gate": "O8-SEC-5"
+  },
+  {
+   "id": "T-13",
+   "threat": "Side-channel (power/EM) key recovery",
+   "asset": "CMAC/SE keys",
+   "attacker": "board access + measurement equipment",
+   "countermeasure_[P]": "scope decision first; if in scope: masking/constant-time (C) or SE (D); hash-verify (B) has no device secret to leak",
+   "residual_[P]": {
+    "A": "L",
+    "B_rom": "L",
+    "B_hyb": "L",
+    "C": "H",
+    "D": "M"
+   },
+   "verification": "TVLA/leakage assessment (future lab); offline cannot evidence",
+   "evidence": "[U] scope undecided SEC-T1",
+   "owner_gate": "SEC-T1"
+  },
+  {
+   "id": "T-14",
+   "threat": "Invasive decap/probing of eFuse/ROM",
+   "asset": "keys, FW",
+   "attacker": "lab attacker, per-device cost",
+   "countermeasure_[P]": "scope decision; per-device keys bound blast radius to 1 meter (C/D); fleet hash (B) extraction enables fleet forgery only if signing key also held - it is not on device",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "none offline; residual accepted in writing or scope excluded",
+   "evidence": "[U] scope undecided SEC-T1",
+   "owner_gate": "SEC-T1,T5"
+  },
+  {
+   "id": "T-15",
+   "threat": "FA/RMA return path reopens scan/fleet keys",
+   "asset": "fleet trust, returned-unit data",
+   "attacker": "returns channel insider",
+   "countermeasure_[P]": "P1 hard-lock (no field/FA scan) or P2 auth-unlock only after zeroize+register seal; FA never restores field trust",
+   "residual_[P]": {
+    "A": "M",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "H",
+    "D": "M"
+   },
+   "verification": "lifecycle drill incl. FA unit re-entry attempt to field state must fail",
+   "evidence": "[P] sec.2; FA policy [U]",
+   "owner_gate": "O8-SEC-1,SEC-T6"
+  },
+  {
+   "id": "T-16",
+   "threat": "Warm-reset SRAM remanence: secrets survive into test/next boot",
+   "asset": "keys, session state",
+   "attacker": "board access, reset control",
+   "countermeasure_[P]": "zeroize on lock/test entry and on por assert path; secrets never in retention SRAM",
+   "residual_[P]": {
+    "A": "M",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "H",
+    "D": "L"
+   },
+   "verification": "reset-then-scan/readback negative test; SRAM content audit after each reset class",
+   "evidence": "[P] contract sec.2; SRAM retention domains [U]",
+   "owner_gate": "DFT-7,O8-SEC-1"
+  },
+  {
+   "id": "T-17",
+   "threat": "Relay chatter / unintended disconnect on brownout",
+   "asset": "supply continuity, contact life",
+   "attacker": "supply dips (not necessarily malicious)",
+   "countermeasure_[P]": "relay drive frozen during WARN/BROWNOUT; no actuation on holdup energy (sec.3); intent latched, executed after restore",
+   "residual_[P]": {
+    "A": "M",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "dip-profile sweep: zero relay transitions inside warn..restore window",
+   "evidence": "[P] sec.3; relay type/coil [U]",
+   "owner_gate": "O8-POR-3"
+  },
+  {
+   "id": "T-18",
+   "threat": "Pre-auth update-parser exploit (parser runs before verify)",
+   "asset": "FW integrity",
+   "attacker": "update-port access",
+   "countermeasure_[P]": "minimal fixed-format header parsed pre-verify; full parse only after verify; parser fuzzing",
+   "residual_[P]": {
+    "A": "H",
+    "B_rom": "M",
+    "B_hyb": "M",
+    "C": "M",
+    "D": "M"
+   },
+   "verification": "host fuzz of header parser; code-size fit vs 1,666B reserve [M]",
+   "evidence": "parser [U]; reserve [M offline7]",
+   "owner_gate": "SEC-T2,T7"
+  }
+ ],
+ "threat_summary_[P]": {
+  "A": {
+   "H": 10,
+   "M": 6,
+   "L": 2
+  },
+  "B_rom": {
+   "H": 2,
+   "M": 12,
+   "L": 4
+  },
+  "B_hyb": {
+   "H": 1,
+   "M": 15,
+   "L": 2
+  },
+  "C": {
+   "H": 7,
+   "M": 10,
+   "L": 1
+  },
+  "D": {
+   "H": 1,
+   "M": 12,
+   "L": 5
+  },
+  "rows": 18,
+  "rows_high_under_every_option": [
+   "T-07"
+  ],
+  "rows_no_option_closes_below_M": [
+   "T-06",
+   "T-07",
+   "T-08",
+   "T-09",
+   "T-10",
+   "T-11",
+   "T-12",
+   "T-14",
+   "T-15",
+   "T-17",
+   "T-18"
+  ]
+ },
+ "interlock_exhaustive_[S]": {
+  "combos_per_policy": 1024,
+  "naive_wired_through_violating_combos": 976,
+  "naive_examples": [
+   {
+    "lifecycle": "VIRGIN",
+    "reqs": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "auth": false,
+    "por": false,
+    "secrets": false,
+    "zeroized": false,
+    "bad": [
+     "test_en during POR assert"
+    ]
+   },
+   {
+    "lifecycle": "VIRGIN",
+    "reqs": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "auth": false,
+    "por": false,
+    "secrets": false,
+    "zeroized": true,
+    "bad": [
+     "test_en during POR assert"
+    ]
+   },
+   {
+    "lifecycle": "VIRGIN",
+    "reqs": [
+     false,
+     false,
+     false,
+     true
+    ],
+    "auth": false,
+    "por": false,
+    "secrets": true,
+    "zeroized": false,
+    "bad": [
+     "test_en with secrets present",
+     "test_en during POR assert"
+    ]
+   }
+  ],
+  "contract_P1_hard_lock_violating_combos": 0,
+  "contract_P2_auth_zeroize_violating_combos": 0
+ },
+ "relay_vs_holdup_[S]": {
+  "cap470uF_dV0.3": {
+   "charge_uC_[S]": 141.0
+  },
+  "cap833.3uF_dV0.3": {
+   "charge_uC_[S]": 250.0
+  },
+  "cap1000uF_dV0.3": {
+   "charge_uC_[S]": 300.0
+  },
+  "cap470uF_dV0.5": {
+   "charge_uC_[S]": 235.0
+  },
+  "relay_10mA_10ms": {
+   "charge_uC_[S]": 100,
+   "x_470uF_dV0.3_charge": 0.71,
+   "x_D24_save_50mA_5ms_charge": 0.4
+  },
+  "relay_50mA_10ms": {
+   "charge_uC_[S]": 500,
+   "x_470uF_dV0.3_charge": 3.55,
+   "x_D24_save_50mA_5ms_charge": 2.0
+  },
+  "relay_50mA_30ms": {
+   "charge_uC_[S]": 1500,
+   "x_470uF_dV0.3_charge": 10.64,
+   "x_D24_save_50mA_5ms_charge": 6.0
+  },
+  "relay_100mA_30ms": {
+   "charge_uC_[S]": 3000,
+   "x_470uF_dV0.3_charge": 21.28,
+   "x_D24_save_50mA_5ms_charge": 12.0
+  },
+  "relay_100mA_100ms": {
+   "charge_uC_[S]": 10000,
+   "x_470uF_dV0.3_charge": 70.92,
+   "x_D24_save_50mA_5ms_charge": 40.0
+  }
+ },
+ "rtc_backup_[S]": {
+  "supercap_0.1F_dV1.0": {
+   "days_at_1uA_[S]": 1.16,
+   "days_at_5uA_[S]": 0.23,
+   "days_at_20uA_[S]": 0.06
+  },
+  "supercap_0.47F_dV1.0": {
+   "days_at_1uA_[S]": 5.44,
+   "days_at_5uA_[S]": 1.09,
+   "days_at_20uA_[S]": 0.27
+  },
+  "supercap_1.0F_dV1.0": {
+   "days_at_1uA_[S]": 11.57,
+   "days_at_5uA_[S]": 2.31,
+   "days_at_20uA_[S]": 0.58
+  },
+  "supercap_1.0F_dV1.5": {
+   "days_at_1uA_[S]": 17.36,
+   "days_at_5uA_[S]": 3.47,
+   "days_at_20uA_[S]": 0.87
+  },
+  "battery_40mAh": {
+   "days_at_1uA_[S]": 1666.7,
+   "days_at_5uA_[S]": 333.3,
+   "days_at_20uA_[S]": 83.3
+  },
+  "battery_220mAh": {
+   "days_at_1uA_[S]": 9166.7,
+   "days_at_5uA_[S]": 1833.3,
+   "days_at_20uA_[S]": 458.3
+  },
+  "battery_1000mAh": {
+   "days_at_1uA_[S]": 41666.7,
+   "days_at_5uA_[S]": 8333.3,
+   "days_at_20uA_[S]": 2083.3
+  },
+  "switchover_decoupling_uF_[S]": {
+   "I1uA_gap1ms_dV50mV": 0.02,
+   "I1uA_gap10ms_dV50mV": 0.2,
+   "I5uA_gap1ms_dV50mV": 0.1,
+   "I5uA_gap10ms_dV50mV": 1.0,
+   "I20uA_gap1ms_dV50mV": 0.4,
+   "I20uA_gap10ms_dV50mV": 4.0
+  }
+ },
+ "save_recharge_sensitivity_[S]": {
+  "save_write_ms_[S]": {
+   "rec32B_10kBps": 3.2,
+   "rec32B_100kBps": 0.32,
+   "rec32B_1000kBps": 0.032,
+   "rec64B_10kBps": 6.4,
+   "rec64B_100kBps": 0.64,
+   "rec64B_1000kBps": 0.064,
+   "rec256B_10kBps": 25.6,
+   "rec256B_100kBps": 2.56,
+   "rec256B_1000kBps": 0.256
+  },
+  "recharge_s_[S]": {
+   "cap470uF_dV0.3_Ichg10mA": 0.0141,
+   "cap470uF_dV0.3_Ichg50mA": 0.0028,
+   "cap470uF_dV0.3_Ichg200mA": 0.0007,
+   "cap1000uF_dV0.3_Ichg10mA": 0.03,
+   "cap1000uF_dV0.3_Ichg50mA": 0.006,
+   "cap1000uF_dV0.3_Ichg200mA": 0.0015,
+   "cap1667uF_dV0.3_Ichg10mA": 0.05,
+   "cap1667uF_dV0.3_Ichg50mA": 0.01,
+   "cap1667uF_dV0.3_Ichg200mA": 0.0025
+  },
+  "cap_sensitivity_[S]": {
+   "I_or_t_plus10pct_C_change_pct": 10.0,
+   "dV_minus10pct_C_change_pct": 11.11,
+   "dV_minus25pct_C_change_pct": 33.33,
+   "usable_energy_frac_3.3to3.0V_pct_of_stored": 17.36
+  }
+ },
+ "owner_inputs_new_exact": [
+  {
+   "id": "O8-SEC-1",
+   "input": "FA/test policy: P1 hard-lock (no scan/debug after lock, incl. FA) vs P2 auth-unlock after zeroize+seal; who holds unlock auth",
+   "unit": "enum",
+   "unlocks": "interlock policy bit; T-03/04/15/16 residual",
+   "if_missing": "contract defaults P1 deny; FA diagnosability = none, stated"
+  },
+  {
+   "id": "O8-SEC-2",
+   "input": "eFuse macro read modes: is secret-slot readback maskable/fusable? (foundry doc)",
+   "unit": "document",
+   "unlocks": "T-05 closure for B_hyb/C",
+   "if_missing": "T-05 stays M/H for eFuse-secret options"
+  },
+  {
+   "id": "O8-SEC-3",
+   "input": "DLMS/comms auth scope: association security, roles for relay/tariff/cal commands, audit log requirement",
+   "unit": "enum+list",
+   "unlocks": "T-07/T-11 (H under every RoT option today)",
+   "if_missing": "production security FAIL stands regardless of SEC-T2 pick"
+  },
+  {
+   "id": "O8-SEC-4",
+   "input": "fault-injection (glitch) in threat scope yes/no (refines SEC-T1)",
+   "unit": "bool",
+   "unlocks": "T-10 countermeasure depth + bench campaign need",
+   "if_missing": "T-10 residual M accepted silently - not acceptable, needs signature"
+  },
+  {
+   "id": "O8-SEC-5",
+   "input": "tamper scope: magnetic/other sensors beyond neutral-current; event-log retention",
+   "unit": "list",
+   "unlocks": "T-12 closure, AFE/board scope",
+   "if_missing": "T-12 stays M; IS 16444 tamper claim unmade"
+  },
+  {
+   "id": "O8-POR-1",
+   "input": "D-24 save record: contents/bytes, storage medium + write bandwidth/endurance, atomic A/B accepted?",
+   "unit": "bytes, medium",
+   "unlocks": "T-08 contract; save-time vs warn lead (POR-3)",
+   "if_missing": "save time spans 0.032-25.6 ms [S]; warn separation unsizable"
+  },
+  {
+   "id": "O8-POR-2",
+   "input": "RTC backup: source class, always-on current budget, required backup duration, invalid-time billing policy",
+   "unit": "enum, uA, days",
+   "unlocks": "T-09; supercap-vs-battery sizing table",
+   "if_missing": "backup life spans 0.58 d - 11 yr [S]; no pick possible"
+  },
+  {
+   "id": "O8-POR-3",
+   "input": "relay: latching vs monostable, coil I x pulse, safe-state on power loss (hold last vs disconnect), restore policy",
+   "unit": "enum, mA, ms",
+   "unlocks": "T-17; brownout sequencing contract",
+   "if_missing": "contract freezes relay drive on warn; safe-state undefined = freeze blocker"
+  }
+ ],
+ "owner_inputs_carried_pending": 21,
+ "proposals_not_approved": [
+  {
+   "id": "O8-THREAT-DECIDE",
+   "kind": "offline",
+   "approved": false,
+   "cap": "0 live; owner dispositions 18-row matrix (accept/mitigate/out-of-scope per row) + O8-SEC-1..5",
+   "prereq": "none (parallel to O7-SEC-DECIDE, not additive)",
+   "stop": "row left blank stays at stated residual; no silent acceptance",
+   "acceptance": "every H row has named countermeasure owner or signed acceptance"
+  },
+  {
+   "id": "O8-INTERLOCK-SPEC",
+   "kind": "offline",
+   "approved": false,
+   "cap": "0 live; convert sec.2 FSM+invariants to RTL-ready spec + formal property list (no RTL written)",
+   "prereq": "O8-SEC-1 policy pick + DFT-1 scope",
+   "stop": "policy unpicked -> P1 spec only, P2 marked unapproved variant",
+   "acceptance": "properties match exhaustive enumeration in this package"
+  },
+  {
+   "id": "O8-POR-SEQ-DECIDE",
+   "kind": "offline",
+   "approved": false,
+   "cap": "0 live; owner fills O8-POR-1..3 + POR-1..7; rerun sec.3 tables on stated numbers",
+   "prereq": "relay part class + save medium named",
+   "stop": "relay safe-state undefined -> sequencing contract stays [P] draft",
+   "acceptance": "relay-on-holdup explicitly forbidden or cap resized by owner numbers"
+  },
+  {
+   "id": "O8-DIP-BENCH",
+   "kind": "live-bench",
+   "approved": false,
+   "cap": "max 1 bench day, dip/glitch sweep on existing HW only; 0 ngspice/MC",
+   "prereq": "HW exists [U today] + O8-SEC-4 scope yes + POR numbers",
+   "stop": "no HW -> BLOCKED, do not substitute simulation claim",
+   "acceptance": "T-08/T-10/T-17 dip windows measured; torn-save rejection shown"
+  }
+ ],
+ "fails_retained": [
+  "production security FAIL (CRC != authentication)",
+  "fnoicor=1 FAIL",
+  "20 mV FAIL",
+  "REG C05 MC FAIL",
+  "DRT not converged (259)",
+  "AFE fit unproven",
+  "coverage_pct null",
+  "die_slack_claim null"
+ ],
+ "die_slack_claim": null
+}

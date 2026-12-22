@@ -1,2 +1,2 @@
 # Next action
-Owner: B v2 cap177 + cold purpose/sigma/cal/Vos-scale picks; flicker policy a/b/c (rec c cap50+8, a interim, b cap48 contingent); SEC-T/DFT/POR 21 inputs. No live/adoption/architecture/freeze until approval. Offline continue. Gates KLayout/RD012/3h.
+Owner: B R cap159 + cold/sigma/cal/Vos/tt/seed picks; foundry OWNER_FILL + recipient/send decision; SEC/DFT/POR O10 picks; layout D1D2/kickback budget; GitHub push staged+offline9/10 when awake. No live/adoption/architecture/freeze until approval. Offline continue local. Gates KLayout/RD012/3h.

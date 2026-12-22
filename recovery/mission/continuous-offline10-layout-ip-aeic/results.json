@@ -1,0 +1,318 @@
+{
+ "ledger": {
+  "core_subtotal_kum2": 306.509,
+  "bias_row_nominal_kum2_E_contents_U": 11.0,
+  "r0_subtotal_kum2": 317.509,
+  "r0_total_kum2": 396.89,
+  "keepout_kum2": 330.0,
+  "reserve_kum2_P": 297.0,
+  "fit_claimed": false
+ },
+ "o1_corrected": {
+  "1k_pairIN_regOUT": {
+   "relief_subtotal_range_kum2": [
+    1.468,
+    6.418
+   ],
+   "phantom_credit_range_kum2": [
+    0.0,
+    0.0
+   ],
+   "feasible_nominal_all": true,
+   "feasible_any_row_all": true,
+   "hybrid_nonphysical": false
+  },
+  "1k_pairIN_regIN": {
+   "relief_subtotal_range_kum2": [
+    4.0,
+    8.0
+   ],
+   "phantom_credit_range_kum2": [
+    -2.532,
+    -1.582
+   ],
+   "feasible_nominal_all": true,
+   "feasible_any_row_all": true,
+   "hybrid_nonphysical": true
+  },
+  "1k_pairOUT_regOUT": {
+   "relief_subtotal_range_kum2": [
+    -2.532,
+    -1.583
+   ],
+   "phantom_credit_range_kum2": [
+    4.0,
+    8.0
+   ],
+   "feasible_nominal_all": true,
+   "feasible_any_row_all": true,
+   "hybrid_nonphysical": false
+  },
+  "1k_pairOUT_regIN": {
+   "relief_subtotal_range_kum2": [
+    0.0,
+    0.0
+   ],
+   "phantom_credit_range_kum2": [
+    1.468,
+    6.418
+   ],
+   "feasible_nominal_all": true,
+   "feasible_any_row_all": true,
+   "hybrid_nonphysical": false
+  },
+  "350_pairIN_regOUT": {
+   "relief_subtotal_range_kum2": [
+    22.468,
+    48.417
+   ],
+   "phantom_credit_range_kum2": [
+    0.0,
+    0.0
+   ],
+   "feasible_nominal_all": false,
+   "feasible_any_row_all": false,
+   "hybrid_nonphysical": false
+  },
+  "350_pairIN_regIN": {
+   "relief_subtotal_range_kum2": [
+    25.0,
+    50.0
+   ],
+   "phantom_credit_range_kum2": [
+    -2.532,
+    -1.582
+   ],
+   "feasible_nominal_all": false,
+   "feasible_any_row_all": false,
+   "hybrid_nonphysical": true
+  },
+  "350_pairOUT_regOUT": {
+   "relief_subtotal_range_kum2": [
+    -2.532,
+    -1.583
+   ],
+   "phantom_credit_range_kum2": [
+    25.0,
+    50.0
+   ],
+   "feasible_nominal_all": true,
+   "feasible_any_row_all": true,
+   "hybrid_nonphysical": false
+  },
+  "350_pairOUT_regIN": {
+   "relief_subtotal_range_kum2": [
+    0.0,
+    0.0
+   ],
+   "phantom_credit_range_kum2": [
+    22.468,
+    48.417
+   ],
+   "feasible_nominal_all": true,
+   "feasible_any_row_all": true,
+   "hybrid_nonphysical": false
+  },
+  "unsigned_flags": {
+   "verdict": "ABSTAIN",
+   "relief_subtotal_kum2": null,
+   "reason": "D1/D2 inclusion unsigned [U]; booking would assume the very content in dispute"
+  },
+  "reg_absolute_total_if_pair_out_kum2": [
+   398.86,
+   400.05
+  ],
+  "core_alone_routed_kum2": 383.14,
+  "note": "350 pair-IN is infeasible at every row value in [2,20] (child > parent container): the 350 branch cannot be booked vs R0 at all; it needs a restated baseline, and the REG absolute total (~399) is then unchanged because R0 never contained the pair. Delta-vs-physical-F5 (P-R) is real arithmetic but is NOT relief vs R0/keepout unless pair_in_r0. Prior offline2 baseline_variants + offline3 draft D2 also added subtotal deltas to the routed total without the routing bracket: e.g. 350-out total stated 421.9-446.9, corrected bracket [421.89..428.14]-[446.89..459.39] (fixed..scaling)."
+ },
+ "restated_baselines": {
+  "R0_as_defined_total_kum2": 396.89,
+  "F5_1k_pair_out_total_bracket": [
+   [
+    400.89,
+    401.89
+   ],
+   [
+    404.89,
+    406.89
+   ]
+  ],
+  "F5_350_pair_out_total_bracket": [
+   [
+    421.89,
+    428.14
+   ],
+   [
+    446.89,
+    459.39
+   ]
+  ],
+  "REG_pair_out_total_bracket": [
+   [
+    398.47,
+    398.86
+   ],
+   [
+    399.42,
+    400.05
+   ]
+  ],
+  "gap_keepout_kum2": 66.89,
+  "gap_reserve_kum2": 99.89
+ },
+ "o2_reserve": {
+  "required_subtotal_cut_kum2_S": {
+   "keepout": [
+    53.51,
+    66.89
+   ],
+   "reserve": [
+    79.91,
+    99.89
+   ]
+  },
+  "cases": {
+   "geometry_adjacency_a": {
+    "subtotal_kum2_E_S": 11.04,
+    "total_relief_bracket_kum2_S": [
+     11.04,
+     13.8
+    ],
+    "residual_gap_keepout_kum2_S": [
+     53.09,
+     55.85
+    ],
+    "residual_gap_reserve_kum2_S": [
+     86.09,
+     88.85
+    ],
+    "closes_keepout": false,
+    "closes_reserve": false
+   },
+   "pool_25pct": {
+    "subtotal_kum2_E_S": 12.7,
+    "total_relief_bracket_kum2_S": [
+     12.7,
+     15.88
+    ],
+    "residual_gap_keepout_kum2_S": [
+     51.01,
+     54.19
+    ],
+    "residual_gap_reserve_kum2_S": [
+     84.01,
+     87.19
+    ],
+    "closes_keepout": false,
+    "closes_reserve": false
+   },
+   "pool_40pct_needs_b_or_redesign": {
+    "subtotal_kum2_E_S": 20.3,
+    "total_relief_bracket_kum2_S": [
+     20.3,
+     25.38
+    ],
+    "residual_gap_keepout_kum2_S": [
+     41.51,
+     46.59
+    ],
+    "residual_gap_reserve_kum2_S": [
+     74.51,
+     79.59
+    ],
+    "closes_keepout": false,
+    "closes_reserve": false
+   },
+   "pool_50pct_needs_b_or_redesign": {
+    "subtotal_kum2_E_S": 25.4,
+    "total_relief_bracket_kum2_S": [
+     25.4,
+     31.75
+    ],
+    "residual_gap_keepout_kum2_S": [
+     35.14,
+     41.49
+    ],
+    "residual_gap_reserve_kum2_S": [
+     68.14,
+     74.49
+    ],
+    "closes_keepout": false,
+    "closes_reserve": false
+   },
+   "pool_100pct_deletion_REJECTED": {
+    "subtotal_kum2_E_S": 50.8,
+    "total_relief_bracket_kum2_S": [
+     50.8,
+     63.5
+    ],
+    "residual_gap_keepout_kum2_S": [
+     3.39,
+     16.09
+    ],
+    "residual_gap_reserve_kum2_S": [
+     36.39,
+     49.09
+    ],
+    "closes_keepout": false,
+    "closes_reserve": false
+   }
+  },
+  "dummy_pool_vs_required": "50.8 < 53.51 (best routing model, keepout) and << 79.91 (reserve): O2 alone cannot close either target at any sharing fraction, incl. rejected 100% deletion",
+  "stack_O1_1k_bookable_branch_plus_O2_geometry": {
+   "subtotal_relief_kum2": [
+    12.51,
+    17.46
+   ],
+   "total_relief_bracket_kum2_S": [
+    12.51,
+    21.83
+   ],
+   "residual_gap_keepout_kum2_S": [
+    45.06,
+    54.38
+   ],
+   "residual_gap_reserve_kum2_S": [
+    78.06,
+    87.38
+   ]
+  },
+  "fit_claimed": false,
+  "caveat": "[U] rows (bandgap/comparator point estimates, phi/ESD/POR no-row items) excluded from every total; residuals are pool arithmetic, not fit. Reserve is [P] 10%."
+ },
+ "kickback_ceiling_P100uV_M1pF": {
+  "verdict": "OK",
+  "q_max_fC": 0.09999999999999998,
+  "q_max_electrons_S": 624.1509074460762,
+  "derivative_dV_dQ_uV_per_fC": 1000.0,
+  "status": "UNREGISTERED contract arithmetic; dv_allow [P], Cf2 declared by caller, Qkick measured [U]"
+ },
+ "kickback_sensitivity": {
+  "q_max_fC_at_Cf2_1pF_S": {
+   "dv_50uV": 0.05,
+   "dv_100uV": 0.1,
+   "dv_200uV": 0.2,
+   "dv_416uV": 0.416,
+   "dv_500uV": 0.5
+  },
+  "q_max_fC_Cf2_tolerance_S": {
+   "Cf2_-20pct": 0.08,
+   "Cf2_-10pct": 0.09,
+   "Cf2_10pct": 0.11,
+   "Cf2_20pct": 0.12
+  },
+  "note": "416uV = 500uV residual budget - 84uV Day-2 max [M] if ALL headroom were allocated to kickback [S, not an allocation]; 100uV [P] is the provisional allocation. Cf2 tolerance [U]; scenarios only. 0.1fC ~ 624 electrons."
+ },
+ "kickback_measured_q_U": {
+  "verdict": "ABSTAIN",
+  "reason": "ABSTAIN:q_kick_unknown_U"
+ },
+ "fit_claimed": false,
+ "adoption_claimed": false,
+ "registered": false,
+ "live_spend": {
+  "ngspice": 0,
+  "mc": 0,
+  "builds": 0
+ }
+}

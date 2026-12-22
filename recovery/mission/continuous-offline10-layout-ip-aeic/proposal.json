@@ -1,0 +1,8 @@
+{"status":"PROPOSAL_ONLY_NOT_APPROVED_NOT_RUN","fit_claimed":false,"adoption_claimed":false,"registered":false,
+"live_spend_this_task":{"ngspice":0,"mc":0,"builds":0},
+"findings":{"o1_phantom_350_pair_out_kum2":[25,50],"o1_only_bookable_branch":"1k pairIN/regOUT relief 1.47-6.42 subtotal","o1_350_pair_in_feasible":false,"reg_absolute_total_kum2":[398.86,400.05],"core_alone_routed_kum2":383.14,"o2_geometry_residual_keepout_kum2":[53.09,55.85],"o2_geometry_residual_reserve_kum2":[86.09,88.85],"stack_residual_keepout_kum2":[45.06,54.38],"stack_residual_reserve_kum2":[78.06,87.38],"kickback_q_max_fC_P100uV_M1pF":0.1,"kickback_measured_q":"U_ABSTAIN","tests":"26/26"},
+"proposals":[
+{"id":"O10-D1D2-SIGN","work":"sign D1/D2 inclusion flags; scope now only whether 1k IN/OUT relief (<=6.42 subtotal) may be booked vs R0; 350 branch restates baseline only","cap":"offline, 0 live","stop":"unsigned => ledger ABSTAINs; adoption HOLD unchanged"},
+{"id":"O10-KICKBACK-BUDGET","work":"freeze dv_allow allocation (100uV is [P]), Cf2 tolerance, Q definition (single-ended vs differential) before any comparator live deck","cap":"0 live in this proposal; C3 <=30 decks cited offline9, separate approval","stop":"unfrozen => evaluator stays UNREGISTERED arithmetic; measured Q [U]"},
+{"id":"O10-AEIC-LESSON","work":"adopt L1-L5 + REG-* regression spec as gate for future AEIC evaluators/ledgers in a future RD slice","cap":"offline paperwork","stop":"RD-012 HOLD; no registry mutation without RD slice + owner order"}],
+"owner_inputs":["D1/D2 signing (1k branch scope)","kickback dv allocation + Cf2 tolerance + Q definition","AEIC L1-L5 adoption in future RD slice","unchanged: adoption/architecture/freeze HOLD, B-v2/flicker policy A, foundry query, KLayout, RD-012, 3h paused"]}

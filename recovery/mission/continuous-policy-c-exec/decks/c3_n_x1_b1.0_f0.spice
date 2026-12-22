@@ -1,0 +1,21 @@
+c3_n_x1_b1.0_f0
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.options temp=27
+Vdd vdd 0 3.3
+Ibias vdd d 60u
+Xm1 d g 0 0 nfet_03v3 w=10u l=7.9u m=11 par=11
+Rbias g d 10meg
+Vin vin 0 DC 0 AC 1
+Cac vin g 10u
+.control
+op
+print i(vdd) v(d) v(g)
+noise v(d) Vin dec 20 10 100meg 1
+print onoise_total inoise_total
+setplot noise1
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/continuous-policy-c-exec/decks/c3_n_x1_b1.0_f0_noise.raw all
+.endc
+.end

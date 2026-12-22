@@ -1,0 +1,481 @@
+{
+ "status": "offline8 layout/IP; NO FIT CLAIM; 0 live/ngspice/MC/layout/KLayout",
+ "context": "R0 396.89 vs keepout 330 gap 66.89; F5 preferred research, candB fallback, adoption HOLD; B177/policyC unapproved; fnoicor=1+20mV FAIL retained",
+ "ppa_frame": {
+  "die_mm": "3.3x3.3",
+  "logic_mm2": 1.037,
+  "sram_mm2": 3.109,
+  "afe_mw": 4.77,
+  "fw_bytes": 14718
+ },
+ "totals": {
+  "subtotal": 317.509,
+  "routing": 79.377,
+  "total": 396.886,
+  "gap_keepout": 66.886,
+  "gap_reserve": 99.886,
+  "fit_claimed": false
+ },
+ "attribution": {
+  "scale_to_keepout": 0.8315,
+  "need_subtotal_cut_kum2": 53.509,
+  "rows": [
+   {
+    "block": "routing/guard 25%",
+    "label": "E",
+    "nominal": 79.377,
+    "share_subtotal_pct": null,
+    "proportional_cut_kum2": 13.377,
+    "elasticity_kum2_per_1pct_cut": 0.794,
+    "single_block_closure_pct_of_block": 84.3,
+    "single_block_possible": true,
+    "range_width": null
+   },
+   {
+    "block": "bandgap+reference",
+    "label": "U",
+    "nominal": 75.0,
+    "share_subtotal_pct": 23.62,
+    "proportional_cut_kum2": 12.64,
+    "elasticity_kum2_per_1pct_cut": 0.938,
+    "single_block_closure_pct_of_block": 71.3,
+    "single_block_possible": true,
+    "range_width": 0.0
+   },
+   {
+    "block": "OTA x6 (mult. 3.25 nom)",
+    "label": "E",
+    "nominal": 73.437,
+    "share_subtotal_pct": 23.13,
+    "proportional_cut_kum2": 12.376,
+    "elasticity_kum2_per_1pct_cut": 0.918,
+    "single_block_closure_pct_of_block": 72.9,
+    "single_block_possible": true,
+    "range_width": 33.894
+   },
+   {
+    "block": "Int1 cap array x3",
+    "label": "M",
+    "nominal": 72.072,
+    "share_subtotal_pct": 22.7,
+    "proportional_cut_kum2": 12.146,
+    "elasticity_kum2_per_1pct_cut": 0.901,
+    "single_block_closure_pct_of_block": 74.2,
+    "single_block_possible": true,
+    "range_width": 0.0
+   },
+   {
+    "block": "Int2 cap array x3",
+    "label": "E",
+    "nominal": 27.0,
+    "share_subtotal_pct": 8.5,
+    "proportional_cut_kum2": 4.55,
+    "elasticity_kum2_per_1pct_cut": 0.338,
+    "single_block_closure_pct_of_block": 198.2,
+    "single_block_possible": false,
+    "range_width": 18.0
+   },
+   {
+    "block": "decap supply+bias local",
+    "label": "E",
+    "nominal": 24.0,
+    "share_subtotal_pct": 7.56,
+    "proportional_cut_kum2": 4.045,
+    "elasticity_kum2_per_1pct_cut": 0.3,
+    "single_block_closure_pct_of_block": 223.0,
+    "single_block_possible": false,
+    "range_width": 12.0
+   },
+   {
+    "block": "switches+level shifters x3",
+    "label": "E",
+    "nominal": 20.0,
+    "share_subtotal_pct": 6.3,
+    "proportional_cut_kum2": 3.371,
+    "elasticity_kum2_per_1pct_cut": 0.25,
+    "single_block_closure_pct_of_block": 267.5,
+    "single_block_possible": false,
+    "range_width": 20.0
+   },
+   {
+    "block": "comparator x3",
+    "label": "U",
+    "nominal": 15.0,
+    "share_subtotal_pct": 4.72,
+    "proportional_cut_kum2": 2.528,
+    "elasticity_kum2_per_1pct_cut": 0.188,
+    "single_block_closure_pct_of_block": 356.7,
+    "single_block_possible": false,
+    "range_width": 10.0
+   },
+   {
+    "block": "bias_gen+replica incr.",
+    "label": "E",
+    "nominal": 11.0,
+    "share_subtotal_pct": 3.46,
+    "proportional_cut_kum2": 1.854,
+    "elasticity_kum2_per_1pct_cut": 0.138,
+    "single_block_closure_pct_of_block": 486.4,
+    "single_block_possible": false,
+    "range_width": 18.0
+   }
+  ]
+ },
+ "uncertainty": {
+  "uniform_indep_sigma_subtotal_kum2_S": 14.262,
+  "sigma_total_with_routing_S": 17.827,
+  "variance_share_pct_S": {
+   "OTA x6 (mult. 3.25 nom)": 47.1,
+   "switches+level shifters x3": 16.4,
+   "bias_gen+replica incr.": 13.3,
+   "Int2 cap array x3": 13.3,
+   "decap supply+bias local": 5.9,
+   "comparator x3": 4.1,
+   "bandgap+reference": 0.0,
+   "Int1 cap array x3": 0.0
+  },
+  "zero_width_rows": [
+   "bandgap+reference [U] point - width unknown, not zero",
+   "Int1 cap array x3 [M] drawn - width genuinely ~0"
+  ],
+  "caveat": "[S] independence contradicts source correlation warning; use for ranking only"
+ },
+ "synthetic_landing_S": [
+  {
+   "bandgap_halfwidth_P": 0,
+   "p_le_keepout_S": 0.0,
+   "p_le_reserve_S": 0.0,
+   "n": 200000,
+   "seed": 8,
+   "fit_claimed": false
+  },
+  {
+   "bandgap_halfwidth_P": 25,
+   "p_le_keepout_S": 0.0018,
+   "p_le_reserve_S": 0.0,
+   "n": 200000,
+   "seed": 8,
+   "fit_claimed": false
+  }
+ ],
+ "new_levers": {
+  "L8_Int1_cap_scale_schematic_change": {
+   "label": "P/S",
+   "cases": {
+    "s=0.85": {
+     "saving_bracket_kum2": [
+      3.19,
+      10.81
+     ],
+     "ktc_noise_voltage_x": 1.085,
+     "ratio_sigma_x": 1.085,
+     "charge_injection_err_x": 1.176
+    },
+    "s=0.75": {
+     "saving_bracket_kum2": [
+      5.32,
+      18.02
+     ],
+     "ktc_noise_voltage_x": 1.155,
+     "ratio_sigma_x": 1.155,
+     "charge_injection_err_x": 1.333
+    },
+    "s=0.6": {
+     "saving_bracket_kum2": [
+      8.51,
+      28.83
+     ],
+     "ktc_noise_voltage_x": 1.291,
+     "ratio_sigma_x": 1.291,
+     "charge_injection_err_x": 1.667
+    }
+   },
+   "note": "bracket: functional-only shrink .. whole-array shrink; dummy ring behaviour on redraw [U]. Noise/matching/injection all worsen; settling/load improves. Interacts fnoicor=1 FAIL - re-verify gate."
+  },
+  "L9_comparator_time_mux_3to1": {
+   "label": "P",
+   "gross_saving_nominal_kum2": 10.0,
+   "range_kum2": [
+    6.7,
+    13.3
+   ],
+   "minus_mux_area_U": null,
+   "verdict": "NOT RECOMMENDED: quantizer decision is in-loop per channel per cycle; 3x-rate mux adds latency/kickback/charge coupling into 534 ns phi [M] and input-mux parasitics on high-Z nodes [U]."
+  },
+  "L10_frame_transfer_not_saving": {
+   "label": "P",
+   "decap_24_north": {
+    "keepout_relief_kum2": 30.0,
+    "north_height_um_at_W1650": 14.5
+   },
+   "bandgap_75_north": {
+    "keepout_relief_kum2": 93.8,
+    "north_height_um_at_W1650": 45.5
+   },
+   "note": "relief=area x1.25 routing; die area unchanged, north digital/SRAM pays, star/reference routing lengthens (noise/PSRR [U]). Owner floorplan/freeze decision, same class as O7."
+  },
+  "L11_Int2_over_OTA_overlap": {
+   "label": "P/S",
+   "saving_at_overlap_frac": {
+    "0.25": 6.75,
+    "0.5": 13.5
+   },
+   "note": "MIM-over-active overlap of Int2 row (27 nom); coupling into OTA high-Z nodes, ratio/fringe PEX, DRC stack rules all [U]; overlaps O3/O5 pool - count once. Distinct from O2 dummy sharing."
+  }
+ },
+ "lever_ranking": [
+  {
+   "lever": "O1 REG vs 350 baseline",
+   "saving_kum2": [
+    22.5,
+    48.4
+   ],
+   "mid": 35.45,
+   "cost_match_noise_reliab_P": [
+    3,
+    1,
+    2
+   ],
+   "index_mid_per_cost_S": 5.91,
+   "bookable_if": "signed 350 baseline + adoption"
+  },
+  {
+   "lever": "O2 cap-dummy sharing 40%",
+   "saving_kum2": [
+    20.3,
+    20.3
+   ],
+   "mid": 20.3,
+   "cost_match_noise_reliab_P": [
+    5,
+    3,
+    2
+   ],
+   "index_mid_per_cost_S": 2.03,
+   "bookable_if": "shared-array A/B+PEX+MC"
+  },
+  {
+   "lever": "O5 guard/routing 5pts",
+   "saving_kum2": [
+    13,
+    19
+   ],
+   "mid": 16.0,
+   "cost_match_noise_reliab_P": [
+    2,
+    4,
+    4
+   ],
+   "index_mid_per_cost_S": 1.6,
+   "bookable_if": "PDK latch-up rules permit"
+  },
+  {
+   "lever": "L11 Int2-over-OTA 50%",
+   "saving_kum2": [
+    13.5,
+    13.5
+   ],
+   "mid": 13.5,
+   "cost_match_noise_reliab_P": [
+    3,
+    4,
+    3
+   ],
+   "index_mid_per_cost_S": 1.35,
+   "bookable_if": "stack DRC + coupling PEX"
+  },
+  {
+   "lever": "O3 decap share/under-route",
+   "saving_kum2": [
+    5.4,
+    15.0
+   ],
+   "mid": 10.2,
+   "cost_match_noise_reliab_P": [
+    1,
+    5,
+    3
+   ],
+   "index_mid_per_cost_S": 1.13,
+   "bookable_if": "extracted nb noise/PSRR; D-31"
+  },
+  {
+   "lever": "L8 Int1 cap scale s=0.75",
+   "saving_kum2": [
+    5.3,
+    18.0
+   ],
+   "mid": 11.65,
+   "cost_match_noise_reliab_P": [
+    4,
+    5,
+    2
+   ],
+   "index_mid_per_cost_S": 1.06,
+   "bookable_if": "schematic change + SNDR re-verify"
+  },
+  {
+   "lever": "L9 comparator mux 3to1",
+   "saving_kum2": [
+    6.7,
+    13.3
+   ],
+   "mid": 10.0,
+   "cost_match_noise_reliab_P": [
+    2,
+    5,
+    4
+   ],
+   "index_mid_per_cost_S": 0.91,
+   "bookable_if": "not recommended (see L9)"
+  },
+  {
+   "lever": "O4 OTA multiplier 4.0->3.5",
+   "saving_kum2": [
+    0,
+    11.3
+   ],
+   "mid": 5.65,
+   "cost_match_noise_reliab_P": [
+    3,
+    2,
+    3
+   ],
+   "index_mid_per_cost_S": 0.71,
+   "bookable_if": "cell would land 4.0x"
+  },
+  {
+   "lever": "O1 REG vs 1k baseline",
+   "saving_kum2": [
+    1.5,
+    6.4
+   ],
+   "mid": 3.95,
+   "cost_match_noise_reliab_P": [
+    3,
+    1,
+    2
+   ],
+   "index_mid_per_cost_S": 0.66,
+   "bookable_if": "signed 1k baseline + adoption"
+  }
+ ],
+ "cc_example": [
+  {
+   "rule": "CC-01",
+   "status": "PASS",
+   "detail": "max centroid offset 0.0000 pitch vs 1e-09",
+   "data": {
+    "A": [
+     2.5,
+     2.5
+    ],
+    "B": [
+     2.5,
+     2.5
+    ]
+   }
+  },
+  {
+   "rule": "CC-02",
+   "status": "PASS",
+   "detail": "max 2nd-moment mismatch 0.0000 pitch^2 vs 1e-09",
+   "data": {
+    "A": {
+     "m1x": 0.0,
+     "m1y": 0.0,
+     "m2x": 1.25,
+     "m2y": 1.25,
+     "mxy": 0.0
+    },
+    "B": {
+     "m1x": 0.0,
+     "m1y": 0.0,
+     "m2x": 1.25,
+     "m2y": 1.25,
+     "mxy": 0.0
+    }
+   }
+  },
+  {
+   "rule": "CC-03[A]",
+   "status": "PASS",
+   "detail": "orientations ['N']",
+   "data": null
+  },
+  {
+   "rule": "CC-04[A]",
+   "status": "PASS",
+   "detail": "finger_um ['10.0']",
+   "data": null
+  },
+  {
+   "rule": "CC-05[A]",
+   "status": "PASS",
+   "detail": "count 8 vs 8",
+   "data": null
+  },
+  {
+   "rule": "CC-03[B]",
+   "status": "PASS",
+   "detail": "orientations ['N']",
+   "data": null
+  },
+  {
+   "rule": "CC-04[B]",
+   "status": "PASS",
+   "detail": "finger_um ['10.0']",
+   "data": null
+  },
+  {
+   "rule": "CC-05[B]",
+   "status": "PASS",
+   "detail": "count 8 vs 8",
+   "data": null
+  },
+  {
+   "rule": "CC-06",
+   "status": "PASS",
+   "detail": "perimeter 20 positions, dummy-covered 20",
+   "data": null
+  },
+  {
+   "rule": "CC-07",
+   "status": "PASS",
+   "detail": "dummy tie nets ['VCM']",
+   "data": null
+  }
+ ],
+ "phi_contract": {
+  "ip": "phi_clock_gen_distribution",
+  "version": "0.1",
+  "registered": false,
+  "known_M": {
+   "phi_phase_ns": 534.0,
+   "nonoverlap_ns": 76.0,
+   "afe_power_mw_context": 4.77,
+   "sc_settling_acceptance_uv": 500
+  },
+  "unknown_U": [
+   "fs/period + phi1-phi2 symmetry",
+   "per-net load C (switch gates+routing)",
+   "jitter target + source (on-chip osc vs external)",
+   "driver/level-shifter topology",
+   "area (R0 excluded row) + inside/outside keepout",
+   "supply domain + PSRR path D-31",
+   "startup/sequencing vs POR/bias_valid",
+   "test/observability of phi"
+  ],
+  "interface_P": [
+   "phi1,phi2,phi1d,phi2d (delayed, switch-class dependent)",
+   "en, rst_n, clk_in/clk_sel",
+   "test mux (owner/DFT gate)"
+  ],
+  "acceptance_P": [
+   "dead-time budget PASS at all corners (live, owner budget)",
+   "extracted skew phi-star ch-V/I/N vs declared budget [U]",
+   "identical-condition SC settling/SNDR-est A/B vs ideal-clock baseline",
+   "FAILs retained: fnoicor=1, 20 mV - clock contract does not disposition them"
+  ]
+ }
+}

@@ -1,0 +1,733 @@
+{
+ "derivative_coverage": "80/118",
+ "derivatives_total": 80,
+ "equations_no_derivative": [
+  "leeson_phase_noise",
+  "quantization_snr_db"
+ ],
+ "equations_partial_derivative": [
+  [
+   "bandgap_vref",
+   3,
+   4
+  ],
+  [
+   "bitline_development_time",
+   2,
+   3
+  ],
+  [
+   "charge_pump_output",
+   1,
+   5
+  ],
+  [
+   "fc_flicker_noise_density",
+   5,
+   10
+  ],
+  [
+   "fc_thermal_noise_density",
+   4,
+   7
+  ],
+  [
+   "fc_total_offset_sigma",
+   4,
+   10
+  ],
+  [
+   "fc_total_settling_time",
+   4,
+   5
+  ],
+  [
+   "ldo_efficiency",
+   1,
+   4
+  ],
+  [
+   "leeson_phase_noise",
+   0,
+   5
+  ],
+  [
+   "quantization_snr_db",
+   0,
+   1
+  ],
+  [
+   "read_energy",
+   1,
+   3
+  ],
+  [
+   "sense_amp_regeneration_time",
+   1,
+   4
+  ],
+  [
+   "sigma_delta_sqnr_db",
+   1,
+   2
+  ],
+  [
+   "walden_fom",
+   1,
+   3
+  ]
+ ],
+ "families_ranked": [
+  {
+   "block": "Double-tail comparator noise/metastability/kickback",
+   "blocker": "tau/A_pre, sigma_noise, Qkick unmeasured [U]",
+   "criticality": 5,
+   "gap": 5,
+   "id": "comparator",
+   "mapping_errors": [],
+   "priority_score_E": 12,
+   "readiness": 2,
+   "registered": [],
+   "registered_count": 0,
+   "track": "product",
+   "unregistered_candidates": [
+    "GAP-CMP-01..05 (CMP-01..04 UNREG impl)"
+   ]
+  },
+  {
+   "block": "Chopping / auto-zero / CDS offset-noise transfer",
+   "blocker": "flicker fnoicor=1 FAIL retained; policy a/b/c owner-gated, B177/policyC unapproved",
+   "criticality": 5,
+   "gap": 5,
+   "id": "chop_az_cds",
+   "mapping_errors": [],
+   "priority_score_E": 11,
+   "readiness": 1,
+   "registered": [],
+   "registered_count": 0,
+   "track": "product",
+   "unregistered_candidates": []
+  },
+  {
+   "block": "Sampling switches + level shifters (D-27)",
+   "blocker": "no transistor switch designed; ideal ron=20ohm in sims [M]",
+   "criticality": 5,
+   "gap": 5,
+   "id": "switch_level_shifter",
+   "mapping_errors": [],
+   "priority_score_E": 11,
+   "readiness": 1,
+   "registered": [],
+   "registered_count": 0,
+   "track": "product",
+   "unregistered_candidates": [
+    "GAP-SW-01..05 (10-eval subset: SW-02/03/04 implemented UNREG)"
+   ]
+  },
+  {
+   "block": "Two-stage Miller op-amp (SMIC180 MVP, Master Plan)",
+   "blocker": "RD-012 HOLD; Python3.13 owner-PC rerun blocked; OP-47 unresolved",
+   "criticality": 5,
+   "gap": 3,
+   "id": "two_stage_miller",
+   "mapping_errors": [],
+   "priority_score_E": 11,
+   "readiness": 3,
+   "registered": [
+    "two_stage_gbw"
+   ],
+   "registered_count": 1,
+   "track": "platform",
+   "unregistered_candidates": [
+    "RD009 eq_amp: two_stage_gain/poles_zero/phase_margin/slew/opamp/elasticities UNREG"
+   ]
+  },
+  {
+   "block": "gm/ID LUT extension (temp/Vsb/fs/sf/noise/mismatch)",
+   "blocker": "characterization decks need owner budget",
+   "criticality": 4,
+   "gap": 5,
+   "id": "lut_extension",
+   "mapping_errors": [],
+   "priority_score_E": 11,
+   "readiness": 2,
+   "registered": [],
+   "registered_count": 0,
+   "track": "platform",
+   "unregistered_candidates": [
+    "LUT 40986pt, holdout p95 gm/ID 0.40% [M prior]; typ/ss/ff,Vsb=0,27C only"
+   ]
+  },
+  {
+   "block": "POR / brown-out",
+   "blocker": "supply spec + D-24 budget [U/owner]; freeze-visible",
+   "criticality": 4,
+   "gap": 5,
+   "id": "por",
+   "mapping_errors": [],
+   "priority_score_E": 11,
+   "readiness": 2,
+   "registered": [],
+   "registered_count": 0,
+   "track": "product",
+   "unregistered_candidates": [
+    "offline4 por_contract v0.2 UNREG"
+   ]
+  },
+  {
+   "block": "Bandgap + bias distribution / mirror replicas (D-31)",
+   "blocker": "servo Vos MC, noise, AC PSRR, mirror mismatch unmeasured [U]",
+   "criticality": 5,
+   "gap": 3,
+   "id": "bandgap_bias",
+   "mapping_errors": [],
+   "priority_score_E": 10,
+   "readiness": 2,
+   "registered": [
+    "bandgap_vref",
+    "thermal_voltage"
+   ],
+   "registered_count": 2,
+   "track": "product",
+   "unregistered_candidates": [
+    "GAP-BG-01..05 (BG-01/02/04 UNREG impl)"
+   ]
+  },
+  {
+   "block": "Vcm/DAC reference buffer + divider",
+   "blocker": "buffer rejected once on PPA; revisit supply-noise driven (D-31)",
+   "criticality": 4,
+   "gap": 5,
+   "id": "ref_buffer_vcm_dac",
+   "mapping_errors": [],
+   "priority_score_E": 10,
+   "readiness": 1,
+   "registered": [],
+   "registered_count": 0,
+   "track": "product",
+   "unregistered_candidates": []
+  },
+  {
+   "block": "SC integrator settling/offset composition (dxmax)",
+   "blocker": "one validated point r=0.5; blind holdout needs owner budget",
+   "criticality": 5,
+   "gap": 1,
+   "id": "sc_integrator_dxmax",
+   "mapping_errors": [],
+   "priority_score_E": 9,
+   "readiness": 3,
+   "registered": [
+    "fc_linear_settling_time",
+    "fc_total_offset_sigma",
+    "fc_total_settling_time"
+   ],
+   "registered_count": 3,
+   "track": "product",
+   "unregistered_candidates": [
+    "dxmax_sc_offset UNREG",
+    "dxmax_triple_gate UNREG"
+   ]
+  },
+  {
+   "block": "Layout-aware/parasitic sizing",
+   "blocker": "OTA layout/PEX not started; KLayout install owner-gated",
+   "criticality": 4,
+   "gap": 5,
+   "id": "layout_parasitic",
+   "mapping_errors": [],
+   "priority_score_E": 9,
+   "readiness": 0,
+   "registered": [],
+   "registered_count": 0,
+   "track": "platform",
+   "unregistered_candidates": []
+  },
+  {
+   "block": "LDO regulator",
+   "blocker": "Vin/PSU, load inventory, Cout/ESR, targets [U/owner]",
+   "criticality": 4,
+   "gap": 3,
+   "id": "ldo",
+   "mapping_errors": [],
+   "priority_score_E": 9,
+   "readiness": 2,
+   "registered": [
+    "ldo_efficiency"
+   ],
+   "registered_count": 1,
+   "track": "product",
+   "unregistered_candidates": [
+    "offline5-ip ldo_contract UNREG eqs"
+   ]
+  },
+  {
+   "block": "Folded-cascode OTA (Int1/Int2)",
+   "blocker": "adoption HOLD; PM holdout max err 1.80deg [M prior]; layout/PEX not in equations",
+   "criticality": 5,
+   "gap": 0,
+   "id": "fc_ota",
+   "mapping_errors": [],
+   "priority_score_E": 8,
+   "readiness": 3,
+   "registered": [
+    "fc_cascode_node_pole",
+    "fc_cascode_rout",
+    "fc_dc_gain",
+    "fc_dominant_pole",
+    "fc_flicker_integrated_noise",
+    "fc_flicker_noise_density",
+    "fc_icmr_max",
+    "fc_linear_settling_time",
+    "fc_noise_corner",
+    "fc_output_resistance",
+    "fc_output_swing",
+    "fc_phase_margin",
+    "fc_power",
+    "fc_slew_rate",
+    "fc_thermal_noise_density",
+    "fc_total_offset_sigma",
+    "fc_total_settling_time",
+    "intrinsic_gain",
+    "ota_gbw",
+    "pelgrom_sigma_vth"
+   ],
+   "registered_count": 20,
+   "track": "product",
+   "unregistered_candidates": [
+    "sensitivity_sizing synthetic UNREG"
+   ]
+  },
+  {
+   "block": "Cap/resistor array matching + PEX",
+   "blocker": "unit-element sigma, gradient, PEX extraction unregistered",
+   "criticality": 4,
+   "gap": 3,
+   "id": "cap_res_matching",
+   "mapping_errors": [],
+   "priority_score_E": 8,
+   "readiness": 1,
+   "registered": [
+    "pelgrom_sigma_vth"
+   ],
+   "registered_count": 1,
+   "track": "product",
+   "unregistered_candidates": []
+  },
+  {
+   "block": "LCD / relay / tamper drivers+inputs",
+   "blocker": "no contract/equation candidate yet; relay supply/creepage [U]",
+   "criticality": 3,
+   "gap": 5,
+   "id": "drivers",
+   "mapping_errors": [],
+   "priority_score_E": 8,
+   "readiness": 0,
+   "registered": [],
+   "registered_count": 0,
+   "track": "product",
+   "unregistered_candidates": []
+  },
+  {
+   "block": "RTC crystal oscillator",
+   "blocker": "crystal part/backup/ppm target [U/owner]",
+   "criticality": 3,
+   "gap": 3,
+   "id": "rtc_osc",
+   "mapping_errors": [],
+   "priority_score_E": 8,
+   "readiness": 2,
+   "registered": [
+    "leeson_phase_noise"
+   ],
+   "registered_count": 1,
+   "track": "product",
+   "unregistered_candidates": [
+    "offline5-ip rtc_contract UNREG eqs"
+   ]
+  },
+  {
+   "block": "Temperature sensor",
+   "blocker": "no contract/equation candidate yet",
+   "criticality": 3,
+   "gap": 5,
+   "id": "temp_sensor",
+   "mapping_errors": [],
+   "priority_score_E": 8,
+   "readiness": 0,
+   "registered": [],
+   "registered_count": 0,
+   "track": "product",
+   "unregistered_candidates": []
+  },
+  {
+   "block": "ADC FoM / Walden",
+   "blocker": "reporting only",
+   "criticality": 2,
+   "gap": 3,
+   "id": "adc_fom",
+   "mapping_errors": [],
+   "priority_score_E": 8,
+   "readiness": 3,
+   "registered": [
+    "walden_fom"
+   ],
+   "registered_count": 1,
+   "track": "platform",
+   "unregistered_candidates": []
+  },
+  {
+   "block": "Sigma-delta loop (NTF, DAC mismatch, jitter, aliasing)",
+   "blocker": "loop-level coefficients/DAC error terms unregistered; fs [U] in contracts",
+   "criticality": 4,
+   "gap": 1,
+   "id": "sigma_delta_loop",
+   "mapping_errors": [],
+   "priority_score_E": 6,
+   "readiness": 1,
+   "registered": [
+    "jitter_snr_db",
+    "ktc_noise_v_rms",
+    "quantization_snr_db",
+    "sigma_delta_sqnr_db"
+   ],
+   "registered_count": 4,
+   "track": "product",
+   "unregistered_candidates": []
+  },
+  {
+   "block": "Boost/charge-pump/buck/PLL/CTLE",
+   "blocker": "low product relevance",
+   "criticality": 1,
+   "gap": 3,
+   "id": "power_conv",
+   "mapping_errors": [],
+   "priority_score_E": 6,
+   "readiness": 2,
+   "registered": [
+    "boost_duty",
+    "charge_pump_output"
+   ],
+   "registered_count": 2,
+   "track": "platform",
+   "unregistered_candidates": [
+    "RD009 eq_power_clock 21 defs mostly UNREG"
+   ]
+  },
+  {
+   "block": "SRAM cell/sense (macro is bought IP in product)",
+   "blocker": "low product relevance",
+   "criticality": 1,
+   "gap": 1,
+   "id": "sram",
+   "mapping_errors": [],
+   "priority_score_E": 5,
+   "readiness": 3,
+   "registered": [
+    "bitline_development_time",
+    "read_energy",
+    "required_bitline_swing",
+    "sense_amp_regeneration_time"
+   ],
+   "registered_count": 4,
+   "track": "platform",
+   "unregistered_candidates": [
+    "RD009 eq_sram 28 defs mostly UNREG"
+   ]
+  }
+ ],
+ "gap_spec_count": 15,
+ "gap_spec_ids": [
+  "GAP-BG-01",
+  "GAP-BG-02",
+  "GAP-BG-03",
+  "GAP-BG-04",
+  "GAP-BG-05",
+  "GAP-CMP-01",
+  "GAP-CMP-02",
+  "GAP-CMP-03",
+  "GAP-CMP-04",
+  "GAP-CMP-05",
+  "GAP-SW-01",
+  "GAP-SW-02",
+  "GAP-SW-03",
+  "GAP-SW-04",
+  "GAP-SW-05"
+ ],
+ "headline_cpa": "UNKNOWN",
+ "inputs_both_bounds": 11,
+ "inputs_no_bounds": 1,
+ "inputs_no_hi_bound": 107,
+ "inputs_total": 118,
+ "inputs_with_hi": 11,
+ "inputs_with_lo": 117,
+ "label": "OFFLINE8_COVERAGE_AUDIT [M counts / E mapping+score]",
+ "live_evals": 0,
+ "mapping_errors": [],
+ "rd009_prototypes": {
+  "eq_adc.py": {
+   "name_matched_registered": [
+    "jitter_snr_db",
+    "ktc_noise_v_rms",
+    "quantization_snr_db",
+    "sigma_delta_sqnr_db"
+   ],
+   "public_defs": 32,
+   "unregistered": [
+    "bandwidth_hz_for_tau",
+    "binary_major_carry_dnl_sigma_lsb",
+    "combined_snr_db",
+    "dac_inl_yield_mc",
+    "effective_resolution_bits",
+    "enob_from_sndr_db",
+    "flash_comparator_count",
+    "inl_dnl_from_levels",
+    "integrated_noise_v_rms",
+    "ktc_capacitance_f",
+    "ktc_capacitance_for_bits",
+    "lsb_voltage",
+    "max_jitter_s",
+    "max_jitter_s_for_enob",
+    "max_tau_s",
+    "noise_budget",
+    "noise_free_bits",
+    "osr_for_sigma_delta_sqnr",
+    "pipeline_stage_bits",
+    "resistor_noise_density_v_per_sqrt_hz",
+    "schreier_fom_db",
+    "segmented_major_transition_dnl_sigma_lsb",
+    "sensitivity_summary",
+    "settling_time_s",
+    "sndr_db_from_enob",
+    "ti_offset_spur_db",
+    "unit_sigma_for_dnl_yield",
+    "walden_fom_j_per_step"
+   ]
+  },
+  "eq_amp.py": {
+   "name_matched_registered": [
+    "bandgap_vref",
+    "intrinsic_gain",
+    "ota_gbw",
+    "pelgrom_sigma_vth",
+    "thermal_voltage",
+    "two_stage_gbw"
+   ],
+   "public_defs": 35,
+   "unregistered": [
+    "area_for_offset_sigma",
+    "bandgap_k_for_zero_tc",
+    "bandgap_tc_ppm_per_k",
+    "beta_multiplier_current",
+    "cascode_rout",
+    "comparator_regen_time",
+    "db",
+    "diffpair_offset_sigma",
+    "folded_cascode_gain",
+    "gm_from_gmid",
+    "input_noise_density",
+    "mirror_mismatch_sigma",
+    "mirror_ratio",
+    "mirror_rout_cascode",
+    "mirror_rout_simple",
+    "mirror_systematic_error",
+    "ota_gain",
+    "ota_slew",
+    "output_swing",
+    "parallel",
+    "phase_margin_two_stage",
+    "ro_from_lambda",
+    "settling_time",
+    "slew_rate_two_stage",
+    "subthreshold_reference_vref",
+    "two_stage_elasticities",
+    "two_stage_gain",
+    "two_stage_opamp",
+    "two_stage_poles_zero"
+   ]
+  },
+  "eq_power_clock.py": {
+   "name_matched_registered": [
+    "boost_duty",
+    "charge_pump_output",
+    "ldo_efficiency"
+   ],
+   "public_defs": 21,
+   "unregistered": [
+    "ber_to_q",
+    "buck_efficiency_approx",
+    "buck_ripple",
+    "channel_loss_db",
+    "ctle_peaking_db",
+    "eye_budget",
+    "ldo_dropout_v",
+    "ldo_load_regulation_v_per_a",
+    "ldo_psrr_db",
+    "ldo_psrr_rejection_db",
+    "leeson_phase_noise_dbc_hz",
+    "log_sensitivity",
+    "loop_phase_margin_deg",
+    "oscillator_fom_db",
+    "phase_noise_to_jitter_s",
+    "pll_loop_params",
+    "q_to_ber",
+    "total_jitter_pp_s"
+   ]
+  },
+  "eq_sram.py": {
+   "name_matched_registered": [
+    "bitline_development_time",
+    "read_energy",
+    "required_bitline_swing",
+    "sense_amp_regeneration_time",
+    "thermal_voltage"
+   ],
+   "public_defs": 28,
+   "unregistered": [
+    "array_standby_power",
+    "assist_delta",
+    "butterfly_snm",
+    "cell_ratio",
+    "data_retention_voltage",
+    "decoder_wordline_delay",
+    "elasticity",
+    "hold_snm",
+    "inverter_trip_voltage",
+    "margin_yield",
+    "pelgrom_sigma_vt",
+    "precharge_time",
+    "pullup_ratio",
+    "read_current",
+    "read_node_voltage",
+    "read_snm",
+    "sense_delay",
+    "sigma_budget",
+    "subthreshold_leakage",
+    "write_current_ratio",
+    "write_driver_time",
+    "write_energy",
+    "write_margin_wl"
+   ]
+  }
+ },
+ "rd009_public_defs_total": 116,
+ "rd009_unregistered_total": 98,
+ "rd012": "HOLD",
+ "registry_equations": 36,
+ "registry_families": {
+  "adc": 5,
+  "amplifier": 22,
+  "clock": 1,
+  "power": 3,
+  "reference": 1,
+  "sram": 4
+ },
+ "unbounded_hi_inputs": [
+  "bandgap_vref.vbe_v",
+  "bandgap_vref.k_ratio",
+  "bandgap_vref.n_area_ratio",
+  "bitline_development_time.c_bl_f",
+  "bitline_development_time.dv_v",
+  "bitline_development_time.i_cell_a",
+  "boost_duty.vin_v",
+  "boost_duty.vout_v",
+  "charge_pump_output.vin_v",
+  "charge_pump_output.ratio",
+  "charge_pump_output.i_load_a",
+  "charge_pump_output.f_clk_hz",
+  "charge_pump_output.c_fly_f",
+  "fc_cascode_node_pole.gm_cas_eff_s",
+  "fc_cascode_node_pole.c_node_f",
+  "fc_cascode_rout.gm_cas_eff_s",
+  "fc_cascode_rout.ro_cas_ohm",
+  "fc_cascode_rout.ro_lower_ohm",
+  "fc_dc_gain.gm_in_s",
+  "fc_dc_gain.rout_n_ohm",
+  "fc_dc_gain.rout_p_ohm",
+  "fc_dominant_pole.rout_ohm",
+  "fc_dominant_pole.cl_f",
+  "fc_flicker_integrated_noise.psd_coeff_v2",
+  "fc_flicker_integrated_noise.f_lo_hz",
+  "fc_flicker_integrated_noise.f_hi_hz",
+  "fc_flicker_noise_density.kf_in_v2_um2",
+  "fc_flicker_noise_density.wl_in_um2",
+  "fc_flicker_noise_density.gm_in_s",
+  "fc_flicker_noise_density.kf_fold_v2_um2",
+  "fc_flicker_noise_density.wl_fold_um2",
+  "fc_flicker_noise_density.gm_fold_s",
+  "fc_flicker_noise_density.kf_load_v2_um2",
+  "fc_flicker_noise_density.wl_load_um2",
+  "fc_flicker_noise_density.gm_load_s",
+  "fc_flicker_noise_density.freq_hz",
+  "fc_icmr_max.vdd_v",
+  "fc_icmr_max.vdsat_tail_v",
+  "fc_icmr_max.vgs_in_abs_v",
+  "fc_linear_settling_time.fu_hz",
+  "fc_noise_corner.psd_coeff_v2",
+  "fc_noise_corner.thermal_density_v_sqrt_hz",
+  "fc_output_resistance.rout_n_ohm",
+  "fc_output_resistance.rout_p_ohm",
+  "fc_output_swing.vdd_v",
+  "fc_output_swing.vdsat_casn_v",
+  "fc_output_swing.vdsat_fold_v",
+  "fc_output_swing.vdsat_casp_v",
+  "fc_output_swing.vdsat_load_v",
+  "fc_phase_margin.fu_hz",
+  "fc_phase_margin.fp_nd1_hz",
+  "fc_phase_margin.fp_nd2_hz",
+  "fc_power.vdd_v",
+  "fc_power.i_total_a",
+  "fc_slew_rate.i_avail_a",
+  "fc_slew_rate.cl_f",
+  "fc_thermal_noise_density.gm_in_s",
+  "fc_thermal_noise_density.gamma_in",
+  "fc_thermal_noise_density.gm_fold_eff_s",
+  "fc_thermal_noise_density.gamma_fold",
+  "fc_thermal_noise_density.gm_load_eff_s",
+  "fc_thermal_noise_density.gamma_load",
+  "fc_total_offset_sigma.gm_in_s",
+  "fc_total_offset_sigma.sigma_vth_in_v",
+  "fc_total_offset_sigma.gm_fold_s",
+  "fc_total_offset_sigma.sigma_vth_fold_v",
+  "fc_total_offset_sigma.gm_load_s",
+  "fc_total_offset_sigma.sigma_vth_load_v",
+  "fc_total_offset_sigma.i_fold_a",
+  "fc_total_offset_sigma.sigma_beta_fold",
+  "fc_total_offset_sigma.i_load_a",
+  "fc_total_offset_sigma.sigma_beta_load",
+  "fc_total_settling_time.dv_v",
+  "fc_total_settling_time.slew_v_per_s",
+  "fc_total_settling_time.fu_hz",
+  "intrinsic_gain.gm_s",
+  "intrinsic_gain.ro_ohm",
+  "jitter_snr_db.input_freq_hz",
+  "jitter_snr_db.jitter_s_rms",
+  "ktc_noise_v_rms.capacitance_f",
+  "ldo_efficiency.vin_v",
+  "ldo_efficiency.vout_v",
+  "ldo_efficiency.i_load_a",
+  "ldo_efficiency.i_q_a",
+  "leeson_phase_noise.f_offset_hz",
+  "leeson_phase_noise.f0_hz",
+  "leeson_phase_noise.q_loaded",
+  "leeson_phase_noise.p_sig_w",
+  "leeson_phase_noise.noise_factor",
+  "ota_gbw.gm_s",
+  "ota_gbw.cl_f",
+  "pelgrom_sigma_vth.a_vt_v_um",
+  "pelgrom_sigma_vth.wl_um2",
+  "read_energy.c_bl_f",
+  "read_energy.vdd_v",
+  "read_energy.dv_v",
+  "required_bitline_swing.sigma_offset_v",
+  "required_bitline_swing.k_sigma",
+  "sense_amp_regeneration_time.c_node_f",
+  "sense_amp_regeneration_time.gm_eff_s",
+  "sense_amp_regeneration_time.v_in_v",
+  "sense_amp_regeneration_time.v_out_v",
+  "sigma_delta_sqnr_db.osr",
+  "two_stage_gbw.gm1_s",
+  "two_stage_gbw.cc_f",
+  "walden_fom.power_w",
+  "walden_fom.sample_rate_hz"
+ ]
+}

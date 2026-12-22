@@ -1,0 +1,32 @@
+{
+ "ngspice_invocations": 0,
+ "mismatches": [],
+ "recomputed_failures": [
+  "F5_hot midpoint",
+  "F5_hot parity range",
+  "candB_tt parity range"
+ ],
+ "gate_verdict": "FAIL",
+ "gate_failures": [
+  "candB_tt: K parity range spread 6.21% >5%",
+  "F5_hot: K parity range spread 7.30% >5%",
+  "F5_hot: injection midpoint 62.6uV >50"
+ ],
+ "verdict_match": true,
+ "ledger_counts": {
+  "total": 27,
+  "phaseA": 27,
+  "phaseB": 0,
+  "phaseA_contingency": 0
+ },
+ "K_row_recomputed": {
+  "C05_cold": 997.833,
+  "C05_hot": 999.347,
+  "C05_tt": 999.352,
+  "F5_cold": 999.32,
+  "F5_hot": 955.656,
+  "candB_cold": 997.543,
+  "candB_hot": 969.238,
+  "candB_tt": 993.482
+ }
+}
