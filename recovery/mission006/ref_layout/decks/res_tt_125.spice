@@ -1,0 +1,16 @@
+m006c res tt T125
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=125 numdgt=10
+V1 a 0 1.0
+XR1 a 0 0 ppolyf_u r_length=114u r_width=4u
+V2 b 0 1.0
+XR2 b 0 0 ppolyf_u_1k r_length=1000u r_width=4u
+V3 d 0 1.0
+XR3 d 0 0 ppolyf_u_3k r_length=1000u r_width=4u
+.control
+op
+print i(v1) i(v2) i(v3)
+.endc
+.end
