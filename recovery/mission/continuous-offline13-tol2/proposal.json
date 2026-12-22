@@ -1,0 +1,68 @@
+{
+ "approval_wording": "Approve TOL-2 convergence-rescue U18 cap18 contingency1 exact decks/gates/stop as continuous-offline13-tol2 REPORT.md; primary U-R=TOL-2 tolerances/maxstep+itl4=50, contingency U-M only on deck-1 timestep-too-small, TOL-1 unchanged mandated, F6 FAIL retained, Phase B147 HOLD, limits 500/500/50 unchanged, unspent expires no carry-over.",
+ "basis": {
+  "aeic_head": "2457ac0",
+  "deck3": "TOL-2 rc=1 timestep too small pb_fold 32.86us",
+  "f6": "FAIL retained",
+  "limits_uv": {
+   "D": 500,
+   "Q": 500,
+   "extraction_budget": 50,
+   "tail": 50
+  },
+  "phase_b147": "HOLD",
+  "smart_head": "456890a",
+  "t19_spent": "3/19 contingency0 16 expired no carry-over"
+ },
+ "bundles": {
+  "TOL1_mandated": {
+   "maxstep": "0.1n",
+   "options": "reltol=1e-5 abstol=1e-12 vntol=1e-7"
+  },
+  "U_M_contingency": {
+   "maxstep": "0.05n",
+   "options": "reltol=5e-6 abstol=5e-13 vntol=5e-8 itl4=50",
+   "trigger": "deck1 rc!=0 timestep-too-small/non-convergence only"
+  },
+  "U_R_primary": {
+   "maxstep": "0.05n",
+   "options": "reltol=3e-6 abstol=3e-13 vntol=3e-8 itl4=50"
+  }
+ },
+ "cap": 18,
+ "contingency": 1,
+ "counting": "every invocation=1 pre-incremented incl rc!=0/timeout; re-extraction=0; unspent expires",
+ "decks_ordered": [
+  "u_F5_hot_im05_ultraR",
+  "u_F5_hot_im05_ultraM(contingency)",
+  "u_C05_cold_base_tol1",
+  "u_C05_cold_base_ultra<R|M>",
+  "u_C05_tt_base",
+  "u_C05_tt_ip1494",
+  "u_C05_tt_im1494",
+  "u_C05_cold_ip2257",
+  "u_C05_cold_im2257",
+  "u_candB_tt_base",
+  "u_candB_tt_ip05",
+  "u_candB_tt_im05",
+  "u_F5_tt_base",
+  "u_F5_tt_ip1",
+  "u_F5_tt_im1",
+  "u_F5_cold_base",
+  "u_candB_cold_base",
+  "u_candB_hot_base"
+ ],
+ "gates": {
+  "U0": "provenance/version/hash/whitelist/column assertion, fail=0 spent",
+  "U1": "convergence <=5uV via U-R, <=3.5uV via U-M, e/D/tail, F5_hot -0.5mV and C05_cold base",
+  "U2": "F5_hot TOL1 m_max<=5uV Q>500 MUST-FAIL",
+  "U3": "gated C05 tt/cold F1<=5% F2/m/shifted-Q/E_comb<=50 Q/D<=500 tail<=50",
+  "U4": "controls/holdout verdict invariance"
+ },
+ "id": "continuous-offline13-tol2",
+ "licenses": "U1-U4 pass licenses only fresh Phase B147 owner decision; Phase B147 HOLD regardless",
+ "live_simulator_runs": 0,
+ "offline_only": true,
+ "planned": 17,
+ "status": "PROPOSAL_ONLY_NOT_APPROVED"
+}
