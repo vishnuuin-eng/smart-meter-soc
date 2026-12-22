@@ -166,7 +166,13 @@ def knowledge_index():
     return {"verdict": "INFO", "sections": heads, "label": "[M] RESEARCH_KNOWLEDGE_INDEX.md"}
 
 def audit_action(action):
-    return gated(action) or {"verdict": "PASS", "reason": "no reserved gate matched; still bounded by task scope"}
+    # MISSION002 P0 fix: free text NEVER authorizes. Old keyword checker PASSed
+    # reserved phrasings (reproduced 8/8 in continuous-autonomous002-auth/).
+    # Typed authorization: continuous-autonomous002-auth/authorization.py
+    g=gated(action)
+    if g: return g
+    return {"verdict": "OWNER_APPROVAL_REQUIRED", "execution_ready": False,
+            "reason": "deny-by-default: free text cannot authorize; use typed ActionId + AuthorizationRecord"}
 
 def learning_lesson(before, after, key):
     """KPI delta with direction; missing baseline abstains (no invented improvement)."""

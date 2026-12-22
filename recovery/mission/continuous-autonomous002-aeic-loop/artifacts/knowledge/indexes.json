@@ -1,0 +1,48 @@
+{
+  "equation": {
+    "EQ-MIRROR-001": {
+      "title": "Square-law mirror + lambda(L) + Pelgrom mismatch",
+      "status": "active",
+      "evidence_label": "[P]",
+      "tags": [
+        "current-mirror",
+        "sizing"
+      ],
+      "source": "aeic_loop/circuit.py"
+    }
+  },
+  "lut": {
+    "LUT-GMID-001": {
+      "title": "gm/ID vs Vgs (generic square-law)",
+      "status": "active",
+      "evidence_label": "[E]",
+      "tags": [
+        "gmid"
+      ],
+      "source": "aeic_loop/circuit.py characterize_lut"
+    }
+  },
+  "topology": {
+    "TOPO-MIRROR-001": {
+      "title": "Simple NMOS current mirror",
+      "status": "active",
+      "evidence_label": "[E]",
+      "tags": [
+        "current-mirror"
+      ],
+      "source": "loop architecture stage"
+    }
+  },
+  "layout_pattern": {
+    "LAYOUT-ABBA-001": {
+      "title": "ABBA common-centroid mirror fingers (toy)",
+      "status": "active",
+      "evidence_label": "[E]",
+      "tags": [
+        "common-centroid",
+        "matching"
+      ],
+      "source": "aeic_loop/circuit.py layout_geometry"
+    }
+  }
+}

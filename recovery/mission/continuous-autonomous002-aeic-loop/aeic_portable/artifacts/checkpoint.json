@@ -1,0 +1,75 @@
+{
+  "schema": "aeic-checkpoint/v1",
+  "workstream": "MISSION002-D",
+  "agents": 17,
+  "registry_errors": [],
+  "circuit": "NMOS simple current mirror (generic Level-1, NOT PDK)",
+  "final_sizing": {
+    "W_um": 64.0,
+    "L_um": 4.0,
+    "wl": 16.0,
+    "vov_V": 0.24884,
+    "iout_uA": 101.116,
+    "iout_err_pct": 1.116,
+    "rout_kohm": 791.2,
+    "area_um2": 256.0,
+    "lambda_eff": 0.0125,
+    "label": "[E] analytic square-law, generic model [P]"
+  },
+  "ngspice_final_status": "RAN",
+  "ngspice_final": {
+    "iout_uA": 101.116,
+    "iout_err_pct": 1.116,
+    "rout_kohm": 806.5,
+    "n_sweep_points": 55,
+    "deck": "mirror_final.spice",
+    "log": "mirror_final.log",
+    "label": "[M] ngspice-42 generic Level-1 model [P], not PDK/silicon"
+  },
+  "independent_verify": "PASS",
+  "physver": {
+    "drc_status": "NOT_RUN_NO_PDK_DECK",
+    "lvs_status": "NOT_RUN_NO_PDK_DECK",
+    "pex_status": "NOT_RUN_NO_PDK_DECK"
+  },
+  "promotion_status": "RESEARCH_CANDIDATE_NOT_PROMOTABLE",
+  "promotion_blockers": [
+    "drc_status=NOT_RUN_NO_PDK_DECK (not PASS)",
+    "lvs_status=NOT_RUN_NO_PDK_DECK (not PASS)",
+    "pex_status=NOT_RUN_NO_PDK_DECK (not PASS)"
+  ],
+  "sim_budget": {
+    "cap": 4,
+    "spent": 2,
+    "unspent_expires": 2
+  },
+  "knowledge": {
+    "n_records": 7,
+    "n_failures": 2,
+    "index_sizes": {
+      "equation": 1,
+      "lut": 1,
+      "topology": 1,
+      "layout_pattern": 1
+    }
+  },
+  "stages": [
+    "requirements",
+    "architecture",
+    "equation",
+    "characterization",
+    "sizing_initial",
+    "simulation_initial",
+    "diagnosis_initial",
+    "optimization_round1_train_only",
+    "holdout_regression_round1",
+    "optimization_round2_holdout_disclosed",
+    "simulation_final",
+    "independent_verify",
+    "layout_geometry",
+    "drc_lvs",
+    "pex",
+    "promotion_gate",
+    "knowledge"
+  ]
+}

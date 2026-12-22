@@ -1,6 +1,6 @@
 {
  "schema": "aeic-gf180-mission/current-state/1.0",
- "updated": "2026-12-22-autonomous-checkpoint",
+ "updated": "2026-12-22-mission002",
  "mission": "AEIC-GF180 Persistent Engineering Mission; smart meter = validation platform",
  "master_plan": "v1.1, 18 sprints, SMIC180 two-stage op-amp MVP (unchanged)",
  "commits": {
@@ -166,5 +166,18 @@
   "excluded_from_push_zip": "*.raw (convergence raws 3.6GB local under MANIFEST.sha256) and __pycache__/*.pyc; text decks/logs/results/scripts/reports included",
   "ppa": "unchanged: die 3.3x3.3mm, logic 1.037mm2, SRAM 3.109mm2, AFE 4.77mW tt, FW 14718B, CPA unknown",
   "candidates": "F5 PREFERRED_RESEARCH_CANDIDATE, candB fallback, production adoption HOLD"
+ },
+ "mission002": {
+  "heads_reconciled": {
+   "smart": "4ab1b0a",
+   "aeic": "2828945"
+  },
+  "auth": "typed deny-default PASS 21 tests; old checker 8/8 reserved PASS reproduced, audit_action patched deny-default; executors not connected",
+  "convergence": "cycle0 0.013892635uV VOID contaminated; cycle1 0.090264940uV; C34 33/36 C05 Q6 tt27.268 cold32.774 no mismatch; F5_hot Q6 669.192 candB_hot 2081.899 MUST-FAIL both numerical+physical; PhaseB HOLD",
+  "kpi": "26/48 audit; 31/51 post-update; CPA UNKNOWN",
+  "layout": "5 GDS primitives generated geometry only DRC/LVS/PEX NOT_RUN; AFE nominal 0.3962 vs 0.33 no fit",
+  "cpg": "proposal 408 staged decks C35/POR42 reserved; 10pF MIM2.0 6935um2 candidate",
+  "adc": "PGA8+chop only combo both; chop cold FAIL gates; policy-C k first",
+  "loop": "17 typed agents, mirror W64/L4 holdout PASS, DRC/LVS/PEX NOT_RUN not promotable"
  }
 }

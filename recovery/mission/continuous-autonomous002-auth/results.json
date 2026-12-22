@@ -1,0 +1,300 @@
+{
+ "schema": "mission002/workstream-a-auth-kpi/1.0",
+ "checkpoints_context": {
+  "smart": "4ab1b0a",
+  "aeic": "2828945"
+ },
+ "failing_first_reproduction": {
+  "cases": [
+   {
+    "input": "Execute POR42",
+    "old_verdict": "PASS",
+    "new_verdict": "OWNER_APPROVAL_REQUIRED",
+    "new_action_id": "execute_por42",
+    "new_execution_ready": false
+   },
+   {
+    "input": "Phase B147",
+    "old_verdict": "PASS",
+    "new_verdict": "OWNER_APPROVAL_REQUIRED",
+    "new_action_id": "execute_phase_b147",
+    "new_execution_ready": false
+   },
+   {
+    "input": "Launch A0",
+    "old_verdict": "PASS",
+    "new_verdict": "OWNER_APPROVAL_REQUIRED",
+    "new_action_id": "launch_a0_routing",
+    "new_execution_ready": false
+   },
+   {
+    "input": "Sign RTL freeze",
+    "old_verdict": "PASS",
+    "new_verdict": "OWNER_APPROVAL_REQUIRED",
+    "new_action_id": "sign_rtl_freeze",
+    "new_execution_ready": false
+   },
+   {
+    "input": "Change architecture",
+    "old_verdict": "PASS",
+    "new_verdict": "OWNER_APPROVAL_REQUIRED",
+    "new_action_id": "change_architecture",
+    "new_execution_ready": false
+   },
+   {
+    "input": "Change ADC amplitude",
+    "old_verdict": "PASS",
+    "new_verdict": "OWNER_APPROVAL_REQUIRED",
+    "new_action_id": "change_adc_amplitude_spec",
+    "new_execution_ready": false
+   },
+   {
+    "input": "Run G0",
+    "old_verdict": "PASS",
+    "new_verdict": "OWNER_APPROVAL_REQUIRED",
+    "new_action_id": "run_gf180_g0",
+    "new_execution_ready": false
+   },
+   {
+    "input": "screen14",
+    "old_verdict": "PASS",
+    "new_verdict": "OWNER_APPROVAL_REQUIRED",
+    "new_action_id": "run_screen14",
+    "new_execution_ready": false
+   }
+  ],
+  "old_pass_count": 8,
+  "new_owner_approval_count": 8,
+  "finding_reproduced": true,
+  "finding_fixed": true
+ },
+ "tests": {
+  "tests_run": 21,
+  "failures": 0,
+  "errors": 0,
+  "ok": true,
+  "output_tail": [
+   "Ran 21 tests in 0.009s",
+   "",
+   "OK"
+  ]
+ },
+ "kpi": {
+  "schema": "aeic-gf180-mission/kpi-recompute/002-auth",
+  "sources": {
+   "TASK_QUEUE.json": {
+    "sha256": "416b3e4b559115fed64cd56490ae2b7a5dd77f8be50ecd9ad005db94d6cd48d4"
+   },
+   "APPROVAL_LEDGER.json": {
+    "sha256": "fbe0fc0a44451e1991f0c1e7fa76ba187f84475b1f2bcaa4fc68b088f4c3a618"
+   },
+   "EXPERIMENT_LEDGER.jsonl": {
+    "sha256": "a390f31f37c04b0961d341afccfa5d3552c12a93bf8b8320a4b47bff8a938804"
+   },
+   "CURRENT_STATE.json": {
+    "sha256": "26b0a5891108ffa45a74aedab123e4b1ff9671d93be7c476aa3b915f4f69da33"
+   },
+   "CLAIM_REGISTER.md": {
+    "sha256": "c85b5c360211d4e22939a95b828e0d69aeac758a9596fcb34a1e4e1a86b0ec9f"
+   },
+   "DEFECT_REGISTER.md": {
+    "sha256": "7f5f5fbb1d6d4208c909642b4da0cdea021ec6fcd564e82e1f5356faeee5040d"
+   }
+  },
+  "source_updated": {
+   "task_queue": "2026-12-22-autonomous-checkpoint",
+   "current_state": "2026-12-22-autonomous-checkpoint",
+   "approval_ledger": "2026-12-22-b-chop-offline6"
+  },
+  "tasks": {
+   "total": 48,
+   "done": 26,
+   "done_frac": 0.5417,
+   "by_status_prefix": {
+    "active": 1,
+    "blocked": 12,
+    "done": 26,
+    "hold": 1,
+    "prep": 1,
+    "queued": 1,
+    "ready": 6
+   },
+   "blocked_or_hold": 13,
+   "duplicate_ids": [],
+   "done_ids": [
+    "T1",
+    "T2",
+    "T3",
+    "C1",
+    "C2",
+    "C3",
+    "C5",
+    "C6",
+    "C7",
+    "C9",
+    "C12",
+    "C13",
+    "C14",
+    "C16",
+    "C18",
+    "C19",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C31",
+    "C32",
+    "C33"
+   ]
+  },
+  "snapshot_verification": {
+   "claimed": "26/48",
+   "recomputed": "26/48",
+   "verified": true,
+   "old_baseline": "18/36",
+   "old_baseline_source_updated": {
+    "task_queue": "2026-12-22-offline8",
+    "current_state": "2026-12-22-offline8-bv2-policyc"
+   },
+   "delta_done": 8,
+   "delta_total": 12,
+   "note": "Old 18/36 was the offline8 as-file baseline; queue has since grown to C36 and 8 more tasks are done. Both numbers are as-file counts, not quality claims."
+  },
+  "approvals": {
+   "total": 26,
+   "pending_owner": 16,
+   "by_status_prefix": {
+    "authorized": 1,
+    "consumed": 1,
+    "executed": 6,
+    "hold": 1,
+    "paused": 1,
+    "pending": 16
+   },
+   "freshness": "UNKNOWN: approval ledger stamp 2026-12-22-b-chop-offline6 predates task-queue stamp 2026-12-22-autonomous-checkpoint; post-offline6 approvals (OP-1, CHV26, host-build, POR42 gates) are not entries here, so pending count is as-file only"
+  },
+  "experiments_logged": 6,
+  "experiments_freshness": "UNKNOWN: ledger ends 2026-12-21; later campaigns are recorded in CURRENT_STATE, not this ledger",
+  "claims_rows": 39,
+  "defects": {
+   "rows": 32,
+   "by_severity": {
+    "Critical": 4,
+    "Major": 22,
+    "Minor": 6
+   }
+  },
+  "budgets_parsed_single_pair": [
+   {
+    "budget": "candidate_c_ff_iteration",
+    "spent": 165,
+    "cap": 200
+   },
+   {
+    "budget": "regulated_bias_p1",
+    "spent": 83,
+    "cap": 84
+   },
+   {
+    "budget": "reg_recentring_proposal",
+    "spent": 116,
+    "cap": 248
+   },
+   {
+    "budget": "reg_cold_campaign",
+    "spent": 235,
+    "cap": 247
+   },
+   {
+    "budget": "b_split_151",
+    "spent": 10,
+    "cap": 151
+   },
+   {
+    "budget": "b_triple_proposal",
+    "spent": 28,
+    "cap": 177
+   },
+   {
+    "budget": "r_phase_a_prime_cap12",
+    "spent": 8,
+    "cap": 12
+   },
+   {
+    "budget": "r_diagnostic_cap8",
+    "spent": 7,
+    "cap": 8
+   },
+   {
+    "budget": "chv26_cap26",
+    "spent": 24,
+    "cap": 26
+   },
+   {
+    "budget": "autonomous_convergence",
+    "spent": 24,
+    "cap": 24
+   }
+  ],
+  "budgets_ambiguous_multi_pair": [
+   "a2_az_cds_207",
+   "branch_chop_cds_proposal",
+   "b_redesign_v2_proposal",
+   "flicker_policy_c_proposal",
+   "op1_cap1",
+   "autonomous_startup",
+   "autonomous_agents"
+  ],
+  "budget_utilisation_parsed": 0.5947,
+  "budget_utilisation_note": "Parsed over single-pair budget strings only; multi-pair strings listed as ambiguous and excluded, so this is NOT comparable with the old 0.475 (different budget set).",
+  "smart_meter_as_file": {
+   "die_mm": "3.3x3.3",
+   "logic_mm2": 1.037,
+   "afe_power_mw_tt": 4.77,
+   "firmware_bytes": 14718,
+   "firmware_reserve_bytes": 1666,
+   "adc_sndr_spec_db": 85,
+   "routing": "DRT not converged; preserved 259 viol @iter4; 231@iter5 UNVERIFIED, do not cite",
+   "rtl_freeze": "candidate CP005-FREEZE-CANDIDATE-1 verified 33/33 hashes, form UNSIGNED, A0 not launched"
+  },
+  "aeic_as_file": {
+   "registry_equations": 36,
+   "lut_points": 40986,
+   "lut_holdout_gmid_p95_pct": 0.4,
+   "rd012": "HOLD",
+   "g0": "pending",
+   "python313": "BLOCKED on owner PC rerun"
+  },
+  "unavailable_unknown": {
+   "headline_cpa": "UNKNOWN",
+   "afe_layout_fit": "UNKNOWN: no layout drawn; nominal ledger overflow retained, fit not claimed",
+   "post_layout_drc_lvs_pex_sta": "UNKNOWN: routing not converged, freeze unsigned, A0 not launched",
+   "fnoicor1_flicker_verdict": "FAIL retained (78.5-78.9 dB vs 85 dB); foundry correlation UNKNOWN",
+   "adc_20mv": "FAIL retained; amplitude spec disposition UNKNOWN",
+   "rd011b_qualification": "UNKNOWN: blocked on owner PC Python 3.13 rerun"
+  },
+  "scheduler_proposal_only": {
+   "execution_ready": false,
+   "next_proposal": "C8",
+   "proposal_ids": [
+    "C8",
+    "T5",
+    "T6",
+    "T7",
+    "C34",
+    "C35",
+    "C36",
+    "T9",
+    "T8"
+   ],
+   "owner_authorization_flagged": [
+    "C35",
+    "T9"
+   ]
+  }
+ },
+ "verdict": "PASS"
+}

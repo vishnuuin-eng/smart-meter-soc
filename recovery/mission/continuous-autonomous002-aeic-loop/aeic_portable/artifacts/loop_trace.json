@@ -1,0 +1,451 @@
+{
+  "circuit": "NMOS simple current mirror (generic Level-1, NOT PDK)",
+  "requirements": {
+    "iref_uA": 100.0,
+    "iout_uA": 100.0,
+    "iout_tol_pct_train": 2.0,
+    "iout_tol_pct_holdout": 2.5,
+    "vout_V": 1.65,
+    "rout_min_kohm": 500.0,
+    "vov_max_V": 0.3,
+    "vdd_V": 3.3
+  },
+  "params": {
+    "kp_uA_V2": 200.0,
+    "vth_V": 0.5,
+    "lambda0_per_V_at_L1um": 0.05,
+    "avth_mV_um": 15.0,
+    "model": "generic ngspice Level-1, NOT a PDK model [P]"
+  },
+  "trace": [
+    {
+      "stage": "requirements",
+      "agent": "chief",
+      "verdict": "INFO",
+      "detail": {
+        "req": {
+          "iref_uA": 100.0,
+          "iout_uA": 100.0,
+          "iout_tol_pct_train": 2.0,
+          "iout_tol_pct_holdout": 2.5,
+          "vout_V": 1.65,
+          "rout_min_kohm": 500.0,
+          "vov_max_V": 0.3,
+          "vdd_V": 3.3
+        },
+        "note": "demo spec set by workstream, not a customer/regulatory spec [P]"
+      },
+      "evidence_label": "[P]"
+    },
+    {
+      "stage": "architecture",
+      "agent": "architecture",
+      "verdict": "INFO",
+      "detail": {
+        "chosen": "simple NMOS current mirror",
+        "rejected": {
+          "cascode": "higher Rout but headroom/complexity not needed if L scaling meets Rout [E]",
+          "wilson": "extra device, no requirement driving it [E]"
+        }
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "equation",
+      "agent": "analog",
+      "verdict": "INFO",
+      "detail": {
+        "equations": [
+          "Id=0.5*kp*(W/L)*Vov^2*(1+lambda_eff*Vds)",
+          "lambda_eff=lambda0*(1um/L) [P]",
+          "Rout=1/(lambda_eff*Iout)",
+          "dVth_mismatch=Avth/sqrt(W*L) [P]",
+          "gm/ID=2/Vov"
+        ],
+        "params": {
+          "kp_uA_V2": 200.0,
+          "vth_V": 0.5,
+          "lambda0_per_V_at_L1um": 0.05,
+          "avth_mV_um": 15.0,
+          "model": "generic ngspice Level-1, NOT a PDK model [P]"
+        }
+      },
+      "evidence_label": "[P]"
+    },
+    {
+      "stage": "characterization",
+      "agent": "device",
+      "verdict": "INFO",
+      "detail": {
+        "lut_points": 8,
+        "valid_vgs_V": [
+          0.55,
+          1.0
+        ],
+        "label": "[E] analytic square-law LUT, generic model [P]"
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "sizing_initial",
+      "agent": "analog",
+      "verdict": "INFO",
+      "detail": {
+        "W_um": 25.0,
+        "L_um": 1.0,
+        "wl": 25.0,
+        "vov_V": 0.19661,
+        "iout_uA": 104.607,
+        "iout_err_pct": 4.607,
+        "rout_kohm": 191.2,
+        "area_um2": 25.0,
+        "lambda_eff": 0.05,
+        "label": "[E] analytic square-law, generic model [P]"
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "simulation_initial",
+      "agent": "sim",
+      "verdict": "INFO",
+      "detail": {
+        "status": "RAN",
+        "metrics": {
+          "iout_uA": 104.607,
+          "iout_err_pct": 4.607,
+          "rout_kohm": 207.0,
+          "n_sweep_points": 55,
+          "deck": "mirror_initial.spice",
+          "log": "mirror_initial.log",
+          "label": "[M] ngspice-42 generic Level-1 model [P], not PDK/silicon"
+        }
+      },
+      "evidence_label": "[M]"
+    },
+    {
+      "stage": "diagnosis_initial",
+      "agent": "failure",
+      "verdict": "FAIL",
+      "detail": {
+        "fails": [
+          "iout_err 4.607% > 2.0%",
+          "rout 191.2kohm < 500.0kohm"
+        ],
+        "diagnosis": "lambda_eff too large at L=1um: Rout and Vds-mismatch error both fail; fix direction = increase L (and area for mismatch), keep W/L near target"
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "optimization_round1_train_only",
+      "agent": "opt",
+      "verdict": "INFO",
+      "detail": {
+        "best": {
+          "W_um": 36.0,
+          "L_um": 3.0,
+          "wl": 12.0,
+          "vov_V": 0.2868,
+          "iout_uA": 101.42,
+          "iout_err_pct": 1.42,
+          "rout_kohm": 591.6,
+          "area_um2": 108.0,
+          "lambda_eff": 0.01667,
+          "label": "[E] analytic square-law, generic model [P]"
+        },
+        "candidates_evaluated": 48,
+        "feasible_train": 24,
+        "holdout_shown_to_optimizer": false
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "holdout_regression_round1",
+      "agent": "verify",
+      "verdict": "FAIL",
+      "detail": {
+        "holdout_fails": {
+          "lambda_plus20": [
+            "rout 491.6kohm < 500.0kohm"
+          ],
+          "kp_minus10_matched": [
+            "vov 0.30228V > 0.3V (headroom)"
+          ],
+          "mismatch_plus_lambda_plus20": [
+            "rout 496.6kohm < 500.0kohm"
+          ]
+        },
+        "status": "REJECTED",
+        "note": "promotion blocked by holdout even though train passes"
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "optimization_round2_holdout_disclosed",
+      "agent": "opt",
+      "verdict": "INFO",
+      "detail": {
+        "best": {
+          "W_um": 64.0,
+          "L_um": 4.0,
+          "wl": 16.0,
+          "vov_V": 0.24884,
+          "iout_uA": 101.116,
+          "iout_err_pct": 1.116,
+          "rout_kohm": 791.2,
+          "area_um2": 256.0,
+          "lambda_eff": 0.0125,
+          "label": "[E] analytic square-law, generic model [P]"
+        },
+        "candidates_evaluated": 48,
+        "feasible_train_plus_disclosed_holdout": 15,
+        "note": "disclosed holdout is now regression, no longer unseen; fresh holdout guards final"
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "simulation_final",
+      "agent": "sim",
+      "verdict": "INFO",
+      "detail": {
+        "status": "RAN",
+        "metrics": {
+          "iout_uA": 101.116,
+          "iout_err_pct": 1.116,
+          "rout_kohm": 806.5,
+          "n_sweep_points": 55,
+          "deck": "mirror_final.spice",
+          "log": "mirror_final.log",
+          "label": "[M] ngspice-42 generic Level-1 model [P], not PDK/silicon"
+        },
+        "analytic": {
+          "W_um": 64.0,
+          "L_um": 4.0,
+          "wl": 16.0,
+          "vov_V": 0.24884,
+          "iout_uA": 101.116,
+          "iout_err_pct": 1.116,
+          "rout_kohm": 791.2,
+          "area_um2": 256.0,
+          "lambda_eff": 0.0125,
+          "label": "[E] analytic square-law, generic model [P]"
+        }
+      },
+      "evidence_label": "[M]"
+    },
+    {
+      "stage": "independent_verify",
+      "agent": "verify",
+      "verdict": "PASS",
+      "detail": {
+        "verdict": "PASS",
+        "recomputed_iout_uA": 101.116,
+        "recomputed_rout_kohm": 806.5,
+        "claimed_iout_uA": 101.116,
+        "claimed_rout_kohm": 806.5,
+        "tolerance": "Iout 1.0uA, Rout 20% (stated before comparison)",
+        "label": "[M] recomputed from raw ngspice log, independent extraction"
+      },
+      "evidence_label": "[M]"
+    },
+    {
+      "stage": "layout_geometry",
+      "agent": "layout",
+      "verdict": "CONDITIONAL",
+      "detail": {
+        "pattern": "ABBA common-centroid fingers (toy geometry)",
+        "bbox_um": [
+          43.0,
+          16.6
+        ],
+        "bbox_area_um2": 713.8,
+        "toy_spacing_check": "PASS"
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "drc_lvs",
+      "agent": "physver",
+      "verdict": "NOT_RUN",
+      "detail": {
+        "drc_status": "NOT_RUN_NO_PDK_DECK",
+        "lvs_status": "NOT_RUN_NO_PDK_DECK",
+        "reason": "no PDK deck in this demo; toy spacing check is not DRC"
+      },
+      "evidence_label": "[U]"
+    },
+    {
+      "stage": "pex",
+      "agent": "physver",
+      "verdict": "NOT_RUN",
+      "detail": {
+        "pex_status": "NOT_RUN_NO_PDK_DECK",
+        "reason": "no extracted layout / PDK deck"
+      },
+      "evidence_label": "[U]"
+    },
+    {
+      "stage": "promotion_gate",
+      "agent": "audit",
+      "verdict": "BLOCKED",
+      "detail": {
+        "status": "RESEARCH_CANDIDATE_NOT_PROMOTABLE",
+        "blockers": [
+          "drc_status=NOT_RUN_NO_PDK_DECK (not PASS)",
+          "lvs_status=NOT_RUN_NO_PDK_DECK (not PASS)",
+          "pex_status=NOT_RUN_NO_PDK_DECK (not PASS)"
+        ],
+        "fresh_holdout_fails": {}
+      },
+      "evidence_label": "[E]"
+    },
+    {
+      "stage": "knowledge",
+      "agent": "knowledge",
+      "verdict": "INFO",
+      "detail": {
+        "n_records": 7,
+        "n_failures": 2,
+        "index_sizes": {
+          "equation": 1,
+          "lut": 1,
+          "topology": 1,
+          "layout_pattern": 1
+        }
+      },
+      "evidence_label": "[M]"
+    }
+  ],
+  "initial": {
+    "W_um": 25.0,
+    "L_um": 1.0,
+    "wl": 25.0,
+    "vov_V": 0.19661,
+    "iout_uA": 104.607,
+    "iout_err_pct": 4.607,
+    "rout_kohm": 191.2,
+    "area_um2": 25.0,
+    "lambda_eff": 0.05,
+    "label": "[E] analytic square-law, generic model [P]"
+  },
+  "round1_best": {
+    "W_um": 36.0,
+    "L_um": 3.0,
+    "wl": 12.0,
+    "vov_V": 0.2868,
+    "iout_uA": 101.42,
+    "iout_err_pct": 1.42,
+    "rout_kohm": 591.6,
+    "area_um2": 108.0,
+    "lambda_eff": 0.01667,
+    "label": "[E] analytic square-law, generic model [P]"
+  },
+  "final": {
+    "W_um": 64.0,
+    "L_um": 4.0,
+    "wl": 16.0,
+    "vov_V": 0.24884,
+    "iout_uA": 101.116,
+    "iout_err_pct": 1.116,
+    "rout_kohm": 791.2,
+    "area_um2": 256.0,
+    "lambda_eff": 0.0125,
+    "label": "[E] analytic square-law, generic model [P]"
+  },
+  "ngspice_initial": {
+    "status": "RAN",
+    "metrics": {
+      "iout_uA": 104.607,
+      "iout_err_pct": 4.607,
+      "rout_kohm": 207.0,
+      "n_sweep_points": 55,
+      "deck": "mirror_initial.spice",
+      "log": "mirror_initial.log",
+      "label": "[M] ngspice-42 generic Level-1 model [P], not PDK/silicon"
+    }
+  },
+  "ngspice_final": {
+    "status": "RAN",
+    "metrics": {
+      "iout_uA": 101.116,
+      "iout_err_pct": 1.116,
+      "rout_kohm": 806.5,
+      "n_sweep_points": 55,
+      "deck": "mirror_final.spice",
+      "log": "mirror_final.log",
+      "label": "[M] ngspice-42 generic Level-1 model [P], not PDK/silicon"
+    }
+  },
+  "independent_verify": {
+    "verdict": "PASS",
+    "recomputed_iout_uA": 101.116,
+    "recomputed_rout_kohm": 806.5,
+    "claimed_iout_uA": 101.116,
+    "claimed_rout_kohm": 806.5,
+    "tolerance": "Iout 1.0uA, Rout 20% (stated before comparison)",
+    "label": "[M] recomputed from raw ngspice log, independent extraction"
+  },
+  "layout": {
+    "pattern": "ABBA common-centroid fingers (toy geometry)",
+    "fingers_per_device": 4,
+    "finger_w_um": 16.0,
+    "bbox_um": [
+      43.0,
+      16.6
+    ],
+    "bbox_area_um2": 713.8,
+    "device_area_um2": 512.0,
+    "toy_spacing_check": "PASS",
+    "drc_status": "NOT_RUN_NO_PDK_DECK",
+    "lvs_status": "NOT_RUN_NO_PDK_DECK",
+    "pex_status": "NOT_RUN_NO_PDK_DECK",
+    "label": "[E] generated geometry; toy check is not DRC/LVS/PEX"
+  },
+  "physver": {
+    "drc_status": "NOT_RUN_NO_PDK_DECK",
+    "lvs_status": "NOT_RUN_NO_PDK_DECK",
+    "pex_status": "NOT_RUN_NO_PDK_DECK"
+  },
+  "promotion": {
+    "W_um": 64.0,
+    "L_um": 4.0,
+    "train": {
+      "W_um": 64.0,
+      "L_um": 4.0,
+      "wl": 16.0,
+      "vov_V": 0.24884,
+      "iout_uA": 101.116,
+      "iout_err_pct": 1.116,
+      "rout_kohm": 791.2,
+      "area_um2": 256.0,
+      "lambda_eff": 0.0125,
+      "label": "[E] analytic square-law, generic model [P]"
+    },
+    "train_fails": [],
+    "holdout_fails": {},
+    "fresh_holdout_fails": {},
+    "electrical_pass": true,
+    "promotable": false,
+    "promotion_blockers": [
+      "drc_status=NOT_RUN_NO_PDK_DECK (not PASS)",
+      "lvs_status=NOT_RUN_NO_PDK_DECK (not PASS)",
+      "pex_status=NOT_RUN_NO_PDK_DECK (not PASS)"
+    ],
+    "status": "RESEARCH_CANDIDATE_NOT_PROMOTABLE",
+    "label": "[E] analytic holdout; physical status as stated, never assumed"
+  },
+  "sim_budget": {
+    "cap": 4,
+    "spent": 2,
+    "unspent_expires": 2
+  },
+  "knowledge": {
+    "n_records": 7,
+    "n_failures": 2,
+    "index_sizes": {
+      "equation": 1,
+      "lut": 1,
+      "topology": 1,
+      "layout_pattern": 1
+    }
+  }
+}

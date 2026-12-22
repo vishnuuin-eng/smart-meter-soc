@@ -1,0 +1,40 @@
+{
+  "schema": "aeic-knowledge/v1",
+  "required": [
+    "id",
+    "kind",
+    "title",
+    "body",
+    "source",
+    "evidence_label",
+    "status",
+    "tags",
+    "created_by"
+  ],
+  "kinds": [
+    "equation",
+    "lut",
+    "topology",
+    "layout_pattern",
+    "failure",
+    "lesson",
+    "requirement"
+  ],
+  "statuses": [
+    "active",
+    "superseded",
+    "retired",
+    "failed"
+  ],
+  "evidence_labels": [
+    "[M]",
+    "[E]",
+    "[P]",
+    "[U]"
+  ],
+  "rules": [
+    "superseded/retired records are retained and excluded from promotion evidence",
+    "[U] records cannot support a PASS claim",
+    "failure records are append-only; a fix adds a new record linking supersedes=<id>"
+  ]
+}

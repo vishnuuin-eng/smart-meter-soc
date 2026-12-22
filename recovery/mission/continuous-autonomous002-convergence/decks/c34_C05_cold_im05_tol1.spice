@@ -1,0 +1,62 @@
+c34_C05_cold_im05_tol1
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.options temp=-40
+.options reltol=1e-5 abstol=1e-12 vntol=1e-7
+.subckt bias_x vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xsrcn nb_cascn pb_tail vdd vdd pfet_03v3 w=5u l=2u m=1 par=1
+Xmbncs nb_cascn nb_cascn nx nx nfet_03v3 w=10u l=4u m=12 par=12
+Xmbnref nx nx vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xmbpref px px vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbpcs pb_cascp pb_cascp px px pfet_03v3 w=10u l=4u m=12 par=12
+Xsrcp pb_cascp pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+.ends bias_x
+.subckt ota_x inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.ends ota_x
+Vdd vdd 0 3.0
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_x
+* C34 SCR stagger subj=C05 corner=cold vinj=-0.5mV tol=TOL1 stagger_start_lead=200ns vin_completion_lead=199ns cycles=7
+Vcm vcm 0 1.65
+Vinj inp_ota vcm -0.0005
+Xota inp_ota n1 out vdd 0 pb_tail pb_fold nb_cascn ota_x
+Cs ns nb1 2p
+Cd nd nb1 2p
+Cf out n1 4p
+Cl out 0 1p
+.model swmod sw(vt=0.5 vh=0.05 ron=20 roff=1e10)
+S1 ns vin phi1 0 swmod
+S2 ns vcm phi2 0 swmod
+S3 nb1 vcm phi1 0 swmod
+S1d nd vdac phi1 0 swmod
+S2d nd vcm phi2 0 swmod
+S4 nb1 n1 phi2 0 swmod
+Srst out n1 rst 0 swmod
+Vin vin 0 PWL(0 1.25 400n 1.25 401n 2.05 3686n 2.05 3687n 1.25 6972n 1.25 6973n 2.05 10258n 2.05 10259n 1.25 13544n 1.25 13545n 2.05 16830n 2.05 16831n 1.25 20116n 1.25 20117n 2.05 23576n 2.05)
+Vdac vdac 0 1.65
+Vphi1 phi1 0 PWL(0 0 600n 0 602n 3.3 1134n 3.3 1136n 0 3886n 0 3888n 3.3 4420n 3.3 4422n 0 7172n 0 7174n 3.3 7706n 3.3 7708n 0 10458n 0 10460n 3.3 10992n 3.3 10994n 0 13744n 0 13746n 3.3 14278n 3.3 14280n 0 17030n 0 17032n 3.3 17564n 3.3 17566n 0 20316n 0 20318n 3.3 20850n 3.3 20852n 0 23576n 0)
+Vphi2 phi2 0 PWL(0 3.3 524n 3.3 526n 0 1210n 0 1212n 3.3 3810n 3.3 3812n 0 4496n 0 4498n 3.3 7096n 3.3 7098n 0 7782n 0 7784n 3.3 10382n 3.3 10384n 0 11068n 0 11070n 3.3 13668n 3.3 13670n 0 14354n 0 14356n 3.3 16954n 3.3 16956n 0 17640n 0 17642n 3.3 20240n 3.3 20242n 0 20926n 0 20928n 3.3 23576n 3.3)
+Vrst rst 0 0
+.ic v(out)=1.25989024 v(n1)=1.649561496 v(ns)=1.65 v(nd)=1.65 v(nb1)=1.649561496 v(nb_cascn)=1.791067063 v(pb_fold)=1.039097337 v(pb_tail)=1.664890479 v(pb_cascp)=0.7296303178 v(xota.nt)=2.785435539 v(xota.nd1)=0.6291912907 v(xota.nd2)=0.8388549726 v(xota.na)=0.6528501371 v(xota.nb)=1.787440417 v(xota.no)=1.792317431 v(xbg.nx)=1.0 v(xbg.px)=2.6
+.tran 0.5n 23576n 0 0.1n uic
+.control
+set numdgt=10
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission/continuous-autonomous002-convergence/decks/c34_C05_cold_im05_tol1.raw v(out) v(n1) v(nb_cascn) v(pb_fold) v(phi1) v(vin)
+.endc
+.end

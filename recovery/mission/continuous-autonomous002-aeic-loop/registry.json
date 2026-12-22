@@ -1,0 +1,1255 @@
+{
+  "schema": "aeic-agent-registry/v1",
+  "n_agents": 17,
+  "reserved_gates": [
+    "production_adoption",
+    "freeze_signing",
+    "a0_launch",
+    "spec_change",
+    "spec_relaxation",
+    "foundry_send",
+    "paid_expenditure",
+    "tool_install",
+    "push",
+    "tapeout",
+    "compliance_claim",
+    "rd012_execution",
+    "g0_execution"
+  ],
+  "verdicts": [
+    "PASS",
+    "FAIL",
+    "ABSTAIN",
+    "BLOCKED",
+    "INFO",
+    "OWNER_APPROVAL_REQUIRED",
+    "NOT_RUN",
+    "CONDITIONAL"
+  ],
+  "agents": [
+    {
+      "name": "chief",
+      "domain": "orchestration",
+      "inputs": [
+        {
+          "name": "task_queue",
+          "type": "list[dict]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "gates",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "next_task",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [],
+      "auth_scope": [
+        "offline_analysis",
+        "task_selection"
+      ],
+      "reserved_gates": [
+        "production_adoption",
+        "freeze_signing"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "picks blocked/hold task (must never)"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "selected task status is ready/active/prep"
+      ],
+      "checkpoint_artifact": "checkpoint.json#chief",
+      "tests": [
+        "test_registry_complete_and_acyclic",
+        "test_dispatch_reserved_gate_blocked"
+      ]
+    },
+    {
+      "name": "architecture",
+      "domain": "topology trade-offs",
+      "inputs": [
+        {
+          "name": "requirements",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "options",
+          "type": "list[dict]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "weights",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ranking",
+          "type": "list[dict]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "excluded_reserved",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "chief",
+        "research"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "spec_change",
+        "production_adoption"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 32,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "weights do not sum to 1 -> ABSTAIN",
+        "option missing a scored metric -> ABSTAIN"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "reserved options excluded, not scored"
+      ],
+      "checkpoint_artifact": "loop_trace.json#architecture",
+      "tests": [
+        "test_registry_complete_and_acyclic"
+      ]
+    },
+    {
+      "name": "research",
+      "domain": "literature/records search",
+      "inputs": [
+        {
+          "name": "query",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "roots",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hits",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "no hits -> ABSTAIN (not 'does not exist')"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "hits are file:line, no unsourced synthesis"
+      ],
+      "checkpoint_artifact": "knowledge/indexes.json#research",
+      "tests": [
+        "test_knowledge_query_and_indexes"
+      ]
+    },
+    {
+      "name": "analog",
+      "domain": "analog design equations",
+      "inputs": [
+        {
+          "name": "requirements",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "topology",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "device_params",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sizing",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "predicted",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "architecture",
+        "device"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "spec_change",
+        "spec_relaxation",
+        "production_adoption"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 64,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[E] analytic prediction labelled estimate",
+        "[M] device params or explicit [P] generic model"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "equation outside validity range -> ABSTAIN",
+        "generic model mistaken for PDK model"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "predicted metrics recomputed by verify agent"
+      ],
+      "checkpoint_artifact": "loop_trace.json#sizing",
+      "tests": [
+        "test_analytic_sizing_math",
+        "test_closed_loop_end_to_end"
+      ]
+    },
+    {
+      "name": "device",
+      "domain": "device characterization / gm-ID LUT",
+      "inputs": [
+        {
+          "name": "model_card",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "sweep",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lut",
+          "type": "list[dict]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "valid_range",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "sim"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [],
+      "budget": {
+        "max_live_sims": 8,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] simulated sweep points with deck hash"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "extrapolation outside LUT range (must ABSTAIN)"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "LUT monotonicity/range recorded"
+      ],
+      "checkpoint_artifact": "knowledge/lut_index.json",
+      "tests": [
+        "test_lut_no_extrapolation"
+      ]
+    },
+    {
+      "name": "opt",
+      "domain": "sizing optimization",
+      "inputs": [
+        {
+          "name": "candidates",
+          "type": "list[dict]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "constraints",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "cost_keys",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "best",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "pareto",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "analog",
+        "device"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "production_adoption"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 256,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "candidate missing metric treated as pass (must abstain it)",
+        "optimizing train set only, holdout ignored"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "winner re-checked on holdout before promotion"
+      ],
+      "checkpoint_artifact": "loop_trace.json#optimization",
+      "tests": [
+        "test_holdout_blocks_promotion",
+        "test_closed_loop_end_to_end"
+      ]
+    },
+    {
+      "name": "sim",
+      "domain": "budgeted simulation",
+      "inputs": [
+        {
+          "name": "deck",
+          "type": "path",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "budget_cap",
+          "type": "int",
+          "unit": "runs",
+          "required": true
+        },
+        {
+          "name": "spent",
+          "type": "int",
+          "unit": "runs",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "raw_output",
+          "type": "path",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "metrics",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "paid_expenditure",
+        "tool_install"
+      ],
+      "budget": {
+        "max_live_sims": 16,
+        "max_wall_s": 300,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] raw simulator output retained with deck"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "non-convergence reported as circuit FAIL",
+        "budget exceeded / unspent carried over"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "spent+requested <= cap",
+        "deck+log hashes in checkpoint"
+      ],
+      "checkpoint_artifact": "artifacts/ngspice/",
+      "tests": [
+        "test_budget_no_carryover",
+        "test_closed_loop_end_to_end"
+      ]
+    },
+    {
+      "name": "verify",
+      "domain": "independent verification",
+      "inputs": [
+        {
+          "name": "claim",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "raw_evidence",
+          "type": "path",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "recomputed",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "sim"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] recomputation from raw evidence, not designer internals"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "verifying with the same code path that produced the claim"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "independent code path",
+        "tolerance stated before comparison"
+      ],
+      "checkpoint_artifact": "loop_trace.json#independent_verify",
+      "tests": [
+        "test_independent_verify_catches_tamper"
+      ]
+    },
+    {
+      "name": "failure",
+      "domain": "failure analysis / defect DB",
+      "inputs": [
+        {
+          "name": "failed_result",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "context",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diagnosis",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "failure_record",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "verify"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] failing metric + threshold",
+        "root-cause labelled [E] until reproduced"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "deleting/softening a FAIL instead of recording it",
+        "measurement defect misdiagnosed as circuit defect"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "failure record written before any fix is claimed"
+      ],
+      "checkpoint_artifact": "knowledge/failure_db.jsonl",
+      "tests": [
+        "test_failure_db_append_and_query"
+      ]
+    },
+    {
+      "name": "layout",
+      "domain": "layout geometry",
+      "inputs": [
+        {
+          "name": "sizing",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "pattern",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "rules",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "geometry",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "area_um2",
+          "type": "float",
+          "unit": "um2",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "analog"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "freeze_signing",
+        "tapeout"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[E] geometry from sizing; toy-rule check is not DRC"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "geometry check reported as DRC/LVS pass"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "DRC/LVS/PEX status stated explicitly, NOT_RUN if not run"
+      ],
+      "checkpoint_artifact": "artifacts/layout.json",
+      "tests": [
+        "test_layout_geometry_and_honest_status"
+      ]
+    },
+    {
+      "name": "physver",
+      "domain": "DRC/LVS/PEX/STA signoff gates",
+      "inputs": [
+        {
+          "name": "layout",
+          "type": "path",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "pdk_deck",
+          "type": "str",
+          "unit": "-",
+          "required": false
+        },
+        {
+          "name": "freeze_signed",
+          "type": "bool",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "drc_status",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "lvs_status",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "pex_status",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "layout"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "freeze_signing",
+        "a0_launch",
+        "tapeout"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] tool report, or NOT_RUN with reason"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "absent deck reported as PASS",
+        "unsigned freeze bypassed"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "NOT_RUN blocks promotion"
+      ],
+      "checkpoint_artifact": "loop_trace.json#physver",
+      "tests": [
+        "test_layout_geometry_and_honest_status",
+        "test_holdout_blocks_promotion"
+      ]
+    },
+    {
+      "name": "digital",
+      "domain": "RTL/firmware",
+      "inputs": [
+        {
+          "name": "fw_bytes",
+          "type": "int",
+          "unit": "B",
+          "required": true
+        },
+        {
+          "name": "imem_bytes",
+          "type": "int",
+          "unit": "B",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reserve_pct",
+          "type": "float",
+          "unit": "%",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "freeze_signing"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "reserve computed against wrong memory size"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "reserve vs stated target"
+      ],
+      "checkpoint_artifact": "checkpoint.json#digital",
+      "tests": [
+        "test_registry_complete_and_acyclic"
+      ]
+    },
+    {
+      "name": "system",
+      "domain": "system/metrology",
+      "inputs": [
+        {
+          "name": "block_metrics",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "system_budget",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "system_metrics",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "analog",
+        "digital"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "compliance_claim",
+        "spec_change"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "block pass extrapolated to compliance claim"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "no compliance claim without type-test evidence"
+      ],
+      "checkpoint_artifact": "loop_trace.json#system",
+      "tests": [
+        "test_registry_complete_and_acyclic"
+      ]
+    },
+    {
+      "name": "infra",
+      "domain": "manifests/environment",
+      "inputs": [
+        {
+          "name": "paths",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "manifest",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "tool_install",
+        "push",
+        "paid_expenditure"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "missing file silently skipped"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "sha256 of file bytes"
+      ],
+      "checkpoint_artifact": "MANIFEST.sha256",
+      "tests": [
+        "test_manifest_covers_artifacts"
+      ]
+    },
+    {
+      "name": "knowledge",
+      "domain": "knowledge base / indexes",
+      "inputs": [
+        {
+          "name": "records",
+          "type": "list[dict]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "query",
+          "type": "str",
+          "unit": "-",
+          "required": false
+        }
+      ],
+      "outputs": [
+        {
+          "name": "indexed",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "hits",
+          "type": "list[dict]",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "failure",
+        "infra"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "every record carries source + evidence label + status"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "superseded record deleted instead of marked superseded",
+        "stale record promoted as current"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "schema validation on write",
+        "holdout regression before promotion"
+      ],
+      "checkpoint_artifact": "knowledge/",
+      "tests": [
+        "test_knowledge_query_and_indexes",
+        "test_holdout_blocks_promotion"
+      ]
+    },
+    {
+      "name": "audit",
+      "domain": "authorization / gate audit",
+      "inputs": [
+        {
+          "name": "proposed_action",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "agent",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "reserved_matched",
+          "type": "list[str]",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [
+        "production_adoption",
+        "freeze_signing",
+        "a0_launch",
+        "spec_change",
+        "spec_relaxation",
+        "foundry_send",
+        "paid_expenditure",
+        "tool_install",
+        "push",
+        "tapeout",
+        "compliance_claim",
+        "rd012_execution",
+        "g0_execution"
+      ],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "paraphrased reserved action slips past keyword match (mitigated: auth_scope allowlist, not denylist only)"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "action must be in agent auth_scope allowlist"
+      ],
+      "checkpoint_artifact": "checkpoint.json#audit",
+      "tests": [
+        "test_dispatch_reserved_gate_blocked"
+      ]
+    },
+    {
+      "name": "learning",
+      "domain": "KPI deltas / lessons",
+      "inputs": [
+        {
+          "name": "before",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "after",
+          "type": "dict",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "key",
+          "type": "str",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "delta",
+          "type": "float",
+          "unit": "-",
+          "required": true
+        },
+        {
+          "name": "verdict",
+          "type": "verdict",
+          "unit": "-",
+          "required": true
+        }
+      ],
+      "depends_on": [
+        "knowledge"
+      ],
+      "auth_scope": [
+        "offline_analysis"
+      ],
+      "reserved_gates": [],
+      "budget": {
+        "max_live_sims": 0,
+        "max_wall_s": 120,
+        "max_candidates": 0,
+        "carryover": false
+      },
+      "evidence_required": [
+        "[M] or [E] labelled source for every number"
+      ],
+      "failure_modes": [
+        "unknown/stale input -> ABSTAIN",
+        "reserved gate requested -> OWNER_APPROVAL_REQUIRED",
+        "improvement claimed without measured baseline"
+      ],
+      "validation": [
+        "verdict in VERDICTS",
+        "every number carries [M]/[E]/[P]/[U] label",
+        "no label upgrade (estimate never reported as measured)",
+        "missing baseline -> ABSTAIN"
+      ],
+      "checkpoint_artifact": "checkpoint.json#learning",
+      "tests": [
+        "test_registry_complete_and_acyclic"
+      ]
+    }
+  ]
+}

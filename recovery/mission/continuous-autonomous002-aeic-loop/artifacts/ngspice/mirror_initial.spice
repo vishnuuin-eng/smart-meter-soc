@@ -1,0 +1,13 @@
+* AEIC loop demo NMOS current mirror initial - GENERIC Level-1, NOT PDK
+.model nch nmos level=1 vto=0.5 kp=200.0u lambda=0.050000 gamma=0
+Vdd vdd 0 3.3
+Iref vdd ref 100.0u
+M1 ref ref 0 0 nch W=25.0u L=1.0u
+M2 out ref 0 0 nch W=25.0u L=1.0u
+Vout out 0 1.65
+.dc Vout 0.3 3.0 0.05
+.control
+run
+print i(Vout)
+.endc
+.end

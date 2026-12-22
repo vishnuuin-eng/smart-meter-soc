@@ -1,0 +1,890 @@
+{
+  "status": "MISSION002-C offline proposals; 0 live decks; no push; no fit/spec/adoption claim",
+  "tooling": {
+    "magic": "present (not run)",
+    "klayout": "0.28.16 batch python pya (geometry gen/readback)",
+    "gdstk": "ABSENT",
+    "gdspy": "ABSENT",
+    "klayout_python_module": "ABSENT (use klayout -b -r)"
+  },
+  "primitives": [
+    {
+      "name": "matched_pair_abba",
+      "purpose": "input-pair / mirror matching: ABBA interdigitation, identical orientation, dummy fingers, guard ring",
+      "rects": 45,
+      "bbox_um": [
+        -7.0,
+        -5,
+        39.0,
+        15.0
+      ],
+      "bbox_area_um2": 920.0,
+      "classification": {
+        "conceptual": true,
+        "generated_geometry": true,
+        "internal_geometry_audit": true,
+        "drc": "NOT_RUN",
+        "lvs": "NOT_RUN",
+        "pex": "NOT_RUN",
+        "qualified": false,
+        "fit_claimed": false
+      },
+      "notes": [
+        "centroid coincidence audited in x; y identical by construction",
+        "dummy fingers tied (never floating); tie net = quiet rail [P]",
+        "NOT a foundry PCell; finger W/L are placeholders [U]"
+      ],
+      "checks": {
+        "centroid_finger_A_vs_finger_B": {
+          "a": [
+            19.0,
+            5.0
+          ],
+          "b": [
+            19.0,
+            5.0
+          ],
+          "delta_um": [
+            0.0,
+            0.0
+          ],
+          "coincident": true
+        },
+        "dummy_count": 2,
+        "guard_taps": 12
+      }
+    },
+    {
+      "name": "common_centroid_quad",
+      "purpose": "2D CC array: A/B centroids coincident, dummy ring",
+      "rects": 74,
+      "bbox_um": [
+        -10.0,
+        -10.0,
+        33.0,
+        33.0
+      ],
+      "bbox_area_um2": 1849.0,
+      "classification": {
+        "conceptual": true,
+        "generated_geometry": true,
+        "internal_geometry_audit": true,
+        "drc": "NOT_RUN",
+        "lvs": "NOT_RUN",
+        "pex": "NOT_RUN",
+        "qualified": false,
+        "fit_claimed": false
+      },
+      "notes": [
+        "ratio set by unit count A:B; gradient cancels to 1st order [E]",
+        "strap resistance asymmetry NOT audited here [U] -> PEX gate"
+      ],
+      "checks": {
+        "centroid_unit_A_vs_unit_B": {
+          "a": [
+            13.0,
+            13.0
+          ],
+          "b": [
+            13.0,
+            13.0
+          ],
+          "delta_um": [
+            0.0,
+            0.0
+          ],
+          "coincident": true
+        },
+        "dummy_count": 20,
+        "guard_taps": 10
+      }
+    },
+    {
+      "name": "cap_array_cc_1to4",
+      "purpose": "unit-cap common-centroid array, ratio by count, dummy ring, bottom-plate shielding",
+      "rects": 75,
+      "bbox_um": [
+        -24.0,
+        -24.0,
+        92.0,
+        92.0
+      ],
+      "bbox_area_um2": 13456.0,
+      "classification": {
+        "conceptual": true,
+        "generated_geometry": true,
+        "internal_geometry_audit": true,
+        "drc": "NOT_RUN",
+        "lvs": "NOT_RUN",
+        "pex": "NOT_RUN",
+        "qualified": false,
+        "fit_claimed": false
+      },
+      "notes": [
+        "ratio = plate-area ratio 4:1 by count; fringe/bottom-plate parasitic ratio is a PEX question [U], cf Int1 PEX 1.99911 [M]",
+        "bottom plate = shield/quiet net; top plate = sensitive node [P]"
+      ],
+      "checks": {
+        "centroid_plate_Cs_vs_plate_Cf": {
+          "a": [
+            34.0,
+            34.0
+          ],
+          "b": [
+            34.0,
+            34.0
+          ],
+          "delta_um": [
+            0.0,
+            0.0
+          ],
+          "coincident": true
+        },
+        "dummy_count": 20,
+        "guard_taps": 0
+      }
+    },
+    {
+      "name": "shield_mesh",
+      "purpose": "clock/supply shielding over sensitive analog node area",
+      "rects": 45,
+      "bbox_um": [
+        -3,
+        -3,
+        63.0,
+        43.0
+      ],
+      "bbox_area_um2": 3036.0,
+      "classification": {
+        "conceptual": true,
+        "generated_geometry": true,
+        "internal_geometry_audit": true,
+        "drc": "NOT_RUN",
+        "lvs": "NOT_RUN",
+        "pex": "NOT_RUN",
+        "qualified": false,
+        "fit_claimed": false
+      },
+      "notes": [
+        "shield tie = quiet analog ground, single-point [P]",
+        "decap under phi routing couples clock noise (record) -> keep shield/decap placement out of phi corridors [P]"
+      ],
+      "checks": {
+        "dummy_count": 0,
+        "guard_taps": 16
+      }
+    },
+    {
+      "name": "dummy_tie_mesh",
+      "purpose": "dummy fill with continuous tie mesh (no floating dummies)",
+      "rects": 52,
+      "bbox_um": [
+        -2,
+        0.0,
+        42.0,
+        26.0
+      ],
+      "bbox_area_um2": 1144.0,
+      "classification": {
+        "conceptual": true,
+        "generated_geometry": true,
+        "internal_geometry_audit": true,
+        "drc": "NOT_RUN",
+        "lvs": "NOT_RUN",
+        "pex": "NOT_RUN",
+        "qualified": false,
+        "fit_claimed": false
+      },
+      "notes": [
+        "mesh R per dummy is [U] until extraction; single-point-tie and floating-dummy are negative tests in qual matrix"
+      ],
+      "checks": {
+        "dummy_count": 24,
+        "guard_taps": 0
+      }
+    }
+  ],
+  "area_ledger_base": {
+    "keepout_mm2": 0.33,
+    "scenarios": {
+      "low": {
+        "afe_mm2": 0.3132,
+        "adders_mm2": 0.0,
+        "total_mm2": 0.3132,
+        "gap_vs_keepout_kum2": -16.8,
+        "fit_claimed": false
+      },
+      "nominal": {
+        "afe_mm2": 0.3962,
+        "adders_mm2": 0.0,
+        "total_mm2": 0.3962,
+        "gap_vs_keepout_kum2": 66.2,
+        "fit_claimed": false
+      },
+      "high": {
+        "afe_mm2": 0.4849,
+        "adders_mm2": 0.0,
+        "total_mm2": 0.4849,
+        "gap_vs_keepout_kum2": 154.9,
+        "fit_claimed": false
+      }
+    },
+    "adders_kum2": {},
+    "statement": "nominal/high already overflow keepout before any adder; low fits only if every block lands low simultaneously. No fit claim."
+  },
+  "cpg": {
+    "anchors_M": {
+      "0": {
+        "nb_typ_mv": 403.3,
+        "nb_ss_mv": 395.0,
+        "vref_peak_typ_v": 2.56
+      },
+      "5": {
+        "nb_typ_mv": 39.5,
+        "nb_ss_mv": 43.9,
+        "vref_peak_typ_v": 1.359
+      },
+      "20": {
+        "nb_typ_mv": 0.0,
+        "nb_ss_mv": 0.7,
+        "vref_peak_typ_v": 1.216
+      }
+    },
+    "cap_types": {
+      "mim_2f0": {
+        "carea_fF_um2": 1.99,
+        "cperi_fF_um": 0.2383,
+        "corner": [
+          0.9,
+          1.1
+        ],
+        "vmax_v": 6.0,
+        "source": "cap_mim_2f0fF model + magic cap_mim_2p0fF defaults (5x5um val 54.516fF reproduces carea/cperi exactly)"
+      },
+      "mim_1f5": {
+        "carea_fF_um2": 1.47,
+        "cperi_fF_um": null,
+        "corner": [
+          0.845,
+          1.155
+        ],
+        "vmax_v": 6.0,
+        "source": "cap_mim_1f5fF c_cox=1.47e-3; perimeter term [U]"
+      },
+      "mim_1f0": {
+        "carea_fF_um2": 0.987,
+        "cperi_fF_um": null,
+        "corner": [
+          0.9,
+          1.1
+        ],
+        "vmax_v": 20.0,
+        "source": "cap_mim_1f0fF c_cox=0.987e-3; perimeter term [U]"
+      },
+      "mos_nmos_03v3": {
+        "carea_fF_um2": 3.983,
+        "cperi_fF_um": null,
+        "corner": [
+          0.9,
+          1.1
+        ],
+        "vmax_v": 3.3,
+        "source": "cap_nmos_03v3 tanh model, max at v(1,2)>=~1V, collapses to ~0.025fF/um2 at v<=0"
+      },
+      "mos_pmos_03v3": {
+        "carea_fF_um2": 3.958,
+        "cperi_fF_um": null,
+        "corner": [
+          0.9,
+          1.1
+        ],
+        "vmax_v": 3.3,
+        "source": "cap_pmos_03v3 tanh model, max at v(1,2)<=-~1V"
+      },
+      "mos_nmos_03v3_b": {
+        "carea_fF_um2": 3.991,
+        "cperi_fF_um": null,
+        "corner": [
+          0.9,
+          1.1
+        ],
+        "vmax_v": 3.3,
+        "source": "cap_nmos_03v3_b (in Nwell) tanh model; 3.24fF/um2 at v=0, gentler transition"
+      }
+    },
+    "table": [
+      {
+        "cpg_pf": 0,
+        "areas": {
+          "mim_2f0": {
+            "plate_um2_nominal": 0,
+            "plate_um2_low_corner": 0,
+            "with_overhead_um2": 0,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f5": {
+            "plate_um2_nominal": 0,
+            "plate_um2_low_corner": 0,
+            "with_overhead_um2": 0,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f0": {
+            "plate_um2_nominal": 0,
+            "plate_um2_low_corner": 0,
+            "with_overhead_um2": 0,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3": {
+            "plate_um2_nominal": 0,
+            "plate_um2_low_corner": 0,
+            "with_overhead_um2": 0,
+            "overhead_factor_E": 1.25
+          },
+          "mos_pmos_03v3": {
+            "plate_um2_nominal": 0,
+            "plate_um2_low_corner": 0,
+            "with_overhead_um2": 0,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3_b": {
+            "plate_um2_nominal": 0,
+            "plate_um2_low_corner": 0,
+            "with_overhead_um2": 0,
+            "overhead_factor_E": 1.25
+          }
+        }
+      },
+      {
+        "cpg_pf": 5,
+        "areas": {
+          "mim_2f0": {
+            "plate_um2_nominal": 2488.7,
+            "plate_um2_low_corner": 2766.5,
+            "with_overhead_um2": 3458.2,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f5": {
+            "plate_um2_nominal": 3401.4,
+            "plate_um2_low_corner": 4025.3,
+            "with_overhead_um2": 5031.6,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f0": {
+            "plate_um2_nominal": 5065.9,
+            "plate_um2_low_corner": 5628.7,
+            "with_overhead_um2": 7035.9,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3": {
+            "plate_um2_nominal": 1255.3,
+            "plate_um2_low_corner": 1394.8,
+            "with_overhead_um2": 1743.5,
+            "overhead_factor_E": 1.25
+          },
+          "mos_pmos_03v3": {
+            "plate_um2_nominal": 1263.3,
+            "plate_um2_low_corner": 1403.6,
+            "with_overhead_um2": 1754.5,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3_b": {
+            "plate_um2_nominal": 1252.8,
+            "plate_um2_low_corner": 1392.0,
+            "with_overhead_um2": 1740.0,
+            "overhead_factor_E": 1.25
+          }
+        }
+      },
+      {
+        "cpg_pf": 10,
+        "areas": {
+          "mim_2f0": {
+            "plate_um2_nominal": 4991.3,
+            "plate_um2_low_corner": 5547.8,
+            "with_overhead_um2": 6934.7,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f5": {
+            "plate_um2_nominal": 6802.7,
+            "plate_um2_low_corner": 8050.6,
+            "with_overhead_um2": 10063.2,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f0": {
+            "plate_um2_nominal": 10131.7,
+            "plate_um2_low_corner": 11257.5,
+            "with_overhead_um2": 14071.8,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3": {
+            "plate_um2_nominal": 2510.7,
+            "plate_um2_low_corner": 2789.6,
+            "with_overhead_um2": 3487.0,
+            "overhead_factor_E": 1.25
+          },
+          "mos_pmos_03v3": {
+            "plate_um2_nominal": 2526.5,
+            "plate_um2_low_corner": 2807.3,
+            "with_overhead_um2": 3509.1,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3_b": {
+            "plate_um2_nominal": 2505.6,
+            "plate_um2_low_corner": 2784.0,
+            "with_overhead_um2": 3480.1,
+            "overhead_factor_E": 1.25
+          }
+        }
+      },
+      {
+        "cpg_pf": 15,
+        "areas": {
+          "mim_2f0": {
+            "plate_um2_nominal": 7496.2,
+            "plate_um2_low_corner": 8331.5,
+            "with_overhead_um2": 10414.4,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f5": {
+            "plate_um2_nominal": 10204.1,
+            "plate_um2_low_corner": 12075.8,
+            "with_overhead_um2": 15094.8,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f0": {
+            "plate_um2_nominal": 15197.6,
+            "plate_um2_low_corner": 16886.2,
+            "with_overhead_um2": 21107.7,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3": {
+            "plate_um2_nominal": 3766.0,
+            "plate_um2_low_corner": 4184.5,
+            "with_overhead_um2": 5230.6,
+            "overhead_factor_E": 1.25
+          },
+          "mos_pmos_03v3": {
+            "plate_um2_nominal": 3789.8,
+            "plate_um2_low_corner": 4210.9,
+            "with_overhead_um2": 5263.6,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3_b": {
+            "plate_um2_nominal": 3758.5,
+            "plate_um2_low_corner": 4176.1,
+            "with_overhead_um2": 5220.1,
+            "overhead_factor_E": 1.25
+          }
+        }
+      },
+      {
+        "cpg_pf": 20,
+        "areas": {
+          "mim_2f0": {
+            "plate_um2_nominal": 10002.3,
+            "plate_um2_low_corner": 11116.4,
+            "with_overhead_um2": 13895.6,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f5": {
+            "plate_um2_nominal": 13605.4,
+            "plate_um2_low_corner": 16101.1,
+            "with_overhead_um2": 20126.4,
+            "overhead_factor_E": 1.25
+          },
+          "mim_1f0": {
+            "plate_um2_nominal": 20263.4,
+            "plate_um2_low_corner": 22514.9,
+            "with_overhead_um2": 28143.6,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3": {
+            "plate_um2_nominal": 5021.3,
+            "plate_um2_low_corner": 5579.3,
+            "with_overhead_um2": 6974.1,
+            "overhead_factor_E": 1.25
+          },
+          "mos_pmos_03v3": {
+            "plate_um2_nominal": 5053.1,
+            "plate_um2_low_corner": 5614.5,
+            "with_overhead_um2": 7018.1,
+            "overhead_factor_E": 1.25
+          },
+          "mos_nmos_03v3_b": {
+            "plate_um2_nominal": 5011.3,
+            "plate_um2_low_corner": 5568.1,
+            "with_overhead_um2": 6960.1,
+            "overhead_factor_E": 1.25
+          }
+        }
+      }
+    ],
+    "interp_S": [
+      {
+        "cpg_pf": 0,
+        "nb_typ_mv_S": 403.3,
+        "label": "S-interpolation, not measured"
+      },
+      {
+        "cpg_pf": 5,
+        "nb_typ_mv_S": 39.5,
+        "label": "S-interpolation, not measured"
+      },
+      {
+        "cpg_pf": 10,
+        "nb_typ_mv_S": 3.87,
+        "label": "S-interpolation, not measured"
+      },
+      {
+        "cpg_pf": 15,
+        "nb_typ_mv_S": 0.38,
+        "label": "S-interpolation, not measured"
+      },
+      {
+        "cpg_pf": 20,
+        "nb_typ_mv_S": 0.04,
+        "label": "S-interpolation, not measured"
+      }
+    ],
+    "mos_vdep": {
+      "mos_nmos_03v3": {
+        "density_at_v12": {
+          "-3.3": 0.023,
+          "-1.65": 0.023,
+          "-1.0": 0.023,
+          "-0.5": 0.023,
+          "0": 0.025,
+          "0.5": 0.674,
+          "1.0": 3.945,
+          "1.65": 3.983,
+          "3.3": 3.983
+        },
+        "charge_avg_0_to_1p65": 2.471,
+        "charge_avg_0_to_-1p65": 0.023
+      },
+      "mos_pmos_03v3": {
+        "density_at_v12": {
+          "-3.3": 3.958,
+          "-1.65": 3.958,
+          "-1.0": 3.693,
+          "-0.5": 0.14,
+          "0": 0.038,
+          "0.5": 0.038,
+          "1.0": 0.038,
+          "1.65": 0.038,
+          "3.3": 0.038
+        },
+        "charge_avg_0_to_1p65": 0.038,
+        "charge_avg_0_to_-1p65": 2.081
+      },
+      "mos_nmos_03v3_b": {
+        "density_at_v12": {
+          "-3.3": 0.925,
+          "-1.65": 0.987,
+          "-1.0": 1.321,
+          "-0.5": 2.16,
+          "0": 3.237,
+          "0.5": 3.786,
+          "1.0": 3.943,
+          "1.65": 3.984,
+          "3.3": 3.991
+        },
+        "charge_avg_0_to_1p65": 3.819,
+        "charge_avg_0_to_-1p65": 1.773
+      }
+    },
+    "qualification_proposal": {
+      "axes": {
+        "cpg_pf": [
+          0,
+          5,
+          10,
+          15,
+          20
+        ],
+        "topology": [
+          "AFE3",
+          "all-six-feed"
+        ],
+        "corner": [
+          "tt",
+          "ss",
+          "ff"
+        ],
+        "vdd_v": [
+          3.0,
+          3.3,
+          3.6
+        ],
+        "temp_c": [
+          -40,
+          25,
+          125
+        ],
+        "ramp": [
+          "1us",
+          "100us",
+          "10ms"
+        ],
+        "brownout": [
+          "none",
+          "dip_to_1.8V_10us",
+          "dip_to_2.5V_100us",
+          "dip_to_0V_1ms_restart"
+        ]
+      },
+      "full_factorial_decks": 3240,
+      "staged_proposal_decks": {
+        "stage1_value_finding": 90,
+        "stage2_corners": 216,
+        "stage3_brownout": 48,
+        "ac_psrr_stability": 54,
+        "total": 408
+      },
+      "metrics": [
+        "nb overshoot mV (limit <=50 retained)",
+        "vref peak + final (provisional band 1.156-1.276V, not metering accuracy)",
+        "ibp/ibn/pb_tail excursion + no-latch check",
+        "settle to +-10mV, time-to-bias_valid incl 20us dwell",
+        "servo loop PM/GM with Cpg (AC), pg PSRR DC-1MHz",
+        "peak startup current + Idd final delta vs baseline",
+        "Cpg leakage current at final Vsg, -40/25/125C",
+        "effective C vs V (MOS-cap Vdep) extracted in-deck"
+      ],
+      "pass_rule_smallest_realizable": "smallest C passing ALL stage1-3 metrics with nb margin >=20% (<=40mV worst) AND vref in band AND PM>=45deg [P] AND leakage <1% of pg bias current [P]; then confirm physical area from drawn cap (PEX), not density estimate",
+      "executed": false,
+      "gates": "separate owner approval; POR42 execution remains RESERVED; this proposal spends 0 decks"
+    }
+  },
+  "adc": {
+    "anchors_M": {
+      "sndr_f1_db": 78.6,
+      "sndr_f0_db": 88.11,
+      "k_f1": 3.38,
+      "k_max": 1.32,
+      "ceiling_20mv_db": 72.77,
+      "nd_nonflicker_uv": 3.25,
+      "amp1_mvpk": 201.0,
+      "amp2_mvpk": 20.0,
+      "spec_db": 85.0,
+      "band_hz": 500
+    },
+    "flicker_nd_uv_S": 16.38,
+    "nd_budget_201_uv": 7.992,
+    "nd_budget_20_uv": 0.795,
+    "options_ranked_S": [
+      {
+        "option": "pga_x8_plus_chop_adc",
+        "sndr_201mv_f1_db_S": 91.42,
+        "sndr_20mv_db_S": 89.44,
+        "passes_201_f1": true,
+        "passes_20mv": true,
+        "dP_mw_E": 0.5,
+        "dA_kum2_E": 21,
+        "stability_risk_1to5": 4,
+        "complexity_1to5": 5,
+        "cpa_db_per_cost_S": 8.57,
+        "evidence": "only combo closing BOTH f1@201 and 20mV arithmetically [S]"
+      },
+      {
+        "option": "chop_ota",
+        "sndr_201mv_f1_db_S": 91.46,
+        "sndr_20mv_db_S": 71.42,
+        "passes_201_f1": true,
+        "passes_20mv": false,
+        "dP_mw_E": 0.05,
+        "dA_kum2_E": 3,
+        "stability_risk_1to5": 3,
+        "complexity_1to5": 4,
+        "cpa_db_per_cost_S": 9.53,
+        "evidence": "branch-chop G1 FAILed cold 3.9-5.4mV [M]; ripple/alias [U]"
+      },
+      {
+        "option": "autozero_cds",
+        "sndr_201mv_f1_db_S": 90.27,
+        "sndr_20mv_db_S": 70.23,
+        "passes_201_f1": true,
+        "passes_20mv": false,
+        "dP_mw_E": 0.05,
+        "dA_kum2_E": 6,
+        "stability_risk_1to5": 4,
+        "complexity_1to5": 4,
+        "cpa_db_per_cost_S": 7.07,
+        "evidence": "AZ destroys integrator state [M]; B triple-gate/A2 FAIL [M]"
+      },
+      {
+        "option": "chop_plus_cscd",
+        "sndr_201mv_f1_db_S": 95.69,
+        "sndr_20mv_db_S": 75.65,
+        "passes_201_f1": true,
+        "passes_20mv": false,
+        "dP_mw_E": 0.07,
+        "dA_kum2_E": 27,
+        "stability_risk_1to5": 4,
+        "complexity_1to5": 5,
+        "cpa_db_per_cost_S": 4.53,
+        "evidence": "combined; inherits chop cold-FAIL risk"
+      },
+      {
+        "option": "sensor_ratio_x4",
+        "sndr_201mv_f1_db_S": 78.6,
+        "sndr_20mv_db_S": 70.6,
+        "passes_201_f1": false,
+        "passes_20mv": false,
+        "dP_mw_E": 0.0,
+        "dA_kum2_E": 0,
+        "stability_risk_1to5": 1,
+        "complexity_1to5": 1,
+        "cpa_db_per_cost_S": 12.0,
+        "evidence": "system/spec-definition question for owner [U]; surge/phase trade"
+      },
+      {
+        "option": "pga_chopped_x10",
+        "sndr_201mv_f1_db_S": 78.6,
+        "sndr_20mv_db_S": 78.55,
+        "passes_201_f1": false,
+        "passes_20mv": false,
+        "dP_mw_E": 0.55,
+        "dA_kum2_E": 20,
+        "stability_risk_1to5": 3,
+        "complexity_1to5": 5,
+        "cpa_db_per_cost_S": 5.62,
+        "evidence": "as x8, more headroom/power"
+      },
+      {
+        "option": "pga_chopped_x8",
+        "sndr_201mv_f1_db_S": 78.6,
+        "sndr_20mv_db_S": 76.62,
+        "passes_201_f1": false,
+        "passes_20mv": false,
+        "dP_mw_E": 0.45,
+        "dA_kum2_E": 18,
+        "stability_risk_1to5": 3,
+        "complexity_1to5": 5,
+        "cpa_db_per_cost_S": 5.54,
+        "evidence": "new block x3ch [E]; closes 20mV only under f0/k<=1.32 ND, NOT f1 [S]"
+      },
+      {
+        "option": "cscd_ranging",
+        "sndr_201mv_f1_db_S": 78.6,
+        "sndr_20mv_db_S": 63.8,
+        "passes_201_f1": false,
+        "passes_20mv": false,
+        "dP_mw_E": 0.02,
+        "dA_kum2_E": 24,
+        "stability_risk_1to5": 4,
+        "complexity_1to5": 4,
+        "cpa_db_per_cost_S": 1.52,
+        "evidence": "OTA factor 4.0->1.375 [S record]; a=4 swing/NTF requal [U]"
+      },
+      {
+        "option": "arch_osr_x2",
+        "sndr_201mv_f1_db_S": 78.68,
+        "sndr_20mv_db_S": 58.64,
+        "passes_201_f1": false,
+        "passes_20mv": false,
+        "dP_mw_E": 0.3,
+        "dA_kum2_E": 2,
+        "stability_risk_1to5": 2,
+        "complexity_1to5": 3,
+        "cpa_db_per_cost_S": 0.05,
+        "evidence": "white /sqrt2, flicker in-band unchanged; power ~x2 OTA [E]"
+      },
+      {
+        "option": "arch_multibit_3rd",
+        "sndr_201mv_f1_db_S": 78.63,
+        "sndr_20mv_db_S": 58.59,
+        "passes_201_f1": false,
+        "passes_20mv": false,
+        "dP_mw_E": 0.2,
+        "dA_kum2_E": 15,
+        "stability_risk_1to5": 4,
+        "complexity_1to5": 5,
+        "cpa_db_per_cost_S": 0.01,
+        "evidence": "quant not dominant [S]; DAC mismatch/DEM new risk"
+      },
+      {
+        "option": "fs_range_vdac",
+        "sndr_201mv_f1_db_S": 78.6,
+        "sndr_20mv_db_S": 58.6,
+        "passes_201_f1": false,
+        "passes_20mv": false,
+        "dP_mw_E": 0.0,
+        "dA_kum2_E": 1,
+        "stability_risk_1to5": 2,
+        "complexity_1to5": 2,
+        "cpa_db_per_cost_S": 0.0,
+        "evidence": "quant/DAC-referred only; OTA flicker untouched"
+      },
+      {
+        "option": "digital_cal",
+        "sndr_201mv_f1_db_S": 78.6,
+        "sndr_20mv_db_S": 58.56,
+        "passes_201_f1": false,
+        "passes_20mv": false,
+        "dP_mw_E": 0.01,
+        "dA_kum2_E": 0.5,
+        "stability_risk_1to5": 1,
+        "complexity_1to5": 2,
+        "cpa_db_per_cost_S": 0.0,
+        "evidence": "offset/gain/phase cal; ND unchanged -> 0dB SNDR by construction"
+      }
+    ],
+    "behavioral": [
+      {
+        "amp_mvpk": 201.0,
+        "chop": false,
+        "sndr_db_S": 79.05,
+        "fs_hz_E": 1000000.0,
+        "n": 262144,
+        "label": "behavioral screening [S], noise calibrated to ND anchors, error-feedback NTF ideal"
+      },
+      {
+        "amp_mvpk": 201.0,
+        "chop": true,
+        "sndr_db_S": 92.37,
+        "fs_hz_E": 1000000.0,
+        "n": 262144,
+        "label": "behavioral screening [S], noise calibrated to ND anchors, error-feedback NTF ideal"
+      },
+      {
+        "amp_mvpk": 20.0,
+        "chop": false,
+        "sndr_db_S": 59.01,
+        "fs_hz_E": 1000000.0,
+        "n": 262144,
+        "label": "behavioral screening [S], noise calibrated to ND anchors, error-feedback NTF ideal"
+      }
+    ]
+  },
+  "area_ledger_with_cpg10_mim2": {
+    "keepout_mm2": 0.33,
+    "scenarios": {
+      "low": {
+        "afe_mm2": 0.3132,
+        "adders_mm2": 0.0069,
+        "total_mm2": 0.3201,
+        "gap_vs_keepout_kum2": -9.9,
+        "fit_claimed": false
+      },
+      "nominal": {
+        "afe_mm2": 0.3962,
+        "adders_mm2": 0.0069,
+        "total_mm2": 0.4031,
+        "gap_vs_keepout_kum2": 73.1,
+        "fit_claimed": false
+      },
+      "high": {
+        "afe_mm2": 0.4849,
+        "adders_mm2": 0.0069,
+        "total_mm2": 0.4918,
+        "gap_vs_keepout_kum2": 161.8,
+        "fit_claimed": false
+      }
+    },
+    "adders_kum2": {
+      "cpg10_mim2_kum2": 6.93
+    },
+    "statement": "nominal/high already overflow keepout before any adder; low fits only if every block lands low simultaneously. No fit claim."
+  }
+}

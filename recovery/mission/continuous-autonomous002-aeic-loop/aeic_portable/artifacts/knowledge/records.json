@@ -1,0 +1,262 @@
+[
+  {
+    "id": "EQ-MIRROR-001",
+    "kind": "equation",
+    "title": "Square-law mirror + lambda(L) + Pelgrom mismatch",
+    "body": {
+      "validity": "strong inversion, generic Level-1 only"
+    },
+    "source": "aeic_loop/circuit.py",
+    "evidence_label": "[P]",
+    "status": "active",
+    "tags": [
+      "current-mirror",
+      "sizing"
+    ],
+    "created_by": "analog"
+  },
+  {
+    "id": "TOPO-MIRROR-001",
+    "kind": "topology",
+    "title": "Simple NMOS current mirror",
+    "body": {
+      "devices": 2,
+      "risk": "Rout/mismatch set by L and area"
+    },
+    "source": "loop architecture stage",
+    "evidence_label": "[E]",
+    "status": "active",
+    "tags": [
+      "current-mirror"
+    ],
+    "created_by": "architecture"
+  },
+  {
+    "id": "LUT-GMID-001",
+    "kind": "lut",
+    "title": "gm/ID vs Vgs (generic square-law)",
+    "body": {
+      "points": [
+        {
+          "vgs_V": 0.55,
+          "vov_V": 0.05,
+          "id_per_wl_uA": 0.25,
+          "gm_id_per_V": 40.0
+        },
+        {
+          "vgs_V": 0.6,
+          "vov_V": 0.1,
+          "id_per_wl_uA": 1.0,
+          "gm_id_per_V": 20.0
+        },
+        {
+          "vgs_V": 0.65,
+          "vov_V": 0.15,
+          "id_per_wl_uA": 2.25,
+          "gm_id_per_V": 13.333
+        },
+        {
+          "vgs_V": 0.7,
+          "vov_V": 0.2,
+          "id_per_wl_uA": 4.0,
+          "gm_id_per_V": 10.0
+        },
+        {
+          "vgs_V": 0.75,
+          "vov_V": 0.25,
+          "id_per_wl_uA": 6.25,
+          "gm_id_per_V": 8.0
+        },
+        {
+          "vgs_V": 0.8,
+          "vov_V": 0.3,
+          "id_per_wl_uA": 9.0,
+          "gm_id_per_V": 6.667
+        },
+        {
+          "vgs_V": 0.9,
+          "vov_V": 0.4,
+          "id_per_wl_uA": 16.0,
+          "gm_id_per_V": 5.0
+        },
+        {
+          "vgs_V": 1.0,
+          "vov_V": 0.5,
+          "id_per_wl_uA": 25.0,
+          "gm_id_per_V": 4.0
+        }
+      ],
+      "valid_vgs_V": [
+        0.55,
+        1.0
+      ],
+      "label": "[E] analytic square-law LUT, generic model [P]"
+    },
+    "source": "aeic_loop/circuit.py characterize_lut",
+    "evidence_label": "[E]",
+    "status": "active",
+    "tags": [
+      "gmid"
+    ],
+    "created_by": "device"
+  },
+  {
+    "id": "FAIL-MIRROR-L1-001",
+    "kind": "failure",
+    "title": "Initial L=1um mirror fails Iout accuracy and Rout",
+    "body": {
+      "metrics": {
+        "W_um": 25.0,
+        "L_um": 1.0,
+        "wl": 25.0,
+        "vov_V": 0.19661,
+        "iout_uA": 104.607,
+        "iout_err_pct": 4.607,
+        "rout_kohm": 191.2,
+        "area_um2": 25.0,
+        "lambda_eff": 0.05,
+        "label": "[E] analytic square-law, generic model [P]"
+      },
+      "fails": [
+        "iout_err 4.607% > 2.0%",
+        "rout 191.2kohm < 500.0kohm"
+      ],
+      "diagnosis": "lambda_eff too large at L=1um: Rout and Vds-mismatch error both fail; fix direction = increase L (and area for mismatch), keep W/L near target",
+      "ngspice": {
+        "iout_uA": 104.607,
+        "iout_err_pct": 4.607,
+        "rout_kohm": 207.0,
+        "n_sweep_points": 55,
+        "deck": "mirror_initial.spice",
+        "log": "mirror_initial.log",
+        "label": "[M] ngspice-42 generic Level-1 model [P], not PDK/silicon"
+      },
+      "ngspice_status": "RAN"
+    },
+    "source": "loop initial sizing+sim",
+    "evidence_label": "[M]",
+    "status": "failed",
+    "tags": [
+      "current-mirror",
+      "lambda",
+      "rout"
+    ],
+    "created_by": "failure"
+  },
+  {
+    "id": "FAIL-MIRROR-HOLDOUT-001",
+    "kind": "failure",
+    "title": "Train-optimal mirror fails hidden holdout (mismatch/lambda)",
+    "body": {
+      "candidate": {
+        "W_um": 36.0,
+        "L_um": 3.0,
+        "wl": 12.0,
+        "vov_V": 0.2868,
+        "iout_uA": 101.42,
+        "iout_err_pct": 1.42,
+        "rout_kohm": 591.6,
+        "area_um2": 108.0,
+        "lambda_eff": 0.01667,
+        "label": "[E] analytic square-law, generic model [P]"
+      },
+      "holdout_fails": {
+        "lambda_plus20": [
+          "rout 491.6kohm < 500.0kohm"
+        ],
+        "kp_minus10_matched": [
+          "vov 0.30228V > 0.3V (headroom)"
+        ],
+        "mismatch_plus_lambda_plus20": [
+          "rout 496.6kohm < 500.0kohm"
+        ]
+      },
+      "diagnosis": "area too small for Pelgrom mismatch; L too short for lambda corner"
+    },
+    "source": "holdout regression",
+    "evidence_label": "[E]",
+    "status": "failed",
+    "tags": [
+      "holdout",
+      "mismatch"
+    ],
+    "created_by": "failure"
+  },
+  {
+    "id": "LAYOUT-ABBA-001",
+    "kind": "layout_pattern",
+    "title": "ABBA common-centroid mirror fingers (toy)",
+    "body": {
+      "bbox_um": [
+        43.0,
+        16.6
+      ],
+      "toy_spacing_check": "PASS"
+    },
+    "source": "aeic_loop/circuit.py layout_geometry",
+    "evidence_label": "[E]",
+    "status": "active",
+    "tags": [
+      "common-centroid",
+      "matching"
+    ],
+    "created_by": "layout"
+  },
+  {
+    "id": "LESSON-MIRROR-001",
+    "kind": "lesson",
+    "title": "Train-optimal sizing failed holdout; L+area, not W/L, was the fix",
+    "body": {
+      "initial": {
+        "W_um": 25.0,
+        "L_um": 1.0,
+        "wl": 25.0,
+        "vov_V": 0.19661,
+        "iout_uA": 104.607,
+        "iout_err_pct": 4.607,
+        "rout_kohm": 191.2,
+        "area_um2": 25.0,
+        "lambda_eff": 0.05,
+        "label": "[E] analytic square-law, generic model [P]"
+      },
+      "round1": {
+        "W_um": 36.0,
+        "L_um": 3.0,
+        "wl": 12.0,
+        "vov_V": 0.2868,
+        "iout_uA": 101.42,
+        "iout_err_pct": 1.42,
+        "rout_kohm": 591.6,
+        "area_um2": 108.0,
+        "lambda_eff": 0.01667,
+        "label": "[E] analytic square-law, generic model [P]"
+      },
+      "final": {
+        "W_um": 64.0,
+        "L_um": 4.0,
+        "wl": 16.0,
+        "vov_V": 0.24884,
+        "iout_uA": 101.116,
+        "iout_err_pct": 1.116,
+        "rout_kohm": 791.2,
+        "area_um2": 256.0,
+        "lambda_eff": 0.0125,
+        "label": "[E] analytic square-law, generic model [P]"
+      },
+      "final_status": "RESEARCH_CANDIDATE_NOT_PROMOTABLE",
+      "blockers": [
+        "drc_status=NOT_RUN_NO_PDK_DECK (not PASS)",
+        "lvs_status=NOT_RUN_NO_PDK_DECK (not PASS)",
+        "pex_status=NOT_RUN_NO_PDK_DECK (not PASS)"
+      ]
+    },
+    "source": "closed loop demo",
+    "evidence_label": "[E]",
+    "status": "active",
+    "tags": [
+      "holdout",
+      "current-mirror"
+    ],
+    "created_by": "learning"
+  }
+]
