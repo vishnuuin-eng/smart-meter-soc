@@ -1,0 +1,37 @@
+* diffpair schem
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-12 gmin=1e-11
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27
+Vdd VDD 0 3.3
+Vss VSS 0 0
+Vinp INP 0 1.65 ac 1
+Vinn INN 0 1.65
+Vbt VBTAIL 0 0.95
+Cload OUT 0 1p
+XdpM1_1 dp_D1 INP dp_TAIL VSS nfet_03v3 w=10u l=2u m=1 par=1
+XdpM1_2 dp_D1 INP dp_TAIL VSS nfet_03v3 w=10u l=2u m=1 par=1
+XdpM2_1 OUT INN dp_TAIL VSS nfet_03v3 w=10u l=2u m=1 par=1
+XdpM2_2 OUT INN dp_TAIL VSS nfet_03v3 w=10u l=2u m=1 par=1
+XdpTAIL_1 dp_TAIL VBTAIL VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XdpTAIL_2 dp_TAIL VBTAIL VSS VSS nfet_03v3 w=10u l=1.5u m=1 par=1
+XdpND1 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XdpND2 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XdpM3_1 dp_D1 dp_D1 VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XdpM3_2 dp_D1 dp_D1 VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XdpM4_1 OUT dp_D1 VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XdpM4_2 OUT dp_D1 VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XdpPD1 VDD VDD VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+XdpPD2 VDD VDD VDD VDD pfet_03v3 w=10u l=4u m=1 par=1
+.control
+op
+echo OP_OUT $&v(OUT)
+echo OP_TAIL $&v(dp_TAIL)
+echo OP_D1 $&v(dp_D1)
+echo OP_IDD $&i(Vdd)
+show m.xdpm1_1.m0 m.xdpm4_1.m0 : id gm gds vdsat vgs vds
+ac dec 5 1 100Meg
+wrdata diffpair_schem_ac.txt v(OUT)
+.endc
+.end

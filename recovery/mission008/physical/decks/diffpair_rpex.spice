@@ -1,0 +1,88 @@
+* diffpair rpex
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-12 gmin=1e-11
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27
+Vdd VDD 0 3.3
+Vss VSS 0 0
+Vinp INP 0 1.65 ac 1
+Vinn INN 0 1.65
+Vbt VBTAIL 0 0.95
+Cload OUT 0 1p
+Xdp0 dp_TAIL VBTAIL dp_VSS_t1 dp_VSS_t0 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xdp1 dp_VSS_t10 dp_VSS_t8 dp_VSS_t11 dp_VSS_t9 nfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xdp2 dp_D1 dp_D1 VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=4u
+Xdp3 OUT dp_D1 VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=4u
+Xdp4 OUT INN dp_TAIL dp_VSS_t13 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xdp5 dp_D1 INP dp_TAIL dp_VSS_t15 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xdp6 VDD VDD VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=3.52e-05u ps=0.00016705 w=10u l=4u
+Xdp7 VDD VDD VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=4u
+Xdp8 dp_VSS_t6 dp_VSS_t4 dp_VSS_t7 dp_VSS_t5 nfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xdp9 dp_D1 INP dp_TAIL dp_VSS_t12 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xdp10 OUT INN dp_TAIL dp_VSS_t14 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xdp11 dp_TAIL VBTAIL dp_VSS_t3 dp_VSS_t2 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xdp12 OUT dp_D1 VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=4u
+Xdp13 dp_D1 dp_D1 VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=4u
+Cdp0 dp_D1 dp_TAIL 4.2022f
+Cdp1 dp_D1 VDD 14.3016f
+Cdp2 dp_D1 OUT 5.63628f
+Cdp3 VDD OUT 3.13496f
+Cdp4 VDD VBTAIL 3.81828f
+Cdp5 OUT INP 3.9624f
+Cdp6 INP INN 3.82684f
+Cdp7 INN VBTAIL 3.85921f
+Rdp0 VSS dp_VSS_t7 0.3305
+Rdp1 dp_VSS_t7 dp_VSS_t4 0.188
+Rdp2 dp_VSS_t4 dp_VSS_t6 0.188
+Rdp3 dp_VSS_t8 dp_VSS_t11 0.188
+Rdp4 dp_VSS_t10 dp_VSS_t8 0.188
+Rdp5 dp_VSS_t3 dp_VSS_t1 0.75656
+Rdp6 dp_VSS_n0 dp_VSS_t3 0.938246
+Rdp7 dp_VSS_t11 dp_VSS_n0 1.03994
+Rdp8 dp_VSS_n1 dp_VSS_t15 2.48863
+Rdp9 dp_VSS_t9 dp_VSS_n1 189.47
+Rdp10 dp_VSS_t15 dp_VSS_t14 297.229
+Rdp11 dp_VSS_t13 dp_VSS_t12 159.494
+Rdp12 dp_VSS_t12 dp_VSS_t5 195.959
+Rdp13 dp_VSS_t14 dp_VSS_n0 11.1769
+Rdp14 dp_VSS_t9 dp_VSS_t10 11.2372
+Rdp15 dp_VSS_t10 dp_VSS_n1 2759.42
+Rdp16 dp_VSS_t14 dp_VSS_n1 708.355
+Rdp17 dp_VSS_n0 dp_VSS_t2 98.2569
+Rdp18 dp_VSS_t12 dp_VSS_t6 19.4097
+Rdp19 dp_VSS_t5 dp_VSS_t6 11.8536
+Rdp20 dp_VSS_t0 dp_VSS_t3 79.6321
+Rdp21 dp_VSS_t2 dp_VSS_t3 12.771
+Rdp22 dp_VSS_t15 dp_VSS_n0 84.0189
+Rdp23 dp_VSS_t15 dp_VSS_t11 31.3895
+Rdp24 dp_VSS_n1 dp_VSS_n0 73.3866
+Rdp25 dp_VSS_n1 dp_VSS_t11 26.7767
+Rdp26 dp_VSS_t6 dp_VSS_t13 46.1001
+Rdp27 dp_VSS_t5 dp_VSS_t13 4419.86
+Rdp28 dp_VSS_t13 dp_VSS_t1 15.7808
+Rdp29 dp_VSS_t0 dp_VSS_t1 13.1255
+Rdp30 dp_VSS_t6 dp_VSS_t1 2.38392
+Rdp31 dp_VSS_t5 dp_VSS_t1 246.067
+Rdp32 dp_VSS_t12 dp_VSS_t1 30.7283
+Rdp33 dp_VSS_t14 dp_VSS_t2 316.065
+Rdp34 dp_VSS_t2 dp_VSS_t0 319.565
+Rdp35 dp_VSS_t0 dp_VSS_t13 219.268
+Cdp8 VBTAIL VSS 3.90043f
+Cdp9 INN VSS 3.41084f
+Cdp10 INP VSS 3.39586f
+Cdp11 OUT VSS 3.57399f
+Cdp12 VDD VSS 57.8766f
+Cdp13 dp_TAIL VSS 14.0912f
+Cdp14 dp_D1 VSS 4.93002f
+.control
+op
+echo OP_OUT $&v(OUT)
+echo OP_TAIL $&v(dp_TAIL)
+echo OP_D1 $&v(dp_D1)
+echo OP_IDD $&i(Vdd)
+show m.xdp5.m0 m.xdp3.m0 : id gm gds vdsat vgs vds
+ac dec 5 1 100Meg
+wrdata diffpair_rpex_ac.txt v(OUT)
+.endc
+.end

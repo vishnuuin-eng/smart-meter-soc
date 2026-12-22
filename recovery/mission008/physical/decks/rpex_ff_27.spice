@@ -1,0 +1,890 @@
+* rpex_ff_27 kind=rpex code=0101001 corner=ff/res_ff T=27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-12 gmin=1e-11 itl1=500
+.nodeset v(PG)=1.93 v(X)=1.2162 v(TOPC)=0.89 v(VBC)=1.21 v(VALID)=3.3
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ff
+.options temp=27
+Vdd VDD 0 3.3
+Vref VREF 0 1.2162
+Vss VSS 0 0
+Vout OUT 0 1.65
+VsenseTOP TOPP TOPC 0
+VsenseVB VBP VBC 0
+VsenseX XP X 0
+VT32 T32 0 0
+VT16 T16 0 3.3
+VT8 T8 0 0
+VT4 T4 0 3.3
+VT2 T2 0 0
+VT1 T1 0 0
+VT05 T05 0 3.3
+Xws0 ws_MIDO_t11 TOPC ws_VSS_t7 ws_VSS_t6 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws1 ws_MIDR_t0 TOPC ws_VSS_t33 ws_VSS_t32 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws2 ws_MIDO_t5 TOPC ws_VSS_t23 ws_VSS_t22 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws3 VBC VBC ws_VSS_t44 ws_VSS_t43 nfet_03v3 ad=0.0011n pd=0.00588m as=0.0011n ps=0.00588m w=2.5u l=1.5u
+Xws4 ws_MIDO_t12 TOPC ws_VSS_t9 ws_VSS_t8 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws5 OUT VBC ws_MIDO_t18 ws_VSS_t16 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws6 OUT VBC ws_MIDO_t28 ws_VSS_t8 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws7 OUT VBC ws_MIDO_t17 ws_VSS_t2 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws8 OUT VBC ws_MIDO_t22 ws_VSS_t24 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws9 ws_MIDO_t14 TOPC ws_VSS_t13 ws_VSS_t12 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws10 TOPC VBC ws_MIDR_t4 ws_VSS_t32 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws11 ws_MIDO_t10 TOPC ws_VSS_t5 ws_VSS_t4 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws12 OUT VBC ws_MIDO_t30 ws_VSS_t12 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws13 ws_MIDO_t8 TOPC ws_VSS_t29 ws_VSS_t28 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws14 OUT VBC ws_MIDO_t16 ws_VSS_t0 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws15 OUT VBC ws_MIDO_t21 ws_VSS_t22 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws16 OUT VBC ws_MIDO_t24 ws_VSS_t28 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws17 ws_MIDR_t2 TOPC ws_VSS_t37 ws_VSS_t36 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws18 OUT VBC ws_MIDO_t19 ws_VSS_t18 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws19 ws_MIDO_t6 TOPC ws_VSS_t25 ws_VSS_t24 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws20 TOPC VBC ws_MIDR_t6 ws_VSS_t36 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws21 VBC VBC ws_VSS_t41 ws_VSS_t40 nfet_03v3 ad=0.0011n pd=0.00588m as=0.0011n ps=0.00588m w=2.5u l=1.5u
+Xws22 VBC VBC ws_VSS_t41 ws_VSS_t40 nfet_03v3 ad=0.0011n pd=0.00588m as=0.0011n ps=0.00588m w=2.5u l=1.5u
+Xws23 OUT VBC ws_MIDO_t20 ws_VSS_t20 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws24 ws_MIDO_t15 TOPC ws_VSS_t15 ws_VSS_t14 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws25 TOPC VBC ws_MIDR_t7 ws_VSS_t38 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws26 ws_MIDR_t3 TOPC ws_VSS_t39 ws_VSS_t38 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws27 ws_MIDO_t0 TOPC ws_VSS_t1 ws_VSS_t0 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws28 ws_MIDR_t1 TOPC ws_VSS_t35 ws_VSS_t34 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws29 ws_MIDO_t3 TOPC ws_VSS_t19 ws_VSS_t18 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws30 OUT VBC ws_MIDO_t29 ws_VSS_t10 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws31 ws_MIDO_t13 TOPC ws_VSS_t11 ws_VSS_t10 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws32 OUT VBC ws_MIDO_t26 ws_VSS_t4 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws33 ws_MIDO_t7 TOPC ws_VSS_t27 ws_VSS_t26 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws34 ws_VSS_t48 ws_VSS_t46 ws_VSS_t49 ws_VSS_t47 nfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=1.5u
+Xws35 ws_MIDO_t4 TOPC ws_VSS_t21 ws_VSS_t20 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws36 ws_VSS_t48 ws_VSS_t46 ws_VSS_t49 ws_VSS_t47 nfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=1.5u
+Xws37 OUT VBC ws_MIDO_t25 ws_VSS_t30 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws38 ws_MIDO_t1 TOPC ws_VSS_t3 ws_VSS_t2 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws39 TOPC VBC ws_MIDR_t5 ws_VSS_t34 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws40 ws_MIDO_t2 TOPC ws_VSS_t17 ws_VSS_t16 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws41 VBC VBC ws_VSS_t44 ws_VSS_t43 nfet_03v3 ad=0.0011n pd=0.00588m as=0.0011n ps=0.00588m w=2.5u l=1.5u
+Xws42 ws_MIDO_t9 TOPC ws_VSS_t31 ws_VSS_t30 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws43 OUT VBC ws_MIDO_t23 ws_VSS_t26 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws44 OUT VBC ws_MIDO_t27 ws_VSS_t6 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xws45 OUT VBC ws_MIDO_t31 ws_VSS_t14 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Cws0 ws_MIDR_n0 ws_MIDO_n0 8.8633f
+Cws1 ws_MIDR_n0 VBC 3.4315f
+Cws2 ws_MIDR_n0 TOPC 4.73389f
+Cws3 ws_MIDO_n0 VBC 12.3595f
+Cws4 ws_MIDO_n0 OUT 6.38854f
+Cws5 ws_MIDO_n0 TOPC 20.1793f
+Cws6 VBC OUT 19.7504f
+Cws7 VBC TOPC 12.2867f
+Rws0 ws_VSS_n40 ws_VSS_t40 1.52889
+Rws1 ws_VSS_n38 ws_VSS_t0 1.39509
+Rws2 ws_VSS_n36 ws_VSS_t2 1.39509
+Rws3 ws_VSS_n34 ws_VSS_t16 1.39509
+Rws4 ws_VSS_n32 ws_VSS_t18 1.39509
+Rws5 ws_VSS_n30 ws_VSS_t32 1.39509
+Rws6 ws_VSS_n28 ws_VSS_t20 1.39509
+Rws7 ws_VSS_n26 ws_VSS_t22 1.39509
+Rws8 ws_VSS_n24 ws_VSS_t34 1.39509
+Rws9 ws_VSS_n22 ws_VSS_t24 1.39509
+Rws10 ws_VSS_n20 ws_VSS_t26 1.39509
+Rws11 ws_VSS_n18 ws_VSS_t47 1.39509
+Rws12 ws_VSS_n16 ws_VSS_t28 1.39509
+Rws13 ws_VSS_n14 ws_VSS_t30 1.39509
+Rws14 ws_VSS_n12 ws_VSS_t36 1.39509
+Rws15 ws_VSS_n10 ws_VSS_t4 1.39509
+Rws16 ws_VSS_n8 ws_VSS_t6 1.39509
+Rws17 ws_VSS_n6 ws_VSS_t38 1.39509
+Rws18 ws_VSS_n4 ws_VSS_t8 1.39509
+Rws19 ws_VSS_n2 ws_VSS_t10 1.39509
+Rws20 ws_VSS_n0 ws_VSS_t12 1.39509
+Rws21 VSS ws_VSS_t41 0.6305
+Rws22 ws_VSS_n41 ws_VSS_t1 0.5855
+Rws23 ws_VSS_n39 ws_VSS_t3 0.5855
+Rws24 ws_VSS_n37 ws_VSS_t17 0.5855
+Rws25 ws_VSS_n35 ws_VSS_t19 0.5855
+Rws26 ws_VSS_n33 ws_VSS_t33 0.5855
+Rws27 ws_VSS_n31 ws_VSS_t21 0.5855
+Rws28 ws_VSS_n29 ws_VSS_t23 0.5855
+Rws29 ws_VSS_n27 ws_VSS_t35 0.5855
+Rws30 ws_VSS_n25 ws_VSS_t25 0.5855
+Rws31 ws_VSS_n23 ws_VSS_t27 0.5855
+Rws32 ws_VSS_n19 ws_VSS_t29 0.5855
+Rws33 ws_VSS_n17 ws_VSS_t31 0.5855
+Rws34 ws_VSS_n15 ws_VSS_t37 0.5855
+Rws35 ws_VSS_n13 ws_VSS_t5 0.5855
+Rws36 ws_VSS_n11 ws_VSS_t7 0.5855
+Rws37 ws_VSS_n9 ws_VSS_t39 0.5855
+Rws38 ws_VSS_n7 ws_VSS_t9 0.5855
+Rws39 ws_VSS_n5 ws_VSS_t11 0.5855
+Rws40 ws_VSS_n3 ws_VSS_t13 0.5855
+Rws41 ws_VSS_n1 ws_VSS_t15 0.5855
+Rws42 ws_VSS_n21 ws_VSS_t49 0.2855
+Rws43 ws_VSS_t46 ws_VSS_t49 0.1505
+Rws44 ws_VSS_t48 ws_VSS_t46 0.1505
+Rws45 ws_VSS_t41 ws_VSS_n41 0.1055
+Rws46 ws_VSS_n39 ws_VSS_t1 0.1055
+Rws47 ws_VSS_n37 ws_VSS_t3 0.1055
+Rws48 ws_VSS_n35 ws_VSS_t17 0.1055
+Rws49 ws_VSS_n33 ws_VSS_t19 0.1055
+Rws50 ws_VSS_n31 ws_VSS_t33 0.1055
+Rws51 ws_VSS_n29 ws_VSS_t21 0.1055
+Rws52 ws_VSS_n27 ws_VSS_t23 0.1055
+Rws53 ws_VSS_n25 ws_VSS_t35 0.1055
+Rws54 ws_VSS_n23 ws_VSS_t25 0.1055
+Rws55 ws_VSS_n21 ws_VSS_t27 0.1055
+Rws56 ws_VSS_n19 ws_VSS_t48 0.1055
+Rws57 ws_VSS_n17 ws_VSS_t29 0.1055
+Rws58 ws_VSS_n15 ws_VSS_t31 0.1055
+Rws59 ws_VSS_n13 ws_VSS_t37 0.1055
+Rws60 ws_VSS_n11 ws_VSS_t5 0.1055
+Rws61 ws_VSS_n9 ws_VSS_t7 0.1055
+Rws62 ws_VSS_n7 ws_VSS_t39 0.1055
+Rws63 ws_VSS_n5 ws_VSS_t9 0.1055
+Rws64 ws_VSS_n3 ws_VSS_t11 0.1055
+Rws65 ws_VSS_n1 ws_VSS_t13 0.1055
+Rws66 ws_VSS_n38 ws_VSS_n39 15.1222
+Rws67 ws_VSS_n36 ws_VSS_n37 15.1222
+Rws68 ws_VSS_n34 ws_VSS_n35 15.1222
+Rws69 ws_VSS_n32 ws_VSS_n33 15.1222
+Rws70 ws_VSS_n30 ws_VSS_n31 15.1222
+Rws71 ws_VSS_n28 ws_VSS_n29 15.1222
+Rws72 ws_VSS_n26 ws_VSS_n27 15.1222
+Rws73 ws_VSS_n24 ws_VSS_n25 15.1222
+Rws74 ws_VSS_n22 ws_VSS_n23 15.1222
+Rws75 ws_VSS_n20 ws_VSS_n21 15.1222
+Rws76 ws_VSS_n18 ws_VSS_n19 15.1222
+Rws77 ws_VSS_n16 ws_VSS_n17 15.1222
+Rws78 ws_VSS_n14 ws_VSS_n15 15.1222
+Rws79 ws_VSS_n12 ws_VSS_n13 15.1222
+Rws80 ws_VSS_n10 ws_VSS_n11 15.1222
+Rws81 ws_VSS_n8 ws_VSS_n9 15.1222
+Rws82 ws_VSS_n6 ws_VSS_n7 15.1222
+Rws83 ws_VSS_n4 ws_VSS_n5 15.1222
+Rws84 ws_VSS_n2 ws_VSS_n3 15.1222
+Rws85 ws_VSS_n0 ws_VSS_n1 15.1222
+Rws86 ws_VSS_t43 ws_VSS_t44 7.81999
+Rws87 ws_VSS_n40 ws_VSS_n41 16.4939
+Rws88 ws_VSS_t40 ws_VSS_n41 13.4311
+Rws89 ws_VSS_n39 ws_VSS_t0 13.2385
+Rws90 ws_VSS_n37 ws_VSS_t2 13.2385
+Rws91 ws_VSS_n35 ws_VSS_t16 13.2385
+Rws92 ws_VSS_n33 ws_VSS_t18 13.2385
+Rws93 ws_VSS_n31 ws_VSS_t32 13.2385
+Rws94 ws_VSS_n29 ws_VSS_t20 13.2385
+Rws95 ws_VSS_n27 ws_VSS_t22 13.2385
+Rws96 ws_VSS_n25 ws_VSS_t34 13.2385
+Rws97 ws_VSS_n23 ws_VSS_t24 13.2385
+Rws98 ws_VSS_n21 ws_VSS_t26 13.2385
+Rws99 ws_VSS_n19 ws_VSS_t47 13.2385
+Rws100 ws_VSS_n17 ws_VSS_t28 13.2385
+Rws101 ws_VSS_n15 ws_VSS_t30 13.2385
+Rws102 ws_VSS_n13 ws_VSS_t36 13.2385
+Rws103 ws_VSS_n11 ws_VSS_t4 13.2385
+Rws104 ws_VSS_n9 ws_VSS_t6 13.2385
+Rws105 ws_VSS_n7 ws_VSS_t38 13.2385
+Rws106 ws_VSS_n5 ws_VSS_t8 13.2385
+Rws107 ws_VSS_n3 ws_VSS_t10 13.2385
+Rws108 ws_VSS_n1 ws_VSS_t12 13.2385
+Rws109 ws_VSS_t43 ws_VSS_t14 141.361
+Rws110 ws_VSS_t44 ws_VSS_t14 48.2365
+Rws111 ws_VSS_t14 ws_VSS_t15 8.82599
+Rws112 ws_VSS_t44 ws_VSS_t15 0.698865
+Rws113 ws_VSS_t44 ws_VSS_n0 13853.9
+Rws114 ws_VSS_t14 ws_VSS_n0 128.578
+Rws115 ws_VSS_n0 ws_VSS_n2 406.065
+Rws116 ws_VSS_n1 ws_VSS_n2 3759.86
+Rws117 ws_VSS_t12 ws_VSS_n2 180.261
+Rws118 ws_VSS_n2 ws_VSS_n4 406.065
+Rws119 ws_VSS_n3 ws_VSS_n4 3759.86
+Rws120 ws_VSS_t10 ws_VSS_n4 180.261
+Rws121 ws_VSS_n4 ws_VSS_n6 406.065
+Rws122 ws_VSS_n5 ws_VSS_n6 3759.86
+Rws123 ws_VSS_t8 ws_VSS_n6 180.261
+Rws124 ws_VSS_n6 ws_VSS_n8 406.065
+Rws125 ws_VSS_n7 ws_VSS_n8 3759.86
+Rws126 ws_VSS_t38 ws_VSS_n8 180.261
+Rws127 ws_VSS_n8 ws_VSS_n10 406.065
+Rws128 ws_VSS_n9 ws_VSS_n10 3759.86
+Rws129 ws_VSS_t6 ws_VSS_n10 180.261
+Rws130 ws_VSS_n10 ws_VSS_n12 406.065
+Rws131 ws_VSS_n11 ws_VSS_n12 3759.86
+Rws132 ws_VSS_t4 ws_VSS_n12 180.261
+Rws133 ws_VSS_n12 ws_VSS_n14 406.065
+Rws134 ws_VSS_n13 ws_VSS_n14 3759.86
+Rws135 ws_VSS_t36 ws_VSS_n14 180.261
+Rws136 ws_VSS_n14 ws_VSS_n16 406.065
+Rws137 ws_VSS_n15 ws_VSS_n16 3759.86
+Rws138 ws_VSS_t30 ws_VSS_n16 180.261
+Rws139 ws_VSS_n16 ws_VSS_n18 406.065
+Rws140 ws_VSS_n17 ws_VSS_n18 3759.86
+Rws141 ws_VSS_t28 ws_VSS_n18 180.261
+Rws142 ws_VSS_n18 ws_VSS_n20 406.065
+Rws143 ws_VSS_n19 ws_VSS_n20 3759.86
+Rws144 ws_VSS_t47 ws_VSS_n20 180.261
+Rws145 ws_VSS_n20 ws_VSS_n22 406.065
+Rws146 ws_VSS_n21 ws_VSS_n22 3759.86
+Rws147 ws_VSS_t26 ws_VSS_n22 180.261
+Rws148 ws_VSS_n22 ws_VSS_n24 406.065
+Rws149 ws_VSS_n23 ws_VSS_n24 3759.86
+Rws150 ws_VSS_t24 ws_VSS_n24 180.261
+Rws151 ws_VSS_n24 ws_VSS_n26 406.065
+Rws152 ws_VSS_n25 ws_VSS_n26 3759.86
+Rws153 ws_VSS_t34 ws_VSS_n26 180.261
+Rws154 ws_VSS_n26 ws_VSS_n28 406.065
+Rws155 ws_VSS_n27 ws_VSS_n28 3759.86
+Rws156 ws_VSS_t22 ws_VSS_n28 180.261
+Rws157 ws_VSS_n28 ws_VSS_n30 406.065
+Rws158 ws_VSS_n29 ws_VSS_n30 3759.86
+Rws159 ws_VSS_t20 ws_VSS_n30 180.261
+Rws160 ws_VSS_n30 ws_VSS_n32 406.065
+Rws161 ws_VSS_n31 ws_VSS_n32 3759.86
+Rws162 ws_VSS_t32 ws_VSS_n32 180.261
+Rws163 ws_VSS_n32 ws_VSS_n34 406.065
+Rws164 ws_VSS_n33 ws_VSS_n34 3759.86
+Rws165 ws_VSS_t18 ws_VSS_n34 180.261
+Rws166 ws_VSS_n34 ws_VSS_n36 406.065
+Rws167 ws_VSS_n35 ws_VSS_n36 3759.86
+Rws168 ws_VSS_t16 ws_VSS_n36 180.261
+Rws169 ws_VSS_n36 ws_VSS_n38 406.065
+Rws170 ws_VSS_n37 ws_VSS_n38 3759.86
+Rws171 ws_VSS_t2 ws_VSS_n38 180.261
+Rws172 ws_VSS_n38 ws_VSS_n40 406.065
+Rws173 ws_VSS_n39 ws_VSS_n40 3759.86
+Rws174 ws_VSS_t0 ws_VSS_n40 180.261
+Rws175 ws_MIDR_t3 ws_MIDR_t7 20.8268
+Rws176 ws_MIDR_n0 ws_MIDR_t1 20.8268
+Rws177 ws_MIDR_t7 ws_MIDR_t6 1.7705
+Rws178 ws_MIDR_t6 ws_MIDR_t2 0.3005
+Rws179 ws_MIDR_n0 ws_MIDR_t0 14.0456
+Rws180 ws_MIDR_n0 ws_MIDR_t4 25.9276
+Rws181 ws_MIDR_t0 ws_MIDR_t4 165.762
+Rws182 ws_MIDR_t2 ws_MIDR_n0 4.24447
+Rws183 ws_MIDR_t2 ws_MIDR_t5 156.74
+Rws184 ws_MIDR_n0 ws_MIDR_t5 12.2458
+Rws185 ws_MIDO_t15 ws_MIDO_n14 20.5568
+Rws186 ws_MIDO_n0 ws_MIDO_t1 20.5568
+Rws187 ws_MIDO_n2 ws_MIDO_t3 20.5568
+Rws188 ws_MIDO_n4 ws_MIDO_t5 20.5568
+Rws189 ws_MIDO_n6 ws_MIDO_t7 20.5568
+Rws190 ws_MIDO_n8 ws_MIDO_t9 20.5568
+Rws191 ws_MIDO_n10 ws_MIDO_t11 20.5568
+Rws192 ws_MIDO_n12 ws_MIDO_t13 20.5568
+Rws193 ws_MIDO_n14 ws_MIDO_t31 11.6502
+Rws194 ws_MIDO_n13 ws_MIDO_t14 11.2868
+Rws195 ws_MIDO_n11 ws_MIDO_t12 11.2868
+Rws196 ws_MIDO_n9 ws_MIDO_t10 11.2868
+Rws197 ws_MIDO_n7 ws_MIDO_t8 11.2868
+Rws198 ws_MIDO_n5 ws_MIDO_t6 11.2868
+Rws199 ws_MIDO_n3 ws_MIDO_t4 11.2868
+Rws200 ws_MIDO_n1 ws_MIDO_t2 11.2868
+Rws201 ws_MIDO_n0 ws_MIDO_t0 12.1959
+Rws202 ws_MIDO_n0 ws_MIDO_t16 21.7043
+Rws203 ws_MIDO_t0 ws_MIDO_t16 644.787
+Rws204 ws_MIDO_n1 ws_MIDO_n0 0.700809
+Rws205 ws_MIDO_n1 ws_MIDO_t17 26.4948
+Rws206 ws_MIDO_n0 ws_MIDO_t17 20.3808
+Rws207 ws_MIDO_n2 ws_MIDO_n1 0.696174
+Rws208 ws_MIDO_n2 ws_MIDO_t18 47.8158
+Rws209 ws_MIDO_n1 ws_MIDO_t18 36.7815
+Rws210 ws_MIDO_n3 ws_MIDO_n2 1.40905
+Rws211 ws_MIDO_n3 ws_MIDO_t19 53.2892
+Rws212 ws_MIDO_n2 ws_MIDO_t19 14.8029
+Rws213 ws_MIDO_n4 ws_MIDO_n3 0.696174
+Rws214 ws_MIDO_n4 ws_MIDO_t20 47.8158
+Rws215 ws_MIDO_n3 ws_MIDO_t20 36.7815
+Rws216 ws_MIDO_n5 ws_MIDO_n4 1.40905
+Rws217 ws_MIDO_n5 ws_MIDO_t21 53.2892
+Rws218 ws_MIDO_n4 ws_MIDO_t21 14.8029
+Rws219 ws_MIDO_n6 ws_MIDO_n5 0.696174
+Rws220 ws_MIDO_n6 ws_MIDO_t22 47.8158
+Rws221 ws_MIDO_n5 ws_MIDO_t22 36.7815
+Rws222 ws_MIDO_n7 ws_MIDO_n6 1.40905
+Rws223 ws_MIDO_n7 ws_MIDO_t23 53.2892
+Rws224 ws_MIDO_n6 ws_MIDO_t23 14.8029
+Rws225 ws_MIDO_n8 ws_MIDO_n7 0.696174
+Rws226 ws_MIDO_n8 ws_MIDO_t24 47.8158
+Rws227 ws_MIDO_n7 ws_MIDO_t24 36.7815
+Rws228 ws_MIDO_n9 ws_MIDO_n8 1.40905
+Rws229 ws_MIDO_n9 ws_MIDO_t25 53.2892
+Rws230 ws_MIDO_n8 ws_MIDO_t25 14.8029
+Rws231 ws_MIDO_n10 ws_MIDO_n9 0.696174
+Rws232 ws_MIDO_n10 ws_MIDO_t26 47.8158
+Rws233 ws_MIDO_n9 ws_MIDO_t26 36.7815
+Rws234 ws_MIDO_n11 ws_MIDO_n10 1.40905
+Rws235 ws_MIDO_n11 ws_MIDO_t27 53.2892
+Rws236 ws_MIDO_n10 ws_MIDO_t27 14.8029
+Rws237 ws_MIDO_n12 ws_MIDO_n11 0.696174
+Rws238 ws_MIDO_n12 ws_MIDO_t28 47.8158
+Rws239 ws_MIDO_n11 ws_MIDO_t28 36.7815
+Rws240 ws_MIDO_n13 ws_MIDO_n12 0.700809
+Rws241 ws_MIDO_n13 ws_MIDO_t29 26.4948
+Rws242 ws_MIDO_n12 ws_MIDO_t29 20.3808
+Rws243 ws_MIDO_n14 ws_MIDO_n13 0.696174
+Rws244 ws_MIDO_n14 ws_MIDO_t30 47.8158
+Rws245 ws_MIDO_n13 ws_MIDO_t30 36.7815
+Cws8 TOPC VSS 42.8442f
+Cws9 OUT VSS 30.2481f
+Cws10 VBC VSS 35.4607f
+Cws11 ws_MIDR_t0 VSS 2.1061f
+Cws12 ws_MIDR_n0 VSS 5.16461f
+Cws13 ws_MIDR_t2 VSS 3.12635f
+Cws14 ws_MIDR_t6 VSS 2.61029f
+Cws15 ws_MIDR_t7 VSS 5.08908f
+Xpm0 XP PG pm_VDD_t19 pm_VDD_t18 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm1 pm_VDD_t32 pm_VDD_t30 pm_VDD_t33 pm_VDD_t31 pfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xpm2 TOPP PG pm_VDD_t5 pm_VDD_t4 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm3 VBP PG pm_VDD_t17 pm_VDD_t16 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm4 TOPP PG pm_VDD_t1 pm_VDD_t0 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm5 VBP PG pm_VDD_t11 pm_VDD_t10 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm6 VBP PG pm_VDD_t15 pm_VDD_t14 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm7 TOPP PG pm_VDD_t7 pm_VDD_t6 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm8 pm_VDD_t28 pm_VDD_t26 pm_VDD_t29 pm_VDD_t27 pfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xpm9 VBP PG pm_VDD_t9 pm_VDD_t8 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm10 TOPP PG pm_VDD_t3 pm_VDD_t2 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm11 pm_VDD_t36 pm_VDD_t34 pm_VDD_t37 pm_VDD_t35 pfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xpm12 XP PG pm_VDD_t25 pm_VDD_t24 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm13 XP PG pm_VDD_t21 pm_VDD_t20 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm14 VBP PG pm_VDD_t13 pm_VDD_t12 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm15 XP PG pm_VDD_t23 pm_VDD_t22 pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xpm16 pm_VDD_t40 pm_VDD_t38 pm_VDD_t41 pm_VDD_t39 pfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Cpm0 VDD PG 28.5457f
+Cpm1 VDD VBP 8.05484f
+Cpm2 VDD TOPP 6.47076f
+Cpm3 VDD XP 6.51319f
+Cpm4 PG VBP 3.14551f
+Cpm5 PG TOPP 2.56026f
+Cpm6 PG XP 8.60966f
+Cpm7 VBP TOPP 6.47783f
+Cpm8 TOPP XP 6.35529f
+Rpm0 pm_VDD_n0 pm_VDD_t38 30.7337
+Rpm1 VDD pm_VDD_t29 0.3305
+Rpm2 pm_VDD_t29 pm_VDD_t26 0.188
+Rpm3 pm_VDD_t26 pm_VDD_t28 0.188
+Rpm4 pm_VDD_t33 pm_VDD_t30 0.188
+Rpm5 pm_VDD_t30 pm_VDD_t32 0.188
+Rpm6 pm_VDD_t37 pm_VDD_t34 0.188
+Rpm7 pm_VDD_t34 pm_VDD_t36 0.188
+Rpm8 pm_VDD_t15 pm_VDD_n6 0.1055
+Rpm9 pm_VDD_n0 pm_VDD_t40 11.1409
+Rpm10 pm_VDD_n0 pm_VDD_n1 0.462726
+Rpm11 pm_VDD_n0 pm_VDD_t41 18.3391
+Rpm12 pm_VDD_n1 pm_VDD_t41 26.4081
+Rpm13 pm_VDD_n1 pm_VDD_n2 0.756785
+Rpm14 pm_VDD_n1 pm_VDD_t17 12.6352
+Rpm15 pm_VDD_n2 pm_VDD_t17 77.6136
+Rpm16 pm_VDD_n2 pm_VDD_n3 0.756785
+Rpm17 pm_VDD_n2 pm_VDD_t7 12.6352
+Rpm18 pm_VDD_n3 pm_VDD_t7 77.6136
+Rpm19 pm_VDD_n3 pm_VDD_n4 0.756785
+Rpm20 pm_VDD_n3 pm_VDD_t25 12.6352
+Rpm21 pm_VDD_n4 pm_VDD_t25 77.6136
+Rpm22 pm_VDD_n4 pm_VDD_n5 0.756785
+Rpm23 pm_VDD_n4 pm_VDD_t23 12.6352
+Rpm24 pm_VDD_n5 pm_VDD_t23 77.6136
+Rpm25 pm_VDD_n5 pm_VDD_n6 0.756785
+Rpm26 pm_VDD_n5 pm_VDD_t5 12.6352
+Rpm27 pm_VDD_n6 pm_VDD_t5 77.6136
+Rpm28 pm_VDD_t15 pm_VDD_t36 0.7565
+Rpm29 pm_VDD_t37 pm_VDD_t13 0.378012
+Rpm30 pm_VDD_t13 pm_VDD_t32 0.7565
+Rpm31 pm_VDD_t33 pm_VDD_t11 0.378012
+Rpm32 pm_VDD_t11 pm_VDD_t3 0.7565
+Rpm33 pm_VDD_t3 pm_VDD_t21 0.7565
+Rpm34 pm_VDD_t21 pm_VDD_t19 0.7565
+Rpm35 pm_VDD_t19 pm_VDD_t1 0.7565
+Rpm36 pm_VDD_t1 pm_VDD_t9 0.7565
+Rpm37 pm_VDD_t9 pm_VDD_t28 0.7565
+Rpm38 pm_VDD_n1 pm_VDD_t16 11.2882
+Rpm39 pm_VDD_n2 pm_VDD_t6 11.2882
+Rpm40 pm_VDD_n3 pm_VDD_t24 11.2882
+Rpm41 pm_VDD_n4 pm_VDD_t22 11.2882
+Rpm42 pm_VDD_n5 pm_VDD_t4 11.2882
+Rpm43 pm_VDD_n6 pm_VDD_t14 11.2882
+Rpm44 pm_VDD_t39 pm_VDD_t40 676.902
+Rpm45 pm_VDD_t39 pm_VDD_n0 11.7789
+Rpm46 pm_VDD_t35 pm_VDD_t36 13.2307
+Rpm47 pm_VDD_t35 pm_VDD_t15 81.2719
+Rpm48 pm_VDD_t12 pm_VDD_t13 15.7829
+Rpm49 pm_VDD_t12 pm_VDD_t37 40.5837
+Rpm50 pm_VDD_t31 pm_VDD_t32 13.2307
+Rpm51 pm_VDD_t31 pm_VDD_t13 81.2719
+Rpm52 pm_VDD_t10 pm_VDD_t11 15.7829
+Rpm53 pm_VDD_t10 pm_VDD_t33 40.5837
+Rpm54 pm_VDD_t2 pm_VDD_t3 13.2307
+Rpm55 pm_VDD_t2 pm_VDD_t11 81.2719
+Rpm56 pm_VDD_t20 pm_VDD_t21 13.2307
+Rpm57 pm_VDD_t20 pm_VDD_t3 81.2719
+Rpm58 pm_VDD_t18 pm_VDD_t19 13.2307
+Rpm59 pm_VDD_t18 pm_VDD_t21 81.2719
+Rpm60 pm_VDD_t0 pm_VDD_t1 13.2307
+Rpm61 pm_VDD_t0 pm_VDD_t19 81.2719
+Rpm62 pm_VDD_t8 pm_VDD_t9 13.2307
+Rpm63 pm_VDD_t8 pm_VDD_t1 81.2719
+Rpm64 pm_VDD_t27 pm_VDD_t28 13.2307
+Rpm65 pm_VDD_t27 pm_VDD_t9 81.2719
+Cpm9 VBP VSS 5.06376f
+Cpm10 PG VSS 3.33639f
+Cpm11 pm_VDD_t39 VSS 4.81626f
+Cpm12 pm_VDD_t16 VSS 4.80423f
+Cpm13 pm_VDD_t6 VSS 4.80423f
+Cpm14 pm_VDD_t24 VSS 4.80423f
+Cpm15 pm_VDD_t22 VSS 4.80423f
+Cpm16 pm_VDD_t4 VSS 4.80423f
+Cpm17 pm_VDD_t14 VSS 4.80423f
+Cpm18 pm_VDD_t35 VSS 4.80782f
+Cpm19 pm_VDD_t12 VSS 4.80689f
+Cpm20 pm_VDD_t31 VSS 4.80782f
+Cpm21 pm_VDD_t10 VSS 4.80689f
+Cpm22 pm_VDD_t2 VSS 4.80782f
+Cpm23 pm_VDD_t20 VSS 4.80782f
+Cpm24 pm_VDD_t18 VSS 4.80782f
+Cpm25 pm_VDD_t0 VSS 4.80782f
+Cpm26 pm_VDD_t8 VSS 4.80782f
+Cpm27 pm_VDD_t27 VSS 4.80782f
+Xse0 se_TAIL TOPC se_VSS_t1 se_VSS_t0 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xse1 se_D1 se_D1 VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=4u
+Xse2 PG se_D1 VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=4u
+Xse3 PG VREF se_TAIL se_VSS_t11 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xse4 se_VSS_t8 se_VSS_t6 se_VSS_t9 se_VSS_t7 nfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xse5 VDD VDD VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=3.52e-05u ps=0.00016705 w=10u l=4u
+Xse6 VDD VDD VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=4u
+Xse7 se_VSS_t4 se_VSS_t2 se_VSS_t5 se_VSS_t3 nfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xse8 se_D1 X se_TAIL se_VSS_t10 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xse9 se_D1 X se_TAIL se_VSS_t13 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xse10 PG VREF se_TAIL se_VSS_t12 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xse11 PG se_D1 VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=4u
+Xse12 se_D1 se_D1 VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=4u
+Cse0 se_D1 se_TAIL 4.19878f
+Cse1 se_D1 VDD 14.3016f
+Cse2 se_D1 PG 5.63349f
+Cse3 VDD PG 3.13495f
+Cse4 VDD TOPC 3.80912f
+Cse5 PG X 3.96252f
+Cse6 X VREF 3.82684f
+Cse7 VREF TOPC 3.79166f
+Rse0 VSS se_VSS_t5 0.3305
+Rse1 se_VSS_t5 se_VSS_t2 0.188
+Rse2 se_VSS_t2 se_VSS_t4 0.188
+Rse3 se_VSS_t6 se_VSS_t9 0.188
+Rse4 se_VSS_t8 se_VSS_t6 0.188
+Rse5 se_VSS_n0 se_VSS_t1 0.938247
+Rse6 se_VSS_t9 se_VSS_n0 1.03994
+Rse7 se_VSS_n1 se_VSS_t13 2.48863
+Rse8 se_VSS_t7 se_VSS_n1 189.47
+Rse9 se_VSS_t13 se_VSS_t12 297.229
+Rse10 se_VSS_t11 se_VSS_t10 159.495
+Rse11 se_VSS_t10 se_VSS_t3 195.959
+Rse12 se_VSS_t12 se_VSS_n0 11.1769
+Rse13 se_VSS_t7 se_VSS_t8 11.2372
+Rse14 se_VSS_t8 se_VSS_n1 2759.42
+Rse15 se_VSS_t12 se_VSS_n1 708.355
+Rse16 se_VSS_n0 se_VSS_t0 98.3898
+Rse17 se_VSS_t10 se_VSS_t4 19.4097
+Rse18 se_VSS_t3 se_VSS_t4 11.8536
+Rse19 se_VSS_t11 se_VSS_t1 15.7786
+Rse20 se_VSS_t0 se_VSS_t1 12.7303
+Rse21 se_VSS_t13 se_VSS_n0 84.0189
+Rse22 se_VSS_t13 se_VSS_t9 31.3895
+Rse23 se_VSS_n1 se_VSS_n0 73.3866
+Rse24 se_VSS_n1 se_VSS_t9 26.7767
+Rse25 se_VSS_t4 se_VSS_t11 46.1006
+Rse26 se_VSS_t3 se_VSS_t11 4419.91
+Rse27 se_VSS_t4 se_VSS_t1 2.38392
+Rse28 se_VSS_t3 se_VSS_t1 246.067
+Rse29 se_VSS_t10 se_VSS_t1 30.7282
+Rse30 se_VSS_t12 se_VSS_t0 316.486
+Rse31 se_VSS_t0 se_VSS_t11 219.274
+Cse8 TOPC VSS 2.21565f
+Cse9 VREF VSS 3.41477f
+Cse10 X VSS 3.39427f
+Cse11 PG VSS 3.58404f
+Cse12 VDD VSS 57.8777f
+Cse13 se_TAIL VSS 12.4205f
+Cse14 se_D1 VSS 4.94192f
+Xco0 co_M X cap_mim_2f0_m4m5_noshield c_width=32u c_length=32u
+Xco1 PG co_M VSS ppolyf_u_1k r_width=2u r_length=99u
+Cco0 co_M PG 3.79656f
+Cco1 co_M X 10.1854f
+Cco2 X VSS 7.10482f
+Cco3 PG VSS 5.33335f
+Cco4 co_M VSS 14.168f
+Xtr0 tr_N4 tr_N3 tr_VSS_t36 ppolyf_u r_width=4u r_length=5.48u
+Xtr1 tr_N2 T8 tr_N3 tr_VSS_t25 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr2 tr_N5 T1 tr_N6 tr_VSS_t38 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr3 tr_N0 T32 tr_N1 tr_VSS_t17 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr4 tr_N3 T4 tr_N4 tr_VSS_t30 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr5 tr_N1 T16 tr_N2 tr_VSS_t21 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr6 tr_VSS_t12 tr_VSS_t10 tr_VSS_t13 tr_VSS_t11 nfet_03v3 ad=8.8e-06u pd=0.04088m as=0 ps=0 w=20u l=0.5u
+Xtr7 tr_N4 T2 tr_N5 tr_VSS_t34 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr8 tr_N2 T8 tr_N3 tr_VSS_t26 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr9 tr_N0 T32 tr_N1 tr_VSS_t18 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr10 tr_N6 T05 tr_VSS_t1 tr_VSS_t0 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr11 tr_N1 tr_N0 tr_VSS_t22 ppolyf_u r_width=4u r_length=43.84u
+Xtr12 tr_N4 tr_N5 tr_VSS_t39 ppolyf_u r_width=4u r_length=2.74u
+Xtr13 tr_N5 tr_N6 tr_VSS_t40 ppolyf_u r_width=4u r_length=1.37u
+Xtr14 tr_N4 T2 tr_N5 tr_VSS_t32 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr15 tr_N1 T16 tr_N2 tr_VSS_t23 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr16 tr_N5 T1 tr_N6 tr_VSS_t35 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr17 tr_N3 T4 tr_N4 tr_VSS_t28 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr18 tr_N0 T32 tr_N1 tr_VSS_t19 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr19 tr_N6 T05 tr_VSS_t3 tr_VSS_t2 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr20 tr_N0 X tr_VSS_t16 ppolyf_u r_width=4u r_length=109.6u
+Xtr21 tr_N2 tr_N1 tr_VSS_t27 ppolyf_u r_width=4u r_length=21.92u
+Xtr22 tr_N2 T8 tr_N3 tr_VSS_t24 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr23 tr_N6 tr_VSS_t15 tr_VSS_t14 ppolyf_u r_width=4u r_length=1u
+Xtr24 tr_N5 T1 tr_N6 tr_VSS_t37 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr25 tr_N3 tr_N2 tr_VSS_t31 ppolyf_u r_width=4u r_length=10.96u
+Xtr26 tr_VSS_t8 tr_VSS_t6 tr_VSS_t9 tr_VSS_t7 nfet_03v3 ad=8.8e-06u pd=0.04088m as=0 ps=0 w=20u l=0.5u
+Xtr27 tr_N4 T2 tr_N5 tr_VSS_t33 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr28 tr_N3 T4 tr_N4 tr_VSS_t29 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr29 tr_N1 T16 tr_N2 tr_VSS_t20 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Xtr30 tr_N6 T05 tr_VSS_t5 tr_VSS_t4 nfet_03v3 ad=8.8e-06u pd=0.04088m as=8.8e-06u ps=0.04088m w=20u l=0.5u
+Ctr0 tr_N0 tr_N1 14.7871f
+Ctr1 tr_N0 X 8.24085f
+Ctr2 tr_N1 tr_N2 14.6902f
+Ctr3 tr_N2 tr_N3 14.434f
+Ctr4 tr_N3 tr_N4 14.176f
+Ctr5 tr_N4 tr_N5 14.0262f
+Ctr6 tr_N5 tr_N6 13.7621f
+Rtr0 tr_VSS_n28 tr_VSS_t18 4.17016
+Rtr1 tr_VSS_n26 tr_VSS_t23 4.28529
+Rtr2 tr_VSS_t26 tr_VSS_n1 5.44365
+Rtr3 tr_VSS_t29 tr_VSS_n19 4.17244
+Rtr4 tr_VSS_n12 tr_VSS_t35 5.53431
+Rtr5 tr_VSS_t38 tr_VSS_n9 4.16642
+Rtr6 tr_VSS_n4 tr_VSS_t4 9.43603
+Rtr7 tr_VSS_t31 tr_VSS_t32 42.2744
+Rtr8 tr_VSS_t37 tr_VSS_t36 12.2876
+Rtr9 tr_VSS_n30 tr_VSS_n29 23.0465
+Rtr10 tr_VSS_t39 tr_VSS_t2 14.0637
+Rtr11 tr_VSS_t15 tr_VSS_t14 22.1912
+Rtr12 tr_VSS_n22 tr_VSS_n21 21.7317
+Rtr13 tr_VSS_n11 tr_VSS_n10 21.3278
+Rtr14 tr_VSS_t28 tr_VSS_t27 13.7966
+Rtr15 tr_VSS_n14 tr_VSS_t31 4.6976
+Rtr16 tr_VSS_n21 tr_VSS_n20 0.4355
+Rtr17 VSS tr_VSS_t9 0.3305
+Rtr18 tr_VSS_n6 tr_VSS_t5 0.1805
+Rtr19 tr_VSS_t8 tr_VSS_n31 0.1055
+Rtr20 tr_VSS_t9 tr_VSS_t6 0.0755
+Rtr21 tr_VSS_t6 tr_VSS_t8 0.0755
+Rtr22 tr_VSS_t10 tr_VSS_t13 0.0755
+Rtr23 tr_VSS_t12 tr_VSS_t10 0.0755
+Rtr24 tr_VSS_n29 tr_VSS_n31 1.07222
+Rtr25 tr_VSS_t21 tr_VSS_n30 7.34833
+Rtr26 tr_VSS_n0 tr_VSS_n29 1.07219
+Rtr27 tr_VSS_n25 tr_VSS_n0 1.07231
+Rtr28 tr_VSS_n21 tr_VSS_n24 0.62023
+Rtr29 tr_VSS_n21 tr_VSS_n18 11.7931
+Rtr30 tr_VSS_n24 tr_VSS_n18 68.7905
+Rtr31 tr_VSS_t27 tr_VSS_n23 486.32
+Rtr32 tr_VSS_t30 tr_VSS_n17 4.51683
+Rtr33 tr_VSS_t30 tr_VSS_n22 12.7449
+Rtr34 tr_VSS_n17 tr_VSS_n22 50.9782
+Rtr35 tr_VSS_n15 tr_VSS_n20 1.07327
+Rtr36 tr_VSS_t32 tr_VSS_n16 38.6564
+Rtr37 tr_VSS_n10 tr_VSS_n13 0.541128
+Rtr38 tr_VSS_t36 tr_VSS_n12 175.41
+Rtr39 tr_VSS_t0 tr_VSS_n8 5.0053
+Rtr40 tr_VSS_t0 tr_VSS_n11 35.2261
+Rtr41 tr_VSS_n8 tr_VSS_n11 21.8975
+Rtr42 tr_VSS_t2 tr_VSS_n7 51.9316
+Rtr43 tr_VSS_t4 tr_VSS_n5 7.85042
+Rtr44 tr_VSS_t3 tr_VSS_t1 0.529198
+Rtr45 tr_VSS_t14 tr_VSS_t40 1121.99
+Rtr46 tr_VSS_t13 tr_VSS_t5 0.378338
+Rtr47 tr_VSS_t13 tr_VSS_n3 35.9491
+Rtr48 tr_VSS_t5 tr_VSS_n3 13.9805
+Rtr49 tr_VSS_t11 tr_VSS_n4 53.5651
+Rtr50 tr_VSS_n5 tr_VSS_t39 346.803
+Rtr51 tr_VSS_n6 tr_VSS_t3 0.347503
+Rtr52 tr_VSS_n7 tr_VSS_t0 12.5219
+Rtr53 tr_VSS_n9 tr_VSS_t37 61.1515
+Rtr54 tr_VSS_n8 tr_VSS_t38 82.3151
+Rtr55 tr_VSS_t1 tr_VSS_n10 0.948156
+Rtr56 tr_VSS_t35 tr_VSS_n2 5.947
+Rtr57 tr_VSS_t35 tr_VSS_n11 10.7179
+Rtr58 tr_VSS_n2 tr_VSS_n11 53.5876
+Rtr59 tr_VSS_t33 tr_VSS_n14 53.9329
+Rtr60 tr_VSS_n16 tr_VSS_t30 47.398
+Rtr61 tr_VSS_n19 tr_VSS_t28 148.218
+Rtr62 tr_VSS_n17 tr_VSS_t29 82.4897
+Rtr63 tr_VSS_n23 tr_VSS_t26 6.08338
+Rtr64 tr_VSS_n23 tr_VSS_n22 45.9803
+Rtr65 tr_VSS_t26 tr_VSS_n22 15.3271
+Rtr66 tr_VSS_t24 tr_VSS_t22 36.7365
+Rtr67 tr_VSS_t22 tr_VSS_t23 32.1189
+Rtr68 tr_VSS_t19 tr_VSS_n28 53.9861
+Rtr69 tr_VSS_t17 tr_VSS_t16 36.7736
+Rtr70 tr_VSS_t7 tr_VSS_n30 10.372
+Rtr71 tr_VSS_t16 tr_VSS_t7 24.9381
+Rtr72 tr_VSS_n27 tr_VSS_t20 4.05158
+Rtr73 tr_VSS_n2 tr_VSS_t34 118.183
+Rtr74 tr_VSS_t34 tr_VSS_t33 71.8369
+Rtr75 tr_VSS_n1 tr_VSS_t25 150.972
+Rtr76 tr_VSS_t25 tr_VSS_t24 67.0659
+Rtr77 tr_VSS_n30 tr_VSS_n26 1947.88
+Rtr78 tr_VSS_t21 tr_VSS_n26 57.5048
+Rtr79 tr_VSS_t21 tr_VSS_n27 54.8285
+Rtr80 tr_VSS_t20 tr_VSS_t19 102.966
+Rtr81 tr_VSS_t20 tr_VSS_n0 24.1974
+Rtr82 tr_VSS_n27 tr_VSS_n0 22.336
+Rtr83 tr_VSS_n24 tr_VSS_n1 44.4187
+Rtr84 tr_VSS_n13 tr_VSS_n2 45.4476
+Rtr85 tr_VSS_n3 tr_VSS_n4 4.03024
+Rtr86 tr_VSS_n4 tr_VSS_n5 17.9644
+Rtr87 tr_VSS_n5 tr_VSS_n3 6.78386
+Rtr88 tr_VSS_n7 tr_VSS_t39 991.034
+Rtr89 tr_VSS_n7 tr_VSS_n5 78.9542
+Rtr90 tr_VSS_t2 tr_VSS_n5 65.5663
+Rtr91 tr_VSS_n5 tr_VSS_n6 435.377
+Rtr92 tr_VSS_t4 tr_VSS_n7 10.9186
+Rtr93 tr_VSS_t4 tr_VSS_n6 93.3066
+Rtr94 tr_VSS_n7 tr_VSS_n6 30.6291
+Rtr95 tr_VSS_n7 tr_VSS_n8 21.0969
+Rtr96 tr_VSS_n2 tr_VSS_n12 9.32473
+Rtr97 tr_VSS_n13 tr_VSS_n12 28.5079
+Rtr98 tr_VSS_n16 tr_VSS_n14 65.9047
+Rtr99 tr_VSS_t32 tr_VSS_n14 4.6796
+Rtr100 tr_VSS_n14 tr_VSS_n15 23.3916
+Rtr101 tr_VSS_n16 tr_VSS_n15 29.2742
+Rtr102 tr_VSS_t32 tr_VSS_n15 24.5848
+Rtr103 tr_VSS_n16 tr_VSS_n17 79.8436
+Rtr104 tr_VSS_n18 tr_VSS_t28 2.95801
+Rtr105 tr_VSS_n18 tr_VSS_n19 67.7659
+Rtr106 tr_VSS_n19 tr_VSS_n20 31.5901
+Rtr107 tr_VSS_n1 tr_VSS_n23 9.32473
+Rtr108 tr_VSS_n24 tr_VSS_n23 28.5526
+Rtr109 tr_VSS_n26 tr_VSS_t22 53.9712
+Rtr110 tr_VSS_t22 tr_VSS_n25 119.79
+Rtr111 tr_VSS_t23 tr_VSS_n25 21.5699
+Rtr112 tr_VSS_n26 tr_VSS_n25 17.7554
+Rtr113 tr_VSS_n0 tr_VSS_t19 26.8787
+Rtr114 tr_VSS_t19 tr_VSS_n27 168.154
+Rtr115 tr_VSS_n29 tr_VSS_n28 23.0421
+Rtr116 tr_VSS_n30 tr_VSS_t16 130.994
+Rtr117 tr_VSS_t16 tr_VSS_n31 111.618
+Rtr118 tr_VSS_n30 tr_VSS_n31 79.5384
+Rtr119 tr_VSS_t7 tr_VSS_n31 16.3598
+Rtr120 tr_VSS_n29 tr_VSS_t18 23.562
+Rtr121 tr_VSS_n28 tr_VSS_n0 813.216
+Rtr122 tr_VSS_t19 tr_VSS_n29 27.6884
+Rtr123 tr_VSS_n24 tr_VSS_t26 33.1764
+Rtr124 tr_VSS_n20 tr_VSS_t29 20.6516
+Rtr125 tr_VSS_n17 tr_VSS_n20 56.9466
+Rtr126 tr_VSS_n17 tr_VSS_n15 65.7428
+Rtr127 tr_VSS_n16 tr_VSS_n20 500.889
+Rtr128 tr_VSS_t30 tr_VSS_n20 43.0591
+Rtr129 tr_VSS_t30 tr_VSS_n15 43.0591
+Rtr130 tr_VSS_n13 tr_VSS_t35 33.1764
+Rtr131 tr_VSS_n3 tr_VSS_t4 4.68284
+Rtr132 tr_VSS_n4 tr_VSS_t12 405.231
+Rtr133 tr_VSS_t11 tr_VSS_t12 13.3658
+Rtr134 tr_VSS_n9 tr_VSS_n12 2224.16
+Rtr135 tr_VSS_n9 tr_VSS_t36 566.149
+Rtr136 tr_VSS_t37 tr_VSS_n12 73.2719
+Rtr137 tr_VSS_n9 tr_VSS_n8 138.667
+Rtr138 tr_VSS_n19 tr_VSS_n23 5335.04
+Rtr139 tr_VSS_n19 tr_VSS_t27 3783.03
+Rtr140 tr_VSS_t28 tr_VSS_n23 120.984
+Rtr141 tr_VSS_n18 tr_VSS_n23 88.8282
+Rtr142 tr_VSS_n18 tr_VSS_t27 62.9874
+Rtr143 tr_VSS_n19 tr_VSS_n17 138.992
+Rtr144 tr_VSS_t16 tr_VSS_n29 553.524
+Rtr145 tr_VSS_t17 tr_VSS_n31 28.064
+Rtr146 tr_VSS_t17 tr_VSS_n29 27.2212
+Rtr147 tr_VSS_n27 tr_VSS_n25 842.568
+Rtr148 tr_VSS_t21 tr_VSS_n0 28.0962
+Rtr149 tr_VSS_t21 tr_VSS_n25 28.0962
+Rtr150 tr_VSS_t12 tr_VSS_t14 751.577
+Rtr151 tr_VSS_t12 tr_VSS_t40 163.207
+Rtr152 tr_VSS_n4 tr_VSS_t14 57243
+Rtr153 tr_VSS_n4 tr_VSS_t40 11230.4
+Rtr154 tr_VSS_t14 tr_VSS_t11 1779.14
+Rtr155 tr_VSS_t40 tr_VSS_t11 349.007
+Rtr156 tr_VSS_n5 tr_VSS_t3 496.397
+Rtr157 tr_VSS_t39 tr_VSS_t3 279.788
+Rtr158 tr_VSS_t39 tr_VSS_n6 639.514
+Rtr159 tr_VSS_n7 tr_VSS_t3 205.488
+Rtr160 tr_VSS_t2 tr_VSS_t3 21.0181
+Rtr161 tr_VSS_t2 tr_VSS_n6 48.0406
+Rtr162 tr_VSS_t33 tr_VSS_n2 4157.43
+Rtr163 tr_VSS_t33 tr_VSS_n15 20.9641
+Rtr164 tr_VSS_t24 tr_VSS_n1 4062.65
+Rtr165 tr_VSS_t24 tr_VSS_n25 21.279
+Rtr166 tr_VSS_n29 tr_VSS_n27 1979.06
+Rtr167 tr_VSS_n29 tr_VSS_t20 1211.84
+Rtr168 tr_VSS_n28 tr_VSS_n27 5415.65
+Rtr169 tr_VSS_n28 tr_VSS_t20 3316.17
+Rtr170 tr_VSS_n31 tr_VSS_n28 2063.28
+Rtr171 tr_VSS_n31 tr_VSS_t18 1204.47
+Rtr172 tr_VSS_n28 tr_VSS_t16 3809.25
+Rtr173 tr_VSS_n28 tr_VSS_t17 175.845
+Rtr174 tr_VSS_t16 tr_VSS_t18 2223.71
+Rtr175 tr_VSS_t17 tr_VSS_t18 102.651
+Rtr176 tr_VSS_n8 tr_VSS_t1 43.5705
+Rtr177 tr_VSS_n8 tr_VSS_t3 184.442
+Rtr178 tr_VSS_n7 tr_VSS_t1 81.3798
+Rtr179 tr_VSS_t0 tr_VSS_t1 30.6406
+Rtr180 tr_VSS_t0 tr_VSS_t3 122.561
+Rtr181 tr_VSS_t11 tr_VSS_t15 171.141
+Rtr182 tr_VSS_n4 tr_VSS_t15 5332.94
+Rtr183 tr_VSS_t40 tr_VSS_t15 234.294
+Rtr184 tr_VSS_t12 tr_VSS_t15 2.6156
+Rtr185 tr_VSS_n8 tr_VSS_n10 960.312
+Rtr186 tr_VSS_t38 tr_VSS_n10 46.5961
+Rtr187 tr_VSS_t38 tr_VSS_t1 38.3733
+Rtr188 tr_VSS_n9 tr_VSS_n10 59.1492
+Rtr189 tr_VSS_n9 tr_VSS_t1 58.6987
+Rtr190 tr_VSS_t36 tr_VSS_n13 4638.52
+Rtr191 tr_VSS_t36 tr_VSS_n10 132.53
+Rtr192 tr_VSS_n12 tr_VSS_n10 520.65
+Rtr193 tr_VSS_t37 tr_VSS_n13 537.754
+Rtr194 tr_VSS_t37 tr_VSS_n10 15.3649
+Rtr195 tr_VSS_n15 tr_VSS_n2 669.615
+Rtr196 tr_VSS_n15 tr_VSS_t34 36.5147
+Rtr197 tr_VSS_n14 tr_VSS_t34 2303.66
+Rtr198 tr_VSS_t33 tr_VSS_n16 439.317
+Rtr199 tr_VSS_t34 tr_VSS_n16 14.5744
+Rtr200 tr_VSS_n2 tr_VSS_n16 85.3451
+Rtr201 tr_VSS_n25 tr_VSS_n1 294.057
+Rtr202 tr_VSS_n25 tr_VSS_t25 38.116
+Rtr203 tr_VSS_t22 tr_VSS_t25 1446.73
+Rtr204 tr_VSS_t24 tr_VSS_n26 951.159
+Rtr205 tr_VSS_t25 tr_VSS_n26 54.736
+Rtr206 tr_VSS_n1 tr_VSS_n26 38.6861
+Rtr207 tr_VSS_n25 tr_VSS_n30 2218.75
+Rtr208 tr_VSS_n0 tr_VSS_n26 658.34
+Rtr209 tr_VSS_n0 tr_VSS_n30 2218.75
+Rtr210 tr_VSS_n27 tr_VSS_n26 1810.72
+Rtr211 tr_VSS_n27 tr_VSS_n30 6102.52
+Rtr212 tr_VSS_n16 tr_VSS_n13 72.3791
+Rtr213 tr_VSS_n15 tr_VSS_n13 1.67972
+Rtr214 tr_VSS_n14 tr_VSS_n13 1248.11
+Rtr215 tr_VSS_t33 tr_VSS_n13 41.2108
+Rtr216 tr_VSS_t34 tr_VSS_n13 23.0396
+Rtr217 tr_VSS_n26 tr_VSS_n24 105.623
+Rtr218 tr_VSS_n25 tr_VSS_n24 1.68152
+Rtr219 tr_VSS_t22 tr_VSS_n24 848.22
+Rtr220 tr_VSS_t24 tr_VSS_n24 41.6608
+Rtr221 tr_VSS_t25 tr_VSS_n24 20.8431
+Ctr7 T05 VSS 5.62717f
+Ctr8 T1 VSS 3.25002f
+Ctr9 T2 VSS 3.25577f
+Ctr10 T4 VSS 3.25449f
+Ctr11 T8 VSS 3.25535f
+Ctr12 T16 VSS 3.25449f
+Ctr13 T32 VSS 4.18718f
+Ctr14 X VSS 6.25173f
+Ctr15 tr_N6 VSS 35.9376f
+Ctr16 tr_N5 VSS 22.8203f
+Ctr17 tr_N4 VSS 23.0412f
+Ctr18 tr_N3 VSS 22.5076f
+Ctr19 tr_N2 VSS 22.5245f
+Ctr20 tr_N1 VSS 22.6046f
+Ctr21 tr_N0 VSS 13.1133f
+Xcl0 cl_CLD cl_VALID_N cl_VSS_t3 cl_VSS_t2 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xcl1 cl_VALID_N X cl_VSS_t17 cl_VSS_t16 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xcl2 VDD VDD VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=3.52e-05u ps=0.00016705 w=10u l=2u
+Xcl3 cl_VSS_t8 cl_VSS_t6 cl_VSS_t9 cl_VSS_t7 nfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=1.5u
+Xcl4 cl_VALID_N VALID cl_VSS_t1 cl_VSS_t0 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xcl5 cl_VALID_N X cl_VSS_t15 cl_VSS_t14 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xcl6 VDD VDD VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xcl7 VDD VDD VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=2u
+Xcl8 VALID cl_VALID_N VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xcl9 cl_VSS_t12 cl_VSS_t10 cl_VSS_t13 cl_VSS_t11 nfet_03v3 ad=4.4e-06u pd=0.02088m as=0 ps=0 w=10u l=1.5u
+Xcl10 cl_VALID_N X cl_DETVDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xcl11 VALID cl_VALID_N cl_VSS_t5 cl_VSS_t4 nfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=1.5u
+Xcl12 cl_DETVDD VALID VDD VDD pfet_03v3 ad=4.4e-06u pd=0.02088m as=4.4e-06u ps=0.02088m w=10u l=2u
+Xcl13 PG cl_CLD cl_VSS_t18 ppolyf_u_1k r_width=2u r_length=99u
+Ccl0 cl_DETVDD VDD 7.6211f
+Ccl1 cl_DETVDD PG 4.09387f
+Ccl2 cl_VALID_N VDD 3.18471f
+Ccl3 cl_VALID_N VALID 6.29771f
+Ccl4 cl_VALID_N X 2.05105f
+Ccl5 cl_CLD X 4.29219f
+Ccl6 cl_CLD PG 4.18857f
+Ccl7 VDD VALID 3.39853f
+Ccl8 VALID X 4.48125f
+Rcl0 VSS cl_VSS_t9 0.3305
+Rcl1 cl_VSS_t9 cl_VSS_t6 0.1505
+Rcl2 cl_VSS_t6 cl_VSS_t8 0.1505
+Rcl3 cl_VSS_t10 cl_VSS_t13 0.1505
+Rcl4 cl_VSS_t12 cl_VSS_t10 0.1505
+Rcl5 cl_VSS_t17 cl_VSS_t15 0.697078
+Rcl6 cl_VSS_t17 cl_VSS_n0 61.9462
+Rcl7 cl_VSS_t15 cl_VSS_n0 11.119
+Rcl8 cl_VSS_t5 cl_VSS_t17 0.697078
+Rcl9 cl_VSS_t5 cl_VSS_n1 61.9462
+Rcl10 cl_VSS_t17 cl_VSS_n1 11.119
+Rcl11 cl_VSS_t1 cl_VSS_t5 0.697078
+Rcl12 cl_VSS_t1 cl_VSS_n2 61.9462
+Rcl13 cl_VSS_t5 cl_VSS_n2 11.119
+Rcl14 cl_VSS_t3 cl_VSS_t1 0.697078
+Rcl15 cl_VSS_t3 cl_VSS_n3 61.9462
+Rcl16 cl_VSS_t1 cl_VSS_n3 11.119
+Rcl17 cl_VSS_t13 cl_VSS_t3 0.393705
+Rcl18 cl_VSS_t13 cl_VSS_n4 34.9676
+Rcl19 cl_VSS_t3 cl_VSS_n4 12.8831
+Rcl20 cl_VSS_t18 cl_VSS_t12 18.7183
+Rcl21 cl_VSS_t18 cl_VSS_t11 624.223
+Rcl22 cl_VSS_n4 cl_VSS_n5 1.9612
+Rcl23 cl_VSS_n3 cl_VSS_n6 1.9612
+Rcl24 cl_VSS_n2 cl_VSS_n7 1.9612
+Rcl25 cl_VSS_n1 cl_VSS_n8 1.9612
+Rcl26 cl_VSS_n0 cl_VSS_n9 1.96119
+Rcl27 cl_VSS_t15 cl_VSS_t8 0.697078
+Rcl28 cl_VSS_t15 cl_VSS_n10 61.9462
+Rcl29 cl_VSS_t8 cl_VSS_n10 11.119
+Rcl30 cl_VSS_n9 cl_VSS_t14 5.37217
+Rcl31 cl_VSS_n8 cl_VSS_t16 5.37225
+Rcl32 cl_VSS_n7 cl_VSS_t4 5.37225
+Rcl33 cl_VSS_n6 cl_VSS_t0 5.37225
+Rcl34 cl_VSS_n5 cl_VSS_t2 5.37225
+Rcl35 cl_VSS_t11 cl_VSS_n5 208.91
+Rcl36 cl_VSS_t2 cl_VSS_n6 384.993
+Rcl37 cl_VSS_t0 cl_VSS_n7 384.993
+Rcl38 cl_VSS_t4 cl_VSS_n8 384.993
+Rcl39 cl_VSS_t16 cl_VSS_n9 384.993
+Rcl40 cl_VSS_n10 cl_VSS_t7 1.82558
+Rcl41 cl_VSS_t14 cl_VSS_t7 1444.51
+Rcl42 cl_VSS_t14 cl_VSS_n10 529.614
+Rcl43 cl_VSS_n0 cl_VSS_t14 2.43088
+Rcl44 cl_VSS_n1 cl_VSS_t16 2.43092
+Rcl45 cl_VSS_n2 cl_VSS_t4 2.43092
+Rcl46 cl_VSS_n3 cl_VSS_t0 2.43092
+Rcl47 cl_VSS_n4 cl_VSS_t2 2.43092
+Rcl48 cl_VSS_n6 cl_VSS_n4 551.394
+Rcl49 cl_VSS_n6 cl_VSS_n5 1292.67
+Rcl50 cl_VSS_n7 cl_VSS_n3 551.394
+Rcl51 cl_VSS_n7 cl_VSS_n6 1292.67
+Rcl52 cl_VSS_n8 cl_VSS_n2 551.394
+Rcl53 cl_VSS_n8 cl_VSS_n7 1292.67
+Rcl54 cl_VSS_n9 cl_VSS_n1 551.394
+Rcl55 cl_VSS_n9 cl_VSS_n8 1292.67
+Rcl56 cl_VSS_n10 cl_VSS_n0 758.521
+Rcl57 cl_VSS_n10 cl_VSS_n9 1778.25
+Rcl58 cl_VSS_t7 cl_VSS_n0 2068.85
+Rcl59 cl_VSS_t7 cl_VSS_n9 4850.15
+Rcl60 cl_VSS_n5 cl_VSS_t12 2621.3
+Rcl61 cl_VSS_t11 cl_VSS_t12 11.3903
+Ccl9 PG VSS 2.30997f
+Ccl10 X VSS 3.83992f
+Ccl11 VALID VSS 4.08532f
+Ccl12 VDD VSS 41.1104f
+Ccl13 cl_CLD VSS 4.07679f
+Ccl14 cl_VALID_N VSS 12.9974f
+.control
+op
+echo OP_X $&v(X)
+echo OP_PG $&v(PG)
+echo OP_TOP $&v(TOPC)
+echo OP_VB $&v(VBC)
+echo OP_VALID $&v(VALID)
+echo OP_IOUT $&i(Vout)
+echo OP_ITOP $&i(VsenseTOP)
+echo OP_IVB $&i(VsenseVB)
+echo OP_IX $&i(VsenseX)
+echo OP_IDD $&i(Vdd)
+dc Vout 0.3 2.5 0.05
+wrdata rpex_ff_27_dc.txt i(Vout)
+.endc
+.end

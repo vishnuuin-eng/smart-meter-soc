@@ -1,0 +1,243 @@
+* smoke_nom kind=cap code=1010111 corner=typical/res_typical T=27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.options numdgt=10 abstol=1e-12 gmin=1e-11 itl1=500
+.nodeset v(PG)=1.93 v(X)=1.2162 v(TOPC)=0.89 v(VBC)=1.21 v(VALID)=3.3
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27
+Vdd VDD 0 3.3
+Vref VREF 0 1.2162
+Vss VSS 0 0
+Vout OUT 0 1.65
+VsenseTOP TOPP TOPC 0
+VsenseVB VBP VBC 0
+VsenseX XP X 0
+VT32 T32 0 3.3
+VT16 T16 0 0
+VT8 T8 0 3.3
+VT4 T4 0 0
+VT2 T2 0 3.3
+VT1 T1 0 3.3
+VT05 T05 0 3.3
+Xws0 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws1 ws_MIDR TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws2 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws3 VBC VBC VSS VSS nfet_03v3 ad=44n pd=1.176m as=44n ps=1.176m w=2.5u l=1.5u
+Xws4 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws5 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws6 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws7 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws8 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws9 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws10 TOPC VBC ws_MIDR VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws11 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws12 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws13 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws14 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws15 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws16 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws17 ws_MIDR TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws18 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws19 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws20 TOPC VBC ws_MIDR VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws21 VBC VBC VSS VSS nfet_03v3 ad=44n pd=1.176m as=44n ps=1.176m w=2.5u l=1.5u
+Xws22 VBC VBC VSS VSS nfet_03v3 ad=44n pd=1.176m as=44n ps=1.176m w=2.5u l=1.5u
+Xws23 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws24 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws25 TOPC VBC ws_MIDR VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws26 ws_MIDR TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws27 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws28 ws_MIDR TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws29 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws30 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws31 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws32 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws33 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws34 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=4.4u ps=0.10493 w=10u l=1.5u
+Xws35 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws36 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=1.5u
+Xws37 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws38 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws39 TOPC VBC ws_MIDR VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws40 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws41 VBC VBC VSS VSS nfet_03v3 ad=44n pd=1.176m as=44n ps=1.176m w=2.5u l=1.5u
+Xws42 ws_MIDO TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws43 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws44 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xws45 OUT VBC ws_MIDO VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Cws0 ws_MIDO ws_MIDR 8.8633f
+Cws1 ws_MIDO VBC 12.3595f
+Cws2 ws_MIDO OUT 6.38854f
+Cws3 ws_MIDO TOPC 20.1793f
+Cws4 ws_MIDR VBC 3.4315f
+Cws5 ws_MIDR TOPC 4.73389f
+Cws6 VBC OUT 19.7504f
+Cws7 VBC TOPC 12.2867f
+Cws8 TOPC VSS 42.8442f
+Cws9 OUT VSS 30.2481f
+Cws10 VBC VSS 35.4607f
+Cws11 ws_MIDR VSS 24.8086f
+Cws12 ws_MIDO VSS 56.8972f
+Xpm0 XP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm1 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=3.696u ps=0.0877 w=10u l=2u
+Xpm2 TOPP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm3 VBP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm4 TOPP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm5 VBP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm6 VBP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm7 TOPP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm8 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=2u
+Xpm9 VBP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm10 TOPP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm11 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=2u
+Xpm12 XP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm13 XP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm14 VBP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm15 XP PG VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xpm16 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=2u
+Cpm0 VDD PG 28.5457f
+Cpm1 VDD VBP 8.05484f
+Cpm2 VDD TOPP 6.47076f
+Cpm3 VDD XP 6.51319f
+Cpm4 PG VBP 3.14551f
+Cpm5 PG TOPP 2.56026f
+Cpm6 PG XP 8.60966f
+Cpm7 VBP TOPP 6.47783f
+Cpm8 TOPP XP 6.35529f
+Cpm9 VBP VSS 5.06376f
+Cpm10 PG VSS 3.33639f
+Cpm11 VDD VSS 0.11429p
+Xse0 se_TAIL TOPC VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xse1 se_D1 se_D1 VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=4u
+Xse2 PG se_D1 VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=4u
+Xse3 PG VREF se_TAIL VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xse4 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.88u ps=0.02088 w=10u l=2u
+Xse5 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=1.408u ps=0.03341 w=10u l=4u
+Xse6 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=4u
+Xse7 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=2u
+Xse8 se_D1 X se_TAIL VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xse9 se_D1 X se_TAIL VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xse10 PG VREF se_TAIL VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xse11 PG se_D1 VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=4u
+Xse12 se_D1 se_D1 VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=4u
+Cse0 se_D1 se_TAIL 4.19878f
+Cse1 se_D1 VDD 14.3016f
+Cse2 se_D1 PG 5.63349f
+Cse3 VDD PG 3.13495f
+Cse4 VDD TOPC 3.80912f
+Cse5 PG X 3.96252f
+Cse6 X VREF 3.82684f
+Cse7 VREF TOPC 3.79166f
+Cse8 TOPC VSS 2.21565f
+Cse9 VREF VSS 3.41477f
+Cse10 X VSS 3.39427f
+Cse11 PG VSS 3.58404f
+Cse12 VDD VSS 57.8777f
+Cse13 se_TAIL VSS 12.4205f
+Cse14 se_D1 VSS 4.94192f
+Xco0 co_M X cap_mim_2f0_m4m5_noshield c_width=32u c_length=32u
+Xco1 PG co_M VSS ppolyf_u_1k r_width=2u r_length=99u
+Cco0 co_M PG 3.79656f
+Cco1 co_M X 10.1854f
+Cco2 X VSS 7.10482f
+Cco3 PG VSS 5.33335f
+Cco4 co_M VSS 14.168f
+Xtr0 tr_N4 tr_N3 VSS ppolyf_u r_width=4u r_length=5.48u
+Xtr1 tr_N2 T8 tr_N3 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr2 tr_N5 T1 tr_N6 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr3 tr_N0 T32 tr_N1 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr4 tr_N3 T4 tr_N4 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr5 tr_N1 T16 tr_N2 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr6 VSS VSS VSS VSS nfet_03v3 ad=0.352u pd=8.176m as=2.464u ps=0.05723 w=20u l=0.5u
+Xtr7 tr_N4 T2 tr_N5 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr8 tr_N2 T8 tr_N3 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr9 tr_N0 T32 tr_N1 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr10 tr_N6 T05 VSS VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr11 tr_N1 tr_N0 VSS ppolyf_u r_width=4u r_length=43.84u
+Xtr12 tr_N4 tr_N5 VSS ppolyf_u r_width=4u r_length=2.74u
+Xtr13 tr_N5 tr_N6 VSS ppolyf_u r_width=4u r_length=1.37u
+Xtr14 tr_N4 T2 tr_N5 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr15 tr_N1 T16 tr_N2 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr16 tr_N5 T1 tr_N6 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr17 tr_N3 T4 tr_N4 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr18 tr_N0 T32 tr_N1 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr19 tr_N6 T05 VSS VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr20 tr_N0 X VSS ppolyf_u r_width=4u r_length=109.6u
+Xtr21 tr_N2 tr_N1 VSS ppolyf_u r_width=4u r_length=21.92u
+Xtr22 tr_N2 T8 tr_N3 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr23 tr_N6 VSS VSS ppolyf_u r_width=4u r_length=1u
+Xtr24 tr_N5 T1 tr_N6 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr25 tr_N3 tr_N2 VSS ppolyf_u r_width=4u r_length=10.96u
+Xtr26 VSS VSS VSS VSS nfet_03v3 ad=0.352u pd=8.176m as=0 ps=0 w=20u l=0.5u
+Xtr27 tr_N4 T2 tr_N5 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr28 tr_N3 T4 tr_N4 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr29 tr_N1 T16 tr_N2 VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Xtr30 tr_N6 T05 VSS VSS nfet_03v3 ad=0.352u pd=8.176m as=0.352u ps=8.176m w=20u l=0.5u
+Ctr0 tr_N0 tr_N1 14.7871f
+Ctr1 tr_N0 X 8.24085f
+Ctr2 tr_N1 tr_N2 14.6902f
+Ctr3 tr_N2 tr_N3 14.434f
+Ctr4 tr_N3 tr_N4 14.176f
+Ctr5 tr_N4 tr_N5 14.0262f
+Ctr6 tr_N5 tr_N6 13.7621f
+Ctr7 T05 VSS 5.62717f
+Ctr8 T1 VSS 3.25002f
+Ctr9 T2 VSS 3.25577f
+Ctr10 T4 VSS 3.25449f
+Ctr11 T8 VSS 3.25535f
+Ctr12 T16 VSS 3.25449f
+Ctr13 T32 VSS 4.18718f
+Ctr14 X VSS 6.25173f
+Ctr15 tr_N6 VSS 35.9376f
+Ctr16 tr_N5 VSS 22.8203f
+Ctr17 tr_N4 VSS 23.0412f
+Ctr18 tr_N3 VSS 22.5076f
+Ctr19 tr_N2 VSS 22.5245f
+Ctr20 tr_N1 VSS 22.6046f
+Ctr21 tr_N0 VSS 13.1133f
+Xcl0 cl_CLD cl_VALID_N VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xcl1 cl_VALID_N X VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xcl2 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=1.408u ps=0.03341 w=10u l=2u
+Xcl3 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=1.584u ps=0.03758 w=10u l=1.5u
+Xcl4 cl_VALID_N VALID VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xcl5 cl_VALID_N X VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xcl6 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=2u
+Xcl7 VDD VDD VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=2u
+Xcl8 VALID cl_VALID_N VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xcl9 VSS VSS VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0 ps=0 w=10u l=1.5u
+Xcl10 cl_VALID_N X cl_DETVDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xcl11 VALID cl_VALID_N VSS VSS nfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=1.5u
+Xcl12 cl_DETVDD VALID VDD VDD pfet_03v3 ad=0.176u pd=4.176m as=0.176u ps=4.176m w=10u l=2u
+Xcl13 PG cl_CLD VSS ppolyf_u_1k r_width=2u r_length=99u
+Ccl0 cl_DETVDD VDD 7.6211f
+Ccl1 cl_DETVDD PG 4.09387f
+Ccl2 cl_VALID_N VDD 3.18471f
+Ccl3 cl_VALID_N VALID 6.29771f
+Ccl4 cl_VALID_N X 2.05105f
+Ccl5 cl_CLD X 4.29219f
+Ccl6 cl_CLD PG 4.18857f
+Ccl7 VDD VALID 3.39853f
+Ccl8 VALID X 4.48125f
+Ccl9 PG VSS 2.30997f
+Ccl10 X VSS 3.83992f
+Ccl11 VALID VSS 4.08532f
+Ccl12 VDD VSS 41.1104f
+Ccl13 cl_CLD VSS 4.07679f
+Ccl14 cl_VALID_N VSS 12.9974f
+.control
+op
+echo OP_X $&v(X)
+echo OP_PG $&v(PG)
+echo OP_TOP $&v(TOPC)
+echo OP_VB $&v(VBC)
+echo OP_VALID $&v(VALID)
+echo OP_IOUT $&i(Vout)
+echo OP_ITOP $&i(VsenseTOP)
+echo OP_IVB $&i(VsenseVB)
+echo OP_IX $&i(VsenseX)
+echo OP_IDD $&i(Vdd)
+dc Vout 0.3 2.5 0.05
+wrdata smoke_nom_dc.txt i(Vout)
+.endc
+.end
