@@ -1,0 +1,60 @@
+
+Circuit 1 cell ppolyf_u and Circuit 2 cell ppolyf_u are black boxes.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+Warning: Equate pins:  cell ppolyf_u is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: ppolyf_u                        |Circuit 2: ppolyf_u                        
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes ppolyf_u and ppolyf_u are equivalent.
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Class trim_rset_flat (0):  Merged 15 parallel devices.
+Class trim_rset (1):  Merged 15 parallel devices.
+Subcircuit summary:
+Circuit 1: trim_rset_flat                  |Circuit 2: trim_rset                       
+-------------------------------------------|-------------------------------------------
+ppolyf_u (8)                               |ppolyf_u (8)                               
+nfet_03v3 (23->8)                          |nfet_03v3 (23->8)                          
+Number of devices: 16                      |Number of devices: 16                      
+Number of nets: 16                         |Number of nets: 16                         
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: trim_rset_flat                  |Circuit 2: trim_rset                       
+-------------------------------------------|-------------------------------------------
+X                                          |X                                          
+T32                                        |T32                                        
+T16                                        |T16                                        
+T1                                         |T1                                         
+T8                                         |T8                                         
+T4                                         |T4                                         
+T2                                         |T2                                         
+T05                                        |T05                                        
+VSS                                        |VSS                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes trim_rset_flat and trim_rset are equivalent.
+
+Final result: Circuits match uniquely.
+.

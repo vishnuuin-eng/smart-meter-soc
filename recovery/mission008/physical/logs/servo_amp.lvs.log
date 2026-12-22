@@ -1,0 +1,58 @@
+
+Circuit 1 cell nfet_03v3 and Circuit 2 cell nfet_03v3 are black boxes.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell nfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: nfet_03v3                       |Circuit 2: nfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes nfet_03v3 and nfet_03v3 are equivalent.
+
+Circuit 1 cell pfet_03v3 and Circuit 2 cell pfet_03v3 are black boxes.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+Warning: Equate pins:  cell pfet_03v3 is a placeholder, treated as a black box.
+
+Subcircuit pins:
+Circuit 1: pfet_03v3                       |Circuit 2: pfet_03v3                       
+-------------------------------------------|-------------------------------------------
+1                                          |1                                          
+2                                          |2                                          
+3                                          |3                                          
+4                                          |4                                          
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes pfet_03v3 and pfet_03v3 are equivalent.
+
+Class servo_amp_flat (0):  Merged 6 parallel devices.
+Class servo_amp (1):  Merged 6 parallel devices.
+Subcircuit summary:
+Circuit 1: servo_amp_flat                  |Circuit 2: servo_amp                       
+-------------------------------------------|-------------------------------------------
+nfet_03v3 (7->4)                           |nfet_03v3 (7->4)                           
+pfet_03v3 (6->3)                           |pfet_03v3 (6->3)                           
+Number of devices: 7                       |Number of devices: 7                       
+Number of nets: 8                          |Number of nets: 8                          
+---------------------------------------------------------------------------------------
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: servo_amp_flat                  |Circuit 2: servo_amp                       
+-------------------------------------------|-------------------------------------------
+PG                                         |PG                                         
+X                                          |X                                          
+VREF                                       |VREF                                       
+VBTAIL                                     |VBTAIL                                     
+VSS                                        |VSS                                        
+VDD                                        |VDD                                        
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes servo_amp_flat and servo_amp are equivalent.
+
+Final result: Circuits match uniquely.
+.
