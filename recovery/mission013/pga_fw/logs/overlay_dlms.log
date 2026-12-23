@@ -1,0 +1,28 @@
+ok clock SET success response
+ok clock_set received exact date-time
+ok Feb 30 rejected
+ok 2023-02-29 rejected (range)
+ok 2024-02-29 ok is separate
+ok month 13 rejected
+ok hour 24 rejected
+ok wildcard month rejected
+ok year 2088 rejected
+ok clock SET wrong A-XDR type -> 12
+ok clock attr1 SET -> read-write-denied
+ok clock wrong class -> 9
+ok energy register SET -> object-undefined (read-only)
+ok capture_period SET 900 s
+ok bad capture_period rejected
+ok bad capture_period rejected
+ok bad capture_period rejected
+ok bad capture_period rejected
+ok bad capture_period rejected
+ok bad capture_period rejected
+ok profile buffer SET -> read-write-denied
+ok SET-with-list dropped
+ok truncated SET dropped
+ok HDLC SET frame dispatched to hook (legacy public mode)
+ok HDLC SET response C5 01 invoke 0 on the wire
+ok SET dropped when association not established
+ok SET dropped with no hook installed
+overlay_dlms_test PASS

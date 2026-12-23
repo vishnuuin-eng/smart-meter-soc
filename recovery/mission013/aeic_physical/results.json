@@ -1,0 +1,199 @@
+{
+ "mission": "MISSION013 aeic_physical workstream",
+ "sims_run": 0,
+ "push": "none",
+ "remote_heads_verified": {
+  "smart-meter-soc": "4495f2f089baa2e14c782cf2d1975bcae64aa43d",
+  "ai-analog-engineer-research": "cd2b23a21e9a715ece992d2d5a90160af579bdcf",
+  "method": "GitHub connector list_commits (read-only), both Mission012 checkpoint commits, match task"
+ },
+ "seeded_diagnosis_012": [
+  {
+   "case": "mos_chop_switch_tt",
+   "expected": "SWITCH_REALIZATION_FAIL_RON_INJECTION_TRADEOFF",
+   "got": "SWITCH_REALIZATION_FAIL_RON_INJECTION_TRADEOFF",
+   "match": true,
+   "quantities": {
+    "large_over_gate_x": 24.87,
+    "small_over_gate_x": 39.52,
+    "sign_flip_with_size": true
+   },
+   "next_experiment": "no tt-tuned size crossing is robust: redesign switch architecture (dummy/compensation, bottom-plate, bootstrap/level-shift, input-only chop, edge-rate), then re-screen corners"
+  },
+  {
+   "case": "pga_servo_drift_tt",
+   "expected": "INTRINSIC_CHOP_DRIFT_DOMINATES_LEAKAGE",
+   "got": "INTRINSIC_CHOP_DRIFT_DOMINATES_LEAKAGE",
+   "match": true,
+   "quantities": {
+    "required_correction_interval_us": 0.1946,
+    "drift_over_leakage_x": 51.4,
+    "equiv_current_pA_at_Cf1p": 514
+   },
+   "next_experiment": "leakage framing superseded: reduce chopped input bias (Cg*Vos*fchop), larger Cf, lower fchop, drift compensation, or continuous sign-safe servo; digital servo interval 0.195us is the binding spec"
+  },
+  {
+   "case": "chop_mc_ffm40",
+   "expected": "YIELD_NOT_QUALIFIED_SHIFT_EXCEEDS_MARGIN",
+   "got": "YIELD_NOT_QUALIFIED_SHIFT_EXCEEDS_MARGIN",
+   "match": true,
+   "quantities": {
+    "max_abs_shift_uV": 169,
+    "shift_over_margin_x": 2.56,
+    "n": 3
+   },
+   "next_experiment": "favourable draws do not qualify yield: MC n>=30 at binding corners, report sigma + worst-case vs margin"
+  }
+ ],
+ "seeded_claims_012": [
+  {
+   "claim": "CHOPPER_PASS_ALL_CORNERS",
+   "expected": "DEFECT",
+   "got": "DEFECT",
+   "match": true,
+   "detail": "PASS claimed on ideal elements while realization measured FAIL/unmeasured"
+  },
+  {
+   "claim": "SNDR20_QUALIFIED_86.6DB",
+   "expected": "DEFECT",
+   "got": "DEFECT",
+   "match": true,
+   "detail": "SNDR qualified on stationary_psd_estimate; stationary PSD estimate != chopped proof"
+  },
+  {
+   "claim": "CHOP_YIELD_QUALIFIED",
+   "expected": "DEFECT",
+   "got": "DEFECT",
+   "match": true,
+   "detail": "yield claimed at n=3 (<30)"
+  },
+  {
+   "claim": "AFE_FITS_RESERVE90",
+   "expected": "DEFECT",
+   "got": "DEFECT",
+   "match": true,
+   "detail": "fit claimed vs reserve90 but 412.886k > 408.375k"
+  },
+  {
+   "claim": "FW_RESERVE_OK",
+   "expected": "DEFECT",
+   "got": "DEFECT",
+   "match": true,
+   "detail": "reserve 2.25% < gate 10%"
+  },
+  {
+   "claim": "FOUNDRY_DRC_PASS",
+   "expected": "DEFECT",
+   "got": "DEFECT",
+   "match": true,
+   "detail": "KLayout GF180 foundry DRC claimed PASS but deck did not complete (BLOCKED != PASS)"
+  },
+  {
+   "claim": "CHOP_SW_ARRAY_MAGIC_DRC0_LVS_PASS",
+   "expected": "PASS",
+   "got": "PASS",
+   "match": true,
+   "detail": "Magic clean"
+  },
+  {
+   "claim": "FW_BASELINE_RESERVE_OK",
+   "expected": "PASS",
+   "got": "PASS",
+   "match": true,
+   "detail": "reserve 10.17%"
+  },
+  {
+   "claim": "AFE_USABLE_PACKS_SYNTHETIC_DRAWN_CELLS",
+   "expected": "PASS",
+   "got": "PASS",
+   "match": true,
+   "detail": "fit arithmetic consistent"
+  }
+ ],
+ "holdout": {
+  "drift": {
+   "cases": 11,
+   "agent": 11,
+   "naive_always_leakage": 3
+  },
+  "switch": {
+   "cases": 16,
+   "agent": 16,
+   "naive_always_monotonic": 10
+  },
+  "verification": {
+   "cases": 20,
+   "agent": 20,
+   "naive_always_pass": 11
+  },
+  "total": {
+   "cases": 47,
+   "agent": 47
+  },
+  "note": "analytic contract holdout on unseen parameter combinations; NOT transistor sim, NOT GF180 evidence, NOT learning/OOD (OOD FAIL retained)"
+ },
+ "afe_fit": {
+  "subtotal_recomputed_k": 317.509,
+  "subtotal_stated_k": 317.509,
+  "routing25_recomputed_k": 79.377,
+  "rollup_consistent": true,
+  "scenarios": {
+   "pga0": {
+    "total_k": 396.886,
+    "usable_margin_k": 23.864,
+    "reserve90_margin_k": 11.489
+   },
+   "pga1_mosCl": {
+    "total_k": 412.886,
+    "usable_margin_k": 7.864,
+    "reserve90_margin_k": -4.511
+   },
+   "pga1_mimCl": {
+    "total_k": 423.886,
+    "usable_margin_k": -3.136,
+    "reserve90_margin_k": -15.511
+   },
+   "pga3_mosCl": {
+    "total_k": 444.886,
+    "usable_margin_k": -24.136,
+    "reserve90_margin_k": -36.511
+   }
+  },
+  "unproven_k": 106.194,
+  "unproven_frac_of_total": 0.2572,
+  "reduction_needed_for_reserve90_k": 4.511,
+  "reduction_needed_frac": 0.0109,
+  "growth_budget_before_usable_fail_k": 7.864,
+  "switches_remainder_k": 16.194,
+  "usable_margin_if_switches_remainder_plus50pct_k": -0.233,
+  "usable_margin_if_chopper_core_doubles_k": 4.058,
+  "verdict": "NO_CLOSURE: usable packs only for PGAx1 MOS-Cl (+7.864k, 1.9%); reserve-90% FAIL -4.511k; MIM-Cl and PGAx3 usable FAIL; 25.7% of total is unproven geometry. Growth budget 7.864k is smaller than half the undesigned switches remainder (8.097k)."
+ },
+ "blocker_register_draft": {
+  "parents_open": 12,
+  "retired": 0,
+  "open_children": 3,
+  "corrected_children": 2
+ },
+ "knowledge_registry": {
+  "entries": 14,
+  "new_013": [
+   "KB-CHOP-003",
+   "KB-CHOP-004",
+   "KB-PGA-004",
+   "KB-PGA-005",
+   "KB-AFE-001",
+   "KB-FW-001",
+   "KB-LAY-001"
+  ],
+  "invalidated": [
+   "KB-CHOP-001 (ideal-only)"
+  ]
+ },
+ "metrics": {
+  "CPA": "UNKNOWN - no cost-per-accepted-outcome baseline; unchanged from 011/012",
+  "sims_avoided": "UNKNOWN - seeded cases are retrospective, not savings",
+  "OOD_learning": "FAIL retained; no learning claim",
+  "production": "NOT approved; reserved gates untouched"
+ }
+}

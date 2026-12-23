@@ -1,0 +1,1500 @@
+{
+ "budget": {
+  "cap": 24,
+  "used": 24,
+  "ledger": [
+   {
+    "n": 1,
+    "name": "abl_tt_inMOS",
+    "kind": "abl",
+    "rc": 0,
+    "wall_s": 2.8
+   },
+   {
+    "n": 2,
+    "name": "abl_tt_brMOS",
+    "kind": "abl",
+    "rc": 0,
+    "wall_s": 3.2
+   },
+   {
+    "n": 3,
+    "name": "abl_tt_ron1k",
+    "kind": "abl",
+    "rc": 0,
+    "wall_s": 2.2
+   },
+   {
+    "n": 4,
+    "name": "abl_tt_overlap",
+    "kind": "abl",
+    "rc": 0,
+    "wall_s": 4.3
+   },
+   {
+    "n": 5,
+    "name": "abl_tt_slowedge",
+    "kind": "abl",
+    "rc": 0,
+    "wall_s": 3.8
+   },
+   {
+    "n": 6,
+    "name": "abl_tt_brswing18",
+    "kind": "abl",
+    "rc": 0,
+    "wall_s": 4.2
+   },
+   {
+    "n": 7,
+    "name": "cand_tt_C1_mergN3",
+    "kind": "cand",
+    "rc": 0,
+    "wall_s": 2.9
+   },
+   {
+    "n": 8,
+    "name": "cand_tt_C2_mergN5s18",
+    "kind": "cand",
+    "rc": 0,
+    "wall_s": 2.9
+   },
+   {
+    "n": 9,
+    "name": "cand_tt_C3_mergN6dum",
+    "kind": "cand",
+    "rc": 0,
+    "wall_s": 5.4
+   },
+   {
+    "n": 10,
+    "name": "cand_tt_C4_nmos2",
+    "kind": "cand",
+    "rc": 0,
+    "wall_s": 7.9
+   },
+   {
+    "n": 11,
+    "name": "cand_tt_C5_aonlyN3",
+    "kind": "cand",
+    "rc": 0,
+    "wall_s": 7.0
+   },
+   {
+    "n": 12,
+    "name": "cand_tt_C6_mergN3ov",
+    "kind": "cand",
+    "rc": 0,
+    "wall_s": 6.0
+   },
+   {
+    "n": 13,
+    "name": "diag_tt_C2brOnly",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 2.4
+   },
+   {
+    "n": 14,
+    "name": "diag_tt_C2inOnly",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 4.5
+   },
+   {
+    "n": 15,
+    "name": "cand_tt_C7_mergN1p5s16",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 5.5
+   },
+   {
+    "n": 16,
+    "name": "cand_tt_C8_tinyLS",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 3.0
+   },
+   {
+    "n": 17,
+    "name": "cand_tt_C9_balIn",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 2.9
+   },
+   {
+    "n": 18,
+    "name": "cand_tt_C10_slowIn",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 2.8
+   },
+   {
+    "n": 19,
+    "name": "cand_tt_C11_stagBr",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 2.9
+   },
+   {
+    "n": 20,
+    "name": "cand_tt_C12_balSlow",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 2.8
+   },
+   {
+    "n": 21,
+    "name": "cand_tt_C13_bal3slow30",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 6.0
+   },
+   {
+    "n": 22,
+    "name": "cand_ffm40_C13",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 7.4
+   },
+   {
+    "n": 23,
+    "name": "cand_ssm40_C13",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 6.6
+   },
+   {
+    "n": 24,
+    "name": "cand_ff125_C13",
+    "kind": "adhoc",
+    "rc": 0,
+    "wall_s": 5.4
+   }
+  ]
+ },
+ "gate_uv": 500,
+ "base_012": {
+  "tt27": -12434.95,
+  "ffm40": -21297.49,
+  "ssm40": 132381.33,
+  "tt_small": 19759.27
+ },
+ "results": [
+  {
+   "name": "abl_tt_inMOS",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg20/40",
+    "br": "ideal"
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269294,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8887,
+   "pair_avg_uv": [
+    156620.8,
+    157860.61,
+    159116.59,
+    156459.0
+   ],
+   "D_pair_mean_uv": 157514.25,
+   "gate500_pass": false,
+   "ripple_pk_mv": 1.2904,
+   "asym_mean_mV": -0.7265,
+   "nb_mean_V": 1.1535,
+   "nb_pkpk_mV": 97.0,
+   "nd1c_minmax_V": [
+    0.258,
+    1.902
+   ],
+   "nd2c_minmax_V": [
+    0.245,
+    2.559
+   ],
+   "nd1a_minmax_V": [
+    0.264,
+    3.334
+   ],
+   "nd1b_minmax_V": [
+    0.002,
+    2.547
+   ],
+   "g1_minmax_V": [
+    -0.465,
+    1.793
+   ],
+   "idd_tran_mean_uA": 269.74,
+   "power_tran_mW": 0.8901
+  },
+  {
+   "name": "abl_tt_brMOS",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "ideal",
+    "br": "tg20/40"
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269282,
+    "v(out)": 1.649996,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8886,
+   "pair_avg_uv": [
+    -2571.66,
+    -2573.52,
+    -2572.64,
+    -2571.78
+   ],
+   "D_pair_mean_uv": -2572.4,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0237,
+   "asym_mean_mV": -0.1254,
+   "nb_mean_V": 1.1532,
+   "nb_pkpk_mV": 73.9,
+   "nd1c_minmax_V": [
+    0.194,
+    1.734
+   ],
+   "nd2c_minmax_V": [
+    0.194,
+    1.563
+   ],
+   "nd1a_minmax_V": [
+    0.233,
+    1.765
+   ],
+   "nd1b_minmax_V": [
+    0.003,
+    1.703
+   ],
+   "g1_minmax_V": [
+    1.578,
+    2.024
+   ],
+   "idd_tran_mean_uA": 267.95,
+   "power_tran_mW": 0.8842
+  },
+  {
+   "name": "abl_tt_ron1k",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "ideal",
+    "br": "ideal",
+    "ron": 1000
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000268651,
+    "v(out)": 1.649989,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8865,
+   "pair_avg_uv": [
+    79.77,
+    79.76,
+    79.75,
+    79.74
+   ],
+   "D_pair_mean_uv": 79.75,
+   "gate500_pass": true,
+   "ripple_pk_mv": 0.01,
+   "asym_mean_mV": -0.1347,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 44.8,
+   "nd1c_minmax_V": [
+    0.286,
+    1.951
+   ],
+   "nd2c_minmax_V": [
+    0.286,
+    2.026
+   ],
+   "nd1a_minmax_V": [
+    0.34,
+    3.299
+   ],
+   "nd1b_minmax_V": [
+    0.002,
+    1.118
+   ],
+   "g1_minmax_V": [
+    0.824,
+    2.352
+   ],
+   "idd_tran_mean_uA": 266.65,
+   "power_tran_mW": 0.8799
+  },
+  {
+   "name": "abl_tt_overlap",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg20/40",
+    "br": "tg20/40",
+    "gap_ns": -20
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269281,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8886,
+   "pair_avg_uv": [
+    54568.59,
+    54567.93,
+    54611.09,
+    54768.75
+   ],
+   "D_pair_mean_uv": 54629.09,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.2251,
+   "asym_mean_mV": -0.2811,
+   "nb_mean_V": 1.1526,
+   "nb_pkpk_mV": 38.1,
+   "nd1c_minmax_V": [
+    0.249,
+    1.196
+   ],
+   "nd2c_minmax_V": [
+    0.257,
+    1.53
+   ],
+   "nd1a_minmax_V": [
+    0.259,
+    1.141
+   ],
+   "nd1b_minmax_V": [
+    0.238,
+    1.101
+   ],
+   "g1_minmax_V": [
+    1.52,
+    1.806
+   ],
+   "idd_tran_mean_uA": 270.02,
+   "power_tran_mW": 0.8911
+  },
+  {
+   "name": "abl_tt_slowedge",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg20/40",
+    "br": "tg20/40",
+    "edge_ns": 20,
+    "gap_ns": 2
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269281,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8886,
+   "pair_avg_uv": [
+    -11042.29,
+    -11025.94,
+    -11010.87,
+    -10998.98
+   ],
+   "D_pair_mean_uv": -11019.52,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0226,
+   "asym_mean_mV": -29.2044,
+   "nb_mean_V": 1.153,
+   "nb_pkpk_mV": 67.3,
+   "nd1c_minmax_V": [
+    0.256,
+    1.996
+   ],
+   "nd2c_minmax_V": [
+    0.263,
+    1.573
+   ],
+   "nd1a_minmax_V": [
+    0.263,
+    2.037
+   ],
+   "nd1b_minmax_V": [
+    0.015,
+    1.957
+   ],
+   "g1_minmax_V": [
+    1.559,
+    1.821
+   ],
+   "idd_tran_mean_uA": 268.5,
+   "power_tran_mW": 0.8861
+  },
+  {
+   "name": "abl_tt_brswing18",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg20/40",
+    "br": "tg20/40",
+    "br_swing": [
+     0,
+     1.8
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269199,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8884,
+   "pair_avg_uv": [
+    -1821.87,
+    -1820.48,
+    -1819.82,
+    -1817.76
+   ],
+   "D_pair_mean_uv": -1819.98,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0165,
+   "asym_mean_mV": 0.0062,
+   "nb_mean_V": 1.153,
+   "nb_pkpk_mV": 63.6,
+   "nd1c_minmax_V": [
+    0.264,
+    1.654
+   ],
+   "nd2c_minmax_V": [
+    0.267,
+    1.61
+   ],
+   "nd1a_minmax_V": [
+    0.279,
+    1.752
+   ],
+   "nd1b_minmax_V": [
+    0.008,
+    1.507
+   ],
+   "g1_minmax_V": [
+    1.586,
+    1.793
+   ],
+   "idd_tran_mean_uA": 268.33,
+   "power_tran_mW": 0.8855
+  },
+  {
+   "name": "cand_tt_C1_mergN3",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "br": "merged_nmos3",
+    "gap_ns": 5
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269304,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8887,
+   "pair_avg_uv": [
+    -2960.37,
+    -2959.63,
+    -2959.99,
+    -2960.26
+   ],
+   "D_pair_mean_uv": -2960.06,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0016,
+   "asym_mean_mV": -0.189,
+   "nb_mean_V": 1.1524,
+   "nb_pkpk_mV": 47.1,
+   "nd1c_minmax_V": [
+    0.266,
+    1.797
+   ],
+   "nd2c_minmax_V": [
+    0.267,
+    2.084
+   ],
+   "nd1a_minmax_V": [
+    0.23,
+    1.403
+   ],
+   "nd1b_minmax_V": [
+    0.23,
+    1.403
+   ],
+   "g1_minmax_V": [
+    1.596,
+    1.795
+   ],
+   "idd_tran_mean_uA": 269.44,
+   "power_tran_mW": 0.8892
+  },
+  {
+   "name": "cand_tt_C2_mergN5s18",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "br": "merged_nmos5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.8
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.00026929,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8887,
+   "pair_avg_uv": [
+    -2300.29,
+    -2298.6,
+    -2298.81,
+    -2299.02
+   ],
+   "D_pair_mean_uv": -2299.18,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0003,
+   "asym_mean_mV": -0.1954,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 14.9,
+   "nd1c_minmax_V": [
+    0.269,
+    0.969
+   ],
+   "nd2c_minmax_V": [
+    0.269,
+    0.981
+   ],
+   "nd1a_minmax_V": [
+    0.229,
+    0.899
+   ],
+   "nd1b_minmax_V": [
+    0.229,
+    0.899
+   ],
+   "g1_minmax_V": [
+    1.596,
+    1.795
+   ],
+   "idd_tran_mean_uA": 269.43,
+   "power_tran_mW": 0.8891
+  },
+  {
+   "name": "cand_tt_C3_mergN6dum",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "br": "merged_nmos6d",
+    "gap_ns": 5
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269317,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8887,
+   "pair_avg_uv": [
+    -4737.41,
+    -4738.22,
+    -4737.44,
+    -4736.64
+   ],
+   "D_pair_mean_uv": -4737.43,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0002,
+   "asym_mean_mV": -0.1817,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 47.3,
+   "nd1c_minmax_V": [
+    0.26,
+    1.7
+   ],
+   "nd2c_minmax_V": [
+    0.262,
+    2.071
+   ],
+   "nd1a_minmax_V": [
+    0.233,
+    1.396
+   ],
+   "nd1b_minmax_V": [
+    0.233,
+    1.396
+   ],
+   "g1_minmax_V": [
+    1.595,
+    1.794
+   ],
+   "idd_tran_mean_uA": 269.43,
+   "power_tran_mW": 0.8891
+  },
+  {
+   "name": "cand_tt_C4_nmos2",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg2/4",
+    "br": "nmos2",
+    "gap_ns": 5
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000267753,
+    "v(out)": 1.649988,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8836,
+   "pair_avg_uv": [
+    29221.32,
+    29200.03,
+    29176.24,
+    29134.84
+   ],
+   "D_pair_mean_uv": 29183.11,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0559,
+   "asym_mean_mV": -0.3421,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 40.1,
+   "nd1c_minmax_V": [
+    0.301,
+    1.527
+   ],
+   "nd2c_minmax_V": [
+    0.301,
+    1.527
+   ],
+   "nd1a_minmax_V": [
+    0.377,
+    3.231
+   ],
+   "nd1b_minmax_V": [
+    0.006,
+    1.02
+   ],
+   "g1_minmax_V": [
+    0.876,
+    1.951
+   ],
+   "idd_tran_mean_uA": 267.0,
+   "power_tran_mW": 0.8811
+  },
+  {
+   "name": "cand_tt_C5_aonlyN3",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "br": "aonly_nmos3",
+    "gap_ns": 5
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.00026933,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8888,
+   "pair_avg_uv": [
+    16152.33,
+    16109.11,
+    16071.55,
+    16025.16
+   ],
+   "D_pair_mean_uv": 16089.54,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.1385,
+   "asym_mean_mV": -0.2801,
+   "nb_mean_V": 1.1528,
+   "nb_pkpk_mV": 67.2,
+   "nd1c_minmax_V": [
+    0.147,
+    1.649
+   ],
+   "nd2c_minmax_V": [
+    0.148,
+    1.653
+   ],
+   "nd1a_minmax_V": [
+    0.304,
+    3.175
+   ],
+   "nd1b_minmax_V": [
+    0.147,
+    1.649
+   ],
+   "g1_minmax_V": [
+    0.647,
+    1.897
+   ],
+   "idd_tran_mean_uA": 269.64,
+   "power_tran_mW": 0.8898
+  },
+  {
+   "name": "cand_tt_C6_mergN3ov",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "br": "merged_nmos3",
+    "gap_ns": -10
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269304,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8887,
+   "pair_avg_uv": [
+    6045.31,
+    6044.53,
+    6043.78,
+    6042.74
+   ],
+   "D_pair_mean_uv": 6044.09,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0048,
+   "asym_mean_mV": -0.228,
+   "nb_mean_V": 1.1524,
+   "nb_pkpk_mV": 48.4,
+   "nd1c_minmax_V": [
+    0.266,
+    1.797
+   ],
+   "nd2c_minmax_V": [
+    0.267,
+    2.107
+   ],
+   "nd1a_minmax_V": [
+    0.23,
+    1.407
+   ],
+   "nd1b_minmax_V": [
+    0.23,
+    1.407
+   ],
+   "g1_minmax_V": [
+    1.596,
+    1.795
+   ],
+   "idd_tran_mean_uA": 269.47,
+   "power_tran_mW": 0.8893
+  },
+  {
+   "name": "diag_tt_C2brOnly",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "ideal",
+    "br": "merged_nmos5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.8
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269291,
+    "v(out)": 1.649996,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8887,
+   "pair_avg_uv": [
+    -727.75,
+    -728.06,
+    -727.89,
+    -727.71
+   ],
+   "D_pair_mean_uv": -727.85,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0021,
+   "asym_mean_mV": -0.219,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 14.8,
+   "nd1c_minmax_V": [
+    0.266,
+    0.968
+   ],
+   "nd2c_minmax_V": [
+    0.267,
+    0.979
+   ],
+   "nd1a_minmax_V": [
+    0.225,
+    0.797
+   ],
+   "nd1b_minmax_V": [
+    0.225,
+    0.797
+   ],
+   "g1_minmax_V": [
+    1.615,
+    1.802
+   ],
+   "idd_tran_mean_uA": 269.42,
+   "power_tran_mW": 0.8891
+  },
+  {
+   "name": "diag_tt_C2inOnly",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "br": "merged_ideal",
+    "gap_ns": 5
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269327,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.8888,
+   "pair_avg_uv": [
+    -2480.71,
+    -2480.53,
+    -2480.36,
+    -2480.17
+   ],
+   "D_pair_mean_uv": -2480.44,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0,
+   "asym_mean_mV": -0.134,
+   "nb_mean_V": 1.1524,
+   "nb_pkpk_mV": 43.7,
+   "nd1c_minmax_V": [
+    0.257,
+    1.777
+   ],
+   "nd2c_minmax_V": [
+    0.259,
+    2.031
+   ],
+   "nd1a_minmax_V": [
+    0.245,
+    1.349
+   ],
+   "nd1b_minmax_V": [
+    0.245,
+    1.349
+   ],
+   "g1_minmax_V": [
+    1.595,
+    1.794
+   ],
+   "idd_tran_mean_uA": 269.45,
+   "power_tran_mW": 0.8892
+  },
+  {
+   "name": "cand_tt_C7_mergN1p5s16",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269086,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.888,
+   "pair_avg_uv": [
+    -1841.5,
+    -1840.62,
+    -1840.68,
+    -1840.74
+   ],
+   "D_pair_mean_uv": -1840.88,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0071,
+   "asym_mean_mV": -0.2077,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 10.5,
+   "nd1c_minmax_V": [
+    0.311,
+    0.777
+   ],
+   "nd2c_minmax_V": [
+    0.31,
+    0.785
+   ],
+   "nd1a_minmax_V": [
+    0.179,
+    0.948
+   ],
+   "nd1b_minmax_V": [
+    0.179,
+    0.948
+   ],
+   "g1_minmax_V": [
+    1.595,
+    1.8
+   ],
+   "idd_tran_mean_uA": 269.06,
+   "power_tran_mW": 0.8879
+  },
+  {
+   "name": "cand_tt_C8_tinyLS",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg1/2",
+    "in_swing": [
+     0.6,
+     2.7
+    ],
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269086,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.888,
+   "pair_avg_uv": [
+    17624.04,
+    69757.56,
+    133065.39,
+    -55557.93
+   ],
+   "D_pair_mean_uv": 41222.27,
+   "gate500_pass": false,
+   "ripple_pk_mv": 130.9014,
+   "asym_mean_mV": -99.4568,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 22.0,
+   "nd1c_minmax_V": [
+    0.314,
+    0.816
+   ],
+   "nd2c_minmax_V": [
+    0.271,
+    0.872
+   ],
+   "nd1a_minmax_V": [
+    0.118,
+    2.759
+   ],
+   "nd1b_minmax_V": [
+    0.118,
+    2.759
+   ],
+   "g1_minmax_V": [
+    1.374,
+    2.161
+   ],
+   "idd_tran_mean_uA": 264.21,
+   "power_tran_mW": 0.8719
+  },
+  {
+   "name": "cand_tt_C9_balIn",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg4/4",
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269086,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.888,
+   "pair_avg_uv": [
+    -1280.48,
+    -1280.18,
+    -1280.14,
+    -1280.1
+   ],
+   "D_pair_mean_uv": -1280.22,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0059,
+   "asym_mean_mV": -0.2124,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 10.4,
+   "nd1c_minmax_V": [
+    0.311,
+    0.777
+   ],
+   "nd2c_minmax_V": [
+    0.31,
+    0.785
+   ],
+   "nd1a_minmax_V": [
+    0.178,
+    0.917
+   ],
+   "nd1b_minmax_V": [
+    0.178,
+    0.917
+   ],
+   "g1_minmax_V": [
+    1.59,
+    1.8
+   ],
+   "idd_tran_mean_uA": 269.06,
+   "power_tran_mW": 0.8879
+  },
+  {
+   "name": "cand_tt_C10_slowIn",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "in_edge_ns": 20,
+    "in_gap_ns": 2,
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269086,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.888,
+   "pair_avg_uv": [
+    -982.94,
+    -982.85,
+    -982.76,
+    -982.67
+   ],
+   "D_pair_mean_uv": -982.8,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0056,
+   "asym_mean_mV": -2.8556,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 10.5,
+   "nd1c_minmax_V": [
+    0.311,
+    0.777
+   ],
+   "nd2c_minmax_V": [
+    0.31,
+    0.785
+   ],
+   "nd1a_minmax_V": [
+    0.179,
+    0.948
+   ],
+   "nd1b_minmax_V": [
+    0.179,
+    0.948
+   ],
+   "g1_minmax_V": [
+    1.595,
+    1.8
+   ],
+   "idd_tran_mean_uA": 269.0,
+   "power_tran_mW": 0.8877
+  },
+  {
+   "name": "cand_tt_C11_stagBr",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/6",
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ],
+    "br_ctr_offset_ns": -35
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269086,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.888,
+   "pair_avg_uv": [
+    38666.37,
+    38210.47,
+    36918.3,
+    34302.89
+   ],
+   "D_pair_mean_uv": 37024.51,
+   "gate500_pass": false,
+   "ripple_pk_mv": 4.1243,
+   "asym_mean_mV": -171.5753,
+   "nb_mean_V": 1.1526,
+   "nb_pkpk_mV": 10.5,
+   "nd1c_minmax_V": [
+    0.311,
+    0.777
+   ],
+   "nd2c_minmax_V": [
+    0.308,
+    0.785
+   ],
+   "nd1a_minmax_V": [
+    0.176,
+    2.637
+   ],
+   "nd1b_minmax_V": [
+    0.176,
+    2.637
+   ],
+   "g1_minmax_V": [
+    1.595,
+    1.812
+   ],
+   "idd_tran_mean_uA": 269.04,
+   "power_tran_mW": 0.8878
+  },
+  {
+   "name": "cand_tt_C12_balSlow",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg4/4",
+    "in_edge_ns": 20,
+    "in_gap_ns": 2,
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269086,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.888,
+   "pair_avg_uv": [
+    -831.61,
+    -831.53,
+    -831.45,
+    -831.38
+   ],
+   "D_pair_mean_uv": -831.49,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.0047,
+   "asym_mean_mV": -3.4508,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 10.4,
+   "nd1c_minmax_V": [
+    0.311,
+    0.777
+   ],
+   "nd2c_minmax_V": [
+    0.31,
+    0.785
+   ],
+   "nd1a_minmax_V": [
+    0.178,
+    0.917
+   ],
+   "nd1b_minmax_V": [
+    0.178,
+    0.917
+   ],
+   "g1_minmax_V": [
+    1.593,
+    1.8
+   ],
+   "idd_tran_mean_uA": 269.0,
+   "power_tran_mW": 0.8877
+  },
+  {
+   "name": "cand_tt_C13_bal3slow30",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "spec": {
+    "inp": "tg3/3",
+    "in_edge_ns": 30,
+    "in_gap_ns": 2,
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269086,
+    "v(out)": 1.649998,
+    "v(nb_cascn)": 1.152461
+   },
+   "power_op_mW": 0.888,
+   "pair_avg_uv": [
+    319.36,
+    319.33,
+    319.3,
+    319.27
+   ],
+   "D_pair_mean_uv": 319.31,
+   "gate500_pass": true,
+   "ripple_pk_mv": 0.0053,
+   "asym_mean_mV": -10.2927,
+   "nb_mean_V": 1.1525,
+   "nb_pkpk_mV": 10.5,
+   "nd1c_minmax_V": [
+    0.311,
+    0.777
+   ],
+   "nd2c_minmax_V": [
+    0.311,
+    0.785
+   ],
+   "nd1a_minmax_V": [
+    0.179,
+    0.981
+   ],
+   "nd1b_minmax_V": [
+    0.179,
+    0.981
+   ],
+   "g1_minmax_V": [
+    1.592,
+    1.8
+   ],
+   "idd_tran_mean_uA": 268.96,
+   "power_tran_mW": 0.8876
+  },
+  {
+   "name": "cand_ffm40_C13",
+   "corner": "ffm40",
+   "temp_C": -40,
+   "vdd_V": 3.6,
+   "spec": {
+    "inp": "tg3/3",
+    "in_edge_ns": 30,
+    "in_gap_ns": 2,
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269418,
+    "v(out)": 1.638,
+    "v(nb_cascn)": 1.063419
+   },
+   "power_op_mW": 0.9699,
+   "pair_avg_uv": [
+    1445.11,
+    1445.0,
+    1444.89,
+    1444.78
+   ],
+   "D_pair_mean_uv": 1444.94,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.003,
+   "asym_mean_mV": -18.8432,
+   "nb_mean_V": 1.0634,
+   "nb_pkpk_mV": 11.8,
+   "nd1c_minmax_V": [
+    0.267,
+    0.805
+   ],
+   "nd2c_minmax_V": [
+    0.267,
+    0.814
+   ],
+   "nd1a_minmax_V": [
+    0.159,
+    0.991
+   ],
+   "nd1b_minmax_V": [
+    0.159,
+    0.991
+   ],
+   "g1_minmax_V": [
+    1.593,
+    1.8
+   ],
+   "idd_tran_mean_uA": 269.52,
+   "power_tran_mW": 0.9703
+  },
+  {
+   "name": "cand_ssm40_C13",
+   "corner": "ssm40",
+   "temp_C": -40,
+   "vdd_V": 3.0,
+   "spec": {
+    "inp": "tg3/3",
+    "in_edge_ns": 30,
+    "in_gap_ns": 2,
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000246525,
+    "v(out)": 1.660829,
+    "v(nb_cascn)": 1.292193
+   },
+   "power_op_mW": 0.7396,
+   "pair_avg_uv": [
+    3040.96,
+    3046.83,
+    3053.36,
+    3060.45
+   ],
+   "D_pair_mean_uv": 3050.4,
+   "gate500_pass": false,
+   "ripple_pk_mv": 0.6135,
+   "asym_mean_mV": -2.2805,
+   "nb_mean_V": 1.2923,
+   "nb_pkpk_mV": 15.9,
+   "nd1c_minmax_V": [
+    0.276,
+    0.488
+   ],
+   "nd2c_minmax_V": [
+    0.263,
+    0.546
+   ],
+   "nd1a_minmax_V": [
+    0.086,
+    0.173
+   ],
+   "nd1b_minmax_V": [
+    0.086,
+    0.173
+   ],
+   "g1_minmax_V": [
+    1.612,
+    1.765
+   ],
+   "idd_tran_mean_uA": 245.77,
+   "power_tran_mW": 0.7373
+  },
+  {
+   "name": "cand_ff125_C13",
+   "corner": "ff125",
+   "temp_C": 125,
+   "vdd_V": 3.6,
+   "spec": {
+    "inp": "tg3/3",
+    "in_edge_ns": 30,
+    "in_gap_ns": 2,
+    "br": "merged_nmos1.5",
+    "gap_ns": 5,
+    "br_swing": [
+     0,
+     1.6
+    ]
+   },
+   "rc": 0,
+   "op": {
+    "i(vdd)": -0.000269531,
+    "v(out)": 1.638006,
+    "v(nb_cascn)": 0.9953053
+   },
+   "power_op_mW": 0.9703,
+   "pair_avg_uv": [
+    349.93,
+    349.9,
+    349.86,
+    349.83
+   ],
+   "D_pair_mean_uv": 349.88,
+   "gate500_pass": true,
+   "ripple_pk_mv": 0.0506,
+   "asym_mean_mV": -18.7222,
+   "nb_mean_V": 0.9953,
+   "nb_pkpk_mV": 13.3,
+   "nd1c_minmax_V": [
+    0.348,
+    0.967
+   ],
+   "nd2c_minmax_V": [
+    0.347,
+    0.971
+   ],
+   "nd1a_minmax_V": [
+    0.225,
+    0.845
+   ],
+   "nd1b_minmax_V": [
+    0.225,
+    0.845
+   ],
+   "g1_minmax_V": [
+    1.593,
+    1.801
+   ],
+   "idd_tran_mean_uA": 269.37,
+   "power_tran_mW": 0.9697
+  }
+ ]
+}

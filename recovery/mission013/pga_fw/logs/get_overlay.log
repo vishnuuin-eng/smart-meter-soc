@@ -1,0 +1,11 @@
+ok: direct GET normal energy 12345
+ok: mixed with-list register+profile-buffer yield
+ok: no GET hook -> temporary-failure normal
+ok: no GET hook -> temporary-failure with-list
+ok: loader -1 -> temporary-failure
+ok: GET-next resident without GET overlay -> error 16
+ok: corrupt overlay state offsets -> drop, no OOB
+ok: GET_MAIN slot valid image loads
+ok: GET_MAIN slot corrupt payload rejected (CRC)
+ok: GET_ONE slot oversize rejected
+get_overlay_test PASS

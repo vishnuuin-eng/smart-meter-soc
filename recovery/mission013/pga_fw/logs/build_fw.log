@@ -1,0 +1,83 @@
+toolchain: Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+   text	   data	    bss	    dec	    hex	filename
+  14840	      0	   1868	  16708	   4144	fw/soc_fw.elf
+fw/soc_fw.elf  :
+section                size    addr
+.text                 14708       0
+.mailbox                132   16384
+.data                     0   16516
+.bss                   1868   16520
+.riscv.attributes        63       0
+.comment                113       0
+Total                 16884
+
+
+imem reserve: 1676 B (10.2% of 16 KB; CP002-06 target >= 1639 B / image <= 14745 B)
+tb/soc_fw.hex: 16384 bytes image (4096 words), code+rodata+data-load = 14708 B
+run1 bin_bytes=14708
+0cbdb45c7347e6294f2c2ecf3046285d0d771a9eca886c7d70b459d43fa3993d  /tmp/m013_fw.BDjyHg/fw/soc_fw.elf
+3c0639a0e04ae5f8420fb71c3e0e8f0dfdb9422263a0ed8ccfb0248bea495a69  /tmp/m013_fw.BDjyHg/fw/soc_fw.bin
+2650634d649c925db40cd7f0cdf3312644c188570691e9b32f177834d130f30f  /tmp/m013_fw.BDjyHg/tb/soc_fw.hex
+   text	   data	    bss	    dec	    hex	filename
+  14840	      0	   1868	  16708	   4144	fw/soc_fw.elf
+fw/soc_fw.elf  :
+section                size    addr
+.text                 14708       0
+.mailbox                132   16384
+.data                     0   16516
+.bss                   1868   16520
+.riscv.attributes        63       0
+.comment                113       0
+Total                 16884
+
+
+imem reserve: 1676 B (10.2% of 16 KB; CP002-06 target >= 1639 B / image <= 14745 B)
+tb/soc_fw.hex: 16384 bytes image (4096 words), code+rodata+data-load = 14708 B
+run2 bin_bytes=14708
+0cbdb45c7347e6294f2c2ecf3046285d0d771a9eca886c7d70b459d43fa3993d  /tmp/m013_fw.NDbc8A/fw/soc_fw.elf
+3c0639a0e04ae5f8420fb71c3e0e8f0dfdb9422263a0ed8ccfb0248bea495a69  /tmp/m013_fw.NDbc8A/fw/soc_fw.bin
+2650634d649c925db40cd7f0cdf3312644c188570691e9b32f177834d130f30f  /tmp/m013_fw.NDbc8A/tb/soc_fw.hex
+REPRODUCIBLE bin identical
+REPRODUCIBLE elf identical
+REPRODUCIBLE hex identical
+   text	   data	    bss	    dec	    hex	filename
+    804	      0	      0	    804	    324	fw/overlay_get_main.elf
+fw/overlay_get_main.img: 804 B payload, entry +0, crc32 ea770cac
+get_main payload_bytes=804 img_bytes=820
+ea70041eaff76aeee5d5be912a752ce7a986440e4023b53691a5a25a905e286a  /tmp/m013_ovl.KxQ4Iz/fw/overlay_get_main.bin
+b58fd465c3b367ad48e14b1f427e6e57db8cc261c73bb013f28d53cb81864ac4  /tmp/m013_ovl.KxQ4Iz/fw/overlay_get_main.img
+In file included from fw/overlay_get_one.c:13:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+   text	   data	    bss	    dec	    hex	filename
+    730	      0	      0	    730	    2da	fw/overlay_get_one.elf
+fw/overlay_get_one.img: 730 B payload, entry +0, crc32 3615cc6f
+get_one payload_bytes=730 img_bytes=746
+9e61439e4a620e75bcc47891fcf36c1f0083aa907643f00c3b6183f46a1962b9  /tmp/m013_ovl.qIYgKq/fw/overlay_get_one.bin
+0eb81281ef77d85c1c07abf1bd8500b59a8168d0370793a74fcccfbac7e09a86  /tmp/m013_ovl.qIYgKq/fw/overlay_get_one.img
+In file included from fw/overlay_get_profile.c:13:
+fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+   text	   data	    bss	    dec	    hex	filename
+    508	      0	      0	    508	    1fc	fw/overlay_get_profile.elf
+fw/overlay_get_profile.img: 508 B payload, entry +0, crc32 830e406a
+get_profile payload_bytes=508 img_bytes=524
+da345fba709c64cdfbc3a89ba08f3e9792beda7d7dbf625b698e941e007a49c0  /tmp/m013_ovl.fBWO1W/fw/overlay_get_profile.bin
+669b2b27722e768f5b8272742ad14455cb24900c547aed2c8ca6d28c553d76ec  /tmp/m013_ovl.fBWO1W/fw/overlay_get_profile.img
+   text	   data	    bss	    dec	    hex	filename
+    932	      0	      0	    932	    3a4	fw/overlay_get_trunc.elf
+fw/overlay_get_trunc.img: 932 B payload, entry +0, crc32 144068e6
+get_trunc payload_bytes=932 img_bytes=948
+4742a339c313519c3f28ddfba1fb68d033c72150da21d2a27c0392f36ee19e1c  /tmp/m013_ovl.k7x5Dk/fw/overlay_get_trunc.bin
+087288dc2a75bc03da8b38245cca88459cedb321e5cdf8fb65e316d12b463542  /tmp/m013_ovl.k7x5Dk/fw/overlay_get_trunc.img
+BUILD_OK

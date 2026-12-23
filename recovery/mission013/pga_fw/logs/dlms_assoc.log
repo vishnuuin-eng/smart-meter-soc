@@ -1,0 +1,30 @@
+ok: plain GET before association dropped
+ok: LLS wrong password AARE rejected
+ok: plain GET after failed LLS still dropped
+ok: LLS correct password AARE accepted
+ok: plain GET works in LLS association
+ok: RLRQ answered with RLRE
+ok: plain GET after RLRQ dropped
+ok: HLS AARQ AARE accepted (pending)
+ok: AARE carries StoC challenge
+ok: plain GET while HLS pending dropped
+ok: HLS wrong f(StoC) ACTION result 250
+ok: failed HLS drops association
+ok: rx IC consumed even on HLS failure
+ok: HLS re-AARQ accepted
+ok: HLS correct f(StoC) ACTION success
+ok: ACTION return f(CtoS) verifies
+ok: server tx IC used + advanced in storage
+ok: HLS association established (ciphering)
+ok: plain GET in ciphering association dropped
+ok: glo-GET answered glo-GET-response
+ok: glo response deciphers to GET-response
+ok: glo tx IC advanced
+ok: replayed glo-GET (same IC) dropped
+ok: tampered glo-GET tag dropped
+ok: untampered glo-GET same IC accepted after tamper
+ok: rx IC storage tracks last accepted
+ok: no-auth AARQ rejected when not allowed
+ok: no-auth AARQ accepted when allowed
+ok: plain GET in no-auth association
+dlms_assoc_test PASS

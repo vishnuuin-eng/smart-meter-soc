@@ -1,0 +1,21 @@
+== dlms_host
+   ok: block CP002: no overlay -> temporary-failure (list)
+   dlms_host_test PASS
+   ok-checks: 59
+== dlms_assoc
+   ok: plain GET in no-auth association
+   dlms_assoc_test PASS
+   ok-checks: 29
+== overlay_dlms
+   ok SET dropped with no hook installed
+   overlay_dlms_test PASS
+   ok-checks: 27
+== overlay_loader
+   ok transport error rejected
+   overlay_test PASS
+   ok-checks: 10
+== get_overlay
+   ok: GET_ONE slot oversize rejected
+   get_overlay_test PASS
+   ok-checks: 10
+host regressions: ALL PASS

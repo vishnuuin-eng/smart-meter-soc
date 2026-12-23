@@ -1,0 +1,316 @@
+[
+ {
+  "name": "abl_tt_inMOS",
+  "corner": "tt27",
+  "temp_C": 27,
+  "vdd_V": 3.3,
+  "spec": {
+   "inp": "tg20/40",
+   "br": "ideal"
+  },
+  "rc": 0,
+  "op": {
+   "i(vdd)": -0.000269294,
+   "v(out)": 1.649998,
+   "v(nb_cascn)": 1.152461
+  },
+  "power_op_mW": 0.8887,
+  "pair_avg_uv": [
+   156620.8,
+   157860.61,
+   159116.59,
+   156459.0
+  ],
+  "D_pair_mean_uv": 157514.25,
+  "gate500_pass": false,
+  "ripple_pk_mv": 1.2904,
+  "asym_mean_mV": -0.7265,
+  "nb_mean_V": 1.1535,
+  "nb_pkpk_mV": 97.0,
+  "nd1c_minmax_V": [
+   0.258,
+   1.902
+  ],
+  "nd2c_minmax_V": [
+   0.245,
+   2.559
+  ],
+  "nd1a_minmax_V": [
+   0.264,
+   3.334
+  ],
+  "nd1b_minmax_V": [
+   0.002,
+   2.547
+  ],
+  "g1_minmax_V": [
+   -0.465,
+   1.793
+  ],
+  "idd_tran_mean_uA": 269.74,
+  "power_tran_mW": 0.8901
+ },
+ {
+  "name": "abl_tt_brMOS",
+  "corner": "tt27",
+  "temp_C": 27,
+  "vdd_V": 3.3,
+  "spec": {
+   "inp": "ideal",
+   "br": "tg20/40"
+  },
+  "rc": 0,
+  "op": {
+   "i(vdd)": -0.000269282,
+   "v(out)": 1.649996,
+   "v(nb_cascn)": 1.152461
+  },
+  "power_op_mW": 0.8886,
+  "pair_avg_uv": [
+   -2571.66,
+   -2573.52,
+   -2572.64,
+   -2571.78
+  ],
+  "D_pair_mean_uv": -2572.4,
+  "gate500_pass": false,
+  "ripple_pk_mv": 0.0237,
+  "asym_mean_mV": -0.1254,
+  "nb_mean_V": 1.1532,
+  "nb_pkpk_mV": 73.9,
+  "nd1c_minmax_V": [
+   0.194,
+   1.734
+  ],
+  "nd2c_minmax_V": [
+   0.194,
+   1.563
+  ],
+  "nd1a_minmax_V": [
+   0.233,
+   1.765
+  ],
+  "nd1b_minmax_V": [
+   0.003,
+   1.703
+  ],
+  "g1_minmax_V": [
+   1.578,
+   2.024
+  ],
+  "idd_tran_mean_uA": 267.95,
+  "power_tran_mW": 0.8842
+ },
+ {
+  "name": "abl_tt_ron1k",
+  "corner": "tt27",
+  "temp_C": 27,
+  "vdd_V": 3.3,
+  "spec": {
+   "inp": "ideal",
+   "br": "ideal",
+   "ron": 1000
+  },
+  "rc": 0,
+  "op": {
+   "i(vdd)": -0.000268651,
+   "v(out)": 1.649989,
+   "v(nb_cascn)": 1.152461
+  },
+  "power_op_mW": 0.8865,
+  "pair_avg_uv": [
+   79.77,
+   79.76,
+   79.75,
+   79.74
+  ],
+  "D_pair_mean_uv": 79.75,
+  "gate500_pass": true,
+  "ripple_pk_mv": 0.01,
+  "asym_mean_mV": -0.1347,
+  "nb_mean_V": 1.1525,
+  "nb_pkpk_mV": 44.8,
+  "nd1c_minmax_V": [
+   0.286,
+   1.951
+  ],
+  "nd2c_minmax_V": [
+   0.286,
+   2.026
+  ],
+  "nd1a_minmax_V": [
+   0.34,
+   3.299
+  ],
+  "nd1b_minmax_V": [
+   0.002,
+   1.118
+  ],
+  "g1_minmax_V": [
+   0.824,
+   2.352
+  ],
+  "idd_tran_mean_uA": 266.65,
+  "power_tran_mW": 0.8799
+ },
+ {
+  "name": "abl_tt_overlap",
+  "corner": "tt27",
+  "temp_C": 27,
+  "vdd_V": 3.3,
+  "spec": {
+   "inp": "tg20/40",
+   "br": "tg20/40",
+   "gap_ns": -20
+  },
+  "rc": 0,
+  "op": {
+   "i(vdd)": -0.000269281,
+   "v(out)": 1.649998,
+   "v(nb_cascn)": 1.152461
+  },
+  "power_op_mW": 0.8886,
+  "pair_avg_uv": [
+   54568.59,
+   54567.93,
+   54611.09,
+   54768.75
+  ],
+  "D_pair_mean_uv": 54629.09,
+  "gate500_pass": false,
+  "ripple_pk_mv": 0.2251,
+  "asym_mean_mV": -0.2811,
+  "nb_mean_V": 1.1526,
+  "nb_pkpk_mV": 38.1,
+  "nd1c_minmax_V": [
+   0.249,
+   1.196
+  ],
+  "nd2c_minmax_V": [
+   0.257,
+   1.53
+  ],
+  "nd1a_minmax_V": [
+   0.259,
+   1.141
+  ],
+  "nd1b_minmax_V": [
+   0.238,
+   1.101
+  ],
+  "g1_minmax_V": [
+   1.52,
+   1.806
+  ],
+  "idd_tran_mean_uA": 270.02,
+  "power_tran_mW": 0.8911
+ },
+ {
+  "name": "abl_tt_slowedge",
+  "corner": "tt27",
+  "temp_C": 27,
+  "vdd_V": 3.3,
+  "spec": {
+   "inp": "tg20/40",
+   "br": "tg20/40",
+   "edge_ns": 20,
+   "gap_ns": 2
+  },
+  "rc": 0,
+  "op": {
+   "i(vdd)": -0.000269281,
+   "v(out)": 1.649998,
+   "v(nb_cascn)": 1.152461
+  },
+  "power_op_mW": 0.8886,
+  "pair_avg_uv": [
+   -11042.29,
+   -11025.94,
+   -11010.87,
+   -10998.98
+  ],
+  "D_pair_mean_uv": -11019.52,
+  "gate500_pass": false,
+  "ripple_pk_mv": 0.0226,
+  "asym_mean_mV": -29.2044,
+  "nb_mean_V": 1.153,
+  "nb_pkpk_mV": 67.3,
+  "nd1c_minmax_V": [
+   0.256,
+   1.996
+  ],
+  "nd2c_minmax_V": [
+   0.263,
+   1.573
+  ],
+  "nd1a_minmax_V": [
+   0.263,
+   2.037
+  ],
+  "nd1b_minmax_V": [
+   0.015,
+   1.957
+  ],
+  "g1_minmax_V": [
+   1.559,
+   1.821
+  ],
+  "idd_tran_mean_uA": 268.5,
+  "power_tran_mW": 0.8861
+ },
+ {
+  "name": "abl_tt_brswing18",
+  "corner": "tt27",
+  "temp_C": 27,
+  "vdd_V": 3.3,
+  "spec": {
+   "inp": "tg20/40",
+   "br": "tg20/40",
+   "br_swing": [
+    0,
+    1.8
+   ]
+  },
+  "rc": 0,
+  "op": {
+   "i(vdd)": -0.000269199,
+   "v(out)": 1.649998,
+   "v(nb_cascn)": 1.152461
+  },
+  "power_op_mW": 0.8884,
+  "pair_avg_uv": [
+   -1821.87,
+   -1820.48,
+   -1819.82,
+   -1817.76
+  ],
+  "D_pair_mean_uv": -1819.98,
+  "gate500_pass": false,
+  "ripple_pk_mv": 0.0165,
+  "asym_mean_mV": 0.0062,
+  "nb_mean_V": 1.153,
+  "nb_pkpk_mV": 63.6,
+  "nd1c_minmax_V": [
+   0.264,
+   1.654
+  ],
+  "nd2c_minmax_V": [
+   0.267,
+   1.61
+  ],
+  "nd1a_minmax_V": [
+   0.279,
+   1.752
+  ],
+  "nd1b_minmax_V": [
+   0.008,
+   1.507
+  ],
+  "g1_minmax_V": [
+   1.586,
+   1.793
+  ],
+  "idd_tran_mean_uA": 268.33,
+  "power_tran_mW": 0.8855
+ }
+]

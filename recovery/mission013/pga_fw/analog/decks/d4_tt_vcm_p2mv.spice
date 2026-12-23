@@ -1,0 +1,66 @@
+d4_tt_vcm_p2mv
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.options temp=27
+.subckt bias_x vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xsrcn nb_cascn pb_tail vdd vdd pfet_03v3 w=2.5u l=2u m=1 par=1
+Xmbncs nb_cascn nb_cascn nx nx nfet_03v3 w=10u l=4u m=36 par=36
+Xmbnref nx nx vss vss nfet_03v3 w=11u l=7.9u m=6 par=6
+Xmbpref px px vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmbpcs pb_cascp pb_cascp px px pfet_03v3 w=10u l=4u m=12 par=12
+Xsrcp pb_cascp pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+.ends bias_x
+.subckt ota_chop inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1a g1 nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmp2 nd2a g2 nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnc1 na nb_cascn nd1c nd1c nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2c nd2c nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.model swchop sw(vt=0.5 vh=0.05 ron=100 roff=1e10)
+Swi1 inp g1 chop 0 swchop
+Swi2 inn g1 chop_b 0 swchop
+Swi3 inn g2 chop 0 swchop
+Swi4 inp g2 chop_b 0 swchop
+Swa1 nd1a nd1c chop 0 swchop
+Swa2 nd1a nd2c chop_b 0 swchop
+Swa3 nd2a nd2c chop 0 swchop
+Swa4 nd2a nd1c chop_b 0 swchop
+Swb1 nd1b nd1c chop 0 swchop
+Swb2 nd1b nd2c chop_b 0 swchop
+Swb3 nd2b nd2c chop 0 swchop
+Swb4 nd2b nd1c chop_b 0 swchop
+
+.ends ota_chop
+Vdd vdd 0 3.3
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_x
+Vcm vcm 0 1.652
+Vchop chop 0 PWL(0.0000u 3.3 4.8628u 3.3 4.8828u 0 9.7256u 0 9.7456u 0 9.7656u 3.3 14.6284u 3.3 14.6484u 0 19.4913u 0 19.5113u 0 19.5312u 3.3 24.3941u 3.3 24.4141u 0 29.2569u 0 29.2769u 0 29.2969u 3.3 34.1597u 3.3 34.1797u 0 39.0225u 0 39.0425u 0 39.0625u 3.3 43.9253u 3.3 43.9453u 0 48.7881u 0 48.8081u 0 48.8281u 3.3 53.6909u 3.3 53.7109u 0 58.5538u 0 58.5737u 0 58.5938u 3.3 63.4566u 3.3 63.4766u 0 68.3194u 0 68.3394u 0)
+Vchopb chop_b 0 PWL(0.0000u 0 4.8628u 0 4.8828u 0 4.9028u 3.3 9.7256u 3.3 9.7456u 0 9.7656u 0 14.6284u 0 14.6484u 0 14.6684u 3.3 19.4913u 3.3 19.5113u 0 19.5312u 0 24.3941u 0 24.4141u 0 24.4341u 3.3 29.2569u 3.3 29.2769u 0 29.2969u 0 34.1597u 0 34.1797u 0 34.1997u 3.3 39.0225u 3.3 39.0425u 0 39.0625u 0 43.9253u 0 43.9453u 0 43.9653u 3.3 48.7881u 3.3 48.8081u 0 48.8281u 0 53.6909u 0 53.7109u 0 53.7309u 3.3 58.5538u 3.3 58.5737u 0 58.5938u 0 63.4566u 0 63.4766u 0 63.4966u 3.3 68.3194u 3.3 68.3394u 0)
+Vin vin 0 1.65
+Vsv sv 0 1.65
+
+Cs vin n1 8p
+Cf out n1 1p
+Csv sv n1 0.25p
+Cl out 0 22p
+Xota vcm n1 out vdd 0 pb_tail pb_fold nb_cascn chop chop_b ota_chop
+.model swrst sw(vt=0.5 vh=0.05 ron=100 roff=1e12)
+Srst out n1 rst 0 swrst
+Vrst rst 0 PWL(0 3.3 1.9u 3.3 2u 0 60u 0)
+.tran 2n 60u 0 2n
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission013/pga_fw/analog/decks/d4_tt_vcm_p2mv.raw v(out) v(n1) v(vin) i(vdd) v(sv) v(xota.g1) v(xota.g2)
+.endc
+.end

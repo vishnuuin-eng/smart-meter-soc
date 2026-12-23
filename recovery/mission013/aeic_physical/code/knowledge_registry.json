@@ -1,0 +1,202 @@
+{
+ "entries": [
+  {
+   "applicability_limits": [
+    "ideal chop switches",
+    "ideal R (poly tempco/process unmodeled; +-20% R = +-50mV nb)",
+    "no mismatch MC",
+    "inI2 bias only; inI1.5 unqualified at corners",
+    "nb startup/POR interaction analytic only",
+    "GF180 deck as drawn; not layout/PEX"
+   ],
+   "evidence": "smrecovery011/analog/report.md s1, 20 chop sims counted",
+   "id": "KB-CHOP-001",
+   "invalidation": "MC or MOS-switch or poly-R corner run violating |D|<=500uV at any corner",
+   "reuse": "any folded-cascode chopper whose nb stack tracks ~2Vth across corners",
+   "statement": "pfet mirror w10 (12uA) -> Rnb 21k -> diode nfet w11/l7.9 m2, Cnb 10pF: nb=Vgs_diode+0.252V passes |D|<=500uV all 5 corners (+187/+298/+408/+434/+251uV), 0.78-0.97mW. [013: invalidation triggered - MOS TG switches FAIL both sizes 012; diode-nb result stands only as ideal-switch schematic evidence, see KB-CHOP-003.]",
+   "status": "INVALIDATED_AS_REALIZABLE_IDEAL_ONLY",
+   "title": "Partial-Vth-tracking diode stack for chopper nb"
+  },
+  {
+   "applicability_limits": [
+    "this OTA/bias sizing and chop rate only",
+    "window moves with inI, fold sizing, supply"
+   ],
+   "evidence": "smrecovery011/analog/report.md s1 exploration record",
+   "id": "KB-CHOP-002",
+   "invalidation": "re-sized OTA showing >=50mV constant-nb intersection with margin",
+   "reuse": "check intersection width before proposing any fixed bias node",
+   "statement": "Stiff nb intersection across corners ~1.163-1.168V (5mV); nb=1.216 fails ff-40 (+712uV), nb<=1.15 fails ss-40. OTA follower buffer rings under chop charge injection (nb pk-pk 1.22V, +887uV ff125).",
+   "status": "MEASURED_NEGATIVE",
+   "title": "Constant-nb window too narrow"
+  },
+  {
+   "applicability_limits": [
+    "sv must be AC ground between updates",
+    "corrected Cf1p sizing not yet AC/noise measured",
+    "parasitic cap at n1 unbooked"
+   ],
+   "evidence": "smrecovery011/analog/report.md s2",
+   "id": "KB-PGA-001",
+   "invalidation": "Cf1p AC run showing gain != 8 within tolerance",
+   "reuse": "any SC PGA with servo injection cap",
+   "statement": "Csv to AC-ground servo node is a shunt at n1, not feedback. Cs8/Cf0.75 measured gain 10.666 flat 1Hz-5kHz; corrected Cs8/Cf1/Csv0.25 => gain 8, dout=-0.25*dsv (analytic, not re-measured).",
+   "status": "MEASURED_PLUS_ANALYTIC",
+   "title": "PGA gain accounting: Csv is shunt, gain=Cs/Cf"
+  },
+  {
+   "applicability_limits": [
+    "ideal-integrator servo topology",
+    "digital servo DAC/buffer/update disturbance unmeasured",
+    "startup/leakage FAIL as drawn: reset across Cf + sv preset mandatory"
+   ],
+   "evidence": "smrecovery011/analog/report.md s2 (010 hypothesis disproved)",
+   "id": "KB-PGA-002",
+   "invalidation": "transistor servo OTA with finite gain showing different sign behaviour",
+   "reuse": "diagnose loop sign from injection node, not OTA input labels",
+   "statement": "Ideal integrator forces ns=vcm either way (identical AC); swap only makes servo-OTA feedback positive. Loop sign is set by cap injection inversion. Ldc=1e6H DC-path trick itself caused peaking (measurement artifact). Fix: digital charge-packet servo, sign in digital.",
+   "status": "MEASURED_NEGATIVE_PLUS_DESIGN_RULE",
+   "title": "Analog servo sign cannot be fixed by swapping integrator inputs"
+  },
+  {
+   "applicability_limits": [
+    "unchopped feedback path",
+    "300K, Cf and band as stated",
+    "chopped noise itself BLOCKED (no PSS/PNoise); nd est 0.603uV / SNDR20 est 85.8dB are estimates, SNDR_NOT_QUALIFIED"
+   ],
+   "evidence": "smrecovery011/evidence_learning/report.md s2; rules.py R2",
+   "id": "KB-PGA-003",
+   "invalidation": "PSS/PNoise or tran-noise measurement contradicting analytic integral",
+   "reuse": "gate.py --presim pga_rf check on every PGA plan",
+   "statement": "Unchopped feedback Rf noise is baseband: 100Gohm/Cf1p/gain8/40-500Hz = 1.228uVrms > 0.683679uV PGA budget; need Rf>=323Gohm or servo/reset. Small-Rf noise-only pass is false (DC corner in band). [013: nd est superseded by 012 measured-gain estimate 0.527uV tt, see KB-PGA-005; SNDR still NOT qualified.]",
+   "status": "ANALYTIC_GATED",
+   "title": "Pseudo-Rf baseband noise budget (R2)"
+  },
+  {
+   "applicability_limits": [
+    "assumed shunt/FS/downstream values as stated",
+    "harmonics/crest at Imax unbudgeted",
+    "licensed IS 16444/IEC limits TBD, no compliance claim"
+   ],
+   "evidence": "smrecovery011/evidence_learning/report.md s1",
+   "id": "KB-SYS-001",
+   "invalidation": "owner sensor freeze selecting OPTION_A scaling",
+   "reuse": "ArchitectureAgent.pga() re-derives gain feasibility for any spec",
+   "statement": "500uOhm shunt: 20mVpk=28.28Arms, PGAx8 single range 0.04-60A, Imax out 339mVpk=0.85FS (crest headroom 1.18x). Gain x4: downstream 3.25/4=0.8125uV > 0.7953uV total even noiseless. OPTION_A 5.333mVpk/Arms vs shunt 0.7071 conflict must freeze; 85dB not required for Class-1 energy (analytic) but owner-preserved.",
+   "status": "ANALYTIC_OWNER_TARGET_PRESERVED",
+   "title": "Sensor scaling: gain x8 forced, x4 impossible; scaling conflict open"
+  },
+  {
+   "applicability_limits": [
+    "sims avoided UNKNOWN",
+    "CPA UNKNOWN (no cost baseline)",
+    "rules cover 5 defect classes only; absence of DEFECT is not correctness"
+   ],
+   "evidence": "smrecovery011/evidence_learning/report.md s2, gate_results.json",
+   "id": "KB-GATE-001",
+   "invalidation": "prospective late same-class defect or FP rate >0 on clean plans",
+   "reuse": "mission012 prospective_gate.py",
+   "statement": "Retrospective: known defects 6/6, negative controls 7/7, false positives 0/9 (after fixing own hex-parser FP). Prospective protocol: --presim every batch, --precommit every artifact; count pre-caught, late same-class (target 0), FP blocking clean work, sims in stopped batches.",
+   "status": "RETROSPECTIVE_VALIDATED_PROSPECTIVE_OPEN",
+   "title": "R1-R5 pre-sim/pre-commit gate"
+  },
+  {
+   "id": "KB-CHOP-003",
+   "title": "MOS TG chop switches fail both sizes; sign flip = Ron/injection tradeoff",
+   "statement": "TG large (n20/p40) D tt -12.44mV ff-40 -21.30 ss-40 +132.4 (settling collapse); small (n5/p10) tt +19.76mV. Sign flip with size, corner spread rules out tt-tuned crossing. 011 all-corner PASS was ideal-switch only.",
+   "evidence": "mission012/analog/report.md s1, results_chop_mos*.json",
+   "status": "MEASURED_NEGATIVE",
+   "applicability_limits": [
+    "assumed TG sizing, bulks to rails, rail-to-rail gates",
+    "no clock driver/dummy/compensation",
+    "integrator SC switches still ideal ron20"
+   ],
+   "invalidation": "redesigned switch architecture passing |D|<=500uV all corners with MOS switches + MC",
+   "reuse": "DiagnosisAgent013 mos_chop_switch; require ideal control + two sizes before any chop PASS claim"
+  },
+  {
+   "id": "KB-CHOP-004",
+   "title": "Chop MC shift exceeds nominal margin; favourable draws do not qualify yield",
+   "statement": "Foundry mismatch draws PASS (tt +92/+18 vs nominal +187, ff-40 +345 vs +434) but shift 89-169uV > ff-40 margin 66uV and > inI1.5 ss-40 margin 26uV. n=2 tt, sigma/yield not qualified. inI1.5 -18% power PASS 3 corners is Pareto only if MC confirms ss-40.",
+   "evidence": "mission012/analog/report.md s3-s4",
+   "status": "MEASURED_SENSITIVITY_NOT_YIELD",
+   "applicability_limits": [
+    "ideal switches",
+    "3 draws, seeds 12345/777",
+    "poly-R +-20% PASS is assumed envelope, not foundry model"
+   ],
+   "invalidation": "MC n>=30 at ff-40/ss-40 with sigma + worst-case inside margin",
+   "reuse": "DiagnosisAgent013 mc_margin; VerificationAgent013 yield_qualified"
+  },
+  {
+   "id": "KB-PGA-004",
+   "title": "Intrinsic chop drift dominates PGA leakage; digital servo interval 0.19us",
+   "statement": "Out drift +5.02mV/chop-cycle tt = 514uV/us (514pA equiv into Cf1p, chopped input bias ~Cg*2*Vos*fchop), 385uV/us ff125. Injected leakage 10pA (10uV/us) negligible; 011 leakage framing superseded. Tracking to <100uV needs correction every 0.19us. Reset startup PASS (ideal switch, railed IC recovers cycle 1). MOS chop in PGA: drift -44mV/cycle FAIL.",
+   "evidence": "mission012/analog/report.md s6",
+   "status": "MEASURED_NEGATIVE",
+   "applicability_limits": [
+    "ideal chop/reset switches except MOS variant",
+    "base bias nb 1.231V, not inI2/diode",
+    "102.4kHz chop"
+   ],
+   "invalidation": "drift-compensated/continuous servo holding disturbance budget at practical update rate in tran",
+   "reuse": "DiagnosisAgent013 pga_servo_drift; budget servo interval = disturbance/drift before proposing update rate"
+  },
+  {
+   "id": "KB-PGA-005",
+   "title": "PGA gain 8.000 measured; noise rescale refuted; fnoicor=1 still FAILs estimate",
+   "statement": "Cs8/Cf1/Csv0.25 gain 8.000 flat 1Hz-5kHz measured. nd est 0.527uV tt (SNDR20 est 86.6dB), 0.642 ss125 (85.4), fnoicor=1 0.714uV (84.7 FAIL >0.684 max). 011 0.603/85.8 rescale refuted: inoise already input-referred, Cf changes noise/signal gain ratio only +2.7%. Stationary PSD estimate; CHOPPED_NOISE_BLOCKED, SNDR_NOT_QUALIFIED.",
+   "evidence": "mission012/analog/report.md s5",
+   "status": "MEASURED_GAIN_PLUS_ESTIMATE",
+   "applicability_limits": [
+    "stationary PSD, not cyclostationary",
+    "Rf 10Tohm DC model",
+    "sv AC ground"
+   ],
+   "invalidation": "PSS/PNoise or tran-noise contradicting estimate; foundry fnoicor clarification",
+   "reuse": "VerificationAgent013 sndr_qualified; never rescale input-referred noise by signal-gain correction"
+  },
+  {
+   "id": "KB-AFE-001",
+   "title": "Option C AFE: usable packs 1.9% only for PGAx1 MOS-Cl; reserve FAIL; growth budget < undesigned remainder/2",
+   "statement": "Total 412.886k vs usable 420.75k (+7.864k) / reserve90 408.375k (-4.511k FAIL); MIM-Cl usable -3.136k, PGAx3 -24.136k. Unproven geometry 106.194k = 25.7% (bandgap 75 + comp 15 + switches remainder 16.194). Chopper core drawn 3.806k inside switches row. Switches remainder +50% alone breaks usable (-0.233k).",
+   "evidence": "mission012/physical_fw/report.md s3, evidence/afe_ledger.json; 013 recomputation",
+   "status": "LEDGER_RECOMPUTED_NO_CLOSURE",
+   "applicability_limits": [
+    "nominal rows, several [E]/[U]",
+    "routing/guard 25% assumed",
+    "north-edge DRT impact unknown"
+   ],
+   "invalidation": "drawn cells for bandgap/comp/drivers replacing [U] rows, or owner keepout change",
+   "reuse": "agents013.afe_fit_status; VerificationAgent013 fit_claim with unproven-fraction guard"
+  },
+  {
+   "id": "KB-FW-001",
+   "title": "FW integrated size measured 16016B; arithmetic shortfall understated excluded cost",
+   "statement": "Baseline 14718B + authz/audit/keychange/sec_provision = 16016B measured (delta +1298, sec_provision alone 478B), gate margin -1271B, reserve 2.25% vs >=10%. 011 arithmetic 811B shortfall understated because excluded probe was unmeasured. GET overlay net est 2224-2294B clears alone; crypto overlay deferred (CRC-only authenticity).",
+   "evidence": "mission012/physical_fw/report.md s1",
+   "status": "MEASURED",
+   "applicability_limits": [
+    "clang 23.1.8, production flags incl -flto",
+    "DLMS glue/session/NOR/bias_valid still excluded and additive"
+   ],
+   "invalidation": "overlay build measuring net recovery + fail-closed bench",
+   "reuse": "VerificationAgent013 fw_reserve; measure excluded probes before quoting shortfall arithmetic"
+  },
+  {
+   "id": "KB-LAY-001",
+   "title": "Chop switch array cell DRC/LVS clean; geometry proven, chop performance not",
+   "statement": "chop_sw_array 4 NMOS x2 W10/L2 + dummies, ABBA centroids asserted: Magic DRC 0 hier+flat, netgen LVS PASS unique, PEX cap-only (12 caps 2.07-10.07fF), 1268.8um2/ch, Ron 1.40kohm at PHI=3.3/INP=1.65/body VSS. KLayout foundry BLOCKED (heap crash). No TG/PMOS, drivers, bootstrap or injection compensation; W10/L2 not Ron-optimized vs a chop spec (none booked).",
+   "evidence": "mission012/physical_fw/report.md s2, evidence/layout/",
+   "status": "MEASURED_CELL_ONLY",
+   "applicability_limits": [
+    "NMOS-only core",
+    "cap-only PEX, no extracted R",
+    "Ron at stated bias only; injection/Ron modulation unmeasured"
+   ],
+   "invalidation": "redesigned switch cell (012 analog FAIL) superseding geometry; KLayout deck completing",
+   "reuse": "VerificationAgent013 drc_pass deck-scope check; cell PASS never promotes block PASS"
+  }
+ ],
+ "schema": "aeic-knowledge-registry/2"
+}
