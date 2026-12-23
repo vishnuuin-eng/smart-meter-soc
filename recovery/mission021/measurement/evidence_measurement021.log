@@ -1,0 +1,83 @@
+Mission021 child B measurement/decision evidence log
+Date: 2026-12-23T09:26:31+00:00
+Simulations: 0 (synthetic traces/raw only; ngspice not executed)
+Python: Python 3.12.3
+Writes: mission021/measurement/ only (bytecode suppressed with -B)
+
+== Frozen hash verification (read-only) ==
+4b7e2f8d372ed1e2bc1074451931f8e307a7f1402ae05a8d37966c4232f0d828  mission020/measurement/extractor020.py
+9c4ab5f592576cd6180434970bb047cc4cc94a7e2b7b20355552443669862d31  mission020/measurement/ngspice_reader.py
+expected extractor020 4b7e2f8d372ed1e2bc1074451931f8e307a7f1402ae05a8d37966c4232f0d828
+expected ngspice_reader 9c4ab5f592576cd6180434970bb047cc4cc94a7e2b7b20355552443669862d31
+
+== Mission021 tests ==
+Command: cd mission021/measurement && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -B -m unittest test_measurement021 -v
+test_circuit_gate_both_signs_inclusive_500 (test_measurement021.TestDecision.test_circuit_gate_both_signs_inclusive_500) ... ok
+test_decide_four_exact_pair_means (test_measurement021.TestDecision.test_decide_four_exact_pair_means) ... ok
+test_hot_repro_requires_exceedance (test_measurement021.TestDecision.test_hot_repro_requires_exceedance) ... ok
+test_inclusive_plusminus5_edges_and_just_outside (test_measurement021.TestDecision.test_inclusive_plusminus5_edges_and_just_outside) ... ok
+test_minus572_repro_pass_circuit_fail_synthetic_unqualified (test_measurement021.TestDecision.test_minus572_repro_pass_circuit_fail_synthetic_unqualified) ... ok
+test_stored_targets_and_pair_means_kept_separate (test_measurement021.TestDecision.test_stored_targets_and_pair_means_kept_separate) ... ok
+test_frozen_hashes_match_mission021_freeze (test_measurement021.TestFrozenHashes.test_frozen_hashes_match_mission021_freeze) ... ok
+test_relocated_root_mapping (test_measurement021.TestFrozenHashes.test_relocated_root_mapping) ... ok
+test_tampered_frozen_copy_rejected (test_measurement021.TestFrozenHashes.test_tampered_frozen_copy_rejected) ... ok
+test_full_deck_variable_names_and_order (test_measurement021.TestFullDeckVariablesAndMalformed.test_full_deck_variable_names_and_order) ... ok
+test_malformed_raws_rejected (test_measurement021.TestFullDeckVariablesAndMalformed.test_malformed_raws_rejected) ... ok
+test_reference_rejects_bad_timebase_and_coverage (test_measurement021.TestFullDeckVariablesAndMalformed.test_reference_rejects_bad_timebase_and_coverage) ... ok
+test_no_extractor_sign_constant_or_import (test_measurement021.TestIndependentReference.test_no_extractor_sign_constant_or_import) ... ok
+test_reference_agrees_with_frozen_extractor (test_measurement021.TestIndependentReference.test_reference_agrees_with_frozen_extractor) ... ok
+test_sloped_offgrid_interpolation (test_measurement021.TestIndependentReference.test_sloped_offgrid_interpolation) ... ok
+test_twelve_samples_eight_residuals_four_pairs (test_measurement021.TestIndependentReference.test_twelve_samples_eight_residuals_four_pairs) ... ok
+test_019_parity_exception_rejected_in_decision (test_measurement021.TestPolarityInversionRejected.test_019_parity_exception_rejected_in_decision) ... ok
+test_inverted_trace_rejected_everywhere (test_measurement021.TestPolarityInversionRejected.test_inverted_trace_rejected_everywhere) ... ok
+test_ascii_precision_justification_arithmetic (test_measurement021.TestTimeGapTolerance.test_ascii_precision_justification_arithmetic) ... ok
+test_ascii_rounded_timebase_accepted (test_measurement021.TestTimeGapTolerance.test_ascii_rounded_timebase_accepted) ... ok
+test_gap_boundary_pass_and_fail (test_measurement021.TestTimeGapTolerance.test_gap_boundary_pass_and_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.542s
+
+OK
+exit_code=0
+
+== Mission020 measurement tests rerun (in place) ==
+Command: cd mission020/measurement && PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=. python3 -B -m unittest test_measurement020 -v
+Mapping note: Mission020 resolves siblings via Path(__file__).parents[2]
+(fourdeck_fake -> autonomy016/circuit/decks, test -> mission019/extractor);
+correct in place, breaks in relocated/staged copies without those siblings
+(e.g. mission020_stage/recovery/ has mission020/ only). Mission021
+reference021.recovery_root() ancestor-searches and fails closed instead.
+test_clipped_rejected (test_measurement020.TestExtractorNegativeControls.test_clipped_rejected) ... ok
+test_gap_and_reversal_direct (test_measurement020.TestExtractorNegativeControls.test_gap_and_reversal_direct) ... ok
+test_missing_cycles_rejected (test_measurement020.TestExtractorNegativeControls.test_missing_cycles_rejected) ... ok
+test_wrong_unit_scale_rejected (test_measurement020.TestExtractorNegativeControls.test_wrong_unit_scale_rejected) ... ok
+test_first_failure_stops_sequence (test_measurement020.TestFourDeckFake.test_first_failure_stops_sequence) ... ok
+test_four_deck_fake_pass_one_call_each (test_measurement020.TestFourDeckFake.test_four_deck_fake_pass_one_call_each) ... ok
+test_invalid_raw_and_d_mismatch_stop (test_measurement020.TestFourDeckFake.test_invalid_raw_and_d_mismatch_stop) ... ok
+test_non_fake_simulator_refused_zero_calls (test_measurement020.TestFourDeckFake.test_non_fake_simulator_refused_zero_calls) ... ok
+test_preparation_paths_and_identity (test_measurement020.TestFourDeckFake.test_preparation_paths_and_identity) ... ok
+test_full_deck_variable_order (test_measurement020.TestPolarityKnownAnswer.test_full_deck_variable_order) ... ok
+test_old_019_rejects_plus40_trace (test_measurement020.TestPolarityKnownAnswer.test_old_019_rejects_plus40_trace) ... ok
+test_plus40_raw_pipeline_and_identity_order (test_measurement020.TestPolarityKnownAnswer.test_plus40_raw_pipeline_and_identity_order) ... ok
+test_plus40_step_extracts_plus40 (test_measurement020.TestPolarityKnownAnswer.test_plus40_step_extracts_plus40) ... ok
+test_reordered_variables_same_d (test_measurement020.TestPolarityKnownAnswer.test_reordered_variables_same_d) ... ok
+test_sloped_offgrid_interpolation (test_measurement020.TestPolarityKnownAnswer.test_sloped_offgrid_interpolation) ... ok
+test_swapped_polarity_rejected_never_flipped (test_measurement020.TestPolarityKnownAnswer.test_swapped_polarity_rejected_never_flipped) ... ok
+test_varied_dx_matches_reference (test_measurement020.TestPolarityKnownAnswer.test_varied_dx_matches_reference) ... ok
+test_complex_flags (test_measurement020.TestReaderNegativeControls.test_complex_flags) ... ok
+test_duplicate_variable (test_measurement020.TestReaderNegativeControls.test_duplicate_variable) ... ok
+test_gap_above_deck_max (test_measurement020.TestReaderNegativeControls.test_gap_above_deck_max) ... ok
+test_missing_and_duplicate_header (test_measurement020.TestReaderNegativeControls.test_missing_and_duplicate_header) ... ok
+test_missing_variable (test_measurement020.TestReaderNegativeControls.test_missing_variable) ... ok
+test_nonfinite_values (test_measurement020.TestReaderNegativeControls.test_nonfinite_values) ... ok
+test_point_index_sequence (test_measurement020.TestReaderNegativeControls.test_point_index_sequence) ... ok
+test_points_mismatch_truncated_and_extra (test_measurement020.TestReaderNegativeControls.test_points_mismatch_truncated_and_extra) ... ok
+test_time_reversal_and_duplicate (test_measurement020.TestReaderNegativeControls.test_time_reversal_and_duplicate) ... ok
+test_wrong_plotname (test_measurement020.TestReaderNegativeControls.test_wrong_plotname) ... ok
+test_wrong_units_types (test_measurement020.TestReaderNegativeControls.test_wrong_units_types) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 7.270s
+
+OK
+exit_code=0

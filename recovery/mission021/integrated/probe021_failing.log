@@ -1,0 +1,7 @@
+DEFECT1 second attempt same deck spends again: calls=2 spent=2 verdict=OFFLINE_FAKE_CONTROL_PASS
+DEFECT2 lost state second debit: calls=2 verdict=OFFLINE_FAKE_CONTROL_PASS (same run/attempt/deck paid twice)
+DEFECT3 stale sentinel overwritten: pre-existing raw replaced without refusal, status=PASS_SYNTHETIC_FAKE_ONLY
+DEFECT4a silent launcher rc=0 no new artifact passes on stale raw: calls=4 status=PASS_SYNTHETIC_FAKE_ONLY
+DEFECT4b launcher rc=False passes: status=PASS_SYNTHETIC_FAKE_ONLY (False != 0 is False)
+DEFECT5 receipt dir passes: receipt.json is a directory, no receipt persisted, status=PASS_SYNTHETIC_FAKE_ONLY
+PROBE021: 6/6 appendix defects reproduced against mission020 (failing-first; runner021 must close all)
