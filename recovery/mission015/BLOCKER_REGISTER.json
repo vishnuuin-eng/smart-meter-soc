@@ -1,0 +1,163 @@
+{
+ "mission": "MISSION014",
+ "workstream": "aeic_physical",
+ "note": "014: chopper shrink 4/5 ff-40 FAIL, PGA bipolar trim mandatory f1 FAIL, MC gated OFF smoke margin warning. 12 parents open 0 retired.",
+ "counts": {
+  "start_parents": 12,
+  "new_parents": 0,
+  "retired_parents": 0,
+  "open_parents": 12,
+  "open_children": 3,
+  "corrected_children": 2,
+  "children_detail": "open: PSEUDO-RF (009), MOS-SWITCH (012), SERVO-DRIFT (012); corrected: HEX-PAD, PACK-TAIL",
+  "note": "12 + 0 - 0 = 12 parents; no parent retired in 012/013 evidence - every 012 result either retained a FAIL or scoped a PASS to cell/estimate level."
+ },
+ "blockers": [
+  {
+   "id": "SM-P0-ADC-20MV",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SNDR>=85dB/500Hz at 20mVpk AFE input (OWNER-PRESERVED 011, not relaxed)",
+   "measured": "012: PGA gain 8.000 measured; nd est 0.527uV tt / 0.642 ss125, SNDR20 est 86.6/85.4dB stationary-PSD estimate (011 85.8 rescale refuted); fnoicor=1 nd 0.714uV SNDR est 84.7 FAIL; digital servo FAIL as drawn (intrinsic chop drift 514uV/us, correction every 0.19us); MOS chop in PGA drift -44mV/cycle FAIL. CHOPPED_NOISE_BLOCKED/SNDR_NOT_QUALIFIED retained.",
+   "next": "drift compensation / continuous sign-safe servo, cyclostationary noise method, sensor scaling freeze (owner); 85dB preserved",
+   "children": [
+    {
+     "id": "SM-P0-ADC-20MV.PSEUDO-RF",
+     "status": "FAIL",
+     "discovered": "SM-RECOVERY-009",
+     "measured": "pseudo-Rf 100Gohm input-ref noise 1.23uVrms 40-500Hz unchopped; needs >=2.4Tohm for 0.25uV or servo/reset",
+     "next": "PGA servo/reset Rf design; rule R2 regression in evidence_learning"
+    },
+    {
+     "id": "SM-P0-ADC-20MV.SERVO-DRIFT",
+     "status": "FAIL",
+     "discovered": "MISSION012",
+     "measured": "intrinsic chop drift 514uV/us tt (385 ff125) dominates leakage 10uV/us; servo correction every 0.19us needed, digital servo FAIL as drawn",
+     "next": "drift compensation / continuous servo / larger Cf / lower fchop"
+    }
+   ]
+  },
+  {
+   "id": "SM-P0-FLICKER",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SNDR>=85dB fnoicor=1",
+   "measured": "012: PGA tt fnoicor=1 inoise@102.4k 21.79nV/rtHz, nd est 0.714uV >0.684 max, SNDR20 est 84.7dB FAIL (flicker significant even at chop frequency). Prior: 78.5-78.7dB, k<=1.320, f1 3.38x.",
+   "next": "foundry model query S1 reserved; chop/flicker mitigation if mandated",
+   "children": []
+  },
+  {
+   "id": "SM-P0-CHOP-COLD",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SC err<=500uV cold",
+   "measured": "012: MOS TG switches FAIL catastrophic both sizes (tt large -12.44mV, ff-40 -21.30mV, ss-40 +132.4mV settling collapse, tt small +19.76mV sign flip) - 011 ideal-switch all-corner PASS NOT realizable as drawn. Poly-R +-20% worst-direction PASS (assumed envelope). MC draws PASS but shift 89-169uV > ff-40 margin 66uV, yield NOT qualified. inI1.5 -18% power PASS 3 corners, ss-40 margin 26uV binding (< MC shift magnitude).",
+   "next": "P0 switch architecture redesign (dummy/bootstrap/bottom-plate/level-shift/input-only chop/edge-rate) bounded screen; MC n>=30 ff-40/ss-40; inI1.5 ss125/ff125 completion",
+   "children": [
+    {
+     "id": "SM-P0-CHOP-COLD.MOS-SWITCH",
+     "status": "FAIL",
+     "discovered": "MISSION012",
+     "measured": "MOS TG both sizes FAIL, sign flip with size (Ron/settling vs charge injection); ideal-switch PASS not realizable as drawn",
+     "next": "switch architecture redesign screen (P0)"
+    }
+   ]
+  },
+  {
+   "id": "SM-P0-AFE-AREA",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "AFE<=0.330mm2",
+   "measured": "012 Option C 1650x275: total 412.886k (PGAx1 MOS-Cl), usable margin +7.864k (1.9%), reserve-90% -4.511k FAIL; MIM-Cl usable -3.136k FAIL; PGAx3 usable -24.136k FAIL. Chopper core drawn 1.269k/ch x3=3.806k inside switches row; remainder 16.194k level-shift/driver/bootstrap undesigned. Unproven geometry 106.194k = 25.7% of total. Growth budget before usable FAIL (7.864k) < half the undesigned switches remainder (8.097k). 013 recomputation roll-up consistent. No closure claim.",
+   "next": "drawn bandgap/comp/switch-driver cells or keepout renegotiation (owner); PGA cap technology decision on critical path",
+   "children": []
+  },
+  {
+   "id": "SM-P0-ROUTING",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "DRT 0 violations",
+   "measured": "259 iter4: short73% M2/M3, keepout band34%, VDD/VSS45%; experiments prepared not launched",
+   "next": "A0 reserved owner",
+   "children": []
+  },
+  {
+   "id": "SM-P0-FOUNDRY-DRC",
+   "sev": "P0",
+   "status": "BLOCKED",
+   "criterion": "KLayout foundry deck completes",
+   "measured": "012: chop_sw_array Magic DRC 0 hier+flat, netgen LVS PASS unique, PEX cap-only, 1268.8um2/ch, Ron 1.40kohm at stated bias; KLayout foundry deck BLOCKED again (Heap lost DeepShapeStore crash, 0.28.16) - cell geometry proven, foundry DRC not.",
+   "next": "owner install >=0.30.9 decision (reserved)",
+   "children": []
+  },
+  {
+   "id": "SM-P1-POR",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "raw nb overshoot<=50mV",
+   "measured": "bias_valid gate proposal 27/27 bench PASS not integrated; raw overshoot retained",
+   "next": "POR42 reserved",
+   "children": []
+  },
+  {
+   "id": "SM-P1-FW-MEM",
+   "sev": "P1",
+   "status": "CONDITIONAL_PASS",
+   "criterion": "FW+authz in 16KB >=10% reserve",
+   "measured": "012 cap-1 retry RESOLVED integrated size measured 16016B, delta +1298B, gate margin -1271B FAIL, reserve 368B=2.25% (gate >=10%); sec_provision 478B measured (011 excluded probe). GET overlay net est 2224-2294B clears 1271B alone. Exclusions additive: DLMS glue/session/NOR/bias_valid.",
+   "next": "GET-cluster overlay first (own build cap + fail-closed bench), sec_provision second; crypto overlay only after signing",
+   "children": [
+    {
+     "id": "SM-P1-FW-MEM.HEX-PAD",
+     "status": "CORRECTED",
+     "discovered": "SM-RECOVERY-008, fixed 009",
+     "measured": "build_soc_fw.sh appended whole NOP words unaligned: 16382B image, 416 rotated pad words; fixed via imem_image.py, 11/11 tests + tb_soc_fw PASS",
+     "next": "full FW rebuild identity check (pinned clang) still open; rule R3 regression"
+    },
+    {
+     "id": "SM-P1-FW-MEM.PACK-TAIL",
+     "status": "CORRECTED",
+     "discovered": "SM-RECOVERY-009 (second instance)",
+     "measured": "pack_boot_image.py tail pad 13 13/13 13 13 not NOP; fixed via pad_to_word; CRC of non-aligned packed images changes, repack fixtures",
+     "next": "repack any pre-packed slot images; rule R3 regression"
+    }
+   ]
+  },
+  {
+   "id": "SM-P1-SECURITY",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "authenticated boot/overlay",
+   "measured": "012: sec_provision 478B measured resident cost; crypto cluster overlay arithmetically clears FW need but DEFERRED (CRC-only overlay authenticity). Authenticated boot still not built.",
+   "next": "ROM RoT / overlay signing plan before crypto relocation",
+   "children": []
+  },
+  {
+   "id": "SM-P1-METROLOGY",
+   "sev": "P1",
+   "status": "CONDITIONAL_PASS",
+   "criterion": "Class1 IS16444 (licensed limits TBD)",
+   "measured": "R-EN worst 0.387-0.454% vs proposed 0.5% internal; 011 analytic: energy-noise term negligible vs systematic gain/phase/offset terms, SNDR85 neither necessary (for energy) nor sufficient (for Class1); sensor scaling conflict open (see ADC-20MV)",
+   "next": "licensed standards, sensor selection/characterisation, end-to-end chain",
+   "children": []
+  },
+  {
+   "id": "SM-P1-OFFSET-MC",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "offset sigma<=0.70mV, cold SC<=500uV",
+   "measured": "012 chop MC: 3 foundry-mismatch draws PASS, shift 89-169uV exceeds ff-40 nominal margin 66uV and inI1.5 ss-40 margin 26uV; sigma/yield NOT qualified (n=2 tt). Prior C05 sigma 0.720mV FAIL retained.",
+   "next": "MC n>=30 binding corners after switch redesign; PhaseB HOLD",
+   "children": []
+  },
+  {
+   "id": "SM-P2-STANDARDS",
+   "sev": "P2",
+   "status": "BLOCKED",
+   "criterion": "numeric IS/IEC limits",
+   "measured": "TBD licensed texts",
+   "next": "owner procurement",
+   "children": []
+  }
+ ]
+}

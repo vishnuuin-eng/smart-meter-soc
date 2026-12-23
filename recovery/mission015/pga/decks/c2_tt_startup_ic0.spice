@@ -1,0 +1,26 @@
+c2_tt_startup_ic0
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.options temp=27
+Vdd vdd 0 3.3
+Vcm vcm 0 1.65
+Vvhi vhi 0 1.9060
+Vphia phia 0 PWL(0 0 0.2u 0 0.22u 3.3 2.2u 3.3 2.22u 0 9.97u 0 9.99u 3.3 11.97u 3.3 11.99u 0 20u 0)
+Vphiab phiab 0 PWL(0 3.3 0.2u 3.3 0.22u 0 2.2u 0 2.22u 3.3 9.97u 3.3 9.99u 0 11.97u 0 11.99u 3.3 20u 3.3)
+Vphib phib 0 PWL(0 0 2.4u 0 2.42u 3.3 4.4u 3.3 4.42u 0 12.17u 0 12.19u 3.3 14.17u 3.3 14.19u 0 20u 0)
+Vphibb phibb 0 PWL(0 3.3 2.4u 3.3 2.42u 0 4.4u 0 4.42u 3.3 12.17u 3.3 12.19u 0 14.17u 0 14.19u 3.3 20u 3.3)
+Xpktan vhi phia ctop 0 nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xpktap vhi phiab ctop vdd pfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xpktbn n1 phib ctop 0 nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xpktbp n1 phibb ctop vdd pfet_03v3 w=0.6u l=0.5u m=1 par=1
+Ccomp ctop vcm 20f
+Cf n1 vcm 1p
+Rn1 n1 vcm 1e12
+.ic v(ctop)=0 v(n1)=1.65
+.tran 2n 20u 0 2n uic
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission015/pga/decks/c2_tt_startup_ic0.raw v(ctop) v(n1)
+.endc
+.end

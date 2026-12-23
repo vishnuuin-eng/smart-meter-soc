@@ -1,0 +1,25 @@
+c1_ss125_hold100us
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.options temp=125
+Vdd vdd 0 3.0
+Vcm vcm 0 1.65
+Vvhi vhi 0 2.0000
+Vphia phia 0 PWL(0 3.0 2u 3.0 2.02u 0 110u 0)
+Vphiab phiab 0 PWL(0 0 2u 0 2.02u 3.0 110u 3.0)
+Vphib phib 0 PWL(0 0 102.2u 0 102.22u 3.0 104.2u 3.0 104.22u 0 110u 0)
+Vphibb phibb 0 PWL(0 3.0 102.2u 3.0 102.22u 0 104.2u 0 104.22u 3.0 110u 3.0)
+Xpktan vhi phia ctop 0 nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xpktap vhi phiab ctop vdd pfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xpktbn n1 phib ctop 0 nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xpktbp n1 phibb ctop vdd pfet_03v3 w=0.6u l=0.5u m=1 par=1
+Ccomp ctop vcm 20f
+Cf n1 vcm 1p
+Rn1 n1 vcm 1e12
+.tran 2n 110u 0 2n uic
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission015/pga/decks/c1_ss125_hold100us.raw v(ctop) v(n1)
+.endc
+.end

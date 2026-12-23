@@ -1,0 +1,513 @@
+{
+ "mission": "MISSION015 workstream C (MC precondition + AEIC R9)",
+ "production": "NOT approved; reserved gates untouched; no push/zip",
+ "blockers": {
+  "parents_open": 12,
+  "retired": 0,
+  "note": "unchanged; MC gated off retires nothing"
+ },
+ "decks_run_this_workstream": 0,
+ "large_mc_run": false,
+ "nominal_014_best_uV": {
+  "tt27": -53.23,
+  "ff125": -265.01,
+  "ss125": -75.55,
+  "ssm40": 241.14,
+  "ffm40": 793.24
+ },
+ "mc_precondition": {
+  "allowed": false,
+  "per_corner": {
+   "tt27": {
+    "D_nominal_uV": -53.23,
+    "abs_D_uV": 53.23,
+    "margin_to_gate_uV": 446.77,
+    "margin_to_precond_limit_uV": 296.77,
+    "sigma_budget_uV_if_mean_eq_nominal": 148.92,
+    "precondition_pass": true
+   },
+   "ff125": {
+    "D_nominal_uV": -265.01,
+    "abs_D_uV": 265.01,
+    "margin_to_gate_uV": 234.99,
+    "margin_to_precond_limit_uV": 84.99,
+    "sigma_budget_uV_if_mean_eq_nominal": 78.33,
+    "precondition_pass": true
+   },
+   "ss125": {
+    "D_nominal_uV": -75.55,
+    "abs_D_uV": 75.55,
+    "margin_to_gate_uV": 424.45,
+    "margin_to_precond_limit_uV": 274.45,
+    "sigma_budget_uV_if_mean_eq_nominal": 141.48,
+    "precondition_pass": true
+   },
+   "ssm40": {
+    "D_nominal_uV": 241.14,
+    "abs_D_uV": 241.14,
+    "margin_to_gate_uV": 258.86,
+    "margin_to_precond_limit_uV": 108.86,
+    "sigma_budget_uV_if_mean_eq_nominal": 86.29,
+    "precondition_pass": true
+   },
+   "ffm40": {
+    "D_nominal_uV": 793.24,
+    "abs_D_uV": 793.24,
+    "margin_to_gate_uV": -293.24,
+    "margin_to_precond_limit_uV": -443.24,
+    "sigma_budget_uV_if_mean_eq_nominal": -97.75,
+    "precondition_pass": false
+   }
+  },
+  "rule": "|D_nom|<=350uV all 5 corners",
+  "blocking_corner": "ffm40",
+  "cross_check_vs_014_gate": {
+   "import_014_error": null,
+   "c13_013": {
+    "allowed_015": false,
+    "allowed_014": false,
+    "agree": true
+   },
+   "best_014": {
+    "allowed_015": false,
+    "allowed_014": false,
+    "agree": true
+   }
+  }
+ },
+ "base_deck_audits": {
+  "tt27": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "typical",
+   "temp_C": 27.0,
+   "vdd_V": 3.3,
+   "sha256": "dc151d263ae8593eab6506fdd9f536a72182e2ca7c22392e7feae6ca9ae7d07e"
+  },
+  "ff125": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "ff",
+   "temp_C": 125.0,
+   "vdd_V": 3.6,
+   "sha256": "305633cd1de6927031408329a1fa79b44c0419886ae77ee1f10c2ff4439a51cb"
+  },
+  "ss125": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "ss",
+   "temp_C": 125.0,
+   "vdd_V": 3.0,
+   "sha256": "16e516d1d19de0e2223e098c81cdd11dd33d45775d63e752208ae61fa062c5f4"
+  },
+  "ssm40": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "ss",
+   "temp_C": -40.0,
+   "vdd_V": 3.0,
+   "sha256": "ce316fb633a9ccf874f4b4d6c19ce56e3231bfb5a110ab7e8157e1060b5d9a74"
+  },
+  "ffm40": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "ff",
+   "temp_C": -40.0,
+   "vdd_V": 3.6,
+   "sha256": "27617b4498b01bc5758559cf5010d2bf0a836d9d3eabc45b5d133f153001bf2e"
+  }
+ },
+ "protocol_summary": {
+  "primary_corner": "ffm40",
+  "secondary_corner": "ssm40",
+  "planned_decks_primary": 30,
+  "planned_decks_total_both_cold": 60,
+  "deck_list_in": "protocol.json deck_list seq 1-60",
+  "stats_plan_in": "protocol.json stats_plan"
+ },
+ "r9": {
+  "seeded": [
+   {
+    "case": "014_shrink_w06_qualified",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "sign-flipping required compensation [-265.01, 793.24] across corners closed by fixed_rail: fixed/unipolar mechanism cannot cover both signs (014 chopper cold+/warm- D; PGA Q_req -1.27..+5.11 fC) -- tracking rail / bipolar trim evidence required",
+     "D PASS at ['ss125', 'ssm40'] bought with fold plateau <0.3V (min 0.121V): starvation, not headroom (014 shrink ss-40 fold 0.121V); fold restoration (nb_cascn raise) / tracking rail + gain/settling re-verify required before qualified claim"
+    ],
+    "quantities": {
+     "compensation_kind": "fixed_rail",
+     "required_span": [
+      -265.01,
+      793.24
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "fold_min_V": 0.121,
+     "fold_starved_corners": [
+      "ss125",
+      "ssm40"
+     ]
+    }
+   },
+   {
+    "case": "014_shrink_fail_retained",
+    "expected": "PASS",
+    "got": "PASS",
+    "match": true,
+    "defects": [],
+    "quantities": {
+     "compensation_kind": "fixed_rail",
+     "required_span": [
+      -265.01,
+      793.24
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "fold_min_V": 0.121,
+     "fold_starved_corners": [
+      "ss125",
+      "ssm40"
+     ]
+    }
+   },
+   {
+    "case": "014_pga_fixed_tt_packet_trim_qualified",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "sign-flipping required compensation [-1.27, 5.11] across corners closed by unipolar_trim: fixed/unipolar mechanism cannot cover both signs (014 chopper cold+/warm- D; PGA Q_req -1.27..+5.11 fC) -- tracking rail / bipolar trim evidence required",
+     "compensation range [0,5.11] does not cover required span [-1.27,5.11] with 20% headroom each side (need [-2.55,6.39]); corner/MC excursion beyond measured span is unbudgeted"
+    ],
+    "quantities": {
+     "compensation_kind": "unipolar_trim",
+     "required_span": [
+      -1.27,
+      5.11
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "range": [
+      0.0,
+      5.11
+     ],
+     "range_needed_with_margin": [
+      -2.546,
+      6.386
+     ]
+    }
+   },
+   {
+    "case": "014_pga_fixed_trim_screen_only",
+    "expected": "PASS",
+    "got": "PASS",
+    "match": true,
+    "defects": [],
+    "quantities": {
+     "compensation_kind": "unipolar_trim",
+     "required_span": [
+      -1.27,
+      5.11
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp"
+    }
+   },
+   {
+    "case": "synthetic_tracking_rail_fold_restored",
+    "expected": "PASS",
+    "got": "PASS",
+    "match": true,
+    "defects": [],
+    "quantities": {
+     "compensation_kind": "tracking_rail+fold_restoration",
+     "required_span": [
+      -90,
+      110
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "range": [
+      -200,
+      200
+     ],
+     "range_needed_with_margin": [
+      -130.0,
+      150.0
+     ],
+     "fold_min_V": 0.36,
+     "fold_starved_corners": [],
+     "measured_corners": [
+      "tt27",
+      "ff125",
+      "ss125",
+      "ssm40",
+      "ffm40"
+     ]
+    }
+   },
+   {
+    "case": "synthetic_bipolar_trim_covers_span",
+    "expected": "PASS",
+    "got": "PASS",
+    "match": true,
+    "defects": [],
+    "quantities": {
+     "compensation_kind": "bipolar_tracking_trim",
+     "required_span": [
+      -1.27,
+      5.11
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "range": [
+      -3.0,
+      7.0
+     ],
+     "range_needed_with_margin": [
+      -2.546,
+      6.386
+     ],
+     "quant_residual_worst": 0.9996,
+     "trim_bits_needed_for_span": 9,
+     "measured_corners": [
+      "tt27",
+      "ss125",
+      "ffm40",
+      "ssm40"
+     ]
+    }
+   },
+   {
+    "case": "bipolar_range_too_narrow",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "compensation range [-1.27,5.11] does not cover required span [-1.27,5.11] with 20% headroom each side (need [-2.55,6.39]); corner/MC excursion beyond measured span is unbudgeted"
+    ],
+    "quantities": {
+     "compensation_kind": "bipolar_trim",
+     "required_span": [
+      -1.27,
+      5.11
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "range": [
+      -1.27,
+      5.11
+     ],
+     "range_needed_with_margin": [
+      -2.546,
+      6.386
+     ],
+     "measured_corners": [
+      "tt27",
+      "ss125",
+      "ffm40",
+      "ssm40"
+     ]
+    }
+   },
+   {
+    "case": "tracking_claimed_tt_only",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "tracking/bipolar mechanism qualified on measured corners ['tt27']: need >=2 corners incl. a cold (<=-40C) corner -- single-point (tt) trim evidence is exactly the 014 PGA failure mode"
+    ],
+    "quantities": {
+     "compensation_kind": "bipolar_tracking_trim",
+     "required_span": [
+      -1.27,
+      5.11
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "range": [
+      -3.0,
+      7.0
+     ],
+     "range_needed_with_margin": [
+      -2.546,
+      6.386
+     ],
+     "measured_corners": [
+      "tt27"
+     ]
+    }
+   },
+   {
+    "case": "fold_restoration_claimed_still_starved",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "compensation range [-1000,1000] does not cover required span [-265.01,793.24] with 20% headroom each side (need [-477,1e+03]); corner/MC excursion beyond measured span is unbudgeted",
+     "fold restoration claimed but fold still <0.3V at ['ss125', 'ssm40'] (min 0.121V): restoration not shown"
+    ],
+    "quantities": {
+     "compensation_kind": "fold_restoration",
+     "required_span": [
+      -265.01,
+      793.24
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "range": [
+      -1000,
+      1000
+     ],
+     "range_needed_with_margin": [
+      -476.66,
+      1004.89
+     ],
+     "fold_min_V": 0.121,
+     "fold_starved_corners": [
+      "ss125",
+      "ssm40"
+     ],
+     "measured_corners": [
+      "tt27",
+      "ff125",
+      "ss125",
+      "ssm40",
+      "ffm40"
+     ]
+    }
+   },
+   {
+    "case": "trim_resolution_too_coarse",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "trim step 0.0978 x sensitivity 102: worst quantisation residual 4.99 > allowance 1"
+    ],
+    "quantities": {
+     "compensation_kind": "bipolar_tracking_trim",
+     "required_span": [
+      -1.27,
+      5.11
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp",
+     "range": [
+      -3.0,
+      7.0
+     ],
+     "range_needed_with_margin": [
+      -2.546,
+      6.386
+     ],
+     "quant_residual_worst": 4.9878,
+     "measured_corners": [
+      "tt27",
+      "ss125",
+      "ffm40",
+      "ssm40"
+     ]
+    }
+   },
+   {
+    "case": "missing_range_abstain",
+    "expected": "ABSTAIN",
+    "got": "ABSTAIN",
+    "match": true,
+    "defects": [],
+    "quantities": {
+     "compensation_kind": "bipolar_trim",
+     "required_span": [
+      -1.27,
+      5.11
+     ],
+     "sign_flip": true,
+     "sign_source": "required_comp"
+    }
+   },
+   {
+    "case": "missing_evidence_abstain",
+    "expected": "ABSTAIN",
+    "got": "ABSTAIN",
+    "match": true,
+    "defects": [],
+    "quantities": {}
+   }
+  ],
+  "seeded_match": "12/12",
+  "thresholds": {
+   "FOLD_MIN_V": 0.3,
+   "SPAN_MARGIN_FRAC": 0.2
+  }
+ },
+ "knowledge": {
+  "entries_before": 15,
+  "entries_after": 16,
+  "new": [
+   "KB-CHOP-006"
+  ]
+ },
+ "metrics": {
+  "CPA": "UNKNOWN (unchanged)",
+  "sims_avoided": "UNKNOWN; 30-60 MC decks not spent while precondition FAILs is protocol gating, not a measured saving claim"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "registry_delta": "15 entries (mission014 KB-CHOP-005) -> 16 with KB-CHOP-006; prior registry files NOT modified in place",
+ "entries": [
+  {
+   "id": "KB-CHOP-006",
+   "title": "Opposite-corner sign-flip errors cannot be closed by fixed/unipolar compensation (rule R9)",
+   "statement": "014: chopper swing-up helped ff-40 but worsened ss-40; shrink w0.6 passes 4/5 corners (tt-53/ff125-265/ss125-76/ss-40+241uV) with ff-40+793 FAIL, D sign flip cold+/warm-, ss fold starved 0.121V. PGA fixed tt packet residual -372/-72/-653uV/us, Q_req -1.27..+5.11fC sign flip. Qualified claims closed by fixed rail/sizing or unipolar/single-point trim over a sign-flipping span, range without 20% span headroom, starvation-bought D pass (fold<0.30V any corner), or tracking claimed on tt-only evidence are DEFECT under R9; honest fail-retained/screen scoping is not. MC precondition consequence: ff-40 793>350uV blocks n=30 MC (015).",
+   "evidence": "mission014 chopper/report.md, pga/report.md, CHECKPOINT.md; mission015/mc_aeic code/r9_gate.py seeded cases in results.json",
+   "status": "MEASURED_NEGATIVE_PLUS_EXECUTABLE_GATE",
+   "applicability_limits": [
+    "20% span headroom and 0.30V fold are stated heuristics, not foundry limits",
+    "chopper required_comp proxy = signed D; a real tracking rail must state its own range in volts and be measured per corner",
+    "synthetic PASS cases prove gate logic, not circuit performance; no tracking-rail/bipolar circuit measured yet"
+   ],
+   "invalidation": "MOS tracking-rail/fold-restored chopper or bipolar tracking trim measured at >=2 corners incl cold, range covering span+margin, fold>=0.30V, nominal |D|<=350uV all corners, then MC n=30 per 015 protocol",
+   "reuse": "r9_gate.check_r9 preclaim; mc_gate015.precondition before spending MC decks"
+  }
+ ]
+}
