@@ -1,0 +1,32 @@
+Mission022 workstream B measurement evidence (0 sims, synthetic non-GF180 fixtures)
+Date: 2026-12-23T10:05:32+00:00  Python: Python 3.12.3
+Cmd: PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s mission022/measurement -p 'test_*.py' -v
+test_fixture_is_non_gf180_and_unqualified (test_measurement022.TestFixtureBoundaryAndFrozen.test_fixture_is_non_gf180_and_unqualified) ... ok
+test_frozen_extractor_reader_hashes_unchanged (test_measurement022.TestFixtureBoundaryAndFrozen.test_frozen_extractor_reader_hashes_unchanged) ... ok
+test_22_and_24_column_raws_rejected (test_measurement022.TestFull23Format.test_22_and_24_column_raws_rejected) ... ok
+test_deck_write_vars_are_22_plus_time_is_23 (test_measurement022.TestFull23Format.test_deck_write_vars_are_22_plus_time_is_23) ... ok
+test_full23_raw_parses_columns_exact_and_measures (test_measurement022.TestFull23Format.test_full23_raw_parses_columns_exact_and_measures) ... ok
+test_reordered_renamed_wrongtype_rejected (test_measurement022.TestFull23Format.test_reordered_renamed_wrongtype_rejected) ... ok
+test_token_and_nonfinite_defects_rejected (test_measurement022.TestFull23Format.test_token_and_nonfinite_defects_rejected) ... ok
+test_12_8_4_d_hand_computed (test_measurement022.TestIntermediates.test_12_8_4_d_hand_computed) ... ok
+test_extractor_reference_agree_every_stage (test_measurement022.TestIntermediates.test_extractor_reference_agree_every_stage) ... ok
+test_same_d_different_intermediates_fails_stage_check (test_measurement022.TestIntermediates.test_same_d_different_intermediates_fails_stage_check) ... ok
+test_all_decks_stored_edges_and_circuit_gate (test_measurement022.TestSingleRuleDecision.test_all_decks_stored_edges_and_circuit_gate) ... ok
+test_decide_four_stored_targets (test_measurement022.TestSingleRuleDecision.test_decide_four_stored_targets) ... ok
+test_discriminating_edges_81_838_and_91_838 (test_measurement022.TestSingleRuleDecision.test_discriminating_edges_81_838_and_91_838) ... ok
+test_discriminating_edges_hot_seed109 (test_measurement022.TestSingleRuleDecision.test_discriminating_edges_hot_seed109) ... ok
+test_one_verdict_no_pair_mean_verdict_field (test_measurement022.TestSingleRuleDecision.test_one_verdict_no_pair_mean_verdict_field) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 9.834s
+
+OK
+exit=0
+
+Mission021 measurement rerun (frozen, read-only):
+.....................
+----------------------------------------------------------------------
+Ran 21 tests in 2.429s
+
+OK
+sims_spent=0 ngspice_executed=no version_probe=no
