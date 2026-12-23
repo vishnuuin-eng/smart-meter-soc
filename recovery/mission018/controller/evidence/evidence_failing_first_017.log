@@ -1,0 +1,45 @@
+$ python3 resume_probe.py --before   # frozen mission017 controller (sha256 4d40e397c91bf5312e836faeea0482df730b2e2ca1c4a54bf2d22c77c9cf9df9)
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/controller/resume_probe.py", line 179, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/controller/resume_probe.py", line 175, in main
+    return run_all()
+           ^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/controller/resume_probe.py", line 152, in run_all
+    row = scenario(RecoveryController, fault, mode)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/controller/resume_probe.py", line 106, in scenario
+    assert rep["reason"] == first["reason"], \
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('cost2', 'same', "experiment 'B' reported cost_sims=2 against reserve 1 (max_sims 10): discrepancy quarantined and visible, never a pass, no further dispatch", "experiment 'A' reported cost_sims=2 against reserve 1 (max_sims 10): discrepancy quarantined and visible, never a pass, no further dispatch")
+exit=1
+
+$ PYTHONPATH=<mission017/controller>:/tmp/m018_before_test python3 -m unittest test_recovery_controller018   # final 018 suite vs frozen 017 controller
+controller under test: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission017/controller/recovery_controller.py
+FAIL: test_faults_same_and_resume (test_recovery_controller018.TestProbeFaultsPersist.test_faults_same_and_resume) (fault='BLOCKED', mode='resume')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m018_before_test/test_recovery_controller018.py", line 167, in test_faults_same_and_resume
+    self.assertEqual(rep["status"], status)
+AssertionError: 'VERIFIED_PASS' != 'ESCALATED_BLOCKED'
+- VERIFIED_PASS
++ ESCALATED_BLOCKED
+
+
+======================================================================
+FAIL: test_process_restart_resume_still_stopped (test_recovery_controller018.TestProbeFaultsPersist.test_process_restart_resume_still_stopped)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/m018_before_test/test_recovery_controller018.py", line 214, in test_process_restart_resume_still_stopped
+    self.assertEqual(out["s1"], status)
+AssertionError: 'VERIFIED_PASS' != 'DEFECT_LEDGER_DISCREPANCY'
+- VERIFIED_PASS
++ DEFECT_LEDGER_DISCREPANCY
+
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.151s
+
+FAILED (failures=26, errors=20)
+exit=1
