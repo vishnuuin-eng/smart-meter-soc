@@ -1,0 +1,15 @@
+real fw/soc_fw.bin: len=14718 len%4=2 image_len=16382 (want 16384) non-NOP pad words=416 first bad word[3680]=0x00130000 last word=0x00000000 -> FAIL
+synthetic 16380 B: len=16380 len%4=0 image_len=16384 (want 16384) non-NOP pad words=0 -> PASS
+synthetic 16381 B: len=16381 len%4=1 image_len=16381 (want 16384) non-NOP pad words=0 -> FAIL
+synthetic 16382 B: len=16382 len%4=2 image_len=16382 (want 16384) non-NOP pad words=0 -> FAIL
+synthetic 16383 B: len=16383 len%4=3 image_len=16383 (want 16384) non-NOP pad words=0 -> FAIL
+synthetic 16384 B: len=16384 len%4=0 image_len=16384 (want 16384) non-NOP pad words=0 -> PASS
+synthetic 100 B: len=100 len%4=0 image_len=16384 (want 16384) non-NOP pad words=0 -> PASS
+synthetic 101 B: len=101 len%4=1 image_len=16381 (want 16384) non-NOP pad words=4070 first bad word[26]=0x00001300 last word=0x00000000 -> FAIL
+synthetic 102 B: len=102 len%4=2 image_len=16382 (want 16384) non-NOP pad words=4070 first bad word[26]=0x00130000 last word=0x00000000 -> FAIL
+synthetic 103 B: len=103 len%4=3 image_len=16383 (want 16384) non-NOP pad words=4070 first bad word[26]=0x13000000 last word=0x00000000 -> FAIL
+pack_boot_image 101 B: tail=131313 want=130000 -> FAIL
+pack_boot_image 102 B: tail=1313 want=1300 -> FAIL
+pack_boot_image 103 B: tail=13 want=13 -> PASS
+tb/soc_fw.hex: 4096 words, word[3679]=0x00138282 word[3680]=0x00130000 word[4095]=0x00000000
+OVERALL: FAIL (defect reproduced)

@@ -1,0 +1,72 @@
+{
+ "schema": "smrecovery009.adc_budget/1.0",
+ "units": {
+  "amplitude": "mVpk sine",
+  "noise": "uVrms input-referred integrated",
+  "sndr": "dB"
+ },
+ "assumptions": {
+  "downstream_nd_uVrms": 3.25,
+  "pga_gain": 8,
+  "sndr_target_dB": 85,
+  "target_applicability_20mV": "provisional, not adopted/removed"
+ },
+ "acceptance": {
+  "total_nd_max_20mV_uVrms": 0.7952707287670506,
+  "pga_input_noise_max_uVrms": 0.6836786303035044,
+  "pga_design_target_uVrms": 0.5,
+  "note": "0.69uVrms FAILS: hypot(0.69,3.25/8)>total; full precision, no rounding to pass"
+ },
+ "rows": [
+  {
+   "vpk_mV": 201.0,
+   "nd_for_85dB_uVrms": 7.992470824108859,
+   "sndr_if_nd_3p25uV_dB": 92.81595397219247
+  },
+  {
+   "vpk_mV": 100.0,
+   "nd_for_85dB_uVrms": 3.9763536438352536,
+   "sndr_if_nd_3p25uV_dB": 86.7520328237827
+  },
+  {
+   "vpk_mV": 50.0,
+   "nd_for_85dB_uVrms": 1.9881768219176268,
+   "sndr_if_nd_3p25uV_dB": 80.73143291050307
+  },
+  {
+   "vpk_mV": 20.0,
+   "nd_for_85dB_uVrms": 0.7952707287670506,
+   "sndr_if_nd_3p25uV_dB": 72.77263273706232
+  },
+  {
+   "pga8_input_noise_uVrms": 0.3,
+   "total_nd_uVrms": 0.5050139230753941,
+   "sndr_20mV_dB": 88.94423292371368,
+   "passes_85dB": true
+  },
+  {
+   "pga8_input_noise_uVrms": 0.5,
+   "total_nd_uVrms": 0.6442352540027595,
+   "sndr_20mV_dB": 86.82941022253482,
+   "passes_85dB": true
+  },
+  {
+   "pga8_input_noise_uVrms": 0.68368,
+   "total_nd_uVrms": 0.7952719062685415,
+   "sndr_20mV_dB": 84.99998713942303,
+   "passes_85dB": false
+  },
+  {
+   "pga8_input_noise_uVrms": 0.69,
+   "total_nd_uVrms": 0.8007115975805521,
+   "sndr_20mV_dB": 84.94077757835952,
+   "passes_85dB": false
+  },
+  {
+   "pga8_input_noise_uVrms": 0.8,
+   "total_nd_uVrms": 0.8972396906624227,
+   "sndr_20mV_dB": 83.95213041735106,
+   "passes_85dB": false
+  }
+ ]
+}

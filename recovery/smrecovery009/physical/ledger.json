@@ -1,0 +1,527 @@
+{
+ "mission": "SM-RECOVERY-009 physical",
+ "fit_claimed": false,
+ "frame": {
+  "strip_um": [
+   1650.0,
+   200.0
+  ],
+  "guard_um": 10.0,
+  "usable_h_um": 180.0,
+  "keepout_kum2": 330.0,
+  "usable_kum2": 297.0,
+  "reserve_target_kum2": 297.0
+ },
+ "ledgers": {
+  "low": {
+   "scenario": "low",
+   "routing_overlap_assumed": 0.0,
+   "rows": [
+    {
+     "id": "bandgap",
+     "name": "Bandgap + reference (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 75.0,
+     "label": "U",
+     "basis": "single point estimate, no layout; poly+PNP floor 62.256 (see audit); planning range 75-140 [E] task3-4, not booked"
+    },
+    {
+     "id": "bias",
+     "name": "Bias gen + replica/regulated incr. (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 2.0,
+     "label": "E",
+     "basis": "resistor inclusion ambiguous; C05 bias_gen gate 1.571/ch x6=9.426 gate alone vs 11.0 layout allowance (REG repricing flagged, not booked)"
+    },
+    {
+     "id": "decap",
+     "name": "Decap, supply + bias local (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 18.0,
+     "label": "E",
+     "basis": "Cnb 2pF is part of REG noise result, not deletable"
+    },
+    {
+     "id": "int1",
+     "name": "Int1 cap array x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 72.072,
+     "label": "M",
+     "basis": "drawn 154x156 um/ch = 24.024/ch; CC units + dummy ring inside; geometry-only CP004, strap parasitics unextracted"
+    },
+    {
+     "id": "int2",
+     "name": "Int2 cap array x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 18.0,
+     "label": "E",
+     "basis": "scaled unit; PCell regen required, no hand-scale"
+    },
+    {
+     "id": "ota",
+     "name": "OTA x6 (Int1+Int2 x 3ch)",
+     "group": "ch",
+     "count": 6,
+     "area_kum2": 56.49,
+     "label": "E",
+     "basis": "6 x 3766 um2 gate [M] x 2.5/3.25/4.0 layout multiplier [E]; multiplier claims dummies/guard/local routing (overlap audit)"
+    },
+    {
+     "id": "comp",
+     "name": "Comparator x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 10.0,
+     "label": "U",
+     "basis": "gate area unknown; NOT mission008 comp_rc (Miller comp RC, different block - naming trap)"
+    },
+    {
+     "id": "switches",
+     "name": "Switches + level shifters (D-27) x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 10.0,
+     "label": "E",
+     "basis": "undesigned; 1.8/3.3V crossing NOT_STARTED"
+    }
+   ],
+   "subtotal_kum2": 261.562,
+   "routing_guard_kum2": 52.312,
+   "routing_frac_of_subtotal": 0.2,
+   "total_kum2": 313.874,
+   "total_mm2": 0.3139,
+   "keepout_kum2": 330.0,
+   "usable_kum2": 297.0,
+   "reserve_target_kum2": 297.0,
+   "gap_vs_keepout_kum2": -16.126,
+   "gap_vs_usable_or_reserve_kum2": 16.874,
+   "stated_rollup_kum2": 310.0,
+   "delta_vs_stated_rollup_kum2": 3.874,
+   "fit_claimed": false
+  },
+  "nominal": {
+   "scenario": "nominal",
+   "routing_overlap_assumed": 0.0,
+   "rows": [
+    {
+     "id": "bandgap",
+     "name": "Bandgap + reference (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 75.0,
+     "label": "U",
+     "basis": "single point estimate, no layout; poly+PNP floor 62.256 (see audit); planning range 75-140 [E] task3-4, not booked"
+    },
+    {
+     "id": "bias",
+     "name": "Bias gen + replica/regulated incr. (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 11.0,
+     "label": "E",
+     "basis": "resistor inclusion ambiguous; C05 bias_gen gate 1.571/ch x6=9.426 gate alone vs 11.0 layout allowance (REG repricing flagged, not booked)"
+    },
+    {
+     "id": "decap",
+     "name": "Decap, supply + bias local (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 24.0,
+     "label": "E",
+     "basis": "Cnb 2pF is part of REG noise result, not deletable"
+    },
+    {
+     "id": "int1",
+     "name": "Int1 cap array x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 72.072,
+     "label": "M",
+     "basis": "drawn 154x156 um/ch = 24.024/ch; CC units + dummy ring inside; geometry-only CP004, strap parasitics unextracted"
+    },
+    {
+     "id": "int2",
+     "name": "Int2 cap array x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 27.0,
+     "label": "E",
+     "basis": "scaled unit; PCell regen required, no hand-scale"
+    },
+    {
+     "id": "ota",
+     "name": "OTA x6 (Int1+Int2 x 3ch)",
+     "group": "ch",
+     "count": 6,
+     "area_kum2": 73.437,
+     "label": "E",
+     "basis": "6 x 3766 um2 gate [M] x 2.5/3.25/4.0 layout multiplier [E]; multiplier claims dummies/guard/local routing (overlap audit)"
+    },
+    {
+     "id": "comp",
+     "name": "Comparator x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 15.0,
+     "label": "U",
+     "basis": "gate area unknown; NOT mission008 comp_rc (Miller comp RC, different block - naming trap)"
+    },
+    {
+     "id": "switches",
+     "name": "Switches + level shifters (D-27) x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 20.0,
+     "label": "E",
+     "basis": "undesigned; 1.8/3.3V crossing NOT_STARTED"
+    }
+   ],
+   "subtotal_kum2": 317.509,
+   "routing_guard_kum2": 79.377,
+   "routing_frac_of_subtotal": 0.25,
+   "total_kum2": 396.886,
+   "total_mm2": 0.3969,
+   "keepout_kum2": 330.0,
+   "usable_kum2": 297.0,
+   "reserve_target_kum2": 297.0,
+   "gap_vs_keepout_kum2": 66.886,
+   "gap_vs_usable_or_reserve_kum2": 99.886,
+   "stated_rollup_kum2": 360.0,
+   "delta_vs_stated_rollup_kum2": 36.886,
+   "fit_claimed": false
+  },
+  "high": {
+   "scenario": "high",
+   "routing_overlap_assumed": 0.0,
+   "rows": [
+    {
+     "id": "bandgap",
+     "name": "Bandgap + reference (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 75.0,
+     "label": "U",
+     "basis": "single point estimate, no layout; poly+PNP floor 62.256 (see audit); planning range 75-140 [E] task3-4, not booked"
+    },
+    {
+     "id": "bias",
+     "name": "Bias gen + replica/regulated incr. (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 20.0,
+     "label": "E",
+     "basis": "resistor inclusion ambiguous; C05 bias_gen gate 1.571/ch x6=9.426 gate alone vs 11.0 layout allowance (REG repricing flagged, not booked)"
+    },
+    {
+     "id": "decap",
+     "name": "Decap, supply + bias local (shared)",
+     "group": "shared",
+     "count": 1,
+     "area_kum2": 30.0,
+     "label": "E",
+     "basis": "Cnb 2pF is part of REG noise result, not deletable"
+    },
+    {
+     "id": "int1",
+     "name": "Int1 cap array x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 72.072,
+     "label": "M",
+     "basis": "drawn 154x156 um/ch = 24.024/ch; CC units + dummy ring inside; geometry-only CP004, strap parasitics unextracted"
+    },
+    {
+     "id": "int2",
+     "name": "Int2 cap array x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 36.0,
+     "label": "E",
+     "basis": "scaled unit; PCell regen required, no hand-scale"
+    },
+    {
+     "id": "ota",
+     "name": "OTA x6 (Int1+Int2 x 3ch)",
+     "group": "ch",
+     "count": 6,
+     "area_kum2": 90.384,
+     "label": "E",
+     "basis": "6 x 3766 um2 gate [M] x 2.5/3.25/4.0 layout multiplier [E]; multiplier claims dummies/guard/local routing (overlap audit)"
+    },
+    {
+     "id": "comp",
+     "name": "Comparator x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 20.0,
+     "label": "U",
+     "basis": "gate area unknown; NOT mission008 comp_rc (Miller comp RC, different block - naming trap)"
+    },
+    {
+     "id": "switches",
+     "name": "Switches + level shifters (D-27) x3",
+     "group": "ch",
+     "count": 3,
+     "area_kum2": 30.0,
+     "label": "E",
+     "basis": "undesigned; 1.8/3.3V crossing NOT_STARTED"
+    }
+   ],
+   "subtotal_kum2": 373.456,
+   "routing_guard_kum2": 112.037,
+   "routing_frac_of_subtotal": 0.3,
+   "total_kum2": 485.493,
+   "total_mm2": 0.4855,
+   "keepout_kum2": 330.0,
+   "usable_kum2": 297.0,
+   "reserve_target_kum2": 297.0,
+   "gap_vs_keepout_kum2": 155.493,
+   "gap_vs_usable_or_reserve_kum2": 188.493,
+   "stated_rollup_kum2": 420.0,
+   "delta_vs_stated_rollup_kum2": 65.493,
+   "fit_claimed": false
+  }
+ },
+ "audit": {
+  "reconciliation": {
+   "stated_rollup_kum2": {
+    "low": 310.0,
+    "nominal": 360.0,
+    "high": 420.0
+   },
+   "raw_sum_kum2": {
+    "low": 313.874,
+    "nominal": 396.886,
+    "high": 485.493
+   },
+   "delta_kum2": {
+    "low": 3.874,
+    "nominal": 36.886,
+    "high": 65.493
+   },
+   "implied_routing_overlap_to_force_stated": {
+    "low": 0.0741,
+    "nominal": 0.4647,
+    "high": 0.5846
+   },
+   "finding": "implied overlap is inconsistent (low 7.4%, nominal 46.5%, high 58.5%): stated 0.31/0.36/0.42 is a compressed judgment range (not-all-extremes + unstated overlap), not a sum. Normalized planning ledger therefore books raw sum with overlap=0; overlap shown as sensitivity only.",
+   "overlap_sensitivity_nominal_kum2": {
+    "0.0": 396.886,
+    "0.25": 377.042,
+    "0.5": 357.198,
+    "0.75": 337.353,
+    "1.0": 317.509
+   },
+   "overlap_needed_to_fit_keepout_nominal": 0.8426,
+   "overlap_needed_to_fit_usable_nominal": 1.2584
+  },
+  "double_count_audit": [
+   {
+    "pair": "OTA multiplier (2.5-4x) vs routing/guard 25%",
+    "risk": "multiplier claims dummies/guard/local routing; routing line claims inter-block channels/shield/star/guard. Overlap real but unquantified; crediting >=84% needed to fit keepout by accounting alone - not credible.",
+    "disposition": "no credit booked (overlap=0); sensitivity only"
+   },
+   {
+    "pair": "Int1 dummy ring (inside 24.024/ch [M]) vs guard line + O2 saving",
+    "risk": "dummy overhead pool ~50.8k (Int1+Int2) already inside cap rows; O2 recovery 12.7-25.4k must not also be taken from guard line",
+    "disposition": "counted once, in cap rows; O2 is a layout change, not accounting"
+   },
+   {
+    "pair": "bandgap poly floor vs bias row vs REG deletion (O1)",
+    "risk": "poly floor 61.256k includes XRpb/XRnb/Rseed; REG deletes Rnb/Rpb but adds replica; resistor baseline (350 vs 1k ohm/sq) unrecorded, bias-row resistor inclusion ambiguous",
+    "disposition": "no O1 saving booked; baseline restatement required"
+   },
+   {
+    "pair": "verified ref cells vs bandgap+bias rows",
+    "risk": "product verified cells 19.548k (trim/cascode/comp_rc/clamp/pmirror/servo) + poly/PNP floor 62.256k = 81.804k vs bandgap+bias nominal allowance 86.0k, before serpentine pitch, guard, bias replicas, trim OTP/POR. Rows are plausibly LOW, not padded. Adding cells on top of rows would double-count; ignoring them understates floor.",
+    "disposition": "subsumed in rows for placement; floor flagged"
+   },
+   {
+    "pair": "diffpair_nmos / rset_snake vs servo_amp / trim_rset",
+    "risk": "standalone duplicates/superseded cells",
+    "disposition": "excluded from product pilot"
+   },
+   {
+    "pair": "comp_rc (Miller RC) vs comparator row",
+    "risk": "name collision; comp_rc 2.184k is servo compensation, comparator 15k nominal remains [U] undesigned",
+    "disposition": "kept separate; comparator uncertainty retained"
+   },
+   {
+    "pair": "decap row vs routing channels (MOS decap under routing, O3/O5)",
+    "risk": "O3 saving overlaps O5 guard/routing saving",
+    "disposition": "count once if ever claimed; none booked"
+   },
+   {
+    "pair": "usable 297 (geometry 1650x180) vs reserve 297 (policy -10%)",
+    "risk": "same number, different reasons; conflating hides that meeting usable leaves zero ECO reserve",
+    "disposition": "reported separately, coincidentally equal"
+   }
+  ],
+  "multipliers": {
+   "ota_gate_um2_each_M": 3766.0,
+   "ota_layout_mult_E": {
+    "low": 2.5,
+    "nominal": 3.25,
+    "high": 4.0
+   },
+   "ota_x6_kum2": {
+    "low": 56.49,
+    "nominal": 73.437,
+    "high": 90.384
+   },
+   "ota_each_nominal_kum2": 12.239,
+   "servo_cell_crosscheck": {
+    "gate_um2": 255.0,
+    "layout_um2_M": 1501.4,
+    "layout_over_gate": 5.89,
+    "note": "small-cell fixed overhead (guard/buses/CC) inflates ratio; OTA at 2.5x already allows 5.65k overhead/OTA vs servo total overhead 1.25k. Multiplier not proven optimistic by this check, nor proven sufficient for CC input pair + well separation at strip height."
+   },
+   "cap_array": {
+    "int1_ch_kum2_M": 24.024,
+    "note": "drawn footprint, no multiplier; dummy ring inside"
+   },
+   "bandgap_floor_kum2": 62.256
+  },
+  "verified_cells": [
+   {
+    "id": "trim_rset",
+    "w_um": 109.0,
+    "h_um": 83.03,
+    "area_um2": 9050.3,
+    "source": "mission008",
+    "in_product_pilot": true,
+    "note": "segmented Rset + bypass switches; uncompacted; largest verified cell",
+    "drc_lvs": "Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; KLayout foundry DRC BLOCKED"
+   },
+   {
+    "id": "ws_cascode_gensplit",
+    "w_um": 108.2,
+    "h_um": 32.6,
+    "area_um2": 3527.3,
+    "source": "mission007",
+    "in_product_pilot": true,
+    "note": "wide-swing cascode current generator (two-row)",
+    "drc_lvs": "Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; KLayout foundry DRC BLOCKED"
+   },
+   {
+    "id": "comp_rc",
+    "w_um": 53.0,
+    "h_um": 41.2,
+    "area_um2": 2183.6,
+    "source": "mission008",
+    "in_product_pilot": true,
+    "note": "Miller comp RC - NOT the ADC comparator",
+    "drc_lvs": "Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; KLayout foundry DRC BLOCKED"
+   },
+   {
+    "id": "clamp_valid",
+    "w_um": 51.5,
+    "h_um": 32.64,
+    "area_um2": 1681.0,
+    "source": "mission008",
+    "in_product_pilot": true,
+    "note": "bias-valid detector + keeper + clamp",
+    "drc_lvs": "Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; KLayout foundry DRC BLOCKED"
+   },
+   {
+    "id": "pmirror_ratio",
+    "w_um": 87.0,
+    "h_um": 18.44,
+    "area_um2": 1604.3,
+    "source": "mission007",
+    "in_product_pilot": true,
+    "note": "PMOS mirror ratio cell",
+    "drc_lvs": "Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; KLayout foundry DRC BLOCKED"
+   },
+   {
+    "id": "servo_amp",
+    "w_um": 46.0,
+    "h_um": 32.64,
+    "area_um2": 1501.4,
+    "source": "mission008",
+    "in_product_pilot": true,
+    "note": "bandgap servo amp (NMOS diff pair + PMOS mirror load)",
+    "drc_lvs": "Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; KLayout foundry DRC BLOCKED"
+   },
+   {
+    "id": "diffpair_nmos",
+    "w_um": 46.0,
+    "h_um": 32.64,
+    "area_um2": 1501.4,
+    "source": "mission008",
+    "in_product_pilot": false,
+    "note": "EXCLUDED: standalone duplicate of servo pair - counting it double-counts",
+    "drc_lvs": "Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; KLayout foundry DRC BLOCKED"
+   },
+   {
+    "id": "rset_snake",
+    "w_um": 23.0,
+    "h_um": 43.09,
+    "area_um2": 991.1,
+    "source": "mission007",
+    "in_product_pilot": false,
+    "note": "EXCLUDED: superseded by trim_rset in product pilot",
+    "drc_lvs": "Magic DRC 0 hier+flat, netgen LVS PASS unique, cap+R PEX; KLayout foundry DRC BLOCKED"
+   }
+  ],
+  "verified_product_total_kum2": 19.548,
+  "traceable_floor_kum2": 91.62,
+  "sensitivities_not_booked": {
+   "bandgap_at_140k_nominal_total_kum2": 478.136,
+   "az_cds_adder_kum2": [
+    9,
+    15
+   ],
+   "ping_pong_adder_kum2": [
+    30,
+    50
+   ],
+   "note": "adders before routing fraction; flicker architecture and area are coupled"
+  }
+ },
+ "placement_summary": {
+  "P1_verified_only": {
+   "id": "P1_verified_only",
+   "boundary_um": [
+    1650.0,
+    200.0
+   ],
+   "usable_h_um": 180.0,
+   "sep_um": 5.0,
+   "shelf_width_um": 956.7,
+   "overflow_east_um": 0.0,
+   "placed_area_kum2": 91.62,
+   "max_macro_h_um": 156.0,
+   "overlaps": [],
+   "complete_afe": false,
+   "verdict": "fits width as a partial floor only; NOT an AFE fit"
+  },
+  "P2_full_nominal_shelf": {
+   "id": "P2_full_nominal_shelf",
+   "boundary_um": [
+    1650.0,
+    200.0
+   ],
+   "usable_h_um": 180.0,
+   "sep_um": 5.0,
+   "blocks_shelf_width_um": 1910.54,
+   "blocks_overflow_east_um": 260.54,
+   "routing_rect_w_um": 440.98,
+   "total_shelf_width_um": 2356.52,
+   "total_overflow_east_um": 706.52,
+   "area_lower_bound_width_um": 2204.92,
+   "area_lower_bound_overflow_um": 554.92,
+   "required_gross_h_at_1650w_um": 260.54,
+   "max_macro_h_um": 180.0,
+   "max_drawn_h_um": 156.0,
+   "overlaps": [],
+   "complete_afe": true,
+   "verdict": "FAIL: east overflow with and without routing rect; area lower bound alone overflows (no packing can fix)"
+  }
+ }
+}

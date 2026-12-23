@@ -1,0 +1,45 @@
+macro area = 0.1554 mm2/KiB
+
+| imem | macros | imem mm2 | SRAM total(+4K dmem) | +logic+AFE | %core 2.6^2 | %die 3.3^2 |
+| 16 KiB | 16 | 2.487 | 3.108 | 4.534 | 67.1% | 41.6% |
+| 24 KiB | 24 | 3.730 | 4.352 | 5.778 | 85.5% | 53.1% |
+| 32 KiB | 32 | 4.973 | 5.595 | 7.021 | 103.9% | 64.5% |
+
+FW fit (10% reserve gate: image <= 90% of imem):
+ 16KiB FW now: 14718 B reserve 1666 B (10.2%) gate-max 14745 B margin-to-gate +27 B
+ 16KiB FW+authz838: 15556 B reserve 828 B (5.1%) gate-max 14745 B margin-to-gate -811 B
+ 24KiB FW now: 14718 B reserve 9858 B (40.1%) gate-max 22118 B margin-to-gate +7400 B
+ 24KiB FW+authz838: 15556 B reserve 9020 B (36.7%) gate-max 22118 B margin-to-gate +6562 B
+ 32KiB FW now: 14718 B reserve 18050 B (55.1%) gate-max 29491 B margin-to-gate +14773 B
+ 32KiB FW+authz838: 15556 B reserve 17212 B (52.5%) gate-max 29491 B margin-to-gate +13935 B
+
+Die side needed if core occupancy held at 63% (today's 16K point,
+pad ring 0.35 mm/side):
+ 16KiB: occupied 4.534 mm2 core 2.68 mm die 3.38 mm area 11.44 mm2 (+5% vs 3.3mm)
+ 24KiB: occupied 5.778 mm2 core 3.03 mm die 3.73 mm area 13.90 mm2 (+28% vs 3.3mm)
+ 32KiB: occupied 7.021 mm2 core 3.34 mm die 4.04 mm area 16.31 mm2 (+50% vs 3.3mm)
+
+Sensor mapping, 230 V 10(60) A: Ib=10 A, Imax=60 A -> 320 mVpk
+sensitivity = 5.333 mVpk per Arms; V: 201 mVpk/230 Vrms
+| point | Arms | I mVpk | %FS(400) | P@PF1 W | P@PF0.5 W | P@PF0.1 W |
+| 0.002Ib | 0.02 | 0.107 | 0.03% | 4.6 | 2.3 | 0.46 |
+| 0.004Ib start | 0.04 | 0.213 | 0.05% | 9.2 | 4.6 | 0.92 |
+| 0.01Ib | 0.1 | 0.533 | 0.13% | 23 | 11.5 | 2.3 |
+| 0.05Ib | 0.5 | 2.667 | 0.67% | 115 | 57.5 | 11.5 |
+| 0.1Ib | 1 | 5.333 | 1.33% | 230 | 115 | 23 |
+| 0.375Ib (=20mVpk) | 3.75 | 20.000 | 5.00% | 862.5 | 431.25 | 86.25 |
+| Ib | 10 | 53.333 | 13.33% | 2300 | 1150 | 230 |
+| 2Ib | 20 | 106.667 | 26.67% | 4600 | 2300 | 460 |
+| Imax 6Ib | 60 | 320.000 | 80.00% | 13800 | 6900 | 1380 |
+V channel: 0.8Un=161 mVpk, Un=201, 1.15Un=231 (58% FS); I clip at 75 Arms sine
+20 mVpk SNDR point = 3.75 Arms = 0.375 Ib; 85 dB there needs noise <= 0.795 uVrms in 500 Hz
+201 mVpk: 85 dB needs noise <= 7.99 uVrms
+
+Phase sensitivity dP/P = tan(phi)*dphi, % per 0.01 deg / per 1 us@50Hz:
+ PF1.0: 0.000%/0.01deg, 0.000%/us
+ PF0.8: 0.013%/0.01deg, 0.024%/us
+ PF0.5: 0.030%/0.01deg, 0.054%/us
+ PF0.1: 0.174%/0.01deg, 0.313%/us
+
+R-EN budget (OPTION_A part2): worst-sum 0.387%, RSS 0.235% vs 0.5%
+ check sum 0.387 rss 0.235

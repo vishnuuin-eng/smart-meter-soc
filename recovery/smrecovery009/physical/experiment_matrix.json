@@ -1,0 +1,66 @@
+{
+ "status": "PREPARED_NOT_LAUNCHED",
+ "reserved": "RTL freeze signing / A0 launch owner-reserved",
+ "experiments": [
+  {
+   "id": "A0",
+   "status": "PREPARED_NOT_LAUNCHED_RESERVED",
+   "gate": "signed RTL freeze form (CP005-FREEZE-CANDIDATE-1) + qualify_env PASS; owner-reserved",
+   "variable": "none vs frozen config except DRT_OPT_ITERS 12->2 probe cap",
+   "hypothesis": "first current-netlist geography/trend; probe success = evidence, not convergence",
+   "cap": "240 min wall hard (preflight15/synth-place-CTS-GRT105/DRT0 60/DRT1 45/evidence15)",
+   "stop": "hash/env fail; GRT congestion !=0; iter1>=iter0; cap breach; VM restart (persist, no auto-resume)",
+   "metric": "violations/iter by type/layer/zone, unrouted, connectivity, density, post-CTS STA"
+  },
+  {
+   "id": "R1_keepout_halo",
+   "status": "PREPARED_NOT_LAUNCHED",
+   "gate": "after A0 geography; separately budgeted; freeze/A0 reserved",
+   "variable": "placement blockage/halo band north of keepout edge (y580..620) + SRAM row shift north 20um (A1 class), one change only",
+   "hypothesis": "89/259 in y575-590 band = pin-access/detour squeeze at M2/M3 obstruction edge abutting SRAM row (347 insts in band)",
+   "cap": "240 min, DRT iters capped at 4 for comparison vs preserved iter4 geography",
+   "stop": "GRT congestion !=0; south-band share not reduced vs A0 at same iter; cap breach",
+   "metric": "keepout-band violations, total iter4-equivalent, density achieved, WL delta"
+  },
+  {
+   "id": "R2_pdn_promotion",
+   "status": "PREPARED_NOT_LAUNCHED",
+   "gate": "after A0; separately budgeted",
+   "variable": "promote named VDD/VSS tail straps / net1203,1208,1638,1640 class to M4/M5 (A4 class) OR widen east PDN strap spacing - pick one, not both",
+   "hypothesis": "117/259 (45%) involve VDD/VSS, NE tile 73/259; M4/M5 currently 0 violations = spare capacity",
+   "cap": "240 min, DRT iters capped at 4",
+   "stop": "PDN IR/EM screen regresses; east share not reduced; cap breach",
+   "metric": "VDD/VSS-involved violations, NE-tile count, M4/M5 usage, PSM flags"
+  },
+  {
+   "id": "R3_east_density",
+   "status": "PREPARED_NOT_LAUNCHED",
+   "gate": "after A0; separately budgeted",
+   "variable": "east-strip regional density cap / LCD pad pin-access keepout (A3 class), one change only",
+   "hypothesis": "east x>2669 = 97/259 in ~251um strip with LCD pads + PDN ring; global density ~47% min-feasible vs 35% target",
+   "cap": "240 min, DRT iters capped at 4",
+   "stop": "density infeasible (placer fails); interior violations grow > east saving; cap breach",
+   "metric": "east violations, achieved density by region, WL, STA"
+  },
+  {
+   "id": "R4_m3_crossing",
+   "status": "PREPARED_NOT_LAUNCHED",
+   "gate": "only if R1 insufficient and A0 shows detour dominance; owner/freeze impact",
+   "variable": "allow M3 crossing over south keepout, M2 still blocked (A2 class)",
+   "hypothesis": "detour congestion at obstruction edge, not direct obstruction shorts (only 13/259 obstruction-sourced)",
+   "cap": "240 min, DRT iters capped at 4",
+   "stop": "AFE coupling review fails (M3 over analog strip); south share not reduced; cap breach",
+   "metric": "south-band violations, M3-over-keepout track count, coupling review note"
+  },
+  {
+   "id": "R5_iter_extension",
+   "status": "PREPARED_NOT_LAUNCHED",
+   "gate": "only if A0 trend strong + geography diffuse; separately budgeted",
+   "variable": "continue identical A0 config DRT iters 2->12, per-iter DRC report + log persisted before any number is reported; DRT_SAVE_SNAPSHOTS=1 as restart insurance (not continuation)",
+   "hypothesis": "iter2->4 trend 2806->403->259 suggests possible convergence, but keepout/PDN shares barely moved iter1->4 = plateau risk >0",
+   "cap": "separate owner budget; per-iter checkpoint persistence mandatory (231-loss lesson)",
+   "stop": "two consecutive iters with <5% reduction and same geography = plateau, report not grind; VM restart = persist + re-baseline",
+   "metric": "violations/iter to 0 or plateau, unrouted=0, connectivity, post-route STA/DRC/LVS/antenna/EM-IR (campaign acceptance, none met)"
+  }
+ ]
+}

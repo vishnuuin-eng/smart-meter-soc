@@ -17,8 +17,12 @@ Usage:
 """
 import argparse
 import binascii
+import os
 import struct
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imem_image import pad_to_word
 
 MAGIC = b"SMET"
 SLOT_OFFSET = {"A": 0x000000, "B": 0x020000}
@@ -28,8 +32,11 @@ IMEM_BYTES = 16384
 def pack(data: bytes, seq: int) -> bytes:
     if len(data) > IMEM_BYTES:
         sys.exit(f"firmware {len(data)} B exceeds {IMEM_BYTES} B imem")
-    pad = (-len(data)) % 4
-    data = data + b"\x13\x00\x00\x00" * (pad // 4) + b"\x13" * (pad % 4)
+    # SM-RECOVERY-009: NOP byte stream 13 00 00 truncated (the old
+    # expression emitted 13 13 / 13 13 13 for pad 2 / 3, so the tail
+    # word was not a NOP; length and CRC coverage were unaffected in
+    # size but the CRC value changes vs pre-fix packed images).
+    data = pad_to_word(data)
     if not 0 <= seq <= 0xFFFF:
         sys.exit("seq must fit 16 bits (boot_loader compares low 16)")
     crc = binascii.crc32(data) & 0xFFFFFFFF

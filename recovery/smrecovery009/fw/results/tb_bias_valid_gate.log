@@ -1,0 +1,31 @@
+ok: reset: metering+relay inhibited
+ok: reset: relay cmd rejected, coil off
+ok: bias invalid: no metering after 30 cyc
+ok: 10-cyc bias glitch rejected (dwell=20)
+  qualified after 22 clk from async rise
+ok: sustained bias: metering enabled
+ok: qualification latency = dwell+sync (20..26)
+ok: first window discard armed at enable
+ok: healthy: relay cmd accepted
+ok: discard cleared after first window_done
+ok: bias loss: metering inhibited
+ok: bias loss: sticky fault pended
+ok: bias loss: discard re-armed
+ok: fault clear refused while unhealthy
+ok: recovery: still dwelling at 15 cyc
+ok: recovery: re-qualified after full dwell
+ok: fault cleared once healthy
+ok: healthy: coil drive on
+ok: brownout: async inhibit mid-cycle
+ok: brownout: coil forced off (latching state held)
+ok: brownout: relay cmd rejected
+ok: brownout: sticky fault pended
+ok: brownout recovery: re-dwell enforced
+ok: brownout recovery: re-qualified
+ok: async reset: immediate inhibit
+ok: post-reset: re-qualified after dwell
+ok: dropout train: no dwell credit accumulation
+ok: dropout train: qualifies when finally stable
+checks=27 errors=0
+BIAS_VALID_GATE TEST PASS
+tb_bias_valid_gate.v:122: $finish called at 28651000 (1ps)

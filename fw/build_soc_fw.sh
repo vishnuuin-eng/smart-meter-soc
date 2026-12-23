@@ -45,16 +45,8 @@ $CC --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables
 $SIZE fw/soc_fw.elf
 $OBJCOPY -O binary fw/soc_fw.elf fw/soc_fw.bin
 
-python3 - <<'EOF'
-data = open("fw/soc_fw.bin", "rb").read()
-assert len(data) <= 16384, f"firmware {len(data)} B exceeds 16 KB ROM"
-print(f"imem reserve: {16384 - len(data)} B "
-      f"({100.0 * (16384 - len(data)) / 16384:.1f}% of 16 KB; "
-      f"CP002-06 target >= 1639 B / image <= 14745 B)")
-data += b"\x13\x00\x00\x00" * ((16384 - len(data)) // 4)  # pad with nop words
-with open("tb/soc_fw.hex", "w") as f:
-    for i in range(0, 16384, 4):
-        f.write(f"{int.from_bytes(data[i:i+4], 'little'):08x}\n")
-print(f"soc_fw.hex: {len(data)} bytes image ({len(data)//4} words), "
-      f"code+rodata+data-load = {len(open('fw/soc_fw.bin','rb').read())} B")
-EOF
+# SM-RECOVERY-009: padding lives in fw/imem_image.py (unit-tested).
+# The old inline version appended whole NOP words without aligning
+# first, so the 14,718 B (2 mod 4) binary produced a 16,382 B image
+# whose pad words were 0x00130000 .. 0x00000000, not NOPs.
+python3 fw/make_imem_hex.py fw/soc_fw.bin tb/soc_fw.hex

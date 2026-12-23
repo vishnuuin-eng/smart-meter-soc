@@ -1,0 +1,110 @@
+{
+ "mission": "SM-RECOVERY-009",
+ "note": "Heads verified smart 60e68bb AEIC 1f72a0c at start. Sims 24/24 shared PGA/chop. Reserved preserved.",
+ "blockers": [
+  {
+   "id": "SM-P0-ADC-20MV",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SNDR>=85dB (provisional, amplitude applicability owner-unconfirmed)",
+   "measured": "PGA cap gain7.99 nd est0.481-0.572uV total86.1-87.0dB ESTIMATED; pseudo-Rf noise 1.23uV blocker; chopped noise BLOCKED no PSS/PNoise",
+   "next": "PGA servo/reset Rf, cyclostationary noise, owner 20mV hardness"
+  },
+  {
+   "id": "SM-P0-FLICKER",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SNDR>=85dB fnoicor=1",
+   "measured": "78.5-78.7dB, closure k<=1.320, f1 mult 3.38x",
+   "next": "foundry model query S1 reserved; chop if mandated"
+  },
+  {
+   "id": "SM-P0-CHOP-COLD",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SC err<=500uV cold",
+   "measured": "E0 chop-created: zero-sig653.5 chopOFF15.3 bias2x157.3 bias4x-58.9 tt, ff125 bias4x449.9 PASS; ss125/ff-40 boosted unmeasured, power est0.88-1.67mW/ch",
+   "next": "bias-branch separation, remaining corners min bias, MC, MOS switches"
+  },
+  {
+   "id": "SM-P0-AFE-AREA",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "AFE<=0.330mm2",
+   "measured": "restated nominal0.3969 vs0.330 +20.3%, placed pilot overflow260.5um packing-independent FAIL",
+   "next": "overlap proof/O6 drawn/O7 keepout owner"
+  },
+  {
+   "id": "SM-P0-ROUTING",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "DRT 0 violations",
+   "measured": "259 iter4: short73% M2/M3, keepout band34%, VDD/VSS45%; experiments prepared not launched",
+   "next": "A0 reserved owner"
+  },
+  {
+   "id": "SM-P0-FOUNDRY-DRC",
+   "sev": "P0",
+   "status": "BLOCKED",
+   "criterion": "KLayout foundry deck completes",
+   "measured": "deck/tool mismatch crash",
+   "next": "owner install >=0.30.9 decision"
+  },
+  {
+   "id": "SM-P1-POR",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "raw nb overshoot<=50mV",
+   "measured": "bias_valid gate proposal 27/27 bench PASS not integrated; raw overshoot retained",
+   "next": "POR42 reserved"
+  },
+  {
+   "id": "SM-P1-FW-MEM",
+   "sev": "P1",
+   "status": "CONDITIONAL_PASS",
+   "criterion": "FW+authz in 16KB >=10% reserve",
+   "measured": "HEX pad FIXED 11/11+RTL PASS; FW14718 margin27B, +authz838 FAIL gate811B; 24K85.5% 32K103.9% core",
+   "next": "overlay relocation>=811B, cap2 reserved"
+  },
+  {
+   "id": "SM-P1-SECURITY",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "authenticated boot/overlay",
+   "measured": "CRC32 prototype only; Ed25519 exceeds reserve",
+   "next": "ROM RoT plan, see fw report"
+  },
+  {
+   "id": "SM-P1-METROLOGY",
+   "sev": "P1",
+   "status": "CONDITIONAL_PASS",
+   "criterion": "Class1 IS16444 (licensed limits TBD)",
+   "measured": "R-EN worst 0.387-0.454% vs proposed 0.5% internal",
+   "next": "licensed standards, end-to-end chain"
+  },
+  {
+   "id": "SM-P1-OFFSET-MC",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "offset sigma<=0.70mV, cold SC<=500uV",
+   "measured": "C05 sigma tt0.720 cold0.954, cold max60 1640uV",
+   "next": "PhaseB HOLD/UG0; SCR extraction contract cycle1 0.090uV"
+  },
+  {
+   "id": "SM-P2-STANDARDS",
+   "sev": "P2",
+   "status": "BLOCKED",
+   "criterion": "numeric IS/IEC limits",
+   "measured": "TBD licensed texts",
+   "next": "owner procurement"
+  }
+ ],
+ "counts": {
+  "start": 12,
+  "new": 2,
+  "corrected": 1,
+  "retired": 0,
+  "open": 12,
+  "note": "new: pseudo-Rf noise, pack_boot tail; corrected: HEX padding defect (not blocker retirement)"
+ }
+}
