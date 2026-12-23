@@ -1,0 +1,197 @@
+{
+ "candidate": "015 Rnb45k+branch w3+pcas m24/m6+branch chop +300ns",
+ "ota_count_evidence": "OTA x6 = Int1+Int2 x 3ch (009 ledger); chopper deck is a single SC integrator (Cs2p/Cf4p, Int1-like) and no prior file states Int2 is chopped -> primary booking x3 (Int1/ch), x6 upper bound if Int2 also chopped. Architecture confirmation still required [U].",
+ "gate_rows_per_OTA": [
+  {
+   "id": "mpc1_mpc2",
+   "desc": "cascode mirror mpc1/2 w10 l4 m12->24 (W120->240)",
+   "count": 2,
+   "delta_gate_um2_each": 480,
+   "delta_gate_um2_total": 960
+  },
+  {
+   "id": "mpref_mpout",
+   "desc": "mirror ref/out w10 l2 m3->6 (W30->60)",
+   "count": 2,
+   "delta_gate_um2_each": 60,
+   "delta_gate_um2_total": 120
+  },
+  {
+   "id": "branch_sw",
+   "desc": "branch chop NMOS x4 w0.6->3.0 l0.5",
+   "count": 4,
+   "delta_gate_um2_each": 1.2,
+   "delta_gate_um2_total": 4.8
+  },
+  {
+   "id": "input_tg",
+   "desc": "input TG2/2 x8 w2 l0.5 (unchanged vs 014)",
+   "count": 8,
+   "delta_gate_um2_each": 0.0,
+   "delta_gate_um2_total": 0.0
+  }
+ ],
+ "gate_delta_per_OTA_um2": 1084.8,
+ "gate_delta_frac_of_ledger_OTA_gate": 0.2881,
+ "full_chop_switch_gate_per_OTA_um2": 14.0,
+ "full_switch_note": "if chop switches were absent from F5 3766 ledger gate [U], add full 14.0um2/OTA gate instead of branch-delta-only 4.8: negligible vs 1084.8 mirror delta",
+ "layout_delta_per_OTA_um2": {
+  "gate_only_floor": 1084.8,
+  "low": 2712.0,
+  "nominal": 3525.6,
+  "high": 4339.2
+ },
+ "scenarios_excl_resistor_sequencer": {
+  "x3_Int1_only_primary": {
+   "gate_only_floor": {
+    "layout_multiplier": 1.0,
+    "subtotal_delta_kum2": 3.254,
+    "total_delta_kum2_incl_routing25": 4.068,
+    "afe_nominal_new_kum2": 400.954,
+    "gap_vs_keepout330_kum2": 70.954,
+    "gap_vs_usable297_kum2": 103.954,
+    "optionC_total_pga_new_kum2": 416.954,
+    "optionC_usable_margin_kum2": 3.796,
+    "optionC_reserve90_margin_kum2": -8.579,
+    "optionC_keepout_margin_kum2": 36.796
+   },
+   "low": {
+    "layout_multiplier": 2.5,
+    "subtotal_delta_kum2": 8.136,
+    "total_delta_kum2_incl_routing25": 10.17,
+    "afe_nominal_new_kum2": 407.056,
+    "gap_vs_keepout330_kum2": 77.056,
+    "gap_vs_usable297_kum2": 110.056,
+    "optionC_total_pga_new_kum2": 423.056,
+    "optionC_usable_margin_kum2": -2.306,
+    "optionC_reserve90_margin_kum2": -14.681,
+    "optionC_keepout_margin_kum2": 30.694
+   },
+   "nominal": {
+    "layout_multiplier": 3.25,
+    "subtotal_delta_kum2": 10.577,
+    "total_delta_kum2_incl_routing25": 13.221,
+    "afe_nominal_new_kum2": 410.107,
+    "gap_vs_keepout330_kum2": 80.107,
+    "gap_vs_usable297_kum2": 113.107,
+    "optionC_total_pga_new_kum2": 426.107,
+    "optionC_usable_margin_kum2": -5.357,
+    "optionC_reserve90_margin_kum2": -17.732,
+    "optionC_keepout_margin_kum2": 27.643
+   },
+   "high": {
+    "layout_multiplier": 4.0,
+    "subtotal_delta_kum2": 13.018,
+    "total_delta_kum2_incl_routing25": 16.272,
+    "afe_nominal_new_kum2": 413.158,
+    "gap_vs_keepout330_kum2": 83.158,
+    "gap_vs_usable297_kum2": 116.158,
+    "optionC_total_pga_new_kum2": 429.158,
+    "optionC_usable_margin_kum2": -8.408,
+    "optionC_reserve90_margin_kum2": -20.783,
+    "optionC_keepout_margin_kum2": 24.592
+   }
+  },
+  "x6_all_OTA_upper_bound": {
+   "gate_only_floor": {
+    "layout_multiplier": 1.0,
+    "subtotal_delta_kum2": 6.509,
+    "total_delta_kum2_incl_routing25": 8.136,
+    "afe_nominal_new_kum2": 405.022,
+    "gap_vs_keepout330_kum2": 75.022,
+    "gap_vs_usable297_kum2": 108.022,
+    "optionC_total_pga_new_kum2": 421.022,
+    "optionC_usable_margin_kum2": -0.272,
+    "optionC_reserve90_margin_kum2": -12.647,
+    "optionC_keepout_margin_kum2": 32.728
+   },
+   "low": {
+    "layout_multiplier": 2.5,
+    "subtotal_delta_kum2": 16.272,
+    "total_delta_kum2_incl_routing25": 20.34,
+    "afe_nominal_new_kum2": 417.226,
+    "gap_vs_keepout330_kum2": 87.226,
+    "gap_vs_usable297_kum2": 120.226,
+    "optionC_total_pga_new_kum2": 433.226,
+    "optionC_usable_margin_kum2": -12.476,
+    "optionC_reserve90_margin_kum2": -24.851,
+    "optionC_keepout_margin_kum2": 20.524
+   },
+   "nominal": {
+    "layout_multiplier": 3.25,
+    "subtotal_delta_kum2": 21.154,
+    "total_delta_kum2_incl_routing25": 26.442,
+    "afe_nominal_new_kum2": 423.328,
+    "gap_vs_keepout330_kum2": 93.328,
+    "gap_vs_usable297_kum2": 126.328,
+    "optionC_total_pga_new_kum2": 439.328,
+    "optionC_usable_margin_kum2": -18.578,
+    "optionC_reserve90_margin_kum2": -30.953,
+    "optionC_keepout_margin_kum2": 14.422
+   },
+   "high": {
+    "layout_multiplier": 4.0,
+    "subtotal_delta_kum2": 26.035,
+    "total_delta_kum2_incl_routing25": 32.544,
+    "afe_nominal_new_kum2": 429.43,
+    "gap_vs_keepout330_kum2": 99.43,
+    "gap_vs_usable297_kum2": 132.43,
+    "optionC_total_pga_new_kum2": 445.43,
+    "optionC_usable_margin_kum2": -24.68,
+    "optionC_reserve90_margin_kum2": -37.055,
+    "optionC_keepout_margin_kum2": 8.32
+   }
+  }
+ },
+ "optionC_usable_margin_before_kum2": 7.864,
+ "multiplier_ceiling_preserving_optionC_usable": {
+  "x3": 1.933,
+  "x6": 0.967
+ },
+ "resistor_Rnb_delta": {
+  "delta_ohm": 24000.0,
+  "sheet_source": "local PDK gf180mcuD sm141064.ngspice typical rsh_ppolyf_u=350, _1k=1000, _2k=2000, _3k=3000",
+  "footprint_um2_per_resistor_serpentine_x2": {
+   "ppolyf_u_350": {
+    "W1um": 137.1,
+    "W2um": 548.6,
+    "W4um": 2194.3
+   },
+   "ppolyf_u_1k": {
+    "W1um": 48.0,
+    "W2um": 192.0,
+    "W4um": 768.0
+   },
+   "ppolyf_u_2k": {
+    "W1um": 24.0,
+    "W2um": 96.0,
+    "W4um": 384.0
+   },
+   "ppolyf_u_3k": {
+    "W1um": 16.0,
+    "W2um": 64.0,
+    "W4um": 256.0
+   }
+  },
+  "nominal_planning": "1k sheet, W2um, serpentine x2 = 192um2 per Rnb [E]; count [U]: 1 shared / 3 per-ch / 6 per-OTA => 0.19/0.58/1.15kum2 subtotal, x1.25 with routing",
+  "range_um2_per_resistor": [
+   16.0,
+   2194.3
+  ],
+  "rejected_convention": "009 bandgap poly floor used 4.0um2/ohm (would price delta at 96kum2/resistor): inconsistent with PDK sheet at any sane width (W^2/Rsh=4 => W=37um at 350ohm/sq); NOT applied, baseline resistor inclusion remains ambiguous [U] as flagged in 009",
+  "also_unledgered": "Cnb 10pF in deck vs 2pF REG decap row [U]; nb startup tau with 45k unchecked (POR42 reserved)"
+ },
+ "sequencer_300ns": {
+  "estimate_kum2_shared_x1": [
+   0.05,
+   0.5
+  ],
+  "basis": "[E/U] 300ns is too long for an inverter chain; assumes counter/phase derivation from existing phi/chop clocks or current-starved one-shot, shared x1, excl per-OTA branch drivers + 1.6V rail generator (both undesigned, switches row 20k/3ch allowance cannot be claimed as absorbing them without design)",
+  "drivers_note": "branch switch gate cap x5 vs w0.6: driver growth negligible in gate, level-shift/rail [U]"
+ },
+ "headline_nominal_incl_resistor_sequencer": {
+  "x3_total_delta_kum2": 14.316,
+  "x6_total_delta_kum2": 28.257
+ },
+ "verdict": "OptionC usable margin +7.864k (1.9%) is consumed by the chopper delta at every layout multiplier >=2.5 even x3-only; reserve-90% already FAIL deepens. Baseline keepout gap grows. No fit claim; area FAIL retained, now ledgered for this candidate (sequencer/rail/Cnb [U])."
+}

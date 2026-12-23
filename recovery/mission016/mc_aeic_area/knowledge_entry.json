@@ -1,0 +1,19 @@
+{
+ "registry_delta": "16 entries (mission015 KB-CHOP-006) -> 17 with KB-CHOP-007; prior registry files NOT modified in place",
+ "entries": [
+  {
+   "id": "KB-CHOP-007",
+   "title": "Screen pass bought by over-supply excursion, timing cancellation, or unledgered area is not qualification (rule R10)",
+   "statement": "015 candidate: D worst 295uV all corners, fold>=0.316V, but fold excursion 3.44-3.49V ff (3.3V nominal, 03v3, rating undispositioned), D pass via +300ns relative timing cancelling +4.65mV unshifted systematic with no jitter/skew/MC, and area delta +1084.8um2 gate/OTA (+28.8% of ledger OTA gate; x3 nominal total +14.3kum2 incl Rnb/sequencer/routing) unledgered vs OptionC usable margin +7.864k. Qualified claims under any of the three are DEFECT under R10; screen/fail-retained scoping is not. MC n30 stays blocked until excursion disposition fixes a numeric limit and candidate freezes, despite D precondition (295<=350) being met.",
+   "evidence": "mission015 chopper README/results.json, CHECKPOINT.md; mission016/mc_aeic_area area_ledger.json, protocol.json, code/r10_gate.py seeded cases",
+   "status": "MEASURED_NEGATIVE_PLUS_EXECUTABLE_GATE",
+   "applicability_limits": [
+    "rating_V must come from foundry/PDK disposition, not assumed 3.63V; synthetic PASS proves gate logic",
+    "MC n>=30 + jitter + skew are necessary under R10b, not sufficient for production qualification",
+    "area multiplier 3.25/routing 25% are 009 estimates; sequencer/1.6V rail/Cnb remain [U]"
+   ],
+   "invalidation": "excursion mitigated/dispositioned with numeric limit, jitter+skew+MC n30 per 016 protocol pass, area ledgered (done 016) with fit decision",
+   "reuse": "r10_gate.check_r10 preclaim; area_mc016.mc_gate before spending MC decks"
+  }
+ ]
+}

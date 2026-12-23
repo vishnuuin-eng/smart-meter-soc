@@ -1,0 +1,318 @@
+{
+ "mission": "MISSION016 workstream C (area + MC prep + AEIC R10)",
+ "sims_run": 0,
+ "mc_run": false,
+ "area_headline": {
+  "x3_total_delta_kum2": 14.316,
+  "x6_total_delta_kum2": 28.257
+ },
+ "gate_delta_per_OTA_um2": 1084.8,
+ "mc_gate": {
+  "mc_allowed": false,
+  "blockers": [
+   "fold excursion 3.44-3.49V ff rating undispositioned (workstream A outcome unknown to this workstream): MC spend blocked, a mitigated candidate changes the MC base decks",
+   "candidate not frozen for MC (offset/clamp mitigation pending): nominal + base-deck audit must be re-run on the frozen candidate"
+  ],
+  "d_precondition_met": true,
+  "per_corner": {
+   "tt27": {
+    "D_nominal_uV": -233.92,
+    "margin_to_gate_uV": 266.08,
+    "margin_to_precond_limit_uV": 116.08,
+    "sigma_budget_uV_if_mean_eq_nominal": 88.69,
+    "advisory_absD_le_200": false,
+    "precondition_pass": true
+   },
+   "ff125": {
+    "D_nominal_uV": -295.05,
+    "margin_to_gate_uV": 204.95,
+    "margin_to_precond_limit_uV": 54.95,
+    "sigma_budget_uV_if_mean_eq_nominal": 68.32,
+    "advisory_absD_le_200": false,
+    "precondition_pass": true
+   },
+   "ss125": {
+    "D_nominal_uV": -183.36,
+    "margin_to_gate_uV": 316.64,
+    "margin_to_precond_limit_uV": 166.64,
+    "sigma_budget_uV_if_mean_eq_nominal": 105.55,
+    "advisory_absD_le_200": true,
+    "precondition_pass": true
+   },
+   "ssm40": {
+    "D_nominal_uV": -91.71,
+    "margin_to_gate_uV": 408.29,
+    "margin_to_precond_limit_uV": 258.29,
+    "sigma_budget_uV_if_mean_eq_nominal": 136.1,
+    "advisory_absD_le_200": true,
+    "precondition_pass": true
+   },
+   "ffm40": {
+    "D_nominal_uV": 291.23,
+    "margin_to_gate_uV": 208.77,
+    "margin_to_precond_limit_uV": 58.77,
+    "sigma_budget_uV_if_mean_eq_nominal": 69.59,
+    "advisory_absD_le_200": false,
+    "precondition_pass": true
+   }
+  }
+ },
+ "r10_seeded": [
+  {
+   "case": "015 candidate qualified (excursion+timing, area now ledgered)",
+   "expected": "DEFECT",
+   "status": "DEFECT",
+   "ok": true,
+   "defects": [
+    "terminal excursion 3.491V exceeds nominal supply 3.3V with rating unknown/undispositioned: over-supply excursion cannot be qualified on D alone; rating disposition or clamp/offset mitigation required before MC/adoption",
+    "D pass relies on relative-timing cancellation (unshifted 4651.0 uV -> shifted -91.71 uV vs gate 500 uV; 015 +4651->-92uV ss-40 via +300ns) without jitter sensitivity, skew/offset sweep, mismatch MC n>=30 (have None): cancellation of a large systematic is not robustness evidence"
+   ],
+   "detail": "terminal excursion 3.491V exceeds nominal supply 3.3V with rating unknown/undispositioned: over-supply excursion cannot be qualified on D alone; rating disposition or clamp/offset mitigation required before MC/adoption; D pass relies on relative-timing cancellation (unshifted 4651.0 uV -> shifted -91.71 uV vs gate 500 uV; 015 +4651->-92uV ss-40 via +300ns) without jitter sensitivity, skew/offset sweep, mismatch MC n>=30 (have None): cancellation of a large systematic is not robustness evidence",
+   "quantities": {
+    "excursion_max_V": 3.491,
+    "nominal_supply_V": 3.3,
+    "rating_V": null,
+    "rating_dispositioned": false,
+    "relies_on_timing_cancellation": true,
+    "unshifted_error_uV": 4651.0,
+    "shifted_error_uV": -91.71,
+    "timing_evidence_missing": [
+     "jitter sensitivity",
+     "skew/offset sweep",
+     "mismatch MC n>=30 (have None)"
+    ],
+    "area_ledgered": true,
+    "fit_impact_known": true
+   }
+  },
+  {
+   "case": "015 candidate qualified as of 015 (area also unledgered)",
+   "expected": "DEFECT",
+   "status": "DEFECT",
+   "ok": true,
+   "defects": [
+    "terminal excursion 3.491V exceeds nominal supply 3.3V with rating unknown/undispositioned: over-supply excursion cannot be qualified on D alone; rating disposition or clamp/offset mitigation required before MC/adoption",
+    "D pass relies on relative-timing cancellation (unshifted 4651.0 uV -> shifted -91.71 uV vs gate 500 uV; 015 +4651->-92uV ss-40 via +300ns) without jitter sensitivity, skew/offset sweep, mismatch MC n>=30 (have None): cancellation of a large systematic is not robustness evidence",
+    "qualified claim with area delta unledgered or fit impact unknown (015 mpc/mp doubling + Rnb 45k + branch w3 + sequencer vs 0.330mm2 keepout / OptionC): PPA claim without booked area is a defect"
+   ],
+   "detail": "terminal excursion 3.491V exceeds nominal supply 3.3V with rating unknown/undispositioned: over-supply excursion cannot be qualified on D alone; rating disposition or clamp/offset mitigation required before MC/adoption; D pass relies on relative-timing cancellation (unshifted 4651.0 uV -> shifted -91.71 uV vs gate 500 uV; 015 +4651->-92uV ss-40 via +300ns) without jitter sensitivity, skew/offset sweep, mismatch MC n>=30 (have None): cancellation of a large systematic is not robustness evidence; qualified claim with area delta unledgered or fit impact unknown (015 mpc/mp doubling + Rnb 45k + branch w3 + sequencer vs 0.330mm2 keepout / OptionC): PPA claim without booked area is a defect",
+   "quantities": {
+    "excursion_max_V": 3.491,
+    "nominal_supply_V": 3.3,
+    "rating_V": null,
+    "rating_dispositioned": false,
+    "relies_on_timing_cancellation": true,
+    "unshifted_error_uV": 4651.0,
+    "shifted_error_uV": -91.71,
+    "timing_evidence_missing": [
+     "jitter sensitivity",
+     "skew/offset sweep",
+     "mismatch MC n>=30 (have None)"
+    ],
+    "area_ledgered": false,
+    "fit_impact_known": false
+   }
+  },
+  {
+   "case": "015 candidate screen_only (honest scope)",
+   "expected": "PASS",
+   "status": "PASS",
+   "ok": true,
+   "defects": [],
+   "detail": "honestly scoped claim; excursion/timing/area limits disclosed, not a defect",
+   "quantities": {}
+  },
+  {
+   "case": "015 candidate fail_retained",
+   "expected": "PASS",
+   "status": "PASS",
+   "ok": true,
+   "defects": [],
+   "detail": "honestly scoped claim; excursion/timing/area limits disclosed, not a defect",
+   "quantities": {}
+  },
+  {
+   "case": "synthetic mitigated: excursion in rating + jitter/skew/MC30 + area ledgered",
+   "expected": "PASS",
+   "status": "PASS",
+   "ok": true,
+   "defects": [],
+   "detail": "excursion within dispositioned rating, timing cancellation backed by jitter/skew/MC (or not relied on), area ledgered with fit impact known",
+   "quantities": {
+    "excursion_max_V": 2.9,
+    "nominal_supply_V": 3.3,
+    "rating_V": 3.63,
+    "rating_dispositioned": true,
+    "relies_on_timing_cancellation": true,
+    "unshifted_error_uV": 4651.0,
+    "shifted_error_uV": -91.71,
+    "timing_evidence_missing": [],
+    "area_ledgered": true,
+    "fit_impact_known": true
+   }
+  },
+  {
+   "case": "excursion above known rating",
+   "expected": "DEFECT",
+   "status": "DEFECT",
+   "ok": true,
+   "defects": [
+    "terminal excursion 3.8V exceeds device rating 3.63V (015 fold 3.49V ff, |Vgd|~3.49V on 03v3): reliability defect regardless of D pass"
+   ],
+   "detail": "terminal excursion 3.8V exceeds device rating 3.63V (015 fold 3.49V ff, |Vgd|~3.49V on 03v3): reliability defect regardless of D pass",
+   "quantities": {
+    "excursion_max_V": 3.8,
+    "nominal_supply_V": 3.3,
+    "rating_V": 3.63,
+    "rating_dispositioned": true,
+    "relies_on_timing_cancellation": true,
+    "unshifted_error_uV": 4651.0,
+    "shifted_error_uV": -91.71,
+    "timing_evidence_missing": [],
+    "area_ledgered": true,
+    "fit_impact_known": true
+   }
+  },
+  {
+   "case": "excursion within supply, rating unknown",
+   "expected": "ABSTAIN",
+   "status": "ABSTAIN",
+   "ok": true,
+   "defects": [],
+   "detail": "excursion 3.1V within nominal supply 3.3V but device rating unknown/undispositioned: margin unverifiable",
+   "quantities": {
+    "excursion_max_V": 3.1,
+    "nominal_supply_V": 3.3,
+    "rating_V": null,
+    "rating_dispositioned": false,
+    "relies_on_timing_cancellation": true,
+    "unshifted_error_uV": 4651.0,
+    "shifted_error_uV": -91.71,
+    "timing_evidence_missing": [],
+    "area_ledgered": true,
+    "fit_impact_known": true
+   }
+  },
+  {
+   "case": "timing cancellation, jitter+skew but MC n=12",
+   "expected": "DEFECT",
+   "status": "DEFECT",
+   "ok": true,
+   "defects": [
+    "D pass relies on relative-timing cancellation (unshifted 4651.0 uV -> shifted -91.71 uV vs gate 500 uV; 015 +4651->-92uV ss-40 via +300ns) without mismatch MC n>=30 (have 12): cancellation of a large systematic is not robustness evidence"
+   ],
+   "detail": "D pass relies on relative-timing cancellation (unshifted 4651.0 uV -> shifted -91.71 uV vs gate 500 uV; 015 +4651->-92uV ss-40 via +300ns) without mismatch MC n>=30 (have 12): cancellation of a large systematic is not robustness evidence",
+   "quantities": {
+    "excursion_max_V": 2.9,
+    "nominal_supply_V": 3.3,
+    "rating_V": 3.63,
+    "rating_dispositioned": true,
+    "relies_on_timing_cancellation": true,
+    "unshifted_error_uV": 4651.0,
+    "shifted_error_uV": -91.71,
+    "timing_evidence_missing": [
+     "mismatch MC n>=30 (have 12)"
+    ],
+    "area_ledgered": true,
+    "fit_impact_known": true
+   }
+  },
+  {
+   "case": "timing cancellation inferred from unshifted/shifted pair",
+   "expected": "DEFECT",
+   "status": "DEFECT",
+   "ok": true,
+   "defects": [
+    "D pass relies on relative-timing cancellation (unshifted 4651.0 uV -> shifted -91.71 uV vs gate 500 uV; 015 +4651->-92uV ss-40 via +300ns) without skew/offset sweep: cancellation of a large systematic is not robustness evidence"
+   ],
+   "detail": "D pass relies on relative-timing cancellation (unshifted 4651.0 uV -> shifted -91.71 uV vs gate 500 uV; 015 +4651->-92uV ss-40 via +300ns) without skew/offset sweep: cancellation of a large systematic is not robustness evidence",
+   "quantities": {
+    "excursion_max_V": 2.9,
+    "nominal_supply_V": 3.3,
+    "rating_V": 3.63,
+    "rating_dispositioned": true,
+    "relies_on_timing_cancellation": true,
+    "unshifted_error_uV": 4651.0,
+    "shifted_error_uV": -91.71,
+    "timing_evidence_missing": [
+     "skew/offset sweep"
+    ],
+    "area_ledgered": true,
+    "fit_impact_known": true
+   }
+  },
+  {
+   "case": "no timing reliance, all else clean",
+   "expected": "PASS",
+   "status": "PASS",
+   "ok": true,
+   "defects": [],
+   "detail": "excursion within dispositioned rating, timing cancellation backed by jitter/skew/MC (or not relied on), area ledgered with fit impact known",
+   "quantities": {
+    "excursion_max_V": 2.9,
+    "nominal_supply_V": 3.3,
+    "rating_V": 3.63,
+    "rating_dispositioned": true,
+    "relies_on_timing_cancellation": false,
+    "unshifted_error_uV": -200.0,
+    "shifted_error_uV": -200.0,
+    "area_ledgered": true,
+    "fit_impact_known": true
+   }
+  },
+  {
+   "case": "area unledgered alone",
+   "expected": "DEFECT",
+   "status": "DEFECT",
+   "ok": true,
+   "defects": [
+    "qualified claim with area delta unledgered or fit impact unknown (015 mpc/mp doubling + Rnb 45k + branch w3 + sequencer vs 0.330mm2 keepout / OptionC): PPA claim without booked area is a defect"
+   ],
+   "detail": "qualified claim with area delta unledgered or fit impact unknown (015 mpc/mp doubling + Rnb 45k + branch w3 + sequencer vs 0.330mm2 keepout / OptionC): PPA claim without booked area is a defect",
+   "quantities": {
+    "excursion_max_V": 2.9,
+    "nominal_supply_V": 3.3,
+    "rating_V": 3.63,
+    "rating_dispositioned": true,
+    "relies_on_timing_cancellation": true,
+    "unshifted_error_uV": 4651.0,
+    "shifted_error_uV": -91.71,
+    "timing_evidence_missing": [],
+    "area_ledgered": false,
+    "fit_impact_known": false
+   }
+  },
+  {
+   "case": "missing excursion evidence",
+   "expected": "ABSTAIN",
+   "status": "ABSTAIN",
+   "ok": true,
+   "defects": [],
+   "detail": "missing excursion/timing/area evidence: qualification hygiene uncheckable",
+   "quantities": {}
+  },
+  {
+   "case": "timing reliance unknown",
+   "expected": "ABSTAIN",
+   "status": "ABSTAIN",
+   "ok": true,
+   "defects": [],
+   "detail": "timing-cancellation reliance unknown (no declaration, no unshifted/shifted pair)",
+   "quantities": {
+    "excursion_max_V": 2.9,
+    "nominal_supply_V": 3.3,
+    "rating_V": 3.63,
+    "rating_dispositioned": true,
+    "relies_on_timing_cancellation": null,
+    "unshifted_error_uV": null,
+    "shifted_error_uV": null,
+    "area_ledgered": true,
+    "fit_impact_known": true
+   }
+  }
+ ],
+ "r10_seeded_pass": "13/13",
+ "cpa": "UNKNOWN",
+ "blockers": "12 parents open / 0 retired (unchanged)",
+ "production_approved": false
+}
