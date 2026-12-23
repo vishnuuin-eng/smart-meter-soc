@@ -1,0 +1,218 @@
+{
+ "sims_run": 0,
+ "no_fit_claim": true,
+ "drc_lvs_pex": "NOT_RUN",
+ "ledger": {
+  "x3": {
+   "n": 3,
+   "A_um2": 5713.99,
+   "core125_um2": 12858,
+   "total_um2": 447538.99,
+   "total_rounded": 447539,
+   "usable_margin": -26789,
+   "reserve90_margin": -39164,
+   "parity_gross_h_um": 291.24,
+   "verdict": "FAIL"
+  },
+  "x6": {
+   "n": 6,
+   "A_um2": 10048.71,
+   "core125_um2": 25716,
+   "total_um2": 464731.71,
+   "total_rounded": 464732,
+   "usable_margin": -43982,
+   "reserve90_margin": -56357,
+   "parity_gross_h_um": 301.66,
+   "verdict": "FAIL"
+  }
+ },
+ "core125_increment": {
+  "scaled_core_gate_um2": 5272.47,
+  "delta_gate_exact_um2": 1054.49,
+  "delta_gate_booked_um2": 1055,
+  "increment_exact_um2": 4283.88,
+  "increment_booked_um2": 4286,
+  "booked_minus_exact_per_ota": 2.12,
+  "layout_only_delta_per_ota": 3428.75,
+  "routing_part_per_ota": 857.19,
+  "base_mismatch_U": "headline OTA booked gate 3766/OTA vs ota_chop deck gate ~5935 scaled / ~4881 unscaled; adding delta to headline assumes headline OTA is the unscaled same core [U]"
+ },
+ "gate_inventory": {
+  "per_ota_um2": 324.9,
+  "shared_um2": 93.36
+ },
+ "geometry": {
+  "before": {
+   "placed_gross_um2": 239202,
+   "overlaps": [],
+   "overlap_total_um2": 0,
+   "containment_violations": [],
+   "spare_in_usable_um2": 181548
+  },
+  "after_x3": {
+   "placed_gross_um2": 239442,
+   "overlaps": [],
+   "overlap_total_um2": 0,
+   "containment_violations": [],
+   "spare_in_usable_um2": 181308
+  },
+  "after_x6": {
+   "placed_gross_um2": 245202,
+   "overlaps": [],
+   "overlap_total_um2": 0,
+   "containment_violations": [],
+   "spare_in_usable_um2": 175548
+  },
+  "routing_containment_violations": [],
+  "stack": {
+   "exclusion": 20,
+   "ota_h": 87,
+   "gap": 12,
+   "cap_h": 156,
+   "total": 275,
+   "frame_h": 275,
+   "slack_um": 0,
+   "core125_layout_delta_um2": 3428.75,
+   "height_growth_at_w140_um": 24.49,
+   "width_growth_at_h87_um": 39.41,
+   "ota_zone_um2": 12180,
+   "ota_booked_um2": 12239.5,
+   "core125_ota_demand_layout_um2": 15668.25,
+   "overflow_per_ota_um2": 3488.25
+  }
+ },
+ "congestion": {
+  "x3": {
+   "placed_gross_um2": 239442,
+   "unplaced_demand_um2": 207869.99,
+   "congestion_total_um2": 447311.99,
+   "ledger_total_um2": 447538.99,
+   "bridge_diff_um2": -227.0,
+   "congestion_margin_usable_um2": -26562,
+   "verdict": "FAIL"
+  },
+  "x6": {
+   "placed_gross_um2": 245202,
+   "unplaced_demand_um2": 219302.71,
+   "congestion_total_um2": 464504.71,
+   "ledger_total_um2": 464731.71,
+   "bridge_diff_um2": -227.0,
+   "congestion_margin_usable_um2": -43755,
+   "verdict": "FAIL"
+  }
+ },
+ "pin_access": {
+  "pins": [
+   {
+    "name": "ch0_nd1c",
+    "route_len_um": 6,
+    "adjacency_ok": true
+   },
+   {
+    "name": "ch0_nd2c",
+    "route_len_um": 6,
+    "adjacency_ok": true
+   },
+   {
+    "name": "ch0_int2_nd1c_x6only",
+    "route_len_um": 135,
+    "adjacency_ok": false
+   },
+   {
+    "name": "ch0_int2_nd2c_x6only",
+    "route_len_um": 135,
+    "adjacency_ok": false
+   },
+   {
+    "name": "ch1_nd1c",
+    "route_len_um": 6,
+    "adjacency_ok": true
+   },
+   {
+    "name": "ch1_nd2c",
+    "route_len_um": 6,
+    "adjacency_ok": true
+   },
+   {
+    "name": "ch1_int2_nd1c_x6only",
+    "route_len_um": 135,
+    "adjacency_ok": false
+   },
+   {
+    "name": "ch1_int2_nd2c_x6only",
+    "route_len_um": 135,
+    "adjacency_ok": false
+   },
+   {
+    "name": "ch2_nd1c",
+    "route_len_um": 6,
+    "adjacency_ok": true
+   },
+   {
+    "name": "ch2_nd2c",
+    "route_len_um": 6,
+    "adjacency_ok": true
+   },
+   {
+    "name": "ch2_int2_nd1c_x6only",
+    "route_len_um": 135,
+    "adjacency_ok": false
+   },
+   {
+    "name": "ch2_int2_nd2c_x6only",
+    "route_len_um": 135,
+    "adjacency_ok": false
+   }
+  ],
+  "int1_nd_len_um": 6,
+  "int1_matched_diff_um": 0,
+  "int2_x6_nd_len_um": 135,
+  "int2_x6_adjacency": "FAIL (135 > 20)",
+  "sel_lines_per_ota": 93,
+  "sel_trunk_w_um": 2,
+  "sel_capacity_per_layer_at_0p4pitch": 5,
+  "sel_layers_needed_shared_decoder": 19,
+  "code_lines_per_ota_if_local_decoder": 6,
+  "note": "shared decoder => 93 sel + 3 clamp lines/OTA routed; local decoder => 6 code lines/OTA but decoder area moves per-OTA (mission025 high case 950/OTA). Pin locations [P/U]."
+ },
+ "trim_zone_reconcile": {
+  "before_zone_um2": 2640,
+  "after_bank_plus_register_um2": 1920,
+  "gross_saving_per_ota_um2": 720,
+  "saving_x3_um2": 2160,
+  "saving_x6_um2": 4320,
+  "A_amortised_per_ota_x3": 1904.7,
+  "A_amortised_per_ota_x6": 1674.8,
+  "per_ota_routed_demand_um2": 1444.91,
+  "shared_routed_demand_um2": 1379.28,
+  "note": "saving is gross-zone/congestion recovery only; ledger A(n) already charges less than the 30x88 zone, so ledger total is unchanged unless freed gross hosts unplaced demand"
+ },
+ "pricing": {
+  "x3": {
+   "usable_deficit": 26789,
+   "reserve_deficit": 39164,
+   "bandgap_breakeven_usable_routing_fixed": 48211,
+   "bandgap_breakeven_usable_routing_linked": 53569,
+   "bandgap_breakeven_reserve_routing_linked": 43669,
+   "routing_breakeven_usable": 52588,
+   "routing_breakeven_frac": 0.1656,
+   "routing_breakeven_reserve": 40213,
+   "deficit_as_frac_of_bandgap": 0.357,
+   "deficit_as_frac_of_routing": 0.337
+  },
+  "x6": {
+   "usable_deficit": 43982,
+   "reserve_deficit": 56357,
+   "bandgap_breakeven_usable_routing_fixed": 31018,
+   "bandgap_breakeven_usable_routing_linked": 39814,
+   "bandgap_breakeven_reserve_routing_linked": 29914,
+   "routing_breakeven_usable": 35395,
+   "routing_breakeven_frac": 0.1115,
+   "routing_breakeven_reserve": 23020,
+   "deficit_as_frac_of_bandgap": 0.586,
+   "deficit_as_frac_of_routing": 0.554
+  },
+  "routing_per_point_um2": 3175,
+  "bandgap_unproven_remainder_um2": 55452
+ }
+}

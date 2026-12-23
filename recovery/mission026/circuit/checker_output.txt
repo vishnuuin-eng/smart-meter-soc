@@ -1,0 +1,21 @@
+PASS  inputs.json hashes match files  8 inputs
+PASS  uploaded checker capture PASS 3/3 + candidate sha  
+PASS  integrated_ff125_code0.spice hierarchy+controls code +0  sha256 6a32fa643994293f...
+PASS  integrated_ff125_codep14.spice hierarchy+controls code +14  sha256 5ad6985a0dd4c0e7...
+PASS  integrated_ffm40_code0.spice hierarchy+controls code +0  sha256 2c30871a7e4e6b1a...
+PASS  integrated_ffm40_codep14.spice hierarchy+controls code +14  sha256 cd7ceeebd5e2a26c...
+WARN  nb_trim_i driven only by labelled IDEAL FIXTURE in all 4 decks: INELIGIBLE for qualification (real generator missing)
+PASS  diffs.json hashes + unified diffs recompute  
+PASS  controls_all_codes.json 63 legal + INVALID/RESET/DISABLED  
+INFO  mutation table (base integrated_ff125_codep14.spice):
+INFO  m1_swL0_busR: REJECTED -- trim_dac_ota device Xtr_swL0 mismatch: expected 'Xtr_swL0 tru0 selL0 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1' got 'Xtr_swL0 tru0 selL0 tr_busR vss nfet_03
+PASS  mutation m1_swL0_busR rejected individually  
+INFO  m2_mirL_out_busR: REJECTED -- trim_dac_ota device Xtr_mirL_out mismatch: expected 'Xtr_mirL_out nd1c tr_busL vss vss nfet_03v3 w=0.6u l=6u m=1 par=1' got 'Xtr_mirL_out nd1c tr_busR vss vss n
+PASS  mutation m2_mirL_out_busR rejected individually  
+INFO  m3_mirL_in_busR: REJECTED -- trim_dac_ota device Xtr_mirL_in mismatch: expected 'Xtr_mirL_in tr_busL tr_busL vss vss nfet_03v3 w=0.6u l=6u m=16 par=16' got 'Xtr_mirL_in tr_busL tr_busR vss 
+PASS  mutation m3_mirL_in_busR rejected individually  
+INFO  m4_swapped_nd1c_nd2c: REJECTED -- Xtrim pin mapping mismatch (nd1c/nd2c swapped or sel order wrong): expected 'Xtrim vdd 0 nd1c nd2c pb_trim_p clampL clampR clampD selL0 selL1 selL2 selL3 selL4 
+PASS  mutation m4_swapped_nd1c_nd2c rejected individually  
+INFO  m5_missing_bias_driver: REJECTED -- missing bias driver: ideal nb_trim_i fixture line absent 'Inb_trim_fixture vdd nb_trim_i 4.096u' (nb_trim_i undriven; real generator missing, fixture required+i
+PASS  mutation m5_missing_bias_driver rejected individually  
+RESULT: ALL PASS (static, 0 sims, fixture INELIGIBLE)

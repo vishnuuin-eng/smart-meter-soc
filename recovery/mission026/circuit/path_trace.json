@@ -1,0 +1,180 @@
+{
+  "mission": "026-part1-circuit",
+  "sims_run": 0,
+  "phases": {
+    "A": {
+      "chop": 3.6,
+      "chop_b": 0,
+      "chbr": 1.6,
+      "chbr_b": 0,
+      "g1": "inp",
+      "g2": "inn",
+      "bridge_on": [
+        "Xswm1n nd1a->nd1c",
+        "Xswm3n nd2a->nd2c"
+      ],
+      "nd1c_fed_from": "nd1a (Xmp1/Xmnf1 side)",
+      "nd2c_fed_from": "nd2a (Xmp2/Xmnf2 side)"
+    },
+    "B": {
+      "chop": 0,
+      "chop_b": 3.6,
+      "chbr": 0,
+      "chbr_b": 1.6,
+      "g1": "inn",
+      "g2": "inp",
+      "bridge_on": [
+        "Xswm2n nd1a->nd2c",
+        "Xswm4n nd2a->nd1c"
+      ],
+      "nd1c_fed_from": "nd2a (Xmp2/Xmnf2 side)",
+      "nd2c_fed_from": "nd1a (Xmp1/Xmnf1 side)"
+    }
+  },
+  "trim_effect_both_phases": {
+    "sink_nd1c": "Xmnc1 current up, Xmpc1/Xmpc2 push out up [E]",
+    "sink_nd2c": "Xmnc2 sinks out down [E]",
+    "note": "post-demodulator injection, DC in demodulated domain; D sign s=+/-1 U"
+  },
+  "states": [
+    {
+      "state": "positive",
+      "code": 14,
+      "nL": 14,
+      "nR": 0,
+      "nD": 17,
+      "clampL_R_D": [
+        0,
+        1,
+        0
+      ],
+      "dis_trim_b": 1,
+      "deck_in_mission026": true,
+      "bus_uA_nominal_P": {
+        "L": 3.584,
+        "R": 0.0,
+        "D": 4.352
+      },
+      "sink_nA_nominal_P": {
+        "nd1c": 224,
+        "nd2c": 0
+      }
+    },
+    {
+      "state": "negative",
+      "code": -14,
+      "nL": 0,
+      "nR": 14,
+      "nD": 17,
+      "clampL_R_D": [
+        1,
+        0,
+        0
+      ],
+      "dis_trim_b": 1,
+      "deck_in_mission026": false,
+      "bus_uA_nominal_P": {
+        "L": 0.0,
+        "R": 3.584,
+        "D": 4.352
+      },
+      "sink_nA_nominal_P": {
+        "nd1c": 0,
+        "nd2c": 224
+      }
+    },
+    {
+      "state": "zero",
+      "code": 0,
+      "nL": 0,
+      "nR": 0,
+      "nD": 31,
+      "clampL_R_D": [
+        1,
+        1,
+        0
+      ],
+      "dis_trim_b": 1,
+      "deck_in_mission026": true,
+      "bus_uA_nominal_P": {
+        "L": 0.0,
+        "R": 0.0,
+        "D": 7.936
+      },
+      "sink_nA_nominal_P": {
+        "nd1c": 0,
+        "nd2c": 0
+      }
+    },
+    {
+      "state": "full_positive",
+      "code": 31,
+      "nL": 31,
+      "nR": 0,
+      "nD": 0,
+      "clampL_R_D": [
+        0,
+        1,
+        1
+      ],
+      "dis_trim_b": 1,
+      "deck_in_mission026": false,
+      "bus_uA_nominal_P": {
+        "L": 7.936,
+        "R": 0.0,
+        "D": 0.0
+      },
+      "sink_nA_nominal_P": {
+        "nd1c": 496,
+        "nd2c": 0
+      }
+    },
+    {
+      "state": "full_negative",
+      "code": -31,
+      "nL": 0,
+      "nR": 31,
+      "nD": 0,
+      "clampL_R_D": [
+        1,
+        0,
+        1
+      ],
+      "dis_trim_b": 1,
+      "deck_in_mission026": false,
+      "bus_uA_nominal_P": {
+        "L": 0.0,
+        "R": 7.936,
+        "D": 0.0
+      },
+      "sink_nA_nominal_P": {
+        "nd1c": 0,
+        "nd2c": 496
+      }
+    },
+    {
+      "state": "disabled_reset",
+      "code": "DISABLED/RESET",
+      "nL": 0,
+      "nR": 0,
+      "nD": 31,
+      "clampL_R_D": [
+        1,
+        1,
+        1
+      ],
+      "dis_trim_b": 0,
+      "deck_in_mission026": false,
+      "bus_uA_nominal_P": {
+        "L": 0,
+        "R": 0,
+        "D": 0
+      },
+      "sink_nA_nominal_P": {
+        "nd1c": 0,
+        "nd2c": 0
+      }
+    }
+  ],
+  "disabled_gap": "real generator nb_trim_i pull-down missing; ideal fixture would fight Xref_off; not simulatable as-is"
+}

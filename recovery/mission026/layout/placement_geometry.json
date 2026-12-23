@@ -1,0 +1,438 @@
+{
+ "labels": "[M] measured/file [E] estimate [P] proposal [U] unknown; um, origin SW",
+ "frame": {
+  "w": 1650,
+  "h_gross": 275,
+  "exclusion_h": 20,
+  "usable_y": [
+   20,
+   275
+  ],
+  "gross_um2": 453750,
+  "usable_um2": 420750,
+  "reserve90_um2": 408375
+ },
+ "channel_offsets_x": [
+  0,
+  550,
+  1100
+ ],
+ "before_mission025_v2": {
+  "per_channel_zones": [
+   {
+    "name": "int1_ota",
+    "x": 10,
+    "y": 20,
+    "w": 140,
+    "h": 87
+   },
+   {
+    "name": "trim_zone_gross_30x88",
+    "x": 150,
+    "y": 20,
+    "w": 30,
+    "h": 88
+   },
+   {
+    "name": "int1_cap",
+    "x": 10,
+    "y": 119,
+    "w": 154,
+    "h": 156
+   },
+   {
+    "name": "int2_ota",
+    "x": 190,
+    "y": 20,
+    "w": 140,
+    "h": 87
+   },
+   {
+    "name": "decap",
+    "x": 340,
+    "y": 20,
+    "w": 120,
+    "h": 67
+   },
+   {
+    "name": "switches",
+    "x": 180,
+    "y": 108,
+    "w": 100,
+    "h": 67
+   },
+   {
+    "name": "int2_cap",
+    "x": 180,
+    "y": 185,
+    "w": 100,
+    "h": 90
+   },
+   {
+    "name": "comparator",
+    "x": 290,
+    "y": 185,
+    "w": 70,
+    "h": 71
+   }
+  ],
+  "shared_zones": [
+   {
+    "name": "south_nb_trunk_in_exclusion",
+    "x": 0,
+    "y": 0,
+    "w": 1650,
+    "h": 20,
+    "layer": "routing_overlay"
+   }
+  ],
+  "note": "trim gross zone 30x88=2640/OTA, no register/shared-trim block placed"
+ },
+ "after_x3": {
+  "per_channel_zones": [
+   {
+    "name": "int1_ota_core125",
+    "x": 10,
+    "y": 20,
+    "w": 140,
+    "h": 87,
+    "demand_layout_um2": 15668.25,
+    "note": "zone retained; core125 layout growth unplaced, see ledger"
+   },
+   {
+    "name": "trim_bank",
+    "x": 156,
+    "y": 24,
+    "w": 24,
+    "h": 72
+   },
+   {
+    "name": "trim_register_decoder_if",
+    "x": 156,
+    "y": 96,
+    "w": 24,
+    "h": 8,
+    "demand_um2": 100
+   },
+   {
+    "name": "int2_ota",
+    "x": 190,
+    "y": 20,
+    "w": 140,
+    "h": 87,
+    "note": "x3: original OTA; x6: core125, growth unplaced"
+   },
+   {
+    "name": "decap_cnb",
+    "x": 340,
+    "y": 20,
+    "w": 120,
+    "h": 67,
+    "note": "Cnb share inside decap zone [U split]"
+   },
+   {
+    "name": "switches",
+    "x": 180,
+    "y": 108,
+    "w": 100,
+    "h": 67
+   },
+   {
+    "name": "int1_cap",
+    "x": 10,
+    "y": 119,
+    "w": 154,
+    "h": 156
+   },
+   {
+    "name": "int2_cap",
+    "x": 180,
+    "y": 185,
+    "w": 100,
+    "h": 90
+   },
+   {
+    "name": "comparator",
+    "x": 290,
+    "y": 185,
+    "w": 70,
+    "h": 71
+   }
+  ],
+  "shared_zones": [
+   {
+    "name": "shared_trim_ref_rset_decoder",
+    "x": 1015,
+    "y": 210,
+    "w": 60,
+    "h": 40,
+    "demand_routed_um2": 1379.28,
+    "note": "ch1 east strip north (y210..250, clear of x6 trim2 bank); ref gate 93.36x3.25 + Rset 200 [U, no resistor in netlist] + decoder 600 [E/U], x1.25 routing; pb_trim_p spur south to y112 trunk"
+   }
+  ],
+  "routing_overlays": [
+   {
+    "name": "south_trunk_in_exclusion",
+    "x": 0,
+    "y": 0,
+    "w": 1650,
+    "h": 20,
+    "layer": "routing_overlay",
+    "note": "nb/pb_trim_p trunk; routing allowed in 20um exclusion [U]"
+   },
+   {
+    "name": "nb_trunk_ch_boundary_550",
+    "x": 548,
+    "y": 20,
+    "w": 4,
+    "h": 255,
+    "layer": "routing_overlay"
+   },
+   {
+    "name": "nb_trunk_ch_boundary_1100",
+    "x": 1098,
+    "y": 20,
+    "w": 4,
+    "h": 255,
+    "layer": "routing_overlay"
+   },
+   {
+    "name": "pb_trim_p_trunk",
+    "x": 150,
+    "y": 112,
+    "w": 1380,
+    "h": 3,
+    "layer": "routing_overlay",
+    "note": "shared analogue trunk at y112..115, spurs south to each trim bank north edge; shielded, no chop-clock parallel run [P, unverified]"
+   }
+  ],
+  "note": "Int1 trim x3 alongside core125 Int1 OTA; Int2 original, no trim"
+ },
+ "after_x6_extra_per_channel": [
+  {
+   "name": "trim2_bank_east_strip",
+   "x": 465,
+   "y": 24,
+   "w": 24,
+   "h": 72
+  },
+  {
+   "name": "trim2_register_decoder_if",
+   "x": 465,
+   "y": 96,
+   "w": 24,
+   "h": 8,
+   "demand_um2": 100
+  }
+ ],
+ "after_x6_note": "Int2 core125 + trim2 bank in east strip; nd route 135um violates <=20um adjacency [P rule] - pin-access FAIL, alternative displaces decap",
+ "trim_bank_detail": {
+  "w": 24,
+  "h": 72,
+  "gross_um2": 1728,
+  "subrects_relative": [
+   {
+    "name": "tap_guard_west",
+    "x": 0,
+    "y": 0,
+    "w": 2,
+    "h": 72
+   },
+   {
+    "name": "unit_array_31_plus_2dummy_rows",
+    "x": 2,
+    "y": 8,
+    "w": 12,
+    "h": 56,
+    "note": "31 PFET units w0.6/l6 common-centroid [P] + dummy rows both ends"
+   },
+   {
+    "name": "steering_switches_93",
+    "x": 14,
+    "y": 8,
+    "w": 6,
+    "h": 56,
+    "note": "selL/R/D 31 each, nfet w0.6/l0.5"
+   },
+   {
+    "name": "sel_trunk_channel",
+    "x": 20,
+    "y": 0,
+    "w": 2,
+    "h": 72,
+    "note": "93 sel lines if shared decoder; capacity checked"
+   },
+   {
+    "name": "tap_guard_east",
+    "x": 22,
+    "y": 0,
+    "w": 2,
+    "h": 72
+   },
+   {
+    "name": "diode_buses_L_R_D_m16x3",
+    "x": 2,
+    "y": 64,
+    "w": 18,
+    "h": 8,
+    "note": "mirror inputs m16 each incl dummy bus"
+   },
+   {
+    "name": "mirror_outputs_clamps_L_R_D",
+    "x": 2,
+    "y": 0,
+    "w": 18,
+    "h": 8,
+    "note": "outputs m1 x3 (dummy out to vss) + clamps m2 x3; nd pins on west edge"
+   }
+  ],
+  "demand": {
+   "gate_um2": 324.9,
+   "layout_factor": 3.25,
+   "analog_layout_um2": 1055.93,
+   "register_allowance_um2": 100,
+   "routed_demand_with_register_um2": 1444.91,
+   "bank_plus_register_gross_um2": 1920
+  }
+ },
+ "pins": [
+  {
+   "name": "ch0_nd1c",
+   "x": 150,
+   "y": 78,
+   "ota_edge": "int1_ota east",
+   "trim_pin": {
+    "x": 156,
+    "y": 78
+   }
+  },
+  {
+   "name": "ch0_nd2c",
+   "x": 150,
+   "y": 42,
+   "ota_edge": "int1_ota east",
+   "trim_pin": {
+    "x": 156,
+    "y": 42
+   }
+  },
+  {
+   "name": "ch0_int2_nd1c_x6only",
+   "x": 330,
+   "y": 78,
+   "ota_edge": "int2_ota east",
+   "trim_pin": {
+    "x": 465,
+    "y": 78
+   }
+  },
+  {
+   "name": "ch0_int2_nd2c_x6only",
+   "x": 330,
+   "y": 42,
+   "ota_edge": "int2_ota east",
+   "trim_pin": {
+    "x": 465,
+    "y": 42
+   }
+  },
+  {
+   "name": "ch1_nd1c",
+   "x": 700,
+   "y": 78,
+   "ota_edge": "int1_ota east",
+   "trim_pin": {
+    "x": 706,
+    "y": 78
+   }
+  },
+  {
+   "name": "ch1_nd2c",
+   "x": 700,
+   "y": 42,
+   "ota_edge": "int1_ota east",
+   "trim_pin": {
+    "x": 706,
+    "y": 42
+   }
+  },
+  {
+   "name": "ch1_int2_nd1c_x6only",
+   "x": 880,
+   "y": 78,
+   "ota_edge": "int2_ota east",
+   "trim_pin": {
+    "x": 1015,
+    "y": 78
+   }
+  },
+  {
+   "name": "ch1_int2_nd2c_x6only",
+   "x": 880,
+   "y": 42,
+   "ota_edge": "int2_ota east",
+   "trim_pin": {
+    "x": 1015,
+    "y": 42
+   }
+  },
+  {
+   "name": "ch2_nd1c",
+   "x": 1250,
+   "y": 78,
+   "ota_edge": "int1_ota east",
+   "trim_pin": {
+    "x": 1256,
+    "y": 78
+   }
+  },
+  {
+   "name": "ch2_nd2c",
+   "x": 1250,
+   "y": 42,
+   "ota_edge": "int1_ota east",
+   "trim_pin": {
+    "x": 1256,
+    "y": 42
+   }
+  },
+  {
+   "name": "ch2_int2_nd1c_x6only",
+   "x": 1430,
+   "y": 78,
+   "ota_edge": "int2_ota east",
+   "trim_pin": {
+    "x": 1565,
+    "y": 78
+   }
+  },
+  {
+   "name": "ch2_int2_nd2c_x6only",
+   "x": 1430,
+   "y": 42,
+   "ota_edge": "int2_ota east",
+   "trim_pin": {
+    "x": 1565,
+    "y": 42
+   }
+  }
+ ],
+ "pin_access_rules_P": {
+  "nd_adjacency_max_um": 20,
+  "nd_matched_length_diff_max_um": 2,
+  "sel_lines_per_ota": 93,
+  "clamp_lines_per_ota": 3,
+  "code_lines_per_ota_if_local_decoder": 6,
+  "assumed_trunk_pitch_um_per_layer": 0.4
+ },
+ "unplaced_demand_headline_um2": {
+  "bandgap_U": 75000,
+  "bias": 11000,
+  "pga_x1": 16000,
+  "chopper_delta_x3": 14316,
+  "clamp_x3": 244,
+  "pga_wl_x2": 1521,
+  "routing_guard_25pct": 79377
+ },
+ "drc_lvs_pex": "NOT_RUN (separate)"
+}

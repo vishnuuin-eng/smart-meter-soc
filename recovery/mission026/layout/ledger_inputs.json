@@ -1,0 +1,39 @@
+{
+ "labels": "[M] measured/file [E] estimate [P] proposal [U] unknown; um2 unless noted; 0 sims",
+ "formula": "A(n)=[n*(324.90*3.25+100)+93.36*3.25+200+600]*1.25; Total(n)=428967+4286n+A(n)",
+ "terms": {
+  "324.90": "per-OTA trim gate [M netlist sum: units111.6+switches27.9+diode inputs172.8+outputs10.8+clamps1.8]",
+  "93.36": "shared ref gate [M netlist: Xref_p57.6+Xref_sink34.76+Xref_off1.0]",
+  "100": "register allowance/OTA [E/U: 6b code+valid+parity latch only; not 93 sel latches, not NVM/OTP retention]",
+  "200": "Rset allowance shared [U: NO resistor in mission025 netlist; Xref_sink gated by external nb_trim_i - placeholder or double-count, -250 if removed]",
+  "600": "shared thermometer decoder allowance [E/U: conditional on shared-logic architecture; local-decoder alternative priced in README]",
+  "3.25": "OTA layout factor [E convention]",
+  "1.25": "routing/guard increment [E convention]",
+  "428967": "headline ledger [M mission025, already FAIL usable -8217]",
+  "4286": "core125 increment/OTA [validated in checker: delta gate exact1054.49 booked1055, x3.25x1.25]"
+ },
+ "cases": {
+  "x3": {
+   "meaning": "Int1 chopped OTA x3 core125+trim; Int2 x3 original untrimmed",
+   "A": 5713.99,
+   "total": 447539,
+   "usable_margin": -26789,
+   "reserve90_margin": -39164
+  },
+  "x6": {
+   "meaning": "Int1+Int2 x6 core125+trim (Int2 chop/injection [U])",
+   "A": 10048.71,
+   "total": 464732,
+   "usable_margin": -43982,
+   "reserve90_margin": -56357
+  }
+ },
+ "excluded": "Candidate B (mission025 Bcorr x3 2063 / x6 3375) NOT in Total(n); Cnb delta NOT in Total(n); NVM/OTP retention NOT in Total(n)",
+ "frame": {
+  "w": 1650,
+  "h_gross": 275,
+  "exclusion_h": 20,
+  "usable": 420750,
+  "reserve90": 408375
+ }
+}

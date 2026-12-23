@@ -1,0 +1,17 @@
+Mission026 part3 layout checker: 0 sims, no fit claim, DRC/LVS/PEX NOT_RUN
+ledger x3 A=5713.99 total=447539 usable -26789 reserve -39164 FAIL
+ledger x6 A=10048.71 total=464732 usable -43982 reserve -56357 FAIL
+core125 increment: scaled core gate 5272.47, delta gate exact 1054.49 (booked 1055), x3.25x1.25 exact 4283.88 vs booked 4286 (+2.12/OTA conservative)
+gate inventory: per-OTA 324.90 shared 93.36 (netlist exact)
+geometry before: placed 239202 overlap 0 containment 0
+geometry after x3: placed 239442 overlap 0 containment 0 spare 181308
+geometry after x6: placed 245202 overlap 0 containment 0 spare 175548
+routing overlays containment violations: []
+stack Int1 20+87+12+156=275 slack 0um; core125 overflow/OTA 3488.25 um2 unplaced
+congestion x3 total 447312 margin -26562 FAIL (bridge diff -227)
+congestion x6 total 464505 margin -43755 FAIL (bridge diff -227)
+pin access Int1 nd route 6um matched diff 0um OK[P pins]; Int2 x6 nd route 135um FAIL adjacency
+sel trunk: 93 lines/OTA, 2um channel holds 5/layer at 0.4um pitch => 19 layers if shared decoder; 6 code lines if local decoder
+trim bank tiling sum 1728 = 24x72 OK; zone saving 720/OTA gross (x3 2160, x6 4320), ledger unchanged
+pricing x3: bandgap breakeven usable 53569 (linked) / 48211 (fixed); routing breakeven 52588 = 16.6% of subtotal
+VERDICT: area FAIL x3 and x6; geometry x3 PASS-geometry-only; x6 pin-access FAIL; no fit claim

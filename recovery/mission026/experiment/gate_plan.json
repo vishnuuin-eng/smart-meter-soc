@@ -1,0 +1,176 @@
+{
+ "cap_launches_total": 8,
+ "code_map": {
+  "covering_codes_sensitivity_only": [
+   -3,
+   18
+  ],
+  "credited_codes_strict": [
+   -2,
+   17
+  ],
+  "format": "sign+5bit magnitude, thermometer",
+  "gate2_code": 14,
+  "hardware_codes": [
+   -31,
+   31
+  ],
+  "lsb_bounds_uv": [
+   16.0,
+   26.6667
+  ],
+  "lsb_nominal_uv": 20.0
+ },
+ "gate0": {
+  "purpose": "isolation proof + freeze/hash Gate2 trim deck diff + declare shared-ref in-deck vs external (power control)",
+  "sims": 0
+ },
+ "gate1_baselines": [
+  {
+   "corner": "ff125",
+   "deck": "autonomy016/circuit/decks/pair_core125_s105_ff125.spice",
+   "n": 1,
+   "seed": 105,
+   "sha256": "00d018712c1eba50bf5558950d325e31f6840fde4307d022fda99b165c743444",
+   "stored_D_uv": -572.86
+  },
+  {
+   "corner": "ff125",
+   "deck": "autonomy016/circuit/decks/pair_core125_s109_ff125.spice",
+   "n": 2,
+   "seed": 109,
+   "sha256": "dcca34dd23d0be243756edaf2647539fcb4f3c649a95ec2fdec11140bb6840b3",
+   "stored_D_uv": -548.0125
+  },
+  {
+   "corner": "ffm40",
+   "deck": "autonomy016/circuit/decks/pair_core125_s105_ffm40.spice",
+   "n": 3,
+   "seed": 105,
+   "sha256": "cd21457aeef34b8366a2c400896383420dabb818b73cf2646734fc28c6746f15",
+   "stored_D_uv": 38.09
+  },
+  {
+   "corner": "ffm40",
+   "deck": "autonomy016/circuit/decks/pair_core125_s109_ffm40.spice",
+   "n": 4,
+   "seed": 109,
+   "sha256": "470dc05f57a113701ffd263f44f16547b8bda1d86cdfea7c89b9135eb0030ae6",
+   "stored_D_uv": 86.835
+  }
+ ],
+ "gate1_screens": {
+  "D_within_uv_of_stored": 5,
+  "hot_abs_D_gt_uv": 500
+ },
+ "gate2_estimands": {
+  "E_cold": "D8-D6",
+  "E_hot": "D7-D5",
+  "I": "E_hot-E_cold",
+  "L0_cold": "D6-(+207.78)",
+  "L0_hot": "D5-(-424.40)",
+  "LSB": "E/14 per corner",
+  "expected_E_uv_nominal": 280.0,
+  "expected_E_uv_range": [
+   224.0,
+   373.3
+  ]
+ },
+ "gate2_nominal": [
+  {
+   "code": 0,
+   "corner": "ff125",
+   "n": 5,
+   "predicted_D_uv": -424.4,
+   "role": "hot zero-code loading anchor"
+  },
+  {
+   "code": 0,
+   "corner": "ffm40",
+   "n": 6,
+   "predicted_D_uv": 207.78,
+   "role": "cold zero-code loading anchor"
+  },
+  {
+   "code": 14,
+   "corner": "ff125",
+   "n": 7,
+   "predicted_D_uv": -144.4,
+   "predicted_range_lsb16_26.7_uv": [
+    -200.4,
+    -51.07
+   ],
+   "role": "hot actuator effect"
+  },
+  {
+   "code": 14,
+   "corner": "ffm40",
+   "n": 8,
+   "note": ">500 at high LSB predicted, not a failure; 500 gate not applied to single rows",
+   "predicted_D_uv": 487.78,
+   "predicted_range_lsb16_26.7_uv": [
+    431.78,
+    581.11
+   ],
+   "role": "cold actuator effect"
+  }
+ ],
+ "gate2_parent_decks": [
+  {
+   "deck": "autonomy015/circuit/decks/core125_ff125_nom.spice",
+   "sha256": "ed01827779091faf6f94ae9b79235fcabaf09cb1615cf73b72c54f988ef7d2b1"
+  },
+  {
+   "deck": "autonomy015/circuit/decks/core125_ffm40_nom.spice",
+   "sha256": "7a719a1e7d87645f977c52a1a309faa1bb37362b46d0e7dab53f66004a3a1b9a"
+  }
+ ],
+ "gate2_screens": {
+  "abs_L0_uv_max": 20.0,
+  "abs_interaction_uv_max": 50.0,
+  "drift_budget_uv": 30.0,
+  "fold_excursion": "increase <=10% vs code0 and <=1.87V provisional (rating UNKNOWN)",
+  "fold_plateau_min_v": 0.3,
+  "fold_plateau_shift_mv_max": 50.0,
+  "lsb_pass_uv": [
+   14.0,
+   30.0
+  ],
+  "lsb_target_uv": [
+   16.0,
+   26.7
+  ],
+  "nb_mean_shift_mv_max": 10.0,
+  "pair_last2_minus_first2_abs_uv_max": 2.5,
+  "pair_range_uv_max": 5.0,
+  "power_code0_minus_notrim_prior_uw_max": 60.0,
+  "power_code14_minus_code0_uw_max": 10.0,
+  "ripple_alert_mv": 0.05,
+  "ripple_increase_fail": "max(10%, +0.5mV) vs code0 same corner",
+  "sign": "E_hot>0 and E_cold>0"
+ },
+ "mission": "026 Gate0/1/2 pre-registration, design only, 0 sims run, no launch authorised",
+ "no_retries": true,
+ "parameter_set": {
+  "date": "2026-12-23",
+  "name": "mission026-calibration-experiment",
+  "rule": "Single versioned parameter set: analysis026.py and ../experiment/gate_plan.py read ONLY this file for constants; change a number here, bump version, rerun both. No constant is duplicated in script logic except assertion targets listed under expected_reproduction.",
+  "version": "1.0.0"
+ },
+ "power_expectations_uw": {
+  "bank_ua_per_ota": 7.936,
+  "bank_uw_per_ota": 28.5696,
+  "code0_to_code14_bank_delta_ua": 0.0,
+  "code14_output_sink_na": 224.0,
+  "code14_sink_uw_per_ota": 0.8064,
+  "per_deck_code0_vs_notrim_prior_uw_if_ref_external": 28.5696,
+  "per_deck_code0_vs_notrim_prior_uw_if_ref_in_deck": 43.315200000000004,
+  "shared_ref_ua": 4.096,
+  "shared_ref_uw": 14.745600000000001,
+  "x3_plus_ref_ua": 27.904,
+  "x3_plus_ref_uw": 100.4544,
+  "x6_plus_ref_ua": 51.712,
+  "x6_plus_ref_uw": 186.16320000000002
+ },
+ "stop": "first invalidity/screen breach/hash mismatch stops sequence; evidence preserved; no retries/substitution/carryover"
+}

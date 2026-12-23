@@ -1,0 +1,53 @@
+{
+  "mission": "026-part1-circuit",
+  "sims_run": 0,
+  "base_deck": "integrated_ff125_codep14.spice",
+  "base_sha256": "5ad6985a0dd4c0e70d7c5d68b3866d2ba3d9c485057ec7fe1954a49278ed4334",
+  "mutations": [
+    {
+      "mutation": "m1_swL0_busR",
+      "description": "uploaded-1 steering switch to wrong bus",
+      "change": "Xtr_swL0 tru0 selL0 tr_busL vss -> Xtr_swL0 tru0 selL0 tr_busR vss",
+      "file": "mutations/mutation_m1_swL0_busR.spice",
+      "sha256": "e49841d107d050f58a4275dfb5268353726608f80bcedd096fa8229df6eb03c2",
+      "verdict": "REJECTED",
+      "reason": "trim_dac_ota device Xtr_swL0 mismatch: expected 'Xtr_swL0 tru0 selL0 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1' got 'Xtr_swL0 tru0 selL0 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1'"
+    },
+    {
+      "mutation": "m2_mirL_out_busR",
+      "description": "uploaded-2 mirror output gate wrong bus",
+      "change": "Xtr_mirL_out nd1c tr_busL vss -> Xtr_mirL_out nd1c tr_busR vss",
+      "file": "mutations/mutation_m2_mirL_out_busR.spice",
+      "sha256": "9ee55107f051f49868ccbf82255b610dcb07fff10d4c8efa1c2a4430c314273e",
+      "verdict": "REJECTED",
+      "reason": "trim_dac_ota device Xtr_mirL_out mismatch: expected 'Xtr_mirL_out nd1c tr_busL vss vss nfet_03v3 w=0.6u l=6u m=1 par=1' got 'Xtr_mirL_out nd1c tr_busR vss vss nfet_03v3 w=0.6u l=6u m=1 par=1'"
+    },
+    {
+      "mutation": "m3_mirL_in_busR",
+      "description": "uploaded-3 diode input gate wrong bus",
+      "change": "Xtr_mirL_in tr_busL tr_busL vss -> Xtr_mirL_in tr_busL tr_busR vss",
+      "file": "mutations/mutation_m3_mirL_in_busR.spice",
+      "sha256": "63181c9c97fa73308ce00af78b276a561158fbed8dc742ae62f7a051fcb79681",
+      "verdict": "REJECTED",
+      "reason": "trim_dac_ota device Xtr_mirL_in mismatch: expected 'Xtr_mirL_in tr_busL tr_busL vss vss nfet_03v3 w=0.6u l=6u m=16 par=16' got 'Xtr_mirL_in tr_busL tr_busR vss vss nfet_03v3 w=0.6u l=6u m=16 par=16'"
+    },
+    {
+      "mutation": "m4_swapped_nd1c_nd2c",
+      "description": "Xtrim nd1c/nd2c pins swapped",
+      "change": "Xtrim vdd 0 nd1c nd2c pb_trim_p -> Xtrim vdd 0 nd2c nd1c pb_trim_p",
+      "file": "mutations/mutation_m4_swapped_nd1c_nd2c.spice",
+      "sha256": "48b76f0f131e7f90c95749c1e2237d45deafb818ce66eaf4004ce4d6180bb882",
+      "verdict": "REJECTED",
+      "reason": "Xtrim pin mapping mismatch (nd1c/nd2c swapped or sel order wrong): expected 'Xtrim vdd 0 nd1c nd2c pb_trim_p clampL clampR clampD selL0 selL1 selL2 selL3 selL4 selL5 selL6 selL7 selL8 selL9 selL10 selL11 selL12 selL13 selL14 selL15 selL16 selL17 selL18 selL19 selL20 selL21 selL22 selL23 selL24 selL25 selL26 selL27 selL28 selL29 selL30 selR0 selR1 selR2 selR3 selR4 selR5 selR6 selR7 selR8 selR9 selR10 selR11 selR12 selR13 selR14 selR15 selR16 selR17 selR18 selR19 selR20 selR21 selR22 selR23 selR24 selR25 selR26 selR27 selR28 selR29 selR30 selD0 selD1 selD2 selD3 selD4 selD5 selD6 selD7 selD8 selD9 selD10 selD11 selD12 selD13 selD14 selD15 selD16 selD17 selD18 selD19 selD20 selD21 selD22 selD23 selD24 selD25 selD26 selD27 selD28 selD29 selD30 trim_dac_ota' got '['Xtrim vdd 0 nd2c nd1c pb_trim_p clampL clampR clampD selL0 selL1 selL2 selL3 selL4 selL5 selL6 selL7 selL8 selL9 selL10 selL11 selL12 selL13 selL14 selL15 selL16 selL17 selL18 selL19 selL20 selL21 selL22 selL23 selL24 selL25 selL26 selL27 selL28 selL29 selL30 selR0 selR1 selR2 selR3 selR4 selR5 selR6 selR7 selR8 selR9 selR10 selR11 selR12 selR13 selR14 selR15 selR16 selR17 selR18 selR19 selR20 selR21 selR22 selR23 selR24 selR25 selR26 selR27 selR28 selR29 selR30 selD0 selD1 selD2 selD3 selD4 selD5 selD6 selD7 selD8 selD9 selD10 selD11 selD12 selD13 selD14 selD15 selD16 selD17 selD18 selD19 selD20 selD21 selD22 selD23 selD24 selD25 selD26 selD27 selD28 selD29 selD30 trim_dac_ota']'"
+    },
+    {
+      "mutation": "m5_missing_bias_driver",
+      "description": "ideal nb_trim_i fixture removed",
+      "change": "removed: Inb_trim_fixture vdd nb_trim_i 4.096u ; Xnb_trim_fixture_diode nb_trim_i nb_trim_i 0 0 nfet_03v3 w=2.2u l=7.9u m=2 par=2",
+      "file": "mutations/mutation_m5_missing_bias_driver.spice",
+      "sha256": "0ead0a0a786162d93201c323a0ca544ce9488fccb4b5acfa32600496c280e7c6",
+      "verdict": "REJECTED",
+      "reason": "missing bias driver: ideal nb_trim_i fixture line absent 'Inb_trim_fixture vdd nb_trim_i 4.096u' (nb_trim_i undriven; real generator missing, fixture required+ineligible)"
+    }
+  ]
+}

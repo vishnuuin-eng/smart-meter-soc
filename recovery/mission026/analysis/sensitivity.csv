@@ -1,0 +1,44 @@
+family,setting,hot_screen_uv,cold_screen_uv,worst_screen_uv,hot_max_abs_uv,cold_max_abs_uv,note
+loo20_strict,"lsb=20.0 codes(-2, 17)",333.0,341.7,341.7,324.62,330.96,"codes=[9, 0, 7, 0, 13, 9, 4, 5, 12, 8, 0]"
+loo20_covering,"lsb=20.0 codes(-3, 18)",333.0,341.7,341.7,324.62,330.96,"codes=[9, 0, 7, 0, 13, 9, 4, 5, 12, 8, 0] identical on sample"
+hist25,"lsb=25 codes(-2,14)",338.95,352.02,352.02,323.74,331.82,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 7, 0]"
+target193_at_hot_hw,"target=-193 vs Dhot, codes(-31,31)",208.55,471.34,471.34,201.68,451.82,"codes=[15, 6, 13, 6, 19, 15, 11, 12, 18, 14, 6] SEPARATE scenario, not 27C cal"
+target193_at_hot_strict,"target=-193 vs Dhot, strict",238.67,493.57,493.57,232.86,451.82,"codes=[15, 6, 13, 6, 17, 15, 11, 12, 17, 14, 6]"
+target193_at_hot_covering,"target=-193 vs Dhot, covering",218.97,482.57,482.57,212.86,451.82,"codes=[15, 6, 13, 6, 18, 15, 11, 12, 18, 14, 6]"
+identity27_via_hot,D27=Dhot+123.16 assumed,333.0,341.7,341.7,324.62,330.96,"codes=[9, 0, 7, 0, 13, 9, 4, 5, 12, 8, 0]"
+identity27_via_cold,D27=Dcold-509.02 assumed,347.39,325.26,347.39,328.01,318.79,"codes=[9, 0, 7, -1, 14, 9, 4, 5, 11, 8, 0]"
+lsb_slope_calibrated,actual_lsb=16.00,327.76,348.82,348.82,321.68,330.96,"codes=[11, 0, 9, 0, 16, 11, 6, 7, 15, 10, 0]"
+lsb_open_loop,actual_lsb=16.00 codes_fixed_at_20,393.85,358.0,393.85,364.86,330.96,
+lsb_slope_calibrated,actual_lsb=20.00,333.0,341.7,341.7,324.62,330.96,"codes=[9, 0, 7, 0, 13, 9, 4, 5, 12, 8, 0]"
+lsb_open_loop,actual_lsb=20.00 codes_fixed_at_20,333.0,341.7,341.7,324.62,330.96,
+lsb_slope_calibrated,actual_lsb=26.67,335.41,343.13,343.13,324.62,330.96,"codes=[7, 0, 5, 0, 10, 7, 3, 4, 9, 6, 0]"
+lsb_open_loop,actual_lsb=26.67 codes_fixed_at_20,375.54,446.68,446.68,321.68,406.84,
+lot_shift_strict,lot=-200uV,466.61,422.05,466.61,432.86,330.96,"codes=[17, 10, 17, 10, 17, 17, 14, 15, 17, 17, 10] clipped=6"
+lot_shift_covering,lot=-200uV,435.78,409.18,435.78,412.86,330.96,"codes=[18, 10, 17, 10, 18, 18, 14, 15, 18, 18, 10] clipped=5"
+lot_shift_strict,lot=-100uV,340.46,353.25,353.25,332.86,330.96,"codes=[14, 5, 12, 5, 17, 14, 9, 10, 17, 13, 5] clipped=1"
+lot_shift_covering,lot=-100uV,333.0,341.7,341.7,324.62,330.96,"codes=[14, 5, 12, 5, 18, 14, 9, 10, 17, 13, 5] clipped=0"
+lot_shift_strict,lot=+0uV,333.0,341.7,341.7,324.62,330.96,"codes=[9, 0, 7, 0, 13, 9, 4, 5, 12, 8, 0] clipped=0"
+lot_shift_covering,lot=+0uV,333.0,341.7,341.7,324.62,330.96,"codes=[9, 0, 7, 0, 13, 9, 4, 5, 12, 8, 0] clipped=0"
+lot_shift_strict,lot=+100uV,387.37,425.84,425.84,324.62,390.96,"codes=[4, -2, 2, -2, 8, 4, -1, 0, 7, 3, -2] clipped=3"
+lot_shift_covering,lot=+100uV,365.59,393.9,393.9,324.62,370.96,"codes=[4, -3, 2, -3, 8, 4, -1, 0, 7, 3, -3] clipped=3"
+lot_shift_strict,lot=+200uV,467.57,592.24,592.24,318.33,490.96,"codes=[-1, -2, -2, -2, 3, -1, -2, -2, 2, -2, -2] clipped=6"
+lot_shift_covering,lot=+200uV,455.8,557.99,557.99,318.33,470.96,"codes=[-1, -3, -3, -3, 3, -1, -3, -3, 2, -2, -3] clipped=5"
+common_offset_error,delta=-50uV both corners,383.0,291.7,383.0,374.62,280.96,
+common_offset_error,delta=-25uV both corners,358.0,316.7,358.0,349.62,305.96,
+common_offset_error,delta=-10uV both corners,343.0,331.7,343.0,334.62,320.96,
+common_offset_error,delta=+0uV both corners,333.0,341.7,341.7,324.62,330.96,
+common_offset_error,delta=+10uV both corners,323.0,351.7,351.7,314.62,340.96,
+common_offset_error,delta=+25uV both corners,308.0,366.7,366.7,299.62,355.96,
+common_offset_error,delta=+50uV both corners,283.0,391.7,391.7,274.62,380.96,
+cold_drift_frac,f=-20%,333.0,358.0,358.0,324.62,330.96,
+cold_drift_frac,f=-10%,333.0,345.66,345.66,324.62,330.96,
+cold_drift_frac,f=-5%,333.0,341.74,341.74,324.62,330.96,
+cold_drift_frac,f=+5%,333.0,348.22,348.22,324.62,338.84,
+cold_drift_frac,f=+10%,333.0,361.07,361.07,324.62,350.84,
+cold_drift_frac,f=+20%,333.0,395.52,395.52,324.62,374.84,
+meas_noise_mc,sigma_meas=0uV incl slope probe,341.7,341.7,341.7,341.7,341.7,"cols=mean_worst/p95, max/p99; P(>500)=0.0000"
+meas_noise_mc,sigma_meas=5uV incl slope probe,348.75,361.32,361.32,373.56,365.52,"cols=mean_worst/p95, max/p99; P(>500)=0.0000"
+meas_noise_mc,sigma_meas=10uV incl slope probe,360.34,378.33,378.33,407.78,388.03,"cols=mean_worst/p95, max/p99; P(>500)=0.0000"
+meas_noise_mc,sigma_meas=15uV incl slope probe,375.84,403.91,403.91,452.64,420.98,"cols=mean_worst/p95, max/p99; P(>500)=0.0000"
+meas_noise_mc,sigma_meas=25uV incl slope probe,411.29,461.29,461.29,700.04,498.12,"cols=mean_worst/p95, max/p99; P(>500)=0.0096"
+meas_noise_mc,sigma_meas=50uV incl slope probe,529.07,707.04,707.04,921.15,781.75,"cols=mean_worst/p95, max/p99; P(>500)=0.5350"
