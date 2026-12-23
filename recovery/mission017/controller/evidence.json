@@ -1,0 +1,133 @@
+{
+ "initial_deck_outside_controller_ledger": {
+  "metric_value": 0.2833487,
+  "r_ohm": 3000.0,
+  "status": "OK",
+  "tool_version": "ngspice-42"
+ },
+ "path": "mission017 corrected RecoveryController -> autonomy014 ngspice_adapter.run_deck (real ngspice)",
+ "report": {
+  "audit_chain_intact": true,
+  "audit_records": 6,
+  "budget_exceeded": false,
+  "criterion_weakened": false,
+  "cycles": [
+   {
+    "diagnose": {
+     "defects": [
+      "vout_1us below 0.60V gate: tau too large"
+     ],
+     "failure_class": "unknown"
+    },
+    "experiment": {
+     "cost_sims": 1,
+     "exception": null,
+     "fingerprint": "0407b6bd65da1e49b9288f215c1092e5594cd28948a44884ded148ff0b084a87",
+     "reserved_sims": 1,
+     "result_status": "OK",
+     "strategy": "r_2000"
+    },
+    "hypothesize": {
+     "failure_class": "unknown",
+     "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+     "params": {
+      "r_ohm": 2000.0
+     },
+     "predicted_effect": "vout_1us_v moves toward 0.6 (ge)",
+     "strategy": "r_2000"
+    },
+    "observe": {
+     "metric_value": 0.2833487,
+     "status": "FAIL"
+    },
+    "verify": {
+     "detail": "gate not met: 0.3933168 vs 0.6 (ge); hypothesis not confirmed",
+     "passed": false
+    }
+   },
+   {
+    "diagnose": {
+     "defects": [],
+     "failure_class": "unknown"
+    },
+    "experiment": {
+     "cost_sims": 1,
+     "exception": null,
+     "fingerprint": "fc94884f08a0c83172323060b4b4b8a715577ac381bcd41bddb81df27fea0eae",
+     "reserved_sims": 1,
+     "result_status": "OK",
+     "strategy": "r_1000"
+    },
+    "hypothesize": {
+     "failure_class": "unknown",
+     "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+     "params": {
+      "r_ohm": 1000.0
+     },
+     "predicted_effect": "vout_1us_v moves toward 0.6 (ge)",
+     "strategy": "r_1000"
+    },
+    "observe": {
+     "metric_value": 0.3933168,
+     "status": "OK"
+    },
+    "verify": {
+     "detail": "expected 0.632121 rel_err 2.92e-04",
+     "level": "independent",
+     "method": "analytic 1-exp(-t/RC) cross-check",
+     "passed": true,
+     "verifier_state": "verified"
+    }
+   }
+  ],
+  "experiments_executed": 2,
+  "experiments_launched": 2,
+  "failure_class": "unknown",
+  "goal": {
+   "direction": "ge",
+   "metric": "vout_1us_v",
+   "threshold": 0.6
+  },
+  "ledger": [
+   {
+    "actual_sims": 1,
+    "charged_sims": 1,
+    "cost_source": "reported",
+    "detail": "",
+    "fingerprint": "0407b6bd65da1e49b9288f215c1092e5594cd28948a44884ded148ff0b084a87",
+    "reserved_sims": 1,
+    "seq": 0,
+    "state": "RECORDED",
+    "strategy": "r_2000",
+    "variance_sims": 0
+   },
+   {
+    "actual_sims": 1,
+    "charged_sims": 1,
+    "cost_source": "reported",
+    "detail": "",
+    "fingerprint": "fc94884f08a0c83172323060b4b4b8a715577ac381bcd41bddb81df27fea0eae",
+    "reserved_sims": 1,
+    "seq": 1,
+    "state": "RECORDED",
+    "strategy": "r_1000",
+    "variance_sims": 0
+   }
+  ],
+  "ledger_discrepancies": [],
+  "max_experiments": 6,
+  "max_sims": 2,
+  "metric_history": [
+   0.2833487,
+   0.3933168,
+   0.631936
+  ],
+  "pending_dispatch": null,
+  "quarantine": null,
+  "reason": "metric passes gate, evidence eligible, and independent verification passes",
+  "sims_reserved_pending": 0,
+  "sims_spent": 2,
+  "status": "VERIFIED_PASS",
+  "verifier_state": "verified"
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "level": "SUMMARY_REPLAY (raw waveforms absent; D from stored pair averages)",
+ "sims_spent_mission017": 0,
+ "per_corner": {
+  "ff125": {
+   "n": 11,
+   "mean_uv": -437.44,
+   "sigma_sample_uv": 92.45,
+   "absmean_plus_3sigma_uv": 714.79,
+   "max_abs_uv": 572.86,
+   "n_exceed_500": 2,
+   "both_metrics_le_500": false
+  },
+  "ffm40": {
+   "n": 11,
+   "mean_uv": 192.49,
+   "sigma_sample_uv": 96.48,
+   "absmean_plus_3sigma_uv": 481.94,
+   "max_abs_uv": 330.96,
+   "n_exceed_500": 0,
+   "both_metrics_le_500": true
+  }
+ },
+ "subset_seeds101_105": {
+  "ff125": {
+   "n": 5,
+   "mean_uv": -428.58,
+   "sigma_sample_uv": 115.63,
+   "absmean_plus_3sigma_uv": 775.47,
+   "max_abs_uv": 572.86,
+   "n_exceed_500": 1,
+   "both_metrics_le_500": false
+  },
+  "ffm40": {
+   "n": 5,
+   "mean_uv": 198.87,
+   "sigma_sample_uv": 123.85,
+   "absmean_plus_3sigma_uv": 570.4,
+   "max_abs_uv": 330.96,
+   "n_exceed_500": 0,
+   "both_metrics_le_500": false
+  }
+ },
+ "exceeding_seeds_ff125": [
+  105,
+  109
+ ],
+ "paired_ff125_minus_ffm40": {
+  "mean_uv": -629.93,
+  "sigma_sample_uv": 7.48,
+  "correlation": 0.998
+ },
+ "nominal_core1125_ff125_uv": -372.42,
+ "nominal_in_mc_stats": false,
+ "feasibility_gap_uv": {
+  "hot_excess_over_gate": 214.79,
+  "cold_margin_under_gate": 18.06,
+  "uniform_shift_infeasibility": 196.73
+ },
+ "verdict_recomputed": "FAIL",
+ "errors": []
+}

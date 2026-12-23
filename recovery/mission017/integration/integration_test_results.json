@@ -1,0 +1,130 @@
+{
+ "mission": "MISSION017 worker3 integration",
+ "checks": [
+  {
+   "target": "mission017/controller/probe.py",
+   "path": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission017/controller/probe.py",
+   "status": "IMPORT_OK",
+   "public": [
+    "CASES",
+    "HERE",
+    "PROBE_SRC",
+    "REC",
+    "json",
+    "main",
+    "os",
+    "subprocess",
+    "sys"
+   ]
+  },
+  {
+   "target": "mission017/controller/recovery_controller.py",
+   "path": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission017/controller/recovery_controller.py",
+   "status": "IMPORT_OK",
+   "public": [
+    "RESERVED_KEYWORDS",
+    "RecoveryController",
+    "STRATEGY_MENU",
+    "TERMINAL",
+    "canonical_json",
+    "classify",
+    "content_hash",
+    "detect_oscillation",
+    "detect_stall",
+    "fingerprint",
+    "hashlib",
+    "is_reserved",
+    "json",
+    "math",
+    "os",
+    "re"
+   ]
+  },
+  {
+   "target": "mission017/controller/run_real_path.py",
+   "path": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission017/controller/run_real_path.py",
+   "status": "IMPORT_OK",
+   "public": [
+    "HERE",
+    "REC",
+    "RecoveryController",
+    "deck",
+    "importlib",
+    "json",
+    "main",
+    "math",
+    "os",
+    "sys"
+   ]
+  },
+  {
+   "target": "mission017/chopper/consistency_test.py",
+   "path": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission017/chopper/consistency_test.py",
+   "status": "IMPORT_OK",
+   "public": [
+    "CIRC",
+    "HERE",
+    "NOTE",
+    "PHYS",
+    "Path",
+    "REC",
+    "check",
+    "json"
+   ]
+  },
+  {
+   "target": "mission017/chopper/replay_verify.py",
+   "path": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission017/chopper/replay_verify.py",
+   "status": "IMPORT_OK",
+   "public": [
+    "CORNERS",
+    "EXPECTED",
+    "GATE_UV",
+    "HERE",
+    "NOMINAL_NAME",
+    "Path",
+    "REC",
+    "ROUND_TOL_UV",
+    "SEEDS",
+    "SRC",
+    "json",
+    "load_src",
+    "math",
+    "re",
+    "st",
+    "stats",
+    "verify"
+   ]
+  },
+  {
+   "target": "OptionC margin recompute",
+   "status": "PASS",
+   "observed": -8.217,
+   "expected": -8.217
+  },
+  {
+   "target": "stale MC correction present",
+   "status": "PASS"
+  },
+  {
+   "target": "blocker register 12 open/0 retired",
+   "status": "PASS"
+  },
+  {
+   "target": "capability counts not inflated",
+   "status": "PASS"
+  },
+  {
+   "target": "heads verification match",
+   "status": "PASS"
+  }
+ ],
+ "n_checks": 10,
+ "n_failures": 0,
+ "failures": [],
+ "findings": [],
+ "verdict": "PASS",
+ "c09_note": "same-checkout run; does not close C09",
+ "production_approved": false,
+ "system_ready": false
+}
