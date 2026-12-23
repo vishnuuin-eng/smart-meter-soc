@@ -1,0 +1,143 @@
+{
+ "task": "AEIC-AUTONOMY-016 physical workstream",
+ "baseline": "autonomy015/physical (428.967k, OptionC -8.217k FAIL)",
+ "tools": {
+  "magic": "8.3.715 ~/workspace/tools/magic/bin/magic, USABLE only with libGLU/libOpenGL debs extracted to /tmp/a016lib via LD_LIBRARY_PATH (nothing installed); bare fails libGLU.so.1",
+  "netgen": "1.5.336 ~/workspace/tools/pnr-venv/bin/netgen USABLE",
+  "klayout": "pip 0.30.14 in pnr-venv, no app binary, klayout.drc None -> foundry DRC TOOL_BLOCKED (unchanged)",
+  "pdk_root": "~/workspace/pdk/ciel/gf180mcu/versions/354ca965b3ea7bc881dc849e27f00d1e1d7a2376 (geometry/.magicrc copied from gf180mcuD.magicrc)"
+ },
+ "drc_lvs_rerun_fresh": {
+  "cell": "ws_cascode_2row (.mag copied from autonomy015)",
+  "magic_drc_errors_hier_flat": [
+   0,
+   0
+  ],
+  "netgen_lvs_match_unique": true,
+  "netgen_devices_nets": "6 devices / 6 nets both sides, 40 parallel merged each",
+  "logs": [
+   "geometry/magic_rerun016.log",
+   "geometry/netgen_lvs016.log",
+   "geometry/netgen_stdout016.log"
+  ],
+  "scope": "cell-level only; Magic DRC0 != foundry signoff"
+ },
+ "pex": {
+  "status": "CAP_ONLY_FRESH",
+  "explicit_caps": 13,
+  "cap_total_fF": 271.336,
+  "explicit_resistors": 0,
+  "note": "ext2spice capacitance fresh; 271.336fF matches prior cap271fF (mission005). R-PEX NOT rerun (0 R extracted); prior R-PEX +0.297% is prior evidence, not fresh. No post-layout sim rerun this workstream.",
+  "file": "geometry/ws_cascode_2row_pex016.spice",
+  "sha256": "af48d4394e099fe6d13363f2a12d05cc58fe3fc784bf4b66f2109f514f96c948"
+ },
+ "afe_ledger": {
+  "headline_k": 428.967,
+  "optionC_usable_margin_k": -8.217,
+  "fit": "FAIL, no fit claim",
+  "core125_adopted": false,
+  "core125_reason": "autonomy015 nominal all-corner PASS max|D|424uV ff125, +1055um2/OTA [E], MC NOT run, ff125 needs sigma<=25uV MC FAIL expected; scenario only",
+  "scenarios": {
+   "headline_unchanged_k": 428.967,
+   "core125_x3_gate_floor_k": {
+    "delta_k": 3.165,
+    "label": "[E] gate floor x3 OTA, no layout/routing",
+    "total_k": 432.132
+   },
+   "core125_x3_layout_scaled_k": {
+    "delta_k": 10.286,
+    "label": "[E] x3.25 layout multiplier (014/015 basis), routing not added",
+    "total_k": 439.253
+   },
+   "core125_x3_layout_plus_routing_k": {
+    "delta_k": 12.858,
+    "label": "[E] sensitivity x3.25 x1.25 routing",
+    "total_k": 441.825
+   },
+   "core125_x6_gate_floor_k": {
+    "delta_k": 6.33,
+    "label": "[E] gate floor x6 OTA, no layout/routing",
+    "total_k": 435.297
+   },
+   "core125_x6_layout_scaled_k": {
+    "delta_k": 20.573,
+    "label": "[E] x3.25 layout multiplier (014/015 basis), routing not added",
+    "total_k": 449.539
+   },
+   "core125_x6_layout_plus_routing_k": {
+    "delta_k": 25.716,
+    "label": "[E] sensitivity x3.25 x1.25 routing",
+    "total_k": 454.683
+   }
+  },
+  "margins_usable_k": {
+   "headline_unchanged_k": {
+    "A_1650x200": -131.967,
+    "C_1650x275": -8.217,
+    "Cplus_1650x290": 16.533,
+    "Cplus_1650x300": 33.033
+   },
+   "core125_x3_gate_floor_k": {
+    "A_1650x200": -135.132,
+    "C_1650x275": -11.382,
+    "Cplus_1650x290": 13.368,
+    "Cplus_1650x300": 29.868
+   },
+   "core125_x3_layout_scaled_k": {
+    "A_1650x200": -142.253,
+    "C_1650x275": -18.503,
+    "Cplus_1650x290": 6.247,
+    "Cplus_1650x300": 22.747
+   },
+   "core125_x3_layout_plus_routing_k": {
+    "A_1650x200": -144.825,
+    "C_1650x275": -21.075,
+    "Cplus_1650x290": 3.675,
+    "Cplus_1650x300": 20.175
+   },
+   "core125_x6_gate_floor_k": {
+    "A_1650x200": -138.297,
+    "C_1650x275": -14.547,
+    "Cplus_1650x290": 10.203,
+    "Cplus_1650x300": 26.703
+   },
+   "core125_x6_layout_scaled_k": {
+    "A_1650x200": -152.539,
+    "C_1650x275": -28.789,
+    "Cplus_1650x290": -4.039,
+    "Cplus_1650x300": 12.461
+   },
+   "core125_x6_layout_plus_routing_k": {
+    "A_1650x200": -157.683,
+    "C_1650x275": -33.933,
+    "Cplus_1650x290": -9.183,
+    "Cplus_1650x300": 7.317
+   }
+  },
+  "parity_usable_h_um": {
+   "headline_unchanged_k": 280.0,
+   "core125_x3_gate_floor_k": 281.9,
+   "core125_x3_layout_scaled_k": 286.2,
+   "core125_x3_layout_plus_routing_k": 287.8,
+   "core125_x6_gate_floor_k": 283.8,
+   "core125_x6_layout_scaled_k": 292.4,
+   "core125_x6_layout_plus_routing_k": 295.6
+  }
+ },
+ "physical_readiness": {
+  "cascode_cell": "Magic DRC0 hier+flat, netgen LVS unique, cap-PEX fresh (cell only)",
+  "foundry_drc_klayout": "TOOL_BLOCKED",
+  "r_pex": "NOT_RERUN",
+  "em_ir_dfm": "NOT_RUN",
+  "afe_assembly_ota_pga_bandgap_comparator_drivers": "UNDRAWN",
+  "routing": "259 violations iter4, RTL freeze unsigned (unchanged, not rerun)",
+  "afe_fit": "FAIL headline and every core1.25x scenario at Option C; x6 layout-scaled also fails C+290 (-4.039k), passes only C+300 (+12.461k)"
+ },
+ "blockers": {
+  "open_parents": 12,
+  "retired_parents": 0
+ },
+ "production_approved": false,
+ "system_ready": false,
+ "verdict": "CONDITIONAL: cell DRC/LVS/cap-PEX reproduced fresh; AFE fit FAIL retained, core1.25x worsens C margin to -11.382k (x3 gate) .. -33.933k (x6 layout+routing); foundry TOOL_BLOCKED; SYSTEM_READY false"
+}

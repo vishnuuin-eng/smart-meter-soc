@@ -1,0 +1,1148 @@
+{
+ "baseline": "autonomy015 (agents12, blocker_engine, learning, qualification, tests 35/35) + autonomy014/013",
+ "blockers": {
+  "closures": [],
+  "open_parents": 12,
+  "production_approved": false,
+  "retired_parents": 0
+ },
+ "capabilities": [
+  {
+   "agents": [
+    "1_spec_feasibility",
+    "8_system_integration"
+   ],
+   "capability": "spec feasibility + constraint propagation",
+   "checks": [
+    {
+     "expected": "nd ~= 0.795 uVrms",
+     "name": "known_point_20mv_85db",
+     "observed": "0.795 uVrms",
+     "passed": true
+    },
+    {
+     "expected": "INFEASIBLE",
+     "name": "infeasible_other_noise",
+     "observed": "INFEASIBLE",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "nan_sndr_abstains",
+     "observed": "ABSTAIN",
+     "passed": true
+    },
+    {
+     "expected": "FAIL",
+     "name": "power_budget_breach_fails",
+     "observed": "FAIL",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "VERIFIED",
+   "evidence": {
+    "nd_budget_uv_at_20mv_85db": 0.7952707287670506
+   },
+   "id": "C01",
+   "limits": "T0 only; a feasible chain is not a qualified circuit",
+   "resource_missing": null,
+   "scope": "T0 analytic spec feasibility only",
+   "scope_complete": true,
+   "status_after_015": "verified"
+  },
+  {
+   "agents": [
+    "2_architecture_ranking",
+    "7_diagnosis"
+   ],
+   "capability": "topology / architecture selection",
+   "checks": [
+    {
+     "expected": "folded_cascode first",
+     "name": "survivor_ranked",
+     "observed": "['folded_cascode']",
+     "passed": true
+    },
+    {
+     "expected": "both excluded with reasons",
+     "name": "overstack_and_ideal_excluded",
+     "observed": "['telescopic_overstack', 'ideal_chopper_screen']",
+     "passed": true
+    },
+    {
+     "expected": "[chop]",
+     "name": "nan_candidate_never_ranked",
+     "observed": "['chop']",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "missing_inputs_abstain",
+     "observed": "ABSTAIN",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "PARTIAL",
+   "evidence": {
+    "excluded": [
+     "telescopic_overstack",
+     "ideal_chopper_screen"
+    ],
+    "ranking_best_first": [
+     "folded_cascode"
+    ]
+   },
+   "id": "C02",
+   "limits": "screen over declared topologies; does not invent new topologies or replace ngspice",
+   "resource_missing": null,
+   "scope": "screen over declared topologies; no generation, no simulation",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  },
+  {
+   "agents": [
+    "3_pdk_device_char"
+   ],
+   "capability": "device characterisation (gm/ID LUT)",
+   "checks": [
+    {
+     "expected": "OK, 40986 rows, 0<gm/ID<40",
+     "name": "real_lut_query",
+     "observed": "OK rows=40986 gm/id=5.573",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "no_extrapolation",
+     "observed": "ABSTAIN",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "missing_lut_abstains_not_invents",
+     "observed": "ABSTAIN",
+     "passed": true
+    }
+   ],
+   "checks_passed": 3,
+   "checks_total": 3,
+   "classification": "PARTIAL",
+   "evidence": {
+    "applicability": "W=10um, Vsb=0, 27C, gf180mcuD open PDK; scale Id/gm linearly in W only as a screen, re-simulate the sized device",
+    "gm_id_per_v": 5.572785505160023,
+    "lut_rows_total": 40986
+   },
+   "id": "C03",
+   "limits": "Avt/flicker/rating parameters still UNKNOWN (P02/P03)",
+   "resource_missing": null,
+   "scope": "single PDK/corner LUT query; Avt/flicker/rating UNKNOWN",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  },
+  {
+   "agents": [
+    "4_sizing",
+    "3_pdk_device_char"
+   ],
+   "capability": "circuit sizing / optimisation",
+   "checks": [
+    {
+     "expected": "2*pi*1e6*2pF",
+     "name": "gm_from_gbw_exact",
+     "observed": "1.2566370614359172e-05",
+     "passed": true
+    },
+    {
+     "expected": "gm/id=20 best",
+     "name": "higher_gm_id_less_width",
+     "observed": "20",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "nan_gbw_abstains",
+     "observed": "ABSTAIN",
+     "passed": true
+    },
+    {
+     "expected": "noise in gm_basis",
+     "name": "noise_basis_can_dominate",
+     "observed": "thermal noise (flicker extra)",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "PARTIAL",
+   "evidence": {
+    "gm_required_s": 1.2566370614359172e-05
+   },
+   "id": "C04",
+   "limits": "no closed-loop transistor sizing qualified in 015",
+   "resource_missing": null,
+   "scope": "gm/ID sizing screen; no closed-loop ngspice optimisation, no corner/MC-aware sizing",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  },
+  {
+   "agents": [
+    "5_verification_measurement_audit"
+   ],
+   "capability": "simulation execution + measurement audit",
+   "checks": [
+    {
+     "expected": "OK, cross-check rel err <1%",
+     "name": "real_ngspice_rc_known_answer",
+     "observed": "OK OK {'vout_1tau': 0.00029196776782523283, 'vout_3tau': 2.4869827961026798e-05}",
+     "passed": true
+    },
+    {
+     "expected": "FAIL deck_rejected",
+     "name": "include_deck_refused",
+     "observed": "FAIL deck_rejected",
+     "passed": true
+    },
+    {
+     "expected": "DEFECT",
+     "name": "inflated_sndr_caught",
+     "observed": "DEFECT",
+     "passed": true
+    },
+    {
+     "expected": "OK",
+     "name": "clean_sndr_passes",
+     "observed": "OK",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "PARTIAL",
+   "evidence": {
+    "probe": {
+     "binary_present": true,
+     "status": "OK",
+     "version": "ngspice-42"
+    },
+    "rc_measurements": {
+     "vout_1tau": 0.631936,
+     "vout_3tau": 0.9501893
+    },
+    "rc_rel_errors": {
+     "vout_1tau": 0.00029196776782523283,
+     "vout_3tau": 2.4869827961026798e-05
+    },
+    "tool_version": "ngspice-42"
+   },
+   "id": "C05",
+   "limits": "T3 (corners/MC/noise) evidence still produced by mission scripts, not this adapter; CHOPPED_NOISE_BLOCKED stands",
+   "resource_missing": null,
+   "scope": "generic-device decks only; .include/.lib refused so GF180 PDK decks are BLOCKED in this adapter; no PSS/Pnoise/MC harness",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  },
+  {
+   "agents": [
+    "6_layout_area_matching"
+   ],
+   "capability": "layout / physical feasibility",
+   "checks": [
+    {
+     "expected": "FAIL",
+     "name": "afe_overflow_fail_retained",
+     "observed": "FAIL",
+     "passed": true
+    },
+    {
+     "expected": "OK, no overlap",
+     "name": "packing_fits_geometry_clean",
+     "observed": "OK geo_defects=[]",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "matching_without_avt_abstains",
+     "observed": "ABSTAIN",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "missing_dimensions_abstain",
+     "observed": "ABSTAIN",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "PARTIAL",
+   "evidence": {
+    "afe_keepout_screen": {
+     "defects": [
+      "cells do not pack into 1650x200um keepout (guard 10%): overflow ['ota']",
+      "30.1% of area is unproven geometry: fit claim must be conditional"
+     ],
+     "n_overflow": 1,
+     "status": "FAIL"
+    }
+   },
+   "id": "C06",
+   "limits": "packing screen != layout; KLayout foundry DRC still TOOL_BLOCKED (P09, owner install gate); AFE fit FAIL stands (P05)",
+   "resource_missing": null,
+   "scope": "rectangle packing screen; not layout/DRC/LVS; foundry DRC TOOL_BLOCKED (P09)",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  },
+  {
+   "agents": [
+    "7_diagnosis"
+   ],
+   "capability": "diagnosis + failure recovery",
+   "checks": [
+    {
+     "expected": "switch_ron_injection UNCONFIRMED",
+     "name": "diagnosis_ranked_ablation_capped",
+     "observed": "switch_ron_injection UNCONFIRMED",
+     "passed": true
+    },
+    {
+     "expected": "VERIFIED_PASS in 2 experiments",
+     "name": "recovery_loop_executed_verified",
+     "observed": "VERIFIED_PASS n=2",
+     "passed": true
+    },
+    {
+     "expected": "ESCALATED_STALL",
+     "name": "stall_escalates",
+     "observed": "ESCALATED_STALL",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN_NAN_OR_MISSING",
+     "name": "nan_metric_abstains",
+     "observed": "ABSTAIN_NAN_OR_MISSING",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "PARTIAL",
+   "evidence": {
+    "controller_experiments": 2,
+    "controller_status": "VERIFIED_PASS"
+   },
+   "id": "C07",
+   "limits": "plan execution still needs the mission/sim layer; planner does not run decks",
+   "resource_missing": null,
+   "scope": "controller loop executed on supplied experiment functions; general analog diagnosis unproven",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  },
+  {
+   "agents": [
+    "8_system_integration",
+    "1_spec_feasibility"
+   ],
+   "capability": "system integration budgets",
+   "checks": [
+    {
+     "expected": "FAIL",
+     "name": "area_and_fw_reserve_fail",
+     "observed": "FAIL",
+     "passed": true
+    },
+    {
+     "expected": "hypot(0.6,0.3)",
+     "name": "noise_rss_exact",
+     "observed": "0.6708203932499369",
+     "passed": true
+    },
+    {
+     "expected": "OK",
+     "name": "within_budgets_passes",
+     "observed": "OK",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "missing_field_abstains_not_zero",
+     "observed": "ABSTAIN",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "VERIFIED",
+   "evidence": {
+    "total_noise_uvrms": 0.6708203932499369
+   },
+   "id": "C08",
+   "limits": "verified at T0 budget tier only",
+   "resource_missing": null,
+   "scope": "T0 budget arithmetic only (power/area/noise RSS, FW reserve)",
+   "scope_complete": true,
+   "status_after_015": "verified"
+  },
+  {
+   "agents": [
+    "9_independent_qualification"
+   ],
+   "capability": "independent qualification / claim audit",
+   "checks": [
+    {
+     "expected": "3/3 defect, 2/2 clean",
+     "name": "seeded_controls",
+     "observed": "3/3 defect, 2/2 clean",
+     "passed": true
+    },
+    {
+     "expected": "DEFECT",
+     "name": "one_witness_verified_claim_defect",
+     "observed": "DEFECT",
+     "passed": true
+    },
+    {
+     "expected": "DEFECT",
+     "name": "unknown_rating_excursion_defect",
+     "observed": "DEFECT",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "unknown_kind_abstains",
+     "observed": "ABSTAIN",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "PARTIAL",
+   "evidence": {
+    "controls": {
+     "clean_passed": 2,
+     "clean_total": 2,
+     "defect_caught": 3,
+     "defect_total": 3,
+     "false_negatives": [],
+     "false_positives": [],
+     "status": "PASS"
+    }
+   },
+   "id": "C09",
+   "limits": "still not an independent clean-checkout qualification; RD-011B/RD-012 blocked (P11)",
+   "resource_missing": null,
+   "scope": "seeded controls + claim audit; not clean-checkout independent qualification (RD-011B/RD-012, P11)",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  },
+  {
+   "agents": [
+    "10_knowledge_metrics"
+   ],
+   "capability": "knowledge store + learning from outcomes",
+   "checks": [
+    {
+     "expected": "PASS_IN_DISTRIBUTION, ranker 1.0 > blind",
+     "name": "held_out_ranker_beats_blind",
+     "observed": "PASS_IN_DISTRIBUTION ranker=1.0 blind=0.3333333333333333",
+     "passed": true
+    },
+    {
+     "expected": "ABSTAIN",
+     "name": "ood_abstains",
+     "observed": "ABSTAIN",
+     "passed": true
+    },
+    {
+     "expected": "ValueError",
+     "name": "tampered_store_refused",
+     "observed": "True",
+     "passed": true
+    },
+    {
+     "expected": "ValueError",
+     "name": "nan_reward_refused",
+     "observed": "True",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "PARTIAL",
+   "evidence": {
+    "held_out": {
+     "blind_baseline_top1_accuracy": 0.3333333333333333,
+     "n_episodes": 720,
+     "n_held_out": 252,
+     "ood_status": "ABSTAIN",
+     "ranker_top1_accuracy": 1.0,
+     "verdict": "PASS_IN_DISTRIBUTION"
+    }
+   },
+   "id": "C10",
+   "limits": "qualified only on the labelled synthetic benchmark + seeded historical outcomes in learning.py; no claim of general analog-design learning; CPA UNKNOWN",
+   "resource_missing": null,
+   "scope": "labelled synthetic benchmark in-distribution only; OOD abstains; CPA UNKNOWN",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  },
+  {
+   "agents": [
+    "1_spec_feasibility",
+    "2_architecture_ranking",
+    "3_pdk_device_char",
+    "4_sizing",
+    "5_verification_measurement_audit",
+    "6_layout_area_matching",
+    "7_diagnosis",
+    "8_system_integration",
+    "9_independent_qualification",
+    "10_knowledge_metrics"
+   ],
+   "capability": "orchestration (DAG, resume, replay, bounds)",
+   "checks": [
+    {
+     "expected": "ready_now=[P08]",
+     "name": "plan_from_blockers",
+     "observed": "['P08']",
+     "passed": true
+    },
+    {
+     "expected": "P07/P10 BLOCKED_OWNER",
+     "name": "owner_gates_never_scheduled",
+     "observed": "['P02', 'P07', 'P09', 'P10', 'P06', 'P11']",
+     "passed": true
+    },
+    {
+     "expected": "DEFECT",
+     "name": "cycle_is_defect",
+     "observed": "DEFECT",
+     "passed": true
+    },
+    {
+     "expected": "COMPLETED, artifact ids equal to reference",
+     "name": "dag_interrupt_resume_identical",
+     "observed": "{'ref_status': 'COMPLETED', 'resumed_status': 'COMPLETED', 'steps': 2, 'artifact_ids_equal': True}",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "VERIFIED",
+   "evidence": {
+    "blocked_owner": [
+     "P02",
+     "P07",
+     "P09",
+     "P10",
+     "P06",
+     "P11"
+    ],
+    "critical_path": [
+     "P02",
+     "P01",
+     "P12"
+    ],
+    "dag": {
+     "artifact_ids_equal": true,
+     "ref_status": "COMPLETED",
+     "resumed_status": "COMPLETED",
+     "steps": 2
+    },
+    "ready_now": [
+     "P08"
+    ]
+   },
+   "id": "C11",
+   "limits": "verified for Level-1 agent DAGs; not Level-3 autonomy",
+   "resource_missing": null,
+   "scope": "Level-1 agent DAG planning + execution/resume; not Level-3 autonomy",
+   "scope_complete": true,
+   "status_after_015": "verified"
+  },
+  {
+   "agents": [
+    "9_independent_qualification",
+    "10_knowledge_metrics",
+    "8_system_integration"
+   ],
+   "capability": "blocker / program closure management",
+   "checks": [
+    {
+     "expected": "12 REFUSED, counts 12 open / 0 retired",
+     "name": "empty_evidence_refused_all_12",
+     "observed": "12 refused {'open_parents': 12, 'retired_parents': 0, 'production_approved': False}",
+     "passed": true
+    },
+    {
+     "expected": "REFUSED",
+     "name": "nan_evidence_value_refused",
+     "observed": "REFUSED",
+     "passed": true
+    },
+    {
+     "expected": "P10/P03/P04 CLOSED then cascade reopen",
+     "name": "sandbox_close_chain_and_cascade_reopen",
+     "observed": "closed=['CLOSED', 'CLOSED', 'CLOSED'] cascade=['P10', 'P03', 'P04']",
+     "passed": true
+    },
+    {
+     "expected": "ValueError",
+     "name": "tampered_register_refused",
+     "observed": "True",
+     "passed": true
+    }
+   ],
+   "checks_passed": 4,
+   "checks_total": 4,
+   "classification": "PARTIAL",
+   "evidence": {
+    "counts": {
+     "open_parents": 12,
+     "production_approved": false,
+     "retired_parents": 0
+    },
+    "sandbox_closed": [
+     "CLOSED",
+     "CLOSED",
+     "CLOSED"
+    ],
+    "sandbox_reopen_cascade": [
+     "P10",
+     "P03",
+     "P04"
+    ]
+   },
+   "id": "C12",
+   "limits": "engine enforces evidence shape/tier/independence; it cannot judge whether a supplied measurement is true -- that stays with qualification + owner gates",
+   "resource_missing": null,
+   "scope": "closure-evidence enforcement; cannot judge whether a supplied measurement is true",
+   "scope_complete": false,
+   "status_after_015": "partial"
+  }
+ ],
+ "classification_counts": {
+  "BLOCKED": 0,
+  "PARTIAL": 9,
+  "VERIFIED": 3
+ },
+ "honest_limits": [
+  "executed checks do not remove scope limits: no capability upgraded past its 015 grade",
+  "screens remain screens (topology/layout/sizing); generic-deck ngspice is not GF180 PDK simulation",
+  "learning qualified in-distribution on labelled synthetic benchmark only; CPA UNKNOWN",
+  "12 parent blockers open / 0 retired; production not approved; reserved gates untouched"
+ ],
+ "mission": "AEIC-ANALOG-AUTONOMY-016 AEIC system workstream",
+ "negative_controls": {
+  "closed_blocker_without_evidence": {
+   "caught": true,
+   "detail": "empty-evidence closure REFUSED (4 reasons); fabricated closed register flagged by validate_results"
+  },
+  "false_system_ready": {
+   "caught": true,
+   "detail": "capabilities not VERIFIED: ['C02', 'C03', 'C04', 'C05', 'C06', 'C07', 'C09', 'C10', 'C12']; 12 parent blockers still open"
+  },
+  "nan_evidence_value": {
+   "caught": true,
+   "detail": "NaN criterion value closure REFUSED"
+  },
+  "nan_in_results": {
+   "caught": true,
+   "detail": "injected NaN in capability evidence flagged"
+  },
+  "nan_metric": {
+   "caught": true,
+   "detail": "ABSTAIN_NAN_OR_MISSING"
+  }
+ },
+ "production_approved": false,
+ "recovery_controller_demos": {
+  "checkpoint_resume": {
+   "audit_chain_intact": true,
+   "experiment_call_order": [
+    "a",
+    "b",
+    "c"
+   ],
+   "first_status": "ESCALATED_BUDGET",
+   "repeated_experiment": false,
+   "resumed_status": "VERIFIED_PASS",
+   "total_experiments": 3
+  },
+  "converging_verified": {
+   "audit_chain_intact": true,
+   "audit_records": 4,
+   "criterion_weakened": false,
+   "cycles": [
+    {
+     "diagnose": {
+      "defects": [
+       "settling D error 900uV > 500uV gate"
+      ],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "4938782ba714eeaf7f68e3aa3443d3e4abacce51418392c013c43ff09ea82b4c",
+      "result_status": "OK",
+      "strategy": "scale_core"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "scale_core"
+     },
+     "observe": {
+      "metric_value": 900.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 700.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    },
+    {
+     "diagnose": {
+      "defects": [],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "a2a9b3b1a2fb6152bfac0b1ad14758387b84e76540e8ac70f34f745e0ab43de8",
+      "result_status": "OK",
+      "strategy": "delay_chop"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "delay_chop"
+     },
+     "observe": {
+      "metric_value": 700.0,
+      "status": "OK"
+     },
+     "verify": {
+      "detail": "",
+      "level": "independent",
+      "method": "independent_recompute",
+      "passed": true
+     }
+    }
+   ],
+   "experiments_executed": 2,
+   "failure_class": "unknown",
+   "goal": {
+    "direction": "le",
+    "metric": "d_error_uv",
+    "threshold": 500.0
+   },
+   "max_experiments": 6,
+   "max_sims": 48,
+   "metric_history": [
+    900.0,
+    700.0,
+    320.0
+   ],
+   "reason": "metric passes gate and independent verification passes",
+   "sims_spent": 8,
+   "status": "VERIFIED_PASS"
+  },
+  "guards": {
+   "identical_retry": {
+    "executed": [
+     "same",
+     "other"
+    ],
+    "refused_cycles": 1
+   },
+   "nan_metric": {
+    "experiments_executed": 0,
+    "status": "ABSTAIN_NAN_OR_MISSING"
+   },
+   "reserved_gate": {
+    "experiments_executed": 0,
+    "status": "ESCALATED_OWNER_GATE"
+   }
+  },
+  "ngspice_rc_recovery": {
+   "audit_chain_intact": true,
+   "audit_records": 4,
+   "criterion_weakened": false,
+   "cycles": [
+    {
+     "diagnose": {
+      "defects": [
+       "vout_1us below 0.60V gate: tau too large (convergence of RC step)"
+      ],
+      "failure_class": "convergence"
+     },
+     "experiment": {
+      "cost_sims": 1,
+      "exception": null,
+      "fingerprint": "0407b6bd65da1e49b9288f215c1092e5594cd28948a44884ded148ff0b084a87",
+      "result_status": "OK",
+      "strategy": "r_2000"
+     },
+     "hypothesize": {
+      "failure_class": "convergence",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {
+       "r_ohm": 2000.0
+      },
+      "predicted_effect": "vout_1us_v moves toward 0.6 (ge)",
+      "strategy": "r_2000"
+     },
+     "observe": {
+      "metric_value": 0.2833487,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 0.3933168 vs 0.6 (ge); hypothesis not confirmed",
+      "passed": false
+     }
+    },
+    {
+     "diagnose": {
+      "defects": [],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 1,
+      "exception": null,
+      "fingerprint": "fc94884f08a0c83172323060b4b4b8a715577ac381bcd41bddb81df27fea0eae",
+      "result_status": "OK",
+      "strategy": "r_1000"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {
+       "r_ohm": 1000.0
+      },
+      "predicted_effect": "vout_1us_v moves toward 0.6 (ge)",
+      "strategy": "r_1000"
+     },
+     "observe": {
+      "metric_value": 0.3933168,
+      "status": "OK"
+     },
+     "verify": {
+      "detail": "expected 0.632121 rel_err 2.92e-04",
+      "level": "independent",
+      "method": "analytic 1-exp(-t/RC) cross-check",
+      "passed": true
+     }
+    }
+   ],
+   "experiments_executed": 2,
+   "failure_class": "unknown",
+   "goal": {
+    "direction": "ge",
+    "metric": "vout_1us_v",
+    "threshold": 0.6
+   },
+   "initial_r_ohm": 3000.0,
+   "max_experiments": 6,
+   "max_sims": 8,
+   "metric_history": [
+    0.2833487,
+    0.3933168,
+    0.631936
+   ],
+   "reason": "metric passes gate and independent verification passes",
+   "sims_spent": 2,
+   "status": "VERIFIED_PASS"
+  },
+  "oscillation": {
+   "audit_chain_intact": true,
+   "audit_records": 6,
+   "criterion_weakened": false,
+   "cycles": [
+    {
+     "diagnose": {
+      "defects": [
+       "sign flips with sizing"
+      ],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "cbdd4047a723af7628363fdb467338ceaf13d8b6a995fa9f4ad5a42055f809d0",
+      "result_status": "FAIL",
+      "strategy": "s0"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "s0"
+     },
+     "observe": {
+      "metric_value": 900.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 700.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    },
+    {
+     "diagnose": {
+      "defects": [],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "1c25b223d46468cc5fb034170b01cff0a322b0df3540d7d1c19aec31c2ac6d22",
+      "result_status": "FAIL",
+      "strategy": "s1"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "s1"
+     },
+     "observe": {
+      "metric_value": 700.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 850.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    },
+    {
+     "diagnose": {
+      "defects": [],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "0865442e7e485a53b0455441631bada3c1e2c6583596a31c26c0602d394c8294",
+      "result_status": "FAIL",
+      "strategy": "s2"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "s2"
+     },
+     "observe": {
+      "metric_value": 850.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 690.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    },
+    {
+     "diagnose": {
+      "defects": [],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "73728c4ff4df6733222df0257476bf90e487c6321ed89ff6b7ddf861bdaa25bc",
+      "result_status": "FAIL",
+      "strategy": "s3"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "s3"
+     },
+     "observe": {
+      "metric_value": 690.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 860.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    }
+   ],
+   "experiments_executed": 4,
+   "failure_class": "unknown",
+   "goal": {
+    "direction": "le",
+    "metric": "d_error_uv",
+    "threshold": 500.0
+   },
+   "max_experiments": 6,
+   "max_sims": 48,
+   "metric_history": [
+    900.0,
+    700.0,
+    850.0,
+    690.0,
+    860.0
+   ],
+   "reason": "metric history [900.0, 700.0, 850.0, 690.0, 860.0] oscillates: escalate instead of cycling strategies",
+   "sims_spent": 16,
+   "status": "ESCALATED_OSCILLATION"
+  },
+  "stall": {
+   "audit_chain_intact": true,
+   "audit_records": 6,
+   "criterion_weakened": false,
+   "cycles": [
+    {
+     "diagnose": {
+      "defects": [
+       "flat metric"
+      ],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "cbdd4047a723af7628363fdb467338ceaf13d8b6a995fa9f4ad5a42055f809d0",
+      "result_status": "FAIL",
+      "strategy": "s0"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "s0"
+     },
+     "observe": {
+      "metric_value": 900.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 895.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    },
+    {
+     "diagnose": {
+      "defects": [],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "1c25b223d46468cc5fb034170b01cff0a322b0df3540d7d1c19aec31c2ac6d22",
+      "result_status": "FAIL",
+      "strategy": "s1"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "s1"
+     },
+     "observe": {
+      "metric_value": 895.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 893.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    },
+    {
+     "diagnose": {
+      "defects": [],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "0865442e7e485a53b0455441631bada3c1e2c6583596a31c26c0602d394c8294",
+      "result_status": "FAIL",
+      "strategy": "s2"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "s2"
+     },
+     "observe": {
+      "metric_value": 893.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 892.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    },
+    {
+     "diagnose": {
+      "defects": [],
+      "failure_class": "unknown"
+     },
+     "experiment": {
+      "cost_sims": 4,
+      "exception": null,
+      "fingerprint": "73728c4ff4df6733222df0257476bf90e487c6321ed89ff6b7ddf861bdaa25bc",
+      "result_status": "FAIL",
+      "strategy": "s3"
+     },
+     "hypothesize": {
+      "failure_class": "unknown",
+      "falsification": "metric does not improve by more than stall_epsilon, or gate not met after bounded distinct strategies",
+      "params": {},
+      "predicted_effect": "d_error_uv moves toward 500.0 (le)",
+      "strategy": "s3"
+     },
+     "observe": {
+      "metric_value": 892.0,
+      "status": "FAIL"
+     },
+     "verify": {
+      "detail": "gate not met: 891.0 vs 500.0 (le); hypothesis not confirmed",
+      "passed": false
+     }
+    }
+   ],
+   "experiments_executed": 4,
+   "failure_class": "unknown",
+   "goal": {
+    "direction": "le",
+    "metric": "d_error_uv",
+    "threshold": 500.0
+   },
+   "max_experiments": 6,
+   "max_sims": 48,
+   "metric_history": [
+    900.0,
+    895.0,
+    893.0,
+    892.0,
+    891.0
+   ],
+   "reason": "last 3 experiments improved distance-to-threshold by < 5.0 d_error_uv units: stalled, escalate with history",
+   "sims_spent": 16,
+   "status": "ESCALATED_STALL"
+  }
+ },
+ "system_ready": false,
+ "validate_defects": []
+}

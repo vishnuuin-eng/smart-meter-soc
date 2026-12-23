@@ -1,0 +1,178 @@
+{
+ "task": "AEIC-ANALOG-AUTONOMY-016 circuit workstream",
+ "sims_used": 23,
+ "cap": 24,
+ "all_rc0": true,
+ "invalid": 0,
+ "method": "autonomy015 run015.py deck generation/mismatch verbatim: sw_stat_mismatch=1, sw_stat_global=0, .options seed=N; core125=8 core devices w,l x sqrt(1.25), input m=13; deck identity vs autonomy015 verified modulo raw path (--check, no sim)",
+ "preregistration": "scripts/run016.py docstring, before any 016 sim",
+ "criterion": "per corner |mean|+3*sigma_sample<=500uV AND max|D|<=500uV, both corners; gate unchanged; n=11 screen not qualification",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111
+ ],
+ "core125_mc": {
+  "ff125": {
+   "n": 11,
+   "values_uv": [
+    -493.2,
+    -313.62,
+    -455.3,
+    -307.91,
+    -572.86,
+    -492.52,
+    -404.62,
+    -423.74,
+    -548.01,
+    -478.33,
+    -321.68
+   ],
+   "mean_uv": -437.44,
+   "sigma_sample_uv": 92.45,
+   "absmean_plus_3sigma_uv": 714.79,
+   "max_abs_uv": 572.86,
+   "min_uv": -572.86,
+   "max_uv": -307.91,
+   "n_exceed_500": 2,
+   "criterion_pass": false
+  },
+  "ffm40": {
+   "n": 11,
+   "values_uv": [
+    135.14,
+    314.79,
+    175.34,
+    330.96,
+    38.09,
+    138.79,
+    231.82,
+    210.57,
+    86.84,
+    146.45,
+    308.64
+   ],
+   "mean_uv": 192.49,
+   "sigma_sample_uv": 96.48,
+   "absmean_plus_3sigma_uv": 481.93,
+   "max_abs_uv": 330.96,
+   "min_uv": 38.09,
+   "max_uv": 330.96,
+   "n_exceed_500": 0,
+   "criterion_pass": true
+  },
+  "subset_seeds101_105": {
+   "ff125": {
+    "n": 5,
+    "values_uv": [
+     -493.2,
+     -313.62,
+     -455.3,
+     -307.91,
+     -572.86
+    ],
+    "mean_uv": -428.58,
+    "sigma_sample_uv": 115.63,
+    "absmean_plus_3sigma_uv": 775.48,
+    "max_abs_uv": 572.86,
+    "min_uv": -572.86,
+    "max_uv": -307.91,
+    "n_exceed_500": 1,
+    "criterion_pass": false
+   },
+   "ffm40": {
+    "n": 5,
+    "values_uv": [
+     135.14,
+     314.79,
+     175.34,
+     330.96,
+     38.09
+    ],
+    "mean_uv": 198.86,
+    "sigma_sample_uv": 123.85,
+    "absmean_plus_3sigma_uv": 570.4,
+    "max_abs_uv": 330.96,
+    "min_uv": 38.09,
+    "max_uv": 330.96,
+    "n_exceed_500": 0,
+    "criterion_pass": false
+   }
+  },
+  "paired_ff125_minus_ffm40": {
+   "values_uv": [
+    -628.34,
+    -628.41,
+    -630.64,
+    -638.87,
+    -610.95,
+    -631.31,
+    -636.44,
+    -634.31,
+    -634.85,
+    -624.78,
+    -630.32
+   ],
+   "mean_uv": -629.93,
+   "sigma_sample_uv": 7.48,
+   "correlation": 0.998
+  },
+  "nominal_prior_autonomy015_uv": {
+   "ff125": -424.4,
+   "ffm40": 207.78
+  },
+  "excursion_V": {
+   "ff125": [
+    1.4126,
+    1.4319
+   ],
+   "ffm40": [
+    1.8035,
+    1.8442
+   ]
+  },
+  "power_mW": {
+   "ff125": [
+    0.9762,
+    0.9803
+   ],
+   "ffm40": [
+    0.9756,
+    0.9823
+   ]
+  },
+  "verdict": "FAIL: ff125 fails both criteria; ffm40 passes screen thinly. core125 NOT qualified/adopted."
+ },
+ "recentre_core1125_ff125_nominal": {
+  "D_uv": -372.42,
+  "excursion_V": 1.4223,
+  "fold_preinput_V": [
+   0.6849,
+   0.6854,
+   0.6858
+  ],
+  "ripple_pk_mV": 0.0272,
+  "power_mW": 0.9775,
+  "prereg_estimate_uv": -372,
+  "usefulness_gate_absD_le_380": true,
+  "est_absmean_plus_3sigma_using_core125_ff125_sigma_uv": 649.77,
+  "note": "ESTIMATE only: recentring direction/usefulness confirmed nominally, still predicted MC FAIL; other corners/MC not run, not qualified/adopted"
+ },
+ "arithmetic": {
+  "sigma_needed_ff125_at_measured_mean_uv": 20.85,
+  "absmean_budget_at_measured_ff125_sigma_uv": 222.65,
+  "corner_mean_span_uv": 629.93,
+  "sigma_needed_if_perfectly_centred_uv": 61.7
+ },
+ "production_approved": false,
+ "pushed": false,
+ "zipped": false
+}

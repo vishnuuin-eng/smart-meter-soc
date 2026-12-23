@@ -1,0 +1,2 @@
+# Chopper MC core1.25x
+Paired seeds 101-111 n=11, 23/24 ngspice rc0. ff125 mean -437.44 sigma92.45 |mean|+3s=714.79 max572.86 FAIL both. ff-40 mean+192.49 sigma96.48 |mean|+3s=481.93 max330.96 PASS screen thin. Paired span -629.93+-7.48uV corr0.998: uniform shift cannot pass both; need sigma<=61.7 centred or span shrink >=194uV. core1.125x nominal ff125 -372.42 still predicts MC FAIL ~649.77 EST. Not qualified/adopted.
