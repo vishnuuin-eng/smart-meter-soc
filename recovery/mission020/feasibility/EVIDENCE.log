@@ -1,0 +1,75 @@
+Mission020 child C evidence log - 2026-12-23T09:11:04+00:00
+sims_run=0 (offline arithmetic only)
+
+$ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=mission020/feasibility python3 -m unittest test_feasibility020 -v
+test_cold_subset_101_105_fails (test_feasibility020.TestFrozenRecompute.test_cold_subset_101_105_fails) ... ok
+test_d_is_mean_of_pair_avg_exact_rows (test_feasibility020.TestFrozenRecompute.test_d_is_mean_of_pair_avg_exact_rows) ... ok
+test_ff125_fails_both_metrics (test_feasibility020.TestFrozenRecompute.test_ff125_fails_both_metrics) ... ok
+test_ffm40_thin_screen_pass (test_feasibility020.TestFrozenRecompute.test_ffm40_thin_screen_pass) ... ok
+test_leave_one_seed_out_never_rescues (test_feasibility020.TestFrozenRecompute.test_leave_one_seed_out_never_rescues) ... ok
+test_max_abs_alone_would_be_shift_feasible (test_feasibility020.TestFrozenRecompute.test_max_abs_alone_would_be_shift_feasible) ... ok
+test_paired_correlation_and_decomposition (test_feasibility020.TestFrozenRecompute.test_paired_correlation_and_decomposition) ... ok
+test_uniform_shift_infeasible_gap_and_best (test_feasibility020.TestFrozenRecompute.test_uniform_shift_infeasible_gap_and_best) ... ok
+test_ranked_levers_have_prediction_tradeoffs_citations (test_feasibility020.TestLeverRanking.test_ranked_levers_have_prediction_tradeoffs_citations) ... ok
+test_best_shift_is_minimax (test_feasibility020.TestRejectUniformShiftReusable.test_best_shift_is_minimax) ... ok
+test_empty_corners_rejected (test_feasibility020.TestRejectUniformShiftReusable.test_empty_corners_rejected) ... ok
+test_feasible_when_intervals_overlap (test_feasibility020.TestRejectUniformShiftReusable.test_feasible_when_intervals_overlap) ... ok
+test_rejects_disjoint_intervals (test_feasibility020.TestRejectUniformShiftReusable.test_rejects_disjoint_intervals) ... ok
+test_rejects_when_sigma_alone_exceeds_gate (test_feasibility020.TestRejectUniformShiftReusable.test_rejects_when_sigma_alone_exceeds_gate) ... ok
+test_single_centred_corner_feasible (test_feasibility020.TestRejectUniformShiftReusable.test_single_centred_corner_feasible) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.008s
+
+OK
+exit=0
+
+$ python3 mission020/feasibility/feasibility020.py --json mission020/feasibility/feasibility020.json
+Mission020 feasibility (offline, 0 sims) - autonomy016 paired MC
+source: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/autonomy016/circuit/results.json
+ff125 D uV seeds101-111: -493.1975, -313.615, -455.3025, -307.915, -572.86, -492.5225, -404.625, -423.74, -548.0125, -478.325, -321.685
+ff125: n=11 mean=-437.44 sigma=92.45 |mean|+3sigma=714.79 max|D|=572.86 exceed=2 -> FAIL
+ff125 subset101-105: mean=-428.58 sigma=115.63 |mean|+3sigma=775.47 max|D|=572.86 -> FAIL
+ffm40 D uV seeds101-111: 135.1425, 314.79, 175.34, 330.9625, 38.09, 138.7925, 231.815, 210.5725, 86.835, 146.445, 308.645
+ffm40: n=11 mean=192.49 sigma=96.48 |mean|+3sigma=481.94 max|D|=330.96 exceed=0 -> PASS screen
+ffm40 subset101-105: mean=198.87 sigma=123.85 |mean|+3sigma=570.40 max|D|=330.96 -> FAIL
+uniform shift interval ff125: [+214.79, +660.08] uV
+uniform shift interval ffm40: [-403.05, +18.06] uV
+uniform shift feasible=False gap=196.73 uV best shift=+116.43 uV worst metric=598.36 uV
+max|D|-only shift interval ff125: [+72.86, +807.91] uV
+max|D|-only shift interval ffm40: [-538.09, +169.04] uV
+paired hot-cold: mean=-629.93 uV sigma=7.48 uV correlation=0.9978
+common-mode: mean=-122.47 uV sigma=94.41 uV; half-diff mean=-314.96 uV sigma=3.74 uV
+leave-one-seed-out (omit: ff125 metric / ffm40 metric / gap):
+  omit 101: 718.31 / 497.34 / gap 215.65 feasible=False
+  omit 102: 711.75 / 457.09 / gap 168.84 feasible=False
+  omit 103: 727.40 / 498.78 / gap 226.18 feasible=False
+  omit 104: 709.27 / 446.97 / gap 156.23 feasible=False
+  omit 105: 679.43 / 466.51 / gap 145.94 feasible=False
+  omit 106: 718.52 / 497.72 / gap 216.24 feasible=False
+  omit 107: 731.04 / 490.86 / gap 221.90 feasible=False
+  omit 108: 730.81 / 495.20 / gap 226.00 feasible=False
+  omit 109: 694.75 / 487.32 / gap 182.07 feasible=False
+  omit 110: 722.54 / 498.35 / gap 220.89 feasible=False
+  omit 111: 714.97 / 460.60 / gap 175.57 feasible=False
+corner_separation_rank1: Temperature-tracking / periodically recalibrated per-die D trim (differential correction: hot correction differs from cold correction), not a one-time room-temperature trim and not a uniform mean shift
+  prediction: A tracking/recal trim whose hot-vs-cold differential correction is >=196.73 uV (the uniform-shift gap; equivalently hot correction >=+214.79 uV while cold correction <=+18.06 uV if no other change) brings both corners' |mean|+3sigma <=500 uV on a fresh paired MC; if the realised differential is <196.73 uV, or drift between recalibrations reopens >18.06 uV at cold, it FAILs by the same arithmetic. Pre-register differential, recal interval and drift budget before any sim; seen seeds 105/109 cannot qualify it.
+  tradeoffs: Calibration time/test cost, temperature sensing or recal scheduling, DAC range/resolution and drift between recalibrations, startup/relay behaviour before first cal, area against the existing 8,217 um2 AFE Option-C shortfall; analogy from PGA packet trim does not prove a chopper-D actuator exists with the needed authority/sign at both ff corners and ss.
+spread_rank1: Moderate core-device WL area scaling (fold/cascode/mirror w,l scaled together, input pair excluded) targeted at the dominant dynamic-mismatch source, paired with a corner counter-shift - not switch scaling, not input WL, not naive x4
+  prediction: On a fresh pre-registered paired MC (unseen seeds, both ff corners), the scaled candidate must reach sigma <=61.7 uV at both corners with means centred enough that |mean|+3sigma <=500 and max|D| <=500; a sigma ratio >=0.70 from the ~94 uV common level (i.e. sigma >=~66 uV) or fold-plateau/settling collapse as in core WLx4 falsifies scaling-alone closure and forces trim/architecture change. Extrapolating Pelgrom 1/sqrt(area) past x2 is a prediction to test, not evidence - x4 already falsified it in naive form.
+  tradeoffs: Area (+4,218 um2/OTA at core2x before layout, x3 channels, against 8,217 um2 AFE shortfall), larger gate caps vs 1.22 us half-cycle settling, corner-hostile mean shift needing counter-shift that survives ss, excursion/power re-check; n=5/n=11 sigma estimates are screens with wide CI.
+FAIL retained: ff125 fails both metrics; ffm40 thin screen pass, subset-fragile; no uniform shift passes both corners. Not qualified/adopted.
+Correlation != causality: paired correlation reflects shared seed draws/device order, not a proven mechanism or lever.
+wrote mission020/feasibility/feasibility020.json
+exit=0
+
+$ sha256sum mission020/feasibility/{BASELINE_REQUEST020.md,TEST_MAPPING.md,feasibility020.json,feasibility020.py,test_feasibility020.py} (EVIDENCE.log itself excluded) autonomy016/circuit/decks/pair_core125_s105_ff125.spice autonomy016/circuit/decks/pair_core125_s109_ff125.spice autonomy016/circuit/decks/pair_core125_s105_ffm40.spice autonomy016/circuit/decks/pair_core125_s109_ffm40.spice
+0eb46af9668b89ee94d582be6ed2cb5f8241117d47529ccb1cc47fefa993efcb  mission020/feasibility/BASELINE_REQUEST020.md
+648d39c521032454860c6c48e13117cab18f291d7730f0a70c711a27a85fab29  mission020/feasibility/TEST_MAPPING.md
+e4db94a78a56da45e654166c5a71f5a5a116b0c29e48856226517d19769adccb  mission020/feasibility/feasibility020.json
+6113cb7a6d958bd26d9526400280ea79674f49ad23442155a60aac69ff394420  mission020/feasibility/feasibility020.py
+ed3a9357b5338930e1b20866f9d4968318405fb1ca445d84a4ca77eb7f7def36  mission020/feasibility/test_feasibility020.py
+00d018712c1eba50bf5558950d325e31f6840fde4307d022fda99b165c743444  autonomy016/circuit/decks/pair_core125_s105_ff125.spice
+dcca34dd23d0be243756edaf2647539fcb4f3c649a95ec2fdec11140bb6840b3  autonomy016/circuit/decks/pair_core125_s109_ff125.spice
+cd21457aeef34b8366a2c400896383420dabb818b73cf2646734fc28c6746f15  autonomy016/circuit/decks/pair_core125_s105_ffm40.spice
+470dc05f57a113701ffd263f44f16547b8bda1d86cdfea7c89b9135eb0030ae6  autonomy016/circuit/decks/pair_core125_s109_ffm40.spice

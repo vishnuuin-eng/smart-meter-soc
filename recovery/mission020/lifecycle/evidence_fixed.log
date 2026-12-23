@@ -1,0 +1,67 @@
+$ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s mission020/lifecycle -p test_lifecycle020.py -v
+test_bad_entry_inputs_refuse (test_lifecycle020.Lifecycle020Test.test_bad_entry_inputs_refuse) ... ok
+test_budget_exhausted_and_no_silent_budget_increase (test_lifecycle020.Lifecycle020Test.test_budget_exhausted_and_no_silent_budget_increase) ... ok
+test_child_exit_after_recorded_then_reconcile (test_lifecycle020.Lifecycle020Test.test_child_exit_after_recorded_then_reconcile) ... ok
+test_cut_after_recorded_mismatched_receipt_reconciles_rejected (test_lifecycle020.Lifecycle020Test.test_cut_after_recorded_mismatched_receipt_reconciles_rejected) ... ok
+test_cut_after_recorded_reconciles_exactly_once_both_modes (test_lifecycle020.Lifecycle020Test.test_cut_after_recorded_reconciles_exactly_once_both_modes) ... ok
+test_cut_after_reserve_escalates_never_respawns (test_lifecycle020.Lifecycle020Test.test_cut_after_reserve_escalates_never_respawns) ... ok
+test_duplicate_completed_idempotent_revalidated_both_modes (test_lifecycle020.Lifecycle020Test.test_duplicate_completed_idempotent_revalidated_both_modes) ... ok
+test_existing_run_never_replaced_without_resume (test_lifecycle020.Lifecycle020Test.test_existing_run_never_replaced_without_resume) ... ok
+test_gate_stop_persisted_before_debit_any_entry_mode (test_lifecycle020.Lifecycle020Test.test_gate_stop_persisted_before_debit_any_entry_mode) ... ok
+test_happy_pass_ids_carried_everywhere (test_lifecycle020.Lifecycle020Test.test_happy_pass_ids_carried_everywhere) ... ok
+test_launcher_exception_rejected_debit_kept_idempotent (test_lifecycle020.Lifecycle020Test.test_launcher_exception_rejected_debit_kept_idempotent) ... ok
+test_malformed_permission_refuses_pre_spend_no_state (test_lifecycle020.Lifecycle020Test.test_malformed_permission_refuses_pre_spend_no_state) ... ok
+test_metric_fail_is_valid_measured_failure (test_lifecycle020.Lifecycle020Test.test_metric_fail_is_valid_measured_failure) ... ok
+test_missing_gate_checker_refuses_no_state (test_lifecycle020.Lifecycle020Test.test_missing_gate_checker_refuses_no_state) ... ok
+test_other_receipt_violations_rejected_debit_kept (test_lifecycle020.Lifecycle020Test.test_other_receipt_violations_rejected_debit_kept) ... ok
+test_pending_permission_stop_survives_flag_edit (test_lifecycle020.Lifecycle020Test.test_pending_permission_stop_survives_flag_edit) ... ok
+test_rc_must_be_int_zero_bool_excluded (test_lifecycle020.Lifecycle020Test.test_rc_must_be_int_zero_bool_excluded) ... ok
+test_resume_with_no_saved_state_refuses (test_lifecycle020.Lifecycle020Test.test_resume_with_no_saved_state_refuses) ... ok
+test_returned_id_mismatch_rejected_debit_kept (test_lifecycle020.Lifecycle020Test.test_returned_id_mismatch_rejected_debit_kept) ... ok
+test_tampered_state_refused_not_repaired (test_lifecycle020.Lifecycle020Test.test_tampered_state_refused_not_repaired) ... ok
+test_two_writers_cannot_both_spend_last_reservation (test_lifecycle020.Lifecycle020Test.test_two_writers_cannot_both_spend_last_reservation) ... ok
+test_unresolved_flags_persist_stop (test_lifecycle020.Lifecycle020Test.test_unresolved_flags_persist_stop) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.355s
+
+OK
+exit=0
+
+$ (cd mission019/controller && PYTHONDONTWRITEBYTECODE=1 python3 -m unittest test_recovery_controller019 -v)  # frozen 019, no-regression
+test_fresh_passing_and_restart_cannot_override (test_recovery_controller019.TestDecisiveRejection.test_fresh_passing_and_restart_cannot_override) ... ok
+test_initial_adapter_obs_also_decisive (test_recovery_controller019.TestDecisiveRejection.test_initial_adapter_obs_also_decisive) ... ok
+test_not_qualified_broken_never_passes (test_recovery_controller019.TestDecisiveRejection.test_not_qualified_broken_never_passes) ... ok
+test_not_qualified_variants_never_pass (test_recovery_controller019.TestDecisiveRejection.test_not_qualified_variants_never_pass) ... ok
+test_negative_d_valid_failure_continues_then_passes (test_recovery_controller019.TestValidFailureAndNegativeD.test_negative_d_valid_failure_continues_then_passes) ... ok
+test_qualified_adapter_pass_control (test_recovery_controller019.TestValidFailureAndNegativeD.test_qualified_adapter_pass_control) ... ok
+test_signed_inconsistent_with_metric_quarantined (test_recovery_controller019.TestValidFailureAndNegativeD.test_signed_inconsistent_with_metric_quarantined) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.044s
+
+OK
+exit=0
+
+$ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s mission019/runner -p test_runner019.py  # frozen 019 runner, no-regression
+test_checker_recomputes_from_pair_averages (test_runner019.Runner019Test.test_checker_recomputes_from_pair_averages) ... ok
+test_cli_offline_control_and_live_refusal (test_runner019.Runner019Test.test_cli_offline_control_and_live_refusal) ... ok
+test_cold_corner_fail_retained (test_runner019.Runner019Test.test_cold_corner_fail_retained) ... ok
+test_crash_restart_stop_persists (test_runner019.Runner019Test.test_crash_restart_stop_persists) ... ok
+test_entry_point_documented (test_runner019.Runner019Test.test_entry_point_documented) ... ok
+test_gate_blocked_zero_calls_and_stop_persists_on_resume (test_runner019.Runner019Test.test_gate_blocked_zero_calls_and_stop_persists_on_resume) ... ok
+test_hot_corner_fail_retained (test_runner019.Runner019Test.test_hot_corner_fail_retained) ... ok
+test_identity_bypass_request_refused_zero_calls (test_runner019.Runner019Test.test_identity_bypass_request_refused_zero_calls) ... ok
+test_identity_bypass_result_charged_not_pass (test_runner019.Runner019Test.test_identity_bypass_result_charged_not_pass) ... ok
+test_live_refused (test_runner019.Runner019Test.test_live_refused) ... ok
+test_not_qualified_fixture_never_passes (test_runner019.Runner019Test.test_not_qualified_fixture_never_passes) ... ok
+test_offline_end_to_end_fake_control (test_runner019.Runner019Test.test_offline_end_to_end_fake_control) ... ok
+test_optimistic_summary_cannot_pass (test_runner019.Runner019Test.test_optimistic_summary_cannot_pass) ... ok
+test_permission_bypasses_refused_zero_calls (test_runner019.Runner019Test.test_permission_bypasses_refused_zero_calls) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.414s
+
+OK
+mission019 modules present: True; explicit 018 fallback: False
+exit=0

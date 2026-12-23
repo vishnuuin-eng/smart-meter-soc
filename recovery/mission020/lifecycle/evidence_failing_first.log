@@ -1,0 +1,16 @@
+$ PYTHONDONTWRITEBYTECODE=1 python3 mission020/lifecycle/probe020.py
+Mission020 lifecycle probe vs frozen mission019 runner (counting fakes only, 0 real sims)
+[DEFECT REPRODUCED] 1a gate-blocked stop recorded: verdict=ESCALATED_OWNER_GATE fake_calls=0 adapter_spent=0 controller_spent=0
+[DEFECT REPRODUCED] 1 stop-lost-on-no-resume: stop then no-resume run: verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=1 controller_spent=1 (expected fixed: stop persists, 0 calls)
+[DEFECT REPRODUCED] 2 missing-resume pass: resume with no checkpoint: verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=1 controller_spent=1 (expected fixed: refuse, 0 calls)
+[DEFECT REPRODUCED] 3 launch_id mismatch pass: request launch_id=a result launch_id=b: verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=1 controller_spent=1; adapter ledger launch_id='a', controller ledger entries carry launch_id: [False] (expected fixed: mismatched returned ID rejected, debit kept, ID carried in both ledgers)
+[DEFECT REPRODUCED] 4 nested contradiction pass: permission cleared + nested pending: verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=1 controller_spent=1 (expected fixed: refuse pre-spend, 0 calls)
+[DEFECT REPRODUCED] 5 rc bool pass: result rc=False: verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=1 controller_spent=1 (expected fixed: rc must be int 0, bool excluded; rejected, debit kept)
+[DEFECT REPRODUCED] 6 double-spend on rerun: first verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=1 controller_spent=1; rerun verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=2 controller_spent=1 (expected fixed: existing run refused/idempotent, adapter spent stays 1)
+[DEFECT REPRODUCED] 7a child cut after adapter RECORDED: child rc=73 adapter spent=1 status=RECORDED controller ledger state=DISPATCHED (debit recorded in adapter, uncommitted in controller)
+[DEFECT REPRODUCED] 7b cut resume spends 0: resume after cut: verdict=ESCALATED_INTERRUPTED_UNKNOWN fake_calls=0 adapter_spent=1 controller_spent=1
+[DEFECT REPRODUCED] 7 cut recovery double spend: normal run after cut: verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=2 controller_spent=1 (expected fixed: reconcile RECORDED evidence exactly once in both entry modes, 0 duplicate calls, adapter spent stays 1)
+[DEFECT REPRODUCED] 8 completed reopen not revalidated (extra): completed verdict=OFFLINE_FAKE_CONTROL_PASS fake_calls=1 adapter_spent=1 controller_spent=1; resume reopen verdict=REJECTED_UNCONFIRMED_PASS fake_calls=0 adapter_spent=1 controller_spent=1 (expected fixed: stored result revalidated, same decision returned, no launch)
+
+PROBE020: 11/11 old-behaviour assertions reproduced against mission019 (all are defects the Mission020 lifecycle must fix). Real sims spent: 0. Production HOLD.
+exit=0

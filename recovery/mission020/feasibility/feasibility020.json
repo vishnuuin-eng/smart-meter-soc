@@ -1,0 +1,310 @@
+{
+ "source": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/autonomy016/circuit/results.json",
+ "gate_uv": 500.0,
+ "sims_run": 0,
+ "d_uv_by_corner_seed": {
+  "ff125": {
+   "101": -493.1975,
+   "102": -313.615,
+   "103": -455.3025,
+   "104": -307.91499999999996,
+   "105": -572.86,
+   "106": -492.5225,
+   "107": -404.625,
+   "108": -423.74,
+   "109": -548.0125,
+   "110": -478.32500000000005,
+   "111": -321.685
+  },
+  "ffm40": {
+   "101": 135.14249999999998,
+   "102": 314.79,
+   "103": 175.34,
+   "104": 330.9625,
+   "105": 38.09,
+   "106": 138.7925,
+   "107": 231.815,
+   "108": 210.5725,
+   "109": 86.83500000000001,
+   "110": 146.445,
+   "111": 308.645
+  }
+ },
+ "corners": {
+  "ff125": {
+   "n": 11,
+   "mean_uv": -437.43636363636364,
+   "sigma_sample_uv": 92.45083950648879,
+   "absmean_plus_3sigma_uv": 714.7888821558299,
+   "max_abs_uv": 572.86,
+   "min_uv": -572.86,
+   "max_uv": -307.91499999999996,
+   "n_exceed_gate": 2,
+   "metric_pass": false,
+   "max_pass": false,
+   "criterion_pass": false
+  },
+  "ffm40": {
+   "n": 11,
+   "mean_uv": 192.49363636363637,
+   "sigma_sample_uv": 96.48113824968353,
+   "absmean_plus_3sigma_uv": 481.93705111268696,
+   "max_abs_uv": 330.9625,
+   "min_uv": 38.09,
+   "max_uv": 330.9625,
+   "n_exceed_gate": 0,
+   "metric_pass": true,
+   "max_pass": true,
+   "criterion_pass": true
+  }
+ },
+ "subset_seeds101_105": {
+  "ff125": {
+   "n": 5,
+   "mean_uv": -428.578,
+   "sigma_sample_uv": 115.63220263241985,
+   "absmean_plus_3sigma_uv": 775.4746078972595,
+   "max_abs_uv": 572.86,
+   "min_uv": -572.86,
+   "max_uv": -307.91499999999996,
+   "n_exceed_gate": 1,
+   "metric_pass": false,
+   "max_pass": false,
+   "criterion_pass": false
+  },
+  "ffm40": {
+   "n": 5,
+   "mean_uv": 198.865,
+   "sigma_sample_uv": 123.84560790304596,
+   "absmean_plus_3sigma_uv": 570.401823709138,
+   "max_abs_uv": 330.9625,
+   "min_uv": 38.09,
+   "max_uv": 330.9625,
+   "n_exceed_gate": 0,
+   "metric_pass": false,
+   "max_pass": true,
+   "criterion_pass": false
+  }
+ },
+ "uniform_shift": {
+  "feasible": false,
+  "intervals_uv": {
+   "ff125": [
+    214.78888215582998,
+    660.0838451168972
+   ],
+   "ffm40": [
+    -403.0502216145858,
+    18.06294888731304
+   ]
+  },
+  "intersection_uv": null,
+  "gap_uv": 196.72593326851694,
+  "best_shift_uv": 116.42591552157148,
+  "best_worst_metric_uv": 598.3629666342586,
+  "reason": "shift intervals are disjoint; a uniform shift cannot pass all corners"
+ },
+ "max_abs_shift_intervals_uv": {
+  "ff125": [
+   72.86000000000001,
+   807.915
+  ],
+  "ffm40": [
+   -538.09,
+   169.03750000000002
+  ]
+ },
+ "paired": {
+  "diff_hot_minus_cold_uv": [
+   -628.3399999999999,
+   -628.405,
+   -630.6425,
+   -638.8774999999999,
+   -610.95,
+   -631.3149999999999,
+   -636.44,
+   -634.3125,
+   -634.8475000000001,
+   -624.77,
+   -630.3299999999999
+  ],
+  "diff_mean_uv": -629.93,
+  "diff_sigma_sample_uv": 7.484193844362926,
+  "common_uv": [
+   -179.0275,
+   0.5875000000000057,
+   -139.98125,
+   11.523750000000007,
+   -267.385,
+   -176.865,
+   -86.405,
+   -106.58375000000001,
+   -230.58875,
+   -165.94000000000003,
+   -6.52000000000001
+  ],
+  "common_mean_uv": -122.47136363636363,
+  "common_sigma_sample_uv": 94.41334965104005,
+  "half_diff_mean_uv": -314.965,
+  "half_diff_sigma_sample_uv": 3.742096922181463,
+  "var_common_uv2": 8913.880592329546,
+  "var_half_diff_uv2": 14.003289374999978,
+  "cov_common_half_diff_uv2": -190.36307812499874,
+  "correlation": 0.9977706889194318,
+  "regression_cold_on_hot": {
+   "slope": 1.0412674702901006,
+   "intercept_uv": 647.9818921401733,
+   "residual_sigma_sample_uv": 6.438735342812427
+  }
+ },
+ "leave_one_seed_out": [
+  {
+   "omitted_seed": 101,
+   "ff125_metric_uv": 718.3063051188042,
+   "ffm40_metric_uv": 497.34082306480457,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 215.6471281836088,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -630.0889999999999,
+   "diff_sigma_sample_uv": 7.86942511665665
+  },
+  {
+   "omitted_seed": 102,
+   "ff125_metric_uv": 711.7472577806225,
+   "ffm40_metric_uv": 457.0925746901861,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 168.83983247080866,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -630.0825,
+   "diff_sigma_sample_uv": 7.8709973072737744
+  },
+  {
+   "omitted_seed": 103,
+   "ff125_metric_uv": 727.4038563003655,
+   "ffm40_metric_uv": 498.7782506064918,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 226.18210690685737,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -629.85875,
+   "diff_sigma_sample_uv": 7.8850995422801455
+  },
+  {
+   "omitted_seed": 104,
+   "ff125_metric_uv": 709.2672655496294,
+   "ffm40_metric_uv": 446.96579808105776,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 314.79,
+   "uniform_shift_gap_uv": 156.23306363068718,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -629.03525,
+   "diff_sigma_sample_uv": 7.242375631770743
+  },
+  {
+   "omitted_seed": 105,
+   "ff125_metric_uv": 679.4288505390214,
+   "ffm40_metric_uv": 466.51004135921016,
+   "ff125_max_abs_uv": 548.0125,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 145.93889189823162,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -631.828,
+   "diff_sigma_sample_uv": 4.267019972351266
+  },
+  {
+   "omitted_seed": 106,
+   "ff125_metric_uv": 718.5174333333765,
+   "ffm40_metric_uv": 497.72022754905174,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 216.23766088242826,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -629.7915,
+   "diff_sigma_sample_uv": 7.874159761170989
+  },
+  {
+   "omitted_seed": 107,
+   "ff125_metric_uv": 731.0403084606858,
+   "ffm40_metric_uv": 490.86153932765205,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 221.90184778833785,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -629.279,
+   "diff_sigma_sample_uv": 7.55361182922888
+  },
+  {
+   "omitted_seed": 108,
+   "ff125_metric_uv": 730.8081024581844,
+   "ffm40_metric_uv": 495.1961283750645,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 226.00423083324893,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -629.49175,
+   "diff_sigma_sample_uv": 7.7388244737887035
+  },
+  {
+   "omitted_seed": 109,
+   "ff125_metric_uv": 694.7475021454854,
+   "ffm40_metric_uv": 487.3234234892461,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 182.07092563473165,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -629.4382499999999,
+   "diff_sigma_sample_uv": 7.6994342369711966
+  },
+  {
+   "omitted_seed": 110,
+   "ff125_metric_uv": 722.5403571256559,
+   "ffm40_metric_uv": 498.3518415208867,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 220.89219864654262,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -630.446,
+   "diff_sigma_sample_uv": 7.680013129329048
+  },
+  {
+   "omitted_seed": 111,
+   "ff125_metric_uv": 714.9689425589554,
+   "ffm40_metric_uv": 460.6030916566865,
+   "ff125_max_abs_uv": 572.86,
+   "ffm40_max_abs_uv": 330.9625,
+   "uniform_shift_gap_uv": 175.57203421564182,
+   "uniform_shift_feasible": false,
+   "diff_mean_uv": -629.89,
+   "diff_sigma_sample_uv": 7.887793488112567
+  }
+ ],
+ "levers": {
+  "corner_separation_rank1": {
+   "lever": "Temperature-tracking / periodically recalibrated per-die D trim (differential correction: hot correction differs from cold correction), not a one-time room-temperature trim and not a uniform mean shift",
+   "why": "The paired decomposition is a near-constant -629.93 uV temperature offset (per-seed spread only 7.48 uV) on top of a shared per-seed component; only a correction that itself varies with temperature can shrink that separation without moving both corners together.",
+   "prior_evidence": [
+    "autonomy014 analog README S2 [ESTIMATE]: one-time 27C D trim leaves +239 uV at -40C / -350 uV at 125C systematic from ~3.57 uV/K tempco; trim needs periodic recalibration or tempco compensation; trim range/resolution themselves easy (838 uV width, 5-bit/27 uV step, <=13.5 uV quantisation).",
+    "mission014/015 [TRANSISTOR_SIM, PGA packet - analogy only, not chopper D]: fixed room-temperature packet trim FAILs other corners with sign flip; bipolar temperature-tracking trim/DAC + sampled servo was mandatory and passed as screen.",
+    "autonomy015 [TRANSISTOR_SIM]: uniform/core-scaling shifts are corner-hostile - core2x ff125 -697.61 uV FAIL, core1.5x -512.76 FAIL, input-m13->7 counter-shift falsified at ss (ss125 -2298.36, ss-40 -961.05, fold collapse).",
+    "autonomy014 [TRANSISTOR_SIM]: branch-chop timing 50->25/100 ns is a D null at ff-40 (paired diffs -0.2/+3.4 uV, sigma unchanged); mission015/016 timing+diode-clamp enabled the all-corner nominal PASS screen and excursion <=1.87 V but never measured a >=197 uV span shrink."
+   ],
+   "falsifiable_prediction": "A tracking/recal trim whose hot-vs-cold differential correction is >=196.73 uV (the uniform-shift gap; equivalently hot correction >=+214.79 uV while cold correction <=+18.06 uV if no other change) brings both corners' |mean|+3sigma <=500 uV on a fresh paired MC; if the realised differential is <196.73 uV, or drift between recalibrations reopens >18.06 uV at cold, it FAILs by the same arithmetic. Pre-register differential, recal interval and drift budget before any sim; seen seeds 105/109 cannot qualify it.",
+   "tradeoffs": "Calibration time/test cost, temperature sensing or recal scheduling, DAC range/resolution and drift between recalibrations, startup/relay behaviour before first cal, area against the existing 8,217 um2 AFE Option-C shortfall; analogy from PGA packet trim does not prove a chopper-D actuator exists with the needed authority/sign at both ff corners and ss."
+  },
+  "spread_rank1": {
+   "lever": "Moderate core-device WL area scaling (fold/cascode/mirror w,l scaled together, input pair excluded) targeted at the dominant dynamic-mismatch source, paired with a corner counter-shift - not switch scaling, not input WL, not naive x4",
+   "why": "It is the only lever with measured sigma reduction on this chopper; the common-mode sigma (~94.4 uV) is the spread that must fall to <=61.7 uV even if perfectly centred.",
+   "prior_evidence": [
+    "autonomy014 [TRANSISTOR_SIM, ff-40 n=5 paired]: core2x (mnf/mpc/mnc/mpref/mpout w,l x sqrt2) sigma 139.6->97.6 uV (ratio 0.70), |mean|+3sigma 685->314 uV, but pre-registered criterion FAIL (ratio >0.6, mean shift -287 uV >100) and +4,218 um2/OTA gate area.",
+    "autonomy016 [TRANSISTOR_SIM, n=11]: core1.25x sigma 92.45 (ff125) / 96.48 uV (ff-40) - modest, n-dependent; do not claim a sigma improvement factor from these screens.",
+    "autonomy013 [TRANSISTOR_SIM, ff-40 paired]: naive WL falsified - switchx4 sigma 286 uV, core WLx4 sigma 218 uV (fold plateau collapse 0.466-0.484 V, settling broken), input WLx2 (m13->26) sigma unchanged 103 vs 102 uV (mean shifter only, tt -509.7 uV FAIL).",
+    "autonomy015 [TRANSISTOR_SIM]: core scaling mean shift is fast-process/corner-hostile (core2x ff125 -697.61 FAIL, ss ~0), so sigma work without corner recentring reopens the separation problem."
+   ],
+   "falsifiable_prediction": "On a fresh pre-registered paired MC (unseen seeds, both ff corners), the scaled candidate must reach sigma <=61.7 uV at both corners with means centred enough that |mean|+3sigma <=500 and max|D| <=500; a sigma ratio >=0.70 from the ~94 uV common level (i.e. sigma >=~66 uV) or fold-plateau/settling collapse as in core WLx4 falsifies scaling-alone closure and forces trim/architecture change. Extrapolating Pelgrom 1/sqrt(area) past x2 is a prediction to test, not evidence - x4 already falsified it in naive form.",
+   "tradeoffs": "Area (+4,218 um2/OTA at core2x before layout, x3 channels, against 8,217 um2 AFE shortfall), larger gate caps vs 1.22 us half-cycle settling, corner-hostile mean shift needing counter-shift that survives ss, excursion/power re-check; n=5/n=11 sigma estimates are screens with wide CI."
+  }
+ },
+ "verdict": "FAIL retained: ff125 fails both metrics; ffm40 thin screen pass, subset-fragile; no uniform shift passes both corners. Not qualified/adopted."
+}
