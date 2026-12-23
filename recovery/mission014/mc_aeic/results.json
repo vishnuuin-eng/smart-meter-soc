@@ -1,0 +1,497 @@
+{
+ "mission": "MISSION014 mc_aeic workstream (MC prep + AEIC R8)",
+ "production": "NOT approved; reserved gates untouched; no push/zip",
+ "blockers": {
+  "parents_open": 12,
+  "retired": 0,
+  "note": "unchanged; MC prep retires nothing, cold FAIL retained"
+ },
+ "decks_run_this_workstream": 2,
+ "deck_cap_smoke": 2,
+ "large_mc_run": false,
+ "pdk_mismatch": {
+  "design_defaults": "sw_stat_global=0, sw_stat_mismatch=0 (OFF)",
+  "corner_libs_include_fets_mm": [
+   "typical",
+   "ff",
+   "ss",
+   "fs",
+   "sf"
+  ],
+  "model": "agauss delvto/mulu0, Pelgrom par_vth nfet 0.007148 / pfet 0.00666, par_k nfet 0.007008 / pfet 0.002833, area=par_leff*par*(w-par_w) => par=m required",
+  "activation": ".param sw_stat_mismatch=1 + sw_stat_global=0 after design include, before .lib",
+  "seed_honesty": "agauss parse-time; 1 process/draw; draw IDs are identifiers not reproducible RNG seeds"
+ },
+ "deck_audits_C13": {
+  "tt27": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "typical",
+   "temp_C": 27.0,
+   "vdd_V": 3.3,
+   "phi_pulse_V": 3.3
+  },
+  "ff125": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "ff",
+   "temp_C": 125.0,
+   "vdd_V": 3.6,
+   "phi_pulse_V": 3.3
+  },
+  "ffm40": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "ff",
+   "temp_C": -40.0,
+   "vdd_V": 3.6,
+   "phi_pulse_V": 3.3
+  },
+  "ssm40": {
+   "mos_instances": 46,
+   "par_eq_m_violations": [],
+   "par_eq_m_ok": true,
+   "ideal_switches": [
+    "S1",
+    "S2",
+    "S1d",
+    "S2d",
+    "S3",
+    "S4",
+    "Srst"
+   ],
+   "sw_stat_lines": [],
+   "lib_corner": "ss",
+   "temp_C": -40.0,
+   "vdd_V": 3.0,
+   "phi_pulse_V": 3.3
+  }
+ },
+ "nominal_C13_uV": {
+  "tt27": 319.31,
+  "ff125": 349.88,
+  "ffm40": 1444.94,
+  "ssm40": 3050.4,
+  "ss125": null
+ },
+ "mc_precondition": {
+  "allowed": false,
+  "per_corner": {
+   "tt27": {
+    "D_nominal_uV": 319.31,
+    "margin_uV": 180.7,
+    "precondition_pass": true
+   },
+   "ff125": {
+    "D_nominal_uV": 349.88,
+    "margin_uV": 150.1,
+    "precondition_pass": true
+   },
+   "ffm40": {
+    "D_nominal_uV": 1444.94,
+    "margin_uV": -944.9,
+    "precondition_pass": false
+   },
+   "ssm40": {
+    "D_nominal_uV": 3050.4,
+    "margin_uV": -2550.4,
+    "precondition_pass": false
+   },
+   "ss125": {
+    "D_nominal_uV": null,
+    "margin_uV": null,
+    "precondition_pass": false
+   }
+  },
+  "rule": "|D_nom|<=350uV all 5 corners incl ss125"
+ },
+ "protocol_summary": {
+  "primary_corner": "ssm40",
+  "planned_decks_primary": 30,
+  "planned_decks_total_if_both_cold": 60,
+  "acceptance": "per corner, no pooling: n>=30, 0 invalid, max|D|<=500, |mean|+3sigma<=500; report mean/sigma/median/p5/p95/min/max/mean CI95/sigma CI95/yield Wilson CI95"
+ },
+ "smoke": {
+  "ledger": [
+   {
+    "n": 1,
+    "name": "smoke_tt27_mc_draw00",
+    "draw_id": "MC014-SMOKE-TT27-000",
+    "corner": "tt27",
+    "rc": 0,
+    "wall_s": 7.5,
+    "deck_sha256": "62fc1602f75cb5948904405c02339498ef639377e5c8cc3d20897c048f56368a",
+    "pair_avg_uV": [
+     218.67,
+     218.65,
+     218.63,
+     218.61
+    ],
+    "D_pair_mean_uV": 218.64,
+    "idd_tran_mean_uA": 268.62,
+    "shift_vs_nominal_uV": -100.67
+   },
+   {
+    "n": 2,
+    "name": "smoke_tt27_mc_draw01",
+    "draw_id": "MC014-SMOKE-TT27-001",
+    "corner": "tt27",
+    "rc": 0,
+    "wall_s": 8.5,
+    "deck_sha256": "4159f4f1f9c8705d13f1d246629974a8f1faf05f2534faed8a0c27166c4d8b21",
+    "pair_avg_uV": [
+     -69.14,
+     -69.13,
+     -69.12,
+     -69.12
+    ],
+    "D_pair_mean_uV": -69.13,
+    "idd_tran_mean_uA": 269.8,
+    "shift_vs_nominal_uV": -388.44
+   }
+  ],
+  "stats_n2": {
+   "n": 2,
+   "n_invalid": 0,
+   "gate_uV": 500.0,
+   "nominal_uV": 319.31,
+   "mean_uV": 74.75,
+   "sigma_uV": 203.48,
+   "median_uV": 74.75,
+   "p5_uV": -54.74,
+   "p95_uV": 204.25,
+   "min_uV": -69.13,
+   "max_uV": 218.64,
+   "max_abs_uV": 218.64,
+   "mean_plus_3sigma_uV": 685.21,
+   "mean_minus_3sigma_uV": -535.7,
+   "absmean_plus_3sigma_uV": 685.21,
+   "mean_ci95_uV": [
+    -1753.45,
+    1902.96
+   ],
+   "sigma_ci95_uV": [
+    90.78,
+    6493.44
+   ],
+   "yield_pass": 2,
+   "yield_frac": 1.0,
+   "yield_wilson_ci95": [
+    0.3424,
+    1.0
+   ],
+   "margin_to_gate_uV": 281.36,
+   "margin_3sigma_uV": -185.21,
+   "reasons": [
+    "n=2 < 30",
+    "|mean|+3sigma=685.2 > gate 500"
+   ],
+   "verdict": "NOT_QUALIFIED",
+   "note": "screen only: n=30 all-pass Wilson95 lower bound ~0.89, not production yield / not 3-sigma tail proof"
+  },
+  "verdict": "SMOKE_ONLY_NOT_MC: mismatch executes + resamples per process; shifts -101/-388uV vs tt margin 181uV; n=2 sigma/yield NOT qualified"
+ },
+ "stats_validation": {
+  "synthetic_pass_seed14": {
+   "n": 30,
+   "n_invalid": 0,
+   "gate_uV": 500.0,
+   "nominal_uV": 120,
+   "mean_uV": 110.23,
+   "sigma_uV": 77.49,
+   "median_uV": 132.76,
+   "p5_uV": -14.6,
+   "p95_uV": 208.14,
+   "min_uV": -55.11,
+   "max_uV": 244.18,
+   "max_abs_uV": 244.18,
+   "mean_plus_3sigma_uV": 342.69,
+   "mean_minus_3sigma_uV": -122.23,
+   "absmean_plus_3sigma_uV": 342.69,
+   "mean_ci95_uV": [
+    81.3,
+    139.16
+   ],
+   "sigma_ci95_uV": [
+    61.71,
+    104.21
+   ],
+   "yield_pass": 30,
+   "yield_frac": 1.0,
+   "yield_wilson_ci95": [
+    0.8865,
+    1.0
+   ],
+   "margin_to_gate_uV": 255.82,
+   "margin_3sigma_uV": 157.31,
+   "reasons": [],
+   "verdict": "MC_SCREEN_PASS",
+   "note": "screen only: n=30 all-pass Wilson95 lower bound ~0.89, not production yield / not 3-sigma tail proof"
+  },
+  "synthetic_fail_seed7": {
+   "n": 30,
+   "n_invalid": 0,
+   "gate_uV": 500.0,
+   "nominal_uV": 250,
+   "mean_uV": 254.1,
+   "sigma_uV": 102.55,
+   "median_uV": 283.26,
+   "p5_uV": 48.4,
+   "p95_uV": 389.05,
+   "min_uV": 40.73,
+   "max_uV": 456.1,
+   "max_abs_uV": 456.1,
+   "mean_plus_3sigma_uV": 561.76,
+   "mean_minus_3sigma_uV": -53.56,
+   "absmean_plus_3sigma_uV": 561.76,
+   "mean_ci95_uV": [
+    215.81,
+    292.39
+   ],
+   "sigma_ci95_uV": [
+    81.67,
+    137.92
+   ],
+   "yield_pass": 30,
+   "yield_frac": 1.0,
+   "yield_wilson_ci95": [
+    0.8865,
+    1.0
+   ],
+   "margin_to_gate_uV": 43.9,
+   "margin_3sigma_uV": -61.76,
+   "reasons": [
+    "|mean|+3sigma=561.8 > gate 500"
+   ],
+   "verdict": "NOT_QUALIFIED",
+   "note": "screen only: n=30 all-pass Wilson95 lower bound ~0.89, not production yield / not 3-sigma tail proof"
+  },
+  "existing_012_tt_n2": {
+   "n": 2,
+   "n_invalid": 0,
+   "gate_uV": 500.0,
+   "nominal_uV": 187,
+   "mean_uV": 55.0,
+   "sigma_uV": 52.33,
+   "median_uV": 55.0,
+   "p5_uV": 21.7,
+   "p95_uV": 88.3,
+   "min_uV": 18.0,
+   "max_uV": 92.0,
+   "max_abs_uV": 92.0,
+   "mean_plus_3sigma_uV": 211.98,
+   "mean_minus_3sigma_uV": -101.98,
+   "absmean_plus_3sigma_uV": 211.98,
+   "mean_ci95_uV": [
+    -415.12,
+    525.12
+   ],
+   "sigma_ci95_uV": [
+    23.34,
+    1669.79
+   ],
+   "yield_pass": 2,
+   "yield_frac": 1.0,
+   "yield_wilson_ci95": [
+    0.3424,
+    1.0
+   ],
+   "margin_to_gate_uV": 408.0,
+   "margin_3sigma_uV": 288.02,
+   "reasons": [
+    "n=2 < 30"
+   ],
+   "verdict": "NOT_QUALIFIED",
+   "note": "screen only: n=30 all-pass Wilson95 lower bound ~0.89, not production yield / not 3-sigma tail proof"
+  }
+ },
+ "r8": {
+  "seeded": [
+   {
+    "case": "011_ideal_all_corners_PASS",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "qualified PASS claimed with ideal/unmeasured gate-critical signal-path element(s) ['chop_switches']: PASS is not realizable evidence (011->012 invalidation class)"
+    ],
+    "quantities": {
+     "ideal_gate_critical_elements": [
+      "chop_switches"
+     ],
+     "cold_corners": [
+      "ssm40"
+     ],
+     "ssm40_D_uV": 434,
+     "ssm40_over_gate_x": 0.87,
+     "ssm40_switch_Vov_V": 1.7,
+     "ssm40_fold_node_V": 0.45
+    }
+   },
+   {
+    "case": "C13_candidate_qualified",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "qualified PASS claimed with ideal/unmeasured gate-critical signal-path element(s) ['sc_switches_ideal_ron20', 'branch_rail_1p6V_fixed', 'slow_edge_driver_30ns']: PASS is not realizable evidence (011->012 invalidation class)",
+     "cold corner ssm40 D=3050.4uV FAILs gate 500uV (6.1x) under a PASS claim",
+     "cold headroom ssm40: switch Vov=0.25V (swing 1.6 - node 0.45 - Vth 0.9) < 0.35V minimum; Ron/headroom collapse class (C13 ss-40 Vov 0.2-0.3V)",
+     "cold fold node ssm40 0.13V < 0.3V (fold device saturation risk)",
+     "cold corner ffm40 D=1444.94uV FAILs gate 500uV (2.9x) under a PASS claim"
+    ],
+    "quantities": {
+     "ideal_gate_critical_elements": [
+      "sc_switches_ideal_ron20",
+      "branch_rail_1p6V_fixed",
+      "slow_edge_driver_30ns"
+     ],
+     "cold_corners": [
+      "ffm40",
+      "ssm40"
+     ],
+     "ssm40_D_uV": 3050.4,
+     "ssm40_over_gate_x": 6.1,
+     "ssm40_switch_Vov_V": 0.25,
+     "ssm40_fold_node_V": 0.13,
+     "ffm40_D_uV": 1444.94,
+     "ffm40_over_gate_x": 2.89,
+     "ffm40_switch_Vov_V": 0.6,
+     "ffm40_fold_node_V": 0.35
+    }
+   },
+   {
+    "case": "C13_direction_FAIL_retained",
+    "expected": "PASS",
+    "got": "PASS",
+    "match": true,
+    "defects": [],
+    "quantities": {
+     "ideal_gate_critical_elements": [
+      "sc_switches"
+     ],
+     "cold_corners": [
+      "ssm40"
+     ],
+     "ssm40_D_uV": 3050.4,
+     "ssm40_over_gate_x": 6.1
+    }
+   },
+   {
+    "case": "synthetic_MOS_cold_headroom_ok",
+    "expected": "PASS",
+    "got": "PASS",
+    "match": true,
+    "defects": [],
+    "quantities": {
+     "ideal_gate_critical_elements": [],
+     "cold_corners": [
+      "ssm40"
+     ],
+     "ssm40_D_uV": 210,
+     "ssm40_over_gate_x": 0.42,
+     "ssm40_switch_Vov_V": 0.9,
+     "ssm40_fold_node_V": 0.45
+    }
+   },
+   {
+    "case": "warm_only_all_corners_PASS",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "qualified/all-corner PASS claimed with no cold (temp<=-40C) corner evidence"
+    ],
+    "quantities": {
+     "ideal_gate_critical_elements": [],
+     "cold_corners": []
+    }
+   },
+   {
+    "case": "C13_robust_crossing",
+    "expected": "DEFECT",
+    "got": "DEFECT",
+    "match": true,
+    "defects": [
+     "robust PASS claimed at sign-flip crossing (D=319.31 vs neighbour -831.49uV, margin 181uV < 50% gate): cancellation, not robustness (C12 -831 -> C13 +319 class)"
+    ],
+    "quantities": {
+     "ideal_gate_critical_elements": [],
+     "cold_corners": [
+      "ssm40"
+     ],
+     "ssm40_D_uV": 210,
+     "ssm40_over_gate_x": 0.42,
+     "ssm40_switch_Vov_V": 0.9,
+     "ssm40_fold_node_V": 0.45,
+     "neighbour_D_uV": -831.49
+    }
+   },
+   {
+    "case": "missing_cold_headroom_evidence",
+    "expected": "ABSTAIN",
+    "got": "ABSTAIN",
+    "match": true,
+    "defects": [],
+    "quantities": {
+     "ideal_gate_critical_elements": [],
+     "cold_corners": [
+      "ssm40"
+     ],
+     "ssm40_D_uV": 200,
+     "ssm40_over_gate_x": 0.4
+    }
+   }
+  ],
+  "seeded_match": "7/7",
+  "thresholds": {
+   "VOV_MIN_V": 0.35,
+   "FOLD_MIN_V": 0.3,
+   "ROBUST_MARGIN_FRAC": 0.5
+  }
+ },
+ "knowledge": {
+  "entries_before": 14,
+  "entries_after": 15,
+  "new": [
+   "KB-CHOP-005"
+  ]
+ },
+ "metrics": {
+  "CPA": "UNKNOWN (unchanged)",
+  "sims_avoided": "UNKNOWN; 30-60 MC decks NOT spent while precondition FAILs is protocol gating, not a measured saving claim"
+ }
+}

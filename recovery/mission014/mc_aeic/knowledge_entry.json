@@ -1,0 +1,19 @@
+{
+ "registry_delta": "14 entries (mission013) -> 15 with KB-CHOP-005; 013 registry file NOT modified in place",
+ "entries": [
+  {
+   "id": "KB-CHOP-005",
+   "title": "Ideal-element PASS and fixed-swing cold headroom invalidate chopper qualification (rule R8)",
+   "statement": "011 ideal-switch all-corner PASS invalidated by 012 MOS switches (tt -12.44mV); 013 C13 tt +319/ff125 +350uV PASS but ff-40 +1445/ss-40 +3050uV FAIL (gate 500) from fixed 1.6V branch swing: ss/cold NMOS Vov~0.2-0.3V, fold node 0.09-0.17V, mnf out of saturation. Any qualified PASS with ideal/unmeasured gate-critical signal-path elements, missing cold corner, cold Vov<0.35V or fold<0.30V is DEFECT under R8; honest direction/FAIL-retained scoping is not. 014 smoke: tt mismatch shifts -101/-388uV (n=2) already exceed tt nominal margin 181uV in 1/2 draws - MC margin must be budgeted before qualification, not discovered by it.",
+   "evidence": "mission013 chopper/report.md s2-s3, CHECKPOINT.md; mission014/mc_aeic ledger.json smoke 2 decks; code/r8_gate.py seeded 7/7",
+   "status": "MEASURED_NEGATIVE_PLUS_EXECUTABLE_GATE",
+   "applicability_limits": [
+    "Vov/fold thresholds are stated heuristics (0.35/0.30V), not foundry limits; recalibrate per switch node/topology",
+    "smoke n=2 tt only: shift magnitude indicative, sigma/yield NOT qualified; SC switches/caps/drivers still ideal",
+    "Vth values in R8 seeded cases are representative ss/ff cold estimates consistent with 013 Vov 0.2-0.3V, not extracted per-device values"
+   ],
+   "invalidation": "MOS-realized candidate (incl SC switches + drivers/rail) passing all corners + MC n>=30 worst corner under protocol.json, with R8 PASS",
+   "reuse": "r8_gate.check_r8 presim/preclaim; mc_stats.precondition before spending MC decks"
+  }
+ ]
+}

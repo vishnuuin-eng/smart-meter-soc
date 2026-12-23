@@ -1,0 +1,817 @@
+{
+ "schema": "mission014/pga/1.0",
+ "budget": {
+  "cap_ngspice": 12,
+  "spent": 12,
+  "basis": "fresh bounded cap, all invocations counted; tt tran + tt/ss125 f0 noise reused from 013/012, not re-run"
+ },
+ "ledger": [
+  {
+   "n": 1,
+   "name": "p1_ss125_uncomp",
+   "kind": "pga014_tran",
+   "rc": 0,
+   "wall_s": 2.0
+  },
+  {
+   "n": 2,
+   "name": "p2_ss125_pkt_tt",
+   "kind": "pga014_tran",
+   "rc": 0,
+   "wall_s": 2.3
+  },
+  {
+   "n": 3,
+   "name": "p3_ffm40_uncomp",
+   "kind": "pga014_tran",
+   "rc": 0,
+   "wall_s": 1.9
+  },
+  {
+   "n": 4,
+   "name": "p4_ffm40_pkt_tt",
+   "kind": "pga014_tran",
+   "rc": 0,
+   "wall_s": 2.0
+  },
+  {
+   "n": 5,
+   "name": "p5_ssm40_uncomp",
+   "kind": "pga014_tran",
+   "rc": 0,
+   "wall_s": 1.9
+  },
+  {
+   "n": 6,
+   "name": "p6_ssm40_pkt_tt",
+   "kind": "pga014_tran",
+   "rc": 0,
+   "wall_s": 1.9
+  },
+  {
+   "n": 7,
+   "name": "p7_tt_pkt_m20pct",
+   "kind": "pga014_tran",
+   "rc": 0,
+   "wall_s": 5.1
+  },
+  {
+   "n": 8,
+   "name": "p8_tt_pkt_p20pct",
+   "kind": "pga014_tran",
+   "rc": 0,
+   "wall_s": 5.0
+  },
+  {
+   "n": 9,
+   "name": "n1_ss125_fnoicor1",
+   "kind": "pga014_noise",
+   "rc": 0,
+   "wall_s": 0.1
+  },
+  {
+   "n": 10,
+   "name": "n2_ssm40_fnoicor0",
+   "kind": "pga014_noise",
+   "rc": 0,
+   "wall_s": 0.1
+  },
+  {
+   "n": 11,
+   "name": "n3_ssm40_fnoicor1",
+   "kind": "pga014_noise",
+   "rc": 0,
+   "wall_s": 0.1
+  },
+  {
+   "n": 12,
+   "name": "n4_ffm40_fnoicor1",
+   "kind": "pga014_noise",
+   "rc": 0,
+   "wall_s": 0.1
+  }
+ ],
+ "tran": {
+  "p1_ss125_uncomp": {
+   "name": "p1_ss125_uncomp",
+   "corner": "ss125",
+   "temp_C": 125,
+   "vdd_V": 3.0,
+   "packet_swing_mV": null,
+   "packet_Q_fC": null,
+   "rc": 0,
+   "cycle_means_V": [
+    1.650323,
+    1.651744,
+    1.653207,
+    1.654671,
+    1.656135,
+    1.6576
+   ],
+   "drift_uV_per_us_cyc2end": 149.94,
+   "drift_uV_per_us_late": 149.98,
+   "drift_mV_per_cycle": 1.4645,
+   "late_cycle_pp_mV": 3.783,
+   "late_cycle_mean_V": 1.656209,
+   "late_offset_mV": 6.209,
+   "n1_mean_V": 1.649975,
+   "g_mean_minus_vcm_mV": 1.143,
+   "idd_mean_uA": 146.06,
+   "power_mW": 0.4382
+  },
+  "p2_ss125_pkt_tt": {
+   "name": "p2_ss125_pkt_tt",
+   "corner": "ss125",
+   "temp_C": 125,
+   "vdd_V": 3.0,
+   "packet_swing_mV": 165.0,
+   "packet_Q_fC": 5.115,
+   "rc": 0,
+   "cycle_means_V": [
+    1.646852,
+    1.643166,
+    1.639529,
+    1.635894,
+    1.632257,
+    1.628621
+   ],
+   "drift_uV_per_us_cyc2end": -372.34,
+   "drift_uV_per_us_late": -372.4,
+   "drift_mV_per_cycle": -3.6364,
+   "late_cycle_pp_mV": 5.317,
+   "late_cycle_mean_V": 1.631926,
+   "late_offset_mV": -18.074,
+   "n1_mean_V": 1.650013,
+   "g_mean_minus_vcm_mV": 1.153,
+   "idd_mean_uA": 146.05,
+   "power_mW": 0.4382
+  },
+  "p3_ffm40_uncomp": {
+   "name": "p3_ffm40_uncomp",
+   "corner": "ffm40",
+   "temp_C": -40,
+   "vdd_V": 3.6,
+   "packet_swing_mV": null,
+   "packet_Q_fC": null,
+   "rc": 0,
+   "cycle_means_V": [
+    1.651015,
+    1.655329,
+    1.659717,
+    1.664124,
+    1.668532,
+    1.672934
+   ],
+   "drift_uV_per_us_cyc2end": 451.17,
+   "drift_uV_per_us_late": 451.09,
+   "drift_mV_per_cycle": 4.4069,
+   "late_cycle_pp_mV": 4.469,
+   "late_cycle_mean_V": 1.668733,
+   "late_offset_mV": 18.733,
+   "n1_mean_V": 1.649964,
+   "g_mean_minus_vcm_mV": 4.625,
+   "idd_mean_uA": 146.44,
+   "power_mW": 0.5272
+  },
+  "p4_ffm40_pkt_tt": {
+   "name": "p4_ffm40_pkt_tt",
+   "corner": "ffm40",
+   "temp_C": -40,
+   "vdd_V": 3.6,
+   "packet_swing_mV": 165.0,
+   "packet_Q_fC": 5.115,
+   "rc": 0,
+   "cycle_means_V": [
+    1.647393,
+    1.646584,
+    1.645862,
+    1.645155,
+    1.64445,
+    1.643743
+   ],
+   "drift_uV_per_us_cyc2end": -72.31,
+   "drift_uV_per_us_late": -72.26,
+   "drift_mV_per_cycle": -0.7063,
+   "late_cycle_pp_mV": 5.355,
+   "late_cycle_mean_V": 1.644238,
+   "late_offset_mV": -5.762,
+   "n1_mean_V": 1.649988,
+   "g_mean_minus_vcm_mV": 4.6,
+   "idd_mean_uA": 146.43,
+   "power_mW": 0.5272
+  },
+  "p5_ssm40_uncomp": {
+   "name": "p5_ssm40_uncomp",
+   "corner": "ssm40",
+   "temp_C": -40,
+   "vdd_V": 3.0,
+   "packet_swing_mV": null,
+   "packet_Q_fC": null,
+   "rc": 0,
+   "cycle_means_V": [
+    1.649609,
+    1.648357,
+    1.647069,
+    1.645799,
+    1.644529,
+    1.643259
+   ],
+   "drift_uV_per_us_cyc2end": -130.05,
+   "drift_uV_per_us_late": -130.01,
+   "drift_mV_per_cycle": -1.2699,
+   "late_cycle_pp_mV": 4.347,
+   "late_cycle_mean_V": 1.644481,
+   "late_offset_mV": -5.519,
+   "n1_mean_V": 1.649892,
+   "g_mean_minus_vcm_mV": 0.758,
+   "idd_mean_uA": 146.14,
+   "power_mW": 0.4384
+  },
+  "p6_ssm40_pkt_tt": {
+   "name": "p6_ssm40_pkt_tt",
+   "corner": "ssm40",
+   "temp_C": -40,
+   "vdd_V": 3.0,
+   "packet_swing_mV": 165.0,
+   "packet_Q_fC": 5.115,
+   "rc": 0,
+   "cycle_means_V": [
+    1.646053,
+    1.639685,
+    1.633286,
+    1.626904,
+    1.620522,
+    1.614141
+   ],
+   "drift_uV_per_us_cyc2end": -653.46,
+   "drift_uV_per_us_late": -653.44,
+   "drift_mV_per_cycle": -6.3816,
+   "late_cycle_pp_mV": 6.213,
+   "late_cycle_mean_V": 1.620058,
+   "late_offset_mV": -29.942,
+   "n1_mean_V": 1.649921,
+   "g_mean_minus_vcm_mV": 0.766,
+   "idd_mean_uA": 146.13,
+   "power_mW": 0.4384
+  },
+  "p7_tt_pkt_m20pct": {
+   "name": "p7_tt_pkt_m20pct",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "packet_swing_mV": 132.0,
+   "packet_Q_fC": 4.092,
+   "rc": 0,
+   "cycle_means_V": [
+    1.648293,
+    1.649179,
+    1.650196,
+    1.651222,
+    1.652249,
+    1.653274
+   ],
+   "drift_uV_per_us_cyc2end": 105.06,
+   "drift_uV_per_us_late": 105.06,
+   "drift_mV_per_cycle": 1.0258,
+   "late_cycle_pp_mV": 5.0,
+   "late_cycle_mean_V": 1.65217,
+   "late_offset_mV": 2.17,
+   "n1_mean_V": 1.649969,
+   "g_mean_minus_vcm_mV": 2.846,
+   "idd_mean_uA": 146.33,
+   "power_mW": 0.4829
+  },
+  "p8_tt_pkt_p20pct": {
+   "name": "p8_tt_pkt_p20pct",
+   "corner": "tt27",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "packet_swing_mV": 198.0,
+   "packet_Q_fC": 6.138,
+   "rc": 0,
+   "cycle_means_V": [
+    1.64687,
+    1.64571,
+    1.644683,
+    1.643665,
+    1.642648,
+    1.641629
+   ],
+   "drift_uV_per_us_cyc2end": -104.24,
+   "drift_uV_per_us_late": -104.26,
+   "drift_mV_per_cycle": -1.0176,
+   "late_cycle_pp_mV": 6.316,
+   "late_cycle_mean_V": 1.642404,
+   "late_offset_mV": -7.596,
+   "n1_mean_V": 1.649981,
+   "g_mean_minus_vcm_mV": 2.849,
+   "idd_mean_uA": 146.32,
+   "power_mW": 0.4829
+  }
+ },
+ "noise_new": {
+  "n1_ss125_fnoicor1": {
+   "name": "n1_ss125_fnoicor1",
+   "corner": "ss125",
+   "temp_C": 125,
+   "vdd_V": 3.0,
+   "rc": 0,
+   "fnoicor": 1,
+   "op": {
+    "i(vdd)": -0.000146308,
+    "v(out)": 1.649992,
+    "v(n1)": 1.649995,
+    "v(nb_cascn)": 1.243595
+   },
+   "idd_op_uA": 146.31,
+   "power_op_mW": 0.4389,
+   "gain": {
+    "1": 7.9976,
+    "10": 7.9986,
+    "50": 7.9986,
+    "500": 7.9986,
+    "5000": 7.9969,
+    "102400": 7.3386
+   },
+   "bw_3db_Hz": 251648,
+   "gain_enbw_Hz": 363402,
+   "inoise_nV_rtHz": {
+    "1": 8027.99,
+    "10": 2285.17,
+    "50": 960.61,
+    "500": 282.56,
+    "5000": 86.59,
+    "102400": 26.93
+   },
+   "stationary_inoise_uV_40_500Hz": 9.9741,
+   "chopped_est_uV": 0.6021,
+   "alias_est_uV": 0.5672,
+   "pga_nd_est_uV": 0.8272,
+   "total_nd_est_uV": 0.9216,
+   "sndr20_est_dB": 83.72,
+   "psd_fit_white_nV_rtHz": null,
+   "psd_fit_flicker_b_V2": 6.177535921866014e-11,
+   "psd_fit_corner_Hz": null,
+   "psd_fit_max_rel_err_pct": 100.0
+  },
+  "n2_ssm40_fnoicor0": {
+   "name": "n2_ssm40_fnoicor0",
+   "corner": "ssm40",
+   "temp_C": -40,
+   "vdd_V": 3.0,
+   "rc": 0,
+   "fnoicor": 0,
+   "op": {
+    "i(vdd)": -0.00014639,
+    "v(out)": 1.649895,
+    "v(n1)": 1.649897,
+    "v(nb_cascn)": 1.596429
+   },
+   "idd_op_uA": 146.39,
+   "power_op_mW": 0.4392,
+   "gain": {
+    "1": 7.9945,
+    "10": 7.9955,
+    "50": 7.9955,
+    "500": 7.9955,
+    "5000": 7.9945,
+    "102400": 7.5949
+   },
+   "bw_3db_Hz": 316816,
+   "gain_enbw_Hz": 473601,
+   "inoise_nV_rtHz": {
+    "1": 2216.77,
+    "10": 611.74,
+    "50": 258.48,
+    "500": 78.01,
+    "5000": 27.19,
+    "102400": 14.94
+   },
+   "stationary_inoise_uV_40_500Hz": 2.7073,
+   "chopped_est_uV": 0.334,
+   "alias_est_uV": 0.3592,
+   "pga_nd_est_uV": 0.4905,
+   "total_nd_est_uV": 0.637,
+   "sndr20_est_dB": 86.93,
+   "psd_fit_white_nV_rtHz": null,
+   "psd_fit_flicker_b_V2": 4.596109170465248e-12,
+   "psd_fit_corner_Hz": null,
+   "psd_fit_max_rel_err_pct": 100.0
+  },
+  "n3_ssm40_fnoicor1": {
+   "name": "n3_ssm40_fnoicor1",
+   "corner": "ssm40",
+   "temp_C": -40,
+   "vdd_V": 3.0,
+   "rc": 0,
+   "fnoicor": 1,
+   "op": {
+    "i(vdd)": -0.00014639,
+    "v(out)": 1.649895,
+    "v(n1)": 1.649897,
+    "v(nb_cascn)": 1.596429
+   },
+   "idd_op_uA": 146.39,
+   "power_op_mW": 0.4392,
+   "gain": {
+    "1": 7.9945,
+    "10": 7.9955,
+    "50": 7.9955,
+    "500": 7.9955,
+    "5000": 7.9945,
+    "102400": 7.5949
+   },
+   "bw_3db_Hz": 316816,
+   "gain_enbw_Hz": 473601,
+   "inoise_nV_rtHz": {
+    "1": 7253.36,
+    "10": 2082.14,
+    "50": 880.27,
+    "500": 261.03,
+    "5000": 79.89,
+    "102400": 21.94
+   },
+   "stationary_inoise_uV_40_500Hz": 9.1733,
+   "chopped_est_uV": 0.4905,
+   "alias_est_uV": 0.5275,
+   "pga_nd_est_uV": 0.7203,
+   "total_nd_est_uV": 0.8271,
+   "sndr20_est_dB": 84.66,
+   "psd_fit_white_nV_rtHz": null,
+   "psd_fit_flicker_b_V2": 5.060074194395393e-11,
+   "psd_fit_corner_Hz": null,
+   "psd_fit_max_rel_err_pct": 100.0
+  },
+  "n4_ffm40_fnoicor1": {
+   "name": "n4_ffm40_fnoicor1",
+   "corner": "ffm40",
+   "temp_C": -40,
+   "vdd_V": 3.6,
+   "rc": 0,
+   "fnoicor": 1,
+   "op": {
+    "i(vdd)": -0.000146615,
+    "v(out)": 1.649998,
+    "v(n1)": 1.650001,
+    "v(nb_cascn)": 1.15861
+   },
+   "idd_op_uA": 146.62,
+   "power_op_mW": 0.5278,
+   "gain": {
+    "1": 7.9986,
+    "10": 7.9996,
+    "50": 7.9996,
+    "500": 7.9996,
+    "5000": 7.9989,
+    "102400": 7.717
+   },
+   "bw_3db_Hz": 398859,
+   "gain_enbw_Hz": 570769,
+   "inoise_nV_rtHz": {
+    "1": 6029.32,
+    "10": 1723.87,
+    "50": 727.42,
+    "500": 215.15,
+    "5000": 65.8,
+    "102400": 18.55
+   },
+   "stationary_inoise_uV_40_500Hz": 7.5718,
+   "chopped_est_uV": 0.4147,
+   "alias_est_uV": 0.4896,
+   "pga_nd_est_uV": 0.6416,
+   "total_nd_est_uV": 0.7594,
+   "sndr20_est_dB": 85.4,
+   "psd_fit_white_nV_rtHz": null,
+   "psd_fit_flicker_b_V2": 3.489325056071771e-11,
+   "psd_fit_corner_Hz": null,
+   "psd_fit_max_rel_err_pct": 100.0
+  }
+ },
+ "packet_robustness": [
+  {
+   "corner": "tt27",
+   "uncomp_drift_uV_us": 523.68,
+   "uncomp_mV_per_cycle": 5.1141,
+   "resid_fixed_tt_packet_uV_us": 0.4,
+   "packet_effect_uV_us": -523.28,
+   "Q_required_fC": 5.114,
+   "Q_required_pct_of_tt": 100.0,
+   "swing_required_mV_at_31fF": 165.0,
+   "ripple_comp_mVpp": 5.296,
+   "power_mW": 0.4829,
+   "excursion_20ms_fixed_mV": 8.0
+  },
+  {
+   "corner": "ss125",
+   "uncomp_drift_uV_us": 149.94,
+   "uncomp_mV_per_cycle": 1.4645,
+   "resid_fixed_tt_packet_uV_us": -372.34,
+   "packet_effect_uV_us": -522.28,
+   "Q_required_fC": 1.464,
+   "Q_required_pct_of_tt": 28.6,
+   "swing_required_mV_at_31fF": 47.2,
+   "ripple_comp_mVpp": 5.317,
+   "power_mW": 0.4382,
+   "excursion_20ms_fixed_mV": -7446.8
+  },
+  {
+   "corner": "ffm40",
+   "uncomp_drift_uV_us": 451.17,
+   "uncomp_mV_per_cycle": 4.4069,
+   "resid_fixed_tt_packet_uV_us": -72.31,
+   "packet_effect_uV_us": -523.48,
+   "Q_required_fC": 4.407,
+   "Q_required_pct_of_tt": 86.2,
+   "swing_required_mV_at_31fF": 142.2,
+   "ripple_comp_mVpp": 5.355,
+   "power_mW": 0.5272,
+   "excursion_20ms_fixed_mV": -1446.2
+  },
+  {
+   "corner": "ssm40",
+   "uncomp_drift_uV_us": -130.05,
+   "uncomp_mV_per_cycle": -1.2699,
+   "resid_fixed_tt_packet_uV_us": -653.46,
+   "packet_effect_uV_us": -523.41,
+   "Q_required_fC": -1.27,
+   "Q_required_pct_of_tt": -24.8,
+   "swing_required_mV_at_31fF": -41.0,
+   "ripple_comp_mVpp": 6.213,
+   "power_mW": 0.4384,
+   "excursion_20ms_fixed_mV": -13069.2
+  }
+ ],
+ "packet_sensitivity_tt": {
+  "resid_m20pct_uV_us": 105.06,
+  "resid_p20pct_uV_us": -104.24,
+  "resid_interp_0pct_uV_us": 0.41,
+  "sensitivity_uV_us_per_pct_packet": 5.232,
+  "sensitivity_uV_us_per_fC": 102.3,
+  "Q_span_measured_fC": 6.384,
+  "trim_resolution_table": {
+   "5.0": {
+    "max_resid_uV_us": 5.0,
+    "excursion_20ms_mV": 100.0,
+    "Q_step_max_fC": 0.0978,
+    "swing_step_max_mV_at_31fF": 3.153,
+    "steps_over_measured_span": 66,
+    "bits_over_measured_span": 7
+   },
+   "1.0": {
+    "max_resid_uV_us": 1.0,
+    "excursion_20ms_mV": 20.0,
+    "Q_step_max_fC": 0.0196,
+    "swing_step_max_mV_at_31fF": 0.631,
+    "steps_over_measured_span": 327,
+    "bits_over_measured_span": 9
+   },
+   "0.5": {
+    "max_resid_uV_us": 0.5,
+    "excursion_20ms_mV": 10.0,
+    "Q_step_max_fC": 0.0098,
+    "swing_step_max_mV_at_31fF": 0.315,
+    "steps_over_measured_span": 654,
+    "bits_over_measured_span": 10
+   }
+  },
+  "ff125_prior_drift_uV_us": 385.0
+ },
+ "flicker": {
+  "rows": [
+   {
+    "corner": "tt27",
+    "fnoicor": 0,
+    "src": "012",
+    "inoise_nV": {
+     "10": 576.02,
+     "50": 242.09,
+     "500": 73.03,
+     "102400": 16.08
+    },
+    "stationary_uV": 2.5325,
+    "pga_nd_uV": 0.5268,
+    "total_nd_uV": 0.6653,
+    "sndr20_dB": 86.55,
+    "enbw_Hz": 469897,
+    "total_nd_with_packet_ktc_uV": 0.6799,
+    "sndr20_with_packet_ktc_dB": 86.36,
+    "verdict_est": "PASS SNDR85; pga_nd <=0.684max"
+   },
+   {
+    "corner": "tt27",
+    "fnoicor": 1,
+    "src": "012",
+    "inoise_nV": {
+     "10": 1946.01,
+     "50": 820.07,
+     "500": 242.1,
+     "102400": 21.79
+    },
+    "stationary_uV": 8.5288,
+    "pga_nd_uV": 0.7139,
+    "total_nd_uV": 0.8214,
+    "sndr20_dB": 84.72,
+    "enbw_Hz": 469897,
+    "total_nd_with_packet_ktc_uV": 0.8332,
+    "sndr20_with_packet_ktc_dB": 84.59,
+    "verdict_est": "FAIL SNDR85; pga_nd >0.684max"
+   },
+   {
+    "corner": "ss125",
+    "fnoicor": 0,
+    "src": "012",
+    "inoise_nV": {
+     "10": 681.61,
+     "50": 285.86,
+     "500": 86.27,
+     "102400": 20.91
+    },
+    "stationary_uV": 2.9885,
+    "pga_nd_uV": 0.6424,
+    "total_nd_uV": 0.7601,
+    "sndr20_dB": 85.39,
+    "enbw_Hz": 363402,
+    "total_nd_with_packet_ktc_uV": 0.7729,
+    "sndr20_with_packet_ktc_dB": 85.25,
+    "verdict_est": "PASS SNDR85; pga_nd <=0.684max"
+   },
+   {
+    "corner": "ss125",
+    "fnoicor": 1,
+    "src": "014",
+    "inoise_nV": {
+     "1": 8027.99,
+     "10": 2285.17,
+     "50": 960.61,
+     "500": 282.56,
+     "5000": 86.59,
+     "102400": 26.93
+    },
+    "stationary_uV": 9.9741,
+    "pga_nd_uV": 0.8272,
+    "total_nd_uV": 0.9216,
+    "sndr20_dB": 83.72,
+    "enbw_Hz": 363402,
+    "gain50": 7.9986,
+    "bw_Hz": 251648,
+    "power_mW": 0.4389,
+    "total_nd_with_packet_ktc_uV": 0.9322,
+    "sndr20_with_packet_ktc_dB": 83.62,
+    "verdict_est": "FAIL SNDR85; pga_nd >0.684max"
+   },
+   {
+    "corner": "ssm40",
+    "fnoicor": 0,
+    "src": "014",
+    "inoise_nV": {
+     "1": 2216.77,
+     "10": 611.74,
+     "50": 258.48,
+     "500": 78.01,
+     "5000": 27.19,
+     "102400": 14.94
+    },
+    "stationary_uV": 2.7073,
+    "pga_nd_uV": 0.4905,
+    "total_nd_uV": 0.637,
+    "sndr20_dB": 86.93,
+    "enbw_Hz": 473601,
+    "gain50": 7.9955,
+    "bw_Hz": 316816,
+    "power_mW": 0.4392,
+    "total_nd_with_packet_ktc_uV": 0.6522,
+    "sndr20_with_packet_ktc_dB": 86.72,
+    "verdict_est": "PASS SNDR85; pga_nd <=0.684max"
+   },
+   {
+    "corner": "ssm40",
+    "fnoicor": 1,
+    "src": "014",
+    "inoise_nV": {
+     "1": 7253.36,
+     "10": 2082.14,
+     "50": 880.27,
+     "500": 261.03,
+     "5000": 79.89,
+     "102400": 21.94
+    },
+    "stationary_uV": 9.1733,
+    "pga_nd_uV": 0.7203,
+    "total_nd_uV": 0.8271,
+    "sndr20_dB": 84.66,
+    "enbw_Hz": 473601,
+    "gain50": 7.9955,
+    "bw_Hz": 316816,
+    "power_mW": 0.4392,
+    "total_nd_with_packet_ktc_uV": 0.8389,
+    "sndr20_with_packet_ktc_dB": 84.54,
+    "verdict_est": "FAIL SNDR85; pga_nd >0.684max"
+   },
+   {
+    "corner": "ffm40",
+    "fnoicor": 1,
+    "src": "014",
+    "inoise_nV": {
+     "1": 6029.32,
+     "10": 1723.87,
+     "50": 727.42,
+     "500": 215.15,
+     "5000": 65.8,
+     "102400": 18.55
+    },
+    "stationary_uV": 7.5718,
+    "pga_nd_uV": 0.6416,
+    "total_nd_uV": 0.7594,
+    "sndr20_dB": 85.4,
+    "enbw_Hz": 570769,
+    "gain50": 7.9996,
+    "bw_Hz": 398859,
+    "power_mW": 0.5278,
+    "total_nd_with_packet_ktc_uV": 0.7722,
+    "sndr20_with_packet_ktc_dB": 85.26,
+    "verdict_est": "PASS SNDR85; pga_nd <=0.684max"
+   }
+  ],
+  "pairs_f0_f1": {
+   "tt27": {
+    "inoise102k_ratio_f1_f0": 1.355,
+    "excess_nV_rtHz": {
+     "50": 783.52,
+     "500": 230.82,
+     "102400": 14.71
+    },
+    "excess_alpha_50_500Hz": 1.062,
+    "pga_nd_f0": 0.5268,
+    "pga_nd_f1": 0.7139,
+    "sndr_f0": 86.55,
+    "sndr_f1": 84.72,
+    "sndr_delta_dB": -1.83
+   },
+   "ss125": {
+    "inoise102k_ratio_f1_f0": 1.288,
+    "excess_nV_rtHz": {
+     "50": 917.09,
+     "500": 269.07,
+     "102400": 16.97
+    },
+    "excess_alpha_50_500Hz": 1.065,
+    "pga_nd_f0": 0.6424,
+    "pga_nd_f1": 0.8272,
+    "sndr_f0": 85.39,
+    "sndr_f1": 83.72,
+    "sndr_delta_dB": -1.67
+   },
+   "ssm40": {
+    "inoise102k_ratio_f1_f0": 1.469,
+    "excess_nV_rtHz": {
+     "50": 841.47,
+     "500": 249.1,
+     "102400": 16.07
+    },
+    "excess_alpha_50_500Hz": 1.057,
+    "pga_nd_f0": 0.4905,
+    "pga_nd_f1": 0.7203,
+    "sndr_f0": 86.93,
+    "sndr_f1": 84.66,
+    "sndr_delta_dB": -2.27
+   }
+  },
+  "total_nd_max_for_85dB_uV": 0.7953,
+  "pga_nd_max_incl_adc_packet_uV": 0.6692,
+  "reduction_needed_fnoicor1": {
+   "tt27": {
+    "pga_nd_uV": 0.7139,
+    "pga_nd_max_uV": 0.669,
+    "voltage_reduction_pct": 6.3,
+    "inoise102k_target_nV": 20.43
+   },
+   "ss125": {
+    "pga_nd_uV": 0.8272,
+    "pga_nd_max_uV": 0.669,
+    "voltage_reduction_pct": 19.1,
+    "inoise102k_target_nV": 21.79
+   },
+   "ssm40": {
+    "pga_nd_uV": 0.7203,
+    "pga_nd_max_uV": 0.669,
+    "voltage_reduction_pct": 7.1,
+    "inoise102k_target_nV": 20.38
+   },
+   "ffm40": {
+    "pga_nd_uV": 0.6416,
+    "pga_nd_max_uV": 0.669,
+    "voltage_reduction_pct": 0.0,
+    "inoise102k_target_nV": 18.55
+   }
+  }
+ },
+ "verdicts": {
+  "packet_fixed_tt_trim": "FAIL across corners: resid -372 ss125, -72 ff-40, -653 ss-40 uV/us (overcompensation; ss-40 uncomp drift sign-flips -130)",
+  "packet_trimmed": "PASS screen only if bipolar trim -1.27..+5.11fC (measured span 6.38fC) with resolution per table; MOS packet unmeasured",
+  "flicker_fnoicor1": "FAIL est SNDR20 tt84.72/ss125 83.72/ss-40 84.66; ff-40 85.40 marginal PASS est (f0 not run). No spec relaxation.",
+  "CHOPPED_NOISE_BLOCKED": true,
+  "SNDR_NOT_QUALIFIED": true,
+  "production_approved": false,
+  "pushed": false
+ }
+}
