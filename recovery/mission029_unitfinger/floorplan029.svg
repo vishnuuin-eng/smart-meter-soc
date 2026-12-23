@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="sans-serif">
+<rect width="1200" height="760" fill="white"/>
+<text x="30" y="35" font-size="22" font-weight="bold">GF180 AFE floorplan by signal flow (Mission 029, proposal — not drawn layout)</text>
+<text x="30" y="58" font-size="13">West→East signal. 3 identical channels. Bandgap/bias central. Digital east, guarded. Area = result, no fixed frame.</text>
+<!-- power rails -->
+<rect x="30" y="75" width="1140" height="14" fill="#f4c542"/><text x="35" y="86" font-size="11">AVDD rail + decap</text>
+<rect x="30" y="700" width="1140" height="14" fill="#888"/><text x="35" y="711" font-size="11" fill="white">AVSS rail / substrate guard ring around AFE</text>
+<g font-size="12" text-anchor="middle">
+<!-- channel template x3 -->
+<g id="ch">
+ <rect x="30" y="0" width="70" height="150" fill="#cfe8ff" stroke="black"/><text x="65" y="65">Pads/</text><text x="65" y="82">ESD</text><text x="65" y="99">sensor in</text>
+ <rect x="115" y="0" width="90" height="150" fill="#ffe0b2" stroke="black"/><text x="160" y="60">SC switches</text><text x="160" y="78">+ chop in</text><text x="160" y="96">clk shielded</text>
+ <rect x="220" y="0" width="150" height="150" fill="#d7f0d0" stroke="black"/><text x="295" y="55">Int1 cap array</text><text x="295" y="73">unit caps CC</text><text x="295" y="91">dummy ring tied</text><text x="295" y="109">bottom-plate shield</text>
+ <rect x="385" y="0" width="190" height="150" fill="#f6c6c6" stroke="black"/><text x="480" y="40" font-weight="bold">Int1 OTA core125-clean</text><text x="480" y="58">input ABBA 14f · fold 11f</text><text x="480" y="76">cascode 4f/24f · tail 8f</text><text x="480" y="94">cells ≈140×180 µm [E]</text><text x="480" y="112">guard ring + taps</text>
+ <rect x="590" y="0" width="80" height="150" fill="#e6d7f0" stroke="black"/><text x="630" y="55">Trim DAC</text><text x="630" y="73">mirrored to</text><text x="630" y="91">nd1c/nd2c</text><text x="630" y="109">6 code wires</text>
+ <rect x="685" y="0" width="150" height="150" fill="#d7f0d0" stroke="black"/><text x="760" y="60">Int2 cap + OTA</text><text x="760" y="78">same cell library</text><text x="760" y="96">no trim (TBD)</text>
+ <rect x="850" y="0" width="100" height="150" fill="#cfe8ff" stroke="black"/><text x="900" y="65">Comparator</text><text x="900" y="83">+ latch</text>
+ <rect x="965" y="0" width="205" height="150" fill="#ddd" stroke="black"/><text x="1067" y="55">DIGITAL (guarded)</text><text x="1067" y="73">decoder/register</text><text x="1067" y="91">decimation / DLMS</text><text x="1067" y="109">separate DVDD/DVSS</text>
+ <path d="M100 75 H115 M205 75 H220 M370 75 H385 M575 75 H590 M670 75 H685 M835 75 H850 M950 75 H965" stroke="black" stroke-width="2" marker-end="url(#a)"/>
+</g>
+<use href="#ch" transform="translate(0,105)"/><text x="65" y="100" font-weight="bold">CH1 (V)</text>
+<use href="#ch" transform="translate(0,285)"/><text x="65" y="280" font-weight="bold">CH2 (I)</text>
+<use href="#ch" transform="translate(0,465)"/><text x="65" y="460" font-weight="bold">CH3 (I-neutral)</text>
+</g>
+<!-- bandgap central overlay note -->
+<rect x="430" y="262" width="300" height="20" fill="#fff3a0" stroke="black"/>
+<text x="580" y="276" font-size="12" text-anchor="middle">Bandgap + bias generator: place centrally between channels, matched pb/nb trunks N/S [P]</text>
+<text x="30" y="645" font-size="13">Rules: caps adjacent switches+OTA · trim mirrored, nd routes equal · chop clock shielded, never parallel to input · matched arrays ABBA+dummies</text>
+<text x="30" y="668" font-size="13">Next: Vishnuu review → then cell drawing (Magic) → DRC/LVS/PEX separately. No fit claim; frame height is output of placement.</text>
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6z" fill="black"/></marker></defs>
+</svg>

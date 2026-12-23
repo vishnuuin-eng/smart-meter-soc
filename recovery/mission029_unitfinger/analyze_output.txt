@@ -1,0 +1,24 @@
+device                       orig W/L    clean fingers ratio dev%   WL orig->clean flicker dB  sigma%
+Xmtail tail                80/2         8x10/2               0.0     160->160            0.0     0.0
+Xmp1/2 input              130/1.8      14x10/2              -3.1   234.0->280          -0.78    -8.6
+Xmnf1/2 fold            123.0/8.8325   11x10/8              -1.2  1086.2->880           0.91    11.1
+Xmnc1/2 ncascode         44.7/4.4721    4x10/4              -0.0   200.0->160           0.97    11.8
+Xmpref/out pmirror       67.1/2.2361    6x10/2               0.0   150.0->120           0.97    11.8
+Xmpc1/2 pcascode        268.3/4.4721   24x10/4              -0.0  1200.0->960           0.97    11.8
+core gate orig 5900.5 clean 4960
+
+flicker shares % {'input': 49.5, 'fold': 35.0, 'mirror_load': 11.5, 'other_cascode_tail': 4.0}
+A clean only (no shrink): flicker PSD x1.000 (+0.00 dB), voltage x1.000; fold sigma x1.00, mirror sigma x1.00
+B fold fingers 11->6: flicker PSD x1.350 (+1.30 dB), voltage x1.162; fold sigma x1.41, mirror sigma x1.00
+C fold 12->6 + pcascode 24->12: flicker PSD x1.465 (+1.66 dB), voltage x1.210; fold sigma x1.41, mirror sigma x1.41
+D fold 11->3 (pre-x4 size): flicker PSD x2.050 (+3.12 dB), voltage x1.432; fold sigma x2.00, mirror sigma x1.00
+If chopping suppresses flicker below white noise, B/C penalty applies only to residual (chop ripple/offset), not in-band flicker [E/U - needs chopped-noise sim, BLOCKED].
+
+cell estimates [E pitch=L+2, row h=14, +2 dummies, 3um guard/side]
+{'name': 'input pair ABBA', 'fingers': 28, 'L': 2, 'pitch': 4.0, 'rows': 1, 'w_um': 126.0, 'h_um': 20, 'area_um2': 2520}
+{'name': 'fold pair', 'fingers': 22, 'L': 8, 'pitch': 10.0, 'rows': 2, 'w_um': 126.0, 'h_um': 34, 'area_um2': 4284}
+{'name': 'ncascode pair', 'fingers': 8, 'L': 4, 'pitch': 6.0, 'rows': 1, 'w_um': 66.0, 'h_um': 20, 'area_um2': 1320}
+{'name': 'pmirror', 'fingers': 12, 'L': 2, 'pitch': 4.0, 'rows': 1, 'w_um': 62.0, 'h_um': 20, 'area_um2': 1240}
+{'name': 'pcascode', 'fingers': 48, 'L': 4, 'pitch': 6.0, 'rows': 3, 'w_um': 108.0, 'h_um': 48, 'area_um2': 5184}
+{'name': 'tail', 'fingers': 8, 'L': 2, 'pitch': 4.0, 'rows': 1, 'w_um': 46.0, 'h_um': 20, 'area_um2': 920}
+OTA core cells total um2 15468  (excl switches/clamps/trim/routing channels)

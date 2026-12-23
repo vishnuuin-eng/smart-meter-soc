@@ -1,0 +1,16 @@
+* Mission029 clean unit-finger OTA core [P] - NOT simulated, NOT adopted
+* Wunit=10um, L in {0.5,2,4,8}, m=par=fingers, area=W*L*m
+.subckt ota_chop_clean029 inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1a g1 nt nt pfet_03v3 w=10u l=2u m=14 par=14
+Xmp2 nd2a g2 nt nt pfet_03v3 w=10u l=2u m=14 par=14
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=8u m=11 par=11
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=8u m=11 par=11
+Xmnc1 na nb_cascn nd1c nd1c nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2c nd2c nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=6 par=6
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=6 par=6
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=24 par=24
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=24 par=24
+* switches/clamps unchanged from core125 (w=2/3/10u l=0.5u) - see deck
+.ends ota_chop_clean029
