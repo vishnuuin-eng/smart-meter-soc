@@ -1,0 +1,51 @@
+* NGSPICE file created from ws_cascode_2row_flat.ext - technology: gf180mcuD
+
+.subckt ws_cascode_2row_flat TOP OUT VB VSS
+X0 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X1 VSS TOP MIDR VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X2 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X3 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X4 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X5 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X6 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X7 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X8 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X9 MIDR VB TOP VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X10 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X11 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X12 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X13 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X14 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X15 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0.1364n ps=0.64728m w=10u l=1.5u
+X16 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X17 VSS TOP MIDR VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X18 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=1.5u
+X19 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X20 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X21 MIDR VB TOP VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X22 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X23 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X24 MIDR VB TOP VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X25 VSS TOP MIDR VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X26 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X27 VSS TOP MIDR VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X28 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X29 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X30 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X31 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X32 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X33 VSS VB VB VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X34 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X35 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=1.5u
+X36 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X37 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=1.5u
+X38 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X39 MIDR VB TOP VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X40 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X41 VSS TOP MIDO VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X42 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=1.5u
+X43 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X44 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+X45 MIDO VB OUT VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=1.5u
+.ends
+

@@ -1,0 +1,63 @@
+{
+ "task": "AUTONOMY-014 analog",
+ "sims_used": 23,
+ "cap": 24,
+ "invalid": 0,
+ "verdict": "MEASURED_IMPROVEMENT_FFM40_NOT_QUALIFIED",
+ "negative_control": "base seed101 rerun D=204.22uV exact vs frozen 013",
+ "chopper_ffm40_paired_n5": {
+  "base_prior": {
+   "mean_uV": 266.4,
+   "sigma_uV": 139.6,
+   "absmean_3sigma_uV": 685.2
+  },
+  "core2x": {
+   "mean_uV": -21.0,
+   "sigma_uV": 97.6,
+   "sigma_ratio": 0.699,
+   "paired_shift_uV": -287.5,
+   "absmean_3sigma_uV": 313.9,
+   "nominal_uV": -10.98,
+   "excursion_V": [
+    1.7557,
+    1.7843
+   ],
+   "prereg_criterion": "FAIL (ratio>0.6, shift>100)",
+   "corner_transfer": "UNMEASURED, uniform-shift predicts tt/ff125 FAIL",
+   "gate_area_cost_um2_per_OTA": "+4218"
+  },
+  "off25": {
+   "mean_uV": 266.2,
+   "sigma_uV": 139.6,
+   "paired_diff_uV": -0.2,
+   "excursion_V": [
+    1.7539,
+    1.7663
+   ],
+   "verdict": "D null, excursion -70mV free win"
+  },
+  "off100": {
+   "mean_uV": 269.8,
+   "sigma_uV": 139.5,
+   "paired_diff_uV": 3.4,
+   "excursion_V": [
+    2.0258,
+    2.0343
+   ],
+   "verdict": "D null, excursion/stress harmful, rejected"
+  }
+ },
+ "trim_estimate": "base width 838uV 5bit/27uV easy; tempco 3.57uV/K leaves +239/-350uV after 27C trim, recal/tempcomp required",
+ "pga_early_packet": {
+  "drift_uV_per_us": {
+   "ss125": -2090.0,
+   "ssm40": 3574.4
+  },
+  "zero_swing_controls": {
+   "ss125": -2105.5,
+   "ssm40": 3559.2
+  },
+  "packet_authority_uV_per_us_per_-3.4mV": 15.3,
+  "verdict": "placement+packet FALSIFIED as cause; intrinsic demod drift FAIL retained, CHOPPED_NOISE_BLOCKED"
+ }
+}

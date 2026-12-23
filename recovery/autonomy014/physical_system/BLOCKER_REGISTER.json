@@ -1,0 +1,73 @@
+{
+ "register": "AUTONOMY014 BLOCKER_REGISTER",
+ "through": "autonomy013/Mission016 (no new sim evidence in this workstream)",
+ "counts": {
+  "open_parents": 12,
+  "retired_parents": 0,
+  "new_parents": 0
+ },
+ "note": "Parent grouping reconstructed from autonomy013 FAILURE_REGISTER 15 FR entries; authoritative count 12 open/0 retired from mission016 BLOCKER_REGISTER. No retirement claimed; closure needs closure_evidence per contract v2.",
+ "production_approved": false,
+ "parents": [
+  {
+   "id": "P01",
+   "title": "chopper mismatch MC sigma FAIL (FR-002)",
+   "status": "FAIL"
+  },
+  {
+   "id": "P02",
+   "title": "device rating/excursion abs-max UNKNOWN (FR-003)",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "P03",
+   "title": "PGA flicker + fnoicor model, CHOPPED_NOISE_BLOCKED (FR-004/006)",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "P04",
+   "title": "ADC 20mV SNDR FAIL (FR-005)",
+   "status": "FAIL"
+  },
+  {
+   "id": "P05",
+   "title": "AFE area/floorplan fit FAIL (FR-007)",
+   "status": "FAIL"
+  },
+  {
+   "id": "P06",
+   "title": "digital detailed routing 259 iter4, freeze unsigned (FR-008)",
+   "status": "FAIL"
+  },
+  {
+   "id": "P07",
+   "title": "bandgap startup/POR bias_valid, POR42 reserved (FR-009)",
+   "status": "FAIL"
+  },
+  {
+   "id": "P08",
+   "title": "security CRC-only + FW integrated fit (FR-010/011)",
+   "status": "FAIL"
+  },
+  {
+   "id": "P09",
+   "title": "KLayout foundry DRC TOOL_BLOCKED (FR-012)",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "P10",
+   "title": "sensor scaling/spec freeze owner (FR-014)",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "P11",
+   "title": "AEIC qualification RD-011B/RD-012 (FR-015)",
+   "status": "BLOCKED"
+  },
+  {
+   "id": "P12",
+   "title": "conditional screens unqualified: chopper nominal/PGA servo (FR-001/013)",
+   "status": "CONDITIONAL_PASS"
+  }
+ ]
+}

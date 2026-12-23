@@ -1,0 +1,45 @@
+{
+ "schema": "autonomy014-physical-system-metrics/1",
+ "date": "2026-12-23",
+ "production_approved": false,
+ "sprint": {
+  "roadmap_sprints": 18,
+  "active": 12,
+  "sprint13_started": false,
+  "mvp": "SMIC180 two-stage op-amp"
+ },
+ "blockers": {
+  "parent_open": 12,
+  "parent_retired": 0
+ },
+ "afe": {
+  "nominal_k": 396.886,
+  "headline_014_k": 428.967,
+  "fit_claim": false,
+  "optionC_usable_margin_k": -8.217,
+  "optionC_reserve90_margin_k": -20.592,
+  "cplus290_usable_margin_k": 16.533,
+  "cplus290_reserve90_margin_k": 1.683,
+  "verdict": "FAIL at A 1650x200 and C 1650x275; C+290 arithmetic only, no fit claim"
+ },
+ "cpa": "UNKNOWN",
+ "cpa_note": "No prospective cost-per-accepted-candidate accounting; template in METRICS_CPA.md, fields null until pre-registered prospective run. Seeded/retrospective cases are not savings.",
+ "foundry_drc": "TOOL_BLOCKED",
+ "routing": {
+  "drt_violations_iter4": 259,
+  "freeze_signed": false
+ },
+ "fw": {
+  "overlay_isolated_B": 14708,
+  "integrated_authz_B": 16016,
+  "security": "CRC-only FAIL retained"
+ },
+ "por": {
+  "raw_nb_overshoot_mV": [
+   332,
+   407
+  ],
+  "raw_limit_mV": 50,
+  "verdict": "FAIL; POR42 owner-reserved"
+ }
+}
