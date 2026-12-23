@@ -1,0 +1,149 @@
+{
+ "findings": [
+  {
+   "rule": "R5",
+   "status": "DEFECT",
+   "detail": "009 BLOCKER_REGISTER: counts schema lacks parent/child split (009-style mixed-level counts)",
+   "kind": "known_defect"
+  },
+  {
+   "rule": "R4",
+   "status": "DEFECT",
+   "detail": "009 physical ledger:low: roll-up defect +3.874kum2 (computed 313.874 vs stated 310.0)",
+   "kind": "known_defect"
+  },
+  {
+   "rule": "R4",
+   "status": "DEFECT",
+   "detail": "009 physical ledger:nominal: roll-up defect +36.886kum2 (computed 396.886 vs stated 360.0)",
+   "kind": "known_defect"
+  },
+  {
+   "rule": "R4",
+   "status": "DEFECT",
+   "detail": "009 physical ledger:high: roll-up defect +65.493kum2 (computed 485.493 vs stated 420.0)",
+   "kind": "known_defect"
+  },
+  {
+   "rule": "R2",
+   "status": "PASS",
+   "detail": "009 adc_budget: PGA max 0.683679uV consistent, 0.69uV correctly fails",
+   "kind": "clean"
+  },
+  {
+   "rule": "R3",
+   "status": "DEFECT",
+   "detail": "009 original soc_fw.hex (pre-fix): ['pad word @14720 = 00001300 != NOP 13000000']",
+   "kind": "known_defect"
+  },
+  {
+   "rule": "R2",
+   "status": "DEFECT",
+   "detail": "unchopped Rf noise 1.228uVrms > budget 0.683679uVrms; need Rf>=3.23e+11ohm or servo/reset",
+   "kind": "known_defect"
+  },
+  {
+   "rule": "R1",
+   "status": "PASS",
+   "detail": "diagnosis CHOP_CHARGE_SETTLING",
+   "kind": "clean"
+  },
+  {
+   "rule": "R5",
+   "status": "PASS",
+   "detail": "010 BLOCKER_REGISTER: parents 12 open, children 1 open + 2 corrected",
+   "kind": "clean"
+  },
+  {
+   "rule": "R5",
+   "status": "PASS",
+   "detail": "011 BLOCKER_REGISTER: parents 12 open, children 1 open + 2 corrected",
+   "kind": "clean"
+  },
+  {
+   "rule": "R3",
+   "status": "PASS",
+   "detail": "current tb/soc_fw.hex (post-fix): 16384B pads exact NOP",
+   "kind": "clean"
+  },
+  {
+   "rule": "R1",
+   "status": "DEFECT",
+   "detail": "claimed 'CHOP_CHARGE_SETTLING' != diagnosed 'SIGNAL_DEPENDENT_NOT_CHOP_CHARGE' ev={'signal_independent': False, 'chop_created': True, 'ron_insensitive': True, 'cl_insensitive': True, 'stiff_bias_insensitive': True, 'bias_sensitive': True}",
+   "kind": "negative_control"
+  },
+  {
+   "rule": "R1",
+   "status": "DEFECT",
+   "detail": "root-cause claim 'CHOP_CHARGE_SETTLING' without zero-sig/chop-off ablation",
+   "kind": "negative_control"
+  },
+  {
+   "rule": "R2",
+   "status": "DEFECT",
+   "detail": "Rf=1e+06ohm corner in/near band: DC gain not realised (noise 0.345uV is a false pass if quoted alone)",
+   "kind": "negative_control"
+  },
+  {
+   "rule": "R2",
+   "status": "DEFECT",
+   "detail": "unchopped Rf noise 1.098uVrms > budget 0.25uVrms; need Rf>=9.65e+12ohm or servo/reset",
+   "kind": "negative_control"
+  },
+  {
+   "rule": "R3",
+   "status": "DEFECT",
+   "detail": "synthetic rotated-pad image len=9987: ['length 16383 != 16384', 'pad word @9988 = 00000013 != NOP 13000000']",
+   "kind": "negative_control"
+  },
+  {
+   "rule": "R4",
+   "status": "DEFECT",
+   "detail": "synthetic double-count ledger: roll-up defect +23.458kum2 (computed 131.458 vs stated 108.0)",
+   "kind": "negative_control"
+  },
+  {
+   "rule": "R5",
+   "status": "DEFECT",
+   "detail": "011 register with open_parents corrupted 12->11: ['12 parent rows != open_parents 11', 'parent arithmetic 12 != 11']",
+   "kind": "negative_control"
+  },
+  {
+   "rule": "R2",
+   "status": "PASS",
+   "detail": "Rf noise 0.224uVrms <= 0.25uVrms, DC corner ok",
+   "kind": "clean"
+  },
+  {
+   "rule": "R4",
+   "status": "PASS",
+   "detail": "synthetic honest-fit ledger: roll-up ok, computed 108.0kum2 fits_keepout=True (no fit claimed)",
+   "kind": "clean"
+  },
+  {
+   "rule": "R3",
+   "status": "PASS",
+   "detail": "synthetic correct image len=10241: 16384B pads exact NOP",
+   "kind": "clean"
+  },
+  {
+   "rule": "R1",
+   "status": "PASS",
+   "detail": "diagnosis SIGNAL_DEPENDENT_NOT_CHOP_CHARGE",
+   "kind": "clean"
+  }
+ ],
+ "metrics": {
+  "checks_total": 22,
+  "pass": 9,
+  "defect": 13,
+  "skip": 0,
+  "known_defects_detected": "6/6",
+  "negative_controls_caught": "7/7",
+  "false_positives_on_clean": "0/9",
+  "sims_run_by_gate": 0,
+  "sims_avoided": "UNKNOWN - retrospective detection only; no prospective trial yet, no saving claimed",
+  "CPA": "UNKNOWN - no cost-per-accepted-outcome baseline exists; gate wall time is seconds of CPU, but engineer-time saved per defect class is unmeasured",
+  "prospective_protocol": "run gate.py --presim on every planned sim batch and --precommit on every staged artifact next mission; count (a) defects caught pre-sim/pre-commit, (b) same-class defects found late (target 0), (c) false positives blocking clean work, (d) sims in batches the gate stopped. Only then estimate sims avoided / CPA."
+ }
+}

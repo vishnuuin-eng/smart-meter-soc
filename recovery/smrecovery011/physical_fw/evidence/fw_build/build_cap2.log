@@ -1,0 +1,49 @@
+toolchain: Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+toolchain: Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+   text	   data	    bss	    dec	    hex	filename
+  14850	      0	   1796	  16646	   4106	fw/soc_fw.elf
+imem reserve: 1666 B (10.2% of 16 KB; CP002-06 target >= 1639 B / image <= 14745 B)
+tb/soc_fw.hex: 16384 bytes image (4096 words), code+rodata+data-load = 14718 B
+BUILD1_RC=0
+ld.lld: error: fw/soc_fw_meas.ld:51: : expected, but got B
+>>>      * reserve >= 1639 B) restored by block-transfer overlay
+>>>                        ^
+clang: error: linker command failed with exit code 1 (use -v to see invocation)
+BUILD2_RC=1
+== b1 ==
+-rwxrwx--- 1 root root 14718 Dec 23 03:44 /tmp/sm011_cap2.F51L9u/b1/fw/soc_fw.bin
+-rwxrwx--- 1 root root 25892 Dec 23 03:44 /tmp/sm011_cap2.F51L9u/b1/fw/soc_fw.elf
+-rw-rw---- 1 root root 36864 Dec 23 03:44 /tmp/sm011_cap2.F51L9u/b1/tb/soc_fw.hex
+82afc21c81f2a4fb43bba806e9e14d02b98706b5b470e5edb4f348d4234b39b6  /tmp/sm011_cap2.F51L9u/b1/fw/soc_fw.elf
+03362eb72fa2e02f0d89aaafdc033c3d1b4ece633300530e0f3289202012d17e  /tmp/sm011_cap2.F51L9u/b1/fw/soc_fw.bin
+3522bc019c56b473f3d06ba1a6f92a57e59bbc4e95c10c19668fbef77d6e11ad  /tmp/sm011_cap2.F51L9u/b1/tb/soc_fw.hex
+/tmp/sm011_cap2.F51L9u/b1/fw/soc_fw.elf  :
+section                size    addr
+.text                 14718       0
+.mailbox                132   16384
+.data                     0   16516
+.bss                   1796   16520
+.riscv.attributes        63       0
+.comment                113       0
+Total                 16822
+
+
+== b2 ==
+ls: cannot access '/tmp/sm011_cap2.F51L9u/b2/fw/soc_fw.elf': No such file or directory
+ls: cannot access '/tmp/sm011_cap2.F51L9u/b2/fw/soc_fw.bin': No such file or directory
+ls: cannot access '/tmp/sm011_cap2.F51L9u/b2/tb/soc_fw.hex': No such file or directory
+sha256sum: /tmp/sm011_cap2.F51L9u/b2/fw/soc_fw.elf: No such file or directory
+sha256sum: /tmp/sm011_cap2.F51L9u/b2/fw/soc_fw.bin: No such file or directory
+sha256sum: /tmp/sm011_cap2.F51L9u/b2/tb/soc_fw.hex: No such file or directory
+/usr/lib/llvm-23/bin/llvm-size: error: '/tmp/sm011_cap2.F51L9u/b2/fw/soc_fw.elf': No such file or directory
+
+== reference existing artifacts ==
+82afc21c81f2a4fb43bba806e9e14d02b98706b5b470e5edb4f348d4234b39b6  /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/fw/soc_fw.elf
+03362eb72fa2e02f0d89aaafdc033c3d1b4ece633300530e0f3289202012d17e  /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/fw/soc_fw.bin
+3522bc019c56b473f3d06ba1a6f92a57e59bbc4e95c10c19668fbef77d6e11ad  /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/soc_fw.hex
+-rwxrwx--- 1 root nogroup 14718 Dec 20 12:08 /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/fw/soc_fw.bin
+== build2 authz/sec symbols ==
+/usr/lib/llvm-23/bin/llvm-nm: error: /tmp/sm011_cap2.F51L9u/b2/fw/soc_fw.elf: No such file or directory
+== build1 sec symbols ==
+000037aa 000000b6 t read_prov
+00003704 000000a6 t sec_rng

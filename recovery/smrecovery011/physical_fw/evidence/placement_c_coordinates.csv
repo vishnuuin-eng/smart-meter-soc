@@ -1,0 +1,34 @@
+id,kind,label,x,y,w,h,x1,y1,area,note,die_x,die_y
+guard_south,overlay,P,0,0,1650.0,10.0,1650.0,10.0,16500.0,south guard/rail band,380.0,380.0
+guard_north,overlay,P,0,265.0,1650.0,10.0,1650.0,275.0,16500.0,"north guard/rail; die y 645..655, logic/SRAM row pushed +75 vs A; +5 halo would erase usable margin",380.0,645.0
+bandgap,block,U,5,10.0,300,250,305,260.0,75000,"75.0k nominal [U point est, range to 140k]; verified ref cells (trim_rset 109x83.03, servo 46x32.64, ws_cascode 108.2x32.6, comp_rc 53x41.2, clamp 51.5x32.64, pmirror 87x18.44 = 19.548k [M]) subsumed inside, not additive; guard ring inside rect [P]",385.0,390.0
+bias,block,E,310,10.0,55,200,365,210.0,11000,11.0k nominal [E]; REG repricing risk (C05 gate 9.426k) flagged 009,690.0,390.0
+bias_decap_local,block,E,310,215,55,21.818181818181817,365,236.8181818181818,1200.0,1.2k of decap row at bias (Cnb locality); 1.2+3x7.6=24.0k row [P split],690.0,595.0
+int1_V,block,M,375.0,10.0,154,156,529.0,166.0,24024,"drawn 154x156 CC array, dummy ring inside [M]",755.0,390.0
+switches_V,block,E,375.0,171.0,154,43.29025974025974,529.0,214.29025974025973,6666.700000000001,"6.667k/ch [E] undesigned, 1.8/3.3V crossing NOT_STARTED",755.0,551.0
+comp_V,block,U,375.0,219.29025974025973,154,32.467532467532465,529.0,251.7577922077922,5000.0,5.0k/ch [U] no drawn cell,755.0,599.2902597402597
+ota1_V,block,E,534.0,10.0,100.0,122.395,634.0,132.39499999999998,12239.5,12.240k [E]; common-centroid input pair + dummy ring inside [P],914.0,390.0
+ota2_V,block,E,534.0,137.39499999999998,100.0,122.395,634.0,259.78999999999996,12239.5,12.240k [E],914.0,517.395
+int2_V,block,E,639.0,10.0,60,150,699.0,160.0,9000,"9.0k/ch [E] scaled unit, PCell regen required",1019.0,390.0
+decap_V,block,E,639.0,165.0,80,95,719.0,260.0,7600,7.6k local decap share [P split of 24k row],1019.0,545.0
+int1_I,block,M,734.0,10.0,154,156,888.0,166.0,24024,"drawn 154x156 CC array, dummy ring inside [M]",1114.0,390.0
+switches_I,block,E,734.0,171.0,154,43.29025974025974,888.0,214.29025974025973,6666.700000000001,"6.667k/ch [E] undesigned, 1.8/3.3V crossing NOT_STARTED",1114.0,551.0
+comp_I,block,U,734.0,219.29025974025973,154,32.467532467532465,888.0,251.7577922077922,5000.0,5.0k/ch [U] no drawn cell,1114.0,599.2902597402597
+ota1_I,block,E,893.0,10.0,100.0,122.395,993.0,132.39499999999998,12239.5,12.240k [E]; common-centroid input pair + dummy ring inside [P],1273.0,390.0
+ota2_I,block,E,893.0,137.39499999999998,100.0,122.395,993.0,259.78999999999996,12239.5,12.240k [E],1273.0,517.395
+int2_I,block,E,998.0,10.0,60,150,1058.0,160.0,9000,"9.0k/ch [E] scaled unit, PCell regen required",1378.0,390.0
+decap_I,block,E,998.0,165.0,80,95,1078.0,260.0,7600,7.6k local decap share [P split of 24k row],1378.0,545.0
+pga_I,block,E,1083.0,10.0,100,160,1183.0,170.0,16000,16.0k 1 PGA [E] MOS-Cl; MIM-Cl = 27k sensitivity FAILs usable,1463.0,390.0
+pga_decap_I,block,E,1083.0,175.0,100,85,1183.0,260.0,8500,"8.5k reserve beside PGA (from free pool, not ledger) [P]",1463.0,555.0
+int1_N,block,M,1203.0,10.0,154,156,1357.0,166.0,24024,"drawn 154x156 CC array, dummy ring inside [M]",1583.0,390.0
+switches_N,block,E,1203.0,171.0,154,43.29025974025974,1357.0,214.29025974025973,6666.700000000001,"6.667k/ch [E] undesigned, 1.8/3.3V crossing NOT_STARTED",1583.0,551.0
+comp_N,block,U,1203.0,219.29025974025973,154,32.467532467532465,1357.0,251.7577922077922,5000.0,5.0k/ch [U] no drawn cell,1583.0,599.2902597402597
+ota1_N,block,E,1362.0,10.0,100.0,122.395,1462.0,132.39499999999998,12239.5,12.240k [E]; common-centroid input pair + dummy ring inside [P],1742.0,390.0
+ota2_N,block,E,1362.0,137.39499999999998,100.0,122.395,1462.0,259.78999999999996,12239.5,12.240k [E],1742.0,517.395
+int2_N,block,E,1467.0,10.0,60,150,1527.0,160.0,9000,"9.0k/ch [E] scaled unit, PCell regen required",1847.0,390.0
+decap_N,block,E,1467.0,165.0,80,95,1547.0,260.0,7600,7.6k local decap share [P split of 24k row],1847.0,545.0
+east_reserve,reserve,P,1552.0,10.0,93.0,255.0,1645.0,265.0,23715.0,unassigned reserve / ECO + east routing escape [P],1932.0,390.0
+corr_north_bias,corridor,P,365,253.0,1280.0,12,1645.0,265.0,15360.0,"bias/reference distribution corridor along north usable edge [P]; overlaps block tops in plan view = M4/M5 over-block routing, coupling [U]",745.0,633.0
+corr_vert_0,corridor,P,365.0,10.0,10,255.0,375.0,265.0,2550.0,vertical guard/substrate + crossing corridor [P],745.0,390.0
+corr_vert_1,corridor,P,721.5,10.0,10,255.0,731.5,265.0,2550.0,vertical guard/substrate + crossing corridor [P],1101.5,390.0
+corr_vert_2,corridor,P,1190.5,10.0,10,255.0,1200.5,265.0,2550.0,vertical guard/substrate + crossing corridor [P],1570.5,390.0

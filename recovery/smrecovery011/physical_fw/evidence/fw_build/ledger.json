@@ -1,0 +1,54 @@
+{
+ "cap": 2,
+ "spent": 2,
+ "remaining": 0,
+ "build1": {
+  "result": "PASS reproducible",
+  "elf": {
+   "bytes": 25892,
+   "sha256": "82afc21c81f2a4fb43bba806e9e14d02b98706b5b470e5edb4f348d4234b39b6"
+  },
+  "bin": {
+   "bytes": 14718,
+   "sha256": "03362eb72fa2e02f0d89aaafdc033c3d1b4ece633300530e0f3289202012d17e"
+  },
+  "hex": {
+   "bytes": 36864,
+   "sha256": "3522bc019c56b473f3d06ba1a6f92a57e59bbc4e95c10c19668fbef77d6e11ad"
+  },
+  "identical_to_reference": "elf/bin/hex sha256 all match fw/soc_fw.elf 82afc21c..., fw/soc_fw.bin 03362eb7..., tb/soc_fw.hex 3522bc01...",
+  "text_section_B": 14718,
+  "bss_B": 1796,
+  "gate_max_B": 14745,
+  "gate_margin_B": 27,
+  "reserve_B": 1666
+ },
+ "build2": {
+  "result": "FAIL harness defect, no size measured",
+  "cause": "grep -v 14745 removed a comment line inside /* */ in soc_fw.ld copy, ld.lld parse error at soc_fw_meas.ld:51; compile/link of authz sources never reached measurement",
+  "rerun": "NOT rerun: cap-2 spent; corrected script (grep ASSERT.*14745) ready, needs owner re-approval cap-1 retry",
+  "intended": "baseline+authz/audit/keychange 15 roots + sec_provision root, -flto, meas ld"
+ },
+ "arithmetic_preserved_failure": {
+  "baseline_B": 14718,
+  "authz_audit_keychange_host_per_object_B": 838,
+  "authz_linked_host_B": 832,
+  "integrated_estimate_B": 15556,
+  "integrated_linked_estimate_B": 15550,
+  "gate_max_B": 14745,
+  "gate_shortfall_B": 811,
+  "gate_shortfall_linked_B": 805,
+  "imem_B": 16384,
+  "reserve_after_B": 828,
+  "reserve_after_pct": 5.05,
+  "excluded_U": [
+   "sec_provision integrated LTO delta (read_prov 182B already resident in baseline [M])",
+   "DLMS dispatch/SET glue",
+   "session FSM+lockout",
+   "pf_ops/NOR audit medium policy (flash/pf helpers already resident [M])",
+   "bias_valid FW cost",
+   "alignment"
+  ]
+ },
+ "verdict": "Reserve gate FAIL preserved (>=811B short); baseline reproducibility PASS byte-identical; integrated size NOT measured this cap"
+}
