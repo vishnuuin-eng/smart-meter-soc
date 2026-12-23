@@ -1,0 +1,65 @@
+toolchain: Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+== ld preflight diff (must be exactly the ASSERT line) ==
+54d53
+<     ASSERT(SIZEOF(.text) + SIZEOF(.data) <= 14745, "firmware breaks 10% imem reserve (CP002-06)")
+diff_rc=1
+lines_removed=1
+   text	   data	    bss	    dec	    hex	filename
+  16148	      0	   1852	  18000	   4650	fw/soc_fw.elf
+fw/soc_fw.elf  :
+section                size    addr
+.text                 16016       0
+.mailbox                132   16384
+.data                     0   16516
+.bss                   1852   16520
+.riscv.attributes        63       0
+.comment                113       0
+Total                 18176
+
+
+imem reserve: 368 B (2.2% of 16 KB; CP002-06 target >= 1639 B / image <= 14745 B)
+tb/soc_fw.hex: 16384 bytes image (4096 words), code+rodata+data-load = 16016 B
+BUILD_RC=0
+-rwxrwx--- 1 root root 16016 Dec 23 03:59 /tmp/m012_cap1.5VbKJO/fw/soc_fw.bin
+-rwxrwx--- 1 root root 27124 Dec 23 03:59 /tmp/m012_cap1.5VbKJO/fw/soc_fw.elf
+-rw-rw---- 1 root root 36864 Dec 23 03:59 /tmp/m012_cap1.5VbKJO/tb/soc_fw.hex
+a48958ba9a5e13160587979c4aeab89abdd7b5f1a0fa450bc5678ce4dd9bec58  /tmp/m012_cap1.5VbKJO/fw/soc_fw.elf
+2707e9f1decadb1205a15ac69a63ef8a53e9099d998a2d6238dcc2897a787e6e  /tmp/m012_cap1.5VbKJO/fw/soc_fw.bin
+758a1e8d4dfd643c6d19c9d56d20dc240c4a5f5e8ef4c9d6797699f8177f3dd1  /tmp/m012_cap1.5VbKJO/tb/soc_fw.hex
+== reference baseline artifacts (011 build1, byte-identical) ==
+82afc21c81f2a4fb43bba806e9e14d02b98706b5b470e5edb4f348d4234b39b6  /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/fw/soc_fw.elf
+03362eb72fa2e02f0d89aaafdc033c3d1b4ece633300530e0f3289202012d17e  /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/fw/soc_fw.bin
+3522bc019c56b473f3d06ba1a6f92a57e59bbc4e95c10c19668fbef77d6e11ad  /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/soc_fw.hex
+-rwxrwx--- 1 root nogroup 14718 Dec 20 12:08 /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/fw/soc_fw.bin
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/fw/soc_fw.elf  :
+section                size    addr
+.text                 14718       0
+.mailbox                132   16384
+.data                     0   16516
+.bss                   1796   16520
+.riscv.attributes        63       0
+.comment                113       0
+Total                 16822
+
+
+== integrated authz/sec symbols ==
+00003c80 00000092 T audit_commit
+00003d22 0000000a T audit_denied_count
+00003d2c 0000000a T audit_head_slot
+00003bdc 0000001a T audit_init
+00003d12 00000010 T audit_note_denied
+00003bf6 00000022 T audit_ready
+00003c18 00000068 T audit_reserve
+00003b34 00000022 T authz_channel_allowed
+00003ab6 0000007e T authz_decide
+00003b56 0000001c T authz_is_mutating
+00003b72 0000006a T authz_mutation_trace_ok
+00003d36 00000024 T counter_fresh_check
+00003d6c 00000026 T keychange_begin
+00003d92 00000024 T keychange_commit
+00003d5a 00000012 T keychange_init
+000038de 000000b2 t read_prov
+00003700 000001de T sec_provision
+== baseline sec symbols ==
+000037aa 000000b6 t read_prov
+00003704 000000a6 t sec_rng

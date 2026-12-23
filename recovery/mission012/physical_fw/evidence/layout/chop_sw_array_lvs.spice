@@ -1,0 +1,15 @@
+* NGSPICE file created from chop_sw_array_flat.ext - technology: gf180mcuD
+
+.subckt chop_sw_array_flat INP INN OUTP OUTN PHI PHIB VSS
+X0 OUTN PHI INN VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X1 OUTN PHIB INP VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X2 OUTP PHIB INN VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X3 OUTP PHIB INN VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X4 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=17.6p ps=83.52u w=10u l=2u
+X5 OUTN PHIB INP VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X6 OUTN PHI INN VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X7 OUTP PHI INP VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X8 OUTP PHI INP VSS nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+X9 VSS VSS VSS VSS nfet_03v3 ad=4.4p pd=20.88u as=0 ps=0 w=10u l=2u
+.ends
+

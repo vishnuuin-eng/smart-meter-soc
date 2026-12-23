@@ -1,0 +1,19 @@
+* NGSPICE file created from chop_sw_array.ext - technology: gf180mcuD
+
+.subckt nfet_03v3_DA94CU a_200_n1000# a_n288_n1000# a_n200_n1092# a_n426_n1186#
+X0 a_200_n1000# a_n200_n1092# a_n288_n1000# a_n426_n1186# nfet_03v3 ad=4.4p pd=20.88u as=4.4p ps=20.88u w=10u l=2u
+.ends
+
+.subckt chop_sw_array INP INN OUTP OUTN PHI PHIB VSS
+Xu5_D OUTP INN PHIB VSS nfet_03v3_DA94CU
+Xu3_C OUTN INP PHIB VSS nfet_03v3_DA94CU
+Xu1_A OUTP INP PHI VSS nfet_03v3_DA94CU
+Xu8_A OUTP INP PHI VSS nfet_03v3_DA94CU
+Xu0_X VSS VSS VSS VSS nfet_03v3_DA94CU
+Xu9_X VSS VSS VSS VSS nfet_03v3_DA94CU
+Xu6_C OUTN INP PHIB VSS nfet_03v3_DA94CU
+Xu4_D OUTP INN PHIB VSS nfet_03v3_DA94CU
+Xu2_B OUTN INN PHI VSS nfet_03v3_DA94CU
+Xu7_B OUTN INN PHI VSS nfet_03v3_DA94CU
+.ends
+

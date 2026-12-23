@@ -1,0 +1,106 @@
+{
+ "cap": 1,
+ "spent": 1,
+ "remaining": 0,
+ "build": "baseline+authz/audit/keychange 15 roots+sec_provision root, -flto, meas ld (reserve ASSERT line removed only, diff-verified)",
+ "integrated": {
+  "elf": {
+   "bytes": 27124,
+   "sha256": "a48958ba9a5e13160587979c4aeab89abdd7b5f1a0fa450bc5678ce4dd9bec58"
+  },
+  "bin": {
+   "bytes": 16016,
+   "sha256": "2707e9f1decadb1205a15ac69a63ef8a53e9099d998a2d6238dcc2897a787e6e"
+  },
+  "hex": {
+   "bytes": 36864,
+   "sha256": "758a1e8d4dfd643c6d19c9d56d20dc240c4a5f5e8ef4c9d6797699f8177f3dd1"
+  }
+ },
+ "baseline_ref": {
+  "elf": {
+   "bytes": 25892,
+   "sha256": "82afc21c81f2a4fb43bba806e9e14d02b98706b5b470e5edb4f348d4234b39b6"
+  },
+  "bin": {
+   "bytes": 14718,
+   "sha256": "03362eb72fa2e02f0d89aaafdc033c3d1b4ece633300530e0f3289202012d17e"
+  },
+  "hex": {
+   "bytes": 36864,
+   "sha256": "3522bc019c56b473f3d06ba1a6f92a57e59bbc4e95c10c19668fbef77d6e11ad"
+  }
+ },
+ "authz_symbols_B": {
+  "authz_decide": 126,
+  "authz_channel_allowed": 34,
+  "authz_is_mutating": 28,
+  "authz_mutation_trace_ok": 106,
+  "audit_init": 26,
+  "audit_ready": 34,
+  "audit_reserve": 104,
+  "audit_commit": 146,
+  "audit_note_denied": 16,
+  "audit_denied_count": 10,
+  "audit_head_slot": 10,
+  "counter_fresh_check": 36,
+  "keychange_init": 18,
+  "keychange_begin": 38,
+  "keychange_commit": 36
+ },
+ "authz_symbol_sum_B": 768,
+ "sec_provision_B": 478,
+ "baseline_sec_symbols_B": {
+  "sec_rng": 166
+ },
+ "symbol_delta_B": {
+  "sec_provision": 478,
+  "audit_commit": 146,
+  "authz_decide": 126,
+  "authz_mutation_trace_ok": 106,
+  "audit_reserve": 104,
+  "k_cmds": 40,
+  "keychange_begin": 38,
+  "counter_fresh_check": 36,
+  "keychange_commit": 36,
+  "audit_ready": 34,
+  "authz_channel_allowed": 34,
+  "g_pending": 32,
+  "authz_is_mutating": 28,
+  "audit_init": 26,
+  "OUTLINED_FUNCTION_8": 22,
+  "keychange_init": 18,
+  "audit_note_denied": 16,
+  "boot_init": 12,
+  "OUTLINED_FUNCTION_7": 10,
+  "audit_denied_count": 10,
+  "audit_head_slot": 10,
+  "OUTLINED_FUNCTION_4": 4,
+  "g_capacity": 4,
+  "g_denied": 4,
+  "g_head": 4,
+  "g_next_seq": 4,
+  "g_write": 4,
+  "blk_hook": 2,
+  "sec_rng": 2,
+  "g_reserved": 1,
+  "metrology_window_isr": -4,
+  "read_prov": -4,
+  "OUTLINED_FUNCTION_6": -8,
+  "OUTLINED_FUNCTION_5": -10,
+  "flash_program": -14
+ },
+ "symbols_removed_B": {},
+ "sizes": {
+  "baseline_B": 14718,
+  "integrated_B": 16016,
+  "delta_B": 1298,
+  "gate_max_B": 14745,
+  "baseline_gate_margin_B": 27,
+  "integrated_gate_margin_B": -1271,
+  "imem_B": 16384,
+  "integrated_reserve_B": 368,
+  "integrated_reserve_pct": 2.25,
+  "baseline_reserve_pct": 10.17
+ }
+}

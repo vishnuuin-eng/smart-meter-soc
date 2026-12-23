@@ -1,0 +1,13 @@
+* MISSION012 golden: chopper switch array, 4 switches x2u W10/L2 + 2 dummies, X A B C D D C B A X
+.subckt chop_sw_array INP INN OUTP OUTN PHI PHIB VSS
+XA1 INP PHI OUTP VSS nfet_03v3 w=10u l=2u m=1 par=1
+XA2 INP PHI OUTP VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB1 INN PHI OUTN VSS nfet_03v3 w=10u l=2u m=1 par=1
+XB2 INN PHI OUTN VSS nfet_03v3 w=10u l=2u m=1 par=1
+XC1 INP PHIB OUTN VSS nfet_03v3 w=10u l=2u m=1 par=1
+XC2 INP PHIB OUTN VSS nfet_03v3 w=10u l=2u m=1 par=1
+XD1 INN PHIB OUTP VSS nfet_03v3 w=10u l=2u m=1 par=1
+XD2 INN PHIB OUTP VSS nfet_03v3 w=10u l=2u m=1 par=1
+XX1 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+XX2 VSS VSS VSS VSS nfet_03v3 w=10u l=2u m=1 par=1
+.ends

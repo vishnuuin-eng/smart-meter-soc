@@ -1,0 +1,973 @@
+{
+ "schema": "mission012/analog/1.0",
+ "budget": {
+  "cap_ngspice": 24,
+  "spent": 24,
+  "basis": "fresh shared cap, all invocations incl failed counted; one pre-sim FileNotFound (ngspice PATH) invoked no simulator, not counted"
+ },
+ "ledger": [
+  {
+   "n": 1,
+   "name": "chop_tt27_inI2dnb_mos",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 4.1
+  },
+  {
+   "n": 2,
+   "name": "chop_ffm40_inI2dnb_mos",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 3.9
+  },
+  {
+   "n": 3,
+   "name": "chop_ssm40_inI2dnb_mos",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "n": 4,
+   "name": "chop_tt27_inI2dnb_mosS",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 3.9
+  },
+  {
+   "n": 5,
+   "name": "chop_ffm40_inI2dnb_r25p2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 2.2
+  },
+  {
+   "n": 6,
+   "name": "chop_ssm40_inI2dnb_r16p8",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 2.2
+  },
+  {
+   "n": 7,
+   "name": "chop_ff125_inI2dnb_r25p2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 2.2
+  },
+  {
+   "n": 8,
+   "name": "chop_tt27_inI15dnb",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 2.2
+  },
+  {
+   "n": 9,
+   "name": "chop_ffm40_inI15dnb",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 2.2
+  },
+  {
+   "n": 10,
+   "name": "chop_ssm40_inI15dnb",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 2.3
+  },
+  {
+   "n": 11,
+   "name": "chop_tt27_inI2dnb_mc1",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 3.3
+  },
+  {
+   "n": 12,
+   "name": "chop_ffm40_inI2dnb_mc1",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "n": 13,
+   "name": "chop_tt27_inI2dnb_mis1mv",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 3.6
+  },
+  {
+   "n": 14,
+   "name": "chop_tt27_inI2dnb_mc2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 3.6
+  },
+  {
+   "n": 15,
+   "name": "pga_cf1_tt_acnoise",
+   "kind": "pga_acnoise",
+   "rc": 0,
+   "wall_s": 0.2
+  },
+  {
+   "n": 16,
+   "name": "pga_cf1_ss125_acnoise",
+   "kind": "pga_acnoise",
+   "rc": 0,
+   "wall_s": 0.1
+  },
+  {
+   "n": 17,
+   "name": "pga_cf1_tt_fnoicor1_acnoise",
+   "kind": "pga_acnoise",
+   "rc": 0,
+   "wall_s": 0.1
+  },
+  {
+   "n": 18,
+   "name": "pga_cf1_tt_mossw_acnoise",
+   "kind": "pga_acnoise",
+   "rc": 0,
+   "wall_s": 0.1
+  },
+  {
+   "n": 19,
+   "name": "pga_cf1_tt_rst_step",
+   "kind": "pga_tran",
+   "rc": 0,
+   "wall_s": 2.9
+  },
+  {
+   "n": 20,
+   "name": "pga_cf1_ff125_rst_leak1p",
+   "kind": "pga_tran",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "n": 21,
+   "name": "pga_cf1_tt_rst_leak10p",
+   "kind": "pga_tran",
+   "rc": 0,
+   "wall_s": 2.7
+  },
+  {
+   "n": 22,
+   "name": "pga_cf1_tt_rst_svstep",
+   "kind": "pga_tran",
+   "rc": 0,
+   "wall_s": 2.9
+  },
+  {
+   "n": 23,
+   "name": "pga_cf1_tt_moschop_rst_step",
+   "kind": "pga_tran",
+   "rc": 0,
+   "wall_s": 5.7
+  },
+  {
+   "n": 24,
+   "name": "pga_cf1_ff125_rst_railed_ic",
+   "kind": "pga_tran",
+   "rc": 0,
+   "wall_s": 3.0
+  }
+ ],
+ "batches": {
+  "results_chop_in15.json": [
+   {
+    "name": "chop_tt27_inI15dnb",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "variant": "in15",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000219833,
+     "v(out)": 1.649996,
+     "v(nb_cascn)": 1.152461
+    },
+    "power_op_mW": 0.7254,
+    "pair_avg_uv": [
+     317.52,
+     317.59,
+     317.58,
+     317.56
+    ],
+    "D_pair_mean_uv": 317.56,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0038,
+    "asym_mean_mV": -0.2234,
+    "nb_mean_V": 1.1525,
+    "nb_pkpk_mV": 40.5,
+    "idd_tran_mean_uA": 218.19,
+    "power_tran_mW": 0.72
+   },
+   {
+    "name": "chop_ffm40_inI15dnb",
+    "corner": "ffm40",
+    "temp_C": -40,
+    "vdd_V": 3.6,
+    "variant": "in15",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000219979,
+     "v(out)": 1.650003,
+     "v(nb_cascn)": 1.063419
+    },
+    "power_op_mW": 0.7919,
+    "pair_avg_uv": [
+     229.71,
+     229.65,
+     229.6,
+     229.54
+    ],
+    "D_pair_mean_uv": 229.62,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0047,
+    "asym_mean_mV": 0.4091,
+    "nb_mean_V": 1.0634,
+    "nb_pkpk_mV": 43.2,
+    "idd_tran_mean_uA": 218.42,
+    "power_tran_mW": 0.7863
+   },
+   {
+    "name": "chop_ssm40_inI15dnb",
+    "corner": "ssm40",
+    "temp_C": -40,
+    "vdd_V": 3.0,
+    "variant": "in15",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000219099,
+     "v(out)": 1.649904,
+     "v(nb_cascn)": 1.292193
+    },
+    "power_op_mW": 0.6573,
+    "pair_avg_uv": [
+     473.87,
+     473.7,
+     473.52,
+     473.34
+    ],
+    "D_pair_mean_uv": 473.61,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0723,
+    "asym_mean_mV": -1.8134,
+    "nb_mean_V": 1.2923,
+    "nb_pkpk_mV": 27.2,
+    "idd_tran_mean_uA": 218.04,
+    "power_tran_mW": 0.6541
+   }
+  ],
+  "results_chop_mc.json": [
+   {
+    "name": "chop_tt27_inI2dnb_mc1",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "variant": "mc=12345",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000269575,
+     "v(out)": 1.649546,
+     "v(nb_cascn)": 1.149445
+    },
+    "power_op_mW": 0.8896,
+    "pair_avg_uv": [
+     91.86,
+     91.86,
+     91.85,
+     91.84
+    ],
+    "D_pair_mean_uv": 91.85,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.1511,
+    "asym_mean_mV": -0.4403,
+    "nb_mean_V": 1.1494,
+    "nb_pkpk_mV": 48.8,
+    "idd_tran_mean_uA": 267.48,
+    "power_tran_mW": 0.8827
+   },
+   {
+    "name": "chop_ffm40_inI2dnb_mc1",
+    "corner": "ffm40",
+    "temp_C": -40,
+    "vdd_V": 3.6,
+    "variant": "mc=12345",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.00026984,
+     "v(out)": 1.649598,
+     "v(nb_cascn)": 1.06024
+    },
+    "power_op_mW": 0.9714,
+    "pair_avg_uv": [
+     345.05,
+     345.02,
+     344.99,
+     344.97
+    ],
+    "D_pair_mean_uv": 345.01,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.1242,
+    "asym_mean_mV": 0.1629,
+    "nb_mean_V": 1.0602,
+    "nb_pkpk_mV": 46.5,
+    "idd_tran_mean_uA": 267.91,
+    "power_tran_mW": 0.9645
+   },
+   {
+    "name": "chop_tt27_inI2dnb_mis1mv",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "variant": "mis1mv",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000269295,
+     "v(out)": 1.650011,
+     "v(nb_cascn)": 1.152461
+    },
+    "power_op_mW": 0.8887,
+    "pair_avg_uv": [
+     196.2,
+     196.19,
+     196.17,
+     196.15
+    ],
+    "D_pair_mean_uv": 196.18,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0008,
+    "asym_mean_mV": 0.8379,
+    "nb_mean_V": 1.1525,
+    "nb_pkpk_mV": 48.9,
+    "idd_tran_mean_uA": 267.21,
+    "power_tran_mW": 0.8818
+   }
+  ],
+  "results_chop_mc_seed2.json": [
+   {
+    "name": "chop_tt27_inI2dnb_mc2",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "variant": "mc=777",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.00026945,
+     "v(out)": 1.649489,
+     "v(nb_cascn)": 1.15732
+    },
+    "power_op_mW": 0.8892,
+    "pair_avg_uv": [
+     17.88,
+     17.88,
+     17.88,
+     17.88
+    ],
+    "D_pair_mean_uv": 17.88,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0298,
+    "asym_mean_mV": -1.6112,
+    "nb_mean_V": 1.1573,
+    "nb_pkpk_mV": 48.7,
+    "idd_tran_mean_uA": 267.37,
+    "power_tran_mW": 0.8823
+   }
+  ],
+  "results_chop_mos.json": [
+   {
+    "name": "chop_tt27_inI2dnb_mos",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "variant": "mos",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000269281,
+     "v(out)": 1.649998,
+     "v(nb_cascn)": 1.152461
+    },
+    "power_op_mW": 0.8886,
+    "pair_avg_uv": [
+     -12456.72,
+     -12442.85,
+     -12427.76,
+     -12412.49
+    ],
+    "D_pair_mean_uv": -12434.95,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0428,
+    "asym_mean_mV": 0.0092,
+    "nb_mean_V": 1.1531,
+    "nb_pkpk_mV": 75.3,
+    "idd_tran_mean_uA": 268.42,
+    "power_tran_mW": 0.8858
+   },
+   {
+    "name": "chop_ffm40_inI2dnb_mos",
+    "corner": "ffm40",
+    "temp_C": -40,
+    "vdd_V": 3.6,
+    "variant": "mos",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000269483,
+     "v(out)": 1.637978,
+     "v(nb_cascn)": 1.063419
+    },
+    "power_op_mW": 0.9701,
+    "pair_avg_uv": [
+     -21315.66,
+     -21318.07,
+     -21301.44,
+     -21254.77
+    ],
+    "D_pair_mean_uv": -21297.49,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0483,
+    "asym_mean_mV": 0.6874,
+    "nb_mean_V": 1.0641,
+    "nb_pkpk_mV": 76.1,
+    "idd_tran_mean_uA": 268.61,
+    "power_tran_mW": 0.967
+   },
+   {
+    "name": "chop_ssm40_inI2dnb_mos",
+    "corner": "ssm40",
+    "temp_C": -40,
+    "vdd_V": 3.0,
+    "variant": "mos",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000267433,
+     "v(out)": 1.661564,
+     "v(nb_cascn)": 1.292193
+    },
+    "power_op_mW": 0.8023,
+    "pair_avg_uv": [
+     131386.06,
+     146582.22,
+     146290.95,
+     105266.09
+    ],
+    "D_pair_mean_uv": 132381.33,
+    "gate500_pass": false,
+    "ripple_pk_mv": 18.5414,
+    "asym_mean_mV": -6.5453,
+    "nb_mean_V": 1.2925,
+    "nb_pkpk_mV": 78.2,
+    "idd_tran_mean_uA": 264.9,
+    "power_tran_mW": 0.7947
+   }
+  ],
+  "results_chop_mos_small_tt.json": [
+   {
+    "name": "chop_tt27_inI2dnb_mosS",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "variant": "mosS",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000269087,
+     "v(out)": 1.649998,
+     "v(nb_cascn)": 1.152461
+    },
+    "power_op_mW": 0.888,
+    "pair_avg_uv": [
+     19799.62,
+     19765.15,
+     19750.83,
+     19721.46
+    ],
+    "D_pair_mean_uv": 19759.27,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.089,
+    "asym_mean_mV": -0.2224,
+    "nb_mean_V": 1.1528,
+    "nb_pkpk_mV": 70.3,
+    "idd_tran_mean_uA": 268.53,
+    "power_tran_mW": 0.8861
+   }
+  ],
+  "results_chop_rnb.json": [
+   {
+    "name": "chop_ffm40_inI2dnb_r25p2",
+    "corner": "ffm40",
+    "temp_C": -40,
+    "vdd_V": 3.6,
+    "variant": "rnb=25.2",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000269626,
+     "v(out)": 1.650003,
+     "v(nb_cascn)": 1.114241
+    },
+    "power_op_mW": 0.9707,
+    "pair_avg_uv": [
+     429.3,
+     429.26,
+     429.23,
+     429.22
+    ],
+    "D_pair_mean_uv": 429.25,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0038,
+    "asym_mean_mV": 0.4459,
+    "nb_mean_V": 1.1142,
+    "nb_pkpk_mV": 45.7,
+    "idd_tran_mean_uA": 267.73,
+    "power_tran_mW": 0.9638
+   },
+   {
+    "name": "chop_ssm40_inI2dnb_r16p8",
+    "corner": "ssm40",
+    "temp_C": -40,
+    "vdd_V": 3.0,
+    "variant": "rnb=16.8",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000263875,
+     "v(out)": 1.64846,
+     "v(nb_cascn)": 1.241757
+    },
+    "power_op_mW": 0.7916,
+    "pair_avg_uv": [
+     51.19,
+     51.1,
+     51.01,
+     50.92
+    ],
+    "D_pair_mean_uv": 51.06,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.2061,
+    "asym_mean_mV": -2.4263,
+    "nb_mean_V": 1.2419,
+    "nb_pkpk_mV": 28.0,
+    "idd_tran_mean_uA": 261.9,
+    "power_tran_mW": 0.7857
+   },
+   {
+    "name": "chop_ff125_inI2dnb_r25p2",
+    "corner": "ff125",
+    "temp_C": 125,
+    "vdd_V": 3.6,
+    "variant": "rnb=25.2",
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000269898,
+     "v(out)": 1.650009,
+     "v(nb_cascn)": 1.046131
+    },
+    "power_op_mW": 0.9716,
+    "pair_avg_uv": [
+     349.43,
+     349.42,
+     349.39,
+     349.36
+    ],
+    "D_pair_mean_uv": 349.4,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0108,
+    "asym_mean_mV": 0.7166,
+    "nb_mean_V": 1.0462,
+    "nb_pkpk_mV": 57.1,
+    "idd_tran_mean_uA": 269.3,
+    "power_tran_mW": 0.9695
+   }
+  ],
+  "results_pga_ac.json": [
+   {
+    "name": "pga_cf1_tt_acnoise",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "mos_static": false,
+    "fnoicor": 0,
+    "op": {
+     "i(vdd)": -0.0001465,
+     "v(out)": 1.649997,
+     "v(n1)": 1.649999,
+     "v(nb_cascn)": 1.231191
+    },
+    "idd_op_uA": 146.5,
+    "power_op_mW": 0.4834,
+    "gain": {
+     "1": 7.9985,
+     "10": 7.9995,
+     "50": 7.9996,
+     "500": 7.9995,
+     "5000": 7.9985,
+     "102400": 7.5903
+    },
+    "bw_3db_Hz": 316816,
+    "gain_enbw_Hz": 469897,
+    "inoise_nV_rtHz": {
+     "10": 576.02,
+     "50": 242.09,
+     "500": 73.03,
+     "102400": 16.08
+    },
+    "stationary_inoise_uV_40_500Hz": 2.5325,
+    "chopped_est_uV": 0.3595,
+    "alias_est_uV": 0.3851,
+    "pga_nd_est_uV": 0.5268,
+    "total_nd_est_uV": 0.6653,
+    "sndr20_est_dB": 86.55
+   },
+   {
+    "name": "pga_cf1_ss125_acnoise",
+    "corner": "ss125",
+    "temp_C": 125,
+    "vdd_V": 3.0,
+    "rc": 0,
+    "mos_static": false,
+    "fnoicor": 0,
+    "op": {
+     "i(vdd)": -0.000146308,
+     "v(out)": 1.649992,
+     "v(n1)": 1.649995,
+     "v(nb_cascn)": 1.243595
+    },
+    "idd_op_uA": 146.31,
+    "power_op_mW": 0.4389,
+    "gain": {
+     "1": 7.9976,
+     "10": 7.9986,
+     "50": 7.9986,
+     "500": 7.9986,
+     "5000": 7.9969,
+     "102400": 7.3386
+    },
+    "bw_3db_Hz": 251648,
+    "gain_enbw_Hz": 363402,
+    "inoise_nV_rtHz": {
+     "10": 681.61,
+     "50": 285.86,
+     "500": 86.27,
+     "102400": 20.91
+    },
+    "stationary_inoise_uV_40_500Hz": 2.9885,
+    "chopped_est_uV": 0.4676,
+    "alias_est_uV": 0.4405,
+    "pga_nd_est_uV": 0.6424,
+    "total_nd_est_uV": 0.7601,
+    "sndr20_est_dB": 85.39
+   },
+   {
+    "name": "pga_cf1_tt_fnoicor1_acnoise",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "mos_static": false,
+    "fnoicor": 1,
+    "op": {
+     "i(vdd)": -0.0001465,
+     "v(out)": 1.649997,
+     "v(n1)": 1.649999,
+     "v(nb_cascn)": 1.231191
+    },
+    "idd_op_uA": 146.5,
+    "power_op_mW": 0.4834,
+    "gain": {
+     "1": 7.9985,
+     "10": 7.9995,
+     "50": 7.9996,
+     "500": 7.9995,
+     "5000": 7.9985,
+     "102400": 7.5903
+    },
+    "bw_3db_Hz": 316816,
+    "gain_enbw_Hz": 469897,
+    "inoise_nV_rtHz": {
+     "10": 1946.01,
+     "50": 820.07,
+     "500": 242.1,
+     "102400": 21.79
+    },
+    "stationary_inoise_uV_40_500Hz": 8.5288,
+    "chopped_est_uV": 0.4872,
+    "alias_est_uV": 0.5219,
+    "pga_nd_est_uV": 0.7139,
+    "total_nd_est_uV": 0.8214,
+    "sndr20_est_dB": 84.72
+   },
+   {
+    "name": "pga_cf1_tt_mossw_acnoise",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "mos_static": true,
+    "fnoicor": 0,
+    "op": {
+     "i(vdd)": -0.000146498,
+     "v(out)": 1.649751,
+     "v(n1)": 1.649999,
+     "v(nb_cascn)": 1.231191
+    },
+    "idd_op_uA": 146.5,
+    "power_op_mW": 0.4834,
+    "gain": {
+     "1": 7.9985,
+     "10": 7.9995,
+     "50": 7.9995,
+     "500": 7.9995,
+     "5000": 7.9984,
+     "102400": 7.5718
+    },
+    "bw_3db_Hz": 316816,
+    "gain_enbw_Hz": 458622,
+    "inoise_nV_rtHz": {
+     "10": 591.92,
+     "50": 248.87,
+     "500": 75.14,
+     "102400": 16.78
+    },
+    "stationary_inoise_uV_40_500Hz": 2.6042,
+    "chopped_est_uV": 0.3753,
+    "alias_est_uV": 0.3971,
+    "pga_nd_est_uV": 0.5464,
+    "total_nd_est_uV": 0.6809,
+    "sndr20_est_dB": 86.35
+   }
+  ],
+  "results_pga_tran1.json": [
+   {
+    "name": "pga_cf1_tt_rst_step",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "mode": "rst_step",
+    "rc": 0,
+    "cycle_means_V": [
+     1.651151,
+     1.656134,
+     1.517008,
+     1.506345,
+     1.511447,
+     1.516548
+    ],
+    "out_pre_mean_V": 1.656292,
+    "out_pre_pp_mV": 6.419,
+    "out_post_mean_V": 1.517212,
+    "out_post_pp_mV": 5.267,
+    "offset_inref_uV_pre": 786.5,
+    "idd_mean_uA": 146.18,
+    "power_mW": 0.4824,
+    "out_min_V": 1.5,
+    "out_max_V": 1.6599,
+    "droop_slope_uV_per_us_cyc2end": 38.113
+   },
+   {
+    "name": "pga_cf1_ff125_rst_leak1p",
+    "corner": "ff125",
+    "temp_C": 125,
+    "vdd_V": 3.6,
+    "mode": "rst_leak1p",
+    "rc": 0,
+    "cycle_means_V": [
+     1.650859,
+     1.654456,
+     1.658133,
+     1.661884,
+     1.665642,
+     1.6694
+    ],
+    "out_pre_mean_V": 1.654568,
+    "out_pre_pp_mV": 4.969,
+    "out_post_mean_V": 1.669853,
+    "out_post_pp_mV": 4.015,
+    "offset_inref_uV_pre": 570.9,
+    "idd_mean_uA": 143.24,
+    "power_mW": 0.5157,
+    "out_min_V": 1.65,
+    "out_max_V": 1.6723,
+    "droop_slope_uV_per_us_cyc2end": 384.602
+   },
+   {
+    "name": "pga_cf1_tt_rst_leak10p",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "mode": "rst_leak10p",
+    "rc": 0,
+    "cycle_means_V": [
+     1.651124,
+     1.656013,
+     1.661023,
+     1.666039,
+     1.671057,
+     1.676075
+    ],
+    "out_pre_mean_V": 1.656168,
+    "out_pre_pp_mV": 6.324,
+    "out_post_mean_V": 1.676725,
+    "out_post_pp_mV": 5.181,
+    "offset_inref_uV_pre": 771.0,
+    "idd_mean_uA": 146.34,
+    "power_mW": 0.4829,
+    "out_min_V": 1.6498,
+    "out_max_V": 1.6801,
+    "droop_slope_uV_per_us_cyc2end": 513.77
+   }
+  ],
+  "results_pga_tran2.json": [
+   {
+    "name": "pga_cf1_tt_rst_svstep",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "mode": "rst_svstep",
+    "rc": 0,
+    "cycle_means_V": [
+     1.651151,
+     1.656134,
+     1.661241,
+     1.657575,
+     1.66147,
+     1.666585
+    ],
+    "out_pre_mean_V": 1.656292,
+    "out_pre_pp_mV": 6.419,
+    "out_post_mean_V": 1.667247,
+    "out_post_pp_mV": 5.27,
+    "offset_inref_uV_pre": 786.5,
+    "idd_mean_uA": 146.33,
+    "power_mW": 0.4829,
+    "out_min_V": 1.6498,
+    "out_max_V": 1.6706,
+    "droop_slope_uV_per_us_cyc2end": 204.053
+   },
+   {
+    "name": "pga_cf1_tt_moschop_rst_step",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "mode": "mos_rst_step",
+    "rc": 0,
+    "cycle_means_V": [
+     1.636916,
+     1.592008,
+     1.40378,
+     1.343412,
+     1.299178,
+     1.254941
+    ],
+    "out_pre_mean_V": 1.590618,
+    "out_pre_pp_mV": 47.99,
+    "out_post_mean_V": 1.249257,
+    "out_post_pp_mV": 56.679,
+    "offset_inref_uV_pre": -7422.8,
+    "idd_mean_uA": 146.12,
+    "power_mW": 0.4822,
+    "out_min_V": 1.2207,
+    "out_max_V": 1.6602,
+    "droop_slope_uV_per_us_cyc2end": -5025.289
+   },
+   {
+    "name": "pga_cf1_ff125_rst_railed_ic",
+    "corner": "ff125",
+    "temp_C": 125,
+    "vdd_V": 3.6,
+    "mode": "rst_railed",
+    "rc": 0,
+    "cycle_means_V": [
+     1.626044,
+     1.654466,
+     1.658153,
+     1.661914,
+     1.665682,
+     1.669449
+    ],
+    "out_pre_mean_V": 1.654578,
+    "out_pre_pp_mV": 4.978,
+    "out_post_mean_V": 1.669903,
+    "out_post_pp_mV": 4.023,
+    "offset_inref_uV_pre": 572.3,
+    "idd_mean_uA": 143.63,
+    "power_mW": 0.5171,
+    "out_min_V": 0.3934,
+    "out_max_V": 1.6724,
+    "droop_slope_uV_per_us_cyc2end": 385.586
+   }
+  ]
+ },
+ "analytic": {
+  "mos_tg": {
+   "sizing_assumed": "nfet w20/l0.5 + pfet w40/l0.5 per switch (small: w5/w10), bulks to rails, rail-to-rail chop gates, no clock driver/dummy/compensation; integrator SC switches remain ideal ron20 (disclosed)",
+   "verdict": "FAIL both sizes tt (large -12.43mV, small +19.76mV vs 500uV gate), ff-40 -21.30mV, ss-40 +132.4mV; sign flip with size = Ron/settling vs charge-injection tradeoff, no robust size demonstrated"
+  },
+  "poly_r": {
+   "assumed_envelope": "+/-20% Rnb value (process+tempco lumped, NOT foundry poly model)",
+   "verdict": "PASS worst-direction corners: ff-40 R+20% D429, ss-40 R-20% D51, ff125 R+20% D349"
+  },
+  "mismatch": {
+   "foundry": "GF180 sw_stat_mismatch=1 (agauss delvto/mulu0), .options seed verified varying",
+   "draws": "tt seed12345 D92, seed777 D18 (nominal 187); ff-40 seed12345 D345 (nominal 434)",
+   "verdict": "shift magnitude 89-169uV in 3 draws > ff-40 nominal margin 66uV: MC risk real, n=2 tt draws, sigma/yield NOT qualified",
+   "deterministic_assumed": "mnc1 gate +1mV equiv Vth: D +9.2uV, asym +1.0mV (small)"
+  },
+  "in15_pareto": {
+   "tt": "D318 0.725mW vs inI2 D187 0.889mW",
+   "ffm40": "D230 0.792mW vs D434 0.970mW",
+   "ssm40": "D474 (margin 26uV) 0.657mW vs D251 0.802mW",
+   "verdict": "inI1.5 -18% power, PASS 3/3 measured corners (ss125/ff125 not run, cap); ss-40 margin binding, MC shift magnitude exceeds it"
+  },
+  "pga_noise": {
+   "measured_gain": "8.000 flat 1-5kHz (Cs8/Cf1/Csv0.25), BW 317kHz tt",
+   "inoise_102k_nV": {
+    "tt": 16.08,
+    "ss125": 20.91,
+    "tt_fnoicor1": 21.79,
+    "tt_mos_static": 16.78
+   },
+   "nd_est_uV": {
+    "tt": 0.527,
+    "ss125": 0.642,
+    "tt_fnoicor1": 0.714,
+    "tt_mos_static": 0.546
+   },
+   "sndr20_est_dB": {
+    "tt": 86.55,
+    "ss125": 85.39,
+    "tt_fnoicor1": 84.72,
+    "tt_mos_static": 86.35
+   },
+   "verdict": "011 rescale (0.603uV/85.8dB) refuted as estimate: inoise is input-referred, noise-gain ratio changes only 12/10.667->9.25/8. tt est PASS max 0.684, FAIL pref 0.50; fnoicor=1 est FAIL max and SNDR<85. Stationary PSD estimate only: CHOPPED_NOISE_BLOCKED, SNDR_NOT_QUALIFIED"
+  },
+  "pga_drift": {
+   "intrinsic_chop_drift_uV_per_us": {
+    "tt": 514,
+    "ff125": 385
+   },
+   "equiv_input_current_pA": {
+    "tt": 514,
+    "ff125": 385
+   },
+   "mechanism": "chopped input bias current ~Cg*2*Vos*fchop (5.0fC/cycle tt); 1-10pA leakage droop (1-10uV/us analytic) not separable, negligible vs intrinsic",
+   "servo_requirement": "out drift 0.514mV/us tt => correction every 0.19us for <100uV disturbance (011 analytic 100us at 1pA superseded); sv ramp -2.06mV/us; digital servo as drawn FAIL unless high-rate charge packets / continuous servo / drift compensation",
+   "sv_step_measured": "+40mV sv step => -10mV out (dout/dsv=-0.25 verified vs drift extrapolation)",
+   "reset": "ideal reset switch recovers railed IC (0.31V) ff125 by cycle1 (~10-20us); tt offset +787uV in-ref, ripple 6.4mVpp pre / 5.3mVpp post (ideal chop switches)",
+   "mos_chop_pga": "FAIL: drift -44mV/cycle, ripple 48-57mVpp, offset -7.42mV in-ref"
+  }
+ },
+ "verdicts": {
+  "chopper_mos_switches": "FAIL (both TG sizes, all measured corners) - 011 all-corner PASS was ideal-switch only, NOT realizable as drawn",
+  "chopper_poly_r": "PASS assumed +/-20% worst-direction (not foundry model)",
+  "chopper_mismatch_mc": "3 foundry draws PASS but shift > nominal margin; yield NOT qualified",
+  "in15_vs_in2": "inI1.5 Pareto: -18% power, ss-40 D474 margin 26uV binding",
+  "pga_gain_noise": "gain 8.000 measured; nd est tt 0.527uV / SNDR est 86.6dB (011 85.8 refuted as estimate); fnoicor=1 FAIL est; CHOPPED_NOISE_BLOCKED retained",
+  "pga_startup_reset": "reset recovery PASS (ideal switch); offset/ripple retained",
+  "pga_leakage_servo": "FAIL as drawn: intrinsic chop drift dominates leakage, servo rate requirement ~500x tighter than 011 analytic",
+  "CHOPPED_NOISE_BLOCKED": true,
+  "SNDR_NOT_QUALIFIED": true,
+  "production_approved": false
+ }
+}

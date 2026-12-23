@@ -1,0 +1,82 @@
+{
+ "frame": {
+  "strip_um": [
+   1650,
+   275
+  ],
+  "keepout_k": 453.75,
+  "usable_k": 420.75,
+  "reserve90_k": 408.375
+ },
+ "nominal_rows_k": {
+  "bandgap": 75.0,
+  "bias": 11.0,
+  "decap": 24.0,
+  "int1": 72.072,
+  "int2": 27.0,
+  "ota": 73.437,
+  "comp": 15.0,
+  "switches": 20.0
+ },
+ "subtotal_k": 317.509,
+ "routing_guard_k": 79.377,
+ "optionC": {
+  "pga0": {
+   "pga_k": 0.0,
+   "total_k": 396.886,
+   "keepout_margin_k": 56.864,
+   "usable_margin_k": 23.864,
+   "reserve90_margin_k": 11.489
+  },
+  "pga1_mosCl": {
+   "pga_k": 16.0,
+   "total_k": 412.886,
+   "keepout_margin_k": 40.864,
+   "usable_margin_k": 7.864,
+   "reserve90_margin_k": -4.511
+  },
+  "pga1_mimCl": {
+   "pga_k": 27.0,
+   "total_k": 423.886,
+   "keepout_margin_k": 29.864,
+   "usable_margin_k": -3.136,
+   "reserve90_margin_k": -15.511
+  },
+  "pga3_mosCl": {
+   "pga_k": 48.0,
+   "total_k": 444.886,
+   "keepout_margin_k": 8.864,
+   "usable_margin_k": -24.136,
+   "reserve90_margin_k": -36.511
+  }
+ },
+ "sub_rows_inside_existing": {
+  "cnb": {
+   "parent_row": "decap",
+   "parent_k": 24.0,
+   "cnb": "2pF REG noise-result cap [M requirement, 009/010]; drawn area [U] inside decap row, not additive, not deletable; locality is its function (010)"
+  },
+  "pga": {
+   "parent_row": "adder (not in 009 subtotal)",
+   "mosCl_k": 16.0,
+   "mimCl_k": 27.0,
+   "basis": "OTA ~4.5 + Cs/Cf 6.25 + Cl MOS ~4.4 + sw/route ~1 [E 009]; Cl MIM => 27k [E]; routing inside estimate, 25% on top would double-count ~4k (010)"
+  },
+  "chopper_core": {
+   "parent_row": "switches",
+   "parent_k": 20.0,
+   "per_ch_k": 1.269,
+   "x3_k": 3.806,
+   "label": "[M] drawn bbox mission012 (DRC/LVS per report)",
+   "remainder_k": 16.194,
+   "remainder_basis": "level shifters/drivers/bootstrap/charge-inj comp still undesigned [U/E]"
+  }
+ },
+ "unproven_geometry_k": {
+  "bandgap_U": 75.0,
+  "comp_U": 15.0,
+  "switches_remainder_E": 16.194,
+  "total": 106.194
+ },
+ "verdict": "Option C + PGA1 (MOS-Cl) usable margin +7.864k (1.9%), reserve-90% -4.511k FAIL (011, unchanged arithmetically); PGA1 MIM-Cl usable -3.136k FAIL. No closure claim."
+}

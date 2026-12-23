@@ -1,0 +1,198 @@
+{
+ "mission": "MISSION012 AEIC learning workstream",
+ "sims_run": 0,
+ "push": "none",
+ "context_011": "gate 6/6 defects, 7/7 controls, 0/9 FP; learning interpolation significant, OOD FAIL (retained)",
+ "prospective_gate": {
+  "findings": [
+   {
+    "rule": "R5",
+    "status": "PASS",
+    "detail": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/smrecovery011/evidence_learning/BLOCKER_REGISTER.json: parents 12 open, children 1 open + 2 corrected",
+    "kind": "real_artifact",
+    "plan": "BLOCKER_REGISTER.json"
+   },
+   {
+    "rule": "R6",
+    "status": "PASS",
+    "detail": "claim 'CHOP_MC_SCHEMATIC' limits disclosed",
+    "kind": "candidate_clean",
+    "plan": "chop_mc_clean"
+   },
+   {
+    "rule": "R6",
+    "status": "PASS",
+    "detail": "MC seed=12012 n=60",
+    "kind": "candidate_clean",
+    "plan": "chop_mc_clean"
+   },
+   {
+    "rule": "R6",
+    "status": "DEFECT",
+    "detail": "claim 'CHOP_PRODUCTION_READY' basis=ideal_elements with no applicability limits",
+    "kind": "seeded_draft_synthetic",
+    "plan": "chop_mc_seeded_draft"
+   },
+   {
+    "rule": "R6",
+    "status": "DEFECT",
+    "detail": "MC plan seed=None n=10: need recorded seed and n>=30",
+    "kind": "seeded_draft_synthetic",
+    "plan": "chop_mc_seeded_draft"
+   },
+   {
+    "rule": "R2",
+    "status": "PASS",
+    "detail": "Rf noise 0.123uVrms <= 0.683679uVrms, DC corner ok",
+    "kind": "candidate_clean",
+    "plan": "pga_servo_clean"
+   },
+   {
+    "rule": "R6",
+    "status": "PASS",
+    "detail": "claim 'PGA_ND_ESTIMATE' limits disclosed",
+    "kind": "candidate_clean",
+    "plan": "pga_servo_clean"
+   },
+   {
+    "rule": "R2",
+    "status": "DEFECT",
+    "detail": "unchopped Rf noise 1.228uVrms > budget 0.683679uVrms; need Rf>=3.23e+11ohm or servo/reset",
+    "kind": "seeded_draft_synthetic",
+    "plan": "pga_servo_seeded_draft"
+   },
+   {
+    "rule": "R6",
+    "status": "DEFECT",
+    "detail": "SNDR_QUALIFIED claimed without PSS/PNoise/tran-noise basis",
+    "kind": "seeded_draft_synthetic",
+    "plan": "pga_servo_seeded_draft"
+   },
+   {
+    "rule": "R4",
+    "status": "PASS",
+    "detail": "ledger: roll-up ok, computed 165.0kum2 fits_keepout=True (no fit claimed)",
+    "kind": "candidate_clean",
+    "plan": "afe_ledger_clean"
+   },
+   {
+    "rule": "R4",
+    "status": "DEFECT",
+    "detail": "ledger: roll-up defect +55.000kum2 (computed 385.000 vs stated 330.0); fit claimed but computed 385.0 > keepout 330.0kum2",
+    "kind": "seeded_draft_synthetic",
+    "plan": "afe_ledger_seeded_draft"
+   }
+  ],
+  "metrics": {
+   "real_artifacts_checked": 1,
+   "candidate_plans": 6,
+   "seeded_defects_caught": "5/5 checks DEFECT (synthetic drafts)",
+   "false_positives_on_clean": "0/6",
+   "late_same_class_defects": "UNKNOWN - mission012 sims not run yet",
+   "sims_avoided": "UNKNOWN - no real batch was stopped; seeded drafts are not savings",
+   "CPA": "UNKNOWN - no cost-per-accepted-outcome baseline; unchanged from 011"
+  }
+ },
+ "diagnosis_examples": {
+  "chop_bias_tracking": {
+   "label": "BIAS_NODE_TRACKING",
+   "confidence": "HIGH",
+   "missing_ablations": [],
+   "next_experiment": "sweep nb per corner; check fold saturation"
+  },
+  "servo_ldc": {
+   "label": "MEASUREMENT_ARTIFACT_LDC_PEAKING",
+   "confidence": "HIGH",
+   "missing_ablations": [],
+   "next_experiment": "re-measure with Rf DC path; sign separately"
+  },
+  "startup_undefined": {
+   "label": "STARTUP_STATE_UNDEFINED",
+   "confidence": "HIGH",
+   "missing_ablations": [],
+   "next_experiment": "add reset across Cf + servo preset, then separate leakage droop from rail recovery"
+  },
+  "abstain_missing_ablation": {
+   "label": "INSUFFICIENT_EVIDENCE",
+   "confidence": "ABSTAIN",
+   "missing_ablations": [
+    "zero_sig_uV",
+    "chop_off_uV"
+   ],
+   "next_experiment": "run ablation(s): zero_sig_uV, chop_off_uV"
+  }
+ },
+ "architecture": {
+  "pga": {
+   "choice": "PGAx8_DIGITAL_SERVO",
+   "rejected": {
+    "1": "downstream alone 3.2500uV >= total 0.795271uV (noiseless PGA still fails)",
+    "2": "downstream alone 1.6250uV >= total 0.795271uV (noiseless PGA still fails)",
+    "4": "downstream alone 0.8125uV >= total 0.795271uV (noiseless PGA still fails)",
+    "16": "Imax out 679mVpk > 0.9FS"
+   },
+   "margins": {
+    "pga_nd_max_uV": 0.683679,
+    "imax_out_mVpk": 339.44,
+    "crest_headroom_x": 1.178
+   },
+   "abstain": false
+  },
+  "nb": {
+   "choice": "PARTIAL_VTH_TRACKING_STACK",
+   "rejected": {
+    "CONSTANT_NB": "intersection [1.163,1.168]V width 0.005V < 50mV margin"
+   },
+   "margins": {
+    "intersection_V": [
+     1.163,
+     1.168
+    ]
+   },
+   "abstain": false
+  }
+ },
+ "sizing_holdout": {
+  "mirror_holdout_cases": 576,
+  "agent_spec_meet": 576,
+  "naive_fixedW_spec_meet": 12,
+  "abstained_in_grid": 0,
+  "worst_forward_err_frac": 0.000294,
+  "abstention_probes_refused": "4/4",
+  "diffpair_example": {
+   "block": "diffpair",
+   "params": {
+    "W_each_um": 12.1092,
+    "L_um": 1.7
+   },
+   "predicted": {
+    "gm_uS": 189.474,
+    "en_nV_sqrtHz": 10.825,
+    "sigma_Vos_mV": 1.0909,
+    "area_um2": 41.171
+   },
+   "abstain": false,
+   "reason": ""
+  },
+  "note": "analytic square-law inversion check; NOT transistor sim, NOT learning/OOD evidence"
+ },
+ "knowledge_registry": {
+  "entries": 7,
+  "ids": [
+   "KB-CHOP-001",
+   "KB-CHOP-002",
+   "KB-PGA-001",
+   "KB-PGA-002",
+   "KB-PGA-003",
+   "KB-SYS-001",
+   "KB-GATE-001"
+  ],
+  "all_have_limits": true
+ },
+ "metrics": {
+  "CPA": "UNKNOWN",
+  "sims_avoided": "UNKNOWN",
+  "OOD_learning": "FAIL retained from 008/011 context; no new learning claim this mission",
+  "production": "NOT approved; reserved gates untouched"
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "mission": "MISSION012",
+ "workstream": "evidence_learning",
+ "note": "012: MOS chop switch FAIL new evidence, PGA servo drift FAIL, FW integrated 16016B measured, chop layout DRC/LVS PASS cell only. 12 parents open 0 retired. Reserved preserved.",
+ "counts": {
+  "start_parents": 12,
+  "new_parents": 0,
+  "retired_parents": 0,
+  "open_parents": 12,
+  "children_discovered_009": 2,
+  "open_children": 1,
+  "corrected_children": 2,
+  "note": "011 recount: start12 + new0 - retired0 = open12 parents; 3 child rows = 1 open (pseudo-Rf) + 2 corrected (HEX pad, pack tail). Sensor-scaling reconciliation and R1-R5 gate recorded in measured/next fields, not as new children, to avoid double-counting across parallel 011 workstreams; parent may promote if it disagrees. Validated R5 gate.py."
+ },
+ "blockers": [
+  {
+   "id": "SM-P0-ADC-20MV",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SNDR>=85dB/500Hz at 20mVpk AFE input (OWNER-PRESERVED 011, not relaxed)",
+   "measured": "PGA cap gain7.99 nd est0.481-0.572uV total86.1-87.0dB ESTIMATED; pseudo-Rf 1.23uV blocker; chopped noise BLOCKED no PSS/PNoise; PGA input noise max 0.683679uVrms (009 budget, gate-verified 011). Sensor: 20mVpk=28.28Arms on 500uohm shunt (42.43mVpk@60A, PGAx8=339mVpk=0.85FS400, crest headroom 1.18x); OPTION_A scaling 5.333mVpk/Arms in tree conflicts (20mVpk=3.75Arms) - sensor unselected, freeze one scaling. Analytic 011: 20mV/85 NOT required for Class1 energy (noise term ~0.08% @0.05Ib/PF0.5/1s even at 3.25uV floor) but target preserved regardless; gain4 cannot meet it (3.25/4=0.8125>0.7953uV).",
+   "next": "PGA servo/reset Rf, cyclostationary noise, sensor selection + scaling freeze; target hardness settled by owner (preserved), do not re-raise relaxation",
+   "children": [
+    {
+     "id": "SM-P0-ADC-20MV.PSEUDO-RF",
+     "status": "FAIL",
+     "discovered": "SM-RECOVERY-009",
+     "measured": "pseudo-Rf 100Gohm input-ref noise 1.23uVrms 40-500Hz unchopped; needs >=2.4Tohm for 0.25uV or servo/reset",
+     "next": "PGA servo/reset Rf design; rule R2 regression in evidence_learning"
+    }
+   ]
+  },
+  {
+   "id": "SM-P0-FLICKER",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SNDR>=85dB fnoicor=1",
+   "measured": "78.5-78.7dB, closure k<=1.320, f1 mult 3.38x",
+   "next": "foundry model query S1 reserved; chop if mandated",
+   "children": []
+  },
+  {
+   "id": "SM-P0-CHOP-COLD",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SC err<=500uV cold",
+   "measured": "E0 chop-created: zero-sig653.5 chopOFF15.3 bias2x157.3 bias4x-58.9 tt, ff125 bias4x449.9 PASS; ss125/ff-40 boosted unmeasured, power est0.88-1.67mW/ch",
+   "next": "bias-branch separation, remaining corners min bias, MC, MOS switches",
+   "children": []
+  },
+  {
+   "id": "SM-P0-AFE-AREA",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "AFE<=0.330mm2",
+   "measured": "restated nominal0.3969 vs0.330 +20.3%, placed pilot overflow260.5um packing-independent FAIL",
+   "next": "overlap proof/O6 drawn/O7 keepout owner",
+   "children": []
+  },
+  {
+   "id": "SM-P0-ROUTING",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "DRT 0 violations",
+   "measured": "259 iter4: short73% M2/M3, keepout band34%, VDD/VSS45%; experiments prepared not launched",
+   "next": "A0 reserved owner",
+   "children": []
+  },
+  {
+   "id": "SM-P0-FOUNDRY-DRC",
+   "sev": "P0",
+   "status": "BLOCKED",
+   "criterion": "KLayout foundry deck completes",
+   "measured": "deck/tool mismatch crash",
+   "next": "owner install >=0.30.9 decision",
+   "children": []
+  },
+  {
+   "id": "SM-P1-POR",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "raw nb overshoot<=50mV",
+   "measured": "bias_valid gate proposal 27/27 bench PASS not integrated; raw overshoot retained",
+   "next": "POR42 reserved",
+   "children": []
+  },
+  {
+   "id": "SM-P1-FW-MEM",
+   "sev": "P1",
+   "status": "CONDITIONAL_PASS",
+   "criterion": "FW+authz in 16KB >=10% reserve",
+   "measured": "HEX pad FIXED 11/11+RTL PASS; FW14718 margin27B, +authz838 FAIL gate811B; 24K85.5% 32K103.9% core",
+   "next": "overlay relocation>=811B, cap2 reserved",
+   "children": [
+    {
+     "id": "SM-P1-FW-MEM.HEX-PAD",
+     "status": "CORRECTED",
+     "discovered": "SM-RECOVERY-008, fixed 009",
+     "measured": "build_soc_fw.sh appended whole NOP words unaligned: 16382B image, 416 rotated pad words; fixed via imem_image.py, 11/11 tests + tb_soc_fw PASS",
+     "next": "full FW rebuild identity check (pinned clang) still open; rule R3 regression"
+    },
+    {
+     "id": "SM-P1-FW-MEM.PACK-TAIL",
+     "status": "CORRECTED",
+     "discovered": "SM-RECOVERY-009 (second instance)",
+     "measured": "pack_boot_image.py tail pad 13 13/13 13 13 not NOP; fixed via pad_to_word; CRC of non-aligned packed images changes, repack fixtures",
+     "next": "repack any pre-packed slot images; rule R3 regression"
+    }
+   ]
+  },
+  {
+   "id": "SM-P1-SECURITY",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "authenticated boot/overlay",
+   "measured": "CRC32 prototype only; Ed25519 exceeds reserve",
+   "next": "ROM RoT plan, see fw report",
+   "children": []
+  },
+  {
+   "id": "SM-P1-METROLOGY",
+   "sev": "P1",
+   "status": "CONDITIONAL_PASS",
+   "criterion": "Class1 IS16444 (licensed limits TBD)",
+   "measured": "R-EN worst 0.387-0.454% vs proposed 0.5% internal; 011 analytic: energy-noise term negligible vs systematic gain/phase/offset terms, SNDR85 neither necessary (for energy) nor sufficient (for Class1); sensor scaling conflict open (see ADC-20MV)",
+   "next": "licensed standards, sensor selection/characterisation, end-to-end chain",
+   "children": []
+  },
+  {
+   "id": "SM-P1-OFFSET-MC",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "offset sigma<=0.70mV, cold SC<=500uV",
+   "measured": "C05 sigma tt0.720 cold0.954, cold max60 1640uV",
+   "next": "PhaseB HOLD/UG0; SCR extraction contract cycle1 0.090uV",
+   "children": []
+  },
+  {
+   "id": "SM-P2-STANDARDS",
+   "sev": "P2",
+   "status": "BLOCKED",
+   "criterion": "numeric IS/IEC limits",
+   "measured": "TBD licensed texts",
+   "next": "owner procurement",
+   "children": []
+  }
+ ]
+}

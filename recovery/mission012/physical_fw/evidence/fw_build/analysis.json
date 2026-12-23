@@ -1,0 +1,130 @@
+{
+ "sizes": {
+  "baseline_B": 14718,
+  "integrated_B": 16016,
+  "delta_B": 1298,
+  "gate_max_B": 14745,
+  "baseline_gate_margin_B": 27,
+  "integrated_gate_margin_B": -1271,
+  "imem_B": 16384,
+  "integrated_reserve_B": 368,
+  "integrated_reserve_pct": 2.25,
+  "baseline_reserve_pct": 10.17
+ },
+ "authz_symbols": {
+  "authz_decide": 126,
+  "authz_channel_allowed": 34,
+  "authz_is_mutating": 28,
+  "authz_mutation_trace_ok": 106,
+  "audit_init": 26,
+  "audit_ready": 34,
+  "audit_reserve": 104,
+  "audit_commit": 146,
+  "audit_note_denied": 16,
+  "audit_denied_count": 10,
+  "audit_head_slot": 10,
+  "counter_fresh_check": 36,
+  "keychange_init": 18,
+  "keychange_begin": 38,
+  "keychange_commit": 36
+ },
+ "authz_sum_B": 768,
+ "k_cmds_B": 40,
+ "sec_provision_B": 478,
+ "get_cluster": {
+  "desc_len": 200,
+  "get_one": 1328,
+  "process_get": 836
+ },
+ "crypto_cluster": {
+  "dlms_aes128_encrypt": 174,
+  "dlms_aes128_expand": 22,
+  "dlms_cipher": 258,
+  "dlms_decipher": 328,
+  "gcm_ctr": 222,
+  "gcm_tag": 220,
+  "ghash_data": 90,
+  "ghash_mul": 200,
+  "make_j0": 42,
+  "suite0_iv_aad": 82
+ },
+ "boot_init_B": 1854,
+ "read_prov_B": 178,
+ "sec_rng_B": 168,
+ "keychange_subset": {
+  "keychange_init": 18,
+  "keychange_begin": 38,
+  "keychange_commit": 36
+ },
+ "get_cluster_gross_B": 2364,
+ "crypto_cluster_gross_B": 1638,
+ "delta_text_symbols_B": 1298,
+ "delta_bin_B": 1298,
+ "delta_unattributed_B": 0,
+ "bss_growth_B": 56,
+ "authz_only_delta_est_B": 820,
+ "authz_only_gate_margin_est_B": -793,
+ "recovery_needed_to_gate_B": 1271,
+ "options": [
+  {
+   "option": "GET cluster -> overlay (010 rec.)",
+   "gross_B": 2364,
+   "net_est_B": [
+    2224,
+    2294
+   ],
+   "clears_gate_alone": true,
+   "note": "2-3 phases <=1152B window; fail-closed if absent"
+  },
+  {
+   "option": "sec_provision -> overlay (factory-only)",
+   "gross_B": 478,
+   "net_est_B": [
+    356,
+    408
+   ],
+   "clears_gate_alone": false,
+   "note": "hook precedent 70-122; once/factory path"
+  },
+  {
+   "option": "crypto cluster -> overlay",
+   "gross_B": 1638,
+   "net_est_B": [
+    1498,
+    1568
+   ],
+   "clears_gate_alone": true,
+   "note": "DEFER: CRC-only overlay authenticity (010)"
+  },
+  {
+   "option": "keychange subset -> overlay",
+   "gross_B": 92,
+   "net_est_B": [
+    -48,
+    22
+   ],
+   "clears_gate_alone": false,
+   "note": "rare path; authz/audit stay resident"
+  },
+  {
+   "option": "GET + sec_provision combined",
+   "gross_B": 2842,
+   "net_est_B": [
+    2580,
+    2702
+   ],
+   "clears_gate_alone": true,
+   "note": "two stub sets"
+  },
+  {
+   "option": "boot tail -> overlay",
+   "gross_B": 1854,
+   "net_est_B": [
+    1714,
+    1784
+   ],
+   "clears_gate_alone": true,
+   "note": "gross only; movable fraction [U] (010: est 600-1150 net)"
+  }
+ ]
+}
