@@ -1,0 +1,151 @@
+{
+ "task": "AEIC-ANALOG-AUTONOMY-015 child C physical+independent qualification",
+ "context_heads": {
+  "smart": "5acd17f",
+  "aeic": "9b44be7"
+ },
+ "capability_audit": {
+  "magic": {
+   "path": "~/workspace/tools/magic/bin/magic",
+   "on_PATH": null,
+   "without_libGLU": [
+    0,
+    [
+     "couldn't load file \"/home/hatch/workspace/tools/magic/lib/magic/tcl/tclmagic.so\": libGLU.so.1: cannot open shared object file: No such file or directory"
+    ]
+   ],
+   "with_local_libGLU_extract": [
+    0,
+    [
+     "8.3.715"
+    ]
+   ],
+   "status": "USABLE_WITH_LOCAL_LIB",
+   "note": "libGLU.so.1 missing system-wide; extracted libglu1-mesa+libopengl0 debs from apt cache to /tmp/a015lib, nothing installed. Version 8.3.715."
+  },
+  "netgen": {
+   "path": "~/workspace/tools/pnr-venv/bin/netgen",
+   "on_PATH": null,
+   "probe": [
+    0,
+    [
+     "Netgen 1.5.336 compiled on Thu Dec 17 05:15:39 UTC 2026",
+     "Warning: netgen command 'global' use fully-qualified name '::netgen::global'",
+     "Warning: netgen command 'format' use fully-qualified name '::netgen::format'"
+    ]
+   ],
+   "status": "USABLE",
+   "version": "1.5.336"
+  },
+  "klayout": {
+   "on_PATH": null,
+   "app_binary": null,
+   "pip_package_in_pnr_venv": [
+    0,
+    [
+     "0.30.14",
+     "drc_module None"
+    ]
+   ],
+   "status": "TOOL_BLOCKED_FOUNDRY_DRC",
+   "note": "CORRECTION to prior 0.28.16 claim: pnr-venv has klayout pip 0.30.14 (db/rdb modules, GDS read works) but no klayout app binary and no klayout.drc module, so gf180mcuD Ruby DRC deck cannot execute. Foundry DRC still TOOL_BLOCKED; geometry read is not DRC."
+  },
+  "ngspice": {
+   "path": "~/workspace/tools/ngspice/bin/ngspice",
+   "status": "present (not used this child)"
+  }
+ },
+ "drc_lvs_rerun": {
+  "cell": "ws_cascode_2row (autonomy014/mission005 cascode, copied .mag)",
+  "magic_drc_errors_hier_flat": [
+   0,
+   0
+  ],
+  "netgen_lvs_match_unique": true,
+  "logs": [
+   "geometry/magic_rerun.log",
+   "geometry/netgen_lvs015.log"
+  ],
+  "scope": "cell-level only; Magic DRC0 != foundry signoff; AFE assembly undrawn"
+ },
+ "gds_geometry_check_klayout_db": {
+  "source": "autonomy014 geometry/ws_cascode_2row.gds",
+  "sha256": "cd29720007ca5eac94a17937ffb21c7cec5079018d8b0b7e082d2c5ac575b385",
+  "bytes": 477688,
+  "probe_top_w_h_layers": [
+   0,
+   [
+    "ws_cascode_2row_flat 108.2 32.6 14"
+   ]
+  ],
+  "note": "bbox 108.2x32.6um vs model 108.2x32.9 (checkpaint/model delta, recorded not hidden)"
+ },
+ "afe_ledger": {
+  "headline_k": 428.967,
+  "optionC_usable_margin_k": -8.217,
+  "fit": "FAIL, no fit claim",
+  "core2x_adopted": false,
+  "core2x_reason": "prereg FAIL + corner transfer unmeasured (autonomy014); scenario only",
+  "scenarios": {
+   "headline_014_unchanged_k": 428.967,
+   "core2x_gate_floor_k": {
+    "delta_k": 12.654,
+    "label": "[E] gate-area floor x3ch, no layout/routing",
+    "total_k": 441.621
+   },
+   "core2x_layout_scaled_k": {
+    "delta_k": 41.126,
+    "label": "[E] x3.25 layout multiplier, same basis as 014 PGA WLx2 booking; routing not added (014 precedent)",
+    "total_k": 470.092
+   },
+   "core2x_layout_plus_routing_k": {
+    "delta_k": 51.407,
+    "label": "[E] sensitivity: x3.25 x1.25 routing",
+    "total_k": 480.374
+   }
+  },
+  "margins_usable_k": {
+   "headline_014_unchanged_k": {
+    "A_1650x200": -131.967,
+    "C_1650x275": -8.217,
+    "Cplus_1650x290": 16.533,
+    "Cplus_1650x300": 33.033
+   },
+   "core2x_gate_floor_k": {
+    "A_1650x200": -144.621,
+    "C_1650x275": -20.871,
+    "Cplus_1650x290": 3.879,
+    "Cplus_1650x300": 20.379
+   },
+   "core2x_layout_scaled_k": {
+    "A_1650x200": -173.092,
+    "C_1650x275": -49.342,
+    "Cplus_1650x290": -24.592,
+    "Cplus_1650x300": -8.092
+   },
+   "core2x_layout_plus_routing_k": {
+    "A_1650x200": -183.374,
+    "C_1650x275": -59.624,
+    "Cplus_1650x290": -34.874,
+    "Cplus_1650x300": -18.374
+   }
+  },
+  "parity_usable_h_um": {
+   "headline_014_unchanged_k": 280.0,
+   "core2x_gate_floor_k": 287.6,
+   "core2x_layout_scaled_k": 304.9,
+   "core2x_layout_plus_routing_k": 311.1
+  }
+ },
+ "routing": {
+  "violations_iter4": 259,
+  "freeze_signed": false
+ },
+ "blockers": {
+  "open_parents": 12,
+  "retired_parents": 0
+ },
+ "production_approved": false,
+ "system_ready": false,
+ "verdict": "CONDITIONAL: cell DRC/LVS reproduced fresh; AFE fit FAIL retained (core2x worsens); foundry TOOL_BLOCKED; SYSTEM_READY false"
+}

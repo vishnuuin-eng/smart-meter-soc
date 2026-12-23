@@ -1,0 +1,342 @@
+{
+ "baseline": {
+  "aeic": "9b44be7",
+  "smart": "5acd17f"
+ },
+ "blocker_negative_controls": {
+  "dep_open_P12": {
+   "n_reasons": 4,
+   "status": "REFUSED"
+  },
+  "empty_evidence_P01": {
+   "n_reasons": 4,
+   "status": "REFUSED"
+  },
+  "estimate_tier_P04": {
+   "n_reasons": 5,
+   "status": "REFUSED"
+  },
+  "no_evidence_P10_owner": {
+   "n_reasons": 2,
+   "status": "REFUSED"
+  }
+ },
+ "blockers": {
+  "audit": "4 records, chain intact",
+  "counts": {
+   "open_parents": 12,
+   "production_approved": false,
+   "retired_parents": 0
+  },
+  "ready": [
+   "P02",
+   "P07",
+   "P08",
+   "P09",
+   "P10",
+   "P11"
+  ],
+  "validate_defects": []
+ },
+ "capability_summary": {
+  "after_015": {
+   "partial": 9,
+   "verified": 3
+  },
+  "before": {
+   "insufficient": 2,
+   "missing": 1,
+   "partial": 6,
+   "verified": 3
+  },
+  "defects": [],
+  "n_agents_mapped": 10,
+  "n_capabilities": 12,
+  "production_approved": false,
+  "sprint": "Sprint12 active, Sprint13 not started, SMIC180 MVP unchanged"
+ },
+ "honest_limits": [
+  "screens/engines only; no new transistor evidence, blockers remain 12 open / 0 retired",
+  "topology/layout screens are not simulation/layout/DRC",
+  "learning qualified in-distribution on labelled synthetic benchmark only; OOD abstains; CPA UNKNOWN",
+  "production not approved; reserved gates untouched"
+ ],
+ "layout_screen": {
+  "defects": [
+   "cells do not pack into 1650x200um keepout (guard 10%): overflow ['ota']",
+   "30.1% of area is unproven geometry: fit claim must be conditional"
+  ],
+  "quantities": {
+   "cells_area_um2": 242000,
+   "keepout_um2": 330000,
+   "n_overflow": 1,
+   "n_placed": 2,
+   "used_height_um": 170
+  },
+  "status": "FAIL"
+ },
+ "learning_held_out": {
+  "benchmark": "labelled synthetic, context-dependent best strategy; qualifies ranking mechanism only",
+  "blind_baseline_top1_accuracy": 0.3333333333333333,
+  "blind_mean_regret": 0.3666666666666667,
+  "contexts": 6,
+  "limits": "synthetic benchmark; historical seeds separate; no general analog-design learning claimed; CPA UNKNOWN",
+  "n_episodes": 720,
+  "n_held_out": 252,
+  "n_train": 468,
+  "ood_status": "ABSTAIN",
+  "ranker_mean_regret": 0.0,
+  "ranker_top1_accuracy": 1.0,
+  "rows": [
+   {
+    "best_strategy": "change_floorplan",
+    "blind_top": "change_floorplan",
+    "context": "area_overflow:afe",
+    "ranker_top": "change_floorplan"
+   },
+   {
+    "best_strategy": "change_measurement",
+    "blind_top": "change_floorplan",
+    "context": "convergence:ota",
+    "ranker_top": "change_measurement"
+   },
+   {
+    "best_strategy": "change_topology",
+    "blind_top": "change_floorplan",
+    "context": "flicker_noise:pga",
+    "ranker_top": "change_topology"
+   },
+   {
+    "best_strategy": "scale_core_devices",
+    "blind_top": "change_floorplan",
+    "context": "mismatch_sigma:chopper",
+    "ranker_top": "scale_core_devices"
+   },
+   {
+    "best_strategy": "change_floorplan",
+    "blind_top": "change_floorplan",
+    "context": "routing_congestion:digital",
+    "ranker_top": "change_floorplan"
+   },
+   {
+    "best_strategy": "soft_start",
+    "blind_top": "change_floorplan",
+    "context": "startup_overshoot:bandgap",
+    "ranker_top": "soft_start"
+   }
+  ],
+  "verdict": "PASS_IN_DISTRIBUTION"
+ },
+ "mission": "AEIC-ANALOG-AUTONOMY-015 child A",
+ "orchestration_from_blockers": {
+  "blocked_owner": [
+   {
+    "id": "P02",
+    "reason": "owner/reserved gate owner_gate: not scheduled by planner",
+    "state": "BLOCKED_OWNER"
+   },
+   {
+    "id": "P07",
+    "reason": "owner/reserved gate ['por42']: not scheduled by planner",
+    "state": "BLOCKED_OWNER"
+   },
+   {
+    "id": "P09",
+    "reason": "owner/reserved gate owner_gate: not scheduled by planner",
+    "state": "BLOCKED_OWNER"
+   },
+   {
+    "id": "P10",
+    "reason": "owner/reserved gate ['freeze']: not scheduled by planner",
+    "state": "BLOCKED_OWNER"
+   },
+   {
+    "id": "P06",
+    "reason": "owner/reserved gate ['freeze']: not scheduled by planner",
+    "state": "BLOCKED_OWNER"
+   },
+   {
+    "id": "P11",
+    "reason": "owner/reserved gate ['rd-012']: not scheduled by planner",
+    "state": "BLOCKED_OWNER"
+   }
+  ],
+  "critical_path": [
+   "P02",
+   "P01",
+   "P12"
+  ],
+  "critical_path_sims": 288,
+  "defects": [],
+  "order": [
+   "P02",
+   "P01",
+   "P07",
+   "P08",
+   "P09",
+   "P10",
+   "P03",
+   "P04",
+   "P05",
+   "P06",
+   "P11",
+   "P12"
+  ],
+  "ready_now": [
+   "P08"
+  ],
+  "scheduled": [
+   "P01",
+   "P08",
+   "P03",
+   "P04",
+   "P05",
+   "P12"
+  ],
+  "scheduled_budget_sims": 516,
+  "status": "OK"
+ },
+ "production_approved": false,
+ "qualification_controls": {
+  "clean_passed": 2,
+  "clean_total": 2,
+  "defect_caught": 3,
+  "defect_total": 3,
+  "false_negatives": [],
+  "false_positives": [],
+  "status": "PASS"
+ },
+ "recovery_plan": {
+  "action": "retry_with_changed_strategy",
+  "attempts_used": 0,
+  "budget_sims": 24,
+  "failure_class": "convergence",
+  "max_attempts": 3,
+  "reason": "policy for convergence",
+  "retry_allowed": true,
+  "steps": [
+   {
+    "budget_sims": 8,
+    "gate": "re-measure with pre-registered criterion; identical inputs+strategy refused",
+    "on_fail": "next distinct strategy",
+    "step": 1,
+    "strategy_change": "stagger stimulus edge from clock edge"
+   },
+   {
+    "budget_sims": 8,
+    "gate": "re-measure with pre-registered criterion; identical inputs+strategy refused",
+    "on_fail": "next distinct strategy",
+    "step": 2,
+    "strategy_change": "change measurement window / SCR extraction"
+   },
+   {
+    "budget_sims": 8,
+    "gate": "re-measure with pre-registered criterion; identical inputs+strategy refused",
+    "on_fail": "escalate_owner_gate with history",
+    "step": 3,
+    "strategy_change": "tighten then relax tolerance fence in steps"
+   }
+  ],
+  "stop_criteria": "success = pre-registered gate measured passing; exhaustion = escalate, never weaken the criterion"
+ },
+ "recovery_plan_defects": [],
+ "registry": {
+  "agents": [
+   "1_spec_feasibility",
+   "2_architecture_ranking",
+   "3_pdk_device_char",
+   "4_sizing",
+   "5_verification_measurement_audit",
+   "6_layout_area_matching",
+   "7_diagnosis",
+   "8_system_integration",
+   "9_independent_qualification",
+   "10_knowledge_metrics",
+   "11_topology_screen",
+   "12_layout_feasibility"
+  ],
+  "engines": {
+   "blocker_closure": "blocker_engine.BlockerEngine",
+   "capability_audit": "capability_audit.CAPABILITIES/validate",
+   "learning": "learning.StrategyRanker + held_out_evaluation",
+   "ngspice_adapter_014": "autonomy014 ngspice_adapter (reused)",
+   "orchestration_planner": "orchestration_planner.plan_tasks",
+   "orchestrator_014": "autonomy014 orchestrator (reused)",
+   "qualification": "qualification.audit_claim",
+   "recovery_planner": "recovery_planner.plan_recovery"
+  },
+  "n_agents": 12,
+  "new_in_015": [
+   "11_topology_screen",
+   "12_layout_feasibility"
+  ],
+  "production_approved": false
+ },
+ "replan_example": {
+  "next_state": "RETRY_WITH_STRATEGY_CHANGE",
+  "recovery": {
+   "action": "retry_with_changed_strategy",
+   "attempts_used": 0,
+   "budget_sims": 24,
+   "failure_class": "convergence",
+   "max_attempts": 3,
+   "reason": "policy for convergence",
+   "retry_allowed": true,
+   "steps": [
+    {
+     "budget_sims": 8,
+     "gate": "re-measure with pre-registered criterion; identical inputs+strategy refused",
+     "on_fail": "next distinct strategy",
+     "step": 1,
+     "strategy_change": "stagger stimulus edge from clock edge"
+    },
+    {
+     "budget_sims": 8,
+     "gate": "re-measure with pre-registered criterion; identical inputs+strategy refused",
+     "on_fail": "next distinct strategy",
+     "step": 2,
+     "strategy_change": "change measurement window / SCR extraction"
+    },
+    {
+     "budget_sims": 8,
+     "gate": "re-measure with pre-registered criterion; identical inputs+strategy refused",
+     "on_fail": "escalate_owner_gate with history",
+     "step": 3,
+     "strategy_change": "tighten then relax tolerance fence in steps"
+    }
+   ],
+   "stop_criteria": "success = pre-registered gate measured passing; exhaustion = escalate, never weaken the criterion"
+  },
+  "task": "P01"
+ },
+ "sprint": "Sprint12 active, MVP unchanged",
+ "topology_screen": {
+  "quantities": {
+   "n_survivors": 1,
+   "n_topologies": 3
+  },
+  "ranking": {
+   "excluded": [
+    {
+     "name": "telescopic_overstack",
+     "reason": "headroom stack 3.600V exceeds supply 3.300V by 0.300V: devices cannot all saturate"
+    },
+    {
+     "name": "ideal_chopper_screen",
+     "reason": "ideal-element basis: screen only, cannot win a topology selection (013 lesson)"
+    }
+   ],
+   "pareto": [
+    "folded_cascode"
+   ],
+   "ranking_best_first": [
+    "folded_cascode"
+   ],
+   "scores": {
+    "folded_cascode": 1.75
+   },
+   "winner_is_pareto": true
+  },
+  "status": "OK"
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "task": "AEIC-ANALOG-AUTONOMY-015 child B",
+ "sims_used": 22,
+ "cap": 24,
+ "all_rc0": true,
+ "evidence": "TRANSISTOR_SIM nominal ngspice; PRIOR base nominals Mission015/016; ESTIMATE labelled in README",
+ "base_nominal_D_uV_prior": {
+  "tt27": -246.5,
+  "ff125": -313,
+  "ss125": -186,
+  "ssm40": -91.1,
+  "ffm40": 275.5
+ },
+ "nominal": {
+  "core2x": {
+   "tt27": {
+    "D_uV": -474.45,
+    "shift_vs_base_uV": -227.95,
+    "gate500_pass": true,
+    "excursion_V": 1.8611,
+    "fold_preinput_V": 0.5845,
+    "ripple_pk_mV": 0.1002,
+    "power_mW": 0.8958,
+    "max_Vg_term_V": 1.861,
+    "max_Va_b_V": 2.544
+   },
+   "ff125": {
+    "D_uV": -697.61,
+    "shift_vs_base_uV": -384.61,
+    "gate500_pass": false,
+    "excursion_V": 1.4166,
+    "fold_preinput_V": 0.6848,
+    "ripple_pk_mV": 0.0457,
+    "power_mW": 0.9789,
+    "max_Vg_term_V": 1.448,
+    "max_Va_b_V": 2.291
+   },
+   "ss125": {
+    "D_uV": -179.68,
+    "shift_vs_base_uV": 6.32,
+    "gate500_pass": true,
+    "excursion_V": 0.6691,
+    "fold_preinput_V": 0.3519,
+    "ripple_pk_mV": 0.0031,
+    "power_mW": 0.8016,
+    "max_Vg_term_V": 1.519,
+    "max_Va_b_V": 2.566
+   },
+   "ssm40": {
+    "D_uV": -66.78,
+    "shift_vs_base_uV": 24.32,
+    "gate500_pass": true,
+    "excursion_V": 0.6111,
+    "fold_preinput_V": 0.3168,
+    "ripple_pk_mV": 0.0032,
+    "power_mW": 0.8094,
+    "max_Vg_term_V": 1.583,
+    "max_Va_b_V": 2.74
+   },
+   "ffm40": {
+    "D_uV": -10.98,
+    "shift_vs_base_uV": -286.48,
+    "gate500_pass": true,
+    "excursion_V": 1.7655,
+    "fold_preinput_V": 0.6218,
+    "ripple_pk_mV": 0.0375,
+    "power_mW": 0.9814,
+    "max_Vg_term_V": 1.765,
+    "max_Va_b_V": 2.545
+   }
+  },
+  "core15": {
+   "ff125": {
+    "D_uV": -512.76,
+    "shift_vs_base_uV": -199.76,
+    "gate500_pass": false,
+    "excursion_V": 1.4224,
+    "fold_preinput_V": 0.6869,
+    "ripple_pk_mV": 0.0283,
+    "power_mW": 0.9773,
+    "max_Vg_term_V": 1.496,
+    "max_Va_b_V": 2.332
+   },
+   "ffm40": {
+    "D_uV": 139.22,
+    "shift_vs_base_uV": -136.28,
+    "gate500_pass": true,
+    "excursion_V": 1.8036,
+    "fold_preinput_V": 0.6249,
+    "ripple_pk_mV": 0.0029,
+    "power_mW": 0.9787,
+    "max_Vg_term_V": 1.804,
+    "max_Va_b_V": 2.569
+   }
+  },
+  "core2x_in7": {
+   "ff125": {
+    "D_uV": -547.62,
+    "shift_vs_base_uV": -234.62,
+    "gate500_pass": false,
+    "excursion_V": 1.3365,
+    "fold_preinput_V": 0.6826,
+    "ripple_pk_mV": 0.3574,
+    "power_mW": 0.9773,
+    "max_Vg_term_V": 1.442,
+    "max_Va_b_V": 2.411
+   },
+   "ffm40": {
+    "D_uV": 25.52,
+    "shift_vs_base_uV": -249.98,
+    "gate500_pass": true,
+    "excursion_V": 1.7166,
+    "fold_preinput_V": 0.6207,
+    "ripple_pk_mV": 0.0278,
+    "power_mW": 0.9798,
+    "max_Vg_term_V": 1.717,
+    "max_Va_b_V": 2.636
+   }
+  },
+  "core125": {
+   "ff125": {
+    "D_uV": -424.4,
+    "shift_vs_base_uV": -111.4,
+    "gate500_pass": true,
+    "excursion_V": 1.4224,
+    "fold_preinput_V": 0.686,
+    "ripple_pk_mV": 0.0156,
+    "power_mW": 0.9774,
+    "max_Vg_term_V": 1.524,
+    "max_Va_b_V": 2.354
+   },
+   "ffm40": {
+    "D_uV": 207.78,
+    "shift_vs_base_uV": -67.72,
+    "gate500_pass": true,
+    "excursion_V": 1.8204,
+    "fold_preinput_V": 0.6256,
+    "ripple_pk_mV": 0.0014,
+    "power_mW": 0.9778,
+    "max_Vg_term_V": 1.82,
+    "max_Va_b_V": 2.584
+   },
+   "tt27": {
+    "D_uV": -301.24,
+    "shift_vs_base_uV": -54.74,
+    "gate500_pass": true,
+    "excursion_V": 1.867,
+    "fold_preinput_V": 0.5873,
+    "ripple_pk_mV": 0.0013,
+    "power_mW": 0.8932,
+    "max_Vg_term_V": 1.867,
+    "max_Va_b_V": 2.602
+   },
+   "ss125": {
+    "D_uV": -172.78,
+    "shift_vs_base_uV": 13.22,
+    "gate500_pass": true,
+    "excursion_V": 0.6706,
+    "fold_preinput_V": 0.3536,
+    "ripple_pk_mV": 0.0262,
+    "power_mW": 0.8,
+    "max_Vg_term_V": 1.528,
+    "max_Va_b_V": 2.588
+   },
+   "ssm40": {
+    "D_uV": -73.71,
+    "shift_vs_base_uV": 17.39,
+    "gate500_pass": true,
+    "excursion_V": 0.6192,
+    "fold_preinput_V": 0.3192,
+    "ripple_pk_mV": 0.0125,
+    "power_mW": 0.8056,
+    "max_Vg_term_V": 1.604,
+    "max_Va_b_V": 2.754
+   }
+  },
+  "core15_in7": {
+   "ff125": {
+    "D_uV": -338.48,
+    "shift_vs_base_uV": -25.48,
+    "gate500_pass": true,
+    "excursion_V": 1.3442,
+    "fold_preinput_V": 0.6848,
+    "ripple_pk_mV": 0.1322,
+    "power_mW": 0.9759,
+    "max_Vg_term_V": 1.491,
+    "max_Va_b_V": 2.452
+   },
+   "ffm40": {
+    "D_uV": 114.1,
+    "shift_vs_base_uV": -161.4,
+    "gate500_pass": true,
+    "excursion_V": 1.7716,
+    "fold_preinput_V": 0.6237,
+    "ripple_pk_mV": 0.0121,
+    "power_mW": 0.9772,
+    "max_Vg_term_V": 1.772,
+    "max_Va_b_V": 2.662
+   },
+   "tt27": {
+    "D_uV": -158.66,
+    "shift_vs_base_uV": 87.84,
+    "gate500_pass": true,
+    "excursion_V": 1.7967,
+    "fold_preinput_V": 0.5772,
+    "ripple_pk_mV": 0.016,
+    "power_mW": 0.8922,
+    "max_Vg_term_V": 1.797,
+    "max_Va_b_V": 2.685
+   },
+   "ss125": {
+    "D_uV": -2298.36,
+    "shift_vs_base_uV": -2112.36,
+    "gate500_pass": false,
+    "excursion_V": 0.4483,
+    "fold_preinput_V": 0.2908,
+    "ripple_pk_mV": 1.4068,
+    "power_mW": 0.7763,
+    "max_Vg_term_V": 1.583,
+    "max_Va_b_V": 2.696
+   },
+   "ssm40": {
+    "D_uV": -961.05,
+    "shift_vs_base_uV": -869.95,
+    "gate500_pass": false,
+    "excursion_V": 0.4123,
+    "fold_preinput_V": 0.265,
+    "ripple_pk_mV": 0.3142,
+    "power_mW": 0.804,
+    "max_Vg_term_V": 1.663,
+    "max_Va_b_V": 2.832
+   }
+  }
+ },
+ "pga": [
+  {
+   "name": "pga_fc102_ss125_zero",
+   "corner": "ss125",
+   "fchop_khz": 102.4,
+   "drift_uV_per_us": -605.957,
+   "drift_mV_per_cycle": -5.918,
+   "ripple_mVpp": 37.5047,
+   "power_mW": 0.4368
+  },
+  {
+   "name": "pga_fc102_ssm40_zero",
+   "corner": "ssm40",
+   "fchop_khz": 102.4,
+   "drift_uV_per_us": 1782.679,
+   "drift_mV_per_cycle": 17.409,
+   "ripple_mVpp": 76.9713,
+   "power_mW": 0.4373
+  },
+  {
+   "name": "pga_fc51_ss125_zero",
+   "corner": "ss125",
+   "fchop_khz": 51.2,
+   "drift_uV_per_us": -502.949,
+   "drift_mV_per_cycle": -9.823,
+   "ripple_mVpp": 31.7497,
+   "power_mW": 0.438
+  }
+ ],
+ "mc_run": false,
+ "mc_reason": "core125 all-corner nominal PASS found at 22/24; n=5 MC needs 5 sims, 2 remain under cap; deferred",
+ "verdict": "core2x corner transfer FAIL ff125 -697.61; core15 FAIL ff125 -512.76; core2x_in7 FAIL ff125 -547.62; core15_in7 FAIL ss125 -2298.36/ssm40 -961.05; core125 nominal all-corner PASS max|D| 424.40 ff125, MC/qual unmeasured, NOT qualified/adopted"
+}
