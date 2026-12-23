@@ -1,0 +1,16 @@
+spec 105
+topology folded_cascode
+sizing unit_fingers
+noise_mismatch Xmpref/out pmirror dominant flicker
+simulation plan
+floorplan {'width_um': 610, 'rule': 'signal W->E, bandgap central, digital guarded east'}
+matching ABBA+dummies
+cell {'total_um2': 18496}
+routing route
+power grid+decap
+parasitic budget
+drc_lvs run_all
+ppa core125 on D, clean on area
+audit PASS
+learning record
+ALL PASS 15/15 agents

@@ -1,0 +1,360 @@
+[
+ {
+  "agent": "spec",
+  "options": [
+   {
+    "temp_max_C": 105
+   },
+   {
+    "temp_max_C": 125
+   }
+  ],
+  "choice": 105,
+  "evidence": "[M owner]",
+  "falsifier": "owner revises spec"
+ },
+ {
+  "agent": "topology",
+  "options": [
+   {
+    "topo": "folded_cascode",
+    "swing_margin_V": 2.1
+   },
+   {
+    "topo": "telescopic",
+    "swing_margin_V": 1.5
+   }
+  ],
+  "choice": "folded_cascode",
+  "evidence": "[E]",
+  "falsifier": "OP saturation margin <=0"
+ },
+ {
+  "agent": "sizing",
+  "options": [
+   {
+    "name": "Xmtail tail",
+    "W": 80,
+    "L": 2,
+    "clean_W": 80,
+    "clean_L": 2,
+    "clean_fingers": 8,
+    "count": 1,
+    "fingers": 8,
+    "WL": 160,
+    "ratio": 40.0
+   },
+   {
+    "name": "Xmp1/2 input",
+    "W": 140,
+    "L": 2,
+    "clean_W": 140,
+    "clean_L": 2,
+    "clean_fingers": 14,
+    "count": 2,
+    "fingers": 14,
+    "WL": 280,
+    "ratio": 70.0
+   },
+   {
+    "name": "Xmnf1/2 fold",
+    "W": 110,
+    "L": 8,
+    "clean_W": 110,
+    "clean_L": 8,
+    "clean_fingers": 11,
+    "count": 2,
+    "fingers": 11,
+    "WL": 880,
+    "ratio": 13.75
+   },
+   {
+    "name": "Xmnc1/2 ncascode",
+    "W": 40,
+    "L": 4,
+    "clean_W": 40,
+    "clean_L": 4,
+    "clean_fingers": 4,
+    "count": 2,
+    "fingers": 4,
+    "WL": 160,
+    "ratio": 10.0
+   },
+   {
+    "name": "Xmpref/out pmirror",
+    "W": 60,
+    "L": 2,
+    "clean_W": 60,
+    "clean_L": 2,
+    "clean_fingers": 6,
+    "count": 2,
+    "fingers": 6,
+    "WL": 120,
+    "ratio": 30.0
+   },
+   {
+    "name": "Xmpc1/2 pcascode",
+    "W": 240,
+    "L": 4,
+    "clean_W": 240,
+    "clean_L": 4,
+    "clean_fingers": 24,
+    "count": 2,
+    "fingers": 24,
+    "WL": 960,
+    "ratio": 60.0
+   }
+  ],
+  "choice": "unit_fingers",
+  "evidence": "[E]",
+  "falsifier": "sim D/PM worse than core (Mission030 clean hot D worse)"
+ },
+ {
+  "agent": "noise_mismatch",
+  "options": [
+   {
+    "name": "Xmpref/out pmirror",
+    "WL": 120,
+    "flicker_rel": 8.333,
+    "sigma_rel": 0.0913
+   },
+   {
+    "name": "Xmtail tail",
+    "WL": 160,
+    "flicker_rel": 6.25,
+    "sigma_rel": 0.0791
+   },
+   {
+    "name": "Xmnc1/2 ncascode",
+    "WL": 160,
+    "flicker_rel": 6.25,
+    "sigma_rel": 0.0791
+   },
+   {
+    "name": "Xmp1/2 input",
+    "WL": 280,
+    "flicker_rel": 3.571,
+    "sigma_rel": 0.0598
+   },
+   {
+    "name": "Xmnf1/2 fold",
+    "WL": 880,
+    "flicker_rel": 1.136,
+    "sigma_rel": 0.0337
+   },
+   {
+    "name": "Xmpc1/2 pcascode",
+    "WL": 960,
+    "flicker_rel": 1.042,
+    "sigma_rel": 0.0323
+   }
+  ],
+  "choice": "Xmpref/out pmirror dominant flicker",
+  "evidence": "[E]",
+  "falsifier": "chopped-noise sim"
+ },
+ {
+  "agent": "simulation",
+  "options": [
+   {
+    "plan": "OP/AC/settling/noise/PVT/MC -40..105C"
+   }
+  ],
+  "choice": "plan",
+  "evidence": "[E]",
+  "falsifier": "rc!=0 or gate fail"
+ },
+ {
+  "agent": "floorplan",
+  "options": [
+   {
+    "name": "input_sw",
+    "x": 0,
+    "w": 60
+   },
+   {
+    "name": "caps",
+    "x": 70,
+    "w": 160
+   },
+   {
+    "name": "ota_trim",
+    "x": 240,
+    "w": 180
+   },
+   {
+    "name": "comp",
+    "x": 430,
+    "w": 70
+   },
+   {
+    "name": "digital",
+    "x": 510,
+    "w": 100
+   }
+  ],
+  "choice": {
+   "width_um": 610,
+   "rule": "signal W->E, bandgap central, digital guarded east"
+  },
+  "evidence": "[E]",
+  "falsifier": "route length/congestion"
+ },
+ {
+  "agent": "matching",
+  "options": {
+   "sequence": "DABBAABBAABBAABBAABBAABBAABBAD",
+   "centroid_A": 13.5,
+   "centroid_B": 13.5
+  },
+  "choice": "ABBA+dummies",
+  "evidence": "[E]",
+  "falsifier": "centroid mismatch >0.5 finger"
+ },
+ {
+  "agent": "cell",
+  "options": [
+   {
+    "name": "Xmtail tail",
+    "fingers": 8,
+    "rows": 1,
+    "w_um": 46,
+    "h_um": 22,
+    "area_um2": 1012
+   },
+   {
+    "name": "Xmp1/2 input",
+    "fingers": 28,
+    "rows": 2,
+    "w_um": 70,
+    "h_um": 36,
+    "area_um2": 2520
+   },
+   {
+    "name": "Xmnf1/2 fold",
+    "fingers": 22,
+    "rows": 2,
+    "w_um": 124,
+    "h_um": 48,
+    "area_um2": 5952
+   },
+   {
+    "name": "Xmnc1/2 ncascode",
+    "fingers": 8,
+    "rows": 1,
+    "w_um": 62,
+    "h_um": 24,
+    "area_um2": 1488
+   },
+   {
+    "name": "Xmpref/out pmirror",
+    "fingers": 12,
+    "rows": 1,
+    "w_um": 62,
+    "h_um": 22,
+    "area_um2": 1364
+   },
+   {
+    "name": "Xmpc1/2 pcascode",
+    "fingers": 48,
+    "rows": 3,
+    "w_um": 110,
+    "h_um": 56,
+    "area_um2": 6160
+   }
+  ],
+  "choice": {
+   "total_um2": 18496
+  },
+  "evidence": "[E]",
+  "falsifier": "Magic/KLayout DRC"
+ },
+ {
+  "agent": "routing",
+  "options": {
+   "lines": 93,
+   "per_layer": 27,
+   "layers_needed": 4
+  },
+  "choice": "route",
+  "evidence": "[E]",
+  "falsifier": "metal layers available < needed"
+ },
+ {
+  "agent": "power",
+  "options": {
+   "IR_drop_mV": 5.0,
+   "decap_rule": "local decap at OTA+bandgap"
+  },
+  "choice": "grid+decap",
+  "evidence": "[E]",
+  "falsifier": "IR>10mV"
+ },
+ {
+  "agent": "parasitic",
+  "options": {
+   "sensitive": [
+    "nd1c",
+    "nd2c",
+    "inp",
+    "inn"
+   ],
+   "budget_fF": 50,
+   "rule": "short, shielded, no clock parallel"
+  },
+  "choice": "budget",
+  "evidence": "[E]",
+  "falsifier": "PEX > budget"
+ },
+ {
+  "agent": "drc_lvs",
+  "options": {
+   "tools": [
+    "Magic",
+    "KLayout0.30.14",
+    "netgen"
+   ],
+   "claims_separate": true
+  },
+  "choice": "run_all",
+  "evidence": "[E]",
+  "falsifier": "any violation = FAIL, not pass"
+ },
+ {
+  "agent": "ppa",
+  "options": [
+   {
+    "name": "core125",
+    "area": 5900,
+    "D_hot_screen": 651
+   },
+   {
+    "name": "clean029",
+    "area": 4960,
+    "D_hot_screen": 793
+   }
+  ],
+  "choice": "core125 on D, clean on area",
+  "evidence": "[E]",
+  "falsifier": "new sim"
+ },
+ {
+  "agent": "audit",
+  "options": {
+   "rejected_claims": []
+  },
+  "choice": "PASS",
+  "evidence": "[E]",
+  "falsifier": "mutation false-pass"
+ },
+ {
+  "agent": "learning",
+  "options": {
+   "records": 0,
+   "rule": "hypothesis->experiment->independent verify->record pass+fail->update"
+  },
+  "choice": "record",
+  "evidence": "[E]",
+  "falsifier": "OOD claim"
+ }
+]
