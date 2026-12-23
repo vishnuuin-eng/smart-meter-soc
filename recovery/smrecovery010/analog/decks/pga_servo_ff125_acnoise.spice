@@ -1,0 +1,68 @@
+pga_servo_ff125_acnoise
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.options temp=125
+.subckt bias_x vdd vss pb_tail pb_fold nb_cascn pb_cascp
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+Xsrcn nb_cascn pb_tail vdd vdd pfet_03v3 w=2.5u l=2u m=1 par=1
+Xmbncs nb_cascn nb_cascn nx nx nfet_03v3 w=10u l=4u m=36 par=36
+Xmbnref nx nx vss vss nfet_03v3 w=11u l=7.9u m=6 par=6
+Xmbpref px px vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmbpcs pb_cascp pb_cascp px px pfet_03v3 w=10u l=4u m=12 par=12
+Xsrcp pb_cascp pb_fold vss vss nfet_03v3 w=11u l=7.9u m=2 par=2
+.ends bias_x
+.subckt ota_chop inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1a g1 nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmp2 nd2a g2 nt nt pfet_03v3 w=10u l=1.8u m=13 par=13
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=7.9u m=11 par=11
+Xmnc1 na nb_cascn nd1c nd1c nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2c nd2c nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.model swchop sw(vt=0.5 vh=0.05 ron=100 roff=1e10)
+Rwi1 inp g1 100
+Rwi3 inn g2 100
+Rwa1 nd1a nd1c 100
+Rwa3 nd2a nd2c 100
+Rwb1 nd1b nd1c 100
+Rwb3 nd2b nd2c 100
+
+.ends ota_chop
+Vdd vdd 0 3.6
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_x
+Vcm vcm 0 1.65
+
+Vchop chop 0 3.6
+Vchopb chop_b 0 0
+Vin vin 0 1.65 ac 1
+
+Cs vin n1 8p
+Cf out n1 0.75p
+Csv sv n1 0.25p
+Cl out 0 22p
+Xota vcm n1 out vdd 0 pb_tail pb_fold nb_cascn chop chop_b ota_chop
+Ipb2 pb_tail2 0 1.5u
+Inb2 0 pb_fold2 1.5u
+Xbg2 vdd 0 pb_tail2 pb_fold2 nb_cascn2 pb_cascp2 bias_x
+Rsv out ns 100meg
+Cint sv ns 100p
+Xsv vcm ns sv vdd 0 pb_tail2 pb_fold2 nb_cascn2 chop chop_b ota_chop
+
+.control
+op
+print i(vdd) v(out) v(n1) v(nb_cascn)
+ac dec 20 0.1 20meg
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/smrecovery010/analog/decks/pga_servo_ff125_acnoise_ac.raw v(out) v(n1)
+noise v(out) Vin dec 20 0.1 20meg
+setplot noise1
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/smrecovery010/analog/decks/pga_servo_ff125_acnoise_noise.raw all
+.endc
+.end

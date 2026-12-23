@@ -1,0 +1,1418 @@
+{
+ "schema": "smrecovery010/analog/1.0",
+ "budget": {
+  "cap_ngspice": 24,
+  "spent": 24,
+  "basis": "fresh shared cap under autonomous mandate (task), all invocations incl invalid counted; 009 cap not reused"
+ },
+ "ledger": [
+  {
+   "n": 1,
+   "name": "chop_tt_in2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 5.5
+  },
+  {
+   "n": 2,
+   "name": "chop_tt_out2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 14.5
+  },
+  {
+   "n": 3,
+   "name": "chop_tt_mir2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 16.8
+  },
+  {
+   "n": 4,
+   "name": "chop_tt_ncasc2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 10.3
+  },
+  {
+   "n": 5,
+   "name": "chop_tt_fold16",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 5.4
+  },
+  {
+   "n": 6,
+   "name": "chop_tt_neg05",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 4.1
+  },
+  {
+   "n": 7,
+   "name": "chop_tt_outI2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 9.0
+  },
+  {
+   "n": 8,
+   "name": "chop_tt_foldI96",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 12.6
+  },
+  {
+   "n": 9,
+   "name": "chop_tt_inI2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 15.6
+  },
+  {
+   "n": 10,
+   "name": "chop_tt_nb139",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 7.8
+  },
+  {
+   "n": 11,
+   "name": "chop_tt_inI2outI2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 5.5
+  },
+  {
+   "n": 12,
+   "name": "chop_ff125_inI2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 8.0
+  },
+  {
+   "n": 13,
+   "name": "chop_ss125_inI2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 10.9
+  },
+  {
+   "n": 14,
+   "name": "chop_tt_inI15",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 12.1
+  },
+  {
+   "n": 15,
+   "name": "chop_ff125_inI2srcnb2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 10.9
+  },
+  {
+   "n": 16,
+   "name": "chop_ffm40_inI2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 12.9
+  },
+  {
+   "n": 17,
+   "name": "chop_ssm40_inI2",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 13.1
+  },
+  {
+   "n": 18,
+   "name": "chop_ff125_inI2srcnb4",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 4.4
+  },
+  {
+   "n": 19,
+   "name": "chop_ssm40_inI15",
+   "kind": "chop",
+   "rc": 0,
+   "wall_s": 4.8
+  },
+  {
+   "n": 20,
+   "name": "pga_norf_tt_acnoise",
+   "kind": "pga_acnoise",
+   "rc": 0,
+   "wall_s": 0.2
+  },
+  {
+   "n": 21,
+   "name": "pga_servo_ff125_acnoise",
+   "kind": "pga_acnoise",
+   "rc": 0,
+   "wall_s": 0.2
+  },
+  {
+   "n": 22,
+   "name": "pga_servo_tt_acnoise",
+   "kind": "pga_acnoise",
+   "rc": 0,
+   "wall_s": 0.3
+  },
+  {
+   "n": 23,
+   "name": "pga_servo_tt_acnoise2",
+   "kind": "pga_acnoise",
+   "rc": 0,
+   "wall_s": 0.1
+  },
+  {
+   "n": 24,
+   "name": "pga_reset_tt_tran",
+   "kind": "pga_tran",
+   "rc": 0,
+   "wall_s": 1.9
+  }
+ ],
+ "prior_009": {
+  "tt_base_uV": 664.5,
+  "tt_bias2x_uV": 157.3,
+  "tt_bias4x_uV": -58.9,
+  "ff125_bias4x_uV": 449.9,
+  "gate_uV": 500,
+  "pga": "Cs8p Cf1p gain8 Cl22p Rf100G noise 1.23uV blocker"
+ },
+ "batches": {
+  "results_chop_batch3.json": [
+   {
+    "name": "chop_tt_inI15",
+    "variant": "inI15",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000207923,
+     "v(out)": 1.649997,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 207.92,
+    "power_op_mW": 0.6861,
+    "pair_avg_uv": [
+     256.36,
+     256.35,
+     256.35,
+     256.35
+    ],
+    "pair_mean_uv": 256.35,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0017,
+    "asym_mean_mV": -0.2116,
+    "nb_mean_V": 1.2236,
+    "nb_pkpk_mV": 410.5,
+    "out_samples_V": [
+     1.684669,
+     1.484926,
+     1.685181,
+     1.485439,
+     1.685694,
+     1.485952,
+     1.686206,
+     1.486464,
+     1.686719,
+     1.486977,
+     1.687232,
+     1.48749
+    ],
+    "idd_tran_mean_uA": 207.31,
+    "power_tran_mW": 0.6841
+   },
+   {
+    "name": "chop_ff125_inI2",
+    "variant": "inI2",
+    "corner": "ff125",
+    "temp_C": 125,
+    "vdd_V": 3.6,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000251827,
+     "v(out)": 1.650389,
+     "v(nb_cascn)": 0.8012204,
+     "v(pb_fold)": 0.7387766,
+     "v(pb_tail)": 2.60203
+    },
+    "idd_op_uA": 251.83,
+    "power_op_mW": 0.9066,
+    "pair_avg_uv": [
+     1136.62,
+     1132.5,
+     1127.47,
+     1122.4
+    ],
+    "pair_mean_uv": 1129.75,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0493,
+    "asym_mean_mV": 3.6617,
+    "nb_mean_V": 0.789,
+    "nb_pkpk_mV": 508.3,
+    "out_samples_V": [
+     1.673206,
+     1.492702,
+     1.693918,
+     1.494985,
+     1.696165,
+     1.497258,
+     1.698403,
+     1.499523,
+     1.700632,
+     1.501778,
+     1.702851,
+     1.504023
+    ],
+    "idd_tran_mean_uA": 250.23,
+    "power_tran_mW": 0.9008
+   },
+   {
+    "name": "chop_ss125_inI2",
+    "variant": "inI2",
+    "corner": "ss125",
+    "temp_C": 125,
+    "vdd_V": 3.0,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000250221,
+     "v(out)": 1.648378,
+     "v(nb_cascn)": 1.243595,
+     "v(pb_fold)": 0.980926,
+     "v(pb_tail)": 1.713766
+    },
+    "idd_op_uA": 250.22,
+    "power_op_mW": 0.7507,
+    "pair_avg_uv": [
+     294.53,
+     294.14,
+     294.97,
+     294.61
+    ],
+    "pair_mean_uv": 294.56,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.2069,
+    "asym_mean_mV": -2.0678,
+    "nb_mean_V": 1.2388,
+    "nb_pkpk_mV": 353.5,
+    "out_samples_V": [
+     1.697484,
+     1.497934,
+     1.698026,
+     1.498524,
+     1.698614,
+     1.499113,
+     1.699203,
+     1.499701,
+     1.69979,
+     1.500291,
+     1.700379,
+     1.50088
+    ],
+    "idd_tran_mean_uA": 246.45,
+    "power_tran_mW": 0.7393
+   }
+  ],
+  "results_chop_batch4.json": [
+   {
+    "name": "chop_ff125_inI2srcnb2",
+    "variant": "inI2srcnb2",
+    "corner": "ff125",
+    "temp_C": 125,
+    "vdd_V": 3.6,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000259619,
+     "v(out)": 1.650068,
+     "v(nb_cascn)": 0.8954052,
+     "v(pb_fold)": 0.7387766,
+     "v(pb_tail)": 2.60203
+    },
+    "idd_op_uA": 259.62,
+    "power_op_mW": 0.9346,
+    "pair_avg_uv": [
+     581.97,
+     581.91,
+     581.65,
+     581.53
+    ],
+    "pair_mean_uv": 581.76,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0037,
+    "asym_mean_mV": 0.7382,
+    "nb_mean_V": 0.8906,
+    "nb_pkpk_mV": 417.4,
+    "out_samples_V": [
+     1.705233,
+     1.505794,
+     1.706379,
+     1.506958,
+     1.707543,
+     1.508122,
+     1.708707,
+     1.509286,
+     1.709871,
+     1.510449,
+     1.711034,
+     1.511612
+    ],
+    "idd_tran_mean_uA": 258.48,
+    "power_tran_mW": 0.9305
+   },
+   {
+    "name": "chop_ffm40_inI2",
+    "variant": "inI2",
+    "corner": "ffm40",
+    "temp_C": -40,
+    "vdd_V": 3.6,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000257612,
+     "v(out)": 1.650003,
+     "v(nb_cascn)": 1.15861,
+     "v(pb_fold)": 0.8075894,
+     "v(pb_tail)": 2.541503
+    },
+    "idd_op_uA": 257.61,
+    "power_op_mW": 0.9274,
+    "pair_avg_uv": [
+     428.25,
+     428.28,
+     428.31,
+     428.27
+    ],
+    "pair_mean_uv": 428.28,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0028,
+    "asym_mean_mV": 0.4345,
+    "nb_mean_V": 1.1474,
+    "nb_pkpk_mV": 448.8,
+    "out_samples_V": [
+     1.690085,
+     1.49051,
+     1.690941,
+     1.491367,
+     1.691798,
+     1.492223,
+     1.692654,
+     1.49308,
+     1.693511,
+     1.493936,
+     1.694367,
+     1.494793
+    ],
+    "idd_tran_mean_uA": 256.84,
+    "power_tran_mW": 0.9246
+   },
+   {
+    "name": "chop_ssm40_inI2",
+    "variant": "inI2",
+    "corner": "ssm40",
+    "temp_C": -40,
+    "vdd_V": 3.0,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000256925,
+     "v(out)": 1.647281,
+     "v(nb_cascn)": 1.596429,
+     "v(pb_fold)": 1.039097,
+     "v(pb_tail)": 1.66489
+    },
+    "idd_op_uA": 256.93,
+    "power_op_mW": 0.7708,
+    "pair_avg_uv": [
+     -1157.75,
+     -1157.27,
+     -1155.97,
+     -1156.24
+    ],
+    "pair_mean_uv": -1156.81,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.1421,
+    "asym_mean_mV": -205.3746,
+    "nb_mean_V": 1.5915,
+    "nb_pkpk_mV": 293.9,
+    "out_samples_V": [
+     1.69979,
+     1.498775,
+     1.697473,
+     1.496459,
+     1.695159,
+     1.494144,
+     1.692846,
+     1.491829,
+     1.690534,
+     1.489517,
+     1.688224,
+     1.487205
+    ],
+    "idd_tran_mean_uA": 255.32,
+    "power_tran_mW": 0.766
+   }
+  ],
+  "results_chop_batch5.json": [
+   {
+    "name": "chop_ssm40_inI15",
+    "variant": "inI15",
+    "corner": "ssm40",
+    "temp_C": -40,
+    "vdd_V": 3.0,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000207688,
+     "v(out)": 1.648908,
+     "v(nb_cascn)": 1.596429,
+     "v(pb_fold)": 1.039097,
+     "v(pb_tail)": 1.66489
+    },
+    "idd_op_uA": 207.69,
+    "power_op_mW": 0.6231,
+    "pair_avg_uv": [
+     -592.66,
+     -592.49,
+     -592.32,
+     -592.15
+    ],
+    "pair_mean_uv": -592.41,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0799,
+    "asym_mean_mV": -116.2379,
+    "nb_mean_V": 1.5935,
+    "nb_pkpk_mV": 264.2,
+    "out_samples_V": [
+     1.722297,
+     1.521783,
+     1.72111,
+     1.520598,
+     1.719925,
+     1.519412,
+     1.718741,
+     1.518227,
+     1.717557,
+     1.517043,
+     1.716373,
+     1.515858
+    ],
+    "idd_tran_mean_uA": 206.83,
+    "power_tran_mW": 0.6205
+   },
+   {
+    "name": "chop_ff125_inI2srcnb4",
+    "variant": "inI2srcnb4",
+    "corner": "ff125",
+    "temp_C": 125,
+    "vdd_V": 3.6,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000266796,
+     "v(out)": 1.650011,
+     "v(nb_cascn)": 1.003054,
+     "v(pb_fold)": 0.7387766,
+     "v(pb_tail)": 2.60203
+    },
+    "idd_op_uA": 266.8,
+    "power_op_mW": 0.9605,
+    "pair_avg_uv": [
+     394.35,
+     394.23,
+     394.21,
+     394.18
+    ],
+    "pair_mean_uv": 394.24,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0104,
+    "asym_mean_mV": 0.7131,
+    "nb_mean_V": 1.001,
+    "nb_pkpk_mV": 318.8,
+    "out_samples_V": [
+     1.704854,
+     1.505239,
+     1.705643,
+     1.506027,
+     1.706432,
+     1.506816,
+     1.707221,
+     1.507605,
+     1.708009,
+     1.508393,
+     1.708798,
+     1.509181
+    ],
+    "idd_tran_mean_uA": 266.15,
+    "power_tran_mW": 0.9581
+   }
+  ],
+  "results_chop_tt.json": [
+   {
+    "name": "chop_tt_in2",
+    "variant": "in2",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000233484,
+     "v(out)": 1.649998,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 233.48,
+    "power_op_mW": 0.7705,
+    "pair_avg_uv": [
+     1192.82,
+     1192.71,
+     1192.6,
+     1192.49
+    ],
+    "pair_mean_uv": 1192.66,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0238,
+    "asym_mean_mV": 0.1312,
+    "nb_mean_V": 1.2257,
+    "nb_pkpk_mV": 367.3,
+    "out_samples_V": [
+     1.462025,
+     1.256361,
+     1.45753,
+     1.258747,
+     1.459916,
+     1.261132,
+     1.462301,
+     1.263518,
+     1.464687,
+     1.265903,
+     1.467072,
+     1.268288
+    ],
+    "idd_tran_mean_uA": 232.08,
+    "power_tran_mW": 0.7659
+   },
+   {
+    "name": "chop_tt_out2",
+    "variant": "out2",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000179066,
+     "v(out)": 1.649995,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 179.07,
+    "power_op_mW": 0.5909,
+    "pair_avg_uv": [
+     706.87,
+     708.63,
+     707.15,
+     707.07
+    ],
+    "pair_mean_uv": 707.43,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0049,
+    "asym_mean_mV": -0.2015,
+    "nb_mean_V": 1.2236,
+    "nb_pkpk_mV": 423.5,
+    "out_samples_V": [
+     1.571381,
+     1.398096,
+     1.598799,
+     1.399513,
+     1.600217,
+     1.400927,
+     1.601631,
+     1.402344,
+     1.603048,
+     1.403758,
+     1.604462,
+     1.405172
+    ],
+    "idd_tran_mean_uA": 177.54,
+    "power_tran_mW": 0.5859
+   },
+   {
+    "name": "chop_tt_mir2",
+    "variant": "mir2",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000146501,
+     "v(out)": 1.649998,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 146.5,
+    "power_op_mW": 0.4835,
+    "pair_avg_uv": [
+     668.88,
+     668.83,
+     668.78,
+     668.73
+    ],
+    "pair_mean_uv": 668.8,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.006,
+    "asym_mean_mV": -0.0472,
+    "nb_mean_V": 1.2269,
+    "nb_pkpk_mV": 306.5,
+    "out_samples_V": [
+     1.652221,
+     1.452874,
+     1.653537,
+     1.454212,
+     1.654875,
+     1.45555,
+     1.656213,
+     1.456888,
+     1.65755,
+     1.458225,
+     1.658888,
+     1.459563
+    ],
+    "idd_tran_mean_uA": 146.12,
+    "power_tran_mW": 0.4822
+   },
+   {
+    "name": "chop_tt_ncasc2",
+    "variant": "ncasc2",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000146569,
+     "v(out)": 1.649997,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 146.57,
+    "power_op_mW": 0.4837,
+    "pair_avg_uv": [
+     576.03,
+     575.93,
+     577.53,
+     575.46
+    ],
+    "pair_mean_uv": 576.24,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0058,
+    "asym_mean_mV": -0.2547,
+    "nb_mean_V": 1.2252,
+    "nb_pkpk_mV": 326.8,
+    "out_samples_V": [
+     1.644628,
+     1.474311,
+     1.674883,
+     1.475463,
+     1.676035,
+     1.476615,
+     1.677187,
+     1.477767,
+     1.678339,
+     1.478922,
+     1.679494,
+     1.480073
+    ],
+    "idd_tran_mean_uA": 146.14,
+    "power_tran_mW": 0.4823
+   },
+   {
+    "name": "chop_tt_fold16",
+    "variant": "fold16",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000200492,
+     "v(out)": 1.649981,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 200.49,
+    "power_op_mW": 0.6616,
+    "pair_avg_uv": [
+     1039.11,
+     1037.81,
+     1037.71,
+     1037.61
+    ],
+    "pair_mean_uv": 1038.06,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0025,
+    "asym_mean_mV": -0.8118,
+    "nb_mean_V": 1.2247,
+    "nb_pkpk_mV": 391.8,
+    "out_samples_V": [
+     1.688905,
+     1.489687,
+     1.690727,
+     1.491763,
+     1.692803,
+     1.493841,
+     1.694881,
+     1.495917,
+     1.696957,
+     1.497992,
+     1.699032,
+     1.500067
+    ],
+    "idd_tran_mean_uA": 198.03,
+    "power_tran_mW": 0.6535
+   },
+   {
+    "name": "chop_tt_neg05",
+    "variant": "neg05",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -7.32692e-05,
+     "v(out)": 1.649999,
+     "v(nb_cascn)": 1.16304,
+     "v(pb_fold)": 0.8139156,
+     "v(pb_tail)": 2.248812
+    },
+    "idd_op_uA": 73.27,
+    "power_op_mW": 0.2418,
+    "pair_avg_uv": [
+     655.4,
+     655.42,
+     655.45,
+     655.35
+    ],
+    "pair_mean_uv": 655.41,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0722,
+    "asym_mean_mV": -0.0188,
+    "nb_mean_V": 1.1531,
+    "nb_pkpk_mV": 359.7,
+    "out_samples_V": [
+     1.606877,
+     1.426648,
+     1.627375,
+     1.427959,
+     1.628687,
+     1.42927,
+     1.629998,
+     1.430581,
+     1.631309,
+     1.431892,
+     1.632619,
+     1.433203
+    ],
+    "idd_tran_mean_uA": 73.04,
+    "power_tran_mW": 0.241
+   }
+  ],
+  "results_chop_tt2.json": [
+   {
+    "name": "chop_tt_inI2",
+    "variant": "inI2",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000257439,
+     "v(out)": 1.649997,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 257.44,
+    "power_op_mW": 0.8495,
+    "pair_avg_uv": [
+     83.2,
+     83.21,
+     83.37,
+     83.37
+    ],
+    "pair_mean_uv": 83.29,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0016,
+    "asym_mean_mV": -0.1695,
+    "nb_mean_V": 1.2222,
+    "nb_pkpk_mV": 416.3,
+    "out_samples_V": [
+     1.6892,
+     1.489284,
+     1.689366,
+     1.48945,
+     1.689532,
+     1.489617,
+     1.689699,
+     1.489783,
+     1.689865,
+     1.48995,
+     1.690032,
+     1.490117
+    ],
+    "idd_tran_mean_uA": 255.38,
+    "power_tran_mW": 0.8428
+   },
+   {
+    "name": "chop_tt_outI2",
+    "variant": "outI2",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000178865,
+     "v(out)": 1.649989,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 178.87,
+    "power_op_mW": 0.5903,
+    "pair_avg_uv": [
+     913.78,
+     915.32,
+     913.02,
+     911.94
+    ],
+    "pair_mean_uv": 913.52,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0035,
+    "asym_mean_mV": -0.6061,
+    "nb_mean_V": 1.2267,
+    "nb_pkpk_mV": 338.4,
+    "out_samples_V": [
+     1.688881,
+     1.489787,
+     1.690703,
+     1.491614,
+     1.69253,
+     1.493442,
+     1.694357,
+     1.495272,
+     1.696188,
+     1.497098,
+     1.698014,
+     1.498922
+    ],
+    "idd_tran_mean_uA": 177.85,
+    "power_tran_mW": 0.5869
+   },
+   {
+    "name": "chop_tt_foldI96",
+    "variant": "foldI96",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000200336,
+     "v(out)": 1.649971,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 200.34,
+    "power_op_mW": 0.6611,
+    "pair_avg_uv": [
+     1034.62,
+     1034.51,
+     1034.4,
+     1034.29
+    ],
+    "pair_mean_uv": 1034.46,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0016,
+    "asym_mean_mV": -0.811,
+    "nb_mean_V": 1.2249,
+    "nb_pkpk_mV": 378.7,
+    "out_samples_V": [
+     1.689073,
+     1.490103,
+     1.691139,
+     1.492172,
+     1.693208,
+     1.494241,
+     1.695278,
+     1.496311,
+     1.697346,
+     1.498379,
+     1.699415,
+     1.500448
+    ],
+    "idd_tran_mean_uA": 198.44,
+    "power_tran_mW": 0.6549
+   },
+   {
+    "name": "chop_tt_nb139",
+    "variant": "nb139",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000146693,
+     "v(out)": 1.649997,
+     "v(nb_cascn)": 1.39,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 146.69,
+    "power_op_mW": 0.4841,
+    "pair_avg_uv": [
+     954.22,
+     954.15,
+     954.07,
+     953.99
+    ],
+    "pair_mean_uv": 954.11,
+    "gate500_pass": false,
+    "ripple_pk_mv": 0.0007,
+    "asym_mean_mV": -0.2898,
+    "nb_mean_V": 1.39,
+    "nb_pkpk_mV": 0.0,
+    "out_samples_V": [
+     1.693062,
+     1.494019,
+     1.694972,
+     1.495927,
+     1.696881,
+     1.497836,
+     1.698789,
+     1.499744,
+     1.700697,
+     1.501652,
+     1.702605,
+     1.50356
+    ],
+    "idd_tran_mean_uA": 145.56,
+    "power_tran_mW": 0.4803
+   },
+   {
+    "name": "chop_tt_inI2outI2",
+    "variant": "inI2outI2",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000289564,
+     "v(out)": 1.649986,
+     "v(nb_cascn)": 1.231191,
+     "v(pb_fold)": 0.8977338,
+     "v(pb_tail)": 2.122261
+    },
+    "idd_op_uA": 289.56,
+    "power_op_mW": 0.9556,
+    "pair_avg_uv": [
+     199.87,
+     199.91,
+     199.96,
+     200.04
+    ],
+    "pair_mean_uv": 199.94,
+    "gate500_pass": true,
+    "ripple_pk_mv": 0.0042,
+    "asym_mean_mV": -0.5318,
+    "nb_mean_V": 1.2264,
+    "nb_pkpk_mV": 317.9,
+    "out_samples_V": [
+     1.689689,
+     1.489892,
+     1.690088,
+     1.490291,
+     1.690487,
+     1.490691,
+     1.690887,
+     1.491091,
+     1.691287,
+     1.491491,
+     1.691687,
+     1.491891
+    ],
+    "idd_tran_mean_uA": 286.64,
+    "power_tran_mW": 0.9459
+   }
+  ],
+  "results_pga_ac.json": [
+   {
+    "name": "pga_norf_tt_acnoise",
+    "mode": "norf_reset_between",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000145718,
+     "v(out)": 1.180832,
+     "v(n1)": 1.649983,
+     "v(nb_cascn)": 1.231382
+    },
+    "idd_op_uA": 145.72,
+    "power_op_mW": 0.4809,
+    "gain": {
+     "1": 0.0,
+     "5": 0.0,
+     "10": 0.0,
+     "40": 0.0,
+     "50": 0.0,
+     "500": 0.0,
+     "5000": 0.0002,
+     "102400": 0.0032
+    },
+    "bw_3db_Hz": null,
+    "gain_peaking_max": 0.0563,
+    "gain_enbw_Hz": 20513577909607224,
+    "inoise_nV_rtHz": {
+     "10": 33017236.12,
+     "40": 8256400.3,
+     "50": 6604368.05,
+     "100": 3301728.17,
+     "500": 660440.89,
+     "102400": 3258.08
+    },
+    "stationary_inoise_uV": {
+     "40_500Hz": 47021.7293,
+     "10_500Hz": 97645.6107
+    },
+    "chopped_est_uV": 72.8529,
+    "alias_est_uV": 16303753.5733,
+    "pga_nd_est_uV": 16303753.5734,
+    "total_nd_est_uV": 16433825.6774,
+    "sndr20_est_dB": -61.3
+   },
+   {
+    "name": "pga_servo_tt_acnoise",
+    "mode": "servo",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000161763,
+     "v(out)": 1.025548,
+     "v(n1)": 1.650009,
+     "v(nb_cascn)": 1.231046
+    },
+    "idd_op_uA": 161.76,
+    "power_op_mW": 0.5338,
+    "gain": {
+     "1": 0.0,
+     "5": 0.0,
+     "10": 0.0,
+     "40": 0.0,
+     "50": 0.0,
+     "500": 0.0,
+     "5000": 0.0001,
+     "102400": 0.0024
+    },
+    "bw_3db_Hz": null,
+    "gain_peaking_max": 0.0482,
+    "gain_enbw_Hz": 26339698897559796,
+    "inoise_nV_rtHz": {
+     "10": 44023411.17,
+     "40": 11008669.53,
+     "50": 8805934.4,
+     "100": 4402360.66,
+     "500": 880599.2,
+     "102400": 4342.98
+    },
+    "stationary_inoise_uV": {
+     "40_500Hz": 62696.4372,
+     "10_500Hz": 130195.6397
+    },
+    "chopped_est_uV": 97.112,
+    "alias_est_uV": 24626258.1897,
+    "pga_nd_est_uV": 24626258.1899,
+    "total_nd_est_uV": 24779496.4361,
+    "sndr20_est_dB": -64.87
+   },
+   {
+    "name": "pga_servo_ff125_acnoise",
+    "mode": "servo",
+    "corner": "ff125",
+    "temp_C": 125,
+    "vdd_V": 3.6,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000168026,
+     "v(out)": 1.126264,
+     "v(n1)": 1.648425,
+     "v(nb_cascn)": 0.8012489
+    },
+    "idd_op_uA": 168.03,
+    "power_op_mW": 0.6049,
+    "gain": {
+     "1": 0.0,
+     "5": 0.0,
+     "10": 0.0,
+     "40": 0.0,
+     "50": 0.0,
+     "500": 0.0,
+     "5000": 0.0002,
+     "102400": 0.0034
+    },
+    "bw_3db_Hz": null,
+    "gain_peaking_max": 0.0331,
+    "gain_enbw_Hz": 6929221557792879,
+    "inoise_nV_rtHz": {
+     "10": 42914006.05,
+     "40": 10731178.82,
+     "50": 8583962.27,
+     "100": 4291385.04,
+     "500": 858397.87,
+     "102400": 4213.58
+    },
+    "stationary_inoise_uV": {
+     "40_500Hz": 61115.9785,
+     "10_500Hz": 126914.1209
+    },
+    "chopped_est_uV": 94.2185,
+    "alias_est_uV": 12254580.3809,
+    "pga_nd_est_uV": 12254580.3813,
+    "total_nd_est_uV": 12410688.6232,
+    "sndr20_est_dB": -58.87
+   }
+  ],
+  "results_pga_reset_tt_tran.json": [
+   {
+    "name": "pga_reset_tt_tran",
+    "mode": "reset_chop_step",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "out_pre_mean_V": 1.6563,
+    "out_pre_pp_mV": 6.389,
+    "out_post_mean_V": 1.517209,
+    "out_post_pp_mV": 5.265,
+    "offset_inref_uV_pre": 787.5,
+    "step_gain_window": 6.955,
+    "post_cycle_means_V": [
+     1.506349,
+     1.511448,
+     1.516546
+    ],
+    "idd_mean_uA": 146.18,
+    "power_mW": 0.4824,
+    "out_min_V": 1.5001,
+    "out_max_V": 1.6599
+   }
+  ],
+  "results_pga_servo_ac2.json": [
+   {
+    "name": "pga_servo_tt_acnoise2",
+    "mode": "servo_Ldc",
+    "corner": "tt27",
+    "temp_C": 27,
+    "vdd_V": 3.3,
+    "rc": 0,
+    "op": {
+     "i(vdd)": -0.000164823,
+     "v(out)": 1.649999,
+     "v(n1)": 1.649999,
+     "v(nb_cascn)": 1.231191
+    },
+    "idd_op_uA": 164.82,
+    "power_op_mW": 0.5439,
+    "gain": {
+     "1": 0.0003,
+     "5": 0.0079,
+     "10": 0.0317,
+     "40": 0.531,
+     "50": 0.8533,
+     "500": 12.3278,
+     "5000": 10.6741,
+     "102400": 9.7887
+    },
+    "bw_3db_Hz": 3989727,
+    "gain_peaking_max": 12.3125,
+    "gain_enbw_Hz": 57727492,
+    "inoise_nV_rtHz": {
+     "10": 14315.26,
+     "40": 184.23,
+     "50": 36.21,
+     "100": 120.13,
+     "500": 70.42,
+     "102400": 15.69
+    },
+    "stationary_inoise_uV": {
+     "40_500Hz": 1.9323,
+     "10_500Hz": 17.2673
+    },
+    "chopped_est_uV": 0.3508,
+    "alias_est_uV": 4.1646,
+    "pga_nd_est_uV": 4.1793,
+    "total_nd_est_uV": 5.6543,
+    "sndr20_est_dB": 67.96
+   }
+  ]
+ },
+ "analytic": {
+  "larger_Rf": {
+   "table": {
+    "1e+11": {
+     "noise_40_500_uV": 1.228,
+     "noise_10_500_uV": 2.524,
+     "fc_Hz": 1.592,
+     "offset_out_mV_at_63fA": 6.3,
+     "offset_out_mV_at_1pA": 100.0
+    },
+    "1e+12": {
+     "noise_40_500_uV": 0.388,
+     "noise_10_500_uV": 0.802,
+     "fc_Hz": 0.159,
+     "offset_out_mV_at_63fA": 63.0,
+     "offset_out_mV_at_1pA": 1000.0
+    },
+    "2e+12": {
+     "noise_40_500_uV": 0.251,
+     "noise_10_500_uV": 0.517,
+     "fc_Hz": 0.066,
+     "offset_out_mV_at_63fA": 151.2,
+     "offset_out_mV_at_1pA": 2400.0
+    },
+    "1e+13": {
+     "noise_40_500_uV": 0.123,
+     "noise_10_500_uV": 0.253,
+     "fc_Hz": 0.016,
+     "offset_out_mV_at_63fA": 630.0,
+     "offset_out_mV_at_1pA": 10000.0
+    }
+   },
+   "note": "DC pump/leakage current at n1 is NOT measured: 009 offset 6.28mV across 100G implies only 63fA if it were DC current (it is chop-ripple mean, so even that is not a pump measurement); 010 reset ramp 0.52mV/us would imply 520pA steady, incompatible with 009 (would need 52V across Rf) => ramp is step-recovery transient, not steady droop. Steady droop rate unmeasured (cap spent). Rf=2.4T noise 0.25uV but 1pA leakage => 2.4V offset; pseudo-R leakage at 125C unmeasured. Tradeoff unresolved, not proven FAIL."
+  },
+  "periodic_reset": {
+   "kT_Cf_out_uVrms": 64.4,
+   "kT_Cf_inref_uVrms": 8.04,
+   "post_step_ramp_out_mV_per_us_measured_transient": 0.52,
+   "reset_period_for_0p5mV_if_ramp_were_steady_us_NOT_steady_droop": 0.96,
+   "sc_rate_reset_noise_in_500Hz_uV_if_fs819k": 0.281,
+   "note": "Per-reset kT/C 8uV in-ref (digital offset tracking mandatory if reset in-band). Steady droop between resets UNMEASURED: post-step ramp is transient recovery (see larger_Rf note), pre-step mean/ripple match 009. Reset every ADC cycle = SC PGA architecture change; sampled kT/C in 500Hz then ~0.28uV analytic, MOS charge injection unmeasured (ideal switches). Occasional reset + offset tracking remains viable pending droop/leakage measurement at 125C."
+  },
+  "dc_servo_resistive_injection": {
+   "Rinj_table_uV_40_500": {
+    "1e+08": 38.835,
+    "3e+08": 22.422,
+    "1e+09": 12.281
+   },
+   "sv_offset_mV_at_1pA_Rinj1e8": 0.1,
+   "loop_corner_Hz_Rin100M_Cint100p_Csv_ratio": 5.31,
+   "note": "Injection-element current noise at n1 is fundamental: Vout=i_n*Zf, Zf(50Hz)=3.18Gohm, so Rinj100M (12.9fA/rtHz) => 38.8uV in-ref 40-500Hz FAIL; need i_n<~0.1fA/rtHz (Rinj~T-ohm, same as Rf problem) or capacitive injection (noiseless, but cannot supply steady DC: sv ramps at I_pump/Csv, 0.25V/s per 63fA, needs periodic re-centering) or deterministic charge-packet digital servo. 010 screened cap-injection servo as drawn: gain FAIL sign/loop (correct: servo OTA inp=ns inn=vcm). Servo amp 1/8 bias idd adder ~+18uA measured OP. Rin100M/Cint100p area impractical (Cint MOS ~20k um2 est, Rin poly) -> SC integrator or digital servo. Cap scaling Cs32p/Cf4p divides Rf/injection noise and droop by 4 at 4x cap area: real lever."
+  },
+  "sc_feedback": {
+   "Csc_for_Req2p4T_at_102p4k_fF": 0.0041,
+   "Csc_for_Req2p4T_at_1p6k_fF": 0.26,
+   "note": "SC resistor across Cf needs sub-fF cap for T-ohm equivalent: FAIL parasitics/kT-C. SC integrator inside a servo loop is different and viable."
+  },
+  "sensor_mapping_230V_10_60A": {
+   "shunt": [
+    {
+     "R_uohm": 100.0,
+     "Vpk_mV_at_10A": 1.41,
+     "Vpk_mV_at_60A": 8.49,
+     "Vpk_mV_at_0p5A": 0.071,
+     "P_W_at_60A": 0.36,
+     "P_W_at_10A": 0.01,
+     "I_rms_for_20mVpk_A": 141.42,
+     "PGA8_out_Vpk_at_60A": 0.068
+    },
+    {
+     "R_uohm": 250.0,
+     "Vpk_mV_at_10A": 3.54,
+     "Vpk_mV_at_60A": 21.21,
+     "Vpk_mV_at_0p5A": 0.177,
+     "P_W_at_60A": 0.9,
+     "P_W_at_10A": 0.025,
+     "I_rms_for_20mVpk_A": 56.57,
+     "PGA8_out_Vpk_at_60A": 0.17
+    },
+    {
+     "R_uohm": 500.0,
+     "Vpk_mV_at_10A": 7.07,
+     "Vpk_mV_at_60A": 42.43,
+     "Vpk_mV_at_0p5A": 0.354,
+     "P_W_at_60A": 1.8,
+     "P_W_at_10A": 0.05,
+     "I_rms_for_20mVpk_A": 28.28,
+     "PGA8_out_Vpk_at_60A": 0.339
+    },
+    {
+     "R_uohm": 1000.0,
+     "Vpk_mV_at_10A": 14.14,
+     "Vpk_mV_at_60A": 84.85,
+     "Vpk_mV_at_0p5A": 0.707,
+     "P_W_at_60A": 3.6,
+     "P_W_at_10A": 0.1,
+     "I_rms_for_20mVpk_A": 14.14,
+     "PGA8_out_Vpk_at_60A": 0.679
+    }
+   ],
+   "ct": [
+    {
+     "ratio": "1000:1",
+     "Rb_ohm": 0.33,
+     "Vpk_mV_at_10A": 4.67,
+     "Vpk_mV_at_60A": 28.0,
+     "P_burden_mW_at_60A": 1.19,
+     "I_rms_for_20mVpk_A": 42.85
+    },
+    {
+     "ratio": "1000:1",
+     "Rb_ohm": 1.0,
+     "Vpk_mV_at_10A": 14.14,
+     "Vpk_mV_at_60A": 84.85,
+     "P_burden_mW_at_60A": 3.6,
+     "I_rms_for_20mVpk_A": 14.14
+    },
+    {
+     "ratio": "2000:1",
+     "Rb_ohm": 1.0,
+     "Vpk_mV_at_10A": 7.07,
+     "Vpk_mV_at_60A": 42.43,
+     "P_burden_mW_at_60A": 0.9,
+     "I_rms_for_20mVpk_A": 28.28
+    },
+    {
+     "ratio": "2500:1",
+     "Rb_ohm": 2.0,
+     "Vpk_mV_at_10A": 11.31,
+     "Vpk_mV_at_60A": 67.88,
+     "P_burden_mW_at_60A": 1.15,
+     "I_rms_for_20mVpk_A": 17.68
+    }
+   ],
+   "voltage_channel": {
+    "230Vrms_pk_V": 325.3,
+    "divider_ratio_for_201mVpk": 1618,
+    "divider_ratio_for_20mVpk": 16263
+   },
+   "dynamic_range_60A_to_0p04A_dB": 63.5,
+   "note": "20mVpk is a chosen operating point, not physics-mandatory: shunt 250uohm gives 21.2mVpk at 60A (0.90W) but only 3.54mVpk at Ib=10A; 500uohm gives 20mVpk at 28.3A, 42.4mVpk at 60A (PGAx8=339mVpk, in range) at 1.8W shunt loss. CT burden scales signal without I2R in primary (isolation, phase/saturation/DC-immunity tradeoffs). Whether 85dB/500Hz at exactly 20mVpk is hard spec is owner/spec decision (reserved); billing accuracy integrates far below 500Hz BW, so SNDR at Ib with smaller signal is not directly class accuracy."
+  }
+ },
+ "verdicts": {
+  "chopper": "FAIL corner-robust / CONDITIONAL tt: inI15 tt +256uV PASS 0.686mW min-power tt; inI2 ss125 +295 PASS, ffm40 +428 PASS; ff125 only inI2+srcnb4 +394 PASS 0.961mW; cold ssm40 inI15 -592 / inI2 -1157 FAIL (base -24.9). No single selective candidate passes all corners measured. W-scaling, out/fold/mirror/nb-voltage boosts FAIL/worse. nb tracking redesign required; global4x ff125 +450 retained as fallback.",
+  "GAIN": "PGA servo-as-drawn FAIL (0.85@50Hz, peaking 12.3@500Hz, sign/loop); 009 cap-PGA gain 7.996 retained for Rf version; reset tran step-gain window 6.96 ripple/ramp-biased, not gain of record.",
+  "NOISE_EST": "Servo AC inoise@102k 15.69nV/rtHz ~009 15.66 (chopped est 0.351uV); alias est invalid under peaking ENBW. Resistive-injection servo added-noise analytic ~0.13uV (Rinj100M). Total vs 0.684 max / 0.50 pref ESTIMATED only.",
+  "TRANSIENT": "Reset tran: offset +788uV in-ref, ripple 6.39mVpp pre / 5.27mVpp post, post-step ramp +5.1mV/cycle. Servo startup not measured (cap spent; AC OP valid only with Ldc trick).",
+  "CHOPPED_NOISE_BLOCKED": true,
+  "SNDR_NOT_QUALIFIED": true,
+  "sensor_20mV_mandatory": "NO evidence mandatory; operating-point/spec decision (reserved), see sensor_mapping table."
+ }
+}
