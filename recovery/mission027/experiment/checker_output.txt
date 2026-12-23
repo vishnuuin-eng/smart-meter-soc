@@ -1,0 +1,81 @@
+PASS  baseline #1 byte-identical autonomy016/circuit/decks/pair_core125_s105_ff125.spice  00d018712c1eba50...
+PASS  baseline #2 byte-identical autonomy016/circuit/decks/pair_core125_s109_ff125.spice  dcca34dd23d0be24...
+PASS  baseline #3 byte-identical autonomy016/circuit/decks/pair_core125_s105_ffm40.spice  cd21457aeef34b83...
+PASS  baseline #4 byte-identical autonomy016/circuit/decks/pair_core125_s109_ffm40.spice  470dc05f57a11370...
+PASS  deck byte-identical autonomy015/circuit/decks/core125_ff125_nom.spice  ed01827779091faf...
+PASS  deck byte-identical autonomy015/circuit/decks/core125_ffm40_nom.spice  7a719a1e7d87645f...
+PASS  deck byte-identical mission026/circuit/integrated_ff125_code0.spice  6a32fa643994293f...
+PASS  deck byte-identical mission026/circuit/integrated_ffm40_code0.spice  2c30871a7e4e6b1a...
+PASS  deck byte-identical mission026/circuit/integrated_ff125_codep14.spice  5ad6985a0dd4c0e7...
+PASS  deck byte-identical mission026/circuit/integrated_ffm40_codep14.spice  cd7ceeebd5e2a26c...
+PASS  builder byte-identical mission026/circuit/build_integrated.py  8fdb98a45f4ce3bd...
+PASS  checker026 byte-identical mission026/circuit/check_integrated_static.py  2c7a5754d3eeab1c...
+PASS  extractor byte-identical mission016/chopper/scripts/run016.py  3b3432d59d2e6ff7...
+PASS  mission026_params byte-identical mission026/analysis/params026.json  64e25d603920fa47...
+PASS  baseline #1 alias: hierarchical only, no top nd, abs write path  pair_core125_s105_ff125.raw
+PASS  baseline #2 alias: hierarchical only, no top nd, abs write path  pair_core125_s109_ff125.raw
+PASS  baseline #3 alias: hierarchical only, no top nd, abs write path  pair_core125_s105_ffm40.raw
+PASS  baseline #4 alias: hierarchical only, no top nd, abs write path  pair_core125_s109_ffm40.raw
+PASS  gate2 #5 alias: pins+Xota+Xtrim map nd1c/nd2c, write has BOTH forms  integrated_ff125_code0.raw
+PASS  gate2 #6 alias: pins+Xota+Xtrim map nd1c/nd2c, write has BOTH forms  integrated_ffm40_code0.raw
+PASS  gate2 #7 alias: pins+Xota+Xtrim map nd1c/nd2c, write has BOTH forms  integrated_ff125_codep14.raw
+PASS  gate2 #8 alias: pins+Xota+Xtrim map nd1c/nd2c, write has BOTH forms  integrated_ffm40_codep14.raw
+PASS  extractor reads ONLY hierarchical nd1c/nd2c, idx last-wins construction  xota.nd1c x6 xota.nd2c x6
+PASS  synthetic trace: canonical only -> accept  canonical resolved, alias absent/identical
+PASS  synthetic trace: both forms identical -> accept  canonical resolved, alias absent/identical
+PASS  synthetic trace: top alias only (missing canonical) -> REJECT  missing canonical v(xota.nd1c) (no fallback to v(nd1c))
+PASS  synthetic trace: neither form -> REJECT  missing canonical v(xota.nd1c) (no fallback to v(nd1c))
+PASS  synthetic trace: duplicate canonical nd1c -> REJECT  duplicate canonical v(xota.nd1c) ambiguous (legacy idx last-wins)
+PASS  synthetic trace: divergent alias nd1c -> REJECT  divergent alias v(nd1c) != v(xota.nd1c)
+PASS  synthetic trace: swapped alias nd1<->nd2 -> REJECT  divergent alias v(nd1c) != v(xota.nd1c)
+PASS  synthetic trace: missing nd2c canonical only -> REJECT  missing canonical v(xota.nd2c) (no fallback to v(nd2c))
+PASS  legacy idx hazard demo: duplicate canonical silently last-wins (replica)  idx[v(xota.nd1c)]=2 of 0,2
+PASS  legacy idx hazard demo: missing canonical KeyError (replica)  invalid trace consumes launch, zero retries
+PASS  builder templates: title/control/write generation present in code  
+PASS  integrated_ff125_code0: 97 controls == builder.control_lines(+0) exactly  
+PASS  integrated_ff125_code0: no .param code; title/provenance/write-path generated forms  
+PASS  integrated_ff125_codep14: 97 controls == builder.control_lines(+14) exactly  
+PASS  integrated_ff125_codep14: no .param code; title/provenance/write-path generated forms  
+PASS  integrated_ffm40_code0: 97 controls == builder.control_lines(+0) exactly  
+PASS  integrated_ffm40_code0: no .param code; title/provenance/write-path generated forms  
+PASS  integrated_ffm40_codep14: 97 controls == builder.control_lines(+14) exactly  
+PASS  integrated_ffm40_codep14: no .param code; title/provenance/write-path generated forms  
+PASS  ff125 code0->codep14 diff fully generated (33 lines)  33 changed lines, all generated
+PASS  ffm40 code0->codep14 diff fully generated (33 lines)  33 changed lines, all generated
+PASS  code0 hot->cold diff only title/provenance/temp/write  5 changed lines
+PASS  codep14 hot->cold diff only title/provenance/temp/write  5 changed lines
+PASS  synthetic unrelated change REJECTED: device width change  unrelated change: 'Xmnc1 na nb_cascn nd1c nd1c nfet_03v3 w=11.1803u l=4.4721u m=4 par=4' -
+PASS  synthetic unrelated change REJECTED: selR0 flipped on  unrelated change: 'VselR0 selR0 0 0' -> 'VselR0 selR0 0 3.6'
+PASS  synthetic unrelated change REJECTED: clampR flipped off  unrelated change: 'VclampR clampR 0 3.6' -> 'VclampR clampR 0 0'
+PASS  synthetic unrelated change REJECTED: Vin level change  unrelated change: 'Vin vin 0 PWL(0 2.05 1220.703n 2.05 1221.703n 1.25 2441.406n 1.25 2442.
+PASS  synthetic unrelated change REJECTED: write signal dropped  unrelated change: 'write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/pro
+PASS  synthetic unrelated change REJECTED: temp change  unrelated change: '.options temp=125' -> '.options temp=100'
+PASS  power: (7.936+4.096+4.096)uA x 3.6V = 58.0608 uW raw  58.0608 uW
+PASS  power: margin vs preserved 60 uW screen = 1.9392 uW (+3.34% breaches)  margin 1.9392 uW
+PASS  power: superseded 43.3152 = raw - fixture draw; code14 incr <=0.8064  
+PASS  #5 ref+fixture in-deck (Xtrimref + Inb_trim_fixture 4.096u)  
+PASS  #6 ref+fixture in-deck (Xtrimref + Inb_trim_fixture 4.096u)  
+PASS  #7 ref+fixture in-deck (Xtrimref + Inb_trim_fixture 4.096u)  
+PASS  #8 ref+fixture in-deck (Xtrimref + Inb_trim_fixture 4.096u)  
+PASS  write-path remap template #1: exactly 1 line/1 token, signals same  
+PASS  write-path remap template #2: exactly 1 line/1 token, signals same  
+PASS  write-path remap template #3: exactly 1 line/1 token, signals same  
+PASS  write-path remap template #4: exactly 1 line/1 token, signals same  
+PASS  write-path remap template #5: exactly 1 line/1 token, signals same  
+PASS  write-path remap template #6: exactly 1 line/1 token, signals same  
+PASS  write-path remap template #7: exactly 1 line/1 token, signals same  
+PASS  write-path remap template #8: exactly 1 line/1 token, signals same  
+PASS  Option B would-be hash integrated_ff125_code0.spice (2 tokens, 1 line, deck NOT created)  
+PASS  Option B would-be hash integrated_ffm40_code0.spice (2 tokens, 1 line, deck NOT created)  
+PASS  Option B would-be hash integrated_ff125_codep14.spice (2 tokens, 1 line, deck NOT created)  
+PASS  Option B would-be hash integrated_ffm40_codep14.spice (2 tokens, 1 line, deck NOT created)  
+PASS  negative m1_swL0_busR: hash frozen + defect present + differs from base  REJECTED
+PASS  negative m2_mirL_out_busR: hash frozen + defect present + differs from base  REJECTED
+PASS  negative m3_mirL_in_busR: hash frozen + defect present + differs from base  REJECTED
+PASS  negative m4_swapped_nd1c_nd2c: hash frozen + defect present + differs from base  REJECTED
+PASS  negative m5_missing_bias_driver: hash frozen + defect present + differs from base  REJECTED
+INFO  mission026 checker rerun (separate, recorded in params): ALL PASS exit 0, 5/5 mutations REJECTED, mission026 tree sha256 set byte-identical before/after rerun (40 files)
+PASS  gate_plan027.json: cap8, Gate0 pending, Gate1/2 HOLD, power raw/margin  
+PASS  PREREGISTRATION027.md: key numbers/sign/stop present, no launch authorised  
+PASS  screens preserved vs mission026 params (no relaxation)  
+RESULT: ALL PASS (static/synthetic, 0 sims, Gate0 PENDING, Gate1/2 HOLD cap8, fixture INELIGIBLE, power raw 58.0608 margin 1.9392 uW)

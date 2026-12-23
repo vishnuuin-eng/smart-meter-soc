@@ -1,0 +1,318 @@
+{
+ "sims_run": 0,
+ "no_fit_claim": true,
+ "drc_lvs_pex": "NOT_RUN",
+ "frame": {
+  "w": 1650,
+  "h_gross": 275,
+  "usable_um2": 420750,
+  "reserve90_um2": 408375
+ },
+ "original026_rejected": {
+  "tile_sum_um2": 1728,
+  "tile_sum_alone": "PASS (false-pass)",
+  "diode_rect_um2": 144,
+  "diode_gate_um2": 172.79999999999998,
+  "shortfall_um2": 28.8,
+  "errors": [
+   "routing access: channel sel_trunk_channel 93 wires in 2um at 0.4 pitch = 5/layer -> 19 layers > 4",
+   "demand<gate: diode_buses_L_R_D rect 144 < gate 172.8 shortfall 28.8",
+   "demand<cellpitch: diode_buses_L_R_D rect 144 < cell demand 466.56"
+  ]
+ },
+ "mutations_rejected": {
+  "M1_missing_dummy": [
+   "dummy: mirror_inputs_L dummy 0 < required 2 (missing dummy)"
+  ],
+  "M2_duplicate_assignment": [
+   "duplicate assignment: Xtr_u0 in pfet_sources and pfet_sources"
+  ],
+  "M3_overlap_same_tile_total": [
+   "overlap: sel_distribution_channel x local_decoder_register = 56 um2"
+  ],
+  "M4_out_of_bounds": [
+   "OOB: subrect tap_guard_east outside envelope 32x92"
+  ],
+  "M5a_inadequate_contact_access": [
+   "contact: long cell pitch_h < L6+2x0.6 contact rows"
+  ],
+  "M5b_inadequate_routing_access": [
+   "coverage: tile sum 2900 != envelope 2944",
+   "routing access: channel code_channel_6wire span 1 < 2um min",
+   "routing access: channel code_channel_6wire 93 wires in 1um at 0.4 pitch = 2/layer -> 47 layers > 4"
+  ]
+ },
+ "attempts_24x72": {
+  "24x72_local_decoder": {
+   "demand_cells_um2": 1022.76,
+   "decoder_register_um2": 950,
+   "demand_total_um2": 1972.76,
+   "gross_um2": 1728,
+   "shortfall_before_guard_channels_um2": 244.76,
+   "verdict": "FAIL area before guard/tap/routing channels"
+  },
+  "24x72_shared_decoder": {
+   "sel_wires": 93,
+   "channel_um": 2,
+   "pitch_um": 0.4,
+   "capacity_per_layer": 5,
+   "layers": 19,
+   "max_layers_P": 4,
+   "verdict": "FAIL routing access (19 layers); widening channel to 9.6um for 4 layers steals array width and still leaves diode rect to fix"
+  },
+  "revised_32x92_local": {
+   "gross_um2": 2944,
+   "code_wires": 6,
+   "code_channel_um": 3,
+   "capacity_per_layer": 7,
+   "layers": 1,
+   "verdict": "PASS envelope rules [P cell pitch, E decoder]"
+  }
+ },
+ "envelope": {
+  "w": 32,
+  "h": 92,
+  "gross_um2": 2944,
+  "cell_demand_um2": 1022.76,
+  "decoder_register_um2": 950,
+  "demand_total_um2": 1972.76,
+  "assignments": {
+   "pfet_sources": {
+    "active": 31,
+    "dummy": 5
+   },
+   "mirror_inputs_L": {
+    "active": 16,
+    "dummy": 2
+   },
+   "mirror_inputs_R": {
+    "active": 16,
+    "dummy": 2
+   },
+   "mirror_inputs_D": {
+    "active": 16,
+    "dummy": 2
+   },
+   "steering_switches": {
+    "active": 93,
+    "dummy": 0
+   },
+   "mirror_outputs": {
+    "active": 3,
+    "dummy": 2
+   },
+   "clamps": {
+    "active": 6,
+    "dummy": 0
+   }
+  },
+  "validation_errors": []
+ },
+ "ledger": {
+  "x3": {
+   "n": 3,
+   "A026_um2": 5713.99,
+   "total026_um2": 447538.99,
+   "usable_margin026": -26789,
+   "reserve_margin026": -39164,
+   "bridge_lines": [
+    {
+     "line": "mission026 total",
+     "um2": 447538.99
+    },
+    {
+     "line": "remove booked per-OTA routed trim+register 3x1444.91",
+     "um2": -4334.72
+    },
+    {
+     "line": "add revised envelope gross 3x2944 (32x92, incl local decoder/register, dummies, guard, channels)",
+     "um2": 8832
+    },
+    {
+     "line": "remove shared decoder routed 600x1.25 (local decoder now in envelope)",
+     "um2": -750
+    },
+    {
+     "line": "diode shortfall 28.8/bank NOT added: gate 172.8 already inside booked 324.90x3.25; envelope diode rect 484 covers it - adding would double-count",
+     "um2": 0
+    },
+    {
+     "line": "shared ref+Rset routed retained unchanged",
+     "um2": 0
+    }
+   ],
+   "A_rev_um2": 9461.27,
+   "delta_A_um2": 3747.28,
+   "total_rev_um2": 451286.28,
+   "usable_margin_rev": -30536,
+   "reserve_margin_rev": -42911,
+   "parity_gross_h_usable_um": 293.51,
+   "parity_gross_h_reserve_um": 323.9,
+   "verdict": "FAIL"
+  },
+  "x6": {
+   "n": 6,
+   "A026_um2": 10048.71,
+   "total026_um2": 464731.71,
+   "usable_margin026": -43982,
+   "reserve_margin026": -56357,
+   "bridge_lines": [
+    {
+     "line": "mission026 total",
+     "um2": 464731.71
+    },
+    {
+     "line": "remove booked per-OTA routed trim+register 6x1444.91",
+     "um2": -8669.44
+    },
+    {
+     "line": "add revised envelope gross 6x2944 (32x92, incl local decoder/register, dummies, guard, channels)",
+     "um2": 17664
+    },
+    {
+     "line": "remove shared decoder routed 600x1.25 (local decoder now in envelope)",
+     "um2": -750
+    },
+    {
+     "line": "diode shortfall 28.8/bank NOT added: gate 172.8 already inside booked 324.90x3.25; envelope diode rect 484 covers it - adding would double-count",
+     "um2": 0
+    },
+    {
+     "line": "shared ref+Rset routed retained unchanged",
+     "um2": 0
+    }
+   ],
+   "A_rev_um2": 18293.28,
+   "delta_A_um2": 8244.56,
+   "total_rev_um2": 472976.28,
+   "usable_margin_rev": -52226,
+   "reserve_margin_rev": -64601,
+   "parity_gross_h_usable_um": 306.65,
+   "parity_gross_h_reserve_um": 338.5,
+   "verdict": "FAIL"
+  }
+ },
+ "geometry": {
+  "before026_x3": {
+   "placed_gross_um2": 239442,
+   "overlaps": [],
+   "overlap_total_um2": 0,
+   "containment_violations": [],
+   "spare_in_usable_um2": 181308
+  },
+  "revised_x3": {
+   "placed_gross_um2": 242514,
+   "overlaps": [],
+   "overlap_total_um2": 0,
+   "containment_violations": [],
+   "spare_in_usable_um2": 178236
+  },
+  "revised_x6": {
+   "placed_gross_um2": 251346,
+   "overlaps": [],
+   "overlap_total_um2": 0,
+   "containment_violations": [],
+   "spare_in_usable_um2": 169404
+  }
+ },
+ "congestion": {
+  "x3": {
+   "placed_gross_um2": 242514,
+   "unplaced_demand_um2": 208545.27,
+   "congestion_total_um2": 451059.28,
+   "ledger_total_um2": 451286.28,
+   "bridge_diff_um2": -227.01,
+   "congestion_margin_usable_um2": -30309,
+   "verdict": "FAIL"
+  },
+  "x6": {
+   "placed_gross_um2": 251346,
+   "unplaced_demand_um2": 221403.27,
+   "congestion_total_um2": 472749.28,
+   "ledger_total_um2": 472976.28,
+   "bridge_diff_um2": -227.01,
+   "congestion_margin_usable_um2": -51999,
+   "verdict": "FAIL"
+  }
+ },
+ "ota_box": {
+  "box_um2": 12180,
+  "booked_um2": 12239.5,
+  "demand_layout_um2": 15668.25,
+  "overflow_per_ota_um2": 3488.25
+ },
+ "stack": {
+  "exclusion": 20,
+  "ota_h": 87,
+  "gap": 12,
+  "cap_h": 156,
+  "total": 275,
+  "frame_h": 275,
+  "slack_um": 0,
+  "height_growth_needed_um": 24.92
+ },
+ "pricing": {
+  "x3": {
+   "usable_deficit": 30536,
+   "reserve_deficit": 42911,
+   "bandgap_breakeven_usable_routing_fixed": 44464,
+   "bandgap_breakeven_usable_routing_linked": 50571,
+   "bandgap_breakeven_reserve_routing_linked": 40671,
+   "routing_breakeven_usable": 48841,
+   "routing_breakeven_frac": 0.1538,
+   "routing_breakeven_reserve": 36466
+  },
+  "x6": {
+   "usable_deficit": 52226,
+   "reserve_deficit": 64601,
+   "bandgap_breakeven_usable_routing_fixed": 22774,
+   "bandgap_breakeven_usable_routing_linked": 33219,
+   "bandgap_breakeven_reserve_routing_linked": 23319,
+   "routing_breakeven_usable": 27151,
+   "routing_breakeven_frac": 0.0855,
+   "routing_breakeven_reserve": 14776
+  },
+  "trace": "bandgap 75000 [U] (verified ref cells subsumed 19548, unproven remainder 55452); routing 79377 = 25% of subtotal 317509 [E]; 1 routing point = 3175 um2"
+ },
+ "cnb": {
+  "deck_pf": 10,
+  "ledger_pf": 2,
+  "delta_pf": 8,
+  "note": "Cnb nb_cascn 10pF in mission026 decks (single-OTA fixture) vs 2pF ledger [U]; count sharing nb trunk [U], cap density [U] - unpriced, NOT in bridge",
+  "formula": "delta_area = 8pF x (OTAs sharing Cnb) x cap_density[U]",
+  "decap_host_um2_per_ch": 8040,
+  "breakeven_density_ff_per_um2_if_per_ota": 0.995
+ },
+ "frame_change": {
+  "x3": {
+   "parity_h_usable_um": 294,
+   "parity_h_reserve_um": 324,
+   "h_for_ota_stack_um": 300,
+   "smallest_h_usable_and_stack_um": 300,
+   "smallest_h_reserve_and_stack_um": 324,
+   "delta_h_usable_stack_um": 25,
+   "delta_h_reserve_stack_um": 49,
+   "parity_w_usable_um": 1770,
+   "parity_w_reserve_um": 1967,
+   "note": "height is the smaller change; owner-gated keepout renegotiation, not booked"
+  },
+  "x6": {
+   "parity_h_usable_um": 307,
+   "parity_h_reserve_um": 339,
+   "h_for_ota_stack_um": 300,
+   "smallest_h_usable_and_stack_um": 307,
+   "smallest_h_reserve_and_stack_um": 339,
+   "delta_h_usable_stack_um": 32,
+   "delta_h_reserve_stack_um": 64,
+   "parity_w_usable_um": 1855,
+   "parity_w_reserve_um": 2061,
+   "note": "height is the smaller change; owner-gated keepout renegotiation, not booked"
+  }
+ },
+ "pin_access": {
+  "int1_nd_len_um": 6,
+  "int1_matched_diff_um": 0,
+  "int2_x6_nd_len_um": 135,
+  "int2_x6_adjacency": "FAIL (135 > 20)"
+ }
+}

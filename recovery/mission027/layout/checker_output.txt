@@ -1,0 +1,16 @@
+Mission027 part1+2 layout checker: 0 sims, no fit claim, DRC/LVS/PEX NOT_RUN
+original026 bank: tile sum 1728 PASS-alone (false-pass) but REJECTED: diode rect 18x8=144 < gate 172.8 shortfall 28.8/bank; sel channel 19 layers
+mutations REJECTED: M1_missing_dummy(1 err), M2_duplicate_assignment(1 err), M3_overlap_same_tile_total(1 err), M4_out_of_bounds(1 err), M5a_inadequate_contact_access(1 err), M5b_inadequate_routing_access(3 err)
+24x72 local-decoder attempt: cell demand 1022.76 + decoder/register 950 = 1972.76 > 1728 shortfall 244.76 before guard/channels FAIL
+24x72 shared-decoder attempt: 93 wires / 2um channel at 0.4 pitch = 5/layer -> 19 layers FAIL; local decoder 6 code wires / 3um = 7/layer -> 1 layer OK
+revised envelope 32x92=2944/OTA: 31 sources+5 dummy, 48 mirror inputs+6 dummy, 93 switches, outputs 3+2 dummy, clamps 6, local decoder/register 950 in 28x34=952; validation errors []
+ledger026 reproduced x3 total 447539 usable -26789 reserve -39164; x6 usable -43982 reserve -56357
+bridge x3: -4334.72 booked +8832 envelope -750 shared decoder, diode 28.8 NOT added (no double-count) -> total 451286 usable -30536 reserve -42911 FAIL
+bridge x6 sensitivity: total 472976 usable -52226 reserve -64601 FAIL; Int2 nd route 135um adjacency FAIL
+geometry revised x3 placed 242514 overlap 0 containment 0; x6 placed 251346 overlap 0 containment 0
+congestion x3 451059 margin -30309 FAIL; x6 margin -51999 FAIL (bridge diff -227)
+OTA box 140x87=12180 vs demand 15668.25 overflow 3488.25/OTA unplaced; stack 20+87+12+156=275 slack 0um
+frame 1650x275 usable 420750 reserve90 408375; smallest H change x3 usable+stack 300 (+25), reserve+stack 324 (+49) [P owner-gated]
+pricing x3 revised: bandgap breakeven usable 50571 linked / 44464 fixed (booked 75000); routing breakeven 48841 = 15.4% (booked 79377)
+Cnb deck 10pF vs ledger 2pF delta 8pF unpriced [U density/count], not in bridge
+VERDICT: envelope rules PASS [P/E]; area FAIL x3 and x6 at 1650x275; no fit claim; DRC/LVS/PEX NOT_RUN

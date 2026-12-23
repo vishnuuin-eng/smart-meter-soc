@@ -1,0 +1,18 @@
+Mission027 part3 power+bias -- power027.py output (offline, 0 sims)
+Vdd=3.6V [M decks x4 verified: fixture, Xtrimref, i(vdd) saved, tran 14.6484us]
+bank/OTA        7.936 uA  28.5696 uW  (31x256nA, code-independent [P])
+shared ref      4.096 uA  14.7456 uW  (Xref_p->Xref_sink branch)
+ideal fixture   4.096 uA  14.7456 uW  (INELIGIBLE, not product)
+RAW deck delta  16.128 uA  58.0608 uW  (bank+ref+fixture = Gate2 observable)
+excl fixture    12.032 uA  43.3152 uW  (bank+ref only; NOT deck observable,
+                 assumes generator free/external -- no retrospective subtraction)
+screen code0-prior <= 60 uW [M026]; margin = 1.9392 uW = 0.538667 uA = 3.34% of raw nominal
+deviation consuming margin: +17.38nA/unit (bank only, +6.788%), or +3.34% all currents
++5% sensitivity: raw 60.9638 uW (FAIL screen by 0.9638 uW); excl-fixture 45.481 uW; bank-only +5% (lambda [E/U]) raw 59.4893 uW, margin left 0.5107 uW
++14-0 SEPARATE: bank delta 0, sink 224nA = 0.8064 uW vs <=10uW screen; cancels bank/ref/fixture, validates none of them
+extractor [M]: idd_uA = -mean(i(vdd))*1e6 (source current positive); window t in (4T, 11T), T=1220.7031ns => 4.8828..13.4277us, 7 cycles, sample-mean (not time-weighted integral) [M code]
+prior ff125 [271.49, 0.9774] uA/mW, ffm40 [271.6, 0.9778] [M015]
+PTAT tap tempco [E]: -21.8% @-40C, 33.5% @125C vs 25C -- FAILS <=5% contract; measured ibp [M] in json
+product [E/U]: generator [25.98, 27.24] uW shared; 1-OTA trim total [69.3, 70.56] uW; x3 [126.44, 127.7]; x6 [212.15, 213.41] (decoder excl [U])
+contract preserved [P/U]: 4.096uA +-10% abs, |dI/I|<=5% -40..125C; Rset corner risk [E/U] in json; 0 sims, nothing qualified
+ALL ASSERTIONS PASS

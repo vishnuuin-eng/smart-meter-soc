@@ -1,0 +1,8 @@
+devices=16 gate_area=385.14um2 (excl Rset poly 2375x2=4750um2 strip [E])
+base: PASS
+m1_remove_pulldown_nb: REJECTED ['missing Xpd_nb']
+m2_remove_seed: REJECTED ['missing Xseed']
+m3_mirror_m16_to_m8: REJECTED ['mirror ratio != 4']
+m4_diode_geometry: REJECTED ['diode geometry (4.4, 7.9, 2) != Xref_sink (2.2,7.9,2)']
+m5_ideal_source: REJECTED ['ideal source in subckt: Ifix vdd nb_trim_i 4.096u', 'unparsed line: Ifix vdd nb_trim_i 4.096u']
+ALL PASS

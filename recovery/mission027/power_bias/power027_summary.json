@@ -1,0 +1,135 @@
+{
+ "mission": "027 part3 power+bias, offline 0 sims, no push/zip",
+ "vdd_V": 3.6,
+ "deck_facts": {
+  "integrated_ff125_code0.spice": {
+   "vdd_V": 3.6,
+   "fixture_uA": 4.096,
+   "tran_stop_us": 14.6484,
+   "saves_i_vdd": true
+  },
+  "integrated_ff125_codep14.spice": {
+   "vdd_V": 3.6,
+   "fixture_uA": 4.096,
+   "tran_stop_us": 14.6484,
+   "saves_i_vdd": true
+  },
+  "integrated_ffm40_code0.spice": {
+   "vdd_V": 3.6,
+   "fixture_uA": 4.096,
+   "tran_stop_us": 14.6484,
+   "saves_i_vdd": true
+  },
+  "integrated_ffm40_codep14.spice": {
+   "vdd_V": 3.6,
+   "fixture_uA": 4.096,
+   "tran_stop_us": 14.6484,
+   "saves_i_vdd": true
+  }
+ },
+ "bank_uA_per_ota": 7.936,
+ "bank_uW_per_ota": 28.5696,
+ "shared_ref_uA": 4.096,
+ "shared_ref_uW": 14.7456,
+ "fixture_uA": 4.096,
+ "fixture_uW": 14.7456,
+ "raw_deck_delta_uA": 16.128,
+ "raw_deck_delta_uW": 58.0608,
+ "excl_fixture_uW": 43.3152,
+ "screen_code0_vs_prior_uW": 60.0,
+ "deviation_budget": {
+  "margin_uW": 1.9392,
+  "margin_uA_at_3p6V": 0.538667,
+  "margin_pct_of_screen": 3.232,
+  "margin_pct_of_raw_nominal": 3.34,
+  "equiv_unit_current_rise_pct_if_bank_only": 6.788,
+  "equiv_pct_if_ref_plus_fixture_only": 6.576,
+  "equiv_nA_per_unit_if_31_units": 17.38
+ },
+ "sensitivity_plus5pct": {
+  "raw_plus5pct_uW": 60.9638,
+  "raw_plus5pct_vs_screen_uW": 0.9638,
+  "excl_fixture_plus5pct_uW": 45.481,
+  "bank_only_plus5pct_raw_uW": 59.4893,
+  "bank_only_plus5pct_margin_left_uW": 0.5107,
+  "all_currents_plus3p34pct_consumes_margin": true
+ },
+ "code14_minus_code0": {
+  "bank_delta_uA": 0.0,
+  "sink_nA": 224.0,
+  "sink_uW": 0.8064,
+  "screen_uW": 10.0,
+  "note": "separate from code0-vs-prior 60uW screen; fixture/ref/bank cancel in +14-0, so it cannot validate them"
+ },
+ "extractor_trace": {
+  "source": "mission016/chopper/scripts/run016.py chop_extract + autonomy015/circuit/scripts/run015.py power_tran_mW",
+  "sign": "idd_uA = -mean(i(vdd))*1e6 (source current positive)",
+  "window": "t in (4T, 11T), T=1220.7031ns => 4.8828..13.4277us, 7 cycles, sample-mean (not time-weighted integral) [M code]",
+  "deck_tran": "0..14.6484us, 0.5n max step [M decks]; window inside tran",
+  "prior_ff125_uA_mW": [
+   271.49,
+   0.9774
+  ],
+  "prior_ffm40_uA_mW": [
+   271.6,
+   0.9778
+  ],
+  "caveats": [
+   "sample-mean weights dense-timestep regions; identical window/sign for prior and Gate2 rows is mandatory",
+   "OP print i(vdd) in deck is not the tran power observable",
+   "control sources (97 ideal Vs) draw no vdd current in deck; decoder/register power absent [U product]",
+   "ideal bias sources Ipb/Inb/Ipb_t/Inb_f in parent deck: their vdd currents are inside i(vdd) [M deck]; delta vs prior cancels them only if unchanged"
+  ]
+ },
+ "ptat_tap": {
+  "minus40C_pct": -21.8,
+  "plus125C_pct": 33.5,
+  "measured_ibp_uA": {
+   "minus40C_tt": 9.45,
+   "plus85C_tt": 14.23,
+   "ss_25C": 9.96,
+   "ff_25C": 14.98,
+   "target": 12.0
+  },
+  "verdict": "direct PTAT tap FAILS <=5% temp contract [E from M]"
+ },
+ "product_accounting_EU": {
+  "generator_uA_range": [
+   7.218,
+   7.568
+  ],
+  "generator_uW_range": [
+   25.98,
+   27.24
+  ],
+  "one_ota_total_uW_range": [
+   69.3,
+   70.56
+  ],
+  "x3_ota_total_uW_range": [
+   126.44,
+   127.7
+  ],
+  "x6_ota_total_uW_range": [
+   212.15,
+   213.41
+  ],
+  "note": "fixture is NOT product: excl-fixture 43.3152 assumes generator free/external. Product replaces fixture (14.7456uW) with real generator (~26-27.2uW [E/U]); bandgap core itself already powered for ADC [M], not incremental here; decoder [U] excl."
+ },
+ "contract_preserved": {
+  "ref_uA": 4.096,
+  "abs_tol_pct": 10,
+  "temp_max_pct": 5,
+  "temp_range_C": [
+   -40,
+   125
+  ],
+  "verification": "[U] 0 sims",
+  "abs_accuracy_risk": "Rset corner ~-17/+25% [E from M ibp] exceeds +-10% without trim/re-derivation [U]"
+ },
+ "rules": [
+  "no retrospective subtraction: raw deck delta incl. fixture is the Gate2 observable; 43.3152 may not be substituted after seeing raw exceed/approach screen",
+  "fixture not product; generator power must be added for product accounting, not assumed zero",
+  "+14-0 is a separate <=10uW screen, cancels bank/ref/fixture"
+ ]
+}
