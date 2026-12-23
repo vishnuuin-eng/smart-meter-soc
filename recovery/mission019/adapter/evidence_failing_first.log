@@ -1,0 +1,14 @@
+$ python3 probe019.py --adapter-dir ../../mission018/adapter --controller-dir ../../mission018/controller
+adapter_module /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/adapter/gf180_adapter.py
+controller_module /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/controller/recovery_controller.py
+fixtures_module /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/adapter/test_gf180_adapter.py
+{"case": "1_mutated_result", "controller": "VERIFIED_PASS", "measurement_valid": null, "mutation": "measurement_mV", "obs_cost_sims": null, "obs_defects": [], "obs_metric": 400.0, "obs_status": "OK", "qualify": "NOT_QUALIFIED"}
+{"case": "1_mutated_result", "controller": "VERIFIED_PASS", "measurement_valid": null, "mutation": "provenance_None", "obs_cost_sims": null, "obs_defects": [], "obs_metric": 400.0, "obs_status": "OK", "qualify": "NOT_QUALIFIED"}
+{"case": "1_mutated_result", "controller": "VERIFIED_PASS", "measurement_valid": null, "mutation": "verifier_None", "obs_cost_sims": null, "obs_defects": [], "obs_metric": 400.0, "obs_status": "OK", "qualify": "NOT_QUALIFIED"}
+{"case": "1_mutated_result", "controller": "VERIFIED_PASS", "measurement_valid": null, "mutation": "verifier_passed_False", "obs_cost_sims": null, "obs_defects": [], "obs_metric": 400.0, "obs_status": "OK", "qualify": "NOT_QUALIFIED"}
+{"case": "2_contradictory_permission_unknown_gate", "fake_calls": 1, "launched": true, "obs_status": "OK", "spent": 1}
+{"case": "3_crash_child", "child_rc": 73, "ledger": [{"n": 1, "name": "diag_s105_ff125", "status": "LAUNCHED"}], "state_pending_interrupted": false, "state_spent": 1}
+{"case": "3_restart", "pending_interrupted": false, "spent": 1}
+{"case": "3_unresolved_relaunch", "fake_calls": 1, "launched_again": true, "obs_status": "OK", "spent": 2}
+probe019 reproduction done
+exit=0

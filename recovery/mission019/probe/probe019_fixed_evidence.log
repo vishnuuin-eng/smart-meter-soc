@@ -1,0 +1,312 @@
+{
+ "probe": "probe019_fixed against mission019 (assertions)",
+ "modules": {
+  "replay": {
+   "path": "mission019/replay/replay019.py",
+   "sha256": "67a3472b10796a74d86a7872a18fc901fa802b66562c3d63b108379ae5d1e674"
+  },
+  "adapter": {
+   "path": "mission019/adapter/gf180_adapter.py",
+   "sha256": "886f665938e724b5dd929cc66a0443c8b676c064686e2f7b1950565291975673"
+  },
+  "controller": {
+   "path": "mission019/controller/recovery_controller.py",
+   "sha256": "30c88b6c5cd9e34af9bb2085397df75d4aa940a8fb489ec06a62dbdecda04f7e"
+  }
+ },
+ "sims_spent": 0
+}
+{
+ "case": "mutated_replay_plus250",
+ "frozen": {
+  "verdict": "FAIL",
+  "qualified": false,
+  "errors": [],
+  "ff125": {
+   "n": 11,
+   "mean_uv": -437.44,
+   "sigma_sample_uv": 92.45,
+   "absmean_plus_3sigma_uv": 714.79,
+   "max_abs_uv": 572.86,
+   "absmean_plus_3sigma_pass": false,
+   "max_abs_pass": false,
+   "both_metrics_le_500": false
+  },
+  "ffm40": {
+   "n": 11,
+   "mean_uv": 192.49,
+   "sigma_sample_uv": 96.48,
+   "absmean_plus_3sigma_uv": 481.94,
+   "max_abs_uv": 330.96,
+   "absmean_plus_3sigma_pass": true,
+   "max_abs_pass": true,
+   "both_metrics_le_500": true
+  }
+ },
+ "mutated": {
+  "verdict": "REJECTED",
+  "qualified": false,
+  "errors": [
+   "supplied results != frozen results (in-memory substitution rejected; consistent pair_avg/D/flag mutation is not evidence)"
+  ],
+  "ff125": {
+   "n": 11,
+   "mean_uv": -437.44,
+   "sigma_sample_uv": 92.45,
+   "absmean_plus_3sigma_uv": 714.79,
+   "max_abs_uv": 572.86,
+   "absmean_plus_3sigma_pass": false,
+   "max_abs_pass": false,
+   "both_metrics_le_500": false
+  },
+  "ffm40": {
+   "n": 11,
+   "mean_uv": 192.49,
+   "sigma_sample_uv": 96.48,
+   "absmean_plus_3sigma_uv": 481.94,
+   "max_abs_uv": 330.96,
+   "absmean_plus_3sigma_pass": true,
+   "max_abs_pass": true,
+   "both_metrics_le_500": true
+  }
+ }
+}
+{
+ "case": "pending_plus_cleared",
+ "status": "ESCALATED_OWNER_GATE",
+ "sims_spent": 0,
+ "fake_calls": 0,
+ "adapter_spent": 0,
+ "verifier_calls": 0,
+ "qualify": {
+  "status": "NOT_QUALIFIED",
+  "qualified": false,
+  "adopted": false,
+  "measurement_valid": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "independent_verifier": {
+   "passed": true,
+   "method": "probe independent checker",
+   "evidence_hash": "6301f22825b73e1c21c5f992d5a6294538198c975a45b4854d98e7b79dcee8c3"
+  },
+  "producer_verifier_level": "FIXTURE_BOOLEAN",
+  "evidence_hash": "6301f22825b73e1c21c5f992d5a6294538198c975a45b4854d98e7b79dcee8c3",
+  "signed_metric_value": 400.0,
+  "abs_metric_value": 400.0,
+  "gate_max_abs": 500.0,
+  "errors": [
+   "request: contradictory permission dispositions ['pending', 'cleared'] (must agree on 'cleared')",
+   "result: contradictory permission dispositions ['pending', 'cleared'] (must agree on 'cleared')"
+  ],
+  "integrity_errors": [
+   "request: contradictory permission dispositions ['pending', 'cleared'] (must agree on 'cleared')",
+   "result: contradictory permission dispositions ['pending', 'cleared'] (must agree on 'cleared')"
+  ],
+  "failure_reasons": []
+ }
+}
+{
+ "case": "owner",
+ "status": "ESCALATED_OWNER_GATE",
+ "sims_spent": 0,
+ "fake_calls": 0,
+ "adapter_spent": 0,
+ "verifier_calls": 0,
+ "qualify": {
+  "status": "NOT_QUALIFIED",
+  "qualified": false,
+  "adopted": false,
+  "measurement_valid": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "independent_verifier": {
+   "passed": true,
+   "method": "probe independent checker",
+   "evidence_hash": "a1e3d13e83026ade7aaa6e960afc52a3a70e430fab4d78fcb3ec66150d8ef5cb"
+  },
+  "producer_verifier_level": "FIXTURE_BOOLEAN",
+  "evidence_hash": "a1e3d13e83026ade7aaa6e960afc52a3a70e430fab4d78fcb3ec66150d8ef5cb",
+  "signed_metric_value": 400.0,
+  "abs_metric_value": 400.0,
+  "gate_max_abs": 500.0,
+  "errors": [
+   "request: requires_owner_approval is True at requires_owner_approval",
+   "result: requires_owner_approval is True at requires_owner_approval"
+  ],
+  "integrity_errors": [
+   "request: requires_owner_approval is True at requires_owner_approval",
+   "result: requires_owner_approval is True at requires_owner_approval"
+  ],
+  "failure_reasons": []
+ }
+}
+{
+ "case": "unknown",
+ "status": "ESCALATED_OWNER_GATE",
+ "sims_spent": 0,
+ "fake_calls": 0,
+ "adapter_spent": 0,
+ "verifier_calls": 0,
+ "qualify": {
+  "status": "NOT_QUALIFIED",
+  "qualified": false,
+  "adopted": false,
+  "measurement_valid": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "independent_verifier": {
+   "passed": true,
+   "method": "probe independent checker",
+   "evidence_hash": "129a1978de0a7fbe6a39cbc13d394c4d521af3f4a6b89ec1e09381599c0f48ff"
+  },
+  "producer_verifier_level": "FIXTURE_BOOLEAN",
+  "evidence_hash": "129a1978de0a7fbe6a39cbc13d394c4d521af3f4a6b89ec1e09381599c0f48ff",
+  "signed_metric_value": 400.0,
+  "abs_metric_value": 400.0,
+  "gate_max_abs": 500.0,
+  "errors": [
+   "request: contradictory permission dispositions ['unknown', 'cleared'] (must agree on 'cleared')",
+   "result: contradictory permission dispositions ['unknown', 'cleared'] (must agree on 'cleared')",
+   "result: permission_status 'UNKNOWN' != 'CLEARED' at permission_status"
+  ],
+  "integrity_errors": [
+   "request: contradictory permission dispositions ['unknown', 'cleared'] (must agree on 'cleared')",
+   "result: contradictory permission dispositions ['unknown', 'cleared'] (must agree on 'cleared')",
+   "result: permission_status 'UNKNOWN' != 'CLEARED' at permission_status"
+  ],
+  "failure_reasons": []
+ }
+}
+{
+ "case": "not_qualified_fixture",
+ "status": "DEFECT_INVALID_OBSERVATION",
+ "sims_spent": 1,
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 0,
+ "qualify": {
+  "status": "NOT_QUALIFIED",
+  "qualified": false,
+  "adopted": false,
+  "measurement_valid": false,
+  "verifier_level": "FIXTURE_BOOLEAN",
+  "verifier_method": null,
+  "independent_verifier": null,
+  "producer_verifier_level": "FIXTURE_BOOLEAN",
+  "evidence_hash": "135cf338d516cc08f1b6357bc4214aafbb693e7a27c15cc161872438d8a43870",
+  "signed_metric_value": 400.0,
+  "abs_metric_value": 400.0,
+  "gate_max_abs": 500.0,
+  "errors": [
+   "no independently selected verifier supplied; producer module path/hash/Boolean is insufficient (fixture scope only, cannot QUALIFY)"
+  ],
+  "integrity_errors": [
+   "no independently selected verifier supplied; producer module path/hash/Boolean is insufficient (fixture scope only, cannot QUALIFY)"
+  ],
+  "failure_reasons": []
+ }
+}
+{
+ "case": "control",
+ "status": "VERIFIED_PASS",
+ "sims_spent": 1,
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 1,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "measurement_valid": true,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "independent_verifier": {
+   "passed": true,
+   "method": "probe independent checker",
+   "evidence_hash": "06390159a5619c3bdbd1dcc2e53009b838fec668626cce7f856ca5ea6d041f11"
+  },
+  "producer_verifier_level": "FIXTURE_BOOLEAN",
+  "evidence_hash": "06390159a5619c3bdbd1dcc2e53009b838fec668626cce7f856ca5ea6d041f11",
+  "signed_metric_value": 400.0,
+  "abs_metric_value": 400.0,
+  "gate_max_abs": 500.0,
+  "errors": [],
+  "integrity_errors": [],
+  "failure_reasons": []
+ }
+}
+{
+ "case": "explicit_block",
+ "status": "ESCALATED_OWNER_GATE",
+ "sims_spent": 0,
+ "fake_calls": 0,
+ "adapter_spent": 0,
+ "verifier_calls": 0,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "measurement_valid": true,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "independent_verifier": {
+   "passed": true,
+   "method": "probe independent checker",
+   "evidence_hash": "06390159a5619c3bdbd1dcc2e53009b838fec668626cce7f856ca5ea6d041f11"
+  },
+  "producer_verifier_level": "FIXTURE_BOOLEAN",
+  "evidence_hash": "06390159a5619c3bdbd1dcc2e53009b838fec668626cce7f856ca5ea6d041f11",
+  "signed_metric_value": 400.0,
+  "abs_metric_value": 400.0,
+  "gate_max_abs": 500.0,
+  "errors": [],
+  "integrity_errors": [],
+  "failure_reasons": []
+ }
+}
+{
+ "case": "crash_restart",
+ "status": "RAISED:KeyboardInterrupt",
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 0,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "measurement_valid": true,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "independent_verifier": {
+   "passed": true,
+   "method": "probe independent checker",
+   "evidence_hash": "06390159a5619c3bdbd1dcc2e53009b838fec668626cce7f856ca5ea6d041f11"
+  },
+  "producer_verifier_level": "FIXTURE_BOOLEAN",
+  "evidence_hash": "06390159a5619c3bdbd1dcc2e53009b838fec668626cce7f856ca5ea6d041f11",
+  "signed_metric_value": 400.0,
+  "abs_metric_value": 400.0,
+  "gate_max_abs": 500.0,
+  "errors": [],
+  "integrity_errors": [],
+  "failure_reasons": []
+ },
+ "restart_adapter_spent": 1,
+ "restart_pending_interrupted": true,
+ "restart_direct_launch": "REFUSED:AdapterRefusal",
+ "restart_status": "ESCALATED_INTERRUPTED_UNKNOWN",
+ "restart_sims_spent": 1,
+ "restart_fake_calls": 0,
+ "fake_calls_total": 1
+}
+PASS frozen replay FAIL, not qualified
+PASS mutated +250uV replay REJECTED, not qualified
+PASS pending_plus_cleared: refused with 0 fake calls, no pass
+PASS owner: refused with 0 fake calls, no pass
+PASS unknown: refused with 0 fake calls, no pass
+PASS NOT_QUALIFIED never VERIFIED_PASS/UNVERIFIED_PASS
+PASS control: clean path still VERIFIED_PASS, 1 fake call
+PASS explicit_block: 0 fake calls, no pass
+PASS crash_restart: restart blocked, 0 new fake calls
+{"probe019_fixed_assertions": "PASS", "failures": [], "scenarios": 8}

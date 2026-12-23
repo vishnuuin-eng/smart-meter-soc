@@ -1,0 +1,372 @@
+{
+ "level": "SUMMARY_REPLAY",
+ "evidence_kind": "FROZEN",
+ "level_note": "raw waveforms absent; D recomputed from stored pair_avg_uv (4 pair averages/row); screen only, never design qualification or adoption",
+ "verdict": "FAIL",
+ "qualified": false,
+ "recomputed_verdict": "FAIL",
+ "records": 23,
+ "per_corner": {
+  "ff125": {
+   "n": 11,
+   "mean_uv": -437.44,
+   "sigma_sample_uv": 92.45,
+   "absmean_plus_3sigma_uv": 714.79,
+   "max_abs_uv": 572.86,
+   "absmean_plus_3sigma_pass": false,
+   "max_abs_pass": false,
+   "both_metrics_le_500": false
+  },
+  "ffm40": {
+   "n": 11,
+   "mean_uv": 192.49,
+   "sigma_sample_uv": 96.48,
+   "absmean_plus_3sigma_uv": 481.94,
+   "max_abs_uv": 330.96,
+   "absmean_plus_3sigma_pass": true,
+   "max_abs_pass": true,
+   "both_metrics_le_500": true
+  }
+ },
+ "subset_seeds101_105": {
+  "ff125": {
+   "n": 5,
+   "mean_uv": -428.58,
+   "sigma_sample_uv": 115.63,
+   "absmean_plus_3sigma_uv": 775.47,
+   "max_abs_uv": 572.86,
+   "absmean_plus_3sigma_pass": false,
+   "max_abs_pass": false,
+   "both_metrics_le_500": false
+  },
+  "ffm40": {
+   "n": 5,
+   "mean_uv": 198.87,
+   "sigma_sample_uv": 123.85,
+   "absmean_plus_3sigma_uv": 570.4,
+   "max_abs_uv": 330.96,
+   "absmean_plus_3sigma_pass": false,
+   "max_abs_pass": true,
+   "both_metrics_le_500": false
+  }
+ },
+ "D_uv_by_corner_seed": {
+  "ff125": {
+   "101": -493.1975,
+   "102": -313.615,
+   "103": -455.3025,
+   "104": -307.915,
+   "105": -572.86,
+   "106": -492.5225,
+   "107": -404.625,
+   "108": -423.74,
+   "109": -548.0125,
+   "110": -478.325,
+   "111": -321.685
+  },
+  "ffm40": {
+   "101": 135.1425,
+   "102": 314.79,
+   "103": 175.34,
+   "104": 330.9625,
+   "105": 38.09,
+   "106": 138.7925,
+   "107": 231.815,
+   "108": 210.5725,
+   "109": 86.835,
+   "110": 146.445,
+   "111": 308.645
+  }
+ },
+ "exceeding_seeds_ff125": [
+  105,
+  109
+ ],
+ "nominal_core1125": {
+  "name": "core1125_ff125_nom",
+  "variant": "core1.125",
+  "D_uv": -372.42,
+  "in_mc_stats": false,
+  "note": "separate nominal, not in MC stats, not adopted"
+ },
+ "uniform_shift_incompatibility_uv": 196.73,
+ "context_frozen": {
+  "afe_optionC_shortfall_um2": 8217,
+  "note": "context only, not re-measured; AFE fit FAIL retained"
+ },
+ "mission017_report": {
+  "level": "SUMMARY_REPLAY (raw waveforms absent; D from stored pair averages)",
+  "sims_spent_mission017": 0,
+  "per_corner": {
+   "ff125": {
+    "n": 11,
+    "mean_uv": -437.44,
+    "sigma_sample_uv": 92.45,
+    "absmean_plus_3sigma_uv": 714.79,
+    "max_abs_uv": 572.86,
+    "n_exceed_500": 2,
+    "both_metrics_le_500": false
+   },
+   "ffm40": {
+    "n": 11,
+    "mean_uv": 192.49,
+    "sigma_sample_uv": 96.48,
+    "absmean_plus_3sigma_uv": 481.94,
+    "max_abs_uv": 330.96,
+    "n_exceed_500": 0,
+    "both_metrics_le_500": true
+   }
+  },
+  "subset_seeds101_105": {
+   "ff125": {
+    "n": 5,
+    "mean_uv": -428.58,
+    "sigma_sample_uv": 115.63,
+    "absmean_plus_3sigma_uv": 775.47,
+    "max_abs_uv": 572.86,
+    "n_exceed_500": 1,
+    "both_metrics_le_500": false
+   },
+   "ffm40": {
+    "n": 5,
+    "mean_uv": 198.87,
+    "sigma_sample_uv": 123.85,
+    "absmean_plus_3sigma_uv": 570.4,
+    "max_abs_uv": 330.96,
+    "n_exceed_500": 0,
+    "both_metrics_le_500": false
+   }
+  },
+  "exceeding_seeds_ff125": [
+   105,
+   109
+  ],
+  "paired_ff125_minus_ffm40": {
+   "mean_uv": -629.93,
+   "sigma_sample_uv": 7.48,
+   "correlation": 0.998
+  },
+  "nominal_core1125_ff125_uv": -372.42,
+  "nominal_in_mc_stats": false,
+  "feasibility_gap_uv": {
+   "hot_excess_over_gate": 214.79,
+   "cold_margin_under_gate": 18.06,
+   "uniform_shift_infeasibility": 196.73
+  },
+  "verdict_recomputed": "FAIL",
+  "errors": []
+ },
+ "provenance": {
+  "manifest": {
+   "path": "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission019/replay/frozen_manifest.json",
+   "sha256": "47fe841d0c2cd1e26758f53d51c94adc054a79e06b5de80f773cc24380c94cc4",
+   "expected_sha256": "47fe841d0c2cd1e26758f53d51c94adc054a79e06b5de80f773cc24380c94cc4",
+   "hash_matches_pinned": true
+  },
+  "n_inputs_expected": 48,
+  "inputs_consumed": [
+   {
+    "path": "autonomy016/circuit/ledger.json",
+    "sha256": "c3edf907703f10694b41ebad58b39faf940e6974531580c56c19c50a63347286"
+   },
+   {
+    "path": "autonomy016/circuit/results.json",
+    "sha256": "a480d57e49e159e4c7891b9e5bea01c3ff2d897dcc33add46e0114c44544ded4"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s101_ff125.spice",
+    "sha256": "56e79f2deb735ba2574f176f4f8a702a93e4f0c59c795f48052d9d82f970aa46"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s102_ff125.spice",
+    "sha256": "25e055cb3420764af8c0712386d37d557f89b326680138ac1e106768fc320f9b"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s103_ff125.spice",
+    "sha256": "34700d30acff6203992342c14df503201844511e72369dde1234ee32c29017d9"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s104_ff125.spice",
+    "sha256": "03f4183d84ffe0b3bbe76355d13661fd1783183863f648e5d7ee4821f03a549c"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s105_ff125.spice",
+    "sha256": "00d018712c1eba50bf5558950d325e31f6840fde4307d022fda99b165c743444"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s106_ff125.spice",
+    "sha256": "b7638623e57588748c3da372687669f407fa810bdb6b7e8c9f6bd1cc1425135e"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s107_ff125.spice",
+    "sha256": "4b382fa106e6a40cde32af3b30bcda066af32de6412221768f41fac4f25a8b49"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s108_ff125.spice",
+    "sha256": "cee020cb9bf21eb3f88d4a92682072d0ca18fa1dfa930907f6543782dba5a287"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s109_ff125.spice",
+    "sha256": "dcca34dd23d0be243756edaf2647539fcb4f3c649a95ec2fdec11140bb6840b3"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s110_ff125.spice",
+    "sha256": "b7bab9c60ee74569a38095dc3bacdb943e48fd95e550cb1867a652176c2f849a"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s111_ff125.spice",
+    "sha256": "3e3ff5e0d69cb491179c93be7d6116b1dfdd4c4e9b05b1e4a0cd5cb00f28d7b3"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s101_ffm40.spice",
+    "sha256": "46a60fbee6ceea9a4006ae2abc058506b0dd24c406d688b578b810f6965e71a4"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s102_ffm40.spice",
+    "sha256": "e95ffbd0632950de70007348c52d2bb08c28d249d77fe5cc1c6fb13a8d271518"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s103_ffm40.spice",
+    "sha256": "a97612dcc381a2d54687cd32ee112e02790f0920efb44ce60b63a7075a70a3a8"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s104_ffm40.spice",
+    "sha256": "d390d2ac37b6e826a77c2a44cd0179fb3f38b1e9bcf4d4c8832dbc0c1ec02305"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s105_ffm40.spice",
+    "sha256": "cd21457aeef34b8366a2c400896383420dabb818b73cf2646734fc28c6746f15"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s106_ffm40.spice",
+    "sha256": "4492b5e70b97e0c76ffb2cfe711204e8ad7065304b129ca38aa8f92ab7660297"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s107_ffm40.spice",
+    "sha256": "6f8d5dd9321281650b491596e4734be106de1337cc993762eccda5298f744e69"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s108_ffm40.spice",
+    "sha256": "de23433092a15acff121274ae476c64b5573bd965f8a082463687a77f9fdae3b"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s109_ffm40.spice",
+    "sha256": "470dc05f57a113701ffd263f44f16547b8bda1d86cdfea7c89b9135eb0030ae6"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s110_ffm40.spice",
+    "sha256": "39229d9e74073e0ddbc83a6acf19d31d3b1a5ae1c4fa28d876f40a38cd3bb149"
+   },
+   {
+    "path": "autonomy016/circuit/decks/pair_core125_s111_ffm40.spice",
+    "sha256": "5c12bf7a47dc84ae5c9609c7f829d5bcd8886f2110b8d1e5a576a688b8f6b264"
+   },
+   {
+    "path": "autonomy016/circuit/decks/core1125_ff125_nom.spice",
+    "sha256": "0e98d1a05e815d38f9b8b5bdd5ac47b185fe4faaf2e368f307d4bba78564e31a"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s101_ff125.log",
+    "sha256": "d19e96cebeb2fc13434550133997b3b9924608bf18cf25754c10089a88d67798"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s102_ff125.log",
+    "sha256": "fe8928661ce2e12c7fc9cbe02fe47316e3939ac172acbc18e68cc9283476fb30"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s103_ff125.log",
+    "sha256": "b7120c66f544a193efa86dc6c4e4ac1e4662b4afcf3bc31c4e9255922fd74dc2"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s104_ff125.log",
+    "sha256": "4bb44f66aee3e1f8c02a731a55bd1bdb510702a87c7b41fbebca0fb2a2fd55f7"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s105_ff125.log",
+    "sha256": "d3b13577c8ea5dd3788aa30336d7a80009858efb193071c9f3c63762131bc4f9"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s106_ff125.log",
+    "sha256": "7d150c362ef99fcf917e3e5457595eacd8f8f331d57701a2c75890047dfe4dd8"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s107_ff125.log",
+    "sha256": "73e0bc7365830c8be07331ea2f058e34f4163c4ec0e59d012b94c8c22636addd"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s108_ff125.log",
+    "sha256": "df5e643b67eebeb5ea44294cf9e1a02d0862926ae1dd8eb60e569c2074f2eb88"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s109_ff125.log",
+    "sha256": "03bc230a783176d006cebaac05c4e0530692543472abf5cf69566d2341dec218"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s110_ff125.log",
+    "sha256": "40a60a5f7bad6ab3db74dd3f24d3483072487ec5b2e55d0e76b1bcd74c40e511"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s111_ff125.log",
+    "sha256": "a19a1eefa200a10c2e2f3240a42fbdcf0dc30603f50abd5fb7ed93253167f32c"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s101_ffm40.log",
+    "sha256": "71d04313a43474243754c75e7f511b355344520ca7d977610f7627f067f18eab"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s102_ffm40.log",
+    "sha256": "0878a123f3bbadc0475ef04e6f3b097dba428ea791351e4e54cd10ef630353b4"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s103_ffm40.log",
+    "sha256": "ace639cdf30a7d77d744b2e82e07175ba4401bcd397b7ca2d52c89b6560c503e"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s104_ffm40.log",
+    "sha256": "06a401e49416afff846bd0411d05ef99ef02f9d186270aeb0c10381c592f818e"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s105_ffm40.log",
+    "sha256": "e0b654d1a1a95c60a4b292ffb421064f74a95b859fdae48ec4c9dddd2aebbff3"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s106_ffm40.log",
+    "sha256": "752b9c6373ade2f3a8a67c31609749039f668363d88dc41f7a89bd278a2c322a"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s107_ffm40.log",
+    "sha256": "8e52a259342fd19590097a0b92f17eaa64cd80ef9aac6e40d81d5d601d90b9c1"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s108_ffm40.log",
+    "sha256": "5d9a8aecf5a4c825b60ca82d2553b8c6d1c94013704942da938b3a202bf7984c"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s109_ffm40.log",
+    "sha256": "381c29ae9f258714431ee95e169bb5d4100355e9ace7dda0f13f0d3d2923843f"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s110_ffm40.log",
+    "sha256": "493fc2bc858d07bba9d9c9fe9a3ece7c7161966b66515b25b4dd76cd3e3efc24"
+   },
+   {
+    "path": "autonomy016/circuit/logs/pair_core125_s111_ffm40.log",
+    "sha256": "2e8bf94e8a86e77d1d0d2bc41ef3b94a101be95c849b73feb6056b0dbe6be3f9"
+   },
+   {
+    "path": "autonomy016/circuit/logs/core1125_ff125_nom.log",
+    "sha256": "80a4de115d435a35386b04613c80b24261cdbeb5cd6f4af187b940978d6eb897"
+   }
+  ],
+  "n_inputs_consumed": 48,
+  "verifier": {
+   "path": "mission017/chopper/replay_verify.py",
+   "sha256": "c27de625a39aa694b76f304708f992b30300d57fa5e61685eb6606acddb9c327",
+   "expected_sha256": "c27de625a39aa694b76f304708f992b30300d57fa5e61685eb6606acddb9c327",
+   "hash_matches_pinned": true,
+   "hash_checked_before_import": true
+  }
+ },
+ "errors": [],
+ "sims_spent_mission019_replay": 0
+}

@@ -1,0 +1,38 @@
+$ cd /tmp/m019_neutral && PYTHONPATH=mission019/controller:mission018/controller python3 run_legacy.py test_recovery_controller018  # imports recovery_controller, asserts mission019 path in-process, runs suite
+test_clean_path_and_terminal_pass_stable (test_recovery_controller018.TestCleanControls.test_clean_path_and_terminal_pass_stable) ... ok
+test_clean_resume_continues_without_repeating (test_recovery_controller018.TestCleanControls.test_clean_resume_continues_without_repeating) ... ok
+test_ledger_charge_tamper_refused (test_recovery_controller018.TestContradictoryCheckpointsRefused.test_ledger_charge_tamper_refused) ... ok
+test_legacy_017_checkpoint_derives_stop (test_recovery_controller018.TestContradictoryCheckpointsRefused.test_legacy_017_checkpoint_derives_stop) ... ok
+test_pass_plus_unresolved_discrepancy_refused (test_recovery_controller018.TestContradictoryCheckpointsRefused.test_pass_plus_unresolved_discrepancy_refused) ... ok
+test_quarantine_plus_pass_refused (test_recovery_controller018.TestContradictoryCheckpointsRefused.test_quarantine_plus_pass_refused) ... ok
+test_resolved_and_active_same_stop_refused (test_recovery_controller018.TestContradictoryCheckpointsRefused.test_resolved_and_active_same_stop_refused) ... ok
+test_stop_status_mismatch_refused (test_recovery_controller018.TestContradictoryCheckpointsRefused.test_stop_status_mismatch_refused) ... ok
+test_threshold_tamper_refused (test_recovery_controller018.TestContradictoryCheckpointsRefused.test_threshold_tamper_refused) ... ok
+test_verified_pass_with_rejected_verifier_refused (test_recovery_controller018.TestContradictoryCheckpointsRefused.test_verified_pass_with_rejected_verifier_refused) ... ok
+test_blocked_clearance_resolves_then_b_runs (test_recovery_controller018.TestExplicitResolution.test_blocked_clearance_resolves_then_b_runs) ... ok
+test_defect_clearance_and_resolve_stop_dispatcher (test_recovery_controller018.TestExplicitResolution.test_defect_clearance_and_resolve_stop_dispatcher) ... ok
+test_ledger_reconciliation_preserves_history (test_recovery_controller018.TestExplicitResolution.test_ledger_reconciliation_preserves_history) ... ok
+test_owner_approval_consumes_reserved_context (test_recovery_controller018.TestExplicitResolution.test_owner_approval_consumes_reserved_context) ... ok
+test_owner_approval_resolves_then_b_runs (test_recovery_controller018.TestExplicitResolution.test_owner_approval_resolves_then_b_runs) ... ok
+test_wrong_method_for_stop_refused (test_recovery_controller018.TestExplicitResolution.test_wrong_method_for_stop_refused) ... ok
+test_wrong_or_stale_clearance_refused_and_still_stopped (test_recovery_controller018.TestExplicitResolution.test_wrong_or_stale_clearance_refused_and_still_stopped) ... ok
+test_ack_overcost_becomes_persistent_ledger_stop (test_recovery_controller018.TestInterruptionStillHandled.test_ack_overcost_becomes_persistent_ledger_stop) ... ok
+test_interrupted_persists_then_ack_then_b (test_recovery_controller018.TestInterruptionStillHandled.test_interrupted_persists_then_ack_then_b) ... ok
+test_fresh_budget_verifier_gate_and_tamper_do_not_clear (test_recovery_controller018.TestNeverAutoClears.test_fresh_budget_verifier_gate_and_tamper_do_not_clear) ... ok
+test_inconsistent_observation_persists (test_recovery_controller018.TestOtherQuarantineStopsPersist.test_inconsistent_observation_persists) ... ok
+test_invalid_observation_persists (test_recovery_controller018.TestOtherQuarantineStopsPersist.test_invalid_observation_persists) ... ok
+test_invalid_strategy_persists (test_recovery_controller018.TestOtherQuarantineStopsPersist.test_invalid_strategy_persists) ... ok
+test_negative_cost_ledger_persists (test_recovery_controller018.TestOtherQuarantineStopsPersist.test_negative_cost_ledger_persists) ... ok
+test_owner_gate_initial_and_blocked_initial_persist (test_recovery_controller018.TestOtherQuarantineStopsPersist.test_owner_gate_initial_and_blocked_initial_persist) ... ok
+test_verification_failed_persists (test_recovery_controller018.TestOtherQuarantineStopsPersist.test_verification_failed_persists) ... ok
+test_verifier_invalid_persists (test_recovery_controller018.TestOtherQuarantineStopsPersist.test_verifier_invalid_persists) ... ok
+test_faults_same_and_resume (test_recovery_controller018.TestProbeFaultsPersist.test_faults_same_and_resume) ... ok
+test_process_restart_resume_still_stopped (test_recovery_controller018.TestProbeFaultsPersist.test_process_restart_resume_still_stopped) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.074s
+
+OK
+imported_in_process /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission019/controller/recovery_controller.py
+ran=29 failures=0 errors=0
+exit=0

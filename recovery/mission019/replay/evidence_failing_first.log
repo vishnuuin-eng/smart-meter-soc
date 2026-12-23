@@ -1,0 +1,27 @@
+Mission019 worker A failing-first evidence (offline, 0 sims)
+date_ist: 2026-12-23 13:54:48 IST
+exact_command: cd ~/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery && python3 mission019/replay/probe_mutation019.py
+--- output ---
+module_path: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/replay/replay018.py
+module_sha256: 534ac6c1a1ca4354886698de8fe6ed8e864feff5205723c5f1610bfd96862eda
+frozen verdict: FAIL qualified: False errors: []
+frozen ff125: {'n': 11, 'mean_uv': -437.44, 'sigma_sample_uv': 92.45, 'absmean_plus_3sigma_uv': 714.79, 'max_abs_uv': 572.86, 'both_metrics_le_500': False}
+mutated +250uV hot verdict: PASS qualified: True errors: []
+mutated ff125: {'n': 11, 'mean_uv': -187.44, 'sigma_sample_uv': 92.45, 'absmean_plus_3sigma_uv': 464.79, 'max_abs_uv': 322.86, 'both_metrics_le_500': True}
+mutated ffm40: {'n': 11, 'mean_uv': 192.49, 'sigma_sample_uv': 96.48, 'absmean_plus_3sigma_uv': 481.94, 'max_abs_uv': 330.96, 'both_metrics_le_500': True}
+provenance identical to frozen run: True
+provenance inputs: {
+ "ledger": {
+  "path": "autonomy016/circuit/ledger.json",
+  "sha256": "c3edf907703f10694b41ebad58b39faf940e6974531580c56c19c50a63347286"
+ },
+ "results": {
+  "path": "autonomy016/circuit/results.json",
+  "sha256": "a480d57e49e159e4c7891b9e5bea01c3ff2d897dcc33add46e0114c44544ded4"
+ },
+ "decks_and_logs_aggregate_sha256": "0c90859e2ff2307a67828f2fed966f64a41cb983f9b93d925e9d8b30b05e6e8c",
+ "n_decks": 23,
+ "n_logs": 23,
+ "n_raw_waveforms": 0
+}
+DEFECT REPRODUCED: True

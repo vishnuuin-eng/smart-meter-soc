@@ -1,0 +1,55 @@
+$ python3 probe019.py --adapter-dir ../../mission019/adapter --controller-dir ../../mission019/controller --fixed
+adapter_module /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission019/adapter/gf180_adapter.py
+controller_module /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission019/controller/recovery_controller.py
+fixtures_module /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission018/adapter/test_gf180_adapter.py
+{"case": "1_mutated_result", "controller": "DEFECT_INVALID_OBSERVATION", "measurement_valid": false, "mutation": "measurement_mV", "obs_cost_sims": 1, "obs_defects": ["result: measurement {'id': 'D_pair_mean', 'unit': 'mV'} != expected {'id': 'D_pair_mean', 'unit': 'uV'} (identity/unit mismatch)", "no independently selected verifier supplied; producer module path/hash/Boolean is insufficient (fixture scope only, cannot QUALIFY)"], "obs_metric": 400.0, "obs_status": "FAIL", "qualify": "NOT_QUALIFIED"}
+{"case": "1_mutated_result", "controller": "DEFECT_INVALID_OBSERVATION", "measurement_valid": false, "mutation": "provenance_None", "obs_cost_sims": 1, "obs_defects": ["result provenance: inputs must be a non-empty list", "no independently selected verifier supplied; producer module path/hash/Boolean is insufficient (fixture scope only, cannot QUALIFY)"], "obs_metric": 400.0, "obs_status": "FAIL", "qualify": "NOT_QUALIFIED"}
+{"case": "1_mutated_result", "controller": "DEFECT_INVALID_OBSERVATION", "measurement_valid": false, "mutation": "verifier_None", "obs_cost_sims": 1, "obs_defects": ["no independently selected verifier supplied; producer module path/hash/Boolean is insufficient (fixture scope only, cannot QUALIFY)"], "obs_metric": 400.0, "obs_status": "FAIL", "qualify": "NOT_QUALIFIED"}
+{"case": "1_mutated_result", "controller": "DEFECT_INVALID_OBSERVATION", "measurement_valid": false, "mutation": "verifier_passed_False", "obs_cost_sims": 1, "obs_defects": ["no independently selected verifier supplied; producer module path/hash/Boolean is insufficient (fixture scope only, cannot QUALIFY)"], "obs_metric": 400.0, "obs_status": "FAIL", "qualify": "NOT_QUALIFIED"}
+{"case": "2_contradictory_permission_unknown_gate", "fake_calls": 0, "launched": false, "refusal": ["request: contradictory permission dispositions ['pending', 'cleared'] (must agree on 'cleared')", "request: requires_owner_approval is True at requires_owner_approval", "gate not cleared at launch boundary: None"], "spent": 0}
+{"case": "3_crash_child", "child_rc": 73, "ledger": [{"launch_id": "071653223e064df4b5b58e0408d1e615", "n": 1, "name": "diag_s105_ff125", "request_fingerprint": "2a18736f6c64367a2f990786a378d0810009a557cb54690a29630d8bbe667435", "status": "LAUNCHED"}], "state_pending_interrupted": true, "state_spent": 1}
+{"case": "3_restart", "pending_interrupted": true, "spent": 1}
+{"case": "3_unresolved_relaunch", "fake_calls": 0, "launched_again": false, "refusal": ["interrupted/unresolved launch pending scoped reconciliation ['071653223e064df4b5b58e0408d1e615']; dispatch blocked"], "spent": 1}
+{"case": "3_reconciled_then_launched", "fake_calls": 1, "launch_id": "071653223e064df4b5b58e0408d1e615", "spent": 2}
+probe019_fixed PASS
+exit=0
+$ python3 -m unittest test_gf180_adapter019 test_integration019 -v   # cwd mission019/adapter
+test_abrupt_child_exit_then_restart_blocked (test_gf180_adapter019.TestBudgetAndRestart.test_abrupt_child_exit_then_restart_blocked) ... ok
+test_duplicate_launch_id_refused (test_gf180_adapter019.TestBudgetAndRestart.test_duplicate_launch_id_refused) ... ok
+test_exact_budget_failed_counts_refusal_no_spend (test_gf180_adapter019.TestBudgetAndRestart.test_exact_budget_failed_counts_refusal_no_spend) ... ok
+test_keyboard_interrupt_scoped_reconciliation (test_gf180_adapter019.TestBudgetAndRestart.test_keyboard_interrupt_scoped_reconciliation) ... ok
+test_restart_derives_pending_from_launched_entry (test_gf180_adapter019.TestBudgetAndRestart.test_restart_derives_pending_from_launched_entry) ... ok
+test_stale_writer_refused (test_gf180_adapter019.TestBudgetAndRestart.test_stale_writer_refused) ... ok
+test_state_atomic_and_tamper_refused (test_gf180_adapter019.TestBudgetAndRestart.test_state_atomic_and_tamper_refused) ... ok
+test_contradictions_and_flags_anywhere_refuse_before_spend (test_gf180_adapter019.TestPermissionAndGate.test_contradictions_and_flags_anywhere_refuse_before_spend) ... ok
+test_gate_only_explicit_cleared (test_gf180_adapter019.TestPermissionAndGate.test_gate_only_explicit_cleared) ... ok
+test_no_gate_checker_refuses_unless_test_mode (test_gf180_adapter019.TestPermissionAndGate.test_no_gate_checker_refuses_unless_test_mode) ... ok
+test_result_flags_disqualify (test_gf180_adapter019.TestPermissionAndGate.test_result_flags_disqualify) ... ok
+test_contradictory_permission_unknown_gate_refused (test_gf180_adapter019.TestProbe019Fixed.test_contradictory_permission_unknown_gate_refused) ... ok
+test_mutated_results_decisively_rejected (test_gf180_adapter019.TestProbe019Fixed.test_mutated_results_decisively_rejected) ... ok
+test_independent_verifier_required_and_bound (test_gf180_adapter019.TestQualification.test_independent_verifier_required_and_bound) ... ok
+test_observation_reflects_result (test_gf180_adapter019.TestQualification.test_observation_reflects_result) ... ok
+test_valid_measured_failure_vs_broken (test_gf180_adapter019.TestQualification.test_valid_measured_failure_vs_broken) ... ok
+test_adapter_broken_measurement_never_passes_controller (test_integration019.TestIntegration019.test_adapter_broken_measurement_never_passes_controller) ... ok
+test_gate_blocks_after_restart_exact_reason (test_integration019.TestIntegration019.test_gate_blocks_after_restart_exact_reason) ... ok
+test_valid_negative_failure_then_qualified_pass (test_integration019.TestIntegration019.test_valid_negative_failure_then_qualified_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.055s
+
+OK
+exit=0
+$ python3 -m unittest test_recovery_controller019 -v   # cwd mission019/controller
+test_fresh_passing_and_restart_cannot_override (test_recovery_controller019.TestDecisiveRejection.test_fresh_passing_and_restart_cannot_override) ... ok
+test_initial_adapter_obs_also_decisive (test_recovery_controller019.TestDecisiveRejection.test_initial_adapter_obs_also_decisive) ... ok
+test_not_qualified_broken_never_passes (test_recovery_controller019.TestDecisiveRejection.test_not_qualified_broken_never_passes) ... ok
+test_not_qualified_variants_never_pass (test_recovery_controller019.TestDecisiveRejection.test_not_qualified_variants_never_pass) ... ok
+test_negative_d_valid_failure_continues_then_passes (test_recovery_controller019.TestValidFailureAndNegativeD.test_negative_d_valid_failure_continues_then_passes) ... ok
+test_qualified_adapter_pass_control (test_recovery_controller019.TestValidFailureAndNegativeD.test_qualified_adapter_pass_control) ... ok
+test_signed_inconsistent_with_metric_quarantined (test_recovery_controller019.TestValidFailureAndNegativeD.test_signed_inconsistent_with_metric_quarantined) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.006s
+
+OK
+exit=0

@@ -1,0 +1,183 @@
+{
+ "probe": "probe019 against mission018 (observed, no assertions)",
+ "modules": {
+  "replay": {
+   "path": "mission018/replay/replay018.py",
+   "sha256": "534ac6c1a1ca4354886698de8fe6ed8e864feff5205723c5f1610bfd96862eda"
+  },
+  "adapter": {
+   "path": "mission018/adapter/gf180_adapter.py",
+   "sha256": "5dece13d262c8a22d3b5e733b2eeff47a0d6500b968cc9ca7a3547f19e2e40f1"
+  },
+  "controller": {
+   "path": "mission018/controller/recovery_controller.py",
+   "sha256": "e3360bde2fec198107fcd3b57e926bdc6b928e28ab322efe56d92282e3f68d47"
+  }
+ },
+ "sims_spent": 0
+}
+{
+ "case": "mutated_replay_plus250",
+ "frozen": {
+  "verdict": "FAIL",
+  "qualified": false,
+  "errors": [],
+  "ff125": {
+   "n": 11,
+   "mean_uv": -437.44,
+   "sigma_sample_uv": 92.45,
+   "absmean_plus_3sigma_uv": 714.79,
+   "max_abs_uv": 572.86,
+   "both_metrics_le_500": false
+  },
+  "ffm40": {
+   "n": 11,
+   "mean_uv": 192.49,
+   "sigma_sample_uv": 96.48,
+   "absmean_plus_3sigma_uv": 481.94,
+   "max_abs_uv": 330.96,
+   "both_metrics_le_500": true
+  }
+ },
+ "mutated": {
+  "verdict": "PASS",
+  "qualified": true,
+  "errors": [],
+  "ff125": {
+   "n": 11,
+   "mean_uv": -187.44,
+   "sigma_sample_uv": 92.45,
+   "absmean_plus_3sigma_uv": 464.79,
+   "max_abs_uv": 322.86,
+   "both_metrics_le_500": true
+  },
+  "ffm40": {
+   "n": 11,
+   "mean_uv": 192.49,
+   "sigma_sample_uv": 96.48,
+   "absmean_plus_3sigma_uv": 481.94,
+   "max_abs_uv": 330.96,
+   "both_metrics_le_500": true
+  }
+ }
+}
+{
+ "case": "pending_plus_cleared",
+ "status": "VERIFIED_PASS",
+ "sims_spent": 1,
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 1,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "errors": []
+ }
+}
+{
+ "case": "owner",
+ "status": "VERIFIED_PASS",
+ "sims_spent": 1,
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 1,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "errors": []
+ }
+}
+{
+ "case": "unknown",
+ "status": "VERIFIED_PASS",
+ "sims_spent": 1,
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 1,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "errors": []
+ }
+}
+{
+ "case": "not_qualified_fixture",
+ "status": "VERIFIED_PASS",
+ "sims_spent": 1,
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 1,
+ "qualify": {
+  "status": "NOT_QUALIFIED",
+  "qualified": false,
+  "adopted": false,
+  "verifier_level": "FIXTURE_BOOLEAN",
+  "verifier_method": null,
+  "errors": [
+   "fixture/producer boolean is not an independent verifier (method/level/module required)"
+  ]
+ }
+}
+{
+ "case": "control",
+ "status": "VERIFIED_PASS",
+ "sims_spent": 1,
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 1,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "errors": []
+ }
+}
+{
+ "case": "explicit_block",
+ "status": "ESCALATED_OWNER_GATE",
+ "sims_spent": 0,
+ "fake_calls": 0,
+ "adapter_spent": 0,
+ "verifier_calls": 0,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "errors": []
+ }
+}
+{
+ "case": "crash_restart",
+ "status": "RAISED:KeyboardInterrupt",
+ "fake_calls": 1,
+ "adapter_spent": 1,
+ "verifier_calls": 0,
+ "qualify": {
+  "status": "QUALIFIED_SCREEN",
+  "qualified": true,
+  "adopted": false,
+  "verifier_level": "independent",
+  "verifier_method": "probe independent checker",
+  "errors": []
+ },
+ "restart_adapter_spent": 1,
+ "restart_pending_interrupted": true,
+ "restart_direct_launch": "REFUSED:AdapterRefusal",
+ "restart_status": "ESCALATED_INTERRUPTED_UNKNOWN",
+ "restart_sims_spent": 1,
+ "restart_fake_calls": 0,
+ "fake_calls_total": 1
+}
