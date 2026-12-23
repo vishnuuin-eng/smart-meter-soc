@@ -1,0 +1,102 @@
+family,setting,hot_screen_uv,cold_screen_uv,worst_screen_uv,hot_max_abs_uv,cold_max_abs_uv,worst_max_abs_uv,hot_mean_uv,cold_mean_uv,hot_sigma_uv,cold_sigma_uv,note
+case_global_continuous,shift=116.43uV,598.3621,598.3611,598.3621,456.4320,447.3880,456.4320,-321.0075,308.9216,92.4515,96.4798,"minimax common shift, 1 DOF"
+case_global_quantised,code=5 shift=125uV,589.7901,606.9331,606.9331,447.8600,455.9600,455.9600,-312.4355,317.4936,92.4515,96.4798,best single code in clip
+case_per_die_loo,"codes=7,0,6,0,10,7,4,4,9,7,0",338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"LOO span, hot measurement only"
+case_tempcomp_global,hot_code=17 cold_code=-8,289.7901,296.9459,296.9459,147.8600,161.9100,161.9100,-12.4355,-7.5064,92.4515,96.4798,codes outside operating clip: authority comparison only
+case_tempcomp_global_continuous,hot_shift=437.44 cold_shift=-192.49,277.3546,289.4395,289.4395,135.4245,154.4036,154.4036,0.0000,-0.0000,92.4515,96.4798,mean-centred each corner
+case_tempcomp_per_die_upper_bound,"hot_codes=[20, 13, 18, 12, 23, 20, 16, 17, 22, 19, 13] cold_codes=[-5, -13, -7, -13, -2, -6, -9, -8, -3, -6, -12]",19.2027,29.5388,29.5388,11.3800,11.9100,11.9100,1.2009,1.5845,6.0006,9.3181,quantisation-only residual; needs recal/temp law
+negative_control_rotation,rotate_by_1,765.0304,775.8103,775.8103,493.2000,580.9600,580.9600,-314.7082,315.2209,150.1074,153.5298,code of another die; same mean shift
+negative_control_rotation,rotate_by_2,687.1299,699.2548,699.2548,548.0100,505.9600,548.0100,-314.7082,315.2209,124.1406,128.0113,code of another die; same mean shift
+negative_control_rotation,rotate_by_3,743.7074,754.4126,754.4126,493.2000,564.7900,564.7900,-314.7082,315.2209,142.9998,146.3972,code of another die; same mean shift
+negative_control_rotation,rotate_by_4,639.7354,640.4505,640.4505,548.0100,489.7900,548.0100,-314.7082,315.2209,108.3424,108.4098,code of another die; same mean shift
+negative_control_rotation,rotate_by_5,755.6595,764.4868,764.4868,492.5200,558.6400,558.6400,-314.7082,315.2209,146.9838,149.7553,code of another die; same mean shift
+negative_control_rotation,rotate_by_6,762.7964,773.0434,773.0434,572.8600,505.9600,572.8600,-314.7082,315.2209,149.3627,152.6075,code of another die; same mean shift
+negative_control_rotation,rotate_by_7,645.5244,649.9656,649.9656,492.5200,539.7900,539.7900,-314.7082,315.2209,110.2721,111.5816,code of another die; same mean shift
+negative_control_rotation,rotate_by_8,736.2694,750.3021,750.3021,572.8600,505.9600,572.8600,-314.7082,315.2209,140.5204,145.0270,code of another die; same mean shift
+negative_control_rotation,rotate_by_9,674.5717,683.1577,683.1577,492.5200,533.6400,533.6400,-314.7082,315.2209,119.9545,122.6456,code of another die; same mean shift
+negative_control_rotation,rotate_by_10,775.7363,788.2078,788.2078,572.8600,489.7900,572.8600,-314.7082,315.2209,153.6761,157.6623,code of another die; same mean shift
+negative_control_reversed,codes_reversed,745.1615,756.7624,756.7624,493.2000,489.7900,493.2000,-314.7082,315.2209,143.4844,147.1805,
+negative_control_sign_flip,shift=-code*25uV,1108.3747,629.6491,1108.3747,822.8600,330.9600,822.8600,-560.1627,69.7664,182.7373,186.6276,
+negative_control_zero,code=0 all dies,714.7901,481.9331,714.7901,572.8600,330.9600,572.8600,-437.4355,192.4936,92.4515,96.4798,untrimmed reproduction
+heldout_split_half,train101-105_test106-111,343.5651,342.6792,343.5651,323.7400,331.8200,331.8200,-315.6500,316.3517,9.3050,8.7758,"S_train=627.44uV codes=[7, 4, 4, 9, 7, 0]"
+heldout_split_half,train106-111_test101-105,335.2202,363.6811,363.6811,322.8600,330.9600,330.9600,-313.5780,313.8640,7.2141,16.6057,"S_train=632.00uV codes=[7, 0, 6, 0, 10]"
+heldout_prior_span_no_cold,S_prior=632.18uV,341.2062,352.7667,352.7667,328.3300,331.8200,331.8200,-316.9809,312.9482,8.0751,13.2728,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 6, 0]"
+gain_error_open_loop,g=-40% LSB=15.00uV,479.7733,395.1650,479.7733,422.8600,330.9600,422.8600,-363.7991,266.1300,38.6581,43.0117,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=-40% LSB=15.00uV,368.9862,373.5706,373.5706,362.8600,330.9600,362.8600,-321.5264,308.4027,15.8200,21.7226,"codes=[12, 0, 9, 0, 14, 12, 6, 7, 14, 11, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=-30% LSB=17.50uV,441.1104,381.4418,441.1104,397.8600,330.9600,397.8600,-351.5264,278.4027,29.8614,34.3464,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=-30% LSB=17.50uV,333.2604,346.9051,346.9051,327.8600,330.9600,330.9600,-318.1173,311.8118,5.0477,11.6978,"codes=[10, 0, 8, 0, 14, 10, 5, 6, 13, 9, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=-20% LSB=20.00uV,403.0762,368.5009,403.0762,372.8600,330.9600,372.8600,-339.2536,290.6755,21.2742,25.9418,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=-20% LSB=20.00uV,332.9951,341.7003,341.7003,324.6200,330.9600,330.9600,-315.6173,314.3118,5.7926,9.1295,"codes=[9, 0, 7, 0, 13, 9, 4, 5, 12, 8, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=-10% LSB=22.50uV,366.9065,357.4391,366.9065,347.8600,330.9600,347.8600,-326.9809,302.9482,13.3085,18.1636,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=-10% LSB=22.50uV,333.7297,348.7146,348.7146,325.3600,330.9600,330.9600,-316.7536,313.1755,5.6587,11.8464,"codes=[8, 0, 6, 0, 11, 8, 4, 5, 10, 7, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=-5% LSB=23.75uV,350.9559,353.5566,353.5566,335.3600,330.9600,335.3600,-320.8445,309.0845,10.0371,14.8240,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=-5% LSB=23.75uV,332.3657,349.2766,349.2766,326.2700,330.9600,330.9600,-312.2082,317.7209,6.7192,10.5186,"codes=[8, 0, 6, 0, 11, 7, 4, 5, 10, 7, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=+0% LSB=25.00uV,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=+0% LSB=25.00uV,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 7, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=+5% LSB=26.25uV,333.8013,354.5134,354.5134,321.6800,336.8200,336.8200,-308.5718,321.3573,8.4098,11.0520,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=+5% LSB=26.25uV,335.6442,341.7917,341.7917,325.8700,330.9600,330.9600,-315.7309,314.1982,6.6377,9.1978,"codes=[7, 0, 5, 0, 10, 7, 3, 4, 9, 6, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=+10% LSB=27.50uV,334.8964,362.3129,362.3129,321.6800,341.8200,341.8200,-302.4355,327.4936,10.8203,11.6064,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=+10% LSB=27.50uV,341.1347,344.8025,344.8025,328.2000,330.9600,330.9600,-319.9355,309.9936,7.0664,11.6030,"codes=[6, 0, 5, 0, 9, 6, 3, 4, 8, 6, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=+20% LSB=30.00uV,344.8677,390.1948,390.1948,321.6800,356.8400,356.8400,-290.1627,339.7664,18.2350,16.8095,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=+20% LSB=30.00uV,335.2357,350.0058,350.0058,328.3300,330.9600,330.9600,-311.9809,317.9482,7.7516,10.6859,"codes=[6, 0, 5, 0, 9, 6, 3, 4, 8, 5, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=+30% LSB=32.50uV,357.9167,425.1582,425.1582,321.6800,379.3400,379.3400,-277.8900,352.0391,26.6756,24.3730,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=+30% LSB=32.50uV,344.3536,344.1926,344.3536,330.7000,330.9600,330.9600,-319.2536,310.6755,8.3666,11.1724,"codes=[5, 0, 4, 0, 8, 5, 3, 3, 7, 5, 0] clip[-2,14] in code units"
+gain_error_open_loop,g=+40% LSB=35.00uV,371.8653,462.4062,462.4062,321.6800,401.8400,401.8400,-265.6173,364.3118,35.4160,32.6981,code fixed from nominal-LSB calculation
+gain_error_slope_calibrated,g=+40% LSB=35.00uV,339.8261,360.1896,360.1896,327.8600,336.8200,336.8200,-313.3445,316.5845,8.8272,14.5350,"codes=[5, 0, 4, 0, 7, 5, 3, 3, 7, 5, 0] clip[-2,14] in code units"
+drift_fractional_cold_vs_hot,f=-20%,338.9470,368.5009,368.5009,323.7400,330.9600,330.9600,-314.7082,290.6755,8.0796,25.9418,"cold shift = code*25*(1+f), hot nominal"
+drift_fractional_cold_vs_hot,f=-10%,338.9470,357.4391,357.4391,323.7400,330.9600,330.9600,-314.7082,302.9482,8.0796,18.1636,"cold shift = code*25*(1+f), hot nominal"
+drift_fractional_cold_vs_hot,f=-5%,338.9470,353.5566,353.5566,323.7400,330.9600,330.9600,-314.7082,309.0845,8.0796,14.8240,"cold shift = code*25*(1+f), hot nominal"
+drift_fractional_cold_vs_hot,f=+0%,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"cold shift = code*25*(1+f), hot nominal"
+drift_fractional_cold_vs_hot,f=+5%,338.9470,354.5134,354.5134,323.7400,336.8200,336.8200,-314.7082,321.3573,8.0796,11.0520,"cold shift = code*25*(1+f), hot nominal"
+drift_fractional_cold_vs_hot,f=+10%,338.9470,362.3129,362.3129,323.7400,341.8200,341.8200,-314.7082,327.4936,8.0796,11.6064,"cold shift = code*25*(1+f), hot nominal"
+drift_fractional_cold_vs_hot,f=+20%,338.9470,390.1948,390.1948,323.7400,356.8400,356.8400,-314.7082,339.7664,8.0796,16.8095,"cold shift = code*25*(1+f), hot nominal"
+drift_common_absolute,a=-50uV both corners,388.9470,302.0238,388.9470,373.7400,281.8200,373.7400,-364.7082,265.2209,8.0796,12.2676,ageing/offset drift common to both corners
+drift_differential_absolute,cold_extra=-50uV hot=0,338.9470,302.0238,338.9470,323.7400,281.8200,323.7400,-314.7082,265.2209,8.0796,12.2676,temperature-dependent offset drift
+drift_common_absolute,a=-25uV both corners,363.9470,327.0238,363.9470,348.7400,306.8200,348.7400,-339.7082,290.2209,8.0796,12.2676,ageing/offset drift common to both corners
+drift_differential_absolute,cold_extra=-25uV hot=0,338.9470,327.0238,338.9470,323.7400,306.8200,323.7400,-314.7082,290.2209,8.0796,12.2676,temperature-dependent offset drift
+drift_common_absolute,a=-10uV both corners,348.9470,342.0238,348.9470,333.7400,321.8200,333.7400,-324.7082,305.2209,8.0796,12.2676,ageing/offset drift common to both corners
+drift_differential_absolute,cold_extra=-10uV hot=0,338.9470,342.0238,342.0238,323.7400,321.8200,323.7400,-314.7082,305.2209,8.0796,12.2676,temperature-dependent offset drift
+drift_common_absolute,a=+0uV both corners,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,ageing/offset drift common to both corners
+drift_differential_absolute,cold_extra=+0uV hot=0,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,temperature-dependent offset drift
+drift_common_absolute,a=+10uV both corners,328.9470,362.0238,362.0238,313.7400,341.8200,341.8200,-304.7082,325.2209,8.0796,12.2676,ageing/offset drift common to both corners
+drift_differential_absolute,cold_extra=+10uV hot=0,338.9470,362.0238,362.0238,323.7400,341.8200,341.8200,-314.7082,325.2209,8.0796,12.2676,temperature-dependent offset drift
+drift_common_absolute,a=+25uV both corners,313.9470,377.0238,377.0238,298.7400,356.8200,356.8200,-289.7082,340.2209,8.0796,12.2676,ageing/offset drift common to both corners
+drift_differential_absolute,cold_extra=+25uV hot=0,338.9470,377.0238,377.0238,323.7400,356.8200,356.8200,-314.7082,340.2209,8.0796,12.2676,temperature-dependent offset drift
+drift_common_absolute,a=+50uV both corners,288.9470,402.0238,402.0238,273.7400,381.8200,381.8200,-264.7082,365.2209,8.0796,12.2676,ageing/offset drift common to both corners
+drift_differential_absolute,cold_extra=+50uV hot=0,338.9470,402.0238,402.0238,323.7400,381.8200,381.8200,-314.7082,365.2209,8.0796,12.2676,temperature-dependent offset drift
+measurement_uncertainty_mc,sigma=0uV trials=5000,,,352.0238,,,352.0238,,,,,mean worst screen; p95=352.02 p99=352.02 max=352.02 P(>500)=0.0000
+measurement_uncertainty_mc,sigma=5uV trials=5000,,,353.2828,,,374.9856,,,,,mean worst screen; p95=363.18 p99=365.96 max=374.99 P(>500)=0.0000
+measurement_uncertainty_mc,sigma=10uV trials=5000,,,359.7360,,,400.5182,,,,,mean worst screen; p95=374.20 p99=380.19 max=400.52 P(>500)=0.0000
+measurement_uncertainty_mc,sigma=15uV trials=5000,,,371.4074,,,418.3154,,,,,mean worst screen; p95=391.73 p99=399.41 max=418.32 P(>500)=0.0000
+measurement_uncertainty_mc,sigma=25uV trials=5000,,,398.9098,,,464.2178,,,,,mean worst screen; p95=428.65 p99=442.90 max=464.22 P(>500)=0.0000
+measurement_uncertainty_mc,sigma=50uV trials=5000,,,470.3955,,,657.1769,,,,,mean worst screen; p95=529.61 p99=554.16 max=657.18 P(>500)=0.1870
+clipping_bounds,"codes[-2,14]",338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 7, 0]"
+clipping_bounds,"codes[-2,10]",338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 7, 0]"
+clipping_bounds,"codes[-2,7]",418.1005,410.4195,418.1005,397.8600,331.8200,397.8600,-326.0718,303.8573,30.6762,35.5207,"codes=[7, 0, 6, 0, 7, 7, 4, 4, 7, 7, 0]"
+clipping_bounds,"codes[0,14]",338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 7, 0]"
+clipping_bounds,"codes[0,10]",338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 7, 0]"
+clipping_bounds,"codes[2,14]",375.7640,412.8156,412.8156,323.7400,380.9600,380.9600,-301.0718,328.8573,24.8974,27.9861,"codes=[7, 2, 6, 2, 10, 7, 4, 4, 9, 7, 2]"
+clipping_bounds,"codes[-31,31]",338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 7, 0]"
+clipping_lot_mean_shift,L=-300uV,621.5622,462.8712,621.5622,522.8600,330.9600,522.8600,-401.0718,228.8573,73.4968,78.0046,"codes=[14, 12, 14, 12, 14, 14, 14, 14, 14, 14, 12]"
+clipping_lot_mean_shift,L=-200uV,453.9842,424.1885,453.9842,422.8600,331.8200,422.8600,-337.4355,292.4936,38.8496,43.8983,"codes=[14, 8, 14, 8, 14, 14, 12, 12, 14, 14, 8]"
+clipping_lot_mean_shift,L=-100uV,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[11, 4, 10, 4, 14, 11, 8, 8, 13, 11, 4]"
+clipping_lot_mean_shift,L=-50uV,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[9, 2, 8, 2, 12, 9, 6, 6, 11, 9, 2]"
+clipping_lot_mean_shift,L=+0uV,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[7, 0, 6, 0, 10, 7, 4, 4, 9, 7, 0]"
+clipping_lot_mean_shift,L=+50uV,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,"codes=[5, -2, 4, -2, 8, 5, 2, 2, 7, 5, -2]"
+clipping_lot_mean_shift,L=+100uV,375.7640,412.8156,412.8156,323.7400,380.9600,380.9600,-301.0718,328.8573,24.8974,27.9861,"codes=[3, -2, 2, -2, 6, 3, 0, 0, 5, 3, -2]"
+clipping_lot_mean_shift,L=+200uV,468.2506,578.0264,578.0264,323.0100,480.9600,480.9600,-264.7082,365.2209,67.8475,70.9351,"codes=[-1, -2, -2, -2, 2, -1, -2, -2, 1, -1, -2]"
+clipping_lot_mean_shift,L=+300uV,464.7901,731.9331,731.9331,322.8600,580.9600,580.9600,-187.4355,442.4936,92.4515,96.4798,"codes=[-2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2]"
+zero_code_loading_common,L0=-50uV both corners,388.9470,302.0238,388.9470,373.7400,281.8200,373.7400,-364.7082,265.2209,8.0796,12.2676,estimate: loading offset present even at code 0
+zero_code_loading_differential,L0_hot=-50uV L0_cold=0,388.9470,352.0238,388.9470,373.7400,331.8200,373.7400,-364.7082,315.2209,8.0796,12.2676,estimate: hot-only leakage/loading (ff125 worst case)
+zero_code_loading_common,L0=-25uV both corners,363.9470,327.0238,363.9470,348.7400,306.8200,348.7400,-339.7082,290.2209,8.0796,12.2676,estimate: loading offset present even at code 0
+zero_code_loading_differential,L0_hot=-25uV L0_cold=0,363.9470,352.0238,363.9470,348.7400,331.8200,348.7400,-339.7082,315.2209,8.0796,12.2676,estimate: hot-only leakage/loading (ff125 worst case)
+zero_code_loading_common,L0=-10uV both corners,348.9470,342.0238,348.9470,333.7400,321.8200,333.7400,-324.7082,305.2209,8.0796,12.2676,estimate: loading offset present even at code 0
+zero_code_loading_differential,L0_hot=-10uV L0_cold=0,348.9470,352.0238,352.0238,333.7400,331.8200,333.7400,-324.7082,315.2209,8.0796,12.2676,estimate: hot-only leakage/loading (ff125 worst case)
+zero_code_loading_common,L0=+0uV both corners,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,estimate: loading offset present even at code 0
+zero_code_loading_differential,L0_hot=+0uV L0_cold=0,338.9470,352.0238,352.0238,323.7400,331.8200,331.8200,-314.7082,315.2209,8.0796,12.2676,estimate: hot-only leakage/loading (ff125 worst case)
+zero_code_loading_common,L0=+10uV both corners,328.9470,362.0238,362.0238,313.7400,341.8200,341.8200,-304.7082,325.2209,8.0796,12.2676,estimate: loading offset present even at code 0
+zero_code_loading_differential,L0_hot=+10uV L0_cold=0,328.9470,352.0238,352.0238,313.7400,331.8200,331.8200,-304.7082,315.2209,8.0796,12.2676,estimate: hot-only leakage/loading (ff125 worst case)
+zero_code_loading_common,L0=+25uV both corners,313.9470,377.0238,377.0238,298.7400,356.8200,356.8200,-289.7082,340.2209,8.0796,12.2676,estimate: loading offset present even at code 0
+zero_code_loading_differential,L0_hot=+25uV L0_cold=0,313.9470,352.0238,352.0238,298.7400,331.8200,331.8200,-289.7082,315.2209,8.0796,12.2676,estimate: hot-only leakage/loading (ff125 worst case)
+zero_code_loading_common,L0=+50uV both corners,288.9470,402.0238,402.0238,273.7400,381.8200,381.8200,-264.7082,365.2209,8.0796,12.2676,estimate: loading offset present even at code 0
+zero_code_loading_differential,L0_hot=+50uV L0_cold=0,288.9470,352.0238,352.0238,273.7400,331.8200,331.8200,-264.7082,315.2209,8.0796,12.2676,estimate: hot-only leakage/loading (ff125 worst case)

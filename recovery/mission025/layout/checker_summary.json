@@ -1,0 +1,720 @@
+{
+ "sims_run": 0,
+ "no_fit_claim": true,
+ "headline_check": {
+  "subtotal_recomputed": 317509,
+  "subtotal_booked": 317509,
+  "routing_25pct_recomputed": 79377,
+  "total_recomputed": 428967,
+  "total_booked": 428967,
+  "total": 428967,
+  "usable_margin": -8217,
+  "reserve90_margin": -20592,
+  "parity_gross_h_um": 279.98,
+  "verdict": "FAIL"
+ },
+ "given_totals": {
+  "headline": {
+   "total": 428967,
+   "usable_margin": -8217,
+   "reserve90_margin": -20592,
+   "parity_gross_h_um": 279.98,
+   "verdict": "FAIL"
+  },
+  "plus_Ax3_B_old_booking": {
+   "total": 431017,
+   "usable_margin": -10267,
+   "reserve90_margin": -22642,
+   "parity_gross_h_um": 281.22,
+   "verdict": "FAIL"
+  },
+  "plus_Ax3_B_old_core125x3": {
+   "total": 443875,
+   "usable_margin": -23125,
+   "reserve90_margin": -35500,
+   "parity_gross_h_um": 289.02,
+   "verdict": "FAIL"
+  },
+  "plus_Ax3_core125x3_no_B": {
+   "total": 443475,
+   "usable_margin": -22725,
+   "reserve90_margin": -35100,
+   "parity_gross_h_um": 288.77,
+   "verdict": "FAIL"
+  },
+  "plus_Ax6_B_arithmetic": {
+   "total": 432897,
+   "usable_margin": -12147,
+   "reserve90_margin": -24522,
+   "parity_gross_h_um": 282.36,
+   "verdict": "FAIL"
+  },
+  "plus_Ax6_B_as_printed_mission024": {
+   "total": 432867,
+   "usable_margin": -12117,
+   "reserve90_margin": -24492,
+   "parity_gross_h_um": 282.34,
+   "verdict": "FAIL"
+  }
+ },
+ "given_totals_bridge": {
+  "Ax3B_old": "428967+3*550+400=431017",
+  "Ax3_core125x3_noB": 443475,
+  "Ax3_Bold_core125x3": 443875,
+  "Ax6_B_arithmetic": 432897,
+  "Ax6_B_as_printed": 432867,
+  "x6_discrepancy_um2": 30,
+  "x6_note": "printed 432867 implies B_x6=600, but stated basis 150+6*80=630; 30 um2 unexplained rounding/underbooking, arithmetic value 432897 used hereafter",
+  "core125_per_ota_check": "gate 1055*3.25*1.25=4285.9 ~ 4286"
+ },
+ "candidate_A": {
+  "devices": [
+   {
+    "count": 31,
+    "in_mission024_table": true,
+    "inst": "Xtr_u[0..30]",
+    "l": 6.0,
+    "m": 1,
+    "w": 0.6,
+    "gate_um2": 111.6
+   },
+   {
+    "count": 62,
+    "in_mission024_table": true,
+    "inst": "Xtr_swL[0..30]+Xtr_swR[0..30]",
+    "l": 0.5,
+    "m": 1,
+    "w": 0.6,
+    "gate_um2": 18.6
+   },
+   {
+    "count": 2,
+    "in_mission024_table": true,
+    "inst": "Xtr_mirL_in+Xtr_mirR_in",
+    "l": 6.0,
+    "m": 16,
+    "w": 0.6,
+    "gate_um2": 115.2
+   },
+   {
+    "count": 2,
+    "in_mission024_table": true,
+    "inst": "Xtr_mirL_out+Xtr_mirR_out",
+    "l": 12.0,
+    "m": 1,
+    "w": 0.6,
+    "gate_um2": 14.4
+   },
+   {
+    "count": 2,
+    "in_mission024_table": true,
+    "inst": "Xtr_clL+Xtr_clR",
+    "l": 0.5,
+    "m": 1,
+    "w": 0.6,
+    "gate_um2": 0.6
+   },
+   {
+    "count": 1,
+    "in_mission024_table": false,
+    "inst": "dummy_diode_bus (stated in text, not in table)",
+    "l": 6.0,
+    "m": 16,
+    "w": 0.6,
+    "gate_um2": 57.6
+   },
+   {
+    "count": 31,
+    "in_mission024_table": false,
+    "inst": "Xtr_swD[0..30] dummy steering (required 3rd path)",
+    "l": 0.5,
+    "m": 1,
+    "w": 0.6,
+    "gate_um2": 9.3
+   },
+   {
+    "count": 1,
+    "in_mission024_table": false,
+    "inst": "dummy_clamp",
+    "l": 0.5,
+    "m": 1,
+    "w": 0.6,
+    "gate_um2": 0.3
+   }
+  ],
+  "gate_in_mission024_table_um2": 260.4,
+  "gate_corrected_before_decoder_um2": 327.6,
+  "old_claim_gate_approx": 200,
+  "gate_at_old_factor_2p75": 900.9,
+  "gate_at_ota_factor_3p25": 1064.7,
+  "old_booked_per_ota": 550,
+  "trim_zone_gross_per_ota": 2640,
+  "zone_vs_old_booked_ratio": 4.8,
+  "corrected_total": {
+   "x3_low": 3511,
+   "x3_nominal": 5602,
+   "x3_high": 8289,
+   "x6_low": 6364,
+   "x6_nominal": 9969,
+   "x6_high": 15844
+  },
+  "corrected_nominal_amortised_per_ota": {
+   "x3": 1867,
+   "x6": 1662
+  }
+ },
+ "candidate_B": {
+  "old_x3": 400,
+  "old_x6_basis": 630,
+  "guard_gate_per_ota": 49.97,
+  "guard_gate_x3p25_alone": 162,
+  "old_booked_per_ota": 80,
+  "corrected_nominal_x3": 2062,
+  "corrected_nominal_x6": 3375
+ },
+ "corrected_cases": {
+  "Acorr_x3_Bold": {
+   "total": 434969,
+   "usable_margin": -14219,
+   "reserve90_margin": -26594,
+   "parity_gross_h_um": 283.62,
+   "verdict": "FAIL"
+  },
+  "Acorr_Bcorr_x3": {
+   "total": 436631,
+   "usable_margin": -15881,
+   "reserve90_margin": -28256,
+   "parity_gross_h_um": 284.62,
+   "verdict": "FAIL"
+  },
+  "Acorr_Bcorr_core125_x3": {
+   "total": 449489,
+   "usable_margin": -28739,
+   "reserve90_margin": -41114,
+   "parity_gross_h_um": 292.42,
+   "verdict": "FAIL"
+  },
+  "core125_only_x3": {
+   "total": 441825,
+   "usable_margin": -21075,
+   "reserve90_margin": -33450,
+   "parity_gross_h_um": 287.77,
+   "verdict": "FAIL"
+  },
+  "Acorr_x6_Bold": {
+   "total": 439566,
+   "usable_margin": -18816,
+   "reserve90_margin": -31191,
+   "parity_gross_h_um": 286.4,
+   "verdict": "FAIL"
+  },
+  "Acorr_Bcorr_x6": {
+   "total": 442311,
+   "usable_margin": -21561,
+   "reserve90_margin": -33936,
+   "parity_gross_h_um": 288.07,
+   "verdict": "FAIL"
+  },
+  "Acorr_Bcorr_core125_x6": {
+   "total": 468027,
+   "usable_margin": -47277,
+   "reserve90_margin": -59652,
+   "parity_gross_h_um": 303.65,
+   "verdict": "FAIL"
+  },
+  "core125_only_x6": {
+   "total": 454683,
+   "usable_margin": -33933,
+   "reserve90_margin": -46308,
+   "parity_gross_h_um": 295.57,
+   "verdict": "FAIL"
+  }
+ },
+ "bandgap_routing_pricing": {
+  "reference_case": "Acorr_Bcorr_x3",
+  "usable_deficit": 15881,
+  "reserve_deficit": 28256,
+  "bandgap_booked_U": 75000,
+  "verified_ref_cells_subsumed": 19548,
+  "bandgap_breakeven_usable_routing_fixed": 59119,
+  "bandgap_breakeven_usable_routing_25pct_linked": 62295,
+  "routing_booked": 79377,
+  "routing_per_point_um2": 3175,
+  "routing_breakeven_usable": 63496,
+  "routing_breakeven_frac_of_subtotal": 0.2,
+  "keepout_per_plus5um_h": {
+   "usable_gain": 8250,
+   "reserve_gain": 7425
+  }
+ },
+ "geometry_v1": {
+  "zones": [
+   {
+    "h": 45,
+    "name": "shared_strip_bandgap_bias",
+    "w": 1650,
+    "x": 0,
+    "y": 0,
+    "channel": "shared"
+   },
+   {
+    "h": 87,
+    "name": "int1_ota",
+    "w": 140,
+    "x": 10,
+    "y": 45,
+    "channel": "ch0"
+   },
+   {
+    "h": 88,
+    "name": "trim_zone_gross",
+    "w": 30,
+    "x": 150,
+    "y": 45,
+    "channel": "ch0"
+   },
+   {
+    "h": 156,
+    "name": "int1_cap",
+    "w": 154,
+    "x": 10,
+    "y": 132,
+    "channel": "ch0"
+   },
+   {
+    "h": 87,
+    "name": "int2_ota",
+    "w": 140,
+    "x": 190,
+    "y": 45,
+    "channel": "ch0"
+   },
+   {
+    "h": 67,
+    "name": "decap",
+    "w": 120,
+    "x": 340,
+    "y": 45,
+    "channel": "ch0"
+   },
+   {
+    "h": 67,
+    "name": "switches",
+    "w": 100,
+    "x": 180,
+    "y": 108,
+    "channel": "ch0"
+   },
+   {
+    "h": 90,
+    "name": "int2_cap",
+    "w": 100,
+    "x": 180,
+    "y": 185,
+    "channel": "ch0"
+   },
+   {
+    "h": 71,
+    "name": "comparator",
+    "w": 70,
+    "x": 290,
+    "y": 204,
+    "channel": "ch0"
+   },
+   {
+    "h": 87,
+    "name": "int1_ota",
+    "w": 140,
+    "x": 560,
+    "y": 45,
+    "channel": "ch1"
+   },
+   {
+    "h": 88,
+    "name": "trim_zone_gross",
+    "w": 30,
+    "x": 700,
+    "y": 45,
+    "channel": "ch1"
+   },
+   {
+    "h": 156,
+    "name": "int1_cap",
+    "w": 154,
+    "x": 560,
+    "y": 132,
+    "channel": "ch1"
+   },
+   {
+    "h": 87,
+    "name": "int2_ota",
+    "w": 140,
+    "x": 740,
+    "y": 45,
+    "channel": "ch1"
+   },
+   {
+    "h": 67,
+    "name": "decap",
+    "w": 120,
+    "x": 890,
+    "y": 45,
+    "channel": "ch1"
+   },
+   {
+    "h": 67,
+    "name": "switches",
+    "w": 100,
+    "x": 730,
+    "y": 108,
+    "channel": "ch1"
+   },
+   {
+    "h": 90,
+    "name": "int2_cap",
+    "w": 100,
+    "x": 730,
+    "y": 185,
+    "channel": "ch1"
+   },
+   {
+    "h": 71,
+    "name": "comparator",
+    "w": 70,
+    "x": 840,
+    "y": 204,
+    "channel": "ch1"
+   },
+   {
+    "h": 87,
+    "name": "int1_ota",
+    "w": 140,
+    "x": 1110,
+    "y": 45,
+    "channel": "ch2"
+   },
+   {
+    "h": 88,
+    "name": "trim_zone_gross",
+    "w": 30,
+    "x": 1250,
+    "y": 45,
+    "channel": "ch2"
+   },
+   {
+    "h": 156,
+    "name": "int1_cap",
+    "w": 154,
+    "x": 1110,
+    "y": 132,
+    "channel": "ch2"
+   },
+   {
+    "h": 87,
+    "name": "int2_ota",
+    "w": 140,
+    "x": 1290,
+    "y": 45,
+    "channel": "ch2"
+   },
+   {
+    "h": 67,
+    "name": "decap",
+    "w": 120,
+    "x": 1440,
+    "y": 45,
+    "channel": "ch2"
+   },
+   {
+    "h": 67,
+    "name": "switches",
+    "w": 100,
+    "x": 1280,
+    "y": 108,
+    "channel": "ch2"
+   },
+   {
+    "h": 90,
+    "name": "int2_cap",
+    "w": 100,
+    "x": 1280,
+    "y": 185,
+    "channel": "ch2"
+   },
+   {
+    "h": 71,
+    "name": "comparator",
+    "w": 70,
+    "x": 1390,
+    "y": 204,
+    "channel": "ch2"
+   }
+  ],
+  "containment_violations": [
+   "ch0:int1_cap x10..164 y132..288",
+   "ch1:int1_cap x560..714 y132..288",
+   "ch2:int1_cap x1110..1264 y132..288"
+  ],
+  "overlaps": [
+   {
+    "a": "ch0:trim_zone_gross",
+    "b": "ch0:int1_cap",
+    "overlap_um2": 14
+   },
+   {
+    "a": "ch0:int2_ota",
+    "b": "ch0:switches",
+    "overlap_um2": 2160
+   },
+   {
+    "a": "ch1:trim_zone_gross",
+    "b": "ch1:int1_cap",
+    "overlap_um2": 14
+   },
+   {
+    "a": "ch1:int2_ota",
+    "b": "ch1:switches",
+    "overlap_um2": 2160
+   },
+   {
+    "a": "ch2:trim_zone_gross",
+    "b": "ch2:int1_cap",
+    "overlap_um2": 14
+   },
+   {
+    "a": "ch2:int2_ota",
+    "b": "ch2:switches",
+    "overlap_um2": 2160
+   }
+  ],
+  "overlap_total_um2": 6522,
+  "stack_int1_um": 288,
+  "frame_h_gross": 275,
+  "stack_excess_um": 13,
+  "placed_channel_zones_um2": 239202,
+  "spare_in_usable_um2": 181548,
+  "unplaced_demand_um2": 197458,
+  "congestion_margin_um2": -15910,
+  "trim_ota_gap_um": 0,
+  "geometry_verdict": "FAIL",
+  "congestion_verdict": "FAIL"
+ },
+ "geometry_v2": {
+  "zones": [
+   {
+    "h": 20,
+    "name": "south_nb_trunk_in_exclusion",
+    "w": 1650,
+    "x": 0,
+    "y": 0,
+    "channel": "shared"
+   },
+   {
+    "h": 87,
+    "name": "int1_ota",
+    "w": 140,
+    "x": 10,
+    "y": 20,
+    "channel": "ch0"
+   },
+   {
+    "h": 88,
+    "name": "trim_zone_gross",
+    "w": 30,
+    "x": 150,
+    "y": 20,
+    "channel": "ch0"
+   },
+   {
+    "h": 156,
+    "name": "int1_cap",
+    "w": 154,
+    "x": 10,
+    "y": 119,
+    "channel": "ch0"
+   },
+   {
+    "h": 87,
+    "name": "int2_ota",
+    "w": 140,
+    "x": 190,
+    "y": 20,
+    "channel": "ch0"
+   },
+   {
+    "h": 67,
+    "name": "decap",
+    "w": 120,
+    "x": 340,
+    "y": 20,
+    "channel": "ch0"
+   },
+   {
+    "h": 67,
+    "name": "switches",
+    "w": 100,
+    "x": 180,
+    "y": 108,
+    "channel": "ch0"
+   },
+   {
+    "h": 90,
+    "name": "int2_cap",
+    "w": 100,
+    "x": 180,
+    "y": 185,
+    "channel": "ch0"
+   },
+   {
+    "h": 71,
+    "name": "comparator",
+    "w": 70,
+    "x": 290,
+    "y": 185,
+    "channel": "ch0"
+   },
+   {
+    "h": 87,
+    "name": "int1_ota",
+    "w": 140,
+    "x": 560,
+    "y": 20,
+    "channel": "ch1"
+   },
+   {
+    "h": 88,
+    "name": "trim_zone_gross",
+    "w": 30,
+    "x": 700,
+    "y": 20,
+    "channel": "ch1"
+   },
+   {
+    "h": 156,
+    "name": "int1_cap",
+    "w": 154,
+    "x": 560,
+    "y": 119,
+    "channel": "ch1"
+   },
+   {
+    "h": 87,
+    "name": "int2_ota",
+    "w": 140,
+    "x": 740,
+    "y": 20,
+    "channel": "ch1"
+   },
+   {
+    "h": 67,
+    "name": "decap",
+    "w": 120,
+    "x": 890,
+    "y": 20,
+    "channel": "ch1"
+   },
+   {
+    "h": 67,
+    "name": "switches",
+    "w": 100,
+    "x": 730,
+    "y": 108,
+    "channel": "ch1"
+   },
+   {
+    "h": 90,
+    "name": "int2_cap",
+    "w": 100,
+    "x": 730,
+    "y": 185,
+    "channel": "ch1"
+   },
+   {
+    "h": 71,
+    "name": "comparator",
+    "w": 70,
+    "x": 840,
+    "y": 185,
+    "channel": "ch1"
+   },
+   {
+    "h": 87,
+    "name": "int1_ota",
+    "w": 140,
+    "x": 1110,
+    "y": 20,
+    "channel": "ch2"
+   },
+   {
+    "h": 88,
+    "name": "trim_zone_gross",
+    "w": 30,
+    "x": 1250,
+    "y": 20,
+    "channel": "ch2"
+   },
+   {
+    "h": 156,
+    "name": "int1_cap",
+    "w": 154,
+    "x": 1110,
+    "y": 119,
+    "channel": "ch2"
+   },
+   {
+    "h": 87,
+    "name": "int2_ota",
+    "w": 140,
+    "x": 1290,
+    "y": 20,
+    "channel": "ch2"
+   },
+   {
+    "h": 67,
+    "name": "decap",
+    "w": 120,
+    "x": 1440,
+    "y": 20,
+    "channel": "ch2"
+   },
+   {
+    "h": 67,
+    "name": "switches",
+    "w": 100,
+    "x": 1280,
+    "y": 108,
+    "channel": "ch2"
+   },
+   {
+    "h": 90,
+    "name": "int2_cap",
+    "w": 100,
+    "x": 1280,
+    "y": 185,
+    "channel": "ch2"
+   },
+   {
+    "h": 71,
+    "name": "comparator",
+    "w": 70,
+    "x": 1390,
+    "y": 185,
+    "channel": "ch2"
+   }
+  ],
+  "containment_violations": [],
+  "overlaps": [],
+  "overlap_total_um2": 0,
+  "stack_int1_um": 275,
+  "frame_h_gross": 275,
+  "stack_excess_um": 0,
+  "placed_channel_zones_um2": 239202,
+  "spare_in_usable_um2": 181548,
+  "unplaced_demand_um2": 197458,
+  "congestion_margin_um2": -15910,
+  "trim_ota_gap_um": 0,
+  "geometry_verdict": "PASS-geometry-only",
+  "congestion_verdict": "FAIL"
+ },
+ "congestion_bridge_note": "placed zones 239202 vs ledger rows for same blocks 231509 (trim gross 7920 + zone-vs-row net -227); placed+unplaced demand=436660 vs corrected ledger total ~436631: 29 um2 closeness is arithmetic coincidence (A+B corrected ~7665 vs zone excess 7693), not independent validation. Both FAIL, neither is a fit."
+}

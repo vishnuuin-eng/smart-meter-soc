@@ -1,0 +1,21 @@
+Mission025 layout checker (0 sims, no fit claim)
+given headline: total 428967 usable -8217 reserve -20592 parityH 279.98
+given plus_Ax3_B_old_booking: total 431017 usable -10267 reserve -22642 parityH 281.22
+given plus_Ax3_B_old_core125x3: total 443875 usable -23125 reserve -35500 parityH 289.02
+given plus_Ax3_core125x3_no_B: total 443475 usable -22725 reserve -35100 parityH 288.77
+given plus_Ax6_B_arithmetic: total 432897 usable -12147 reserve -24522 parityH 282.36
+given plus_Ax6_B_as_printed_mission024: total 432867 usable -12117 reserve -24492 parityH 282.34
+x6 discrepancy: 30 um2
+A gate table 260.4 corrected 327.6 (old claim ~200, booked 550/OTA, zone 2640/OTA x4.8)
+A corrected totals: {'x3_low': 3511, 'x3_nominal': 5602, 'x3_high': 8289, 'x6_low': 6364, 'x6_nominal': 9969, 'x6_high': 15844}
+corrected Acorr_x3_Bold: total 434969 usable -14219 reserve -26594
+corrected Acorr_Bcorr_x3: total 436631 usable -15881 reserve -28256
+corrected Acorr_Bcorr_core125_x3: total 449489 usable -28739 reserve -41114
+corrected core125_only_x3: total 441825 usable -21075 reserve -33450
+corrected Acorr_x6_Bold: total 439566 usable -18816 reserve -31191
+corrected Acorr_Bcorr_x6: total 442311 usable -21561 reserve -33936
+corrected Acorr_Bcorr_core125_x6: total 468027 usable -47277 reserve -59652
+corrected core125_only_x6: total 454683 usable -33933 reserve -46308
+geometry_v1: FAIL containment=3 overlaps=6 (6522 um2) stack=288 excess=13 placed_ch=239202 spare=181548 demand=197458 congestion -15910 FAIL
+geometry_v2: PASS-geometry-only containment=0 overlaps=0 (0 um2) stack=275 excess=0 placed_ch=239202 spare=181548 demand=197458 congestion -15910 FAIL
+bandgap/routing: {"reference_case": "Acorr_Bcorr_x3", "usable_deficit": 15881, "reserve_deficit": 28256, "bandgap_booked_U": 75000, "verified_ref_cells_subsumed": 19548, "bandgap_breakeven_usable_routing_fixed": 59119, "bandgap_breakeven_usable_routing_25pct_linked": 62295, "routing_booked": 79377, "routing_per_point_um2": 3175, "routing_breakeven_usable": 63496, "routing_breakeven_frac_of_subtotal": 0.2, "keepout_per_plus5um_h": {"usable_gain": 8250, "reserve_gain": 7425}}

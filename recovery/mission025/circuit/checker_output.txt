@@ -1,0 +1,41 @@
+PASS  subcircuits present  ['trim_dac_ota', 'trim_ref_shared']
+PASS  31 PFET unit sources  n=31
+PASS  93 steering switches (31x L/R/D)  n=93
+PASS  3 diode mirror inputs m16 l6  
+PASS  3 mirror outputs m1 l6 (not l12)  
+PASS  3 bus clamps  
+PASS  shared ref: pfet diode m16 + sink + off-clamp  
+PASS  body ties pfet=vdd nfet=vss  []
+PASS  units source from vdd, gate pb_trim_p  
+PASS  outputs sink nd1c/nd2c, dummy to vss  {'Xtr_mirL_out': 'nd1c', 'Xtr_mirR_out': 'nd2c', 'Xtr_mirD_out': 'vss'}
+PASS  trim_ref_shared: no floating internal nodes  []
+PASS  trim_ref_shared: all 5 pins used  []
+PASS  trim_dac_ota: no floating internal nodes  []
+PASS  trim_dac_ota: all 101 pins used  []
+INFO  gate area trim_ref_shared = 93.4 um2 (3 instances)
+INFO  gate area trim_dac_ota = 324.9 um2 (133 instances)
+PASS  per-OTA gate area = 324.9 um2  324.9
+PASS  mirror ratio = 1/16  0.06250
+PASS  mission024 l12 output would be 1/32 (8 nA/unit)  
+PASS  unit output current 16 nA (in 16-20 nA target)  16.0 nA
+PASS  decoder exactly-one-hot per unit, all 63 codes  
+PASS  clamp interlock (on iff bus empty), all codes  
+PASS  supply 31x256nA = 7.936 uA/OTA, code-independent  
+INFO  code table (nominal [P]):
+INFO   c    nL nR nD  busL_uA busR_uA busD_uA  Isink_nd1c_nA Isink_nd2c_nA
+INFO   -31   0 31  0    0.000   7.936   0.000       0.0         496.0
+INFO   -16   0 16 15    0.000   4.096   3.840       0.0         256.0
+INFO    -8   0  8 23    0.000   2.048   5.888       0.0         128.0
+INFO    -1   0  1 30    0.000   0.256   7.680       0.0          16.0
+INFO    +0   0  0 31    0.000   0.000   7.936       0.0           0.0
+INFO    +1   1  0 30    0.256   0.000   7.680      16.0           0.0
+INFO    +8   8  0 23    2.048   0.000   5.888     128.0           0.0
+INFO   +16  16  0 15    4.096   0.000   3.840     256.0           0.0
+INFO   +31  31  0  0    7.936   0.000   0.000     496.0           0.0
+INFO  power x3 OTA + shared ref: 27.904 uA, 100.5 uW at 3.6 V (per-OTA 28.57 uW, ref 14.75 uW)
+INFO  power x6 OTA + shared ref: 51.712 uA, 186.2 uW at 3.6 V (per-OTA 28.57 uW, ref 14.75 uW)
+INFO  gm_in=0.6 mS: |LSB_D|=26.7 uV, range +/-827 uV
+INFO  gm_in=0.8 mS: |LSB_D|=20.0 uV, range +/-620 uV
+INFO  gm_in=1.0 mS: |LSB_D|=16.0 uV, range +/-496 uV
+PASS  |LSB_D| within 16-27 uV over gm 0.6-1.0 mS  
+RESULT: ALL PASS (static, 0 sims)

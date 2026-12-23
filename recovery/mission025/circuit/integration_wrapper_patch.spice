@@ -1,0 +1,55 @@
+* Mission025 Candidate A integration wrapper patch -- OFFLINE, 0 sims, NOT a runnable deck.
+* Purpose: show exactly how trim_dac_ota (candidate_A_trim_dac.spice) connects to the
+*  autonomy016 ota_chop. Lines marked COPY are verbatim from
+*  autonomy016/circuit/decks/pair_core125_s105_ff125.spice; lines marked PATCH are new.
+* KEY INTEGRATION FACT [M deck]: ota_chop does NOT expose nd1c/nd2c as pins, so the trim
+*  cannot be attached from outside without either (a) adding nd1c nd2c to the ota_chop
+*  pin list (chosen below, minimal change), or (b) instantiating trim_dac_ota inside
+*  ota_chop. Option (a) keeps the analog trim strip layout-adjacent to the OTA.
+*
+* ---- COPY: ota_chop pin list and cascode/bridge devices (deck lines 18,24,25,42-45) ----
+* .subckt ota_chop inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b
+* Xmnc1 na nb_cascn nd1c nd1c nfet_03v3 w=11.1803u l=4.4721u m=4 par=4
+* Xmnc2 out nb_cascn nd2c nd2c nfet_03v3 w=11.1803u l=4.4721u m=4 par=4
+* Xswm1n nd1a chbr nd1c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+* Xswm2n nd1a chbr_b nd2c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+* Xswm3n nd2a chbr nd2c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+* Xswm4n nd2a chbr_b nd1c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+*
+* ---- COPY: top-level nb_cascn network (deck lines 76-80; see candidate_B_sign_resolution.md) ----
+* Xbg vdd 0 pb_tail pb_fold nb_dummy pb_cascp bias_x
+* Xsrcnb nb_cascn pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+* Rnb nb_cascn nx 45k
+* Xdnb nx nx 0 0 nfet_03v3 w=11u l=7.9u m=2 par=2
+* Cnb nb_cascn 0 10p
+*
+* ---- COPY: OTA instantiation (deck line 88) ----
+* Xota vcm n1 out vdd 0 pb_tail_in pb_fold_in nb_cascn chop chop_b chbr chbr_b ota_chop
+*
+* ---- PATCH 1: expose cascode-source nodes (only pin-list change; no device changes) ----
+* .subckt ota_chop inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b nd1c nd2c
+*
+* ---- PATCH 2: top-level instantiation with trim (single-OTA deck form) ----
+* Xota vcm n1 out vdd 0 pb_tail_in pb_fold_in nb_cascn chop chop_b chbr chbr_b nd1c nd2c ota_chop
+* Xtrimref vdd 0 pb_trim_p nb_trim_i dis_trim_b trim_ref_shared
+* Xtrim vdd 0 nd1c nd2c pb_trim_p clampL clampR clampD
+* + selL0 selL1 selL2 selL3 selL4 selL5 selL6 selL7 selL8 selL9 selL10 selL11 selL12 selL13 selL14 selL15 selL16 selL17 selL18 selL19 selL20 selL21 selL22 selL23 selL24 selL25 selL26 selL27 selL28 selL29 selL30
+* + selR0 selR1 selR2 selR3 selR4 selR5 selR6 selR7 selR8 selR9 selR10 selR11 selR12 selR13 selR14 selR15 selR16 selR17 selR18 selR19 selR20 selR21 selR22 selR23 selR24 selR25 selR26 selR27 selR28 selR29 selR30
+* + selD0 selD1 selD2 selD3 selD4 selD5 selD6 selD7 selD8 selD9 selD10 selD11 selD12 selD13 selD14 selD15 selD16 selD17 selD18 selD19 selD20 selD21 selD22 selD23 selD24 selD25 selD26 selD27 selD28 selD29 selD30
+* + trim_dac_ota
+*
+* ---- EXTERNAL DIGITAL (labelled, not transistor-modelled in this mission) ----
+* Decoder/register block TRIM_DEC (per OTA register, shared or per-OTA decoder [U layout]):
+*  inputs : sign, mag[4:0] (code c in [-31,+31]), en_trim, cal_mode
+*  outputs: selL0..30, selR0..30, selD0..30 (3.6 V active-high), clampL/R/D, dis_trim_b
+*  truth  : c>0 -> selLk=1 for k<c, selDk=1 for k>=c, selRk=0; clampR=1, clampL=clampD=0
+*           c<0 -> selRk=1 for k<|c|, selDk=1 for k>=|c|, selLk=0; clampL=1, clampR=clampD=0
+*           c=0 -> selDk=1 all k; clampL=clampR=1, clampD=0
+*           |c|=31 -> clampD=1 (dummy bus empty), opposite-bus clamp=1
+*  interlocks [P]: exactly one of selLk/selRk/selDk high per k at all times;
+*   clampX high only when 0 units steered to bus X; code changes only with conversions
+*   halted (cal_mode), make-before-break via dummy switch so tru<k> never floats;
+*   en_trim=0 -> dis_trim_b=0, clampL=clampR=clampD=1, nb_trim_i pulled to vss by
+*   the shared bandgap current generator (external).
+*  nb_trim_i / dis_trim_b come from the shared bias strip; pb_trim_p is a shared
+*  analogue trunk to all trim DACs (route shielded, no chop-clock parallel run [P]).
