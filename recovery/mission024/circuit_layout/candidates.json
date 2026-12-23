@@ -1,0 +1,104 @@
+{
+ "mission": "024B",
+ "sims_run": 0,
+ "gate_uV": 500,
+ "core125_nominal_D_uV": {
+  "tt27": -301.24,
+  "ff125": -424.4,
+  "ss125": -172.78,
+  "ssm40": -73.71,
+  "ffm40": 207.78
+ },
+ "paired_MC": {
+  "n": 11,
+  "ff125_mean": -437.44,
+  "ff125_sigma": 92.45,
+  "ffm40_mean": 192.49,
+  "ffm40_sigma": 96.48,
+  "paired_diff_mean": -629.93,
+  "paired_diff_sigma": 7.48
+ },
+ "candidate_A": {
+  "injection_nodes": [
+   "nd1c",
+   "nd2c"
+  ],
+  "units": 31,
+  "code_bits": "sign+5mag",
+  "Iu_nA_nominal": 16,
+  "Iu_nA_bounded": [
+   12,
+   20
+  ],
+  "gm_in_mS_bounded": [
+   0.6,
+   1.0
+  ],
+  "LSB_uV_nominal": 20,
+  "range_uV_nominal": 620,
+  "cal_temp_C": 27,
+  "cal_target_D_uV": -193,
+  "residual_budget_uV": {
+   "quant": 10,
+   "meas": 15,
+   "drift": 30,
+   "systematic_halfspan": 316
+  },
+  "storage_bits_per_OTA": 7,
+  "connections": [
+   {
+    "inst": "Xtr_u[0..30]",
+    "type": "nfet_03v3 w0.6u l6u m1",
+    "d": "tr_ref_bus",
+    "g": "pb_trim",
+    "s": "vss",
+    "b": "vss"
+   },
+   {
+    "inst": "Xtr_mirL_out",
+    "type": "nfet_03v3 w0.6u l12u m1",
+    "d": "nd1c",
+    "g": "tr_mirL_in",
+    "s": "vss",
+    "b": "vss"
+   },
+   {
+    "inst": "Xtr_mirR_out",
+    "type": "nfet_03v3 w0.6u l12u m1",
+    "d": "nd2c",
+    "g": "tr_mirR_in",
+    "s": "vss",
+    "b": "vss"
+   }
+  ]
+ },
+ "candidate_B": {
+  "preferred": "CTAT-compensated nb_cascn sink + ss guard clamp",
+  "delta_nb_hot_mV_bounded": [
+   -70,
+   -30
+  ],
+  "Isink_slope_nA_per_K_bounded": [
+   -16,
+   -8
+  ],
+  "ranked_mechanisms": [
+   "nb/fold bias tracking",
+   "branch swing tempco",
+   "fold bias tempco",
+   "input TG injection",
+   "clamp hot leakage"
+  ],
+  "falsifier": "|dD/dnb|<3 uV/mV or wrong sign rejects B3"
+ },
+ "ledger_k_um2": {
+  "headline": 428.967,
+  "optionC_usable": 420.75,
+  "deficit_before": -8.217,
+  "A_x3_plus_B_total": 431.017,
+  "deficit_after_Ax3B": -10.267,
+  "deficit_after_Ax6B": -11.917,
+  "with_O2_low_margin": 2.433,
+  "reserve90_margin_O2_case": -9.942
+ }
+}

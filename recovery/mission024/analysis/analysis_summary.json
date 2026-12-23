@@ -1,0 +1,167 @@
+{
+ "mission": "024 part A, offline only, 0 sims",
+ "source": "autonomy016/circuit/{results,ledger,summary}.json + decks/",
+ "runs_ledger": 23,
+ "cap": 24,
+ "excluded": "core1125_ff125_nom (recentre nominal, no seed/mismatch)",
+ "seeds": [
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  110,
+  111
+ ],
+ "untrimmed": {
+  "ff125_hot": {
+   "n": 11,
+   "values_uv": [
+    -493.2,
+    -313.62,
+    -455.3,
+    -307.91,
+    -572.86,
+    -492.52,
+    -404.62,
+    -423.74,
+    -548.01,
+    -478.33,
+    -321.68
+   ],
+   "mean_uv": -437.43545454545455,
+   "sigma_sample_uv": 92.45154951255671,
+   "absmean_plus_3sigma_uv": 714.7901030831247,
+   "max_abs_uv": 572.86,
+   "min_uv": -572.86,
+   "max_uv": -307.91
+  },
+  "ffm40_cold": {
+   "n": 11,
+   "values_uv": [
+    135.14,
+    314.79,
+    175.34,
+    330.96,
+    38.09,
+    138.79,
+    231.82,
+    210.57,
+    86.84,
+    146.45,
+    308.64
+   ],
+   "mean_uv": 192.49363636363637,
+   "sigma_sample_uv": 96.47983605632083,
+   "absmean_plus_3sigma_uv": 481.9331445325989,
+   "max_abs_uv": 330.96,
+   "min_uv": 38.09,
+   "max_uv": 330.96
+  },
+  "cold_minus_hot": {
+   "n": 11,
+   "values_uv": [
+    628.3399999999999,
+    628.4100000000001,
+    630.64,
+    638.87,
+    610.95,
+    631.31,
+    636.44,
+    634.31,
+    634.85,
+    624.78,
+    630.3199999999999
+   ],
+   "mean_uv": 629.9290909090909,
+   "sigma_sample_uv": 7.482355851662562,
+   "absmean_plus_3sigma_uv": 652.3761584640786,
+   "max_abs_uv": 638.87,
+   "min_uv": 610.95,
+   "max_uv": 638.87
+  },
+  "correlation_hot_cold": 0.9977713089833541
+ },
+ "common_shift_screen": {
+  "intervals_uv": {
+   "ff125": [
+    214.79010308312468,
+    660.0808060077844
+   ],
+   "ffm40": [
+    -403.05412819467386,
+    18.066855467401126
+   ]
+  },
+  "gap_uv": 196.72324761572355,
+  "feasible": false,
+  "best_shift_uv": 116.4284792752629,
+  "best_worst_screen_uv": 598.3616238078619,
+  "max_abs_only_intersection_uv": [
+   72.86000000000001,
+   169.04000000000002
+  ]
+ },
+ "trim_loo": {
+  "definition": "S_i=mean_{j!=i}(Dcold_j-Dhot_j); code_i=clip(round25(-S_i/2-Dhot_i),-50,350); same code added at both corners",
+  "ff125_hot": {
+   "n": 11,
+   "values_uv": [
+    -318.2,
+    -313.62,
+    -305.3,
+    -307.91,
+    -322.86,
+    -317.52,
+    -304.62,
+    -323.74,
+    -323.01,
+    -303.33,
+    -321.68
+   ],
+   "mean_uv": -314.7081818181818,
+   "sigma_sample_uv": 8.079598774916755,
+   "absmean_plus_3sigma_uv": 338.94697814293204,
+   "max_abs_uv": 323.74,
+   "min_uv": -323.74,
+   "max_uv": -303.33
+  },
+  "ffm40_cold": {
+   "n": 11,
+   "values_uv": [
+    310.14,
+    314.79,
+    325.34000000000003,
+    330.96,
+    288.09000000000003,
+    313.78999999999996,
+    331.82,
+    310.57,
+    311.84000000000003,
+    321.45,
+    308.64
+   ],
+   "mean_uv": 315.2209090909091,
+   "sigma_sample_uv": 12.267645621345153,
+   "absmean_plus_3sigma_uv": 352.0238459549446,
+   "max_abs_uv": 331.82,
+   "min_uv": 288.09000000000003,
+   "max_uv": 331.82
+  },
+  "worst_max_abs_uv": 331.82,
+  "worst_seed": 107,
+  "code_range_uv": [
+   0.0,
+   250.0
+  ],
+  "clip_active_count": 0,
+  "S_loo_range_uv": [
+   629.035,
+   631.827
+  ]
+ }
+}
