@@ -1,0 +1,170 @@
+{
+ "sims_run": 0,
+ "no_fit_claim": true,
+ "drc_lvs_pex": "NOT_RUN",
+ "boxes": 25,
+ "placed_gross_um2": 253215,
+ "containment_violations": [],
+ "overlaps": [],
+ "overlay_intersections": [],
+ "spare_in_usable_um2": 167535,
+ "int1": {
+  "box_um2": 15747,
+  "demand_layout_um2": 15668.25,
+  "spare_um2": 78.75,
+  "routed_demand_um2": 16525.5,
+  "routed_shortfall_um2": 778.5,
+  "gap_to_trim_um": 6,
+  "gap_trim_to_int2_um": 6,
+  "stack_um": 275,
+  "stack_slack_um": 0
+ },
+ "nd_routes_um": [
+  6,
+  6
+ ],
+ "decoder_funnel": {
+  "cap_per_layer_28um": 70,
+  "cap_per_layer_11um": 27,
+  "layers_93_at_28": 2,
+  "layers_93_at_11": 4,
+  "layers_97_at_11": 4
+ },
+ "sc_gap": {
+  "mission028_um": 211,
+  "mission027_um": 26,
+  "penalty_um": 185
+ },
+ "demand_um2": {
+  "x3": 451286.28,
+  "x6_sensitivity": 472976.28
+ },
+ "reserve_x3": {
+  "gross90_A": {
+   "cap_at_1650x275": 408375.0,
+   "margin_at_275": -42911.28,
+   "min_h": 304,
+   "cap_h_minus_1": 449955.0,
+   "margin_h_minus_1": -1331.28,
+   "cap_h": 451440.0,
+   "margin_h": 153.72,
+   "min_w_at_h275": 1824,
+   "cap_w_minus_1": 451192.5,
+   "margin_w_minus_1": -93.78,
+   "cap_w": 451440.0,
+   "margin_w": 153.72
+  },
+  "usable90_B": {
+   "cap_at_1650x275": 378675.0,
+   "margin_at_275": -72611.28,
+   "min_h": 324,
+   "cap_h_minus_1": 449955.0,
+   "margin_h_minus_1": -1331.28,
+   "cap_h": 451440.0,
+   "margin_h": 153.72,
+   "min_w_at_h275": 1967,
+   "cap_w_minus_1": 451197.0,
+   "margin_w_minus_1": -89.28,
+   "cap_w": 451426.5,
+   "margin_w": 140.22
+  },
+  "usable100_ref": {
+   "cap_at_1650x275": 420750,
+   "margin_at_275": -30536.28,
+   "min_h": 294,
+   "cap_h_minus_1": 450450,
+   "margin_h_minus_1": -836.28,
+   "cap_h": 452100,
+   "margin_h": 813.72,
+   "min_w_at_h275": 1770,
+   "cap_w_minus_1": 451095.0,
+   "margin_w_minus_1": -191.28,
+   "cap_w": 451350.0,
+   "margin_w": 63.72
+  }
+ },
+ "reserve_x6_sensitivity": {
+  "gross90_A": {
+   "cap_at_1650x275": 408375.0,
+   "margin_at_275": -64601.28,
+   "min_h": 319,
+   "cap_h_minus_1": 472230.0,
+   "margin_h_minus_1": -746.28,
+   "cap_h": 473715.0,
+   "margin_h": 738.72,
+   "min_w_at_h275": 1912,
+   "cap_w_minus_1": 472972.5,
+   "margin_w_minus_1": -3.78,
+   "cap_w": 473220.0,
+   "margin_w": 243.72
+  },
+  "usable90_B": {
+   "cap_at_1650x275": 378675.0,
+   "margin_at_275": -94301.28,
+   "min_h": 339,
+   "cap_h_minus_1": 472230.0,
+   "margin_h_minus_1": -746.28,
+   "cap_h": 473715.0,
+   "margin_h": 738.72,
+   "min_w_at_h275": 2061,
+   "cap_w_minus_1": 472770.0,
+   "margin_w_minus_1": -206.28,
+   "cap_w": 472999.5,
+   "margin_w": 23.22
+  },
+  "usable100_ref": {
+   "cap_at_1650x275": 420750,
+   "margin_at_275": -52226.28,
+   "min_h": 307,
+   "cap_h_minus_1": 471900,
+   "margin_h_minus_1": -1076.28,
+   "cap_h": 473550,
+   "margin_h": 573.72,
+   "min_w_at_h275": 1855,
+   "cap_w_minus_1": 472770.0,
+   "margin_w_minus_1": -206.28,
+   "cap_w": 473025.0,
+   "margin_w": 48.72
+  }
+ },
+ "congestion": {
+  "mission027_total": 451059.28,
+  "ledger_total": 451286.28,
+  "exact_diff_um2": -227.0,
+  "reported_diff_um2": -227.01,
+  "decomposition": {
+   "ota_boxes_vs_booked": -357,
+   "decap": 120,
+   "switches": 100,
+   "comparator": -90
+  },
+  "mission028_total_exact": 451059.275,
+  "governing_demand_um2": 451286.28,
+  "note": "booked-vs-gross zone deltas + rounding artifact; no credit taken"
+ },
+ "bandgap": {
+  "booked_um2": 75000,
+  "verified_ref_cells_subsumed_um2": 19548,
+  "unexplained_um2": 55452,
+  "credit_booked_um2": 0
+ },
+ "cnb": {
+  "formula": "delta_area_um2 = 8000 fF * count / density_fF_per_um2",
+  "count_U": true,
+  "density_U": true,
+  "priced": false,
+  "illustrative_um2": {
+   "count1_dens0.5": 16000.0,
+   "count1_dens1.0": 8000.0,
+   "count1_dens2.0": 4000.0,
+   "count3_dens0.5": 48000.0,
+   "count3_dens1.0": 24000.0,
+   "count3_dens2.0": 12000.0,
+   "count6_dens0.5": 96000.0,
+   "count6_dens1.0": 48000.0,
+   "count6_dens2.0": 24000.0
+  },
+  "breakeven_density_ff_per_um2_if_per_ota_in_decap_host": 0.995
+ },
+ "verdict": "geometry PASS (25 boxes, 0 overlap/overlay); area FAIL under both reserve definitions and usable100; DRC/LVS/PEX NOT_RUN; no fit claim"
+}

@@ -1,0 +1,58 @@
+Mission028 part1 reproduce027: original checker UNCHANGED on disposable copies
+original checker sha256=a7ce96d1e2e383fa6b5f96c83af7127e88e403ece0f117a81b3c4d4c6e35449b
+original spice   sha256=5462d0de1dd4293a4bccd27facbe54ef27f1d03d44a2dffce4c83879830969fc
+0 sims; mission027 files not modified (hashes re-checked at end)
+
+[control] unmodified trim_bias_variant.spice: exit=0
+devices=16 gate_area=385.14um2 (excl Rset poly 2375x2=4750um2 strip [E])
+base: PASS
+m1_remove_pulldown_nb: REJECTED ['missing Xpd_nb']
+m2_remove_seed: REJECTED ['missing Xseed']
+m3_mirror_m16_to_m8: REJECTED ['mirror ratio != 4']
+m4_diode_geometry: REJECTED ['diode geometry (4.4, 7.9, 2) != Xref_sink (2.2,7.9,2)']
+m5_ideal_source: REJECTED ['ideal source in subckt: Ifix vdd nb_trim_i 4.096u', 'unparsed line: Ifix vdd nb_trim_i 4.096u']
+ALL PASS
+
+[remove Xmp_inp] exit=0 -> FALSE PASS (checker still ALL PASS)
+devices=15 gate_area=345.14um2 (excl Rset poly 2375x2=4750um2 strip [E])
+base: PASS
+m1_remove_pulldown_nb: REJECTED ['missing Xpd_nb']
+m2_remove_seed: REJECTED ['missing Xseed']
+m3_mirror_m16_to_m8: REJECTED ['mirror ratio != 4']
+m4_diode_geometry: REJECTED ['diode geometry (4.4, 7.9, 2) != Xref_sink (2.2,7.9,2)']
+m5_ideal_source: REJECTED ['ideal source in subckt: Ifix vdd nb_trim_i 4.096u', 'unparsed line: Ifix vdd nb_trim_i 4.096u']
+ALL PASS
+
+[remove Xmp_inn] exit=0 -> FALSE PASS (checker still ALL PASS)
+devices=15 gate_area=345.14um2 (excl Rset poly 2375x2=4750um2 strip [E])
+base: PASS
+m1_remove_pulldown_nb: REJECTED ['missing Xpd_nb']
+m2_remove_seed: REJECTED ['missing Xseed']
+m3_mirror_m16_to_m8: REJECTED ['mirror ratio != 4']
+m4_diode_geometry: REJECTED ['diode geometry (4.4, 7.9, 2) != Xref_sink (2.2,7.9,2)']
+m5_ideal_source: REJECTED ['ideal source in subckt: Ifix vdd nb_trim_i 4.096u', 'unparsed line: Ifix vdd nb_trim_i 4.096u']
+ALL PASS
+
+[remove Xmn_mir_d] exit=0 -> FALSE PASS (checker still ALL PASS)
+devices=15 gate_area=365.14um2 (excl Rset poly 2375x2=4750um2 strip [E])
+base: PASS
+m1_remove_pulldown_nb: REJECTED ['missing Xpd_nb']
+m2_remove_seed: REJECTED ['missing Xseed']
+m3_mirror_m16_to_m8: REJECTED ['mirror ratio != 4']
+m4_diode_geometry: REJECTED ['diode geometry (4.4, 7.9, 2) != Xref_sink (2.2,7.9,2)']
+m5_ideal_source: REJECTED ['ideal source in subckt: Ifix vdd nb_trim_i 4.096u', 'unparsed line: Ifix vdd nb_trim_i 4.096u']
+ALL PASS
+
+[remove Xmn_mir_o] exit=0 -> FALSE PASS (checker still ALL PASS)
+devices=15 gate_area=365.14um2 (excl Rset poly 2375x2=4750um2 strip [E])
+base: PASS
+m1_remove_pulldown_nb: REJECTED ['missing Xpd_nb']
+m2_remove_seed: REJECTED ['missing Xseed']
+m3_mirror_m16_to_m8: REJECTED ['mirror ratio != 4']
+m4_diode_geometry: REJECTED ['diode geometry (4.4, 7.9, 2) != Xref_sink (2.2,7.9,2)']
+m5_ideal_source: REJECTED ['ideal source in subckt: Ifix vdd nb_trim_i 4.096u', 'unparsed line: Ifix vdd nb_trim_i 4.096u']
+ALL PASS
+
+false_passes=4/4 servo-device removals
+root cause: check_power_bias_static.py need() covers Xpd_nb/Xpd_vx/Xpu_pb/Xseed/Xnb_diode/Xmp_ref/Xmp_out/Xmtail only; the servo pair and NMOS mirror load are never required, and no current-direction/KCL check exists (see README.md nt-node KCL proof).
+mission027 originals unchanged: sha256 verified

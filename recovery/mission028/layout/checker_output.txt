@@ -1,0 +1,13 @@
+Mission028 layout/reserve checker (offline, 0 sims) -- DRC/LVS/PEX NOT_RUN, no fit claim
+boxes 25 placed gross 253215 um2, contained in usable y20..275, overlaps 0, overlay intersections 0 (edge touches only)
+Int1 wide box 181x87=15747 vs demand 15668.25 spare 78.75; gap to trim 6um, trim to Int2 6um; routed demand 16525.5 shortfall 778.50/OTA if guard inside box [U]
+nd routes [6, 6]um matched diff 0 <=20 adjacency PASS [P pins/U actual]; stack 275 slack 0
+decoder funnel 93 sel: 28um cap 70/layer -> 2 layers; 11um switch array cap 27/layer -> 4 layers (97 incl clamp/dis also 4)
+SC gap Int1cap->switches 211um vs mission027 26um penalty +185um [P/U parasitics]
+reserve x3 demand 451286.28: gross90 cap 408375 margin -42911.28 minH 304 (H303 -1331.28 / H304 +153.72) minW 1824
+reserve x3 usable90 cap 378675 margin -72611.28 minH 324 (H323 -1331.28 / H324 +153.72) minW 1967; usable100 margin -30536.28 minH 294 minW 1770
+reserve x6 sensitivity demand 472976.28: gross90 margin -64601.28 minH 319 minW 1912; usable90 margin -94301.28 minH 339 minW 2061 (ledger only, x6 placement/pin-access FAIL retained)
+congestion diff exact -227.00 (reported -227.01 rounding): OTA -357 + decap +120 + switches +100 + comparator -90; governing demand = ledger, no credit
+bandgap 75000 = verified 19548 + unexplained 55452 [U], credit 0; Cnb delta = 8000fF*count/density [U/U] unpriced
+VERDICT: geometry PASS; area FAIL both reserve definitions; DRC/LVS/PEX NOT_RUN; no fit claim
+ALL ASSERTIONS PASS

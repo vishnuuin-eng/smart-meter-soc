@@ -1,0 +1,137 @@
+* Mission028 part1 -- trim_bias_gen028: CORRECTED transistor-level proposal
+* for the nb_trim_i generator. OFFLINE DESIGN ONLY: 0 sims run,
+* NOT adopted, production NOT approved.
+* Labels: [M] measured/file  [E] estimate  [P] proposal  [U] unverified.
+*
+* What was wrong in mission027 trim_bias_gen027 [M netlist, hand proof]:
+* (1) KCL-impossible tail. PMOS pair sources sat on nt and the only
+*     other nt device was NMOS Xmtail (d=nt, s=vss). Conventional
+*     current leaves nt into both the PMOS sources (s->d) and the
+*     NMOS drain (d->s); nothing supplies nt. No DC operating point
+*     with pair current exists; nt collapses toward vss / junctions.
+* (2) Output-compliance error, independent of (1): the single-stage
+*     OTA output was pb_mir ~= vdd-Vsg_mir ~= 2.6V @3.6V [E], above
+*     the pair source node nt ~= vref+Vsg_pair ~= 2.0V [E/U]. The
+*     vref-side PMOS drain would sit above its source (reverse
+*     operation), so pb_mir could never be driven to 2.6V by that
+*     stage even with a correct tail.
+* (3) Circular bias: tail gate was nb_trim_i, the node the servo
+*     itself creates (all-off degenerate state, seed-dependent).
+* (4) Xseed added up to 0.40uA [P window, U actual] directly into
+*     the 4.096uA nb_trim_i diode whenever enabled: +9.8% diode /
+*     Xref_sink current at window top [E], nearly the whole +-10%
+*     contract, with no shutoff.
+* (5) Checker false passes: removing Xmp_inp/Xmp_inn/Xmn_mir_d/
+*     Xmn_mir_o individually still printed ALL PASS (reproduced
+*     unchanged on disposable copies, reproduce027_output.txt).
+*
+* Corrected architecture [P, all values E/U until simulated]:
+*   Servo forces vx=vref; I_ref=Vref/Rset=1.216/1.1875M=1.024uA [E];
+*   PMOS mirror legs m4->m16 (ratio exactly 4 [P]) feed the
+*   nb_trim_i diode (geometry = Xref_sink w2.2u l7.9u m2 [M026])
+*   at nominal 4.096uA. Contract preserved, NOT verified:
+*   4.096uA +-10% absolute, |dI/I|<=5% -40..125C [P contract, U].
+*   Stage 1: PMOS pair (gates vref/vx, sources nt, bodies vdd)
+*   with NMOS mirror load; diode side under the vref input
+*   (Xmp_inp->nd_d), output under the vx input (Xmp_inn->nd_out).
+*   Stage 2: NMOS common-source Xmn_cs (gate nd_out) sinking
+*   pb_mir against PMOS load Xmp_csload (gate pb_tail, m1=256nA
+*   nominal [E]), so pb_mir~=2.6V@3.6V / 2.0V@3.0V [E] is inside
+*   stage-2 compliance while nd_out~=nd_d~=0.85V [E/U target,
+*   set by Xmn_cs W/L] is inside stage-1 compliance.
+*   Feedback sign [E hand analysis, U sim]: vx up -> Xmp_inn
+*   conducts less and mirror sink (set by vref side) pulls
+*   nd_out down -> Xmn_cs sinks less -> Xmp_csload pulls pb_mir
+*   up -> mirror legs conduct less -> vx down. Negative feedback.
+*   (027 single-stage sign argument does not carry over: the
+*   second stage inverts, so diode/output sides are swapped.)
+*   Tail: high-side PMOS source Xmp_tail (d=nt, s=vdd, m4=
+*   1.024uA nominal [E]) gated by pb_tail. pb_tail is an
+*   independent resistor-fed PMOS diode (Xmp_bias_diode m8=
+*   2.048uA nominal [E], XRbias 1269.5sq ppolyf_u_1k to vss via
+*   enable switch Xmn_bias_en), the same anti-circularity pattern
+*   as bandgap XRpb/bias_gen_lp [M adc/bandgap.spice]. No bias
+*   node depends on nb_trim_i, vx, or pb_mir: no circular servo,
+*   no all-off degenerate state, NO seed device (seed error = 0
+*   by construction [P]; startup is by the bias branch + vx
+*   initial condition, see README). Tail:diode:csload ratio
+*   m4:m8:m1 = 1.024:2.048:0.256uA at equal unit density
+*   (w0.6u l6u unit = 256nA, Vsg~1.0V, Vov~0.32V [E mission025]).
+*   At vdd=3.0V pb_tail~2.0V [E] so XRbias current, tail and
+*   csload scale to ~0.79x [E/U]; DC servo accuracy is first-
+*   order insensitive, gain/BW/offset move [E/U].
+*
+* Interface [P, unchanged pins from 027]:
+*   vdd vss 3.6V ff / 3.0V ss corners [M mission016 via 027]
+*   vref    bandgap Vref pin, gate load only (hi-Z [M bandgap])
+*   nb_trim_i  NMOS diode gate node for trim_ref_shared Xref_sink
+*   dis_trim_b 1=enabled, 0=disabled/reset; MUST be 0 at POR
+*              until vref valid [P requirement, U POR design];
+*              floating dis_trim_b = undefined [U].
+* Example hookup (comment only, NOT a deck):
+*   Xbg       vdd vss vref ibp ibn icp1 icn2 bandgap
+*   Xtrimbias vdd vss vref nb_trim_i dis_trim_b trim_bias_gen028
+*   Xtrimref  vdd vss pb_trim_p nb_trim_i dis_trim_b trim_ref_shared
+*
+* Reset (dis_trim_b=0, en_b=1) [P/E/U]: Xpd_nb nb_trim_i->vss,
+*   Xpd_vx vx->vss, Xpd_ndd nd_d->vss, Xpd_ndout nd_out->vss
+*   (Xmn_cs off), Xpu_pb pb_mir->vdd (legs off), Xpu_pbtail
+*   pb_tail->vdd (tail/csload off), Xmn_bias_en off (XRbias path
+*   open, no fight with Xpu_pbtail). Supply = leakage only [E/U].
+* Enable-before-lock [P/E/U]: if dis=1 while vref=0, the live
+*   servo forces vx~=0, legs off, nb_trim_i~=0: defined safe
+*   state [E]. If vref overshoots (2.32..2.73V startup overshoot
+*   recorded for the bandgap [M via MEMORY/CHV26]) the servo
+*   demands vx=vref_overshoot, legs over-conduct (ref leg up to
+*   ~2.3uA, out leg ~9.2uA into the diode [E]) and the pair may
+*   cut off as CM approaches nt; interlock (dis=0 until
+*   bias_valid) is still required, not proven [U].
+* Steady state [E/U]: currents in README terminal/current table;
+*   generator supply 8.448uA = 30.4128uW @3.6V nominal [E],
+*   shared once per AFE. Settle >=100us placeholder [P/U] before
+*   conversions/relay/code-valid. Stability (two-stage loop,
+*   Xccomp pb_mir->vdd + Xccomp2 nd_out->vss placeholders),
+*   offset, mismatch/MC, lambda systematics, Rset corner/trim
+*   and the +-10% / <=5% temp contract: all [U], 0 sims.
+
+.subckt trim_bias_gen028 vdd vss vref nb_trim_i dis_trim_b
+* ---- enable inverter: en_b = NOT dis_trim_b ----
+Xinv_p en_b dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xinv_n en_b dis_trim_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+* ---- PMOS mirror legs: ref m4 -> out m16, ratio 4 [P] ----
+Xmp_ref vx pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_out nb_trim_i pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=16 par=16
+* ---- Rset: 1187.5 sq x 1k/sq [M sheet] = 1.1875M tt [E] ----
+XRset vx vss vdd ppolyf_u_1k r_length=2375u r_width=2u
+* ---- nb_trim_i diode: identical to Xref_sink geometry [M026] ----
+Xnb_diode nb_trim_i nb_trim_i vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+* ---- independent bias: resistor-fed PMOS diode pb_tail [P] ----
+* diode m8=2.048uA nominal [E]; XRbias=(vdd-Vsg)/I=2.6/2.048u
+* =1.2695M=1269.5sq @3.6V tt [E/U]; enable switch cuts it in reset
+Xmp_bias_diode pb_tail pb_tail vdd vdd pfet_03v3 w=0.6u l=6u m=8 par=8
+XRbias pb_tail nbias_r vdd ppolyf_u_1k r_length=2539u r_width=2u
+Xmn_bias_en nbias_r dis_trim_b vss vss nfet_03v3 w=5u l=0.5u m=1 par=1
+* ---- servo stage 1: PMOS pair, high-side PMOS tail source ----
+* diode load under vref input, output nd_out under vx input
+* (sign derivation in header/README) [E/U]
+Xmp_tail nt pb_tail vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_inp nd_d vref nt vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmp_inn nd_out vx nt vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmn_mir_d nd_d nd_d vss vss nfet_03v3 w=5u l=2u m=2 par=2
+Xmn_mir_o nd_out nd_d vss vss nfet_03v3 w=5u l=2u m=2 par=2
+* ---- servo stage 2: NMOS CS sinks pb_mir vs PMOS load m1 ----
+* Xmn_cs W/L=1.1/31.6 targets nd_out~=nd_d~=0.85V at 256nA
+* (1/16 of diode current at 1/16 diode W/L) [E/U placeholder]
+Xmp_csload pb_mir pb_tail vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xmn_cs pb_mir nd_out vss vss nfet_03v3 w=1.1u l=31.6u m=1 par=1
+* compensation placeholder caps [P/U stability]
+Xccomp vdd pb_mir vdd vdd pfet_03v3 w=10u l=10u m=1 par=1
+Xccomp2 nd_out vss vss vss nfet_03v3 w=10u l=10u m=1 par=1
+* ---- disable/reset pulldown/pullup (dis_trim_b=0) ----
+Xpd_nb nb_trim_i en_b vss vss nfet_03v3 w=2u l=0.5u m=2 par=2
+Xpd_vx vx en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpd_ndd nd_d en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpd_ndout nd_out en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpu_pb pb_mir dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xpu_pbtail pb_tail dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends trim_bias_gen028

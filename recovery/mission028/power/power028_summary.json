@@ -1,0 +1,47 @@
+{
+ "sims_run": 0,
+ "vdd_V": 3.6,
+ "screen_uW": 60.0,
+ "components_uW": {
+  "bank": 28.5696,
+  "shared_ref": 14.745600000000001,
+  "ideal_fixture_ineligible": 14.745600000000001
+ },
+ "table": [
+  {
+   "case": "nominal (bank+ref+fixture)",
+   "total_uW": 58.0608,
+   "margin_vs_60uW": 1.9392,
+   "verdict": "PASS screen"
+  },
+  {
+   "case": "bank +5% only",
+   "total_uW": 59.48928,
+   "margin_vs_60uW": 0.51072,
+   "verdict": "PASS screen"
+  },
+  {
+   "case": "bank+ref +5%, fixture fixed",
+   "total_uW": 60.22656,
+   "margin_vs_60uW": -0.22656,
+   "verdict": "FAIL screen"
+  },
+  {
+   "case": "all +5% (bank+ref+fixture)",
+   "total_uW": 60.96384,
+   "margin_vs_60uW": -0.96384,
+   "verdict": "FAIL screen"
+  }
+ ],
+ "breakeven_pct": {
+  "bank_plus_ref_fixture_fixed": 4.477,
+  "all_currents": 3.34,
+  "bank_only": 6.788
+ },
+ "rules": [
+  "raw deck delta incl. fixture is the observable; excl-fixture 43.3152 uW may not be substituted retrospectively",
+  "fixture not product: real generator power must be added for product accounting (mission027 [E/U] 25.98-27.24 uW shared), not assumed zero",
+  "+14-0 separate <=10 uW screen (sink 224nA = 0.8064 uW) cancels bank/ref/fixture and validates none of them",
+  "decoder/register power absent from deck [U]; 0 sims, nothing qualified"
+ ]
+}

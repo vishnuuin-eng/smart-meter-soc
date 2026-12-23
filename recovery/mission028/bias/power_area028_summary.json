@@ -1,0 +1,101 @@
+{
+ "mission": "028 part1 bias only, offline 0 sims, no push",
+ "devices": 24,
+ "gate_area_um2": 517.82,
+ "gate_area_by_device_um2": {
+  "Xinv_p": 1.0,
+  "Xinv_n": 0.5,
+  "Xmp_ref": 14.4,
+  "Xmp_out": 57.6,
+  "Xnb_diode": 34.76,
+  "Xmp_bias_diode": 28.8,
+  "Xmn_bias_en": 2.5,
+  "Xmp_tail": 14.4,
+  "Xmp_inp": 40.0,
+  "Xmp_inn": 40.0,
+  "Xmn_mir_d": 20.0,
+  "Xmn_mir_o": 20.0,
+  "Xmp_csload": 3.6,
+  "Xmn_cs": 34.76,
+  "Xccomp": 100.0,
+  "Xccomp2": 100.0,
+  "Xpd_nb": 2.0,
+  "Xpd_vx": 0.5,
+  "Xpd_ndd": 0.5,
+  "Xpd_ndout": 0.5,
+  "Xpu_pb": 1.0,
+  "Xpu_pbtail": 1.0
+ },
+ "resistors": {
+  "XRset": {
+   "length": 2375.0,
+   "width": 2.0,
+   "squares": 1187.5,
+   "strip_um2": 4750.0,
+   "ohms": 1187500.0
+  },
+  "XRbias": {
+   "length": 2539.0,
+   "width": 2.0,
+   "squares": 1269.5,
+   "strip_um2": 5078.0,
+   "ohms": 1269500.0
+  }
+ },
+ "resistor_strip_total_um2": 9828.0,
+ "footprint_estimate_um2_EU": 12596.9,
+ "footprint_factors_E_from027": {
+  "gates_x": 2.75,
+  "resistor_serpentine_x": 1.1368421052631579
+ },
+ "currents_uA_nominal_PE": {
+  "Xmp_ref_leg_m4": 1.024,
+  "Xmp_out_leg_m16": 4.096,
+  "Xmp_tail_m4": 1.024,
+  "Xmp_bias_diode_m8": 2.048,
+  "Xmp_csload_m1": 0.256,
+  "seed": 0.0
+ },
+ "generator_uA_3p6V": 8.448,
+ "generator_uW_3p6V": 30.4128,
+ "product_totals_3p6V_EU": {
+  "x1": {
+   "uA": 20.48,
+   "uW": 73.72800000000001
+  },
+  "x3": {
+   "uA": 36.352000000000004,
+   "uW": 130.86720000000003
+  },
+  "x6": {
+   "uA": 60.160000000000004,
+   "uW": 216.57600000000002
+  }
+ },
+ "rset_corner_current_error_pct_E": {
+  "R-17%": 20.481927710843383,
+  "R+25%": -19.999999999999996
+ },
+ "seed_027_error_pct_at_0p40uA_E": 9.765625,
+ "bias_diode_alternatives_E": {
+  "Ibias_1.024uA": {
+   "Rbias_kohm": 2539.0625,
+   "squares": 2539.0625,
+   "strip_um2_w2": 10156.25,
+   "gen_uA": 7.424
+  },
+  "Ibias_2.048uA": {
+   "Rbias_kohm": 1269.53125,
+   "squares": 1269.53125,
+   "strip_um2_w2": 5078.125,
+   "gen_uA": 8.448
+  },
+  "Ibias_4.096uA": {
+   "Rbias_kohm": 634.765625,
+   "squares": 634.765625,
+   "strip_um2_w2": 2539.0625,
+   "gen_uA": 10.496
+  }
+ },
+ "contract": "4.096uA +-10%, |dI/I|<=5% -40..125C: preserved, UNVERIFIED [U]"
+}

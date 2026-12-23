@@ -1,0 +1,21 @@
+Mission028 direction-aware checker (failure-first, 0 sims)
+r1_remove_Xmp_inp: REJECTED ['missing Xmp_inp', "KCL impossible at nd_d: contributors [('Xmn_mir_d', 'out'), ('Xpd_ndd', 'out')] (need current in AND out)", "geometry/ratio check failed: KeyError('Xmp_inp')"]
+r2_remove_Xmp_inn: REJECTED ['missing Xmp_inn', "KCL impossible at nd_out: contributors [('Xmn_mir_o', 'out'), ('Xpd_ndout', 'out')] (need current in AND out)", "geometry/ratio check failed: KeyError('Xmp_inn')"]
+r3_remove_Xmn_mir_d: REJECTED ['missing Xmn_mir_d', 'mirror load diode wrong: 1 devices, diode nodes []', "geometry/ratio check failed: KeyError('Xmn_mir_d')"]
+r4_remove_Xmn_mir_o: REJECTED ['missing Xmn_mir_o', "mirror load diode wrong: 1 devices, diode nodes ['nd_d']", "geometry/ratio check failed: KeyError('Xmn_mir_o')"]
+r5_original_tail_topology: REJECTED ['unknown/extra device Xmtail (seed or unreviewed contributor?)', 'missing Xmp_tail', "KCL impossible at nt: contributors [('Xmtail', 'out'), ('Xmp_inp', 'out'), ('Xmp_inn', 'out')] (need current in AND out)"]
+r6_wrong_mirror_diode: REJECTED ['Xmn_mir_d wiring d=nd_out g=nd_out s=vss b=vss nfet_03v3 != d=nd_d g=nd_d s=vss b=vss nfet_03v3', 'Xmn_mir_o wiring d=nd_d g=nd_out s=vss b=vss nfet_03v3 != d=nd_out g=nd_d s=vss b=vss nfet_03v3', 'wrong mirror diode: diode under nd_out, must be under vref input (nd_d); output under vx (nd_out)']
+r7_feedback_sign_reversal: REJECTED ['Xmp_inp wiring d=nd_d g=vx s=nt b=vdd pfet_03v3 != d=nd_d g=vref s=nt b=vdd pfet_03v3', 'Xmp_inn wiring d=nd_out g=vref s=nt b=vdd pfet_03v3 != d=nd_out g=vx s=nt b=vdd pfet_03v3', 'wrong mirror diode: diode under nd_d, must be under vref input (nd_out); output under vx (nd_d)']
+r8_missing_bias_feed_Rbias: REJECTED ['missing XRbias', 'floating node nbias_r (incidence 1)', "KCL impossible at pb_tail: contributors [('Xmp_bias_diode', 'in'), ('Xpu_pbtail', 'in')] (need current in AND out)"]
+r9_missing_bias_diode: REJECTED ['missing Xmp_bias_diode', "pb_tail gates ['Xmp_csload', 'Xmp_tail'] != bias diode + tail + csload", 'missing bias feed: bias diode (Xmp_bias_diode)']
+r10_remove_tail: REJECTED ['missing Xmp_tail', "KCL impossible at nt: contributors [('Xmp_inp', 'out'), ('Xmp_inn', 'out')] (need current in AND out)", "pb_tail gates ['Xmp_bias_diode', 'Xmp_csload'] != bias diode + tail + csload"]
+r11_remove_stage2_cs: REJECTED ['missing Xmn_cs', "KCL impossible at pb_mir: contributors [('Xmp_csload', 'in'), ('Xpu_pb', 'in')] (need current in AND out)", 'feedback sign positive/undefined: vx->nd_out -1 x nd_out->pb_mir +0 x pb_mir->vx -1 = +0, need -1']
+r12_single_stage_pb_mir: REJECTED ['Xmp_inp wiring d=pb_mir g=vref s=nt b=vdd pfet_03v3 != d=nd_d g=vref s=nt b=vdd pfet_03v3', "KCL impossible at nd_d: contributors [('Xmn_mir_d', 'out'), ('Xpd_ndd', 'out')] (need current in AND out)", 'wrong mirror diode: diode under nd_d, must be under vref input (pb_mir); output under vx (nd_out)']
+r13_pair_body_nt: REJECTED ['Xmp_inp wiring d=nd_d g=vref s=nt b=nt pfet_03v3 != d=nd_d g=vref s=nt b=vdd pfet_03v3', 'pfet body nt != vdd (junction risk)']
+m1_remove_pulldown_nb: REJECTED ['missing Xpd_nb', "nb_trim_i contributors [('Xmp_out', 'in'), ('Xnb_diode', 'out')] != mirror-out/diode/pulldown only (seed shutoff violated)"]
+m2_seed_into_nb_reintroduced: REJECTED ['unknown/extra device Xseed (seed or unreviewed contributor?)', "nb_trim_i contributors [('Xmp_out', 'in'), ('Xnb_diode', 'out'), ('Xpd_nb', 'out'), ('Xseed', 'in')] != mirror-out/diode/pulldown only (seed shutoff violated)"]
+m3_mirror_m16_to_m8: REJECTED ['mirror leg ratio m_out/m_ref != 4']
+m4_diode_geometry: REJECTED ['diode geometry (4.4, 7.9, 2) != Xref_sink (2.2,7.9,2)']
+m5_ideal_source: REJECTED ['ideal source in subckt: Ifix vdd nb_trim_i 4.096u']
+valid_control: PASS devices=24 gate_area=517.82um2
+ALL PASS

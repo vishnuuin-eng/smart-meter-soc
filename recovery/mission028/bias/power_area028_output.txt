@@ -1,0 +1,12 @@
+Mission028 power/area hand calc (nominal [P/E], 0 sims)
+devices=24 gate_area=517.82um2 resistor_strip=9828um2 (XRset 4750 + XRbias 5078)
+footprint estimate [E/U, 027 factors gates x2.75, serpentine x1.1368] = 12596.9um2 shared (027 proposal was ~6.5k um2 but KCL-impossible; AFE fit FAIL retained, no fit claim)
+currents uA: Xmp_ref_leg_m4=1.024, Xmp_out_leg_m16=4.096, Xmp_tail_m4=1.024, Xmp_bias_diode_m8=2.048, Xmp_csload_m1=0.256, seed=0.000
+generator shared = 8.448uA = 30.4128uW @3.6V [E]
+product x1 OTA: banks 1x7.936 + shared ref 4.096 + generator 8.448 = 20.480uA = 73.7280uW @3.6V [E/U, decoder/bandgap core excl.]
+product x3 OTA: banks 3x7.936 + shared ref 4.096 + generator 8.448 = 36.352uA = 130.8672uW @3.6V [E/U, decoder/bandgap core excl.]
+product x6 OTA: banks 6x7.936 + shared ref 4.096 + generator 8.448 = 60.160uA = 216.5760uW @3.6V [E/U, decoder/bandgap core excl.]
+Rset corner current error [E]: R-17% -> +20.48%, R+25% -> -20.00% (exceeds +-10%: trim required [U])
+027 seed error at 0.40uA window top = +9.77% of 4.096uA; 028 seed deleted, error 0 by construction [P]
+bias-diode alternatives [E]: Ibias_1.024uA: Rbias 2539.1k strip 10156um2 gen 7.424uA; Ibias_2.048uA: Rbias 1269.5k strip 5078um2 gen 8.448uA; Ibias_4.096uA: Rbias 634.8k strip 2539um2 gen 10.496uA
+contract 4.096uA +-10% / |dI/I|<=5% -40..125C: UNVERIFIED [U]
