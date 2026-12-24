@@ -1,0 +1,24 @@
+* Mission034 LVS schematic (total-W form: w=Wunit*m, m=1, for KLayout compare)
+* orig: B: as-laid-out augmented netlist.
+* = clean029 core + 12 dummy fingers (S=D=G=bulk=well/supply net)
+* + NCASC bulk = vss (substrate, as laid out; clean029 says nd1c/nd2c).
+* Purpose: prove interconnect topology; NOT a schematic change proposal.
+.subckt OTA_CLEAN029_CORE034 vdd vss out na nb no nt g1 g2 nd1a nd2a nd1b nd2b nd1c nd2c pb_fold nb_cascn pb_tail
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=80u l=2u m=1
+Mmp1 nd1a g1 nt nt pfet_03v3 w=140u l=2u m=1
+Mmp2 nd2a g2 nt nt pfet_03v3 w=140u l=2u m=1
+Mmnf1 nd1b pb_fold vss vss nfet_03v3 w=110u l=8u m=1
+Mmnf2 nd2b pb_fold vss vss nfet_03v3 w=110u l=8u m=1
+Mmnc1 na nb_cascn nd1c vss nfet_03v3 w=40u l=4u m=1
+Mmnc2 out nb_cascn nd2c vss nfet_03v3 w=40u l=4u m=1
+Mmpref nb nb vdd vdd pfet_03v3 w=60u l=2u m=1
+Mmpout no nb vdd vdd pfet_03v3 w=60u l=2u m=1
+Mmpc1 na na nb nb pfet_03v3 w=240u l=4u m=1
+Mmpc2 out na no no pfet_03v3 w=240u l=4u m=1
+Mdinp nt nt nt nt pfet_03v3 w=20u l=2u m=1
+Mdfold vss vss vss vss nfet_03v3 w=20u l=8u m=1
+Mdncasc vss vss vss vss nfet_03v3 w=20u l=4u m=1
+Mdpcasc_a nb nb nb nb pfet_03v3 w=10u l=4u m=1
+Mdpcasc_b no no no no pfet_03v3 w=10u l=4u m=1
+Mdvdd vdd vdd vdd vdd pfet_03v3 w=40u l=2u m=1
+.ends OTA_CLEAN029_CORE034
