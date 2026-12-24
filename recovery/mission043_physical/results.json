@@ -1,0 +1,392 @@
+{
+ "verdict": "CONDITIONAL_PASS segmented physical proof; F3 fit DEFICIT proven drawn+bounded; production HOLD",
+ "F3": {
+  "W": 154,
+  "H": 97,
+  "area": 14938
+ },
+ "drawn": {
+  "core_seg": {
+   "bbox": {
+    "bbox_um": [
+     0.0,
+     0.8,
+     153.7,
+     100.85
+    ],
+    "w_um": 153.7,
+    "h_um": 100.05,
+    "area_um2": 15378,
+    "cov_pct": {
+     "COMP": 39.62,
+     "POLY": 22.43,
+     "M1": 11.24,
+     "M2": 7.35,
+     "M3": 10.8,
+     "M4": 1.75,
+     "M5": 1.37,
+     "MT": 0.0
+    }
+   },
+   "shelf_widths": [
+    133.6,
+    136.3,
+    136.3,
+    105.1,
+    136.0
+   ],
+   "deficit_vs_F3_incl_aux": 440,
+   "note": "core only, already exceeds F3 incl aux"
+  },
+  "aux_seg": {
+   "bbox": {
+    "bbox_um": [
+     0.0,
+     0.8,
+     153.7,
+     122.4
+    ],
+    "w_um": 153.7,
+    "h_um": 121.6,
+    "area_um2": 18690,
+    "cov_pct": {
+     "COMP": 32.6,
+     "POLY": 18.46,
+     "M1": 9.24,
+     "M2": 6.05,
+     "M3": 8.88,
+     "M4": 1.44,
+     "M5": 1.12,
+     "MT": 0.0
+    }
+   },
+   "deficit_vs_F3": 3752,
+   "deficit_pct": 25.1,
+   "aux_markers": [
+    {
+     "name": "CHOPa",
+     "w": 20,
+     "h": 17,
+     "x": 107.0,
+     "y": 58.4
+    },
+    {
+     "name": "CAPa",
+     "w": 24,
+     "h": 26,
+     "x": 1.0,
+     "y": 96.4
+    },
+    {
+     "name": "CAPb",
+     "w": 24,
+     "h": 26,
+     "x": 26.5,
+     "y": 96.4
+    },
+    {
+     "name": "CHOPb",
+     "w": 20,
+     "h": 17,
+     "x": 52.0,
+     "y": 96.4
+    },
+    {
+     "name": "TRIMa",
+     "w": 17,
+     "h": 17,
+     "x": 73.5,
+     "y": 96.4
+    },
+    {
+     "name": "TRIMb",
+     "w": 17,
+     "h": 17,
+     "x": 92.0,
+     "y": 96.4
+    },
+    {
+     "name": "BIASa",
+     "w": 15,
+     "h": 17,
+     "x": 110.5,
+     "y": 96.4
+    },
+    {
+     "name": "BIASb",
+     "w": 15,
+     "h": 17,
+     "x": 127.0,
+     "y": 96.4
+    }
+   ],
+   "note": "aux/CAP halves as keepout markers, not devices"
+  },
+  "fill_seg": {
+   "bbox": {
+    "bbox_um": [
+     0.0,
+     0.8,
+     153.7,
+     100.85
+    ],
+    "w_um": 153.7,
+    "h_um": 100.05,
+    "area_um2": 15378,
+    "cov_pct": {
+     "COMP": 41.7,
+     "POLY": 22.9,
+     "M1": 31.09,
+     "M2": 31.99,
+     "M3": 33.27,
+     "M4": 33.13,
+     "M5": 32.27,
+     "MT": 33.5
+    }
+   },
+   "fill": {
+    "comp_tiles": 20,
+    "poly_tiles": 2,
+    "DM1": 21,
+    "DM2": 9,
+    "DM3": 216,
+    "DM4": 193,
+    "DM5": 297,
+    "DMT": 322
+   }
+  },
+  "window30": {
+   "COMP": {
+    "max_pct": 62.4,
+    "at": [
+     5.0,
+     20.8
+    ]
+   },
+   "POLY": {
+    "max_pct": 49.3,
+    "at": [
+     30.0,
+     25.8
+    ]
+   }
+  },
+  "window50": {
+   "COMP": {
+    "max_pct": 57.3,
+    "at": [
+     20.0,
+     20.8
+    ]
+   },
+   "POLY": {
+    "max_pct": 42.6,
+    "at": [
+     20.0,
+     5.8
+    ]
+   }
+  },
+  "gds_sha256": {
+   "ota043_core_seg.gds": "6bd536da4af028cca7b412d407aafc314d28ae3deb1029dc50a7ac2bb55738c8",
+   "ota043_aux_seg.gds": "8c2d19f62ea96a4aa5d1887a918a868ad3ebf6033ef3406fa30fa7b927c1b5d2",
+   "ota043_fill_seg.gds": "ba628db141819a4b4e847aabd6d695ce0fb47294f208995858bc2ec8c344c1b4"
+  }
+ },
+ "fit_bounds": {
+  "A_rect_norouting_core_aux_cap": {
+   "H": 110.0,
+   "bbox154": null,
+   "vs_F3": null
+  },
+  "A_rect_norouting_core_only": {
+   "H": 95.0,
+   "bbox154": null,
+   "vs_F3": null
+  },
+  "A_rect_norouting_core_aux_noCAP": {
+   "H": 95.0,
+   "bbox154": null,
+   "vs_F3": null
+  },
+  "B_dualtrunk_street13p5_core_aux_cap": {
+   "H": 115.0,
+   "bbox154": 17710,
+   "vs_F3": 2772
+  },
+  "B_dualtrunk_street13p5_core_only": {
+   "H": 95.0,
+   "bbox154": 14630,
+   "vs_F3": -308
+  },
+  "B_dualtrunk_street13p5_core_aux_noCAP_cap_overlay": {
+   "H": 112.0,
+   "bbox154": 17248,
+   "vs_F3": 2310
+  },
+  "C_singletrunk_street28p5_core_aux_cap": {
+   "H": 133.0,
+   "bbox154": 20482,
+   "vs_F3": 5544
+  },
+  "E_optimistic_stack": {
+   "H": 85.0,
+   "bbox154": 13090,
+   "vs_F3": -1848
+  },
+  "F_fine_seg_dualtrunk": {
+   "H": 138.0,
+   "bbox154": 21252,
+   "vs_F3": 6314
+  },
+  "G_footprint_enc1.0_core_aux_cap_dualtrunk": {
+   "H": 121.0,
+   "bbox154": 18634,
+   "vs_F3": 3696
+  },
+  "G_footprint_enc1.0_core_only_dualtrunk": {
+   "H": 95.0,
+   "bbox154": 14630,
+   "vs_F3": -308
+  },
+  "G_footprint_enc1.0_core_aux_cap_norouting": {
+   "H": 112.0,
+   "bbox154": 17248,
+   "vs_F3": 2310
+  },
+  "G_footprint_enc1.0_core_aux_noCAP_dualtrunk": {
+   "H": 112.0,
+   "bbox154": 17248,
+   "vs_F3": 2310
+  },
+  "G_footprint_enc2.0_core_aux_cap_dualtrunk": {
+   "H": 131.0,
+   "bbox154": 20174,
+   "vs_F3": 5236
+  },
+  "G_footprint_enc2.0_core_only_dualtrunk": {
+   "H": 114.0,
+   "bbox154": 17556,
+   "vs_F3": 2618
+  },
+  "G_footprint_enc2.0_core_aux_cap_norouting": {
+   "H": 112.0,
+   "bbox154": 17248,
+   "vs_F3": 2310
+  },
+  "G_footprint_enc2.0_core_aux_noCAP_dualtrunk": {
+   "H": 114.0,
+   "bbox154": 17556,
+   "vs_F3": 2618
+  }
+ },
+ "density039_at_F3": {
+  "area": 14938,
+  "poly_um2": 3892,
+  "comp_um2": 6712,
+  "poly_pct": 26.1,
+  "comp_pct": 44.9,
+  "blocks": {
+   "TAIL": {
+    "poly": 314,
+    "comp": 940
+   },
+   "INP": {
+    "poly": 448,
+    "comp": 891
+   },
+   "FOLD": {
+    "poly": 1344,
+    "comp": 1771
+   },
+   "NCASC": {
+    "poly": 538,
+    "comp": 888
+   },
+   "PMIR": {
+    "poly": 358,
+    "comp": 712
+   },
+   "PCASC": {
+    "poly": 448,
+    "comp": 891
+   }
+  },
+  "rules": "COMP+dummy 25-70% global, poly>=14% no max, metal>30% each (039)"
+ },
+ "drc": {
+  "tool": "KLayout 0.30.14 gf180mcuD variant D deep (klayout043.sh)",
+  "core_seg": "6 violations, all die-level density M1.4 M2.4 M3.4 M4.4 M5.4 MT.3; zero geometry",
+  "fill_seg": "SUCCESS 0 violations"
+ },
+ "lvs": {
+  "tool": "KLayout gf180mcu.lvs 11K/5LM deep combine top_lvl_pins + netgen 1.5.336",
+  "reconciled_bulkvss_dummies": "PASS Netlists match core+fill (18/18 device groups); netgen Circuits match uniquely (property errors AS/AD/PS/PD only)",
+  "bulkvss_nodum": "FAIL exactly 7 dummy groups (nets NB NO NT VDD VSS); bulk discrepancy retired",
+  "dummies": "24 fingers: TAIL m4L1 vdd, INP m4L2 nt, FOLD m4L6 vss, NCASC m4L3 vss, PMIR m4L2 vdd, PCASC_A m2 nb, PCASC_B m2 no; S=D=G=bulk"
+ },
+ "pex": {
+  "method": "analytic 041 coefficients, M5=M4 coef extrapolated; fill cap excluded",
+  "analytic_fF": {
+   "nt": 88.19,
+   "vss": 85.68,
+   "vdd": 80.65,
+   "na": 57.71,
+   "nb": 49.65,
+   "pb_fold": 45.59,
+   "no": 44.92,
+   "out": 44.42,
+   "nd1b": 38.0,
+   "nb_cascn": 37.57,
+   "pb_tail": 37.5,
+   "nd2b": 36.85,
+   "nd1a": 35.74,
+   "nd2a": 35.49,
+   "g1": 33.25,
+   "g2": 33.01,
+   "nd1c": 32.26,
+   "nd2c": 31.64
+  },
+  "analytic_total_fF": 848,
+  "compare_042_magic_total_fF": 745,
+  "compare_042_analytic_total_fF": 585,
+  "magic_named_fF": {
+   "nt": 115.4,
+   "vss": 108.3,
+   "na": 72.6,
+   "nb": 69.9,
+   "vdd": 69.5,
+   "nd2b": 65.9,
+   "out": 57.8,
+   "nd1a": 57.7,
+   "g1": 57.5,
+   "nd1b": 55.9,
+   "no": 54.8,
+   "g2": 54.5,
+   "pb_fold": 53.9,
+   "nd2a": 40.5,
+   "pb_tail": 38.5,
+   "nd2c": 37.8,
+   "nb_cascn": 34.0,
+   "nd1c": 30.2
+  },
+  "magic_total_fF": 1309,
+  "magic_ncaps": 939,
+  "magic_note": "Magic 8.3.715 cap-only, cthresh0.1, coupling counted both sides (042 method); fill excluded (core_seg GDS)"
+ },
+ "bugs_found_fixed": [
+  "v1 trunk street paired M4+M5 same x: M4 pads shorted paired M4 trunk, 14-net mega-net (extracted_v1short.cir)",
+  "v2 per-segment bus slots collided across shelf segments: M3 bus shorts (extracted_v2busshort.cir)",
+  "v3 PCASC_B segment omitted from shelves (11/12 segs): LVS missing 2 device groups"
+ ],
+ "not_run": [
+  "aux/CAP as devices",
+  "post-layout AC/slew/D/MC/noise with 043 PEX",
+  "RC PEX",
+  "EM/IR (0.6um trunks, vdd/vss not widened)",
+  "window/CMP density qualification",
+  "die-level density integration",
+  "guard rings/nd shielding",
+  "mirror-symmetry matching verification"
+ ]
+}
