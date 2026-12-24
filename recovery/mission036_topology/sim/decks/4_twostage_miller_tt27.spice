@@ -1,0 +1,28 @@
+4_twostage_miller_tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.options temp=27
+Vdd vdd 0 3.3
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmp1 n1 inp nt nt pfet_03v3 w=10u l=4u m=7 par=7
+Xmp2 nd1 out nt nt pfet_03v3 w=10u l=4u m=7 par=7
+Xmn1 n1 nd1 0 0 nfet_03v3 w=10u l=6u m=2 par=2
+Xmn2 nd1 nd1 0 0 nfet_03v3 w=10u l=6u m=2 par=2
+Xmndrv out n1 0 0 nfet_03v3 w=10u l=4u m=10 par=10
+Xmpload out pb_tail vdd vdd pfet_03v3 w=10u l=4u m=4 par=4
+Ipb pb_tail 0 12u
+Rz out nz 1.5k
+Cc nz n1 2p
+Vin inp 0 DC 1.65 AC 1
+Cl out 0 1.0p
+.ac dec 50 10 500meg
+.control
+op
+print i(vdd) v(out)
+print v(nt) v(nd1) v(n1) v(pb_tail)
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission036_topology/sim/raw/4_twostage_miller_tt27.raw v(out) v(inp)
+.endc
+.end

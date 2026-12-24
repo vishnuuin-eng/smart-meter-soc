@@ -1,0 +1,36 @@
+5_telescopic_pmos_ss105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.options temp=105
+Vdd vdd 0 3.0
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold 0 0 nfet_03v3 w=10u l=8u m=2 par=2
+Xdpb pb_casc pb_casc nsb nsb pfet_03v3 w=10u l=4u m=4 par=4
+Xsnkb pb_casc pb_fold 0 0 nfet_03v3 w=10u l=8u m=2 par=2
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=4u m=20 par=20
+Xmp2 nd2 out nt nt pfet_03v3 w=10u l=4u m=20 par=20
+Xmpc1 na pb_casc nd1 nd1 pfet_03v3 w=10u l=4u m=8 par=8
+Xmpc2 out pb_casc nd2 nd2 pfet_03v3 w=10u l=4u m=8 par=8
+Xmnc1 na na nx1 nx1 nfet_03v3 w=10u l=4u m=3 par=3
+Xmnc2 out na nx2 nx2 nfet_03v3 w=10u l=4u m=3 par=3
+Xmn1 nx1 nx1 0 0 nfet_03v3 w=10u l=4u m=4 par=4
+Xmn2 nx2 nx1 0 0 nfet_03v3 w=10u l=4u m=4 par=4
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 20u
+Rpb vdd nsb 65k
+Cpb pb_casc 0 10p
+Vin inp 0 DC 1.65 AC 1
+Cl out 0 3.0p
+.ac dec 50 10 500meg
+.control
+op
+print i(vdd) v(out)
+print v(nt) v(nd1) v(nd2) v(na)
+print v(nx1) v(nx2) v(pb_tail) v(pb_casc)
+print v(nsb)
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission036_topology/sim/raw/5_telescopic_pmos_ss105.raw v(out) v(inp)
+.endc
+.end

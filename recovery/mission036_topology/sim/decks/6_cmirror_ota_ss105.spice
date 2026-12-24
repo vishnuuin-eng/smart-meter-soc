@@ -1,0 +1,27 @@
+6_cmirror_ota_ss105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.options temp=105
+Vdd vdd 0 3.0
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xmp1 na inp nt nt pfet_03v3 w=10u l=6u m=20 par=20
+Xmp2 out out nt nt pfet_03v3 w=10u l=6u m=20 par=20
+Xmnc1 na na nx1 nx1 nfet_03v3 w=10u l=4u m=3 par=3
+Xmnc2 out na nx2 nx2 nfet_03v3 w=10u l=4u m=3 par=3
+Xmn1 nx1 nx1 0 0 nfet_03v3 w=10u l=6u m=6 par=6
+Xmn2 nx2 nx1 0 0 nfet_03v3 w=10u l=6u m=6 par=6
+Ipb pb_tail 0 12u
+Vin inp 0 DC 1.65 AC 1
+Cl out 0 3.0p
+.ac dec 50 10 500meg
+.control
+op
+print i(vdd) v(out)
+print v(nt) v(na) v(nx1) v(nx2)
+print v(pb_tail)
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission036_topology/sim/raw/6_cmirror_ota_ss105.raw v(out) v(inp)
+.endc
+.end

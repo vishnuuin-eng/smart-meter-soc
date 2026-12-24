@@ -1,0 +1,40 @@
+7_nmos_fc_ffm40
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.options temp=-40
+Vdd vdd 0 3.6
+Xmbnr nb_tail nb_tail 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xmbbias nb_bias nb_bias 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xmbpr pb_fold pb_fold vdd vdd pfet_03v3 w=10u l=8u m=2 par=2
+Xsnkb pb_cascp nb_bias 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xdpb nxb nxb vdd vdd pfet_03v3 w=10u l=8u m=2 par=2
+Xmtail nt nb_tail 0 0 nfet_03v3 w=10u l=2u m=4 par=4
+Xmn1 nd1 inp nt nt nfet_03v3 w=10u l=2u m=5 par=5
+Xmn2 nd2 out nt nt nfet_03v3 w=10u l=2u m=5 par=5
+Xmpf1 nd1 pb_fold vdd vdd pfet_03v3 w=10u l=8u m=6 par=6
+Xmpf2 nd2 pb_fold vdd vdd pfet_03v3 w=10u l=8u m=6 par=6
+Xmpc1 na pb_cascp nd1 nd1 pfet_03v3 w=10u l=4u m=4 par=4
+Xmpc2 out pb_cascp nd2 nd2 pfet_03v3 w=10u l=4u m=4 par=4
+Xmnref nb nb 0 0 nfet_03v3 w=10u l=2u m=3 par=3
+Xmnout no nb 0 0 nfet_03v3 w=10u l=2u m=3 par=3
+Xmnc1 na na nb nb nfet_03v3 w=10u l=4u m=6 par=6
+Xmnc2 out na no no nfet_03v3 w=10u l=4u m=6 par=6
+Inb 0 nb_tail 16u
+Inb2 0 nb_bias 8u
+Ipb pb_fold 0 16u
+Rpb pb_cascp nxb 45k
+Cpb pb_cascp 0 10p
+Vin inp 0 DC 1.65 AC 1
+Cl out 0 3.0p
+.ac dec 50 10 500meg
+.control
+op
+print i(vdd) v(out)
+print v(nt) v(nd1) v(nd2) v(na)
+print v(nb) v(no) v(nb_tail) v(pb_fold)
+print v(pb_cascp)
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission036_topology/sim/raw/7_nmos_fc_ffm40.raw v(out) v(inp)
+.endc
+.end

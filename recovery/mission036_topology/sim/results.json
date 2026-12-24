@@ -1,0 +1,2057 @@
+{
+  "1_fc029_base": {
+    "desc": "PMOS-input folded cascode, clean029 sizes, no chop switches",
+    "cl_pf": 3.0,
+    "cc_pf": 0,
+    "core_gate_um2": 4960,
+    "bias_gate_um2": 380,
+    "cc_mim_um2": 0.0,
+    "total_gate_plus_cc_um2": 5340.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "pfet_03v3",
+        "d": "nt",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 8,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmp1",
+        "type": "pfet_03v3",
+        "d": "nd1",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 14,
+        "gate_um2": 280
+      },
+      {
+        "name": "Xmp2",
+        "type": "pfet_03v3",
+        "d": "nd2",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 14,
+        "gate_um2": 280
+      },
+      {
+        "name": "Xmnf1",
+        "type": "nfet_03v3",
+        "d": "nd1",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 11,
+        "gate_um2": 880
+      },
+      {
+        "name": "Xmnf2",
+        "type": "nfet_03v3",
+        "d": "nd2",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 11,
+        "gate_um2": 880
+      },
+      {
+        "name": "Xmnc1",
+        "type": "nfet_03v3",
+        "d": "na",
+        "g": "nb_cascn",
+        "s": "nd1",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmnc2",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "nb_cascn",
+        "s": "nd2",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmpref",
+        "type": "pfet_03v3",
+        "d": "nb",
+        "g": "nb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 6,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmpout",
+        "type": "pfet_03v3",
+        "d": "no",
+        "g": "nb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 6,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmpc1",
+        "type": "pfet_03v3",
+        "d": "na",
+        "g": "na",
+        "s": "nb",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 24,
+        "gate_um2": 960
+      },
+      {
+        "name": "Xmpc2",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "na",
+        "s": "no",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 24,
+        "gate_um2": 960
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_tail",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbbias",
+        "type": "pfet_03v3",
+        "d": "pb_bias",
+        "g": "pb_bias",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbnr",
+        "type": "nfet_03v3",
+        "d": "pb_fold",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 2,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xsrcnb",
+        "type": "pfet_03v3",
+        "d": "nb_cascn",
+        "g": "pb_bias",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xdnb",
+        "type": "nfet_03v3",
+        "d": "nxb",
+        "g": "nxb",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 2,
+        "gate_um2": 160
+      }
+    ],
+    "extra": [
+      "Ipb pb_tail 0 24u",
+      "Ipb2 pb_bias 0 12.0u",
+      "Inb 0 pb_fold 20u",
+      "Rnb nb_cascn nxb 45k",
+      "Cnb nb_cascn 0 10p"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 108.85,
+        "ugb_mhz": 13.135,
+        "pm_deg": 51.7,
+        "idd_ma": 0.2676,
+        "power_mw": 0.883,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.7189,
+          "v(nd1)": 0.6755,
+          "v(nd2)": 0.6757,
+          "v(na)": 1.4779,
+          "v(nb)": 2.3581,
+          "v(no)": 2.3582,
+          "v(pb_tail)": 1.9412,
+          "v(pb_fold)": 0.9978,
+          "v(nb_cascn)": 1.4567
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 56.81,
+        "ugb_mhz": 6.313,
+        "pm_deg": 70.0,
+        "idd_ma": 0.2672,
+        "power_mw": 0.8016,
+        "vout_dc": 1.6499,
+        "nodes": {
+          "v(out)": 1.6499,
+          "v(nt)": 2.7528,
+          "v(nd1)": 0.548,
+          "v(nd2)": 0.5626,
+          "v(na)": 0.7624,
+          "v(nb)": 1.8255,
+          "v(no)": 1.8365,
+          "v(pb_tail)": 1.4916,
+          "v(pb_fold)": 1.1144,
+          "v(nb_cascn)": 1.5485
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 109.96,
+        "ugb_mhz": 15.714,
+        "pm_deg": 52.0,
+        "idd_ma": 0.2677,
+        "power_mw": 0.9637,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.6193,
+          "v(nd1)": 0.6546,
+          "v(nd2)": 0.6542,
+          "v(na)": 1.9362,
+          "v(nb)": 2.7426,
+          "v(no)": 2.7425,
+          "v(pb_tail)": 2.3909,
+          "v(pb_fold)": 0.8855,
+          "v(nb_cascn)": 1.3655
+        }
+      }
+    }
+  },
+  "1b_fc029_cm_vdd2_sens": {
+    "desc": "SENSITIVITY only: FC029 base with CM=VDD/2 per corner (1.65/1.5/1.8V)",
+    "cl_pf": 3.0,
+    "cc_pf": 0,
+    "core_gate_um2": 4960,
+    "bias_gate_um2": 380,
+    "cc_mim_um2": 0.0,
+    "total_gate_plus_cc_um2": 5340.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "pfet_03v3",
+        "d": "nt",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 8,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmp1",
+        "type": "pfet_03v3",
+        "d": "nd1",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 14,
+        "gate_um2": 280
+      },
+      {
+        "name": "Xmp2",
+        "type": "pfet_03v3",
+        "d": "nd2",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 14,
+        "gate_um2": 280
+      },
+      {
+        "name": "Xmnf1",
+        "type": "nfet_03v3",
+        "d": "nd1",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 11,
+        "gate_um2": 880
+      },
+      {
+        "name": "Xmnf2",
+        "type": "nfet_03v3",
+        "d": "nd2",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 11,
+        "gate_um2": 880
+      },
+      {
+        "name": "Xmnc1",
+        "type": "nfet_03v3",
+        "d": "na",
+        "g": "nb_cascn",
+        "s": "nd1",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmnc2",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "nb_cascn",
+        "s": "nd2",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmpref",
+        "type": "pfet_03v3",
+        "d": "nb",
+        "g": "nb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 6,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmpout",
+        "type": "pfet_03v3",
+        "d": "no",
+        "g": "nb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 6,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmpc1",
+        "type": "pfet_03v3",
+        "d": "na",
+        "g": "na",
+        "s": "nb",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 24,
+        "gate_um2": 960
+      },
+      {
+        "name": "Xmpc2",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "na",
+        "s": "no",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 24,
+        "gate_um2": 960
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_tail",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbbias",
+        "type": "pfet_03v3",
+        "d": "pb_bias",
+        "g": "pb_bias",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbnr",
+        "type": "nfet_03v3",
+        "d": "pb_fold",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 2,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xsrcnb",
+        "type": "pfet_03v3",
+        "d": "nb_cascn",
+        "g": "pb_bias",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xdnb",
+        "type": "nfet_03v3",
+        "d": "nxb",
+        "g": "nxb",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 2,
+        "gate_um2": 160
+      }
+    ],
+    "extra": [
+      "Ipb pb_tail 0 24u",
+      "Ipb2 pb_bias 0 12.0u",
+      "Inb 0 pb_fold 20u",
+      "Rnb nb_cascn nxb 45k",
+      "Cnb nb_cascn 0 10p"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 108.85,
+        "ugb_mhz": 13.135,
+        "pm_deg": 51.7,
+        "idd_ma": 0.2676,
+        "power_mw": 0.883,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.7189,
+          "v(nd1)": 0.6755,
+          "v(nd2)": 0.6757,
+          "v(na)": 1.4779,
+          "v(nb)": 2.3581,
+          "v(no)": 2.3582,
+          "v(pb_tail)": 1.9412,
+          "v(pb_fold)": 0.9978,
+          "v(nb_cascn)": 1.4567
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 87.15,
+        "ugb_mhz": 9.641,
+        "pm_deg": 62.6,
+        "idd_ma": 0.2674,
+        "power_mw": 0.8021,
+        "vout_dc": 1.5,
+        "nodes": {
+          "v(out)": 1.5,
+          "v(nt)": 2.6406,
+          "v(nd1)": 0.6356,
+          "v(nd2)": 0.6371,
+          "v(na)": 0.9111,
+          "v(nb)": 1.9106,
+          "v(no)": 1.9112,
+          "v(pb_tail)": 1.4916,
+          "v(pb_fold)": 1.1144,
+          "v(nb_cascn)": 1.5485
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 110.43,
+        "ugb_mhz": 15.731,
+        "pm_deg": 52.0,
+        "idd_ma": 0.2677,
+        "power_mw": 0.9637,
+        "vout_dc": 1.8,
+        "nodes": {
+          "v(out)": 1.8,
+          "v(nt)": 2.7689,
+          "v(nd1)": 0.6536,
+          "v(nd2)": 0.6534,
+          "v(na)": 1.9341,
+          "v(nb)": 2.7415,
+          "v(no)": 2.7414,
+          "v(pb_tail)": 2.3909,
+          "v(pb_fold)": 0.8855,
+          "v(nb_cascn)": 1.3655
+        }
+      }
+    }
+  },
+  "2_fc_shrink": {
+    "desc": "FC shrink: ~0.5x fingers (input 10f kept), ~0.35x current, fold L6/pcas L3",
+    "cl_pf": 3.0,
+    "cc_pf": 0,
+    "core_gate_um2": 2200,
+    "bias_gate_um2": 200,
+    "cc_mim_um2": 0.0,
+    "total_gate_plus_cc_um2": 2400.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "pfet_03v3",
+        "d": "nt",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 4,
+        "gate_um2": 80
+      },
+      {
+        "name": "Xmp1",
+        "type": "pfet_03v3",
+        "d": "nd1",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 10,
+        "gate_um2": 200
+      },
+      {
+        "name": "Xmp2",
+        "type": "pfet_03v3",
+        "d": "nd2",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 10,
+        "gate_um2": 200
+      },
+      {
+        "name": "Xmnf1",
+        "type": "nfet_03v3",
+        "d": "nd1",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 6,
+        "gate_um2": 360
+      },
+      {
+        "name": "Xmnf2",
+        "type": "nfet_03v3",
+        "d": "nd2",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 6,
+        "gate_um2": 360
+      },
+      {
+        "name": "Xmnc1",
+        "type": "nfet_03v3",
+        "d": "na",
+        "g": "nb_cascn",
+        "s": "nd1",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 2,
+        "gate_um2": 80
+      },
+      {
+        "name": "Xmnc2",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "nb_cascn",
+        "s": "nd2",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 2,
+        "gate_um2": 80
+      },
+      {
+        "name": "Xmpref",
+        "type": "pfet_03v3",
+        "d": "nb",
+        "g": "nb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 3,
+        "gate_um2": 60
+      },
+      {
+        "name": "Xmpout",
+        "type": "pfet_03v3",
+        "d": "no",
+        "g": "nb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 3,
+        "gate_um2": 60
+      },
+      {
+        "name": "Xmpc1",
+        "type": "pfet_03v3",
+        "d": "na",
+        "g": "na",
+        "s": "nb",
+        "w_um": 10,
+        "l_um": 3,
+        "m": 12,
+        "gate_um2": 360
+      },
+      {
+        "name": "Xmpc2",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "na",
+        "s": "no",
+        "w_um": 10,
+        "l_um": 3,
+        "m": 12,
+        "gate_um2": 360
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_tail",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbbias",
+        "type": "pfet_03v3",
+        "d": "pb_bias",
+        "g": "pb_bias",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbnr",
+        "type": "nfet_03v3",
+        "d": "pb_fold",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 1,
+        "gate_um2": 60
+      },
+      {
+        "name": "Xsrcnb",
+        "type": "pfet_03v3",
+        "d": "nb_cascn",
+        "g": "pb_bias",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xdnb",
+        "type": "nfet_03v3",
+        "d": "nxb",
+        "g": "nxb",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 1,
+        "gate_um2": 80
+      }
+    ],
+    "extra": [
+      "Ipb pb_tail 0 8.4u",
+      "Ipb2 pb_bias 0 4.2u",
+      "Inb 0 pb_fold 6.3u",
+      "Rnb nb_cascn nxb 90k",
+      "Cnb nb_cascn 0 10p"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 102.18,
+        "ugb_mhz": 8.266,
+        "pm_deg": 66.0,
+        "idd_ma": 0.092,
+        "power_mw": 0.3035,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.5529,
+          "v(nd1)": 0.3528,
+          "v(nd2)": 0.3533,
+          "v(na)": 1.2785,
+          "v(nb)": 2.2257,
+          "v(no)": 2.226,
+          "v(pb_tail)": 2.1929,
+          "v(pb_fold)": 0.8804,
+          "v(nb_cascn)": 1.2471
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 74.73,
+        "ugb_mhz": 6.014,
+        "pm_deg": 66.7,
+        "idd_ma": 0.0919,
+        "power_mw": 0.2756,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.6138,
+          "v(nd1)": 0.3422,
+          "v(nd2)": 0.3438,
+          "v(na)": 0.8066,
+          "v(nb)": 1.8276,
+          "v(no)": 1.8343,
+          "v(pb_tail)": 1.7905,
+          "v(pb_fold)": 0.9659,
+          "v(nb_cascn)": 1.3275
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 105.65,
+        "ugb_mhz": 10.06,
+        "pm_deg": 65.8,
+        "idd_ma": 0.092,
+        "power_mw": 0.3313,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.4813,
+          "v(nd1)": 0.3608,
+          "v(nd2)": 0.3607,
+          "v(na)": 1.7621,
+          "v(nb)": 2.628,
+          "v(no)": 2.6279,
+          "v(pb_tail)": 2.6003,
+          "v(pb_fold)": 0.7944,
+          "v(nb_cascn)": 1.1658
+        }
+      }
+    }
+  },
+  "3_fc_mid": {
+    "desc": "FC mid: ~0.7x fingers, 0.5x current, fold L6/pcas L3",
+    "cl_pf": 3.0,
+    "cc_pf": 0,
+    "core_gate_um2": 2840,
+    "bias_gate_um2": 260,
+    "cc_mim_um2": 0.0,
+    "total_gate_plus_cc_um2": 3100.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "pfet_03v3",
+        "d": "nt",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 6,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmp1",
+        "type": "pfet_03v3",
+        "d": "nd1",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 10,
+        "gate_um2": 200
+      },
+      {
+        "name": "Xmp2",
+        "type": "pfet_03v3",
+        "d": "nd2",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 10,
+        "gate_um2": 200
+      },
+      {
+        "name": "Xmnf1",
+        "type": "nfet_03v3",
+        "d": "nd1",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 8,
+        "gate_um2": 480
+      },
+      {
+        "name": "Xmnf2",
+        "type": "nfet_03v3",
+        "d": "nd2",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 8,
+        "gate_um2": 480
+      },
+      {
+        "name": "Xmnc1",
+        "type": "nfet_03v3",
+        "d": "na",
+        "g": "nb_cascn",
+        "s": "nd1",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 3,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmnc2",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "nb_cascn",
+        "s": "nd2",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 3,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmpref",
+        "type": "pfet_03v3",
+        "d": "nb",
+        "g": "nb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 4,
+        "gate_um2": 80
+      },
+      {
+        "name": "Xmpout",
+        "type": "pfet_03v3",
+        "d": "no",
+        "g": "nb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 4,
+        "gate_um2": 80
+      },
+      {
+        "name": "Xmpc1",
+        "type": "pfet_03v3",
+        "d": "na",
+        "g": "na",
+        "s": "nb",
+        "w_um": 10,
+        "l_um": 3,
+        "m": 16,
+        "gate_um2": 480
+      },
+      {
+        "name": "Xmpc2",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "na",
+        "s": "no",
+        "w_um": 10,
+        "l_um": 3,
+        "m": 16,
+        "gate_um2": 480
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_tail",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbbias",
+        "type": "pfet_03v3",
+        "d": "pb_bias",
+        "g": "pb_bias",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbnr",
+        "type": "nfet_03v3",
+        "d": "pb_fold",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 2,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xsrcnb",
+        "type": "pfet_03v3",
+        "d": "nb_cascn",
+        "g": "pb_bias",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xdnb",
+        "type": "nfet_03v3",
+        "d": "nxb",
+        "g": "nxb",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 1,
+        "gate_um2": 80
+      }
+    ],
+    "extra": [
+      "Ipb pb_tail 0 12u",
+      "Ipb2 pb_bias 0 6.0u",
+      "Inb 0 pb_fold 10.5u",
+      "Rnb nb_cascn nxb 90k",
+      "Cnb nb_cascn 0 10p"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 109.68,
+        "ugb_mhz": 8.662,
+        "pm_deg": 48.9,
+        "idd_ma": 0.1079,
+        "power_mw": 0.3562,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.6304,
+          "v(nd1)": 0.7254,
+          "v(nd2)": 0.7255,
+          "v(na)": 1.5772,
+          "v(nb)": 2.4029,
+          "v(no)": 2.4029,
+          "v(pb_tail)": 2.1223,
+          "v(pb_fold)": 0.8574,
+          "v(nb_cascn)": 1.4577
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 99.5,
+        "ugb_mhz": 6.901,
+        "pm_deg": 56.7,
+        "idd_ma": 0.1079,
+        "power_mw": 0.3236,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.698,
+          "v(nd1)": 0.7326,
+          "v(nd2)": 0.7335,
+          "v(na)": 1.1033,
+          "v(nb)": 2.0039,
+          "v(no)": 2.0045,
+          "v(pb_tail)": 1.7066,
+          "v(pb_fold)": 0.9371,
+          "v(nb_cascn)": 1.5494
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 109.9,
+        "ugb_mhz": 10.339,
+        "pm_deg": 48.7,
+        "idd_ma": 0.108,
+        "power_mw": 0.3887,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.5452,
+          "v(nd1)": 0.6929,
+          "v(nd2)": 0.6924,
+          "v(na)": 2.011,
+          "v(nb)": 2.7763,
+          "v(no)": 2.7761,
+          "v(pb_tail)": 2.5415,
+          "v(pb_fold)": 0.7763,
+          "v(nb_cascn)": 1.3665
+        }
+      }
+    }
+  },
+  "4_twostage_miller": {
+    "desc": "Two-stage Miller PMOS-in low-I, Cc2p+Rz1.5k, Cl1p (3p total)",
+    "cl_pf": 1.0,
+    "cc_pf": 2.0,
+    "core_gate_um2": 1400,
+    "bias_gate_um2": 20,
+    "cc_mim_um2": 1000.0,
+    "total_gate_plus_cc_um2": 2420.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "pfet_03v3",
+        "d": "nt",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 2,
+        "gate_um2": 40
+      },
+      {
+        "name": "Xmp1",
+        "type": "pfet_03v3",
+        "d": "n1",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 7,
+        "gate_um2": 280
+      },
+      {
+        "name": "Xmp2",
+        "type": "pfet_03v3",
+        "d": "nd1",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 7,
+        "gate_um2": 280
+      },
+      {
+        "name": "Xmn1",
+        "type": "nfet_03v3",
+        "d": "n1",
+        "g": "nd1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 2,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmn2",
+        "type": "nfet_03v3",
+        "d": "nd1",
+        "g": "nd1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 2,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmndrv",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "n1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 10,
+        "gate_um2": 400
+      },
+      {
+        "name": "Xmpload",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_tail",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      }
+    ],
+    "extra": [
+      "Ipb pb_tail 0 12u",
+      "Rz out nz 1.5k",
+      "Cc nz n1 2p"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 92.87,
+        "ugb_mhz": 6.932,
+        "pm_deg": 38.7,
+        "idd_ma": 0.0591,
+        "power_mw": 0.1949,
+        "vout_dc": 1.6498,
+        "nodes": {
+          "v(out)": 1.6498,
+          "v(nt)": 2.6275,
+          "v(nd1)": 0.8733,
+          "v(n1)": 0.7402,
+          "v(pb_tail)": 2.1223
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 70.36,
+        "ugb_mhz": 5.694,
+        "pm_deg": 36.0,
+        "idd_ma": 0.0572,
+        "power_mw": 0.1716,
+        "vout_dc": 1.6497,
+        "nodes": {
+          "v(out)": 1.6497,
+          "v(nt)": 2.6964,
+          "v(nd1)": 0.9455,
+          "v(n1)": 0.7925,
+          "v(pb_tail)": 1.7066
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 97.2,
+        "ugb_mhz": 8.386,
+        "pm_deg": 40.0,
+        "idd_ma": 0.0594,
+        "power_mw": 0.2139,
+        "vout_dc": 1.6498,
+        "nodes": {
+          "v(out)": 1.6498,
+          "v(nt)": 2.5413,
+          "v(nd1)": 0.7895,
+          "v(n1)": 0.6834,
+          "v(pb_tail)": 2.5415
+        }
+      }
+    }
+  },
+  "4b_twostage_cl3_sens": {
+    "desc": "SENSITIVITY only: two-stage Cc2p + Cl3p external (5p total)",
+    "cl_pf": 3.0,
+    "cc_pf": 2.0,
+    "core_gate_um2": 1400,
+    "bias_gate_um2": 20,
+    "cc_mim_um2": 1000.0,
+    "total_gate_plus_cc_um2": 2420.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "pfet_03v3",
+        "d": "nt",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 2,
+        "gate_um2": 40
+      },
+      {
+        "name": "Xmp1",
+        "type": "pfet_03v3",
+        "d": "n1",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 7,
+        "gate_um2": 280
+      },
+      {
+        "name": "Xmp2",
+        "type": "pfet_03v3",
+        "d": "nd1",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 7,
+        "gate_um2": 280
+      },
+      {
+        "name": "Xmn1",
+        "type": "nfet_03v3",
+        "d": "n1",
+        "g": "nd1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 2,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmn2",
+        "type": "nfet_03v3",
+        "d": "nd1",
+        "g": "nd1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 2,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmndrv",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "n1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 10,
+        "gate_um2": 400
+      },
+      {
+        "name": "Xmpload",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_tail",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      }
+    ],
+    "extra": [
+      "Ipb pb_tail 0 12u",
+      "Rz out nz 1.5k",
+      "Cc nz n1 2p"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 92.87,
+        "ugb_mhz": 6.122,
+        "pm_deg": 26.6,
+        "idd_ma": 0.0591,
+        "power_mw": 0.1949,
+        "vout_dc": 1.6498,
+        "nodes": {
+          "v(out)": 1.6498,
+          "v(nt)": 2.6275,
+          "v(nd1)": 0.8733,
+          "v(n1)": 0.7402,
+          "v(pb_tail)": 2.1223
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 70.36,
+        "ugb_mhz": 4.988,
+        "pm_deg": 25.1,
+        "idd_ma": 0.0572,
+        "power_mw": 0.1716,
+        "vout_dc": 1.6497,
+        "nodes": {
+          "v(out)": 1.6497,
+          "v(nt)": 2.6964,
+          "v(nd1)": 0.9455,
+          "v(n1)": 0.7925,
+          "v(pb_tail)": 1.7066
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 97.2,
+        "ugb_mhz": 7.423,
+        "pm_deg": 27.5,
+        "idd_ma": 0.0594,
+        "power_mw": 0.2139,
+        "vout_dc": 1.6498,
+        "nodes": {
+          "v(out)": 1.6498,
+          "v(nt)": 2.5413,
+          "v(nd1)": 0.7895,
+          "v(n1)": 0.6834,
+          "v(pb_tail)": 2.5415
+        }
+      }
+    }
+  },
+  "5_telescopic_pmos": {
+    "desc": "Telescopic PMOS-in + PMOS cascode + NMOS cascode mirror load",
+    "cl_pf": 3.0,
+    "cc_pf": 0,
+    "core_gate_um2": 2880,
+    "bias_gate_um2": 500,
+    "cc_mim_um2": 0.0,
+    "total_gate_plus_cc_um2": 3380.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "pfet_03v3",
+        "d": "nt",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 4,
+        "gate_um2": 80
+      },
+      {
+        "name": "Xmp1",
+        "type": "pfet_03v3",
+        "d": "nd1",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 20,
+        "gate_um2": 800
+      },
+      {
+        "name": "Xmp2",
+        "type": "pfet_03v3",
+        "d": "nd2",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 20,
+        "gate_um2": 800
+      },
+      {
+        "name": "Xmpc1",
+        "type": "pfet_03v3",
+        "d": "na",
+        "g": "pb_casc",
+        "s": "nd1",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 8,
+        "gate_um2": 320
+      },
+      {
+        "name": "Xmpc2",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "pb_casc",
+        "s": "nd2",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 8,
+        "gate_um2": 320
+      },
+      {
+        "name": "Xmnc1",
+        "type": "nfet_03v3",
+        "d": "na",
+        "g": "na",
+        "s": "nx1",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 3,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmnc2",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "na",
+        "s": "nx2",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 3,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmn1",
+        "type": "nfet_03v3",
+        "d": "nx1",
+        "g": "nx1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmn2",
+        "type": "nfet_03v3",
+        "d": "nx2",
+        "g": "nx1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_tail",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbnr",
+        "type": "nfet_03v3",
+        "d": "pb_fold",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 2,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xdpb",
+        "type": "pfet_03v3",
+        "d": "pb_casc",
+        "g": "pb_casc",
+        "s": "nsb",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xsnkb",
+        "type": "nfet_03v3",
+        "d": "pb_casc",
+        "g": "pb_fold",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 2,
+        "gate_um2": 160
+      }
+    ],
+    "extra": [
+      "Ipb pb_tail 0 12u",
+      "Inb 0 pb_fold 20u",
+      "Rpb vdd nsb 65k",
+      "Cpb pb_casc 0 10p"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 86.01,
+        "ugb_mhz": 8.597,
+        "pm_deg": 59.3,
+        "idd_ma": 0.0797,
+        "power_mw": 0.263,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.5889,
+          "v(nd1)": 1.9157,
+          "v(nd2)": 1.9129,
+          "v(na)": 1.6866,
+          "v(nx1)": 0.8269,
+          "v(nx2)": 0.8269,
+          "v(pb_tail)": 2.1223,
+          "v(pb_casc)": 0.8545,
+          "v(nsb)": 2.0012
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 61.41,
+        "ugb_mhz": 5.205,
+        "pm_deg": 72.6,
+        "idd_ma": 0.0777,
+        "power_mw": 0.2331,
+        "vout_dc": 1.6501,
+        "nodes": {
+          "v(out)": 1.6501,
+          "v(nt)": 2.6553,
+          "v(nd1)": 1.9022,
+          "v(nd2)": 1.7552,
+          "v(na)": 1.8262,
+          "v(nx1)": 0.8931,
+          "v(nx2)": 0.8929,
+          "v(pb_tail)": 1.7066,
+          "v(pb_casc)": 0.4502,
+          "v(nsb)": 1.7071
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 118.99,
+        "ugb_mhz": 10.618,
+        "pm_deg": 58.2,
+        "idd_ma": 0.0801,
+        "power_mw": 0.2883,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.5098,
+          "v(nd1)": 2.2204,
+          "v(nd2)": 2.2206,
+          "v(na)": 1.5328,
+          "v(nx1)": 0.7534,
+          "v(nx2)": 0.7536,
+          "v(pb_tail)": 2.5415,
+          "v(pb_casc)": 1.2646,
+          "v(nsb)": 2.2964
+        }
+      }
+    }
+  },
+  "6_cmirror_ota": {
+    "desc": "PMOS diff 20f L6 + NMOS cascode current-mirror load, low-I",
+    "cl_pf": 3.0,
+    "cc_pf": 0,
+    "core_gate_um2": 3440,
+    "bias_gate_um2": 20,
+    "cc_mim_um2": 0.0,
+    "total_gate_plus_cc_um2": 3460.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "pfet_03v3",
+        "d": "nt",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 4,
+        "gate_um2": 80
+      },
+      {
+        "name": "Xmp1",
+        "type": "pfet_03v3",
+        "d": "na",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 20,
+        "gate_um2": 1200
+      },
+      {
+        "name": "Xmp2",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 20,
+        "gate_um2": 1200
+      },
+      {
+        "name": "Xmnc1",
+        "type": "nfet_03v3",
+        "d": "na",
+        "g": "na",
+        "s": "nx1",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 3,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmnc2",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "na",
+        "s": "nx2",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 3,
+        "gate_um2": 120
+      },
+      {
+        "name": "Xmn1",
+        "type": "nfet_03v3",
+        "d": "nx1",
+        "g": "nx1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 6,
+        "gate_um2": 360
+      },
+      {
+        "name": "Xmn2",
+        "type": "nfet_03v3",
+        "d": "nx2",
+        "g": "nx1",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 6,
+        "m": 6,
+        "gate_um2": 360
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_tail",
+        "g": "pb_tail",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      }
+    ],
+    "extra": [
+      "Ipb pb_tail 0 12u"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 65.42,
+        "ugb_mhz": 7.59,
+        "pm_deg": 84.4,
+        "idd_ma": 0.0597,
+        "power_mw": 0.1969,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 2.635,
+          "v(na)": 1.685,
+          "v(nx1)": 0.8254,
+          "v(nx2)": 0.8253,
+          "v(pb_tail)": 2.1223
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 61.56,
+        "ugb_mhz": 5.195,
+        "pm_deg": 85.3,
+        "idd_ma": 0.0559,
+        "power_mw": 0.1678,
+        "vout_dc": 1.6501,
+        "nodes": {
+          "v(out)": 1.6501,
+          "v(nt)": 2.7043,
+          "v(na)": 1.8136,
+          "v(nx1)": 0.8867,
+          "v(nx2)": 0.8864,
+          "v(pb_tail)": 1.7066
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 67.07,
+        "ugb_mhz": 9.206,
+        "pm_deg": 85.1,
+        "idd_ma": 0.06,
+        "power_mw": 0.216,
+        "vout_dc": 1.6499,
+        "nodes": {
+          "v(out)": 1.6499,
+          "v(nt)": 2.5469,
+          "v(na)": 1.531,
+          "v(nx1)": 0.7516,
+          "v(nx2)": 0.7517,
+          "v(pb_tail)": 2.5415
+        }
+      }
+    }
+  },
+  "7_nmos_fc": {
+    "desc": "NMOS-input folded cascode, small cascodes, branch-current raised for PM",
+    "cl_pf": 3.0,
+    "cc_pf": 0,
+    "core_gate_um2": 2160,
+    "bias_gate_um2": 380,
+    "cc_mim_um2": 0.0,
+    "total_gate_plus_cc_um2": 2540.0,
+    "devices": [
+      {
+        "name": "Xmtail",
+        "type": "nfet_03v3",
+        "d": "nt",
+        "g": "nb_tail",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 4,
+        "gate_um2": 80
+      },
+      {
+        "name": "Xmn1",
+        "type": "nfet_03v3",
+        "d": "nd1",
+        "g": "inp",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 5,
+        "gate_um2": 100
+      },
+      {
+        "name": "Xmn2",
+        "type": "nfet_03v3",
+        "d": "nd2",
+        "g": "out",
+        "s": "nt",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 5,
+        "gate_um2": 100
+      },
+      {
+        "name": "Xmpf1",
+        "type": "pfet_03v3",
+        "d": "nd1",
+        "g": "pb_fold",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 6,
+        "gate_um2": 480
+      },
+      {
+        "name": "Xmpf2",
+        "type": "pfet_03v3",
+        "d": "nd2",
+        "g": "pb_fold",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 6,
+        "gate_um2": 480
+      },
+      {
+        "name": "Xmpc1",
+        "type": "pfet_03v3",
+        "d": "na",
+        "g": "pb_cascp",
+        "s": "nd1",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmpc2",
+        "type": "pfet_03v3",
+        "d": "out",
+        "g": "pb_cascp",
+        "s": "nd2",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 4,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xmnref",
+        "type": "nfet_03v3",
+        "d": "nb",
+        "g": "nb",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 3,
+        "gate_um2": 60
+      },
+      {
+        "name": "Xmnout",
+        "type": "nfet_03v3",
+        "d": "no",
+        "g": "nb",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 3,
+        "gate_um2": 60
+      },
+      {
+        "name": "Xmnc1",
+        "type": "nfet_03v3",
+        "d": "na",
+        "g": "na",
+        "s": "nb",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 6,
+        "gate_um2": 240
+      },
+      {
+        "name": "Xmnc2",
+        "type": "nfet_03v3",
+        "d": "out",
+        "g": "na",
+        "s": "no",
+        "w_um": 10,
+        "l_um": 4,
+        "m": 6,
+        "gate_um2": 240
+      }
+    ],
+    "bias_devices": [
+      {
+        "name": "Xmbnr",
+        "type": "nfet_03v3",
+        "d": "nb_tail",
+        "g": "nb_tail",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbbias",
+        "type": "nfet_03v3",
+        "d": "nb_bias",
+        "g": "nb_bias",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xmbpr",
+        "type": "pfet_03v3",
+        "d": "pb_fold",
+        "g": "pb_fold",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 2,
+        "gate_um2": 160
+      },
+      {
+        "name": "Xsnkb",
+        "type": "nfet_03v3",
+        "d": "pb_cascp",
+        "g": "nb_bias",
+        "s": "0",
+        "w_um": 10,
+        "l_um": 2,
+        "m": 1,
+        "gate_um2": 20
+      },
+      {
+        "name": "Xdpb",
+        "type": "pfet_03v3",
+        "d": "nxb",
+        "g": "nxb",
+        "s": "vdd",
+        "w_um": 10,
+        "l_um": 8,
+        "m": 2,
+        "gate_um2": 160
+      }
+    ],
+    "extra": [
+      "Inb 0 nb_tail 16u",
+      "Inb2 0 nb_bias 8u",
+      "Ipb pb_fold 0 16u",
+      "Rpb pb_cascp nxb 45k",
+      "Cpb pb_cascp 0 10p"
+    ],
+    "corners": {
+      "tt27": {
+        "corner": "tt27",
+        "vdd": 3.3,
+        "temp": 27,
+        "gain_db": 93.75,
+        "ugb_mhz": 14.31,
+        "pm_deg": 38.3,
+        "idd_ma": 0.1188,
+        "power_mw": 0.392,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 0.8786,
+          "v(nd1)": 2.7652,
+          "v(nd2)": 2.7654,
+          "v(na)": 1.5041,
+          "v(nb)": 0.7553,
+          "v(no)": 0.7555,
+          "v(nb_tail)": 0.8643,
+          "v(pb_fold)": 1.822,
+          "v(pb_cascp)": 1.6691
+        }
+      },
+      "ss105": {
+        "corner": "ss105",
+        "vdd": 3.0,
+        "temp": 105,
+        "gain_db": 82.89,
+        "ugb_mhz": 11.166,
+        "pm_deg": 42.9,
+        "idd_ma": 0.1177,
+        "power_mw": 0.3531,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 0.8206,
+          "v(nd1)": 2.4355,
+          "v(nd2)": 2.4355,
+          "v(na)": 1.6071,
+          "v(nb)": 0.8067,
+          "v(no)": 0.8067,
+          "v(nb_tail)": 0.9425,
+          "v(pb_fold)": 1.3491,
+          "v(pb_cascp)": 1.2428
+        }
+      },
+      "ffm40": {
+        "corner": "ffm40",
+        "vdd": 3.6,
+        "temp": -40,
+        "gain_db": 102.83,
+        "ugb_mhz": 18.028,
+        "pm_deg": 34.8,
+        "idd_ma": 0.1195,
+        "power_mw": 0.43,
+        "vout_dc": 1.65,
+        "nodes": {
+          "v(out)": 1.65,
+          "v(nt)": 0.9407,
+          "v(nd1)": 3.086,
+          "v(nd2)": 3.0862,
+          "v(na)": 1.3885,
+          "v(nb)": 0.6977,
+          "v(no)": 0.698,
+          "v(nb_tail)": 0.7846,
+          "v(pb_fold)": 2.2934,
+          "v(pb_cascp)": 2.0956
+        }
+      }
+    }
+  }
+}
