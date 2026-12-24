@@ -1,0 +1,2501 @@
+{
+ "verdict": "CONDITIONAL_PASS core physical proof; F3 fit NOT proven (deficit with CAP in-plane); production HOLD",
+ "F3": {
+  "W": 154,
+  "H": 97,
+  "area": 14938
+ },
+ "I_sizes": {
+  "tail": "24/L1 total",
+  "inp": "8/L2/side",
+  "fold": "8/L6/side",
+  "ncasc": "6/L3/side",
+  "pmir": "6/L2/side",
+  "pcas": "8/L2/side",
+  "Wunit": 10
+ },
+ "fit": {
+  "F3_um2": 14938,
+  "aux_um2": {
+   "CHOP": 680,
+   "TRIM": 578,
+   "BIAS": 510,
+   "CAP": 1248
+  },
+  "aux_total": 3016,
+  "I_merge_GH": {
+   "clusters": {
+    "TAIL": {
+     "core": 24,
+     "L": 1,
+     "pmos": true,
+     "rows": [
+      26
+     ],
+     "aw_sum": 93.0,
+     "array_rect": 1506.6,
+     "band19": 1767.0,
+     "gate": 240
+    },
+    "INP": {
+     "core": 16,
+     "L": 2,
+     "pmos": true,
+     "rows": [
+      18
+     ],
+     "aw_sum": 82.2,
+     "array_rect": 1331.6,
+     "band19": 1561.8,
+     "gate": 320
+    },
+    "FOLD": {
+     "core": 16,
+     "L": 6,
+     "pmos": false,
+     "rows": [
+      10,
+      10
+     ],
+     "aw_sum": 170.8,
+     "array_rect": 2425.4,
+     "band19": 3245.2,
+     "gate": 960
+    },
+    "NCASC": {
+     "core": 12,
+     "L": 3,
+     "pmos": false,
+     "rows": [
+      14
+     ],
+     "aw_sum": 77.8,
+     "array_rect": 1104.8,
+     "band19": 1478.2,
+     "gate": 360
+    },
+    "PMIR": {
+     "core": 12,
+     "L": 2,
+     "pmos": true,
+     "rows": [
+      14
+     ],
+     "aw_sum": 63.8,
+     "array_rect": 1033.6,
+     "band19": 1212.2,
+     "gate": 240
+    },
+    "PCASC": {
+     "core": 16,
+     "L": 2,
+     "pmos": true,
+     "rows": [
+      18
+     ],
+     "aw_sum": 88.8,
+     "array_rect": 1438.6,
+     "band19": 1687.2,
+     "gate": 320
+    }
+   },
+   "array_rect_total": 8840.6,
+   "band19_total": 10951.6,
+   "gate_total": 2440
+  },
+  "core040": {
+   "clusters": {
+    "TAIL": {
+     "core": 16,
+     "L": 1,
+     "pmos": true,
+     "rows": [
+      18
+     ],
+     "aw_sum": 64.2,
+     "array_rect": 1040.0,
+     "band19": 1219.8,
+     "gate": 160
+    },
+    "INP": {
+     "core": 16,
+     "L": 2,
+     "pmos": true,
+     "rows": [
+      18
+     ],
+     "aw_sum": 82.2,
+     "array_rect": 1331.6,
+     "band19": 1561.8,
+     "gate": 320
+    },
+    "FOLD": {
+     "core": 16,
+     "L": 6,
+     "pmos": false,
+     "rows": [
+      10,
+      10
+     ],
+     "aw_sum": 170.8,
+     "array_rect": 2425.4,
+     "band19": 3245.2,
+     "gate": 960
+    },
+    "NCASC": {
+     "core": 6,
+     "L": 4,
+     "pmos": false,
+     "rows": [
+      8
+     ],
+     "aw_sum": 52.2,
+     "array_rect": 741.2,
+     "band19": 991.8,
+     "gate": 240
+    },
+    "PMIR": {
+     "core": 8,
+     "L": 2,
+     "pmos": true,
+     "rows": [
+      10
+     ],
+     "aw_sum": 45.4,
+     "array_rect": 735.5,
+     "band19": 862.6,
+     "gate": 160
+    },
+    "PCASC": {
+     "core": 32,
+     "L": 3,
+     "pmos": true,
+     "rows": [
+      18,
+      18
+     ],
+     "aw_sum": 213.6,
+     "array_rect": 3460.3,
+     "band19": 4058.4,
+     "gate": 960
+    }
+   },
+   "array_rect_total": 9734.0,
+   "band19_total": 11939.6,
+   "gate_total": 2800
+  },
+  "F3_model_I": {
+   "core_seg": 6902,
+   "plus_aux": 9918,
+   "at_F3_empty31p5": 14479,
+   "note": "h12 model, no dummies; optimistic vs actual h16.2/19"
+  },
+  "segmented": {
+   "seg0_band19": {
+    "splits": {
+     "TAIL": 2,
+     "INP": 2,
+     "FOLD": 2,
+     "NCASC": 2,
+     "PMIR": 2,
+     "PCASC": 2
+    },
+    "nseg": 12,
+    "core_band": 11643,
+    "core_plus_aux": 14659,
+    "deficit_vs_F3": -279,
+    "deficit_pct": -1.9,
+    "shelf_core_aux": {
+     "shelves": 6,
+     "H": 121.0,
+     "area": 18634,
+     "widths": [
+      153.2,
+      153.2,
+      139.2,
+      136.8,
+      153.9,
+      49.5
+     ]
+    },
+    "shelf_core_only": {
+     "shelves": 5,
+     "H": 95.0,
+     "area": 14630,
+     "widths": [
+      136.7,
+      136.7,
+      139.2,
+      136.8,
+      73.9
+     ]
+    }
+   },
+   "seg1_band19": {
+    "splits": {
+     "TAIL": 2,
+     "INP": 4,
+     "FOLD": 4,
+     "NCASC": 3,
+     "PMIR": 2,
+     "PCASC": 4
+    },
+    "nseg": 19,
+    "core_band": 13129,
+    "core_plus_aux": 16145,
+    "deficit_vs_F3": 1207,
+    "deficit_pct": 8.1,
+    "shelf_core_aux": {
+     "shelves": 6,
+     "H": 121.0,
+     "area": 18634,
+     "widths": [
+      141.2,
+      141.2,
+      152.1,
+      153.0,
+      141.0,
+      146.0
+     ]
+    },
+    "shelf_core_only": {
+     "shelves": 5,
+     "H": 95.0,
+     "area": 14630,
+     "widths": [
+      141.2,
+      141.2,
+      135.6,
+      153.0,
+      141.0
+     ]
+    }
+   },
+   "seg2_band19": {
+    "splits": {
+     "TAIL": 3,
+     "INP": 4,
+     "FOLD": 4,
+     "NCASC": 4,
+     "PMIR": 3,
+     "PCASC": 4
+    },
+    "nseg": 22,
+    "core_band": 13619,
+    "core_plus_aux": 16635,
+    "deficit_vs_F3": 1697,
+    "deficit_pct": 11.4,
+    "shelf_core_aux": {
+     "shelves": 7,
+     "H": 140.0,
+     "area": 21560,
+     "widths": [
+      140.4,
+      140.4,
+      151.0,
+      141.0,
+      141.0,
+      140.0,
+      49.5
+     ]
+    },
+    "shelf_core_only": {
+     "shelves": 6,
+     "H": 114.0,
+     "area": 17556,
+     "widths": [
+      140.4,
+      140.4,
+      151.0,
+      141.0,
+      141.0,
+      27.0
+     ]
+    }
+   },
+   "seg3_band19": {
+    "splits": {
+     "TAIL": 4,
+     "INP": 4,
+     "FOLD": 8,
+     "NCASC": 6,
+     "PMIR": 4,
+     "PCASC": 8
+    },
+    "nseg": 34,
+    "core_band": 16226,
+    "core_plus_aux": 19242,
+    "deficit_vs_F3": 4304,
+    "deficit_pct": 28.8,
+    "shelf_core_aux": {
+     "shelves": 8,
+     "H": 157.0,
+     "area": 24178,
+     "widths": [
+      139.7,
+      139.7,
+      145.8,
+      153.3,
+      143.9,
+      151.8,
+      151.3,
+      31.5
+     ]
+    },
+    "shelf_core_only": {
+     "shelves": 7,
+     "H": 133.0,
+     "area": 20482,
+     "widths": [
+      139.7,
+      139.7,
+      145.8,
+      151.1,
+      139.5,
+      141.6,
+      37.1
+     ]
+    }
+   },
+   "optimistic_shared_dum_cap_overlay": {
+    "core_band": 10642,
+    "core_plus_aux_noCAP": 12410,
+    "surplus_vs_F3": 2528,
+    "shelf": {
+     "shelves": 5,
+     "H": 93.0,
+     "area": 14322,
+     "widths": [
+      137.8,
+      151.7,
+      151.4,
+      141.9,
+      137.8
+     ]
+    },
+    "note": "dum=1/seg avg, NMOS pitch17 unproven, CAP over arrays unproven, no trunk/mirror"
+   },
+   "LB_array_rect_plus_aux": {
+    "area": 11857,
+    "vs_F3": -3081,
+    "note": "array rects only h16.2/14.2, zero spacing/routing/trunk; not achievable, floor only"
+   }
+  },
+  "density039_I_at_F3": {
+   "area": 14938,
+   "poly_um2": 3668,
+   "comp_um2": 6275,
+   "poly_pct": 24.6,
+   "comp_pct": 42.0,
+   "blocks": {
+    "TAIL": {
+     "poly": 291,
+     "comp": 873,
+     "block_comp_pct": 49.4,
+     "block_comp_pct_h12seg": 78.2,
+     "block_poly_pct": 16.5
+    },
+    "INP": {
+     "poly": 403,
+     "comp": 802,
+     "block_comp_pct": 51.4,
+     "block_comp_pct_h12seg": 81.3,
+     "block_poly_pct": 25.8
+    },
+    "FOLD": {
+     "poly": 1344,
+     "comp": 1771,
+     "block_comp_pct": 54.6,
+     "block_comp_pct_h12seg": 86.4,
+     "block_poly_pct": 41.4
+    },
+    "NCASC": {
+     "poly": 470,
+     "comp": 778,
+     "block_comp_pct": 52.6,
+     "block_comp_pct_h12seg": 83.3,
+     "block_poly_pct": 31.8
+    },
+    "PMIR": {
+     "poly": 314,
+     "comp": 624,
+     "block_comp_pct": 51.5,
+     "block_comp_pct_h12seg": 81.5,
+     "block_poly_pct": 25.9
+    },
+    "PCASC": {
+     "poly": 403,
+     "comp": 809,
+     "block_comp_pct": 47.9,
+     "block_comp_pct_h12seg": 75.9,
+     "block_poly_pct": 23.9
+    }
+   }
+  },
+  "density039_I_at_17284": {
+   "area": 17284,
+   "poly_um2": 3668,
+   "comp_um2": 6275,
+   "poly_pct": 21.2,
+   "comp_pct": 36.3,
+   "blocks": {
+    "TAIL": {
+     "poly": 291,
+     "comp": 873,
+     "block_comp_pct": 49.4,
+     "block_comp_pct_h12seg": 78.2,
+     "block_poly_pct": 16.5
+    },
+    "INP": {
+     "poly": 403,
+     "comp": 802,
+     "block_comp_pct": 51.4,
+     "block_comp_pct_h12seg": 81.3,
+     "block_poly_pct": 25.8
+    },
+    "FOLD": {
+     "poly": 1344,
+     "comp": 1771,
+     "block_comp_pct": 54.6,
+     "block_comp_pct_h12seg": 86.4,
+     "block_poly_pct": 41.4
+    },
+    "NCASC": {
+     "poly": 470,
+     "comp": 778,
+     "block_comp_pct": 52.6,
+     "block_comp_pct_h12seg": 83.3,
+     "block_poly_pct": 31.8
+    },
+    "PMIR": {
+     "poly": 314,
+     "comp": 624,
+     "block_comp_pct": 51.5,
+     "block_comp_pct_h12seg": 81.5,
+     "block_poly_pct": 25.9
+    },
+    "PCASC": {
+     "poly": 403,
+     "comp": 809,
+     "block_comp_pct": 47.9,
+     "block_comp_pct_h12seg": 75.9,
+     "block_poly_pct": 23.9
+    }
+   }
+  },
+  "density039_040_at_F3": {
+   "area": 14938,
+   "poly_um2": 4116,
+   "comp_um2": 6670,
+   "poly_pct": 27.6,
+   "comp_pct": 44.7,
+   "blocks": {
+    "TAIL": {
+     "poly": 202,
+     "comp": 604,
+     "block_comp_pct": 49.5,
+     "block_comp_pct_h12seg": 78.4,
+     "block_poly_pct": 16.5
+    },
+    "INP": {
+     "poly": 403,
+     "comp": 802,
+     "block_comp_pct": 51.4,
+     "block_comp_pct_h12seg": 81.3,
+     "block_poly_pct": 25.8
+    },
+    "FOLD": {
+     "poly": 1344,
+     "comp": 1771,
+     "block_comp_pct": 54.6,
+     "block_comp_pct_h12seg": 86.4,
+     "block_poly_pct": 41.4
+    },
+    "NCASC": {
+     "poly": 358,
+     "comp": 532,
+     "block_comp_pct": 53.7,
+     "block_comp_pct_h12seg": 85.0,
+     "block_poly_pct": 36.1
+    },
+    "PMIR": {
+     "poly": 224,
+     "comp": 445,
+     "block_comp_pct": 51.6,
+     "block_comp_pct_h12seg": 81.8,
+     "block_poly_pct": 26.0
+    },
+    "PCASC": {
+     "poly": 1142,
+     "comp": 1896,
+     "block_comp_pct": 50.8,
+     "block_comp_pct_h12seg": 80.5,
+     "block_poly_pct": 30.6
+    }
+   }
+  },
+  "density039_I_coreonly_at_F3": {
+   "area": 14938,
+   "poly_um2": 3175,
+   "comp_um2": 5475,
+   "poly_pct": 21.3,
+   "comp_pct": 36.7,
+   "blocks": {
+    "TAIL": {
+     "poly": 269,
+     "comp": 806,
+     "block_comp_pct": 49.4,
+     "block_comp_pct_h12seg": 78.3,
+     "block_poly_pct": 16.5
+    },
+    "INP": {
+     "poly": 358,
+     "comp": 713,
+     "block_comp_pct": 51.4,
+     "block_comp_pct_h12seg": 81.4,
+     "block_poly_pct": 25.8
+    },
+    "FOLD": {
+     "poly": 1075,
+     "comp": 1416,
+     "block_comp_pct": 54.7,
+     "block_comp_pct_h12seg": 86.5,
+     "block_poly_pct": 41.5
+    },
+    "NCASC": {
+     "poly": 403,
+     "comp": 667,
+     "block_comp_pct": 52.7,
+     "block_comp_pct_h12seg": 83.4,
+     "block_poly_pct": 31.9
+    },
+    "PMIR": {
+     "poly": 269,
+     "comp": 535,
+     "block_comp_pct": 51.5,
+     "block_comp_pct_h12seg": 81.6,
+     "block_poly_pct": 25.9
+    },
+    "PCASC": {
+     "poly": 358,
+     "comp": 720,
+     "block_comp_pct": 47.6,
+     "block_comp_pct_h12seg": 75.3,
+     "block_poly_pct": 23.7
+    }
+   }
+  },
+  "density039_040_coreonly_at_F3": {
+   "area": 14938,
+   "poly_um2": 3578,
+   "comp_um2": 5826,
+   "poly_pct": 24.0,
+   "comp_pct": 39.0,
+   "blocks": {
+    "TAIL": {
+     "poly": 179,
+     "comp": 537,
+     "block_comp_pct": 49.6,
+     "block_comp_pct_h12seg": 78.5,
+     "block_poly_pct": 16.5
+    },
+    "INP": {
+     "poly": 358,
+     "comp": 713,
+     "block_comp_pct": 51.4,
+     "block_comp_pct_h12seg": 81.4,
+     "block_poly_pct": 25.8
+    },
+    "FOLD": {
+     "poly": 1075,
+     "comp": 1416,
+     "block_comp_pct": 54.7,
+     "block_comp_pct_h12seg": 86.5,
+     "block_poly_pct": 41.5
+    },
+    "NCASC": {
+     "poly": 269,
+     "comp": 399,
+     "block_comp_pct": 53.8,
+     "block_comp_pct_h12seg": 85.3,
+     "block_poly_pct": 36.3
+    },
+    "PMIR": {
+     "poly": 179,
+     "comp": 356,
+     "block_comp_pct": 51.8,
+     "block_comp_pct_h12seg": 82.0,
+     "block_poly_pct": 26.1
+    },
+    "PCASC": {
+     "poly": 1075,
+     "comp": 1785,
+     "block_comp_pct": 50.7,
+     "block_comp_pct_h12seg": 80.3,
+     "block_poly_pct": 30.6
+    }
+   }
+  },
+  "maxrects_packing": {
+   "seg0_core_aux": {
+    "H": 112.0,
+    "area": 17248,
+    "placed": [
+     [
+      "FOLD1",
+      0.0,
+      0.0,
+      85.4,
+      19.0
+     ],
+     [
+      "FOLD2",
+      0.0,
+      19.0,
+      85.4,
+      19.0
+     ],
+     [
+      "TAIL1",
+      86.9,
+      0.0,
+      49.8,
+      19.0
+     ],
+     [
+      "TAIL2",
+      86.9,
+      19.0,
+      49.8,
+      19.0
+     ],
+     [
+      "INP1",
+      0.0,
+      38.0,
+      45.4,
+      19.0
+     ],
+     [
+      "INP2",
+      46.9,
+      38.0,
+      45.4,
+      19.0
+     ],
+     [
+      "PCASC1",
+      93.8,
+      38.0,
+      45.4,
+      19.0
+     ],
+     [
+      "PCASC2",
+      0.0,
+      57.0,
+      45.4,
+      19.0
+     ],
+     [
+      "NCASC1",
+      46.9,
+      57.0,
+      44.2,
+      19.0
+     ],
+     [
+      "NCASC2",
+      92.6,
+      57.0,
+      44.2,
+      19.0
+     ],
+     [
+      "PMIR1",
+      0.0,
+      76.0,
+      36.2,
+      19.0
+     ],
+     [
+      "PMIR2",
+      37.7,
+      76.0,
+      36.2,
+      19.0
+     ],
+     [
+      "CAP",
+      75.4,
+      76.0,
+      24.0,
+      26
+     ],
+     [
+      "CAP",
+      100.9,
+      76.0,
+      24.0,
+      26
+     ],
+     [
+      "CHOP",
+      126.4,
+      76.0,
+      20.0,
+      17
+     ],
+     [
+      "CHOP",
+      126.4,
+      93.0,
+      20.0,
+      17
+     ],
+     [
+      "TRIM",
+      0.0,
+      95.0,
+      17.0,
+      17
+     ],
+     [
+      "TRIM",
+      18.5,
+      95.0,
+      17.0,
+      17
+     ],
+     [
+      "BIAS",
+      37.0,
+      95.0,
+      15.0,
+      17
+     ],
+     [
+      "BIAS",
+      53.5,
+      95.0,
+      15.0,
+      17
+     ]
+    ]
+   },
+   "seg0_core_only": {
+    "H": 95.0,
+    "area": 14630,
+    "placed": [
+     [
+      "FOLD1",
+      0.0,
+      0.0,
+      85.4,
+      19.0
+     ],
+     [
+      "FOLD2",
+      0.0,
+      19.0,
+      85.4,
+      19.0
+     ],
+     [
+      "TAIL1",
+      86.9,
+      0.0,
+      49.8,
+      19.0
+     ],
+     [
+      "TAIL2",
+      86.9,
+      19.0,
+      49.8,
+      19.0
+     ],
+     [
+      "INP1",
+      0.0,
+      38.0,
+      45.4,
+      19.0
+     ],
+     [
+      "INP2",
+      46.9,
+      38.0,
+      45.4,
+      19.0
+     ],
+     [
+      "PCASC1",
+      93.8,
+      38.0,
+      45.4,
+      19.0
+     ],
+     [
+      "PCASC2",
+      0.0,
+      57.0,
+      45.4,
+      19.0
+     ],
+     [
+      "NCASC1",
+      46.9,
+      57.0,
+      44.2,
+      19.0
+     ],
+     [
+      "NCASC2",
+      92.6,
+      57.0,
+      44.2,
+      19.0
+     ],
+     [
+      "PMIR1",
+      0.0,
+      76.0,
+      36.2,
+      19.0
+     ],
+     [
+      "PMIR2",
+      37.7,
+      76.0,
+      36.2,
+      19.0
+     ]
+    ]
+   },
+   "seg0_core_aux_noCAP": {
+    "H": 95.0,
+    "area": 14630,
+    "placed": [
+     [
+      "INP1",
+      0.0,
+      0.0,
+      45.4,
+      19.0
+     ],
+     [
+      "TRIM",
+      46.9,
+      0.0,
+      17.0,
+      17
+     ],
+     [
+      "CHOP",
+      65.4,
+      0.0,
+      20.0,
+      17
+     ],
+     [
+      "NCASC1",
+      86.9,
+      0.0,
+      44.2,
+      19.0
+     ],
+     [
+      "PMIR1",
+      46.9,
+      17.0,
+      36.2,
+      19.0
+     ],
+     [
+      "PCASC1",
+      0.0,
+      19.0,
+      45.4,
+      19.0
+     ],
+     [
+      "PCASC2",
+      84.6,
+      19.0,
+      45.4,
+      19.0
+     ],
+     [
+      "INP2",
+      0.0,
+      38.0,
+      45.4,
+      19.0
+     ],
+     [
+      "FOLD1",
+      46.9,
+      38.0,
+      85.4,
+      19.0
+     ],
+     [
+      "CHOP",
+      131.5,
+      19.0,
+      20.0,
+      17
+     ],
+     [
+      "TAIL2",
+      0.0,
+      57.0,
+      49.8,
+      19.0
+     ],
+     [
+      "TRIM",
+      132.6,
+      0.0,
+      17.0,
+      17
+     ],
+     [
+      "NCASC2",
+      51.3,
+      57.0,
+      44.2,
+      19.0
+     ],
+     [
+      "BIAS",
+      133.8,
+      36.0,
+      15.0,
+      17
+     ],
+     [
+      "PMIR2",
+      97.0,
+      57.0,
+      36.2,
+      19.0
+     ],
+     [
+      "TAIL1",
+      0.0,
+      76.0,
+      49.8,
+      19.0
+     ],
+     [
+      "BIAS",
+      134.7,
+      53.0,
+      15.0,
+      17
+     ],
+     [
+      "FOLD2",
+      51.3,
+      76.0,
+      85.4,
+      19.0
+     ]
+    ]
+   },
+   "seg1_core_aux": {
+    "H": 119.0,
+    "area": 18326,
+    "placed": [
+     [
+      "FOLD1",
+      0.0,
+      0.0,
+      51.0,
+      19.0
+     ],
+     [
+      "BIAS",
+      52.5,
+      0.0,
+      15.0,
+      17
+     ],
+     [
+      "PCASC1",
+      69.0,
+      0.0,
+      27.0,
+      19.0
+     ],
+     [
+      "FOLD2",
+      97.5,
+      0.0,
+      51.0,
+      19.0
+     ],
+     [
+      "FOLD3",
+      0.0,
+      19.0,
+      51.0,
+      19.0
+     ],
+     [
+      "INP2",
+      52.5,
+      19.0,
+      27.0,
+      19.0
+     ],
+     [
+      "TAIL1",
+      81.0,
+      19.0,
+      49.8,
+      19.0
+     ],
+     [
+      "PMIR2",
+      0.0,
+      38.0,
+      36.2,
+      19.0
+     ],
+     [
+      "TAIL2",
+      37.7,
+      38.0,
+      49.8,
+      19.0
+     ],
+     [
+      "PCASC3",
+      89.0,
+      38.0,
+      27.0,
+      19.0
+     ],
+     [
+      "INP1",
+      117.5,
+      38.0,
+      27.0,
+      19.0
+     ],
+     [
+      "NCASC1",
+      0.0,
+      57.0,
+      33.0,
+      19.0
+     ],
+     [
+      "TRIM",
+      132.3,
+      19.0,
+      17.0,
+      17
+     ],
+     [
+      "NCASC3",
+      34.5,
+      57.0,
+      33.0,
+      19.0
+     ],
+     [
+      "CAP",
+      69.0,
+      57.0,
+      24.0,
+      26
+     ],
+     [
+      "INP3",
+      94.5,
+      57.0,
+      27.0,
+      19.0
+     ],
+     [
+      "PCASC2",
+      123.0,
+      57.0,
+      27.0,
+      19.0
+     ],
+     [
+      "PCASC4",
+      94.5,
+      76.0,
+      27.0,
+      19.0
+     ],
+     [
+      "CHOP",
+      123.0,
+      76.0,
+      20.0,
+      17
+     ],
+     [
+      "CAP",
+      123.0,
+      93.0,
+      24.0,
+      26
+     ],
+     [
+      "INP4",
+      0.0,
+      76.0,
+      27.0,
+      19.0
+     ],
+     [
+      "PMIR1",
+      28.5,
+      76.0,
+      36.2,
+      19.0
+     ],
+     [
+      "CHOP",
+      66.2,
+      83.0,
+      20.0,
+      17
+     ],
+     [
+      "NCASC2",
+      87.7,
+      95.0,
+      33.0,
+      19.0
+     ],
+     [
+      "FOLD4",
+      0.0,
+      95.0,
+      51.0,
+      19.0
+     ],
+     [
+      "TRIM",
+      52.5,
+      100.0,
+      17.0,
+      17
+     ],
+     [
+      "BIAS",
+      71.0,
+      100.0,
+      15.0,
+      17
+     ]
+    ]
+   },
+   "seg1_core_only": {
+    "H": 95.0,
+    "area": 14630,
+    "placed": [
+     [
+      "PMIR2",
+      0.0,
+      0.0,
+      36.2,
+      19.0
+     ],
+     [
+      "FOLD3",
+      37.7,
+      0.0,
+      51.0,
+      19.0
+     ],
+     [
+      "INP2",
+      90.2,
+      0.0,
+      27.0,
+      19.0
+     ],
+     [
+      "NCASC2",
+      118.7,
+      0.0,
+      33.0,
+      19.0
+     ],
+     [
+      "NCASC1",
+      0.0,
+      19.0,
+      33.0,
+      19.0
+     ],
+     [
+      "PCASC2",
+      34.5,
+      19.0,
+      27.0,
+      19.0
+     ],
+     [
+      "TAIL2",
+      63.0,
+      19.0,
+      49.8,
+      19.0
+     ],
+     [
+      "NCASC3",
+      114.3,
+      19.0,
+      33.0,
+      19.0
+     ],
+     [
+      "INP4",
+      0.0,
+      38.0,
+      27.0,
+      19.0
+     ],
+     [
+      "PCASC4",
+      28.5,
+      38.0,
+      27.0,
+      19.0
+     ],
+     [
+      "INP1",
+      57.0,
+      38.0,
+      27.0,
+      19.0
+     ],
+     [
+      "TAIL1",
+      85.5,
+      38.0,
+      49.8,
+      19.0
+     ],
+     [
+      "INP3",
+      0.0,
+      57.0,
+      27.0,
+      19.0
+     ],
+     [
+      "FOLD4",
+      28.5,
+      57.0,
+      51.0,
+      19.0
+     ],
+     [
+      "PCASC1",
+      81.0,
+      57.0,
+      27.0,
+      19.0
+     ],
+     [
+      "FOLD2",
+      0.0,
+      76.0,
+      51.0,
+      19.0
+     ],
+     [
+      "PMIR1",
+      109.5,
+      57.0,
+      36.2,
+      19.0
+     ],
+     [
+      "FOLD1",
+      52.5,
+      76.0,
+      51.0,
+      19.0
+     ],
+     [
+      "PCASC3",
+      105.0,
+      76.0,
+      27.0,
+      19.0
+     ]
+    ]
+   },
+   "seg1_core_aux_noCAP": {
+    "H": 112.0,
+    "area": 17248,
+    "placed": [
+     [
+      "PMIR2",
+      0.0,
+      0.0,
+      36.2,
+      19.0
+     ],
+     [
+      "TAIL2",
+      37.7,
+      0.0,
+      49.8,
+      19.0
+     ],
+     [
+      "INP4",
+      89.0,
+      0.0,
+      27.0,
+      19.0
+     ],
+     [
+      "FOLD2",
+      0.0,
+      19.0,
+      51.0,
+      19.0
+     ],
+     [
+      "BIAS",
+      117.5,
+      0.0,
+      15.0,
+      17
+     ],
+     [
+      "TAIL1",
+      52.5,
+      19.0,
+      49.8,
+      19.0
+     ],
+     [
+      "FOLD3",
+      0.0,
+      38.0,
+      51.0,
+      19.0
+     ],
+     [
+      "NCASC2",
+      117.5,
+      17.0,
+      33.0,
+      19.0
+     ],
+     [
+      "PCASC1",
+      103.8,
+      36.0,
+      27.0,
+      19.0
+     ],
+     [
+      "INP1",
+      52.5,
+      38.0,
+      27.0,
+      19.0
+     ],
+     [
+      "PCASC3",
+      81.0,
+      55.0,
+      27.0,
+      19.0
+     ],
+     [
+      "CHOP",
+      81.0,
+      38.0,
+      20.0,
+      17
+     ],
+     [
+      "PCASC4",
+      109.5,
+      55.0,
+      27.0,
+      19.0
+     ],
+     [
+      "FOLD1",
+      0.0,
+      57.0,
+      51.0,
+      19.0
+     ],
+     [
+      "BIAS",
+      134.0,
+      0.0,
+      15.0,
+      17
+     ],
+     [
+      "INP3",
+      52.5,
+      57.0,
+      27.0,
+      19.0
+     ],
+     [
+      "CHOP",
+      132.3,
+      36.0,
+      20.0,
+      17
+     ],
+     [
+      "NCASC3",
+      81.0,
+      74.0,
+      33.0,
+      19.0
+     ],
+     [
+      "NCASC1",
+      115.5,
+      74.0,
+      33.0,
+      19.0
+     ],
+     [
+      "PMIR1",
+      0.0,
+      76.0,
+      36.2,
+      19.0
+     ],
+     [
+      "TRIM",
+      37.7,
+      76.0,
+      17.0,
+      17
+     ],
+     [
+      "PCASC2",
+      37.7,
+      93.0,
+      27.0,
+      19.0
+     ],
+     [
+      "FOLD4",
+      66.2,
+      93.0,
+      51.0,
+      19.0
+     ],
+     [
+      "INP2",
+      118.7,
+      93.0,
+      27.0,
+      19.0
+     ],
+     [
+      "TRIM",
+      56.2,
+      76.0,
+      17.0,
+      17
+     ]
+    ]
+   },
+   "optimistic_noCAP": {
+    "H": 91.0,
+    "area": 14014,
+    "placed": [
+     [
+      "TAIL2",
+      0.0,
+      0.0,
+      46.2,
+      19.0
+     ],
+     [
+      "PMIR2",
+      47.7,
+      0.0,
+      31.6,
+      19.0
+     ],
+     [
+      "INP2",
+      80.8,
+      0.0,
+      22.4,
+      19.0
+     ],
+     [
+      "TRIM",
+      104.7,
+      0.0,
+      17.0,
+      17
+     ],
+     [
+      "PCASC4",
+      123.2,
+      0.0,
+      22.4,
+      19.0
+     ],
+     [
+      "FOLD1",
+      0.0,
+      19.0,
+      42.4,
+      17.0
+     ],
+     [
+      "FOLD2",
+      43.9,
+      19.0,
+      42.4,
+      17.0
+     ],
+     [
+      "FOLD3",
+      87.8,
+      19.0,
+      42.4,
+      17.0
+     ],
+     [
+      "TAIL1",
+      0.0,
+      36.0,
+      46.2,
+      19.0
+     ],
+     [
+      "NCASC3",
+      47.7,
+      36.0,
+      27.4,
+      17.0
+     ],
+     [
+      "PCASC1",
+      76.6,
+      36.0,
+      22.4,
+      19.0
+     ],
+     [
+      "PMIR1",
+      100.5,
+      36.0,
+      31.6,
+      19.0
+     ],
+     [
+      "NCASC2",
+      47.7,
+      53.0,
+      27.4,
+      17.0
+     ],
+     [
+      "TRIM",
+      131.7,
+      19.0,
+      17.0,
+      17
+     ],
+     [
+      "NCASC1",
+      0.0,
+      55.0,
+      27.4,
+      17.0
+     ],
+     [
+      "BIAS",
+      28.9,
+      55.0,
+      15.0,
+      17
+     ],
+     [
+      "BIAS",
+      133.6,
+      36.0,
+      15.0,
+      17
+     ],
+     [
+      "INP4",
+      76.6,
+      55.0,
+      22.4,
+      19.0
+     ],
+     [
+      "PCASC2",
+      45.4,
+      70.0,
+      22.4,
+      19.0
+     ],
+     [
+      "INP1",
+      0.0,
+      72.0,
+      22.4,
+      19.0
+     ],
+     [
+      "PCASC3",
+      100.5,
+      55.0,
+      22.4,
+      19.0
+     ],
+     [
+      "CHOP",
+      23.9,
+      72.0,
+      20.0,
+      17
+     ],
+     [
+      "FOLD4",
+      69.3,
+      74.0,
+      42.4,
+      17.0
+     ],
+     [
+      "CHOP",
+      124.4,
+      55.0,
+      20.0,
+      17
+     ],
+     [
+      "INP3",
+      124.4,
+      72.0,
+      22.4,
+      19.0
+     ]
+    ]
+   }
+  }
+ },
+ "gen_core": {
+  "variant": "core_lv",
+  "pitch": 19.0,
+  "rows": {
+   "NCASC_AB": {
+    "fingers": 14,
+    "L": 3,
+    "pmos": false,
+    "w_um": 77.8,
+    "y": 5.0,
+    "nets": [
+     "vss",
+     "out",
+     "na",
+     "nd1c",
+     "nd2c",
+     "nb_cascn"
+    ],
+    "assign": "DABBAABBAABBAD"
+   },
+   "FOLD1_AB": {
+    "fingers": 10,
+    "L": 6,
+    "pmos": false,
+    "w_um": 85.4,
+    "y": 24.0,
+    "nets": [
+     "vss",
+     "nd1b",
+     "nd2b",
+     "pb_fold"
+    ],
+    "assign": "DABBAABBAD"
+   },
+   "FOLD2_AB": {
+    "fingers": 10,
+    "L": 6,
+    "pmos": false,
+    "w_um": 85.4,
+    "y": 43.0,
+    "nets": [
+     "vss",
+     "nd1b",
+     "nd2b",
+     "pb_fold"
+    ],
+    "assign": "DABBAABBAD"
+   },
+   "INP_ABBA": {
+    "fingers": 18,
+    "L": 2,
+    "pmos": true,
+    "w_um": 82.2,
+    "y": 62.0,
+    "nets": [
+     "nt",
+     "g1",
+     "g2",
+     "nd1a",
+     "nd2a"
+    ],
+    "assign": "DABBAABBAABBAABBAD"
+   },
+   "TAIL": {
+    "fingers": 26,
+    "L": 1,
+    "pmos": true,
+    "w_um": 93.0,
+    "y": 81.0,
+    "nets": [
+     "vdd",
+     "nt",
+     "pb_tail"
+    ],
+    "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAD"
+   },
+   "PMIR_AB": {
+    "fingers": 14,
+    "L": 2,
+    "pmos": true,
+    "w_um": 63.8,
+    "y": 100.0,
+    "nets": [
+     "vdd",
+     "nb",
+     "no"
+    ],
+    "assign": "DABBAABBAABBAD"
+   },
+   "PCASC_AB": {
+    "fingers": 18,
+    "L": 2,
+    "pmos": true,
+    "w_um": 88.8,
+    "y": 119.0,
+    "nets": [
+     "out",
+     "na",
+     "nb",
+     "no"
+    ],
+    "assign": "DAAAAAAAABBBBBBBBD"
+   }
+  },
+  "trunk_x": {
+   "vdd": 99.10000000000001,
+   "vss": 101.80000000000001,
+   "out": 103.9,
+   "na": 105.4,
+   "nb": 106.9,
+   "no": 108.4,
+   "nt": 109.9,
+   "g1": 111.4,
+   "g2": 112.9,
+   "nd1a": 114.4,
+   "nd2a": 115.9,
+   "nd1b": 117.4,
+   "nd2b": 118.9,
+   "nd1c": 120.4,
+   "nd2c": 121.9,
+   "pb_fold": 123.4,
+   "nb_cascn": 124.9,
+   "pb_tail": 126.4
+  },
+  "coverage": {
+   "bbox_um": [
+    -2.0,
+    1.4,
+    126.7,
+    135.9
+   ],
+   "w_um": 128.7,
+   "h_um": 134.5,
+   "area_um2": 17310,
+   "cov_pct": {
+    "COMP": 32.64,
+    "POLY": 18.63,
+    "M1": 9.18,
+    "M2": 5.59,
+    "M3": 10.2,
+    "M4": 1.86,
+    "M5": 0.0,
+    "MT": 0.0
+   }
+  },
+  "pex_geom": {
+   "vdd": {
+    "M2_len": 226.8,
+    "M2_area": 113.4,
+    "M3_len": 202.8,
+    "M3_area": 121.7,
+    "M4_len": 20.0,
+    "M4_area": 36.0,
+    "vias": 102
+   },
+   "vss": {
+    "M2_len": 180.6,
+    "M2_area": 90.3,
+    "M3_len": 312.3,
+    "M3_area": 187.4,
+    "M4_len": 39.0,
+    "M4_area": 70.2,
+    "vias": 77
+   },
+   "out": {
+    "M2_len": 66.6,
+    "M2_area": 33.3,
+    "M3_len": 142.2,
+    "M3_area": 85.3,
+    "M4_len": 113.7,
+    "M4_area": 68.2,
+    "vias": 30
+   },
+   "na": {
+    "M2_len": 148.0,
+    "M2_area": 74.0,
+    "M3_len": 195.7,
+    "M3_area": 117.4,
+    "M4_len": 113.7,
+    "M4_area": 68.2,
+    "vias": 62
+   },
+   "nb": {
+    "M2_len": 172.0,
+    "M2_area": 86.0,
+    "M3_len": 210.3,
+    "M3_area": 126.2,
+    "M4_len": 21.3,
+    "M4_area": 12.8,
+    "vias": 62
+   },
+   "no": {
+    "M2_len": 148.0,
+    "M2_area": 74.0,
+    "M3_len": 161.1,
+    "M3_area": 96.7,
+    "M4_len": 21.3,
+    "M4_area": 12.8,
+    "vias": 38
+   },
+   "nt": {
+    "M2_len": 237.0,
+    "M2_area": 118.5,
+    "M3_len": 216.8,
+    "M3_area": 130.1,
+    "M4_len": 21.3,
+    "M4_area": 12.8,
+    "vias": 96
+   },
+   "g1": {
+    "M2_len": 31.6,
+    "M2_area": 15.8,
+    "M3_len": 105.6,
+    "M3_area": 63.4,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 17
+   },
+   "g2": {
+    "M2_len": 42.0,
+    "M2_area": 21.0,
+    "M3_len": 102.5,
+    "M3_area": 61.5,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 17
+   },
+   "nd1a": {
+    "M2_len": 64.8,
+    "M2_area": 32.4,
+    "M3_len": 107.1,
+    "M3_area": 64.3,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 17
+   },
+   "nd2a": {
+    "M2_len": 75.2,
+    "M2_area": 37.6,
+    "M3_len": 104.0,
+    "M3_area": 62.4,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 17
+   },
+   "nd1b": {
+    "M2_len": 44.0,
+    "M2_area": 22.0,
+    "M3_len": 204.2,
+    "M3_area": 122.5,
+    "M4_len": 20.0,
+    "M4_area": 12.0,
+    "vias": 18
+   },
+   "nd2b": {
+    "M2_len": 54.4,
+    "M2_area": 27.2,
+    "M3_len": 190.0,
+    "M3_area": 114.0,
+    "M4_len": 20.0,
+    "M4_area": 12.0,
+    "vias": 18
+   },
+   "nd1c": {
+    "M2_len": 48.6,
+    "M2_area": 24.3,
+    "M3_len": 115.1,
+    "M3_area": 69.1,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 13
+   },
+   "nd2c": {
+    "M2_len": 56.4,
+    "M2_area": 28.2,
+    "M3_len": 111.0,
+    "M3_area": 66.6,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 13
+   },
+   "pb_fold": {
+    "M2_len": 104.8,
+    "M2_area": 52.4,
+    "M3_len": 223.2,
+    "M3_area": 133.9,
+    "M4_len": 20.0,
+    "M4_area": 12.0,
+    "vias": 34
+   },
+   "nb_cascn": {
+    "M2_len": 109.8,
+    "M2_area": 54.9,
+    "M3_len": 117.6,
+    "M3_area": 70.6,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 25
+   },
+   "pb_tail": {
+    "M2_len": 126.0,
+    "M2_area": 63.0,
+    "M3_len": 122.1,
+    "M3_area": 73.3,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 49
+   }
+  }
+ },
+ "gen_fill": {
+  "variant": "fill_lv",
+  "pitch": 19.0,
+  "rows": {
+   "NCASC_AB": {
+    "fingers": 14,
+    "L": 3,
+    "pmos": false,
+    "w_um": 77.8,
+    "y": 5.0,
+    "nets": [
+     "vss",
+     "out",
+     "na",
+     "nd1c",
+     "nd2c",
+     "nb_cascn"
+    ],
+    "assign": "DABBAABBAABBAD"
+   },
+   "FOLD1_AB": {
+    "fingers": 10,
+    "L": 6,
+    "pmos": false,
+    "w_um": 85.4,
+    "y": 24.0,
+    "nets": [
+     "vss",
+     "nd1b",
+     "nd2b",
+     "pb_fold"
+    ],
+    "assign": "DABBAABBAD"
+   },
+   "FOLD2_AB": {
+    "fingers": 10,
+    "L": 6,
+    "pmos": false,
+    "w_um": 85.4,
+    "y": 43.0,
+    "nets": [
+     "vss",
+     "nd1b",
+     "nd2b",
+     "pb_fold"
+    ],
+    "assign": "DABBAABBAD"
+   },
+   "INP_ABBA": {
+    "fingers": 18,
+    "L": 2,
+    "pmos": true,
+    "w_um": 82.2,
+    "y": 62.0,
+    "nets": [
+     "nt",
+     "g1",
+     "g2",
+     "nd1a",
+     "nd2a"
+    ],
+    "assign": "DABBAABBAABBAABBAD"
+   },
+   "TAIL": {
+    "fingers": 26,
+    "L": 1,
+    "pmos": true,
+    "w_um": 93.0,
+    "y": 81.0,
+    "nets": [
+     "vdd",
+     "nt",
+     "pb_tail"
+    ],
+    "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAD"
+   },
+   "PMIR_AB": {
+    "fingers": 14,
+    "L": 2,
+    "pmos": true,
+    "w_um": 63.8,
+    "y": 100.0,
+    "nets": [
+     "vdd",
+     "nb",
+     "no"
+    ],
+    "assign": "DABBAABBAABBAD"
+   },
+   "PCASC_AB": {
+    "fingers": 18,
+    "L": 2,
+    "pmos": true,
+    "w_um": 88.8,
+    "y": 119.0,
+    "nets": [
+     "out",
+     "na",
+     "nb",
+     "no"
+    ],
+    "assign": "DAAAAAAAABBBBBBBBD"
+   }
+  },
+  "trunk_x": {
+   "vdd": 99.10000000000001,
+   "vss": 101.80000000000001,
+   "out": 103.9,
+   "na": 105.4,
+   "nb": 106.9,
+   "no": 108.4,
+   "nt": 109.9,
+   "g1": 111.4,
+   "g2": 112.9,
+   "nd1a": 114.4,
+   "nd2a": 115.9,
+   "nd1b": 117.4,
+   "nd2b": 118.9,
+   "nd1c": 120.4,
+   "nd2c": 121.9,
+   "pb_fold": 123.4,
+   "nb_cascn": 124.9,
+   "pb_tail": 126.4
+  },
+  "fill": {
+   "comp_tiles": 75,
+   "poly_tiles": 10,
+   "DM1": 105,
+   "DM2": 274,
+   "DM3": 163,
+   "DM4": 229,
+   "DM5": 400,
+   "DMT": 400
+  },
+  "coverage": {
+   "bbox_um": [
+    -2.0,
+    1.4,
+    126.7,
+    135.9
+   ],
+   "w_um": 128.7,
+   "h_um": 134.5,
+   "area_um2": 17310,
+   "cov_pct": {
+    "COMP": 39.57,
+    "POLY": 20.71,
+    "M1": 31.02,
+    "M2": 30.92,
+    "M3": 33.74,
+    "M4": 34.93,
+    "M5": 36.97,
+    "MT": 36.97
+   }
+  },
+  "pex_geom": {
+   "vdd": {
+    "M2_len": 226.8,
+    "M2_area": 113.4,
+    "M3_len": 202.8,
+    "M3_area": 121.7,
+    "M4_len": 20.0,
+    "M4_area": 36.0,
+    "vias": 102
+   },
+   "vss": {
+    "M2_len": 180.6,
+    "M2_area": 90.3,
+    "M3_len": 312.3,
+    "M3_area": 187.4,
+    "M4_len": 39.0,
+    "M4_area": 70.2,
+    "vias": 77
+   },
+   "out": {
+    "M2_len": 66.6,
+    "M2_area": 33.3,
+    "M3_len": 142.2,
+    "M3_area": 85.3,
+    "M4_len": 113.7,
+    "M4_area": 68.2,
+    "vias": 30
+   },
+   "na": {
+    "M2_len": 148.0,
+    "M2_area": 74.0,
+    "M3_len": 195.7,
+    "M3_area": 117.4,
+    "M4_len": 113.7,
+    "M4_area": 68.2,
+    "vias": 62
+   },
+   "nb": {
+    "M2_len": 172.0,
+    "M2_area": 86.0,
+    "M3_len": 210.3,
+    "M3_area": 126.2,
+    "M4_len": 21.3,
+    "M4_area": 12.8,
+    "vias": 62
+   },
+   "no": {
+    "M2_len": 148.0,
+    "M2_area": 74.0,
+    "M3_len": 161.1,
+    "M3_area": 96.7,
+    "M4_len": 21.3,
+    "M4_area": 12.8,
+    "vias": 38
+   },
+   "nt": {
+    "M2_len": 237.0,
+    "M2_area": 118.5,
+    "M3_len": 216.8,
+    "M3_area": 130.1,
+    "M4_len": 21.3,
+    "M4_area": 12.8,
+    "vias": 96
+   },
+   "g1": {
+    "M2_len": 31.6,
+    "M2_area": 15.8,
+    "M3_len": 105.6,
+    "M3_area": 63.4,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 17
+   },
+   "g2": {
+    "M2_len": 42.0,
+    "M2_area": 21.0,
+    "M3_len": 102.5,
+    "M3_area": 61.5,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 17
+   },
+   "nd1a": {
+    "M2_len": 64.8,
+    "M2_area": 32.4,
+    "M3_len": 107.1,
+    "M3_area": 64.3,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 17
+   },
+   "nd2a": {
+    "M2_len": 75.2,
+    "M2_area": 37.6,
+    "M3_len": 104.0,
+    "M3_area": 62.4,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 17
+   },
+   "nd1b": {
+    "M2_len": 44.0,
+    "M2_area": 22.0,
+    "M3_len": 204.2,
+    "M3_area": 122.5,
+    "M4_len": 20.0,
+    "M4_area": 12.0,
+    "vias": 18
+   },
+   "nd2b": {
+    "M2_len": 54.4,
+    "M2_area": 27.2,
+    "M3_len": 190.0,
+    "M3_area": 114.0,
+    "M4_len": 20.0,
+    "M4_area": 12.0,
+    "vias": 18
+   },
+   "nd1c": {
+    "M2_len": 48.6,
+    "M2_area": 24.3,
+    "M3_len": 115.1,
+    "M3_area": 69.1,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 13
+   },
+   "nd2c": {
+    "M2_len": 56.4,
+    "M2_area": 28.2,
+    "M3_len": 111.0,
+    "M3_area": 66.6,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 13
+   },
+   "pb_fold": {
+    "M2_len": 104.8,
+    "M2_area": 52.4,
+    "M3_len": 223.2,
+    "M3_area": 133.9,
+    "M4_len": 20.0,
+    "M4_area": 12.0,
+    "vias": 34
+   },
+   "nb_cascn": {
+    "M2_len": 109.8,
+    "M2_area": 54.9,
+    "M3_len": 117.6,
+    "M3_area": 70.6,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 25
+   },
+   "pb_tail": {
+    "M2_len": 126.0,
+    "M2_area": 63.0,
+    "M3_len": 122.1,
+    "M3_area": 73.3,
+    "M4_len": 1.0,
+    "M4_area": 0.6,
+    "vias": 49
+   }
+  }
+ },
+ "drc": {
+  "core_lv": "7 violations, all die-level density DCF.1a,M1.4,M2.4,M3.4,M4.4,M5.4,MT.3 x1",
+  "fill_lv": "0 violations SUCCESS; coverage COMP39.57 POLY20.71 M1 31.02 M2 30.92 M3 33.74 M4 34.93 M5/MT 36.97%"
+ },
+ "lvs": {
+  "augmented_core": "PASS Netlists match 18/18 device groups",
+  "augmented_fill": "PASS Netlists match 18/18",
+  "Icore_as_simulated": "FAIL NoMatch: 9/11 core match; 7 dummy groups absent + NCASC bulk vss vs nd1c/nd2c (10 dev mismatch rows incl both ncasc)"
+ },
+ "pex": {
+  "magic_named_fF": {
+   "vss": 104.6,
+   "nt": 59.3,
+   "na": 53.2,
+   "vdd": 51.1,
+   "nb": 43.7,
+   "pb_fold": 40.0,
+   "out": 38.6,
+   "nd1b": 34.5,
+   "nd2b": 33.7,
+   "pb_tail": 32.9,
+   "no": 31.2,
+   "nb_cascn": 27.5,
+   "nd1a": 22.9,
+   "nd2c": 22.8,
+   "nd1c": 22.5,
+   "g2": 21.4,
+   "g1": 20.6,
+   "nd2a": 18.8
+  },
+  "magic_total_fF": 745,
+  "magic_ncaps": 835,
+  "analytic_fF": {
+   "vss": 59.18,
+   "na": 51.73,
+   "nt": 51.16,
+   "vdd": 48.55,
+   "nb": 43.97,
+   "pb_fold": 38.63,
+   "out": 37.51,
+   "no": 35.93,
+   "nd1b": 30.42,
+   "nd2b": 29.81,
+   "pb_tail": 26.66,
+   "nb_cascn": 24.54,
+   "nd2a": 19.55,
+   "nd1a": 18.87,
+   "nd2c": 18.49,
+   "nd1c": 18.19,
+   "g2": 16.08,
+   "g1": 15.41
+  },
+  "analytic_total_fF": 585
+ },
+ "postlayout": {
+  "caps_fF": {
+   "nt": 59.3,
+   "na": 53.2,
+   "nb": 43.7,
+   "pb_fold": 40.0,
+   "out": 38.6,
+   "nd1b": 34.5,
+   "nd2b": 33.7,
+   "pb_tail": 32.9,
+   "no": 31.2,
+   "nb_cascn": 27.5,
+   "nd1a": 22.9,
+   "nd2c": 22.8,
+   "nd1c": 22.5,
+   "g2": 21.4,
+   "g1": 20.6,
+   "nd2a": 18.8
+  },
+  "ac": {
+   "tt27_base": {
+    "gain_dB": 118.09,
+    "ugb_MHz": 10.435,
+    "pm_deg": 47.1
+   },
+   "ss105_base": {
+    "gain_dB": 112.19,
+    "ugb_MHz": 8.457,
+    "pm_deg": 38.9
+   },
+   "ffm40_base": {
+    "gain_dB": 114.25,
+    "ugb_MHz": 12.535,
+    "pm_deg": 48.9
+   },
+   "ff105_base": {
+    "gain_dB": 104.77,
+    "ugb_MHz": 9.4,
+    "pm_deg": 47.8
+   },
+   "tt27_pex": {
+    "gain_dB": 118.04,
+    "ugb_MHz": 10.041,
+    "pm_deg": 45.4
+   },
+   "ss105_pex": {
+    "gain_dB": 112.17,
+    "ugb_MHz": 8.148,
+    "pm_deg": 37.4
+   },
+   "ffm40_pex": {
+    "gain_dB": 114.23,
+    "ugb_MHz": 12.05,
+    "pm_deg": 47.0
+   },
+   "ff105_pex": {
+    "gain_dB": 104.77,
+    "ugb_MHz": 9.024,
+    "pm_deg": 45.8
+   },
+   "tt27_pex_bulkvss": {
+    "gain_dB": 110.58,
+    "ugb_MHz": 9.946,
+    "pm_deg": 47.5
+   },
+   "ss105_pex_bulkvss": {
+    "gain_dB": 107.27,
+    "ugb_MHz": 8.052,
+    "pm_deg": 38.9
+   },
+   "ffm40_pex_bulkvss": {
+    "gain_dB": 110.18,
+    "ugb_MHz": 12.0,
+    "pm_deg": 50.1
+   },
+   "ff105_pex_bulkvss": {
+    "gain_dB": 107.25,
+    "ugb_MHz": 9.029,
+    "pm_deg": 48.9
+   },
+   "tt27_pex_ndonly": {
+    "gain_dB": 118.06,
+    "ugb_MHz": 10.171,
+    "pm_deg": 45.7
+   },
+   "ss105_pex_ndonly": {
+    "gain_dB": 112.18,
+    "ugb_MHz": 8.26,
+    "pm_deg": 37.8
+   },
+   "ffm40_pex_ndonly": {
+    "gain_dB": 114.24,
+    "ugb_MHz": 12.205,
+    "pm_deg": 47.2
+   },
+   "ff105_pex_ndonly": {
+    "gain_dB": 104.77,
+    "ugb_MHz": 9.141,
+    "pm_deg": 46.0
+   }
+  },
+  "slew": {}
+ },
+ "slew": "NOT_RUN (tran deck >5min under parallel load, killed; AC complete 16 decks)",
+ "sha256": {
+  "ota042_core_lv.gds": "2cfc02b2fd493e59bac2da0948e8f2890c57006cba4a2dd6ce5027f52883c91f",
+  "ota042_fill_lv.gds": "25206e7e099d8f6b77d2efdea56f907246a90bf22408c16464ae7b6eaa57cb70",
+  "gen042.py": "21bbf312da6626a12d2e95d500e5e23b0da736ca86bb415017b7454baa37b504",
+  "fit042.py": "eb839c62c8bb624849333274289b41de27c6eadd51b75e70c2d30821a3432ae4",
+  "postlayout042.py": "5ddb5bc451bc6cbff09c13de54fefa82b6f4b61aa446edd9323eb79892758bda"
+ }
+}
