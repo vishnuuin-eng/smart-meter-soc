@@ -1,0 +1,60 @@
+{
+ "sar_measnoise_0uV": {
+  "resid_mean_uV": -0.1,
+  "resid_sd_uV": 24.5,
+  "resid_p99abs_uV": 42.1,
+  "clip_frac": 0.0
+ },
+ "sar_measnoise_10uV": {
+  "resid_mean_uV": -0.2,
+  "resid_sd_uV": 26.5,
+  "resid_p99abs_uV": 55.8,
+  "clip_frac": 0.0
+ },
+ "sar_measnoise_25uV": {
+  "resid_mean_uV": -0.1,
+  "resid_sd_uV": 35.0,
+  "resid_p99abs_uV": 85.9,
+  "clip_frac": 0.0
+ },
+ "sar_measnoise_50uV": {
+  "resid_mean_uV": 0.2,
+  "resid_sd_uV": 52.3,
+  "resid_p99abs_uV": 132.7,
+  "clip_frac": 0.0
+ },
+ "sar_measnoise_100uV": {
+  "resid_mean_uV": 0.4,
+  "resid_sd_uV": 87.1,
+  "resid_p99abs_uV": 229.3,
+  "clip_frac": 0.0
+ },
+ "pga_digital_cal_measnoise_2uV": {
+  "resid_sd_inref_uV": 7.14,
+  "screen_3sd_uV": 21.4,
+  "range_needed_3sd_plus_nominal_uV": 547
+ },
+ "pga_digital_cal_measnoise_5uV": {
+  "resid_sd_inref_uV": 8.48,
+  "screen_3sd_uV": 25.5,
+  "range_needed_3sd_plus_nominal_uV": 547
+ },
+ "pga_digital_cal_measnoise_10uV": {
+  "resid_sd_inref_uV": 12.12,
+  "screen_3sd_uV": 36.4,
+  "range_needed_3sd_plus_nominal_uV": 547
+ },
+ "pga_digital_cal_measnoise_20uV": {
+  "resid_sd_inref_uV": 21.14,
+  "screen_3sd_uV": 63.4,
+  "range_needed_3sd_plus_nominal_uV": 547
+ },
+ "cal_averaging": {
+  "tau_1ms": 0.61,
+  "tau_5ms": 0.27,
+  "tau_10ms": 0.19,
+  "tau_50ms": 0.09,
+  "tau_100ms": 0.06
+ },
+ "note": "SAR resid incl half-LSB quantisation; meas noise = std of averaged D sign measurement. PGA cal PSD approx from 045 LPF50k total, labelled estimate."
+}
