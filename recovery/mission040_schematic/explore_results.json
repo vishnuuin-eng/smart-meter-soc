@@ -1,0 +1,992 @@
+{
+ "base": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3100.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": -174.3,
+   "min_margin_mV": -174.3,
+   "min_dev": "xmtail",
+   "tail_id_uA": 66.4,
+   "branch_uA": 8.66,
+   "nt_V": 2.698,
+   "gm_in_uS": 240.5
+  },
+  "ssm40": {
+   "idd_mA": 0.1273,
+   "tail_margin_mV": -163.3,
+   "min_margin_mV": -163.3,
+   "min_dev": "xmtail",
+   "tail_id_uA": 63.3,
+   "branch_uA": 10.09,
+   "nt_V": 2.793,
+   "gm_in_uS": 311.8
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 267.1,
+   "min_margin_mV": 267.1,
+   "min_dev": "xmtail",
+   "tail_id_uA": 71.5,
+   "branch_uA": 6.13,
+   "nt_V": 2.63,
+   "gm_in_uS": 300.3
+  },
+  "ac_ss105": {
+   "gain_dB": 105.72,
+   "ugb_MHz": 6.82,
+   "pm_deg": 39.2,
+   "gain_500Hz_dB": 84.95
+  },
+  "ac_tt27": {
+   "gain_dB": 119.15,
+   "ugb_MHz": 8.594,
+   "pm_deg": 40.5,
+   "gain_500Hz_dB": 89.55
+  }
+ },
+ "tail12_d2": {
+  "params": {
+   "tail_m": 12,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 2,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3240.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": -31.1,
+   "min_margin_mV": -31.1,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.9,
+   "branch_uA": 6.9,
+   "nt_V": 2.705,
+   "gm_in_uS": 247.6
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": -55.4,
+   "min_margin_mV": -55.4,
+   "min_dev": "xmtail",
+   "tail_id_uA": 68.0,
+   "branch_uA": 7.71,
+   "nt_V": 2.8,
+   "gm_in_uS": 324.1
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 393.4,
+   "min_margin_mV": 393.4,
+   "min_dev": "xmtail",
+   "tail_id_uA": 71.6,
+   "branch_uA": 6.07,
+   "nt_V": 2.63,
+   "gm_in_uS": 300.6
+  },
+  "ac_ss105": {
+   "gain_dB": 113.7,
+   "ugb_MHz": 6.931,
+   "pm_deg": 33.6,
+   "gain_500Hz_dB": 86.69
+  },
+  "ac_tt27": {
+   "gain_dB": 119.23,
+   "ugb_MHz": 8.539,
+   "pm_deg": 40.4,
+   "gain_500Hz_dB": 89.57
+  }
+ },
+ "tail18_d3": {
+  "params": {
+   "tail_m": 18,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 3,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3380.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": 34.6,
+   "min_margin_mV": 34.6,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.6,
+   "branch_uA": 6.57,
+   "nt_V": 2.706,
+   "gm_in_uS": 248.9
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": -6.4,
+   "min_margin_mV": -6.4,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.3,
+   "branch_uA": 7.09,
+   "nt_V": 2.802,
+   "gm_in_uS": 327.2
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 449.5,
+   "min_margin_mV": 410.2,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.7,
+   "branch_uA": 6.05,
+   "nt_V": 2.631,
+   "gm_in_uS": 300.7
+  },
+  "ac_ss105": {
+   "gain_dB": 116.45,
+   "ugb_MHz": 6.94,
+   "pm_deg": 32.0,
+   "gain_500Hz_dB": 87.3
+  },
+  "ac_tt27": {
+   "gain_dB": 119.26,
+   "ugb_MHz": 8.494,
+   "pm_deg": 40.4,
+   "gain_500Hz_dB": 89.57
+  }
+ },
+ "tail24_d4": {
+  "params": {
+   "tail_m": 24,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 4,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3520.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": 74.7,
+   "min_margin_mV": 74.7,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.8,
+   "branch_uA": 6.46,
+   "nt_V": 2.707,
+   "gm_in_uS": 249.3
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": 23.5,
+   "min_margin_mV": 23.5,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.8,
+   "branch_uA": 6.85,
+   "nt_V": 2.803,
+   "gm_in_uS": 328.4
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 483.4,
+   "min_margin_mV": 410.4,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.7,
+   "branch_uA": 6.03,
+   "nt_V": 2.631,
+   "gm_in_uS": 300.7
+  },
+  "ac_ss105": {
+   "gain_dB": 117.43,
+   "ugb_MHz": 6.924,
+   "pm_deg": 31.6,
+   "gain_500Hz_dB": 87.52
+  },
+  "ac_tt27": {
+   "gain_dB": 119.28,
+   "ugb_MHz": 8.455,
+   "pm_deg": 40.4,
+   "gain_500Hz_dB": 89.57
+  }
+ },
+ "tail6L1_d1L1": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 1.0,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 1.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3030.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": -10.8,
+   "min_margin_mV": -10.8,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.0,
+   "branch_uA": 7.35,
+   "nt_V": 2.703,
+   "gm_in_uS": 245.8
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": -39.3,
+   "min_margin_mV": -39.3,
+   "min_dev": "xmtail",
+   "tail_id_uA": 66.8,
+   "branch_uA": 8.33,
+   "nt_V": 2.798,
+   "gm_in_uS": 320.9
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 410.2,
+   "min_margin_mV": 408.0,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.3,
+   "branch_uA": 6.23,
+   "nt_V": 2.63,
+   "gm_in_uS": 299.8
+  },
+  "ac_ss105": {
+   "gain_dB": 112.66,
+   "ugb_MHz": 7.049,
+   "pm_deg": 33.9,
+   "gain_500Hz_dB": 86.57
+  },
+  "ac_tt27": {
+   "gain_dB": 118.95,
+   "ugb_MHz": 8.613,
+   "pm_deg": 40.6,
+   "gain_500Hz_dB": 89.49
+  }
+ },
+ "tail12L1_d2L1": {
+  "params": {
+   "tail_m": 12,
+   "tail_l": 1.0,
+   "in_m": 10,
+   "diode_m": 2,
+   "diode_l": 1.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3100.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": 90.3,
+   "min_margin_mV": 90.3,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.0,
+   "branch_uA": 6.85,
+   "nt_V": 2.705,
+   "gm_in_uS": 247.8
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": 35.8,
+   "min_margin_mV": 35.8,
+   "min_dev": "xmtail",
+   "tail_id_uA": 68.6,
+   "branch_uA": 7.44,
+   "nt_V": 2.801,
+   "gm_in_uS": 325.5
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 496.0,
+   "min_margin_mV": 408.8,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.5,
+   "branch_uA": 6.16,
+   "nt_V": 2.63,
+   "gm_in_uS": 300.2
+  },
+  "ac_ss105": {
+   "gain_dB": 116.51,
+   "ugb_MHz": 7.058,
+   "pm_deg": 31.6,
+   "gain_500Hz_dB": 87.38
+  },
+  "ac_tt27": {
+   "gain_dB": 119.03,
+   "ugb_MHz": 8.553,
+   "pm_deg": 40.3,
+   "gain_500Hz_dB": 89.5
+  }
+ },
+ "tail10L1_ipb7p2": {
+  "params": {
+   "tail_m": 10,
+   "tail_l": 1.0,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 1.0,
+   "ipb_u": 7.2,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3070.0,
+  "ss105": {
+   "idd_mA": 0.1236,
+   "tail_margin_mV": 66.5,
+   "min_margin_mV": 66.5,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.9,
+   "branch_uA": 6.92,
+   "nt_V": 2.705,
+   "gm_in_uS": 247.5
+  },
+  "ssm40": {
+   "idd_mA": 0.1226,
+   "tail_margin_mV": 18.2,
+   "min_margin_mV": 18.2,
+   "min_dev": "xmtail",
+   "tail_id_uA": 68.3,
+   "branch_uA": 7.58,
+   "nt_V": 2.8,
+   "gm_in_uS": 324.8
+  },
+  "tt27": {
+   "idd_mA": 0.1249,
+   "tail_margin_mV": 476.0,
+   "min_margin_mV": 408.7,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.4,
+   "branch_uA": 6.18,
+   "nt_V": 2.63,
+   "gm_in_uS": 300.1
+  },
+  "ac_ss105": {
+   "gain_dB": 115.92,
+   "ugb_MHz": 7.026,
+   "pm_deg": 31.9,
+   "gain_500Hz_dB": 87.26
+  },
+  "ac_tt27": {
+   "gain_dB": 119.02,
+   "ugb_MHz": 8.537,
+   "pm_deg": 40.4,
+   "gain_500Hz_dB": 89.5
+  }
+ },
+ "tail16L1p5_ipb9": {
+  "params": {
+   "tail_m": 16,
+   "tail_l": 1.5,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 1.5,
+   "ipb_u": 9.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3215.0,
+  "ss105": {
+   "idd_mA": 0.1561,
+   "tail_margin_mV": -170.3,
+   "min_margin_mV": -883.0,
+   "min_dev": "xmpc2",
+   "tail_id_uA": 114.4,
+   "branch_uA": 0.0,
+   "nt_V": 2.829,
+   "gm_in_uS": 361.3
+  },
+  "ssm40": {
+   "idd_mA": 0.1478,
+   "tail_margin_mV": -148.8,
+   "min_margin_mV": -827.3,
+   "min_dev": "xmpc2",
+   "tail_id_uA": 106.9,
+   "branch_uA": 0.0,
+   "nt_V": 2.882,
+   "gm_in_uS": 447.3
+  },
+  "tt27": {
+   "idd_mA": 0.1853,
+   "tail_margin_mV": 220.0,
+   "min_margin_mV": -896.7,
+   "min_dev": "xmpc2",
+   "tail_id_uA": 142.4,
+   "branch_uA": 0.0,
+   "nt_V": 2.791,
+   "gm_in_uS": 505.1
+  },
+  "ac_ss105": {
+   "gain_dB": -0.4,
+   "ugb_MHz": null,
+   "pm_deg": null,
+   "gain_500Hz_dB": -10.19
+  },
+  "ac_tt27": {
+   "gain_dB": 36.53,
+   "ugb_MHz": 0.0,
+   "pm_deg": 78.5,
+   "gain_500Hz_dB": -1.94
+  }
+ },
+ "in16": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 2.0,
+   "in_m": 16,
+   "diode_m": 1,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3340.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": -120.2,
+   "min_margin_mV": -120.2,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.1,
+   "branch_uA": 7.29,
+   "nt_V": 2.644,
+   "gm_in_uS": 298.8
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": -125.1,
+   "min_margin_mV": -125.1,
+   "min_dev": "xmtail",
+   "tail_id_uA": 67.0,
+   "branch_uA": 8.25,
+   "nt_V": 2.754,
+   "gm_in_uS": 396.9
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 317.5,
+   "min_margin_mV": 317.5,
+   "min_dev": "xmtail",
+   "tail_id_uA": 71.6,
+   "branch_uA": 6.1,
+   "nt_V": 2.58,
+   "gm_in_uS": 367.8
+  },
+  "ac_ss105": {
+   "gain_dB": 113.12,
+   "ugb_MHz": 7.429,
+   "pm_deg": 23.4,
+   "gain_500Hz_dB": 87.86
+  },
+  "ac_tt27": {
+   "gain_dB": 120.83,
+   "ugb_MHz": 9.415,
+   "pm_deg": 33.8,
+   "gain_500Hz_dB": 91.29
+  }
+ },
+ "in20": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 2.0,
+   "in_m": 20,
+   "diode_m": 1,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3500.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": -96.5,
+   "min_margin_mV": -96.5,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.8,
+   "branch_uA": 6.96,
+   "nt_V": 2.62,
+   "gm_in_uS": 326.7
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": -108.3,
+   "min_margin_mV": -108.3,
+   "min_dev": "xmtail",
+   "tail_id_uA": 68.0,
+   "branch_uA": 7.72,
+   "nt_V": 2.738,
+   "gm_in_uS": 439.5
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 338.3,
+   "min_margin_mV": 338.3,
+   "min_dev": "xmtail",
+   "tail_id_uA": 71.6,
+   "branch_uA": 6.08,
+   "nt_V": 2.559,
+   "gm_in_uS": 401.6
+  },
+  "ac_ss105": {
+   "gain_dB": 115.96,
+   "ugb_MHz": 7.488,
+   "pm_deg": 16.4,
+   "gain_500Hz_dB": 89.05
+  },
+  "ac_tt27": {
+   "gain_dB": 121.53,
+   "ugb_MHz": 9.678,
+   "pm_deg": 30.0,
+   "gain_500Hz_dB": 92.04
+  }
+ },
+ "tail12_in16": {
+  "params": {
+   "tail_m": 12,
+   "tail_l": 2.0,
+   "in_m": 16,
+   "diode_m": 2,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3480.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": 27.6,
+   "min_margin_mV": 27.6,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.8,
+   "branch_uA": 6.48,
+   "nt_V": 2.646,
+   "gm_in_uS": 303.1
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": -13.2,
+   "min_margin_mV": -13.2,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.7,
+   "branch_uA": 6.87,
+   "nt_V": 2.758,
+   "gm_in_uS": 406.2
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 443.9,
+   "min_margin_mV": 410.3,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.7,
+   "branch_uA": 6.04,
+   "nt_V": 2.58,
+   "gm_in_uS": 368.2
+  },
+  "ac_ss105": {
+   "gain_dB": 118.94,
+   "ugb_MHz": 7.416,
+   "pm_deg": 20.2,
+   "gain_500Hz_dB": 89.16
+  },
+  "ac_tt27": {
+   "gain_dB": 120.9,
+   "ugb_MHz": 9.36,
+   "pm_deg": 33.8,
+   "gain_500Hz_dB": 91.31
+  }
+ },
+ "ipb9_inb7p875": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 2.0,
+   "ipb_u": 9.0,
+   "inb_u": 7.875,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3100.0,
+  "ss105": {
+   "idd_mA": 0.1045,
+   "tail_margin_mV": -74.1,
+   "min_margin_mV": -74.1,
+   "min_dev": "xmtail",
+   "tail_id_uA": 52.2,
+   "branch_uA": 5.28,
+   "nt_V": 2.667,
+   "gm_in_uS": 209.4
+  },
+  "ssm40": {
+   "idd_mA": 0.1035,
+   "tail_margin_mV": -89.2,
+   "min_margin_mV": -89.2,
+   "min_dev": "xmtail",
+   "tail_id_uA": 50.8,
+   "branch_uA": 5.9,
+   "nt_V": 2.771,
+   "gm_in_uS": 276.7
+  },
+  "tt27": {
+   "idd_mA": 0.1057,
+   "tail_margin_mV": 357.1,
+   "min_margin_mV": 357.1,
+   "min_dev": "xmtail",
+   "tail_id_uA": 53.7,
+   "branch_uA": 4.57,
+   "nt_V": 2.598,
+   "gm_in_uS": 255.8
+  },
+  "ac_ss105": {
+   "gain_dB": 115.6,
+   "ugb_MHz": 5.955,
+   "pm_deg": 36.5,
+   "gain_500Hz_dB": 85.25
+  },
+  "ac_tt27": {
+   "gain_dB": 119.93,
+   "ugb_MHz": 7.266,
+   "pm_deg": 41.8,
+   "gain_500Hz_dB": 88.18
+  }
+ },
+ "ipb6_inb5p25": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 2.0,
+   "ipb_u": 6.0,
+   "inb_u": 5.25,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3100.0,
+  "ss105": {
+   "idd_mA": 0.0806,
+   "tail_margin_mV": 52.3,
+   "min_margin_mV": 52.3,
+   "min_dev": "xmtail",
+   "tail_id_uA": 35.5,
+   "branch_uA": 3.22,
+   "nt_V": 2.622,
+   "gm_in_uS": 165.0
+  },
+  "ssm40": {
+   "idd_mA": 0.0796,
+   "tail_margin_mV": 4.7,
+   "min_margin_mV": 4.7,
+   "min_dev": "xmtail",
+   "tail_id_uA": 35.0,
+   "branch_uA": 3.35,
+   "nt_V": 2.74,
+   "gm_in_uS": 223.7
+  },
+  "tt27": {
+   "idd_mA": 0.0818,
+   "tail_margin_mV": 464.7,
+   "min_margin_mV": 464.7,
+   "min_dev": "xmtail",
+   "tail_id_uA": 35.9,
+   "branch_uA": 3.03,
+   "nt_V": 2.559,
+   "gm_in_uS": 201.0
+  },
+  "ac_ss105": {
+   "gain_dB": 117.64,
+   "ugb_MHz": 4.685,
+   "pm_deg": 37.4,
+   "gain_500Hz_dB": 84.14
+  },
+  "ac_tt27": {
+   "gain_dB": 119.39,
+   "ugb_MHz": 5.649,
+   "pm_deg": 43.6,
+   "gain_500Hz_dB": 86.1
+  }
+ },
+ "cm150": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.5
+  },
+  "area_gate_bias_um2": 3100.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": -33.3,
+   "min_margin_mV": -33.3,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.7,
+   "branch_uA": 6.51,
+   "nt_V": 2.557,
+   "gm_in_uS": 249.1
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": -24.4,
+   "min_margin_mV": -24.4,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.3,
+   "branch_uA": 6.59,
+   "nt_V": 2.654,
+   "gm_in_uS": 329.7
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 416.7,
+   "min_margin_mV": 410.3,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.7,
+   "branch_uA": 6.04,
+   "nt_V": 2.481,
+   "gm_in_uS": 300.6
+  },
+  "ac_ss105": {
+   "gain_dB": 118.48,
+   "ugb_MHz": 7.166,
+   "pm_deg": 36.4,
+   "gain_500Hz_dB": 87.49
+  },
+  "ac_tt27": {
+   "gain_dB": 119.14,
+   "ugb_MHz": 8.591,
+   "pm_deg": 41.5,
+   "gain_500Hz_dB": 89.58
+  }
+ },
+ "cm145": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.45
+  },
+  "area_gate_bias_um2": 3100.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": 16.0,
+   "min_margin_mV": 16.0,
+   "min_dev": "xmtail",
+   "tail_id_uA": 71.0,
+   "branch_uA": 6.36,
+   "nt_V": 2.507,
+   "gm_in_uS": 249.7
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": 25.0,
+   "min_margin_mV": 25.0,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.7,
+   "branch_uA": 6.39,
+   "nt_V": 2.604,
+   "gm_in_uS": 330.6
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 466.6,
+   "min_margin_mV": 410.5,
+   "min_dev": "xmnf2",
+   "tail_id_uA": 71.8,
+   "branch_uA": 6.02,
+   "nt_V": 2.431,
+   "gm_in_uS": 300.7
+  },
+  "ac_ss105": {
+   "gain_dB": 119.5,
+   "ugb_MHz": 7.196,
+   "pm_deg": 36.9,
+   "gain_500Hz_dB": 87.72
+  },
+  "ac_tt27": {
+   "gain_dB": 119.09,
+   "ugb_MHz": 8.59,
+   "pm_deg": 41.7,
+   "gain_500Hz_dB": 89.58
+  }
+ },
+ "cm140": {
+  "params": {
+   "tail_m": 6,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 1,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.4
+  },
+  "area_gate_bias_um2": 3100.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": 65.6,
+   "min_margin_mV": 65.6,
+   "min_dev": "xmtail",
+   "tail_id_uA": 71.2,
+   "branch_uA": 6.27,
+   "nt_V": 2.458,
+   "gm_in_uS": 250.0
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": 74.6,
+   "min_margin_mV": 74.6,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.9,
+   "branch_uA": 6.27,
+   "nt_V": 2.555,
+   "gm_in_uS": 331.1
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 516.4,
+   "min_margin_mV": 410.8,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.8,
+   "branch_uA": 5.99,
+   "nt_V": 2.381,
+   "gm_in_uS": 300.7
+  },
+  "ac_ss105": {
+   "gain_dB": 119.94,
+   "ugb_MHz": 7.213,
+   "pm_deg": 37.6,
+   "gain_500Hz_dB": 87.83
+  },
+  "ac_tt27": {
+   "gain_dB": 119.01,
+   "ugb_MHz": 8.588,
+   "pm_deg": 41.9,
+   "gain_500Hz_dB": 89.59
+  }
+ },
+ "cm155_tail12": {
+  "params": {
+   "tail_m": 12,
+   "tail_l": 2.0,
+   "in_m": 10,
+   "diode_m": 2,
+   "diode_l": 2.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.55
+  },
+  "area_gate_bias_um2": 3240.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": 66.6,
+   "min_margin_mV": 66.6,
+   "min_dev": "xmtail",
+   "tail_id_uA": 71.0,
+   "branch_uA": 6.36,
+   "nt_V": 2.607,
+   "gm_in_uS": 249.7
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": 40.7,
+   "min_margin_mV": 40.7,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.5,
+   "branch_uA": 6.48,
+   "nt_V": 2.704,
+   "gm_in_uS": 330.2
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 493.2,
+   "min_margin_mV": 410.6,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.8,
+   "branch_uA": 6.01,
+   "nt_V": 2.531,
+   "gm_in_uS": 300.8
+  },
+  "ac_ss105": {
+   "gain_dB": 119.06,
+   "ugb_MHz": 7.101,
+   "pm_deg": 34.5,
+   "gain_500Hz_dB": 87.7
+  },
+  "ac_tt27": {
+   "gain_dB": 119.23,
+   "ugb_MHz": 8.538,
+   "pm_deg": 41.1,
+   "gain_500Hz_dB": 89.58
+  }
+ },
+ "tail12L1_in12": {
+  "params": {
+   "tail_m": 12,
+   "tail_l": 1.0,
+   "in_m": 12,
+   "diode_m": 2,
+   "diode_l": 1.0,
+   "ipb_u": 12.0,
+   "inb_u": 10.5,
+   "cm": 1.65
+  },
+  "area_gate_bias_um2": 3180.0,
+  "ss105": {
+   "idd_mA": 0.1284,
+   "tail_margin_mV": 114.7,
+   "min_margin_mV": 114.7,
+   "min_dev": "xmtail",
+   "tail_id_uA": 70.2,
+   "branch_uA": 6.74,
+   "nt_V": 2.681,
+   "gm_in_uS": 268.5
+  },
+  "ssm40": {
+   "idd_mA": 0.1274,
+   "tail_margin_mV": 53.7,
+   "min_margin_mV": 53.7,
+   "min_dev": "xmtail",
+   "tail_id_uA": 69.0,
+   "branch_uA": 7.24,
+   "nt_V": 2.783,
+   "gm_in_uS": 355.3
+  },
+  "tt27": {
+   "idd_mA": 0.1297,
+   "tail_margin_mV": 516.8,
+   "min_margin_mV": 409.1,
+   "min_dev": "xmnf1",
+   "tail_id_uA": 71.5,
+   "branch_uA": 6.14,
+   "nt_V": 2.609,
+   "gm_in_uS": 325.7
+  },
+  "ac_ss105": {
+   "gain_dB": 117.87,
+   "ugb_MHz": 7.274,
+   "pm_deg": 27.0,
+   "gain_500Hz_dB": 88.2
+  },
+  "ac_tt27": {
+   "gain_dB": 119.72,
+   "ugb_MHz": 8.901,
+   "pm_deg": 38.0,
+   "gain_500Hz_dB": 90.21
+  }
+ }
+}
