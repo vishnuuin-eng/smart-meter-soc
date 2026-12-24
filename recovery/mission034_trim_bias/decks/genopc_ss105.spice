@@ -1,0 +1,42 @@
+genopc_ss105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.options temp=105
+.subckt trim_bias_gen034c vdd vss vref nb_trim_i dis_trim_b
+Xinv_p en_b dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xinv_n en_b dis_trim_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xmp_ref vx pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_out nb_trim_i pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=16 par=16
+XRset vx vss vdd ppolyf_u r_length=6785.7u r_width=2u
+Xnb_diode nb_trim_i nb_trim_i vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+Xmp_mir_d nd_d nd_d vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_mir_o pb_mir nd_d vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmn_inp pb_mir vref nt vss nfet_03v3 w=2u l=5u m=1 par=1
+Xmn_inn nd_d vx nt vss nfet_03v3 w=2u l=5u m=1 par=1
+Xmn_tail nt nbias vss vss nfet_03v3 w=5u l=2u m=1 par=1
+XRbias vdd nbias_r vss ppolyf_u_1k r_length=5600u r_width=2u
+Xmn_bias_en nbias_r dis_trim_b nbias vss nfet_03v3 w=5u l=0.5u m=1 par=1
+Xnbias_diode nbias nbias vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+Xccomp vdd pb_mir vdd vdd pfet_03v3 w=20u l=20u m=1 par=1
+Xpd_nb nb_trim_i en_b vss vss nfet_03v3 w=2u l=0.5u m=2 par=2
+Xpd_vx vx en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpd_nbias nbias en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpu_pb pb_mir dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends trim_bias_gen034c
+.subckt trim_ref_shared vdd vss pb_trim_p nb_trim_i dis_trim_b
+Xref_p pb_trim_p pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=16 par=16
+Xref_sink pb_trim_p nb_trim_i vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+Xref_off pb_trim_p dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends trim_ref_shared
+Vdd vdd 0 3.0
+Vref vref 0 1.216
+Vdis dis_trim_b 0 3.0
+Xgen vdd 0 vref nb_trim_i dis_trim_b trim_bias_gen034c
+Xtrimref vdd 0 pb_trim_p nb_trim_i dis_trim_b trim_ref_shared
+.control
+op
+print i(vdd) v(nb_trim_i) v(pb_trim_p) v(xgen.vx) v(xgen.pb_mir) v(xgen.nbias) v(xgen.nt) v(xgen.nd_d)
+print @m.xgen.xmp_out.m0[id] @m.xgen.xmp_ref.m0[id] @m.xgen.xnb_diode.m0[id] @m.xgen.xmn_tail.m0[id] @m.xtrimref.xref_sink.m0[id] @m.xtrimref.xref_p.m0[id]
+.endc
+.end

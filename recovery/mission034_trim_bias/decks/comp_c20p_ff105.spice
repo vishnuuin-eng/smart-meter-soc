@@ -1,0 +1,63 @@
+comp_c20p_ff105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.options temp=105 abstol=1e-10
+.subckt trim_bias_gen028 vdd vss vref nb_trim_i dis_trim_b
+* ---- enable inverter: en_b = NOT dis_trim_b ----
+Xinv_p en_b dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xinv_n en_b dis_trim_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+* ---- PMOS mirror legs: ref m4 -> out m16, ratio 4 [P] ----
+Xmp_ref vx pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_out nb_trim_i pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=16 par=16
+* ---- Rset: 1187.5 sq x 1k/sq [M sheet] = 1.1875M tt [E] ----
+XRset vx vss vdd ppolyf_u_1k r_length=2375u r_width=2u
+* ---- nb_trim_i diode: identical to Xref_sink geometry [M026] ----
+Xnb_diode nb_trim_i nb_trim_i vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+* ---- independent bias: resistor-fed PMOS diode pb_tail [P] ----
+* diode m8=2.048uA nominal [E]; XRbias=(vdd-Vsg)/I=2.6/2.048u
+* =1.2695M=1269.5sq @3.6V tt [E/U]; enable switch cuts it in reset
+Xmp_bias_diode pb_tail pb_tail vdd vdd pfet_03v3 w=0.6u l=6u m=8 par=8
+XRbias pb_tail nbias_r vdd ppolyf_u_1k r_length=2539u r_width=2u
+Xmn_bias_en nbias_r dis_trim_b vss vss nfet_03v3 w=5u l=0.5u m=1 par=1
+* ---- servo stage 1: PMOS pair, high-side PMOS tail source ----
+* diode load under vref input, output nd_out under vx input
+* (sign derivation in header/README) [E/U]
+Xmp_tail nt pb_tail vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_inp nd_d vref nt vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmp_inn nd_out vx nt vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmn_mir_d nd_d nd_d vss vss nfet_03v3 w=5u l=2u m=2 par=2
+Xmn_mir_o nd_out nd_d vss vss nfet_03v3 w=5u l=2u m=2 par=2
+* ---- servo stage 2: NMOS CS sinks pb_mir vs PMOS load m1 ----
+* Xmn_cs W/L=1.1/31.6 targets nd_out~=nd_d~=0.85V at 256nA
+* (1/16 of diode current at 1/16 diode W/L) [E/U placeholder]
+Xmp_csload pb_mir pb_tail vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xmn_cs pb_mir nd_out vss vss nfet_03v3 w=1.1u l=31.6u m=1 par=1
+* compensation placeholder caps [P/U stability]
+Ccomp pb_mir vdd 20p
+Xccomp2 nd_out vss vss vss nfet_03v3 w=2u l=2u m=1 par=1
+* ---- disable/reset pulldown/pullup (dis_trim_b=0) ----
+Xpd_nb nb_trim_i en_b vss vss nfet_03v3 w=2u l=0.5u m=2 par=2
+Xpd_vx vx en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpd_ndd nd_d en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpd_ndout nd_out en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpu_pb pb_mir dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xpu_pbtail pb_tail dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends trim_bias_gen028
+.subckt trim_ref_shared vdd vss pb_trim_p nb_trim_i dis_trim_b
+Xref_p pb_trim_p pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=16 par=16
+Xref_sink pb_trim_p nb_trim_i vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+Xref_off pb_trim_p dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends trim_ref_shared
+Vdd vdd 0 PWL(0 0 10u 3.6 300u 3.6)
+Vref vref 0 PWL(0 0 20u 0 30u 1.216 300u 1.216)
+Vdis dis_trim_b 0 PWL(0 0 50u 0 51u 3.6 300u 3.6)
+Xgen vdd 0 vref nb_trim_i dis_trim_b trim_bias_gen028
+Xtrimref vdd 0 pb_trim_p nb_trim_i dis_trim_b trim_ref_shared
+.tran 50n 300u 0 50n uic
+.control
+run
+set filetype=ascii
+write raw/comp_c20p_ff105.raw i(vdd) v(nb_trim_i) v(xgen.vx) v(xgen.pb_mir)
+.endc
+.end
