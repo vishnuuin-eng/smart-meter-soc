@@ -1,0 +1,27 @@
+* trim_bias_gen034c - Mission034 iteration replacing trim_bias_gen028 servo.
+* Single-stage NMOS-pair servo (diode PMOS mirror under vx, output pb_mir
+* under vref), XRset ppolyf_u 3392.9sq nominal (scale by Rset trim:
+* ff x1.219 / ss x0.8125 / tt x0.975 measured, per-die trim required),
+* Ccomp MOS pfet 20x20. Pins vdd vss vref nb_trim_i dis_trim_b.
+* Evidence: CHECKPOINT.md / results034.json. NOT adopted, production HOLD.
+.subckt trim_bias_gen034c vdd vss vref nb_trim_i dis_trim_b
+Xinv_p en_b dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xinv_n en_b dis_trim_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xmp_ref vx pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_out nb_trim_i pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=16 par=16
+XRset vx vss vdd ppolyf_u r_length=6785.7u r_width=2u
+Xnb_diode nb_trim_i nb_trim_i vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+Xmp_mir_d nd_d nd_d vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_mir_o pb_mir nd_d vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmn_inp pb_mir vref nt vss nfet_03v3 w=2u l=5u m=1 par=1
+Xmn_inn nd_d vx nt vss nfet_03v3 w=2u l=5u m=1 par=1
+Xmn_tail nt nbias vss vss nfet_03v3 w=5u l=2u m=1 par=1
+XRbias vdd nbias_r vss ppolyf_u_1k r_length=5600u r_width=2u
+Xmn_bias_en nbias_r dis_trim_b nbias vss nfet_03v3 w=5u l=0.5u m=1 par=1
+Xnbias_diode nbias nbias vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+Xccomp vdd pb_mir vdd vdd pfet_03v3 w=20u l=20u m=1 par=1
+Xpd_nb nb_trim_i en_b vss vss nfet_03v3 w=2u l=0.5u m=2 par=2
+Xpd_vx vx en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpd_nbias nbias en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpu_pb pb_mir dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends trim_bias_gen034c
