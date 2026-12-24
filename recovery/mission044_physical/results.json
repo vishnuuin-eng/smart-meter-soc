@@ -1,0 +1,246 @@
+{
+ "verdict": "CONDITIONAL_PASS physical slice; aux devices drawn in restated keepout 18690 (trim/steer/bias-pfet/chop complete, bias-R/Cnb/bias-nfet/ccomp do not fit); DRC 7 density/dummy only; RC PEX BLOCKED; production HOLD",
+ "keepout_restated_um2": 18690,
+ "bbox_um": [
+  153.7,
+  121.6
+ ],
+ "cm_freeze_V": 1.7,
+ "deck_cm_V": 1.65,
+ "gds": "ota044_aux_geom.gds",
+ "gds_sha256": "970b138cd773acb36f06bb409ccf114d02805472207c686d19bc0e7aa91633aa",
+ "screenshot_nofill": "ota044_aux_geom_nofill.png + ota044_aux_geom_nofill.svg",
+ "aux_placed": {
+  "CHOPa": {
+   "tg_n": 2,
+   "tg_p": 2,
+   "branch_n": 2,
+   "clamp_n_W10": 2,
+   "fits_marker": true
+  },
+  "CHOPb": {
+   "tg_n": 2,
+   "tg_p": 2,
+   "branch_n": 2,
+   "clamp_n_W10": 2,
+   "fits_marker": true
+  },
+  "TRIMa": {
+   "units_placed": 12,
+   "units_needed": 16,
+   "steer_placed": 24,
+   "steer_needed": 47,
+   "fits_marker": false,
+   "note": "shared-diffusion arrays pitch1.2; sel[93] routing/pins NOT drawn; overflow drawn in spare strip (see strip_overflow)"
+  },
+  "TRIMb": {
+   "units_placed": 12,
+   "units_needed": 15,
+   "steer_placed": 24,
+   "steer_needed": 46,
+   "fits_marker": false,
+   "note": "shared-diffusion arrays pitch1.2; sel[93] routing/pins NOT drawn; overflow drawn in spare strip (see strip_overflow)"
+  },
+  "BIASa": {
+   "pfet_fingers_placed": 10,
+   "pfet_fingers_needed_half": 22,
+   "resistor_serpentine_len_um_per_half": 26.0,
+   "resistor_need_total_um": 12218.4,
+   "ccomp_20x20_drawn": false,
+   "fits_marker": false,
+   "note": "nfet sinks/diff/tail/ccomp not placed: no room after mirror+serpentine stub"
+  },
+  "BIASb": {
+   "pfet_fingers_placed": 10,
+   "pfet_fingers_needed_half": 22,
+   "resistor_serpentine_len_um_per_half": 26.0,
+   "resistor_need_total_um": 12218.4,
+   "ccomp_20x20_drawn": false,
+   "fits_marker": false,
+   "note": "nfet sinks/diff/tail/ccomp not placed: no room after mirror+serpentine stub"
+  },
+  "CAPa": {
+   "plate_um2": 440.0,
+   "cap_pF_at_1f0": 0.44,
+   "cap_pF_at_1f5": 0.66,
+   "cap_pF_at_2f0": 0.88
+  },
+  "CAPb": {
+   "plate_um2": 440.0,
+   "cap_pF_at_1f0": 0.44,
+   "cap_pF_at_1f5": 0.66,
+   "cap_pF_at_2f0": 0.88
+  },
+  "strip_overflow": {
+   "pfet_placed": 31,
+   "pfet_needed": 31,
+   "steer_placed": 45,
+   "steer_needed": 45,
+   "note": "trim units 24+7=31/31, bias pfet 20+24=44/44, steer 48+45=93/93 drawn in keepout; sel/bias routing NOT drawn, taps unrouted"
+  }
+ },
+ "coverage_pct": {
+  "COMP": 38.86,
+  "POLY": 21.76,
+  "M1": 11.4,
+  "M2": 6.3,
+  "M3": 8.88,
+  "M4": 1.72,
+  "M5": 6.77,
+  "MT": 4.71
+ },
+ "window30": {
+  "COMP": {
+   "max_pct": 62.4,
+   "at": [
+    5.0,
+    20.8
+   ]
+  },
+  "POLY": {
+   "max_pct": 49.3,
+   "at": [
+    30.0,
+    25.8
+   ]
+  }
+ },
+ "window50": {
+  "COMP": {
+   "max_pct": 57.3,
+   "at": [
+    20.0,
+    20.8
+   ]
+  },
+  "POLY": {
+   "max_pct": 42.6,
+   "at": [
+    20.0,
+    5.8
+   ]
+  }
+ },
+ "fit": {
+  "core_seg": 15378,
+  "markers_total": 3016,
+  "bbox_18690": 18690,
+  "trim_est": 950,
+  "trim_marker": 578,
+  "trim_overflow": 372,
+  "bias_excl_R_est": 1330,
+  "bias_marker": 510,
+  "bias_overflow_excl_R": 820,
+  "resistor_len_um": 12218.4,
+  "resistor_footprint_pitch3p5": 42764,
+  "resistor_footprint_pitch2p6": 31768,
+  "resistor_shared3ch_pitch2p6": 10589,
+  "cap_plate_drawn_um2": 880,
+  "cap_pF_drawn_2f0": 1.76,
+  "cnb_need_pF": 10,
+  "cap_plate_need_2f0_um2": 5000.0,
+  "cap_overflow": 4120,
+  "aux_shelf_spare_strip_um2": 772,
+  "chop_marker": 680,
+  "chop_fits": true,
+  "trim_steer_biaspfet_drawn_in_keepout": true,
+  "note": "trim/bias-pfet overflow absorbed in aux-shelf spare strip drawn, not estimated; resistor/Cnb overflow unchanged blockers"
+ },
+ "drc": {
+  "tool": "KLayout 0.30.14 gf180mcuD variant D deep",
+  "result": "FAILURE 7 violations, all density/dummy",
+  "breakdown": {
+   "DCF.1a": 1,
+   "M1.4": 1,
+   "M2.4": 1,
+   "M3.4": 1,
+   "M4.4": 1,
+   "M5.4": 1,
+   "MT.3": 1
+  },
+  "geometry_violations": 0,
+  "note": "v1 was 477 geometry violations; fixed poly endcaps/contacts-between-fingers/NWELL spacing/tap rails/CAP M4 pads. No fill in this GDS; 043 fill proof was core-only, aux fill NOT_RUN."
+ },
+ "rc_pex": {
+  "status": "BLOCKED",
+  "evidence": "Magic extresist all: .res.ext network only VSS/well nets, max seg 194732 ohm (substrate/well, not metal); ext2spice rthresh 0 and 1, lvs on/off: 0 R lines in spice (942 C). 3 attempts logs magic_rc*.log",
+  "analytic_bound": "nd/na/out M3 buses ~240um x 0.44um = ~545 sq; at assumed 0.06-0.09 ohm/sq (not PDK-verified) ~33-49 ohm, RC vs ~60fF ~2-3ps, negligible vs UGB period ~128ns ss105"
+ },
+ "postlayout_ac_bulkvss_pex043": {
+  "tt27_base": {
+   "gain_dB": 110.59,
+   "ugb_MHz": 10.338,
+   "pm_deg": 49.2
+  },
+  "tt27_pex043": {
+   "gain_dB": 110.57,
+   "ugb_MHz": 9.704,
+   "pm_deg": 46.0
+  },
+  "ss105_base": {
+   "gain_dB": 107.28,
+   "ugb_MHz": 8.36,
+   "pm_deg": 40.5
+  },
+  "ss105_pex043": {
+   "gain_dB": 107.26,
+   "ugb_MHz": 7.846,
+   "pm_deg": 37.3
+  },
+  "ffm40_base": {
+   "gain_dB": 110.19,
+   "ugb_MHz": 12.471,
+   "pm_deg": 51.7
+  },
+  "ffm40_pex043": {
+   "gain_dB": 110.18,
+   "ugb_MHz": 11.714,
+   "pm_deg": 48.7
+  },
+  "ff105_base": {
+   "gain_dB": 107.26,
+   "ugb_MHz": 9.394,
+   "pm_deg": 50.6
+  },
+  "ff105_pex043": {
+   "gain_dB": 107.25,
+   "ugb_MHz": 8.808,
+   "pm_deg": 47.4
+  }
+ },
+ "compare_042_pex_bulkvss": {
+  "tt27": [
+   110.58,
+   9.946,
+   47.5
+  ],
+  "ss105": [
+   107.27,
+   8.052,
+   38.9
+  ]
+ },
+ "not_run": [
+  "aux routing to core + sel[93] routing",
+  "aux LVS vs frozen aux schematic (none)",
+  "fill on aux GDS",
+  "bias nfet sinks/diff/tail + ccomp placement",
+  "EM/IR",
+  "MC/noise/D post-layout",
+  "guard rings"
+ ],
+ "limits": [
+  "augmented/reconciled LVS (043) proves interconnect vs revised schematic only, NOT manufacturability",
+  "bias resistors + Cnb 10pF do not fit restated keepout as schematic-drawn; shared/external/redesign decision needed"
+ ],
+ "lvs": {
+  "core_recheck": "PASS Netlists match (043 core_seg vs reconciled bulk=vss schematic, rerun 044 logs/lvs_core_recheck.log)",
+  "aux_geom": "FAIL Netlists don't match vs core-only reconciled schematic, expected: aux unrouted, no frozen aux schematic/pin contract",
+  "extracted_aux_devices": {
+   "nfet_03v3": 115,
+   "pfet_03v3": 91,
+   "total_M": 206,
+   "accounting": "core 18 groups + chop 20 + trim units31+steer93 + bias pfet44 = 206; no R/C extracted (resistor stub/CAP markers not recognized)"
+  }
+ }
+}
