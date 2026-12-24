@@ -1,0 +1,861 @@
+{
+ "mission": "037B",
+ "basis": "D_signalflow 168.4x155um clean029 -> FC-mid redraw",
+ "fc_mid": "tail6/L2 in10/side/L2 fold8/side/L6 ncasc3/side/L4 pmir4/side/L2 pcas16/side/L3, Wunit10um, gate+bias 3100um2 (gate sum 2840 + bias refs 140 = 2980)",
+ "model": "035 model: pitch=L+2.6um, seg w=nf*pitch+3.4, h=17, x-gap4, channel6; aux BIAS 2x15x17, TRIM 2x17x17, CHOP 2x20x17, CAP 48x26 allowance; route=weighted Manhattan centroid (more nets than 035, not comparable)",
+ "variants": {
+  "D1_tall": {
+   "W": 163.2,
+   "H": 141.0,
+   "area": 23011,
+   "aspect": 1.16,
+   "seg_area": 12543,
+   "empty_pct": 45.5,
+   "route_um": 1383,
+   "ncasc_sym_err_um": null,
+   "inp_sym_err_um": 0.0,
+   "pair_sym_err_um": {
+    "PMIR": 0.0,
+    "PCASC": 0.0,
+    "INP": 0.0,
+    "FOLD": 0.0
+   },
+   "note": "Strict D signal-flow stack; nd1c/nd2c vertical INP->NCASC->FOLD on axis; tallest, most channel/ragged empty.",
+   "bands": [
+    [
+     "BIASa",
+     "PMIRa m4",
+     "TAIL m6",
+     "PMIRb m4",
+     "BIASb"
+    ],
+    [
+     "PCASCa1 m8",
+     "PCASCb1 m8"
+    ],
+    [
+     "PCASCb2 m8",
+     "CAP allow",
+     "PCASCa2 m8"
+    ],
+    [
+     "CHOPa",
+     "INPa m10",
+     "INPb m10",
+     "CHOPb"
+    ],
+    [
+     "TRIMa",
+     "NCASC m3+3",
+     "TRIMb"
+    ],
+    [
+     "FOLDa1 m4",
+     "FOLDb1 m4",
+     "FOLDb2 m4",
+     "FOLDa2 m4"
+    ]
+   ],
+   "placed": [
+    {
+     "block": "BIAS",
+     "label": "BIASa",
+     "w": 15,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "BIASa",
+     "x": 21.3,
+     "y": 0.0
+    },
+    {
+     "block": "PMIR",
+     "label": "PMIRa m4",
+     "w": 21.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 1,
+     "idx": "PMIRa m4",
+     "x": 40.3,
+     "y": 0.0
+    },
+    {
+     "block": "TAIL",
+     "label": "TAIL m6",
+     "w": 31.0,
+     "h": 17.0,
+     "nf": 6,
+     "pmos": 1,
+     "idx": "TAIL m6",
+     "x": 66.1,
+     "y": 0.0
+    },
+    {
+     "block": "PMIR",
+     "label": "PMIRb m4",
+     "w": 21.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 1,
+     "idx": "PMIRb m4",
+     "x": 101.1,
+     "y": 0.0
+    },
+    {
+     "block": "BIAS",
+     "label": "BIASb",
+     "w": 15,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "BIASb",
+     "x": 126.9,
+     "y": 0.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCa1 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCa1 m8",
+     "x": 31.4,
+     "y": 23.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCb1 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCb1 m8",
+     "x": 83.6,
+     "y": 23.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCb2 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCb2 m8",
+     "x": 5.4,
+     "y": 50.5
+    },
+    {
+     "block": "CAP",
+     "label": "CAP allow",
+     "w": 48,
+     "h": 26,
+     "nf": null,
+     "pmos": null,
+     "idx": "CAP allow",
+     "x": 57.6,
+     "y": 46.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCa2 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCa2 m8",
+     "x": 109.6,
+     "y": 50.5
+    },
+    {
+     "block": "CHOP",
+     "label": "CHOPa",
+     "w": 20,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "CHOPa",
+     "x": 6.2,
+     "y": 78.0
+    },
+    {
+     "block": "INP",
+     "label": "INPa m10",
+     "w": 49.4,
+     "h": 17.0,
+     "nf": 10,
+     "pmos": 1,
+     "idx": "INPa m10",
+     "x": 30.2,
+     "y": 78.0
+    },
+    {
+     "block": "INP",
+     "label": "INPb m10",
+     "w": 49.4,
+     "h": 17.0,
+     "nf": 10,
+     "pmos": 1,
+     "idx": "INPb m10",
+     "x": 83.6,
+     "y": 78.0
+    },
+    {
+     "block": "CHOP",
+     "label": "CHOPb",
+     "w": 20,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "CHOPb",
+     "x": 137.0,
+     "y": 78.0
+    },
+    {
+     "block": "TRIM",
+     "label": "TRIMa",
+     "w": 17,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "TRIMa",
+     "x": 39.1,
+     "y": 101.0
+    },
+    {
+     "block": "NCASC",
+     "label": "NCASC m3+3",
+     "w": 43.0,
+     "h": 17.0,
+     "nf": 6,
+     "pmos": 0,
+     "idx": "NCASC m3+3",
+     "x": 60.1,
+     "y": 101.0
+    },
+    {
+     "block": "TRIM",
+     "label": "TRIMb",
+     "w": 17,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "TRIMb",
+     "x": 107.1,
+     "y": 101.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDa1 m4",
+     "w": 37.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 0,
+     "idx": "FOLDa1 m4",
+     "x": 0.0,
+     "y": 124.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDb1 m4",
+     "w": 37.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 0,
+     "idx": "FOLDb1 m4",
+     "x": 41.8,
+     "y": 124.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDb2 m4",
+     "w": 37.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 0,
+     "idx": "FOLDb2 m4",
+     "x": 83.6,
+     "y": 124.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDa2 m4",
+     "w": 37.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 0,
+     "idx": "FOLDa2 m4",
+     "x": 125.4,
+     "y": 124.0
+    }
+   ]
+  },
+  "D2_compact": {
+   "W": 197.8,
+   "H": 95.0,
+   "area": 18791,
+   "aspect": 2.08,
+   "seg_area": 12427,
+   "empty_pct": 33.9,
+   "route_um": 734,
+   "ncasc_sym_err_um": null,
+   "inp_sym_err_um": 0.0,
+   "pair_sym_err_um": {
+    "PMIR": 0.0,
+    "PCASC": 0.0,
+    "INP": 0.0,
+    "FOLD": 0.0
+   },
+   "note": "Min area+route; INP pair split around CHOP/NCASC (common-centroid about axis, wide pair separation); aspect 2.08 departs from D 1.09.",
+   "bands": [
+    [
+     "PMIRa m4",
+     "PCASCa1 m8",
+     "TAIL m6",
+     "PCASCb1 m8",
+     "PMIRb m4"
+    ],
+    [
+     "BIASa",
+     "PCASCb2 m8",
+     "CAP allow",
+     "PCASCa2 m8",
+     "BIASb"
+    ],
+    [
+     "INPa m10",
+     "CHOPa",
+     "NCASC m3+3",
+     "CHOPb",
+     "INPb m10"
+    ],
+    [
+     "TRIMa",
+     "FOLDa m8",
+     "FOLDb m8",
+     "TRIMb"
+    ]
+   ],
+   "placed": [
+    {
+     "block": "PMIR",
+     "label": "PMIRa m4",
+     "w": 21.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 1,
+     "idx": "PMIRa m4",
+     "x": 5.4,
+     "y": 0.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCa1 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCa1 m8",
+     "x": 31.2,
+     "y": 0.0
+    },
+    {
+     "block": "TAIL",
+     "label": "TAIL m6",
+     "w": 31.0,
+     "h": 17.0,
+     "nf": 6,
+     "pmos": 1,
+     "idx": "TAIL m6",
+     "x": 83.4,
+     "y": 0.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCb1 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCb1 m8",
+     "x": 118.4,
+     "y": 0.0
+    },
+    {
+     "block": "PMIR",
+     "label": "PMIRb m4",
+     "w": 21.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 1,
+     "idx": "PMIRb m4",
+     "x": 170.6,
+     "y": 0.0
+    },
+    {
+     "block": "BIAS",
+     "label": "BIASa",
+     "w": 15,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "BIASa",
+     "x": 3.7,
+     "y": 27.5
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCb2 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCb2 m8",
+     "x": 22.7,
+     "y": 27.5
+    },
+    {
+     "block": "CAP",
+     "label": "CAP allow",
+     "w": 48,
+     "h": 26,
+     "nf": null,
+     "pmos": null,
+     "idx": "CAP allow",
+     "x": 74.9,
+     "y": 23.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCa2 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCa2 m8",
+     "x": 126.9,
+     "y": 27.5
+    },
+    {
+     "block": "BIAS",
+     "label": "BIASb",
+     "w": 15,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "BIASb",
+     "x": 179.1,
+     "y": 27.5
+    },
+    {
+     "block": "INP",
+     "label": "INPa m10",
+     "w": 49.4,
+     "h": 17.0,
+     "nf": 10,
+     "pmos": 1,
+     "idx": "INPa m10",
+     "x": 0.0,
+     "y": 55.0
+    },
+    {
+     "block": "CHOP",
+     "label": "CHOPa",
+     "w": 20,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "CHOPa",
+     "x": 53.4,
+     "y": 55.0
+    },
+    {
+     "block": "NCASC",
+     "label": "NCASC m3+3",
+     "w": 43.0,
+     "h": 17.0,
+     "nf": 6,
+     "pmos": 0,
+     "idx": "NCASC m3+3",
+     "x": 77.4,
+     "y": 55.0
+    },
+    {
+     "block": "CHOP",
+     "label": "CHOPb",
+     "w": 20,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "CHOPb",
+     "x": 124.4,
+     "y": 55.0
+    },
+    {
+     "block": "INP",
+     "label": "INPb m10",
+     "w": 49.4,
+     "h": 17.0,
+     "nf": 10,
+     "pmos": 1,
+     "idx": "INPb m10",
+     "x": 148.4,
+     "y": 55.0
+    },
+    {
+     "block": "TRIM",
+     "label": "TRIMa",
+     "w": 17,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "TRIMa",
+     "x": 3.7,
+     "y": 78.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDa m8",
+     "w": 72.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 0,
+     "idx": "FOLDa m8",
+     "x": 24.7,
+     "y": 78.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDb m8",
+     "w": 72.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 0,
+     "idx": "FOLDb m8",
+     "x": 100.9,
+     "y": 78.0
+    },
+    {
+     "block": "TRIM",
+     "label": "TRIMb",
+     "w": 17,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "TRIMb",
+     "x": 177.1,
+     "y": 78.0
+    }
+   ]
+  },
+  "D3_medium": {
+   "W": 165.6,
+   "H": 118.0,
+   "area": 19541,
+   "aspect": 1.4,
+   "seg_area": 12658,
+   "empty_pct": 35.2,
+   "route_um": 1284,
+   "ncasc_sym_err_um": null,
+   "inp_sym_err_um": 0.0,
+   "pair_sym_err_um": {
+    "PMIR": 0.0,
+    "PCASC": 0.0,
+    "INP": 0.0,
+    "FOLD": 0.0
+   },
+   "note": "Pick: near-min area at aspect 1.40, INP/FOLD ABBA x4 contiguous, PCASC b2/a2 flank NCASC so na/out short, CAP centred between PCASC a1/b1. PCASC pair2 sits south of INP (VDD via side rails), still north of FOLD/VSS.",
+   "bands": [
+    [
+     "TRIMa",
+     "BIASa",
+     "PMIRa m4",
+     "TAIL m6",
+     "PMIRb m4",
+     "BIASb",
+     "TRIMb"
+    ],
+    [
+     "PCASCa1 m8",
+     "CAP allow",
+     "PCASCb1 m8"
+    ],
+    [
+     "CHOPa",
+     "INPa1 m5",
+     "INPb1 m5",
+     "INPb2 m5",
+     "INPa2 m5",
+     "CHOPb"
+    ],
+    [
+     "PCASCb2 m8",
+     "NCASC m3+3",
+     "PCASCa2 m8"
+    ],
+    [
+     "FOLDa1 m4",
+     "FOLDb1 m4",
+     "FOLDb2 m4",
+     "FOLDa2 m4"
+    ]
+   ],
+   "placed": [
+    {
+     "block": "TRIM",
+     "label": "TRIMa",
+     "w": 17,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "TRIMa",
+     "x": 1.5,
+     "y": 0.0
+    },
+    {
+     "block": "BIAS",
+     "label": "BIASa",
+     "w": 15,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "BIASa",
+     "x": 22.5,
+     "y": 0.0
+    },
+    {
+     "block": "PMIR",
+     "label": "PMIRa m4",
+     "w": 21.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 1,
+     "idx": "PMIRa m4",
+     "x": 41.5,
+     "y": 0.0
+    },
+    {
+     "block": "TAIL",
+     "label": "TAIL m6",
+     "w": 31.0,
+     "h": 17.0,
+     "nf": 6,
+     "pmos": 1,
+     "idx": "TAIL m6",
+     "x": 67.3,
+     "y": 0.0
+    },
+    {
+     "block": "PMIR",
+     "label": "PMIRb m4",
+     "w": 21.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 1,
+     "idx": "PMIRb m4",
+     "x": 102.3,
+     "y": 0.0
+    },
+    {
+     "block": "BIAS",
+     "label": "BIASb",
+     "w": 15,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "BIASb",
+     "x": 128.1,
+     "y": 0.0
+    },
+    {
+     "block": "TRIM",
+     "label": "TRIMb",
+     "w": 17,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "TRIMb",
+     "x": 147.1,
+     "y": 0.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCa1 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCa1 m8",
+     "x": 6.6,
+     "y": 27.5
+    },
+    {
+     "block": "CAP",
+     "label": "CAP allow",
+     "w": 48,
+     "h": 26,
+     "nf": null,
+     "pmos": null,
+     "idx": "CAP allow",
+     "x": 58.8,
+     "y": 23.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCb1 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCb1 m8",
+     "x": 110.8,
+     "y": 27.5
+    },
+    {
+     "block": "CHOP",
+     "label": "CHOPa",
+     "w": 20,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "CHOPa",
+     "x": 0.0,
+     "y": 55.0
+    },
+    {
+     "block": "INP",
+     "label": "INPa1 m5",
+     "w": 26.4,
+     "h": 17.0,
+     "nf": 5,
+     "pmos": 1,
+     "idx": "INPa1 m5",
+     "x": 24.0,
+     "y": 55.0
+    },
+    {
+     "block": "INP",
+     "label": "INPb1 m5",
+     "w": 26.4,
+     "h": 17.0,
+     "nf": 5,
+     "pmos": 1,
+     "idx": "INPb1 m5",
+     "x": 54.4,
+     "y": 55.0
+    },
+    {
+     "block": "INP",
+     "label": "INPb2 m5",
+     "w": 26.4,
+     "h": 17.0,
+     "nf": 5,
+     "pmos": 1,
+     "idx": "INPb2 m5",
+     "x": 84.8,
+     "y": 55.0
+    },
+    {
+     "block": "INP",
+     "label": "INPa2 m5",
+     "w": 26.4,
+     "h": 17.0,
+     "nf": 5,
+     "pmos": 1,
+     "idx": "INPa2 m5",
+     "x": 115.2,
+     "y": 55.0
+    },
+    {
+     "block": "CHOP",
+     "label": "CHOPb",
+     "w": 20,
+     "h": 17.0,
+     "nf": null,
+     "pmos": null,
+     "idx": "CHOPb",
+     "x": 145.6,
+     "y": 55.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCb2 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCb2 m8",
+     "x": 9.1,
+     "y": 78.0
+    },
+    {
+     "block": "NCASC",
+     "label": "NCASC m3+3",
+     "w": 43.0,
+     "h": 17.0,
+     "nf": 6,
+     "pmos": 0,
+     "idx": "NCASC m3+3",
+     "x": 61.3,
+     "y": 78.0
+    },
+    {
+     "block": "PCASC",
+     "label": "PCASCa2 m8",
+     "w": 48.2,
+     "h": 17.0,
+     "nf": 8,
+     "pmos": 1,
+     "idx": "PCASCa2 m8",
+     "x": 108.3,
+     "y": 78.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDa1 m4",
+     "w": 37.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 0,
+     "idx": "FOLDa1 m4",
+     "x": 1.2,
+     "y": 101.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDb1 m4",
+     "w": 37.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 0,
+     "idx": "FOLDb1 m4",
+     "x": 43.0,
+     "y": 101.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDb2 m4",
+     "w": 37.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 0,
+     "idx": "FOLDb2 m4",
+     "x": 84.8,
+     "y": 101.0
+    },
+    {
+     "block": "FOLD",
+     "label": "FOLDa2 m4",
+     "w": 37.8,
+     "h": 17.0,
+     "nf": 4,
+     "pmos": 0,
+     "idx": "FOLDa2 m4",
+     "x": 126.6,
+     "y": 101.0
+    }
+   ]
+  }
+ },
+ "pick": "D3_medium"
+}
