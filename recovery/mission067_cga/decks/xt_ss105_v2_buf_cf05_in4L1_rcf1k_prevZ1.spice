@@ -1,0 +1,176 @@
+m067 diff cga ss105 cf=0.5p buf=True s=1 cadc=2p mism=False
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ss
+.options temp=105 reltol=3e-5 abstol=1e-13 vntol=1e-8 gmin=1e-13
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission060_pga_vcm/blocks060.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 params: kscale=1
+Vcm vcm 0 1.65
+
+VinP vinp 0 PWL(0n 1.65 405n 1.65 407n 1.6504999999999999 812n 1.6504999999999999 814n 1.65 1219n 1.65 1221n 1.6504999999999999 1626n 1.6504999999999999 1628n 1.65 2033n 1.65 2035n 1.6504999999999999 2440n 1.6504999999999999 2442n 1.65 2847n 1.65 2849n 1.6504999999999999 3254n 1.6504999999999999)
+VinN vinn 0 PWL(0n 1.65 405n 1.65 407n 1.6495 812n 1.6495 814n 1.65 1219n 1.65 1221n 1.6495 1626n 1.6495 1628n 1.65 2033n 1.65 2035n 1.6495 2440n 1.6495 2442n 1.65 2847n 1.65 2849n 1.6495 3254n 1.6495)
+Vaze aze 0 PWL(0n 0 2n 3.3 88n 3.3 90n 0 407n 0 409n 3.3 495n 3.3 497n 0 814n 0 816n 3.3 902n 3.3 904n 0 1221n 0 1223n 3.3 1309n 3.3 1311n 0 1628n 0 1630n 3.3 1716n 3.3 1718n 0 2035n 0 2037n 3.3 2123n 3.3 2125n 0 2442n 0 2444n 3.3 2530n 3.3 2532n 0 2849n 0 2851n 3.3 2937n 3.3 2939n 0 3256n 0)
+Vazeb azeb 0 PWL(0n 3.3 2n 0 88n 0 90n 3.3 407n 3.3 409n 0 495n 0 497n 3.3 814n 3.3 816n 0 902n 0 904n 3.3 1221n 3.3 1223n 0 1309n 0 1311n 3.3 1628n 3.3 1630n 0 1716n 0 1718n 3.3 2035n 3.3 2037n 0 2123n 0 2125n 3.3 2442n 3.3 2444n 0 2530n 0 2532n 3.3 2849n 3.3 2851n 0 2937n 0 2939n 3.3 3256n 3.3)
+Vaz az 0 PWL(0n 0 2n 3.3 100n 3.3 102n 0 407n 0 409n 3.3 507n 3.3 509n 0 814n 0 816n 3.3 914n 3.3 916n 0 1221n 0 1223n 3.3 1321n 3.3 1323n 0 1628n 0 1630n 3.3 1728n 3.3 1730n 0 2035n 0 2037n 3.3 2135n 3.3 2137n 0 2442n 0 2444n 3.3 2542n 3.3 2544n 0 2849n 0 2851n 3.3 2949n 3.3 2951n 0 3256n 0)
+Vazb azb 0 PWL(0n 3.3 2n 0 100n 0 102n 3.3 407n 3.3 409n 0 507n 0 509n 3.3 814n 3.3 816n 0 914n 0 916n 3.3 1221n 3.3 1223n 0 1321n 0 1323n 3.3 1628n 3.3 1630n 0 1728n 0 1730n 3.3 2035n 3.3 2037n 0 2135n 0 2137n 3.3 2442n 3.3 2444n 0 2542n 0 2544n 3.3 2849n 3.3 2851n 0 2949n 0 2951n 3.3 3256n 3.3)
+Vamp amp 0 PWL(0n 0 102n 0 104n 3.3 400n 3.3 402n 0 509n 0 511n 3.3 807n 3.3 809n 0 916n 0 918n 3.3 1214n 3.3 1216n 0 1323n 0 1325n 3.3 1621n 3.3 1623n 0 1730n 0 1732n 3.3 2028n 3.3 2030n 0 2137n 0 2139n 3.3 2435n 3.3 2437n 0 2544n 0 2546n 3.3 2842n 3.3 2844n 0 2951n 0 2953n 3.3 3249n 3.3 3251n 0 3256n 0)
+Vampb ampb 0 PWL(0n 3.3 102n 3.3 104n 0 400n 0 402n 3.3 509n 3.3 511n 0 807n 0 809n 3.3 916n 3.3 918n 0 1214n 0 1216n 3.3 1323n 3.3 1325n 0 1621n 0 1623n 3.3 1730n 3.3 1732n 0 2028n 0 2030n 3.3 2137n 3.3 2139n 0 2435n 0 2437n 3.3 2544n 3.3 2546n 0 2842n 0 2844n 3.3 2951n 3.3 2953n 0 3249n 0 3251n 3.3 3256n 3.3)
+Vsmp smp 0 PWL(0n 0 300n 0 302n 3.3 400n 3.3 402n 0 707n 0 709n 3.3 807n 3.3 809n 0 1114n 0 1116n 3.3 1214n 3.3 1216n 0 1521n 0 1523n 3.3 1621n 3.3 1623n 0 1928n 0 1930n 3.3 2028n 3.3 2030n 0 2335n 0 2337n 3.3 2435n 3.3 2437n 0 2742n 0 2744n 3.3 2842n 3.3 2844n 0 3149n 0 3151n 3.3 3249n 3.3 3251n 0 3256n 0)
+Vsmpb smpb 0 PWL(0n 3.3 300n 3.3 302n 0 400n 0 402n 3.3 707n 3.3 709n 0 807n 0 809n 3.3 1114n 3.3 1116n 0 1214n 0 1216n 3.3 1521n 3.3 1523n 0 1621n 0 1623n 3.3 1928n 3.3 1930n 0 2028n 0 2030n 3.3 2335n 3.3 2337n 0 2435n 0 2437n 3.3 2742n 3.3 2744n 0 2842n 0 2844n 3.3 3149n 3.3 3151n 0 3249n 0 3251n 3.3 3256n 3.3)
+Vpq pq 0 PWL(0n 0 102n 0 104n 3.3 290n 3.3 292n 0 509n 0 511n 3.3 697n 3.3 699n 0 916n 0 918n 3.3 1104n 3.3 1106n 0 1323n 0 1325n 3.3 1511n 3.3 1513n 0 1730n 0 1732n 3.3 1918n 3.3 1920n 0 2137n 0 2139n 3.3 2325n 3.3 2327n 0 2544n 0 2546n 3.3 2732n 3.3 2734n 0 2951n 0 2953n 3.3 3139n 3.3 3141n 0 3256n 0)
+Vpqb pqb 0 PWL(0n 3.3 102n 3.3 104n 0 290n 0 292n 3.3 509n 3.3 511n 0 697n 0 699n 3.3 916n 3.3 918n 0 1104n 0 1106n 3.3 1323n 3.3 1325n 0 1511n 0 1513n 3.3 1730n 3.3 1732n 0 1918n 0 1920n 3.3 2137n 3.3 2139n 0 2325n 0 2327n 3.3 2544n 3.3 2546n 0 2732n 0 2734n 3.3 2951n 3.3 2953n 0 3139n 0 3141n 3.3 3256n 3.3)
+Vg8 g8 0 PWL(0n 0 509n 0 511n 3.3 807n 3.3 809n 0 1323n 0 1325n 3.3 1621n 3.3 1623n 0 2137n 0 2139n 3.3 2435n 3.3 2437n 0 2951n 0 2953n 3.3 3249n 3.3 3251n 0 3256n 0)
+Vg8b g8b 0 PWL(0n 3.3 509n 3.3 511n 0 807n 0 809n 3.3 1323n 3.3 1325n 0 1621n 0 1623n 3.3 2137n 3.3 2139n 0 2435n 0 2437n 3.3 2951n 3.3 2953n 0 3249n 0 3251n 3.3 3256n 3.3)
+Vdump dump 0 PWL(0n 0 2n 3.3 100n 3.3 102n 0 104n 3.3 400n 3.3 402n 0 407n 0 409n 3.3 507n 3.3 509n 0 814n 0 816n 3.3 914n 3.3 916n 0 918n 3.3 1214n 3.3 1216n 0 1221n 0 1223n 3.3 1321n 3.3 1323n 0 1628n 0 1630n 3.3 1728n 3.3 1730n 0 1732n 3.3 2028n 3.3 2030n 0 2035n 0 2037n 3.3 2135n 3.3 2137n 0 2442n 0 2444n 3.3 2542n 3.3 2544n 0 2546n 3.3 2842n 3.3 2844n 0 2849n 0 2851n 3.3 2949n 3.3 2951n 0 3256n 0)
+Vdumpb dumpb 0 PWL(0n 3.3 2n 0 100n 0 102n 3.3 104n 0 400n 0 402n 3.3 407n 3.3 409n 0 507n 0 509n 3.3 814n 3.3 816n 0 914n 0 916n 3.3 918n 0 1214n 0 1216n 3.3 1221n 3.3 1223n 0 1321n 0 1323n 3.3 1628n 3.3 1630n 0 1728n 0 1730n 3.3 1732n 0 2028n 0 2030n 3.3 2035n 3.3 2037n 0 2135n 0 2137n 3.3 2442n 3.3 2444n 0 2542n 0 2544n 3.3 2546n 0 2842n 0 2844n 3.3 2849n 3.3 2851n 0 2949n 0 2951n 3.3 3256n 3.3)
+.subckt gm1diff inp inn outp outn vdd vss pb_tail pb_fold nb_cascn vcm sensep sensen
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=24 par=24
+Xmp1 nd1a inp nt nt pfet_03v3 w=10u l=1.0u m=4 par=4
+Xmp2 nd2a inn nt nt pfet_03v3 w=10u l=1.0u m=4 par=4
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnc1 outp nb_cascn nd1a nd1a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmnc2 outn nb_cascn nd2a nd2a nfet_03v3 w=10u l=3.0u m=6 par=6
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+* PMOS cascode load, bias pb_cmfb from CMFB, cascode bias diode stack
+* pload split: fixed m5 on pb_loadf + CMFB aux m1 (weak CMFB by design:
+* full-gain CMFB loop oscillates, AZ unity reset sets CM each slot)
+Xmpl1 no1 pb_loadf vdd vdd pfet_03v3 w=10u l=2.0u m=5 par=5
+Xmpl1a no1 pb_cmfb vdd vdd pfet_03v3 w=10u l=2.0u m=1 par=1
+Xmpl2 no2 pb_loadf vdd vdd pfet_03v3 w=10u l=2.0u m=5 par=5
+Xmpl2a no2 pb_cmfb vdd vdd pfet_03v3 w=10u l=2.0u m=1 par=1
+Xmpc1 outp pb_casc no1 no1 pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmpc2 outn pb_casc no2 no2 pfet_03v3 w=10u l=2.0u m=8 par=8
+* fixed cascode-bias stack (top gate NOT pb_cmfb: CMFB voltage would
+* starve the stack and cap branch current at the stack sink value)
+Xmpd pb_loadf pb_loadf vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Iloadf pb_loadf vss 10u
+Xmpa na1 pb_loadf vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpb pb_casc pb_casc na1 na1 pfet_03v3 w=10u l=2.0u m=8 par=8
+Istack pb_casc vss 10u
+* CMFB weak: sense attenuation ~1/10 (Rsv), NMOS pair + diode PMOS loads
+* (gain ~0.5), aux pload m1/6. Full-gain mirror CMFB oscillated rail-rail.
+* sense from low-Z buffer outputs (resistors on Gm1 out kill Aol:
+* 100k -> Aol 27, 5Meg -> 1336, both measured)
+Rs1 sensep sense 100k
+Rs2 sensen sense 100k
+Csense sense vss 0.2p
+Rsv sense vcm 5.5k
+Xctail ntc pb_fold vss vss nfet_03v3 w=10u l=6.0u m=4 par=4
+Xcmn1 ncd1 sense ntc vss nfet_03v3 w=10u l=2.0u m=8 par=8
+Xcmn2 pb_cmfb vcm ntc vss nfet_03v3 w=10u l=2.0u m=8 par=8
+Xcmp1 ncd1 ncd1 vdd vdd pfet_03v3 w=10u l=0.5u m=2 par=2
+Xcmp2 pb_cmfb pb_cmfb vdd vdd pfet_03v3 w=10u l=0.5u m=2 par=2
+Ccmfb pb_cmfb vss 5p
+.ends gm1diff
+
+Xgm1 innp innn outp outn vdd 0 pb_tail pb_fold nb_cascn vcm bufp bufn gm1diff
+.subckt classab_buf inp bufout vdd pb_tail pb_fold
+Xsrc gn pb_tail vdd vdd pfet_03v3 w=10u l=1u m=4 par=4
+Xdn gn gn inp 0 nfet_03v3 w=10u l=0.5u m=4 par=4
+Xdp gp gp inp inp pfet_03v3 w=10u l=0.5u m=4 par=4
+Xsink gp pb_fold 0 0 nfet_03v3 w=10u l=6u m=2 par=2
+Xoutn vdd gn bufout 0 nfet_03v3 w=10u l=0.5u m=16 par=16
+Xoutp 0 gp bufout bufout pfet_03v3 w=10u l=0.5u m=16 par=16
+.ends classab_buf
+
+Xbufp outp bufp vdd pb_tail pb_fold classab_buf
+Xbufn outn bufn vdd pb_tail pb_fold classab_buf
+.subckt tg_p a b phi phib vdd vss
+Xn a phi b vss nfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xp a phib b vdd pfet_03v3 w=8.0u l=0.5u m=1 par=1
+.ends tg_p
+Cin1p cinLp innp 0.5p
+Cin2p cinLp cinBrp 3.5p
+CfAp innp cfMp 1.0p
+CfBp cfMp cfRp 1.0p
+Rcfp cfRp bufp 1000
+Clp outp 0 0.2p
+Cadcp adcp vcm 2p
+Xsw_az_inp vcm cinLp az azb vdd 0 tg_p
+Xsw_amp_inp vinp cinLp amp ampb vdd 0 tg_p
+Xsw_az_unityp bufp azRp aze azeb vdd 0 tg_p
+Razp azRp innp 0
+Cazp cazNp 0 0p
+Xsw_cazp outp cazNp az azb vdd 0 tg_p
+Xsw_cmsp cfMp vcm aze azeb vdd 0 tg_p
+Xsw_gain8p cinBrp innp g8 g8b vdd 0 tg_p
+Xsw_dumpp cinBrp vcm dump dumpb vdd 0 tg_p
+Xsw_pqp bufp adcp pq pqb vdd 0 tg_p
+Xsw_smpp bufp adcp smp smpb vdd 0 tg_p
+.subckt tg_n a b phi phib vdd vss
+Xn a phi b vss nfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xp a phib b vdd pfet_03v3 w=8.0u l=0.5u m=1 par=1
+.ends tg_n
+Cin1n cinLn innn 0.5p
+Cin2n cinLn cinBrn 3.5p
+CfAn innn cfMn 1.0p
+CfBn cfMn cfRn 1.0p
+Rcfn cfRn bufn 1000
+Cln outn 0 0.2p
+Cadcn adcn vcm 2p
+Xsw_az_inn vcm cinLn az azb vdd 0 tg_n
+Xsw_amp_inn vinn cinLn amp ampb vdd 0 tg_n
+Xsw_az_unityn bufn azRn aze azeb vdd 0 tg_n
+Razn azRn innn 0
+Cazn cazNn 0 0p
+Xsw_cazn outn cazNn az azb vdd 0 tg_n
+Xsw_cmsn cfMn vcm aze azeb vdd 0 tg_n
+Xsw_gain8n cinBrn innn g8 g8b vdd 0 tg_n
+Xsw_dumpn cinBrn vcm dump dumpb vdd 0 tg_n
+Xsw_pqn bufn adcn pq pqb vdd 0 tg_n
+Xsw_smpn bufn adcn smp smpb vdd 0 tg_n
+.ic v(adcp)=1.65 v(adcn)=1.65 v(outp)=1.65 v(outn)=1.65 v(innp)=1.65 v(innn)=1.65 v(cinLp)=1.65 v(cinLn)=1.65 v(cinBrp)=1.65 v(cinBrn)=1.65 v(cfMp)=1.65 v(cfMn)=1.65 v(bufp)=1.65 v(bufn)=1.65 v(pb_tail)=2.406 v(pb_fold)=0.869 v(nb_cascn)=1.458 v(Xbias.pb_bias)=2.5 v(Xbias.nxb)=0.8 v(Xgm1.pb_cmfb)=2.4 v(Xgm1.pb_casc)=1.52 v(Xgm1.pb_loadf)=2.4 v(Xgm1.na1)=2.4 v(Xgm1.no1)=2.4 v(Xgm1.no2)=2.4 v(Xgm1.sense)=1.65 v(Xgm1.nt)=2.66 v(Xgm1.nd1a)=0.76 v(Xgm1.nd2a)=0.76 v(Xgm1.nd1b)=0.76 v(Xgm1.nd2b)=0.76 v(Xgm1.ntc)=0.85 v(Xgm1.ncd1)=2.4 v(Xbufp.gn)=2.73 v(Xbufp.gp)=0.82 v(Xbufn.gn)=2.73 v(Xbufn.gp)=0.82
+.tran 0.5n 3256n 0 0.5n uic
+.control
+set numdgt=12
+run
+meas tran adcp0_150 find v(adcp) at=2185n
+meas tran adcn0_150 find v(adcn) at=2185n
+meas tran outp0_150 find v(outp) at=2185n
+meas tran outn0_150 find v(outn) at=2185n
+meas tran adcp0_200 find v(adcp) at=2235n
+meas tran adcn0_200 find v(adcn) at=2235n
+meas tran outp0_200 find v(outp) at=2235n
+meas tran outn0_200 find v(outn) at=2235n
+meas tran adcp0_295 find v(adcp) at=2330n
+meas tran adcn0_295 find v(adcn) at=2330n
+meas tran outp0_295 find v(outp) at=2330n
+meas tran outn0_295 find v(outn) at=2330n
+meas tran adcp0_395 find v(adcp) at=2430n
+meas tran adcn0_395 find v(adcn) at=2430n
+meas tran outp0_395 find v(outp) at=2430n
+meas tran outn0_395 find v(outn) at=2430n
+meas tran adccm0 find v(adcp) at=2430n
+meas tran adccmn0 find v(adcn) at=2430n
+meas tran inncm0 find v(innp) at=2430n
+meas tran inncmn0 find v(innn) at=2430n
+meas tran pbcmfb0 find v(Xgm1.pb_cmfb) at=2430n
+meas tran adcp1_150 find v(adcp) at=2999n
+meas tran adcn1_150 find v(adcn) at=2999n
+meas tran outp1_150 find v(outp) at=2999n
+meas tran outn1_150 find v(outn) at=2999n
+meas tran adcp1_200 find v(adcp) at=3049n
+meas tran adcn1_200 find v(adcn) at=3049n
+meas tran outp1_200 find v(outp) at=3049n
+meas tran outn1_200 find v(outn) at=3049n
+meas tran adcp1_295 find v(adcp) at=3144n
+meas tran adcn1_295 find v(adcn) at=3144n
+meas tran outp1_295 find v(outp) at=3144n
+meas tran outn1_295 find v(outn) at=3144n
+meas tran adcp1_395 find v(adcp) at=3244n
+meas tran adcn1_395 find v(adcn) at=3244n
+meas tran outp1_395 find v(outp) at=3244n
+meas tran outn1_395 find v(outn) at=3244n
+meas tran adccm1 find v(adcp) at=3244n
+meas tran adccmn1 find v(adcn) at=3244n
+meas tran inncm1 find v(innp) at=3244n
+meas tran inncmn1 find v(innn) at=3244n
+meas tran pbcmfb1 find v(Xgm1.pb_cmfb) at=3244n
+meas tran iavg avg i(Vdd) from=2035n to=3256n
+.endc
+.end
