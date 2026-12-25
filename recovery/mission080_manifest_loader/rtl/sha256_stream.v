@@ -10,6 +10,12 @@
 // in_ready; assert in_last with the final byte, or pulse
 // finish (with no byte) for a zero-length / already-complete
 // message. done pulses one cycle, digest then holds.
+// Mission081: pulse abort to abandon a message mid-stream
+// (power fault during manifest_gate readback hash): FSM
+// returns to idle, busy drops, done does NOT pulse, digest
+// is meaningless. Without abort the FSM would sit in S_RECV
+// forever and ignore the next start (start is idle-only),
+// wedging every later manifest/load check.
 // Throughput: byte acceptance stalls while a block compresses
 // (64 cycles per 64 B), so ~2 cycles/byte sustained; a 3 KB
 // overlay readback hash is ~6k cycles (~0.6 ms @10 MHz),
@@ -19,6 +25,7 @@ module sha256_stream (
     input  wire         clk,
     input  wire         rst_n,       // synchronous, active low
     input  wire         start,       // pulse: new message
+    input  wire         abort,       // pulse: abandon message
     input  wire         in_valid,
     output wire         in_ready,
     input  wire [7:0]   in_data,
@@ -92,6 +99,10 @@ module sha256_stream (
         if (!rst_n) begin
             state <= S_IDLE; busy <= 1'b0; done <= 1'b0;
             digest <= 256'd0; blk_len <= 7'd0; total_len <= 64'd0;
+            pad_started <= 1'b0; len_written <= 1'b0;
+        end else if (abort) begin
+            state <= S_IDLE; busy <= 1'b0; done <= 1'b0;
+            blk_len <= 7'd0; total_len <= 64'd0;
             pad_started <= 1'b0; len_written <= 1'b0;
         end else begin
             done <= 1'b0;

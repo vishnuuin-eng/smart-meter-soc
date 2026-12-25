@@ -42,8 +42,19 @@
 //     same ABI/slot is rejected on hash. Readback (not the
 //     write stream) also catches SRAM write faults.
 //     ld_valid holds until the next ld_start / manifest
-//     ingest; loader glue must AND it into overlay_valid /
-//     boot_done (boot_verify REQUIRE_MANIFEST hook).
+//     ingest. Loader glue must use the ld_done PULSE
+//     (ld_done&&ld_ok / ld_done&&!ld_ok via
+//     manifest_loader_glue.v), never ld_valid&&ld_ok: the
+//     level still holds the previous verdict when
+//     boot_verify first samples it (Mission081 stale-
+//     verdict bug, owner integration probe).
+//  4. Power fault: pwr_fault during a per-load hash aborts
+//     the hash (sha256_stream abort), fails THAT load with
+//     ld_error=6 via ld_done, and drops manifest_verified
+//     (fail-closed; manifest must be re-ingested). Before
+//     Mission081 the hash ran to completion and could
+//     still raise ld_ok=1 after a power fault. pwr_fault
+//     during manifest ingest/hash likewise aborts to idle.
 //
 // Limits: manifest fetch from flash, SRAM readback port
 // arbitration vs CPU fetch/bus, and signature algorithm are
@@ -104,7 +115,7 @@ module manifest_gate #(
     output reg          ld_valid,     // level until next ld_start
     output reg  [2:0]   ld_error,     // 0 none 1 unverified
                                       // 2 no entry 3 len/entry
-                                      // 4 hash 5 mac
+                                      // 4 hash 5 mac 6 power fault
     // SRAM readback port (sync: data valid cycle after req)
     output reg          rb_req,
     output reg  [12:0]  rb_addr,      // byte address, word aligned
@@ -122,12 +133,14 @@ module manifest_gate #(
     reg         has_resident;
 
     // ---- shared streaming SHA (manifest, then readback) ----
-    reg         sha_start, sha_in_valid, sha_in_last, sha_finish;
+    reg         sha_start, sha_abort, sha_in_valid, sha_in_last,
+                sha_finish;
     reg  [7:0]  sha_in_data;
     wire        sha_in_ready, sha_busy, sha_done;
     wire [255:0] sha_digest;
     sha256_stream u_sha (
         .clk(clk), .rst_n(rst_n), .start(sha_start),
+        .abort(sha_abort),
         .in_valid(sha_in_valid), .in_ready(sha_in_ready),
         .in_data(sha_in_data), .in_last(sha_in_last),
         .finish(sha_finish), .busy(sha_busy), .done(sha_done),
@@ -243,16 +256,26 @@ module manifest_gate #(
             manifest_sec_version <= 6'd0;
             ent_count <= 4'd0; has_resident <= 1'b0;
             mf_pos <= 13'd0; ent_pos <= 6'd0; mf_bad <= 1'b0;
-            sha_start <= 1'b0; sha_finish <= 1'b0; rom_start <= 1'b0;
+            sha_start <= 1'b0; sha_abort <= 1'b0;
+            sha_finish <= 1'b0; rom_start <= 1'b0;
             ld_busy <= 1'b0; ld_done <= 1'b0; ld_ok <= 1'b0;
             ld_valid <= 1'b0; ld_error <= 3'd0;
             rb_req <= 1'b0; rb_addr <= 13'd0; rb_off <= 13'd0;
         end else begin
-            sha_start <= 1'b0; sha_finish <= 1'b0;
+            sha_start <= 1'b0; sha_abort <= 1'b0;
+            sha_finish <= 1'b0;
             rom_start <= 1'b0; ld_done <= 1'b0; rb_req <= 1'b0;
 
             // ---------- manifest ingest ----------
-            if (mf_start && lstate == L_IDLE &&
+            if (pwr_fault && (mstate == M_RECV ||
+                              mstate == M_HASH_WAIT)) begin
+                // Abort ingest hash; retained entries from a
+                // faulted ingest are never trusted.
+                sha_abort <= 1'b1;
+                manifest_verified <= 1'b0;
+                mf_error <= 1'b1;
+                mstate <= M_IDLE;
+            end else if (mf_start && lstate == L_IDLE &&
                 (mstate == M_IDLE || mstate == M_READY)) begin
                 // Fail-closed: any new manifest invalidates the
                 // retained one and any load verdict.
@@ -359,17 +382,37 @@ module manifest_gate #(
             default: ; // M_IDLE / M_READY: retain entries
             endcase
             // Power fault after verification: fail closed.
-            if (pwr_fault && manifest_verified) begin
+            // (Load-hash abort below also drops verified.)
+            if (pwr_fault && manifest_verified &&
+                lstate == L_IDLE) begin
                 manifest_verified <= 1'b0;
                 ld_valid <= 1'b0; ld_ok <= 1'b0;
                 mstate <= M_IDLE;
             end
 
             // ---------- per-load readback check ----------
-            case (lstate)
+            if (pwr_fault && lstate != L_IDLE) begin
+                // Mission081: abort in-flight load hash and
+                // FAIL that load via ld_done (error 6), even
+                // if sha_done lands this same cycle -- this
+                // branch overrides L_HASH_WAIT. Verified
+                // manifest is dropped; re-ingest required.
+                sha_abort <= 1'b1;
+                manifest_verified <= 1'b0;
+                mstate <= M_IDLE;
+                ld_busy <= 1'b0; ld_done <= 1'b1;
+                ld_valid <= 1'b1; ld_ok <= 1'b0;
+                ld_error <= 3'd6;
+                lstate <= L_IDLE;
+            end else case (lstate)
             L_IDLE: begin
                 ld_busy <= 1'b0;
-                if (ld_start && mstate == M_READY) begin
+                if (ld_start && pwr_fault) begin
+                    // Fault on the start cycle: never begin a
+                    // hash whose verdict could outlive it.
+                    ld_valid <= 1'b1; ld_ok <= 1'b0;
+                    ld_error <= 3'd6; ld_done <= 1'b1;
+                end else if (ld_start && mstate == M_READY) begin
                     ld_valid <= 1'b0; ld_ok <= 1'b0;
                     ld_mac_r <= ld_mac_ok;
                     ld_len_r <= ld_len; ld_base_r <= ld_rb_base;

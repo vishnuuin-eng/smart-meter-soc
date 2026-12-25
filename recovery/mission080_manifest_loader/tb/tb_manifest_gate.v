@@ -6,6 +6,9 @@
 // hash. Also SRAM write-fault (corrupted readback word),
 // wrong slot, length mismatch, mac_ok=0, tampered manifest
 // (sig stub rejects digest), rollback version below counter.
+// Mission081 additions: sha abort+restart, pwr_fault mid
+// load-hash aborts and fails that load (ld_error=6, never
+// ld_ok), manifest re-ingest + load recovery after fault.
 `default_nettype none
 `timescale 1ns/1ps
 module tb_manifest_gate;
@@ -23,12 +26,13 @@ module tb_manifest_gate;
     endtask
 
     // ---------- sha256_stream unit ----------
-    reg s_start=0, s_valid=0, s_last=0, s_finish=0;
+    reg s_start=0, s_abort=0, s_valid=0, s_last=0, s_finish=0;
     reg [7:0] s_data=0;
     wire s_ready, s_busy, s_done;
     wire [255:0] s_digest;
     sha256_stream u_sha (.clk(clk), .rst_n(rst_n),
-        .start(s_start), .in_valid(s_valid), .in_ready(s_ready),
+        .start(s_start), .abort(s_abort),
+        .in_valid(s_valid), .in_ready(s_ready),
         .in_data(s_data), .in_last(s_last), .finish(s_finish),
         .busy(s_busy), .done(s_done), .digest(s_digest));
 
@@ -64,7 +68,7 @@ module tb_manifest_gate;
     wire [15:0] manifest_abi;
     wire [5:0] manifest_sec_version, sig_ver;
     wire sig_req, rom_allow, rom_fail, rb_pend;
-    reg sig_done=0, sig_ok=0, boot_success=0;
+    reg sig_done=0, sig_ok=0, boot_success=0, pwr_fault=0;
     wire otp_cmd_valid; wire [2:0] otp_cmd;
     wire [9:0] otp_cmd_addr; wire otp_cmd_slot;
     reg otp_cmd_ready=1, otp_cmd_done=0, otp_cmd_error=0;
@@ -96,7 +100,7 @@ module tb_manifest_gate;
         .manifest_digest(manifest_digest),
         .manifest_abi(manifest_abi),
         .manifest_sec_version(manifest_sec_version),
-        .seq_ok(1'b1), .pwr_fault(1'b0),
+        .seq_ok(1'b1), .pwr_fault(pwr_fault),
         .pubkey({8'd0,8'd1,8'd2,8'd3,8'd4,8'd5,8'd6,8'd7,
                  8'd8,8'd9,8'd10,8'd11,8'd12,8'd13,8'd14,8'd15,
                  8'd16,8'd17,8'd18,8'd19,8'd20,8'd21,8'd22,8'd23,
@@ -212,6 +216,14 @@ module tb_manifest_gate;
         sha_run(119, 256'h9ce7368e4daf32341631b492e80359dc9f594b48453cd0dd5bf0b19279cc177e, "sha len119");
         sha_run(128, 256'hd2742f1f4ac6bb7ca2b239ee18402ba8b3f9f8e652d2a72973c2b9ba11c08cf6, "sha len128");
         sha_run(300, 256'h04773f8726c81cafcfa1a09a82664b98b00d2021031a1715bca1154f2dad3472, "sha len300");
+        // Mission081: abort mid-message, then restart clean
+        @(negedge clk); s_start = 1;
+        @(negedge clk); s_start = 0; s_valid = 1; s_data = 8'hA5;
+        repeat (4) @(negedge clk);
+        s_valid = 0; s_abort = 1;
+        @(negedge clk); s_abort = 0;
+        check(!s_busy && !s_done, "sha abort idle no done");
+        sha_run(1, 256'h084fed08b978af4d7d196a7446a86b58009e636b611db16211b65a9aadff29c5, "sha restart after abort");
 
         // Load before manifest verified: reject
         do_load(1, 3, 48, 0, 1, 13'h1400, 0, 1,
@@ -262,6 +274,31 @@ module tb_manifest_gate;
         repeat (20) @(negedge clk);
         check(rb_level == 2 && !rb_pend,
               "rollback burned to 2 after success");
+
+        // Mission081: pwr_fault mid load-hash must abort and
+        // FAIL that load (error 6), never finish ld_ok=1;
+        // manifest_verified drops, re-ingest recovers.
+        @(negedge clk);
+        ld_kind = 1; ld_slot = 3; ld_len = 48; ld_entry = 0;
+        ld_mac_ok = 1; ld_base = 13'h1400; ld_start = 1;
+        @(negedge clk); ld_start = 0;
+        wait (ld_busy);
+        repeat (12) @(negedge clk);   // hashing readback
+        pwr_fault = 1;
+        @(negedge clk); pwr_fault = 0;
+        check(ld_done && !ld_ok && ld_error == 3'd6 &&
+              !ld_busy && !manifest_verified,
+              "pwr fault mid-hash fails load err6");
+        repeat (80) @(negedge clk);   // hash would have ended
+        check(!ld_ok && ld_error == 3'd6,
+              "no late ld_ok after pwr abort");
+        load_manifest(0);
+        wait (manifest_verified || mf_error);
+        repeat (4) @(negedge clk);
+        check(manifest_verified,
+              "manifest re-ingest after pwr fault");
+        do_load(1, 3, 48, 0, 1, 13'h1400, 1, 0,
+                "load ok after pwr recovery");
 
         // Tampered manifest: digest changes, sig stub rejects,
         // manifest_verified drops, loads rejected

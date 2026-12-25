@@ -21,6 +21,21 @@ boot_verify's success path; NOT yet wired into soc_full8
 (manifest fetch from flash + SRAM readback port arbitration
 open, REQUIRE_MANIFEST defaults 0 = interim MAC in SoC).
 
+CORRECTION (owner integration probe, Mission081): the
+record for this mission is "gate passes standalone; loader
+handshake fails integration", NOT "old overlay rejected"
+for the loader path. boot_verify's hook comments specified
+manifest_load_ok = ld_valid&&ld_ok (level), but ld_valid/
+ld_ok hold the previous verdict until the gate samples
+load_check_req, and the loader samples manifest_load_* one
+cycle before that clear -- so after one good load an old
+overlay raised overlay_valid while the gate was still
+hashing and stayed valid after gate rejection. The gate
+TB never connected loader+gate. Mission081 fixes the
+handshake to ld_done&&ld_ok / ld_done&&!ld_ok
+(manifest_loader_glue.v) with loader+gate regression
+tests; REQUIRE_MANIFEST remains 0 in soc_full8.
+
 ## What was built
 
 - `mission080_manifest_loader/rtl/sha256_stream.v` —
@@ -59,17 +74,18 @@ verification on re-ingest (now waits for it to drop).
 
 ## Tests [M]
 
-- tb_manifest_gate 22/22 PASS: SHA vectors len
-  0/1/55/56/64/119/128/300 vs hashlib; load before
-  manifest rejected; manifest verified (digest/version/
-  abi); rollback pending then burned to 2 after
-  boot_success; resident + overlay readback OK; **old
+- tb_manifest_gate 22/22 PASS (standalone gate only; no
+  loader connected -- see Mission081 correction above):
+  SHA vectors len 0/1/55/56/64/119/128/300 vs hashlib;
+  load before manifest rejected; manifest verified
+  (digest/version/abi); rollback pending then burned to 2
+  after boot_success; resident + overlay readback OK; old
   overlay with valid MAC tag, same slot/length/entry
-  rejected on hash (ld_error=4)**; good hash + bad MAC
-  rejected; SRAM write-fault byte caught by readback;
-  unknown slot / length / entry rejected; tampered
-  manifest digest rejected by sig stub, loads then
-  rejected.
+  rejected on hash at the GATE (ld_error=4); good hash +
+  bad MAC rejected; SRAM write-fault byte caught by
+  readback; unknown slot / length / entry rejected;
+  tampered manifest digest rejected by sig stub, loads
+  then rejected.
 - Regression: tb_otp_rom ALL PASS (19 cases);
   manifest.py 8/8 unittest; tb_soc_full8 MODE=0 PASS and
   MODE=5 PASS with boot_verify hook at default

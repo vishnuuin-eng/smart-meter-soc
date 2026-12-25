@@ -58,6 +58,20 @@
 // (interim MAC only) until manifest fetch + readback port
 // arbitration are wired in soc_full8 -- do not claim the
 // signed manifest gates production boot yet.
+// Mission081 handshake correction (owner integration probe):
+// manifest_load_ok/fail MUST be driven from the gate's
+// ld_done pulse (ld_done&&ld_ok / ld_done&&!ld_ok, see
+// manifest_loader_glue.v), NEVER from the ld_valid level.
+// ld_valid/ld_ok hold the PREVIOUS load's verdict until the
+// gate samples load_check_req and clears them, but this
+// loader enters S_WAIT_MANIFEST on the same edge it pulses
+// load_check_req and samples manifest_load_* one cycle
+// before that clear -- level wiring accepts a stale verdict
+// (old overlay accepted after a good load; good load
+// rejected after a failed one). ld_done pulses exactly once
+// per check with ld_ok already updated, so it cannot be
+// stale. REQUIRE_MANIFEST stays 0 in soc_full8 until the
+// gate is actually wired there.
 // Mission079 EXECUTED == VERIFIED requirement: code executes
 // only from the on-chip imem copy whose bytes were MAC'd as
 // they were written (never XIP from flash). resident_len /
@@ -113,9 +127,11 @@ module boot_verify #(
     output reg  [12:0] resident_len,   // verified bytes, 0 until boot tag ok
     output reg  [12:0] overlay_len,    // verified bytes, 0 unless overlay_valid
     output wire        busy,
-    // Mission080 manifest gate hook (REQUIRE_MANIFEST=1)
-    input  wire        manifest_load_ok,   // gate ld_valid&&ld_ok
-    input  wire        manifest_load_fail, // gate ld_valid&&!ld_ok
+    // Mission080/081 manifest gate hook (REQUIRE_MANIFEST=1).
+    // Drive from ld_done pulse ONLY (manifest_loader_glue.v);
+    // ld_valid&&ld_ok level wiring is a stale-verdict bug.
+    input  wire        manifest_load_ok,   // gate ld_done&&ld_ok
+    input  wire        manifest_load_fail, // gate ld_done&&!ld_ok
     output reg         load_check_req,     // pulse on MAC match
     output reg         load_kind,          // 0 resident 1 overlay
     output reg  [7:0]  load_slot,

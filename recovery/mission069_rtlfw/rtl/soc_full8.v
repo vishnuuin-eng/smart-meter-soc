@@ -194,11 +194,18 @@ module soc_full8 #(
                 .overlay_entry(overlay_entry),
                 .resident_len(resident_len_w),
                 .overlay_len(overlay_len_w), .busy(assist_busy),
-                // Mission080: manifest gate not yet wired into
-                // SoC (fetch/readback arbitration open);
-                // REQUIRE_MANIFEST defaults 0 = interim MAC.
+                // Mission080/081: manifest gate NOT wired
+                // into SoC (manifest fetch + readback port
+                // arbitration open); REQUIRE_MANIFEST stays
+                // 0 = interim MAC only, per owner. When
+                // wired, manifest_load_ok/fail MUST come
+                // from manifest_loader_glue (ld_done pulse),
+                // never ld_valid level (stale verdict).
                 .manifest_load_ok(1'b0),
-                .manifest_load_fail(1'b0));
+                .manifest_load_fail(1'b0),
+                .load_check_req(), .load_kind(),
+                .load_slot(), .load_len(),
+                .load_entry_off());
         end else begin : g_noboot
             assign boot_wr_en = 1'b0;
             assign boot_wr_addr = 11'd0;
