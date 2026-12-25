@@ -1,0 +1,28 @@
+m066
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=105 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission055_layout/src/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission063_batch2/evidence/rc_allx1.0.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=1.0
+Vin inp 0 PULSE(1.55 1.75 1u 1n 1n 2u 4u)
+Xota 0 vdd nd1c na nb_cascn nd2c out nd1b pb_fold nd2b nt nd1a inp nd2a out pb_tail nb no OTA_I055_FLAT
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+Rnc1 nd1c nd1a 0.01
+Rnc2 nd2c nd2a 0.01
+Cl out 0 3p
+.tran 0.5n 2.5u 0 0.5n
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission066_bg_ota/results/ota_settle_tt105_ks1.0.csv v(out) v(inp)
+.endc
+.end

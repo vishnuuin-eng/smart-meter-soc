@@ -1,0 +1,33 @@
+m066 classab_buf step tt27 cadc20
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission060_pga_vcm/blocks060.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+
+Vin inp 0 PWL(0 1.65 100n 1.65 102n 1.55 600n 1.55 602n 1.642 1100n 1.642)
+.subckt classab_buf inp bufout vdd pb_tail pb_fold
+Xsrc gn pb_tail vdd vdd pfet_03v3 w=10u l=1u m=7 par=7
+Xdn gn gn inp 0 nfet_03v3 w=10u l=0.5u m=8 par=8
+Xdp gp gp inp inp pfet_03v3 w=10u l=0.5u m=8 par=8
+Xsink gp pb_fold 0 0 nfet_03v3 w=10u l=6u m=4 par=4
+Xoutn vdd gn bufout 0 nfet_03v3 w=10u l=0.5u m=32 par=32
+Xoutp 0 gp bufout bufout pfet_03v3 w=10u l=0.5u m=32 par=32
+.ends classab_buf
+Xbuf inp bufout vdd pb_tail pb_fold classab_buf
+Cl bufout 0 20p
+.ic v(bufout)=1.65 v(Xbuf.gn)=2.73 v(Xbuf.gp)=0.82
+.tran 0.5n 1100n uic
+.control
+run
+meas tran b1a find v(bufout) at=200n
+meas tran b1 find v(bufout) at=500n
+meas tran b2a find v(bufout) at=700n
+meas tran b2 find v(bufout) at=1000n
+meas tran iavg avg i(Vdd) from=0 to=1100n
+.endc
+.end

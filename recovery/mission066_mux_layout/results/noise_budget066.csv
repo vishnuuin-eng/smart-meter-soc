@@ -1,0 +1,8 @@
+scenario,ktc_Cs32_uV,ota_white_uV,flicker_resid_uV,ripple_uV,crosstalk_uV,quant_alloc_uV,dac_ref_alloc_uV,total_uV,budget_uV,margin_dB,sndr20_dB,verdict
+optimistic en5 UGB7.84M,0.6311,0.2299,0.03,0.05,0.02,0.08,0.1,0.6866,0.7953,1.28,86.28,PASS(est)
+nominal en8 UGB7.84M,0.6311,0.3678,0.1,0.1,0.05,0.08,0.1,0.7567,0.7953,0.43,85.43,PASS(est)
+nominal en8 upsized UGB15M,0.6311,0.5088,0.1,0.1,0.05,0.08,0.1,0.8343,0.7953,-0.42,84.58,FAIL(est)
+en10 UGB7.84M,0.6311,0.4598,0.1,0.1,0.05,0.08,0.1,0.8054,0.7953,-0.11,84.89,FAIL(est)
+en12 UGB7.84M,0.6311,0.5517,0.1,0.1,0.05,0.08,0.1,0.8612,0.7953,-0.69,84.31,FAIL(est)
+Wang-density en19 UGB7.84M,0.6311,0.8736,0.1,0.1,0.05,0.08,0.1,1.0956,0.7953,-2.78,82.22,FAIL(est)
+nominal en8 + flicker resid 0.30uV,0.6311,0.3678,0.3,0.1,0.05,0.08,0.1,0.8078,0.7953,-0.14,84.86,FAIL(est)

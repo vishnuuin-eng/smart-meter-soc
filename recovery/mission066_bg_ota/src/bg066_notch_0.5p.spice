@@ -1,0 +1,95 @@
+.subckt bg066_chop_notch vdd vss vref ibp ibn icp1 icn2 clk clkb
++ params: r1len=57u seed2len=345u clampw=0.5u diodw=10u r2poly=574u r2diff=0.1u chopw=1u
+* ---- PMOS cascode mirror branches (unit W24 L2 + casc W24 L1) ----
+* branch1 -> nt1/Q1, branch2 -> nt2/R1/Q2x8, branch3 -> vref/R2/Q3
+Xmp1 x1 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc1 nt1 vbc x1 x1 pfet_03v3 w=6u l=1u m=4 par=4
+Xmp2 x2 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc2 nt2 vbc x2 x2 pfet_03v3 w=6u l=1u m=4 par=4
+Xmp3 x3 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc3 vref vbc x3 x3 pfet_03v3 w=6u l=1u m=4 par=4
+* nn feed branch (NMOS mirror diode) 1 unit
+Xmp6 x6 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc6 nn vbc x6 x6 pfet_03v3 w=6u l=1u m=4 par=4
+* ibn/icn2 output-scaled (9/13 fingers for 12/18uA at Icore5.5u)
+Xmp7 x7 pg vdd vdd pfet_03v3 w=6u l=2u m=9 par=9
+Xmc7 ibn vbc x7 x7 pfet_03v3 w=6u l=1u m=9 par=9
+Xmp8 x8 pg vdd vdd pfet_03v3 w=6u l=2u m=13 par=13
+Xmc8 icn2 vbc x8 x8 pfet_03v3 w=6u l=1u m=13 par=13
+* nb replica feed 0.5 unit
+Xmp9 x9 pg vdd vdd pfet_03v3 w=6u l=2u m=2 par=2
+Xmc9 nb vbc x9 x9 pfet_03v3 w=6u l=1u m=2 par=2
+* ---- core PNPs + resistors ----
+Xq1 vss vss nt1 pnp_05p00x05p00
+XR1 nt2 e2 vdd ppolyf_u r_length={r1len} r_width=2u
+Xq2a vss vss e2 pnp_05p00x05p00
+Xq2b vss vss e2 pnp_05p00x05p00
+Xq2c vss vss e2 pnp_05p00x05p00
+Xq2d vss vss e2 pnp_05p00x05p00
+Xq2e vss vss e2 pnp_05p00x05p00
+Xq2f vss vss e2 pnp_05p00x05p00
+Xq2g vss vss e2 pnp_05p00x05p00
+Xq2h vss vss e2 pnp_05p00x05p00
+XR2a vref r2m vdd ppolyf_u r_length={r2poly} r_width=2u
+XR2b r2m e3 vdd pplus_u r_length={r2diff} r_width=2u
+Xq3 vss vss e3 pnp_05p00x05p00
+* seed2/TC-boost: vref->nt1 current (casc22 XRseed2 function,
+* 840k as ppolyf_u_3k W1 L280 vs 2720u W4 ppolyf_u_1k)
+XRseed2 vref nt1 vss ppolyf_u_3k r_length={seed2len} r_width=1u
+* ---- NMOS mirror: diode unit W12 L2, cascode sinks ----
+Xmn0 nn nn vss vss nfet_03v3 w=6u l=2u m=2 par=2
+Xmn1 y1 nn vss vss nfet_03v3 w=6.6u l=2u m=4 par=4
+Xmnc1 ibp nb y1 y1 nfet_03v3 w=6.6u l=1u m=4 par=4
+Xmn2 y2 nn vss vss nfet_03v3 w=6.6u l=2u m=8 par=8
+Xmnc2 icp1 nb y2 y2 nfet_03v3 w=6.6u l=1u m=8 par=8
+* ---- cascode bias diode stacks, 3uA ----
+* vbc: PMOS diode stack (unit W, half current) + NMOS sink 0.5u
+Xmvb1 xb xb vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmvb2 vbc vbc xb xb pfet_03v3 w=6u l=1u m=4 par=4
+Xmvbn vbc vdd vss vss nfet_03v3 w=0.5u l=30u m=1 par=1
+* nb: NMOS diode stack fed by Xmp9/Xmc9 0.5 unit
+Xmnb1 nb nb yb vss nfet_03v3 w=6u l=1u m=2 par=2
+Xmnb2 yb yb vss vss nfet_03v3 w=6u l=2u m=2 par=2
+* ---- servo: scaled folded cascode, bias = mirrors of Icore ----
+* tail gate=pg W28 L2 (~7u), input W160 L4 x2, fold W40 L8 gate=nn
+* (5u/side), ncasc W28 L8 gate=nb, PMOS cascode mirror load diode-left
+Xstail stt pg vdd vdd pfet_03v3 w=7u l=2u m=4 par=4
+Xsin1 a1 g1 stt stt pfet_03v3 w=10u l=4u m=16 par=16
+Xsin2 a2 g2 stt stt pfet_03v3 w=10u l=4u m=16 par=16
+Xsfd1 fd1 nn vss vss nfet_03v3 w=5u l=8u m=8 par=8
+Xsfd2 fd2 nn vss vss nfet_03v3 w=5u l=8u m=8 par=8
+Xsnc1 sna nb fd1 fd1 nfet_03v3 w=7u l=8u m=4 par=4
+Xsnc2 pgd nb fd2 fd2 nfet_03v3 w=7u l=8u m=4 par=4
+Xoutd pg pg pgd pgd nfet_03v3 w={diodw} l=1u m=1 par=1
+Xspref snb snb vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xspout sno snb vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xspc1 sna sna snb snb pfet_03v3 w=10u l=2u m=16 par=16
+Xspc2 pg sna sno sno pfet_03v3 w=10u l=2u m=16 par=16
+* ---- active startup detector ----
+Xsup st vss vdd vdd pfet_03v3 w=0.5u l=20u m=1 par=1
+Xsdet st vref vss vss nfet_03v3 w=8u l=1u m=1 par=1
+Xsdet2 st nt2 vss vss nfet_03v3 w=20u l=1u m=1 par=1
+Xseedd pg pg seedm seedm nfet_03v3 w={diodw} l=1u m=1 par=1
+Xsseed seedm st vss vss nfet_03v3 w=0.5u l=8u m=1 par=1
+XCst st vss cap_mim_2f0_m3m4_noshield c_length=25u c_width=5u
+* ---- caps: Cvref 7p MIM, Cpg 3p MIM ----
+XCvref vref vss cap_mim_2f0_m3m4_noshield c_length=70u c_width=50u
+XCpg pg vdd cap_mim_2f0_m3m4_noshield c_length=50u c_width=30u
+* 066 in-loop sync notch: Cs sampled pg<->vdd synchronous w/ chop (integrator/comp node pg)
+Xswn pg clk ncs vss nfet_03v3 w=1u l=1u m=1 par=1
+Csn ncs vdd 0.5p
+
+* chop cross switches NMOS W=chopw L1 (input + drain)
+Xswi1 nt2 clk g1 vss nfet_03v3 w={chopw} l=1u m=1 par=1
+Xswi2 nt1 clk g2 vss nfet_03v3 w={chopw} l=1u m=1 par=1
+Xswi3 nt2 clkb g2 vss nfet_03v3 w={chopw} l=1u m=1 par=1
+Xswi4 nt1 clkb g1 vss nfet_03v3 w={chopw} l=1u m=1 par=1
+Xswd1 a1 clk fd1 vss nfet_03v3 w={chopw} l=1u m=1 par=1
+Xswd2 a2 clk fd2 vss nfet_03v3 w={chopw} l=1u m=1 par=1
+Xswd3 a1 clkb fd2 vss nfet_03v3 w={chopw} l=1u m=1 par=1
+Xswd4 a2 clkb fd1 vss nfet_03v3 w={chopw} l=1u m=1 par=1
+* pg clamp: 2x stacked PMOS diodes vdd->pg (sharp: off at Vsg=0.93,
+* on at Vsg>~1.35), limits mirror Vsg in slow ramp
+Xclamp1 clm clm vdd vdd pfet_03v3 w={clampw} l=1u m=1 par=1
+Xclamp2 pg pg clm clm pfet_03v3 w={clampw} l=1u m=1 par=1
+.ends bg066_chop_notch

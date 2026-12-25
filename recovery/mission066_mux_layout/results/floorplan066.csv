@@ -1,0 +1,16 @@
+name,area_um2,shelf,x,y,w,h,note
+Mux+AA (remainder allow.),2433,A,2.0,106.0,26.45,92.0,"derived remainder, not sized"
+CMS switches/caps,3000,A,32.45,106.0,32.61,92.0,065 EST
+Cs/Cd/Cf caps 39.5pF,30395,A,69.05,106.0,330.38,92.0,39.5pF x 769.5 um2/pF compact pitch (063)
+OTA core+3x upsize,37915,A,403.43,106.0,412.12,92.0,"17,915 drawn + 20,000 upsize allow. (064)"
+Aux chop/trim,25000,A,819.55,106.0,271.74,92.0,"compact EST vs 86,087 drawn sparse"
+Integrator switches,8000,A,1095.29,106.0,86.96,92.0,"compact EST vs 15,052 drawn"
+Per-ch state caps x2 extra,16928,A,1186.25,106.0,184.0,92.0,"2 x 8,464 compact int-cap banks (063)"
+Comparator,10329,A,1374.25,106.0,112.27,92.0,drawn (063)
+Bias,4039,B,2.0,2.0,43.9,92.0,drawn shared (063)
+Ref hybrid,21835,B,49.9,2.0,237.34,92.0,drawn shared (063)
+Bandgap footprint,22398,B,291.24,2.0,243.46,92.0,EST shared (063)
+BG in-loop notch,5000,B,538.7,2.0,54.35,92.0,065 EST
+LDO,48654,B,597.04,2.0,528.85,92.0,drawn shared (063)
+Shared resistors,22000,B,1129.89,2.0,239.13,92.0,EST portion of resbank (064 sec1)
+PQ class-AB buffer,15000,B,1373.02,2.0,163.04,92.0,065 EST; placed east under comparator

@@ -1,0 +1,11 @@
+opt,area,vs_keepout,util_pct,pwr_note,gate_area,gate_sndr,weighted_score,pwr_mW
+0 Baseline drawn MOS parallel,1273599,943599,385.9,measured tt,FAIL,FAIL retained (flicker/SC-pin),2.65,4.77-4.77
+0b Baseline compact MOS parallel,687426,357426,208.3,EST,FAIL,FAIL retained,2.4,4.8-4.8
+1 CCIA T-cap parallel,513426,183426,155.6,EST,FAIL,unproven (OTA density),2.9,2.4-3.6
+2 CT SDM parallel,439926,109926,133.3,EST optimistic,FAIL,"unproven, RC tuning",2.7,1.8-2.4
+5 Cap-share Cs32 parallel,406926,76926,123.3,EST,"FAIL (+76,926; fits only if LDO/BG excluded)","conditional, this budget",3.2,2.5-3.5
+3 Mux current PGA+DSM chain,323426,-6574,98.0,EST 3x clock,"PASS thin (-6,574)",FAIL retained + settling,3.3,1.8-2.5
+6 Mux + cap-share Cs32 (064),249926,-80074,75.7,EST,"PASS (-80,074)","conditional, this budget",3.9,1.2-2.0
+6+065 Mux+CGA/CMS/PQ/BG-notch,272926,-57074,82.7,EST (+PQ buffer),"PASS (-57,074)",conditional; slew/injection FAIL retained,3.75,1.4-2.4
+6+065+CbM stimulus driver,312926,-17074,94.8,EST,"PASS thin (-17,074)",conditional,3.2,1.5-2.6
+7 Mux + CCIA chain,265426,-64574,80.4,EST,"PASS (-64,574)",unproven (ripple/leakage),3.3,1.5-2.2
