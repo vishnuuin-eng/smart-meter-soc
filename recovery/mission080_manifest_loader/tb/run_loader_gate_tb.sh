@@ -11,10 +11,16 @@ command -v "$IVL" >/dev/null 2>&1 || IVL="$HOME/workspace/tools/iverilog/bin/ive
 OUT="${TMPDIR:-/tmp}/mission081_tb.vvp"
 LOG="${TMPDIR:-/tmp}/mission081_tb.log"
 FLASH="${TMPDIR:-/tmp}/flash081.hex"
+# Mission082: self-contained ZIP support. aes128.v lives in
+# meter/rtl in-tree; bundles carry a byte-identical copy in
+# mission080_manifest_loader/deps/. pack_image2.py is found
+# via make_flash081.py relative path (included in bundle).
+AES="../rtl/aes128.v"
+[ -f "$AES" ] || AES="mission080_manifest_loader/deps/aes128.v"
 python3 mission080_manifest_loader/tb/make_flash081.py "$FLASH" || exit 1
 "$IVL" $BASE -g2012 -Wall -o "$OUT" \
   mission069_rtlfw/rtl/boot_verify.v \
-  ../rtl/aes128.v \
+  "$AES" \
   mission080_manifest_loader/rtl/sha256_stream.v \
   mission080_manifest_loader/rtl/manifest_gate.v \
   mission080_manifest_loader/rtl/manifest_loader_glue.v \
