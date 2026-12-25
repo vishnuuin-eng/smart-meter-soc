@@ -1,0 +1,14 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 25/12/2026 00:38
+
+* cell PASSIVE_UNIT062
+* pin CBOT
+* pin CTOP
+* pin R1
+* pin R2
+* pin VSS
+.SUBCKT PASSIVE_UNIT062 CBOT CTOP R1 R2 VSS
+* device instance $1 r0 *1 17,3 ppolyf_u_1k
+R$1 R1 R2 VSS 10000 ppolyf_u_1k L=20U W=2U
+* device instance $2 r0 *1 17.5,22 cap_mim_2f0fF
+C$2 CBOT CTOP 1e-12 cap_mim_2f0fF A=500P P=90U
+.ENDS PASSIVE_UNIT062

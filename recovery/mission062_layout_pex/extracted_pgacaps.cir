@@ -1,0 +1,26 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 25/12/2026 00:42
+
+* cell PGA_CAPS062
+* pin CFB_B
+* pin CFB_T
+* pin CMID_B
+* pin CMID_T
+* pin CNB_B
+* pin CNB_T
+* pin CSA_B
+* pin CSA_T
+* pin CSB_B
+* pin CSB_T
+.SUBCKT PGA_CAPS062 CFB_B CFB_T CMID_B CMID_T CNB_B CNB_T CSA_B CSA_T CSB_B
++ CSB_T
+* device instance $1 r0 *1 22.5,20 cap_mim_2f0fF
+C$1 CFB_B CFB_T 4.7e-11 cap_mim_2f0fF A=23500P P=4230U
+* device instance $48 r0 *1 22.5,144 cap_mim_2f0fF
+C$48 CMID_B CMID_T 1e-11 cap_mim_2f0fF A=5000P P=900U
+* device instance $58 r0 *1 22.5,212 cap_mim_2f0fF
+C$58 CSB_B CSB_T 4e-12 cap_mim_2f0fF A=2000P P=360U
+* device instance $59 r0 *1 22.5,178 cap_mim_2f0fF
+C$59 CSA_B CSA_T 4e-12 cap_mim_2f0fF A=2000P P=360U
+* device instance $66 r0 *1 22.5,246 cap_mim_2f0fF
+C$66 CNB_B CNB_T 1e-11 cap_mim_2f0fF A=5000P P=900U
+.ENDS PGA_CAPS062

@@ -1,0 +1,29 @@
+m060 rip3_base_ss105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ss
+.options temp=105 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission060_pga_vcm/blocks060.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+Vref vref 0 1.216
+Xvcm vref vcmbuf vdd 0 pb_tail pb_fold nb_cascn refgen059 cc=5p rz=1k passm=30 isink=100u
+Riso vcmbuf vcmsc 200
+Cdec vcmsc 0 20p
+Vhi vhi 0 2.05
+Vphi0 phi0 0 PULSE(0 3.3 1.0u 2n 2n 7.8125u 15.625u)
+Vphib0 phib0 0 PULSE(3.3 0 1.0u 2n 2n 7.8125u 15.625u)
+Xsw1_0 x0 vhi phi0 phib0 vdd 0 tg049
+Xsw2_0 x0 vcmsc phib0 phi0 vdd 0 tg049
+Csc0 x0 vcmsc 2.0p
+
+
+.ic v(vcmsc)=1.65 v(vcmbuf)=1.65
+.tran 10n 125u uic
+.meas tran vcm_max max v(vcmsc) from=109.375u to=125u
+.meas tran vcm_min min v(vcmsc) from=109.375u to=125u
+.meas tran vcm_avg avg v(vcmsc) from=109.375u to=125u
+
+.end

@@ -1,0 +1,22 @@
+m060 diag_ota_I_ss105_v1.65
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ss
+.options temp=105 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission060_pga_vcm/blocks060.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+Vcm vcm 0 1.65
+Vin inp 0 1.65
+Xota inp inn out vdd 0 pb_tail pb_fold nb_cascn ota_I
+Rin inn vcm 10k
+Rf out inn 70k
+Cl out 0 3p
+.op
+.control
+run
+print v(out) v(inn) v(xota.na) v(xota.no) v(xota.nb) v(xota.nt) i(Vdd)
+.endc
+.end

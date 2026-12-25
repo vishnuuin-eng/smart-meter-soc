@@ -1,0 +1,48 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 25/12/2026 00:44
+
+* cell RES_BANK062
+* pin LDODIV_A
+* pin LDODIV_B
+* pin LDODIV_M
+* pin LDODIV_M2
+* pin LDO_RZ_A
+* pin LDO_RZ_B
+* pin PGA_R1_A
+* pin PGA_R1_B
+* pin PGA_RF_A
+* pin PGA_RF_B
+* pin PGA_RSER_A
+* pin PGA_RSER_B
+* pin REFDIV_A
+* pin REFDIV_B
+* pin REFDIV_M
+* pin REFDIV_M2
+* pin REF_RZ_A
+* pin REF_RZ_B
+* pin RNB_A
+* pin RNB_B
+* pin VSS
+.SUBCKT RES_BANK062 LDODIV_A LDODIV_B LDODIV_M LDODIV_M2 LDO_RZ_A LDO_RZ_B
++ PGA_R1_A PGA_R1_B PGA_RF_A PGA_RF_B PGA_RSER_A PGA_RSER_B REFDIV_A REFDIV_B
++ REFDIV_M REFDIV_M2 REF_RZ_A REF_RZ_B RNB_A RNB_B VSS
+* device instance $1 r0 *1 10,7 ppolyf_u_1k
+R$1 PGA_R1_A PGA_R1_B VSS 2000 ppolyf_u_1k L=4U W=2U
+* device instance $2 r0 *1 24,17 ppolyf_u_1k
+R$2 PGA_RF_A PGA_RF_B VSS 16000 ppolyf_u_1k L=32U W=2U
+* device instance $3 r0 *1 20.5,27 ppolyf_u_1k
+R$3 PGA_RSER_A PGA_RSER_B VSS 12500 ppolyf_u_1k L=25U W=2U
+* device instance $4 r0 *1 10,37 ppolyf_u_1k
+R$4 REF_RZ_A REF_RZ_B VSS 2000 ppolyf_u_1k L=4U W=2U
+* device instance $5 r0 *1 13,47 ppolyf_u_1k
+R$5 LDO_RZ_A LDO_RZ_B VSS 5000 ppolyf_u_1k L=10U W=2U
+* device instance $13 r0 *1 18,99 ppolyf_u_1k
+R$13 RNB_B RNB_A VSS 90000 ppolyf_u_1k L=180U W=2U
+* device instance $22 r0 *1 13.9,157 ppolyf_u_1k
+R$22 REFDIV_M REFDIV_A VSS 47200 ppolyf_u_1k L=94.4U W=2U
+* device instance $29 r0 *1 13.9,203 ppolyf_u_1k
+R$29 REFDIV_M2 REFDIV_B VSS 47200 ppolyf_u_1k L=94.4U W=2U
+* device instance $50 r0 *1 58,333 ppolyf_u_1k
+R$50 LDODIV_M LDODIV_A VSS 1050000 ppolyf_u_1k L=2100U W=2U
+* device instance $71 r0 *1 58,463 ppolyf_u_1k
+R$71 LDODIV_B LDODIV_M2 VSS 1000000 ppolyf_u_1k L=2000U W=2U
+.ENDS RES_BANK062

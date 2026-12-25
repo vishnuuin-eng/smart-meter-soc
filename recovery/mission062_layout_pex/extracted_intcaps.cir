@@ -1,0 +1,30 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 25/12/2026 00:40
+
+* cell INT_CAPS062
+* pin CD2_B
+* pin CD2_T
+* pin CD_B
+* pin CD_T
+* pin CF2_B
+* pin CF2_T
+* pin CF_B
+* pin CF_T
+* pin CS2_B
+* pin CS2_T
+* pin CS_B
+* pin CS_T
+.SUBCKT INT_CAPS062 CD2_B CD2_T CD_B CD_T CF2_B CF2_T CF_B CF_T CS2_B CS2_T
++ CS_B CS_T
+* device instance $1 r0 *1 16.25,117 cap_mim_2f0fF
+C$1 CS2_B CS2_T 2.5e-13 cap_mim_2f0fF A=125P P=45U
+* device instance $2 r0 *1 115.5,88 cap_mim_2f0fF
+C$2 CF_B CF_T 4e-12 cap_mim_2f0fF A=2000P P=360U
+* device instance $5 r0 *1 16.25,151 cap_mim_2f0fF
+C$5 CD2_B CD2_T 2.5e-13 cap_mim_2f0fF A=125P P=45U
+* device instance $7 r0 *1 53.5,54 cap_mim_2f0fF
+C$7 CD_B CD_T 2e-12 cap_mim_2f0fF A=1000P P=180U
+* device instance $9 r0 *1 22.5,190 cap_mim_2f0fF
+C$9 CF2_B CF2_T 1e-12 cap_mim_2f0fF A=500P P=90U
+* device instance $10 r0 *1 53.5,20 cap_mim_2f0fF
+C$10 CS_B CS_T 2e-12 cap_mim_2f0fF A=1000P P=180U
+.ENDS INT_CAPS062

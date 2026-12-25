@@ -1,0 +1,152 @@
+m060 realsar_tt27_c31_s101
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.options seed=101
+.options temp=27 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission060_pga_vcm/blocks060.spice
+Vdd vdd 0 3.3
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1u m=6 par=6
+Xmbbias pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold 0 0 nfet_03v3 w=10u l=6u m=2 par=2
+Xsrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xdnb nxb nxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Rnb nb_cascn nxb 90k
+Cnb nb_cascn 0 10p
+Ipb pb_tail 0 18.0u
+Ipb2 pb_bias 0 6.0u
+Inb 0 pb_fold 11.5u
+Xbmbpr bpb_tail bpb_tail vdd vdd pfet_03v3 w=10u l=1u m=3 par=3
+Xbmbbias bpb_bias bpb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xbmbnr bpb_fold bpb_fold 0 0 nfet_03v3 w=10u l=6u m=2 par=2
+Xbsrcnb bnb_cascn bpb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xbdnb bnxb bnxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Rbnb bnb_cascn bnxb 90k
+Cbnb bnb_cascn 0 10p
+Ibpb bpb_tail 0 9.0u
+Ibpb2 bpb_bias 0 6.0u
+Ibnb 0 bpb_fold 11.5u
+Vchop chop 0 3.3
+Vchopb chop_b 0 0
+Vchbr chbr 0 1.6
+Vchbrb chbr_b 0 0
+Vcm inp 0 1.65
+Vin vin 0 1.65
+R1 vin inn 2k
+Rf out inn 16k
+Cfb out inn 47p
+Xpga inp inn mid vdd 0 pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b nd1c nd2c pga_core
+Xbuf mid out out vdd 0 bpb_tail bpb_fold bnb_cascn chop chop_b chbr chbr_b bnd1c bnd2c buf_core
+Cmid mid 0 10p
+Cl out 0 3p
+Vrefbg vrefbg 0 1.216
+Vdis dis_trim_b 0 3.3
+Xgen vdd 0 vrefbg nb_trim_i dis_trim_b trim_bias_gen034c
+Xtrimref vdd 0 pb_trim_p nb_trim_i dis_trim_b trim_ref_shared
+VfselL0 fselL0 0 0
+VfselL1 fselL1 0 0
+VfselL2 fselL2 0 0
+VfselL3 fselL3 0 0
+VfselL4 fselL4 0 0
+VfselL5 fselL5 0 0
+VfselL6 fselL6 0 0
+VfselL7 fselL7 0 0
+VfselL8 fselL8 0 0
+VfselL9 fselL9 0 0
+VfselL10 fselL10 0 0
+VfselL11 fselL11 0 0
+VfselL12 fselL12 0 0
+VfselL13 fselL13 0 0
+VfselL14 fselL14 0 0
+VfselL15 fselL15 0 0
+VfselL16 fselL16 0 0
+VfselL17 fselL17 0 0
+VfselL18 fselL18 0 0
+VfselL19 fselL19 0 0
+VfselL20 fselL20 0 0
+VfselL21 fselL21 0 0
+VfselL22 fselL22 0 0
+VfselL23 fselL23 0 0
+VfselL24 fselL24 0 0
+VfselL25 fselL25 0 0
+VfselL26 fselL26 0 0
+VfselL27 fselL27 0 0
+VfselL28 fselL28 0 0
+VfselL29 fselL29 0 0
+VfselL30 fselL30 0 0
+VfselR0 fselR0 0 3.3
+VfselR1 fselR1 0 3.3
+VfselR2 fselR2 0 3.3
+VfselR3 fselR3 0 3.3
+VfselR4 fselR4 0 3.3
+VfselR5 fselR5 0 3.3
+VfselR6 fselR6 0 3.3
+VfselR7 fselR7 0 3.3
+VfselR8 fselR8 0 3.3
+VfselR9 fselR9 0 3.3
+VfselR10 fselR10 0 3.3
+VfselR11 fselR11 0 3.3
+VfselR12 fselR12 0 3.3
+VfselR13 fselR13 0 3.3
+VfselR14 fselR14 0 3.3
+VfselR15 fselR15 0 3.3
+VfselR16 fselR16 0 3.3
+VfselR17 fselR17 0 3.3
+VfselR18 fselR18 0 3.3
+VfselR19 fselR19 0 3.3
+VfselR20 fselR20 0 3.3
+VfselR21 fselR21 0 3.3
+VfselR22 fselR22 0 3.3
+VfselR23 fselR23 0 3.3
+VfselR24 fselR24 0 3.3
+VfselR25 fselR25 0 3.3
+VfselR26 fselR26 0 3.3
+VfselR27 fselR27 0 3.3
+VfselR28 fselR28 0 3.3
+VfselR29 fselR29 0 3.3
+VfselR30 fselR30 0 3.3
+VfselD0 fselD0 0 0
+VfselD1 fselD1 0 0
+VfselD2 fselD2 0 0
+VfselD3 fselD3 0 0
+VfselD4 fselD4 0 0
+VfselD5 fselD5 0 0
+VfselD6 fselD6 0 0
+VfselD7 fselD7 0 0
+VfselD8 fselD8 0 0
+VfselD9 fselD9 0 0
+VfselD10 fselD10 0 0
+VfselD11 fselD11 0 0
+VfselD12 fselD12 0 0
+VfselD13 fselD13 0 0
+VfselD14 fselD14 0 0
+VfselD15 fselD15 0 0
+VfselD16 fselD16 0 0
+VfselD17 fselD17 0 0
+VfselD18 fselD18 0 0
+VfselD19 fselD19 0 0
+VfselD20 fselD20 0 0
+VfselD21 fselD21 0 0
+VfselD22 fselD22 0 0
+VfselD23 fselD23 0 0
+VfselD24 fselD24 0 0
+VfselD25 fselD25 0 0
+VfselD26 fselD26 0 0
+VfselD27 fselD27 0 0
+VfselD28 fselD28 0 0
+VfselD29 fselD29 0 0
+VfselD30 fselD30 0 0
+VfclampL fclampL 0 3.3
+VfclampR fclampR 0 0
+VfclampD fclampD 0 3.3
+Xftrim vdd 0 nd1c nd2c pb_trim_p fclampL fclampR fclampD fselL0 fselL1 fselL2 fselL3 fselL4 fselL5 fselL6 fselL7 fselL8 fselL9 fselL10 fselL11 fselL12 fselL13 fselL14 fselL15 fselL16 fselL17 fselL18 fselL19 fselL20 fselL21 fselL22 fselL23 fselL24 fselL25 fselL26 fselL27 fselL28 fselL29 fselL30 fselR0 fselR1 fselR2 fselR3 fselR4 fselR5 fselR6 fselR7 fselR8 fselR9 fselR10 fselR11 fselR12 fselR13 fselR14 fselR15 fselR16 fselR17 fselR18 fselR19 fselR20 fselR21 fselR22 fselR23 fselR24 fselR25 fselR26 fselR27 fselR28 fselR29 fselR30 fselD0 fselD1 fselD2 fselD3 fselD4 fselD5 fselD6 fselD7 fselD8 fselD9 fselD10 fselD11 fselD12 fselD13 fselD14 fselD15 fselD16 fselD17 fselD18 fselD19 fselD20 fselD21 fselD22 fselD23 fselD24 fselD25 fselD26 fselD27 fselD28 fselD29 fselD30 trim_dac_ota
+.op
+.control
+run
+print v(out) v(inn) v(mid) i(Vdd)
+.endc
+.end
