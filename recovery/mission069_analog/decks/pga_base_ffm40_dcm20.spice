@@ -1,0 +1,111 @@
+base_ffm40_tran_dcm20
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.options temp=-40
+.subckt pga_core inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b nd1c nd2c
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1u m=48 par=48
+Xmp1 nd1a g1 nt nt pfet_03v3 w=10u l=2u m=24 par=24
+Xmp2 nd2a g2 nt nt pfet_03v3 w=10u l=2u m=24 par=24
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6u m=16 par=16
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6u m=16 par=16
+Xmnc1 na nb_cascn nd1c vss nfet_03v3 w=10u l=3u m=12 par=12
+Xmnc2 out nb_cascn nd2c vss nfet_03v3 w=10u l=3u m=12 par=12
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=12 par=12
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=12 par=12
+Xmpc1 na na nb nb pfet_03v3 w=10u l=2u m=16 par=16
+Xmpc2 out na no no pfet_03v3 w=10u l=2u m=16 par=16
+* chop switches/clamps verbatim topology/sizes from core125 ota_chop (mission034 A)
+Xswi1n inp chop g1 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi1p inp chop_b g1 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi2n inn chop_b g1 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi2p inn chop g1 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi3n inn chop g2 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi3p inn chop_b g2 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi4n inp chop_b g2 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi4p inp chop g2 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+Xswm1n nd1a chbr nd1c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm2n nd1a chbr_b nd2c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm3n nd2a chbr nd2c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm4n nd2a chbr_b nd1c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xcla0 nd1a nd1a cla0 vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xcla1 cla0 cla0 vss vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xclb0 nd2a nd2a clb0 vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xclb1 clb0 clb0 vss vss nfet_03v3 w=10u l=0.5u m=1 par=1
+.ends pga_core
+.subckt buf_core inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b nd1c nd2c
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1u m=24 par=24
+Xmp1 nd1a g1 nt nt pfet_03v3 w=10u l=2u m=8 par=8
+Xmp2 nd2a g2 nt nt pfet_03v3 w=10u l=2u m=8 par=8
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6u m=8 par=8
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6u m=8 par=8
+Xmnc1 na nb_cascn nd1c vss nfet_03v3 w=10u l=3u m=6 par=6
+Xmnc2 out nb_cascn nd2c vss nfet_03v3 w=10u l=3u m=6 par=6
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=6 par=6
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=6 par=6
+Xmpc1 na na nb nb pfet_03v3 w=10u l=2u m=8 par=8
+Xmpc2 out na no no pfet_03v3 w=10u l=2u m=8 par=8
+* chop switches/clamps verbatim topology/sizes from core125 ota_chop (mission034 A)
+Xswi1n inp chop g1 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi1p inp chop_b g1 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi2n inn chop_b g1 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi2p inn chop g1 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi3n inn chop g2 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi3p inn chop_b g2 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi4n inp chop_b g2 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi4p inp chop g2 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+Xswm1n nd1a chbr nd1c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm2n nd1a chbr_b nd2c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm3n nd2a chbr nd2c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm4n nd2a chbr_b nd1c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xcla0 nd1a nd1a cla0 vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xcla1 cla0 cla0 vss vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xclb0 nd2a nd2a clb0 vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xclb1 clb0 clb0 vss vss nfet_03v3 w=10u l=0.5u m=1 par=1
+.ends buf_core
+Vdd vdd 0 3.6
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1u m=6 par=6
+Xmbbias pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold 0 0 nfet_03v3 w=10u l=6u m=2 par=2
+Xsrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xdnb nxb nxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Rnb nb_cascn nxb 90k
+Cnb nb_cascn 0 10p
+Ipb pb_tail 0 18.0u
+Ipb2 pb_bias 0 6.0u
+Inb 0 pb_fold 11.75u
+Xbmbpr bpb_tail bpb_tail vdd vdd pfet_03v3 w=10u l=1u m=3 par=3
+Xbmbbias bpb_bias bpb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xbmbnr bpb_fold bpb_fold 0 0 nfet_03v3 w=10u l=6u m=2 par=2
+Xbsrcnb bnb_cascn bpb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xbdnb bnxb bnxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Rbnb bnb_cascn bnxb 90k
+Cbnb bnb_cascn 0 10p
+Ibpb bpb_tail 0 9.0u
+Ibpb2 bpb_bias 0 6.0u
+Ibnb 0 bpb_fold 11.5u
+Vchop chop 0 PULSE(3.6 0 1.162703u 30n 30n 1.188703u 2.441406u)
+Vchopb chop_b 0 PULSE(0 3.6 1.194703u 30n 30n 1.186703u 2.441406u)
+Vchbr chbr 0 PULSE(1.6 0 1.239203u 2n 2n 1.200203u 2.441406u)
+Vchbrb chbr_b 0 PULSE(0 1.6 1.246203u 2n 2n 1.193203u 2.441406u)
+Vcm inp 0 1.45
+Vin vin 0 1.43
+R1 vin inn 2k
+Rf out inn 16k
+Cfb out inn 47p
+Xpga inp inn mid vdd 0 pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b nd1c nd2c pga_core
+Xbuf mid out out vdd 0 bpb_tail bpb_fold bnb_cascn chop chop_b chbr chbr_b bnd1c bnd2c buf_core
+Cmid mid 0 10p
+Cl out 0 3p
+.ic v(out)=1.45 v(inn)=1.45 v(xpga.g1)=1.45 v(xpga.g2)=1.45 v(mid)=1.45 v(xbuf.g1)=1.45 v(xbuf.g2)=1.45
+.tran 1n 48.82812u 0 2n uic
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission069_analog/raw/pga_base_ffm40_dcm20.raw i(vdd) v(out) v(vin) v(inn) v(xpga.nd1a) v(xpga.nd2a) v(mid)
+.endc
+.end
