@@ -1,0 +1,94 @@
+* Mission057 compact bandgap, GF180MCU 3.3V, local only, production HOLD
+* Topology: opamp-servoed Brokaw (nt1=nt2), PMOS cascode mirror unit
+* Icore~5.5uA (outputs scaled to 12/12/24/18uA), pnp_05x05 x1/x8/x1, R1/R2 ppolyf_u W=2u (350ohm/sq,
+* tc1=-90ppm/K; ratio-matched same type). Servo = scaled folded
+* cascode (ota_fc_v3 topology, input W160L4 vs casc22 W480L2,
+* pmir W40/pcas W160 vs W60/W240L4) whose bias currents
+* are mirrors of Icore itself (tail gate=pg, fold gate=nn): deletes
+* bias_gen_lp + XRpb/XRnb/XRseed resistor feeds entirely.
+* Startup: active detector. Weak PMOS pullup (gate=vss,W0.5L20)
+* charges st, NMOS seed pulls pg down -> mirrors+servo on; detector
+* NMOS (gate=vref + gate=nt2) pulls st down, seed off. No DC seed
+* current into nt1, no 40mm seed resistor. Slow-ramp overshoot
+* retained FAIL (peak ~1.9V, POR blanking mandatory), lock verified.
+* Cascode biases vbc/nb from diode stacks fed at 3uA (half unit).
+* Cvref=7p/Cpg=3p MIM2f stacked (was 47p/50p), PSRR>=40 to 1MHz.
+* Trim: R2 = base + binary segments (layout switches, see checkpoint);
+* in sim r2len is the total effective length at the chosen code.
+* Ports: vdd vss vref ibp ibn icp1 icn2 (ibp/icp1 NMOS sinks 12/24u,
+* ibn/icn2 PMOS cascode sources 12/18u, unit=6uA)
+.subckt bgcompact vdd vss vref ibp ibn icp1 icn2
++ params: r1len=57u r2len=581u seed2len=280u
+* ---- PMOS cascode mirror branches (unit W24 L2 + casc W24 L1) ----
+* branch1 -> nt1/Q1, branch2 -> nt2/R1/Q2x8, branch3 -> vref/R2/Q3
+Xmp1 x1 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc1 nt1 vbc x1 x1 pfet_03v3 w=6u l=1u m=4 par=4
+Xmp2 x2 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc2 nt2 vbc x2 x2 pfet_03v3 w=6u l=1u m=4 par=4
+Xmp3 x3 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc3 vref vbc x3 x3 pfet_03v3 w=6u l=1u m=4 par=4
+* nn feed branch (NMOS mirror diode) 1 unit
+Xmp6 x6 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc6 nn vbc x6 x6 pfet_03v3 w=6u l=1u m=4 par=4
+* ibn/icn2 output-scaled (9/13 fingers for 12/18uA at Icore5.5u)
+Xmp7 x7 pg vdd vdd pfet_03v3 w=6u l=2u m=9 par=9
+Xmc7 ibn vbc x7 x7 pfet_03v3 w=6u l=1u m=9 par=9
+Xmp8 x8 pg vdd vdd pfet_03v3 w=6u l=2u m=13 par=13
+Xmc8 icn2 vbc x8 x8 pfet_03v3 w=6u l=1u m=13 par=13
+* nb replica feed 0.5 unit
+Xmp9 x9 pg vdd vdd pfet_03v3 w=6u l=2u m=2 par=2
+Xmc9 nb vbc x9 x9 pfet_03v3 w=6u l=1u m=2 par=2
+* ---- core PNPs + resistors ----
+Xq1 vss vss nt1 pnp_05p00x05p00
+XR1 nt2 e2 vdd ppolyf_u r_length={r1len} r_width=2u
+Xq2a vss vss e2 pnp_05p00x05p00
+Xq2b vss vss e2 pnp_05p00x05p00
+Xq2c vss vss e2 pnp_05p00x05p00
+Xq2d vss vss e2 pnp_05p00x05p00
+Xq2e vss vss e2 pnp_05p00x05p00
+Xq2f vss vss e2 pnp_05p00x05p00
+Xq2g vss vss e2 pnp_05p00x05p00
+Xq2h vss vss e2 pnp_05p00x05p00
+XR2 vref e3 vdd ppolyf_u r_length={r2len} r_width=2u
+Xq3 vss vss e3 pnp_05p00x05p00
+* seed2/TC-boost: vref->nt1 current (casc22 XRseed2 function,
+* 840k as ppolyf_u_3k W1 L280 vs 2720u W4 ppolyf_u_1k)
+XRseed2 vref nt1 vss ppolyf_u_3k r_length={seed2len} r_width=1u
+* ---- NMOS mirror: diode unit W12 L2, cascode sinks ----
+Xmn0 nn nn vss vss nfet_03v3 w=6u l=2u m=2 par=2
+Xmn1 y1 nn vss vss nfet_03v3 w=6.6u l=2u m=4 par=4
+Xmnc1 ibp nb y1 y1 nfet_03v3 w=6.6u l=1u m=4 par=4
+Xmn2 y2 nn vss vss nfet_03v3 w=6.6u l=2u m=8 par=8
+Xmnc2 icp1 nb y2 y2 nfet_03v3 w=6.6u l=1u m=8 par=8
+* ---- cascode bias diode stacks, 3uA ----
+* vbc: PMOS diode stack (unit W, half current) + NMOS sink 0.5u
+Xmvb1 xb xb vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmvb2 vbc vbc xb xb pfet_03v3 w=6u l=1u m=4 par=4
+Xmvbn vbc vdd vss vss nfet_03v3 w=0.5u l=30u m=1 par=1
+* nb: NMOS diode stack fed by Xmp9/Xmc9 0.5 unit
+Xmnb1 nb nb yb vss nfet_03v3 w=6u l=1u m=2 par=2
+Xmnb2 yb yb vss vss nfet_03v3 w=6u l=2u m=2 par=2
+* ---- servo: scaled folded cascode, bias = mirrors of Icore ----
+* tail gate=pg W28 L2 (~7u), input W160 L4 x2, fold W40 L8 gate=nn
+* (5u/side), ncasc W28 L8 gate=nb, PMOS cascode mirror load diode-left
+Xstail stt pg vdd vdd pfet_03v3 w=7u l=2u m=4 par=4
+Xsin1 snd1 nt2 stt stt pfet_03v3 w=10u l=4u m=16 par=16
+Xsin2 snd2 nt1 stt stt pfet_03v3 w=10u l=4u m=16 par=16
+Xsfd1 snd1 nn vss vss nfet_03v3 w=5u l=8u m=8 par=8
+Xsfd2 snd2 nn vss vss nfet_03v3 w=5u l=8u m=8 par=8
+Xsnc1 sna nb snd1 snd1 nfet_03v3 w=7u l=8u m=4 par=4
+Xsnc2 pg nb snd2 snd2 nfet_03v3 w=7u l=8u m=4 par=4
+Xspref snb snb vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xspout sno snb vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xspc1 sna sna snb snb pfet_03v3 w=10u l=2u m=16 par=16
+Xspc2 pg sna sno sno pfet_03v3 w=10u l=2u m=16 par=16
+* ---- active startup detector ----
+Xsup st vss vdd vdd pfet_03v3 w=0.5u l=20u m=1 par=1
+Xsdet st vref vss vss nfet_03v3 w=8u l=1u m=1 par=1
+Xsdet2 st nt2 vss vss nfet_03v3 w=20u l=1u m=1 par=1
+Xsseed pg st vss vss nfet_03v3 w=0.5u l=8u m=1 par=1
+XCst st vss cap_mim_2f0_m3m4_noshield c_length=25u c_width=5u
+* ---- caps: Cvref 7p MIM, Cpg 3p MIM ----
+XCvref vref vss cap_mim_2f0_m3m4_noshield c_length=70u c_width=50u
+XCpg pg vdd cap_mim_2f0_m3m4_noshield c_length=50u c_width=30u
+.ends bgcompact

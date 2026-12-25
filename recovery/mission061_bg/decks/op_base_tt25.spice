@@ -1,0 +1,27 @@
+mission061 op_base_tt25
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=25 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/bgcompact.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/bg061.spice
+Vdd vdd 0 3.3
+Xbg vdd 0 vref ibp ibn icp1 icn2 bgcompact 
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsibn ibnx ibn 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1
+Rref vref 0 100meg
+.ic v(vref)=1.216 v(xbg.nt1)=0.71 v(xbg.nt2)=0.71 v(xbg.pg)=2.36 v(xbg.nn)=0.85 v(xbg.nb)=1.6 v(xbg.vbc)=1.51 v(xbg.st)=0
+.op
+.control
+run
+print v(vref) v(xbg.nt1) v(xbg.nt2) v(xbg.pg) i(vdd)
+.endc
+.end

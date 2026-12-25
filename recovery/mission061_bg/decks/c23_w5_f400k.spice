@@ -1,0 +1,37 @@
+mission061 c23_w5_f400k
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/bgcompact.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/bg061.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/bias_gen_lp.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/ota_fc_v3.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/bandgap.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/variants052.spice
+.param r2len=1269
+.param r1len=114
+Vdd vdd 0 3.3
+Vclk clk 0 PULSE(0 3.3 5u 2n 2n 1.25e-06 2.5e-06)
+Vclkb clkb 0 PULSE(3.3 0 5u 2n 2n 1.25e-06 2.5e-06)
+Xbg vdd 0 vref ibp ibn icp1 icn2 clk clkb bg_casc23_061 chopw=5u
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsibn ibnx ibn 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1
+Rref vref 0 100meg
+Cpg xbg.pg vdd 50p
+Cvref vref 0 100p
+.nodeset v(vref)=1.216 v(xbg.nt1)=0.75 v(xbg.nt2)=0.75 v(xbg.pg)=2.3
+.tran 1.2500000000000001e-08 0.0003 0 1.2500000000000001e-08
+.meas tran vref_avg avg v(vref) from=0.00027499999999999996 to=0.0003
+.meas tran vref_max max v(vref) from=0.00027499999999999996 to=0.0003
+.meas tran vref_min min v(vref) from=0.00027499999999999996 to=0.0003
+.meas tran idd_avg avg i(vdd) from=0.00027499999999999996 to=0.0003
+.end
