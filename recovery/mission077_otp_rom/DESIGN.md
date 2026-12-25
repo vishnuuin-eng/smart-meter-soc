@@ -230,6 +230,17 @@ must change before freeze. That is a real risk, not a detail.
    cannot be substituted independently of the signed image.
    Failure ⇒ reject. (Requirement on the future verifier;
    the prototype stub does not implement it.)
+   **Executed bytes == verified bytes (Mission 079):** no XIP
+   from external flash; code executes only from the on-chip
+   copy verified at load, every overlay (re)load re-verifies
+   against a signed per-slot hash-table manifest (version +
+   abi + slot length/entry/hash in one signed payload), and
+   fetch is bounded to the exact verified lengths so stale
+   SRAM tail cannot execute. See
+   `../mission079_exec_verified/EXECUTED_EQUALS_VERIFIED.md`
+   for the requirement, TOCTOU table, manifest prototype,
+   signature-scheme selection criteria, and the stale-tail
+   gap found/fixed in the Mission 069 candidate.
 8. Only now transfer control to the image. If the image is a new
    security-fix level above the fused level, the rollback burn is
    performed **after** the image has booted successfully (defined
@@ -384,8 +395,10 @@ standing project gates.
       revocation/rollback replacement (e.g. secure element) —
       signed flash lists are replayable and are not equivalent.
 - [ ] Signature algorithm, key size and canonical public-key
-      encoding selected; ROM verifier implemented and independently
-      reviewed.
+      encoding selected (criteria: Mission 079 §5; Ed25519 is
+      the working candidate, not selected); ROM verifier
+      implemented and independently reviewed. Signed payload
+      must be the Mission 079 manifest (executed == verified).
 - [ ] Image format frozen (presented key, signature, rollback level
       fields; recovery image policy decided).
 - [ ] Burn-path authorisation designed (who/what may trigger revoke

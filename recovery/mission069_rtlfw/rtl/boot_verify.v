@@ -47,6 +47,18 @@
 //    owns SPI pins + AES port; CPU SPI/AES MMIO is gated off.
 //    Resident ISR uses neither (checked fw/main.c) so metrology
 //    latency is unaffected; main-loop DLMS waits for the load.
+// Mission079 EXECUTED == VERIFIED requirement: code executes
+// only from the on-chip imem copy whose bytes were MAC'd as
+// they were written (never XIP from flash). resident_len /
+// overlay_len are latched ONLY on tag match and cleared when
+// a (re)load starts; exec_window_guard uses them so stale
+// SRAM tail bytes beyond a shorter verified image cannot
+// execute. A flash swap after verification is irrelevant
+// until a reload, and every reload re-verifies before
+// overlay_valid rises. Future signature design must sign a
+// manifest (version+abi+per-slot length/entry/hash table)
+// and re-check each load against it -- see
+// mission079_exec_verified/EXECUTED_EQUALS_VERIFIED.md.
 // Latency (sequential candidate, SCK=clk/2, AES 576 cyc/block):
 //  per 16 B block ~256 (SPI) + ~590 (AES+bus) cycles; 3 KB
 //  overlay ~16 ms @10 MHz, 5 KB boot ~27 ms. Double-buffering
@@ -86,6 +98,8 @@ module boot_verify #(
     output reg         boot_slot,
     output reg         overlay_valid,
     output reg  [12:0] overlay_entry,
+    output reg  [12:0] resident_len,   // verified bytes, 0 until boot tag ok
+    output reg  [12:0] overlay_len,    // verified bytes, 0 unless overlay_valid
     output wire        busy
 );
     localparam [31:0] MAGIC_BOOT = 32'h32544D53; // 'SMT2' LE
@@ -225,6 +239,7 @@ module boot_verify #(
             delay_cnt <= PWR_DELAY[13:0];
             boot_done <= 1'b0; boot_fail <= 1'b0; boot_slot <= 1'b0;
             overlay_valid <= 1'b0; overlay_entry <= 13'd0;
+            resident_len <= 13'd0; overlay_len <= 13'd0;
             spi_sck <= 1'b0; spi_mosi <= 1'b0; spi_cs_n <= 1'b1;
             spi_active <= 1'b0; imem_wr_en <= 1'b0;
             aes_req <= 1'b0; aes_we <= 1'b0;
@@ -332,7 +347,7 @@ module boot_verify #(
                 end else if (start_pend) begin
                     start_pend <= 1'b0;
                     mode_ovl <= 1'b1;
-                    overlay_valid <= 1'b0;
+                    overlay_valid <= 1'b0; overlay_len <= 13'd0;
                     done_ok <= 1'b0; err_flag <= 1'b0;
                     expect_slot_id <= start_slot_id;
                     ovl_hdr_pend <= 1'b1;
@@ -466,11 +481,13 @@ module boot_verify #(
                 end else if (mac_x == tag_expect) begin
                     if (!mode_ovl) begin
                         boot_done <= 1'b1;
+                        resident_len <= img_len;
                         boot_slot <= sel_slot;
                         boot_abi <= sel_slot ? abi_b : abi_a;
                         boot_seq <= sel_slot ? seq_b : seq_a;
                     end else begin
                         overlay_valid <= 1'b1;
+                        overlay_len <= img_len;
                         overlay_entry <= OVERLAY_BASE + img_entry_off;
                         done_ok <= 1'b1;
                     end
@@ -486,7 +503,7 @@ module boot_verify #(
                     end else retry_or_fail;
                 end else begin
                     err_flag <= 1'b1;
-                    overlay_valid <= 1'b0;
+                    overlay_valid <= 1'b0; overlay_len <= 13'd0;
                     mode_ovl <= 1'b0;
                     state <= S_IDLE;
                 end

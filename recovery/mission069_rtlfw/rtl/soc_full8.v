@@ -137,16 +137,22 @@ module soc_full8 #(
     // by overlay_valid (registered to match sync SRAM timing);
     // invalid -> illegal instruction 0x00000000 (fail-closed).
     // Fetch >=0x2000 also illegal (no imem aliasing).
+    // Mission079: fetch only inside exact verified byte
+    // ranges (stale tail beyond resident_len/overlay_len is
+    // illegal); guard also closes bank1+cold resident during
+    // loads while keeping hot bank0 running.
+    wire        fetch_ok_w;
+    wire [12:0] resident_len_w, overlay_len_w;
+    exec_window_guard u_exec_guard (
+        .fetch_addr(imem_addr), .boot_done(boot_done),
+        .resident_len(resident_len_w),
+        .overlay_valid(overlay_valid),
+        .overlay_len(overlay_len_w),
+        .load_busy(assist_busy), .fetch_ok(fetch_ok_w));
     reg         fetch_bad_d;
     always @(posedge clk) begin
         if (!rst_n_s) fetch_bad_d <= 1'b0;
-        else fetch_bad_d <= (imem_addr[31:13] != 19'd0) ||
-            ((imem_addr[12:0] >= 13'h1400) && !overlay_valid) ||
-            // during overlay load, execution confined to bank0
-            // (ISR+poll loop, linker .text.hot): bank1 macro port
-            // is owned by assist writes; fetch there faults
-            // fail-closed instead of sampling write-cycle Q.
-            (assist_busy && boot_done && imem_addr[12]);
+        else fetch_bad_d <= !fetch_ok_w;
     end
     wire        boot_wr_en;
     wire [12:2] boot_wr_addr;
@@ -185,7 +191,9 @@ module soc_full8 #(
                 .boot_done(boot_done), .boot_fail(boot_fail),
                 .boot_slot(boot_slot),
                 .overlay_valid(overlay_valid),
-                .overlay_entry(overlay_entry), .busy(assist_busy));
+                .overlay_entry(overlay_entry),
+                .resident_len(resident_len_w),
+                .overlay_len(overlay_len_w), .busy(assist_busy));
         end else begin : g_noboot
             assign boot_wr_en = 1'b0;
             assign boot_wr_addr = 11'd0;
@@ -198,6 +206,8 @@ module soc_full8 #(
             assign boot_cs_n = 1'b1;
             assign overlay_valid = 1'b1;
             assign overlay_entry = 13'h1400;
+            assign resident_len_w = 13'h1400; // no-boot TB only
+            assign overlay_len_w = 13'h0C00;
             assign assist_busy = 1'b0;
             assign as_aes_req = 1'b0; assign as_aes_we = 1'b0;
             assign as_aes_addr = 4'd0; assign as_aes_wdata = 32'd0;
