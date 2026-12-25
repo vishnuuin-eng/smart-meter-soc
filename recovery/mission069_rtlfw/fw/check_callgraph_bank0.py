@@ -27,8 +27,8 @@ poll path must be added there explicitly with its target set, or
 the build fails -- static analysis cannot follow it, so silence is
 treated as unsafe, not as safe.
 
-Limits (honest): code only -- .rodata constants read during a load
-still rely on HOT_RODATA tagging; self-modifying/overlay-resident
+Limits (honest): code only -- .rodata constants are audited
+separately by check_rodata_bank0.py (Mission072); self-modifying/overlay-resident
 code is out of scope; a reachable function that is only entered
 via a listed indirect site is not traversed (its target set is the
 allowlist justification's responsibility).
@@ -185,7 +185,7 @@ def main():
                 if mm else (None, None, None)
             if mn == "jr":
                 rd, imm, rs = "zero", "0", ops.strip()
-            if rs in RET_REGS and rd in (None, "zero") \
+            if rs in RET_REGS and rd == "zero" \
                     and int(imm or "0", 0) == 0:
                 pass  # return
             else:
@@ -246,9 +246,18 @@ def main():
                         f"load-time path)")
                 else:
                     queue.append((t, fname, f"{a:#x}"))
+        body = [(a, m, o) for a, m, o in insns if a >= fstart
+                and containing(funcs, starts, a)[2] == fname]
+        if body and body[-1][1] not in ("ret", "j", "jr", "mret", "tail",
+                                        "unimp"):
+            nxt = [a for a, _, _ in insns if a > body[-1][0]]
+            if nxt:
+                queue.append((nxt[0], fname, "fall-through"))
         for a, cname, text in indirect:
             if cname == fname:
-                if cname in allow:
+                sites = [x for x in indirect if x[1] == cname]
+                if cname in allow and len(sites) == 1 \
+                        and text.startswith("jr "):
                     allowed_hits.append(f"{cname} {a:#x}: {text} "
                                         f"[allowlisted: {allow[cname]}]")
                 else:

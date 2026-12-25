@@ -1,0 +1,4 @@
+roots=trap_entry,overlay2_call bank1=0x1000 reached=['overlay2_call', 'trap_entry']
+FAIL: overlay2_call 0x2: jr a5 indirect call/jump on load-time path, targets not listed
+FAIL: overlay2_call 0x4: jr a4 indirect call/jump on load-time path, targets not listed
+CALLGRAPH BANK0 CHECK FAIL

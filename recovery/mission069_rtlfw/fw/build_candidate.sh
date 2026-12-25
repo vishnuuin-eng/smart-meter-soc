@@ -60,3 +60,31 @@ if python3 check_callgraph_bank0.py resident_indirect_bad.elf --allow bank0_indi
 else
   echo "unlisted indirect ISR call correctly rejected:"; grep FAIL indirect_cg.log
 fi
+
+# Mission072 owner guard-logic probes (patched check_callgraph_bank0.py):
+# 1 allowlist scope: 2nd indirect site in overlay2_call must fail;
+# 2 jalr ra,0(ra) is a call through ra, not a return, must fail;
+# 3 fall-through off end of trap_entry into bank1 must fail;
+# positive control: normal ret + single allowlisted jr must pass.
+PFLAGS="--target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -nostdlib -nostartfiles -fuse-ld=lld -Wl,-Ttext=0 -Wl,--image-base=0"
+for probe in allowlist_scope jalr_ra fallthrough; do
+  $CC $PFLAGS probe_${probe}.S -o probe_${probe}.elf
+  if python3 check_callgraph_bank0.py probe_${probe}.elf --allow bank0_indirect_allow.json > probe_${probe}.log 2>&1; then
+    echo "error: guard probe ${probe} NOT caught"; cat probe_${probe}.log; exit 1
+  else
+    echo "guard probe ${probe} correctly rejected:"; grep FAIL probe_${probe}.log
+  fi
+done
+$CC $PFLAGS probe_normal_pass.S -o probe_normal_pass.elf
+python3 check_callgraph_bank0.py probe_normal_pass.elf --allow bank0_indirect_allow.json
+
+# Mission072 .rodata audit: constants in bank1 resident region fail.
+python3 check_rodata_bank0.py resident.elf
+python3 check_rodata_bank0.py resident_big.elf
+printf '.section .rodata,"a"\n.globl probe_const\nprobe_const: .word 0x12345678\n' > probe_rodata.S
+$CC $PFLAGS -Wl,--section-start=.rodata=0x1000 probe_rodata.S -o probe_rodata_bad.elf
+if python3 check_rodata_bank0.py probe_rodata_bad.elf > probe_rodata.log 2>&1; then
+  echo "error: bank1 rodata NOT caught"; cat probe_rodata.log; exit 1
+else
+  echo "bank1 rodata correctly rejected:"; grep FAIL probe_rodata.log
+fi
