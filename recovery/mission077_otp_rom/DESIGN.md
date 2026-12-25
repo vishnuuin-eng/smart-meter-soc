@@ -210,18 +210,36 @@ must change before freeze. That is a real risk, not a detail.
    closed).
 4. Load candidate image + presented public key + signature +
    image rollback level (image format itself is not frozen;
-   signature algorithm unselected, §7).
+   signature algorithm unselected, §7). **Latch the presented
+   public key and image rollback level when boot starts** and
+   use only those copies thereafter: the signature verifier
+   receives the latched key (`sig_pubkey`) and latched level
+   (`sig_image_sec_version`), and the rollback burn target is
+   the latched level. Mutating the live inputs during
+   signature verification or after boot_allow must have no
+   effect (otherwise a mutable source could swap in an
+   unfused key after the hash check, or drive the version to
+   32 and irreversibly exhaust the finite counter).
 5. SHA-256(presented pubkey) must equal a valid, non-revoked slot
    hash. No match ⇒ reject image.
 6. Image rollback level must be ≥ fused effective level. Below ⇒
    reject (this is the anti-rollback check).
-7. Verify image signature under the presented public key. Failure ⇒
-   reject.
+7. Verify image signature under the **latched** public key. The
+   signature must cover the image digest **and the latched
+   image rollback level** in its signed payload, so the level
+   cannot be substituted independently of the signed image.
+   Failure ⇒ reject. (Requirement on the future verifier;
+   the prototype stub does not implement it.)
 8. Only now transfer control to the image. If the image is a new
    security-fix level above the fused level, the rollback burn is
    performed **after** the image has booted successfully (defined
    success criteria and who triggers the burn: PROVISIONING_FLOW.md),
    then readback-verified; the next boot enforces the new level.
+   A half-burned pair left by an interrupted burn is completed
+   the same way even when the image level equals the effective
+   (partial-counted) level: rollback_pending is set whenever a
+   partial pair exists, so the level never rests on a single
+   bit.
 
 Ordering note: hash comparison (step 5) before signature verify
 (step 7) means an attacker-supplied key is rejected cheaply and the

@@ -19,12 +19,27 @@
 // (algorithm, image digest, key format, side channels all
 // open). Nothing here verifies a real signature.
 //
+// pubkey and image_sec_version are LATCHED when start is
+// accepted; only the latched copies are hashed, compared,
+// handed to the signature verifier (sig_pubkey /
+// sig_image_sec_version) and used as the rollback target.
+// Mutating the live inputs after start -- during signature
+// verification or after boot_allow -- has no effect, so a
+// mutable source cannot swap in an unfused key or exhaust
+// the finite rollback counter. The signature MUST cover
+// sig_image_sec_version (and the image digest) in its signed
+// payload; that binding is a requirement on the future
+// verifier, not implemented by the stub.
+//
 // After boot_allow, a boot_success pulse (firmware reached a
-// known-good state) triggers rollback burns up to
-// image_sec_version if it exceeds the counter -- upward only.
-// A failed/interrupted burn leaves rollback_pending set and
-// boot_allow up (the image already booted); the next boot of
-// that image re-attempts after its boot_success. Versions
+// known-good state) triggers rollback burns up to the latched
+// version if it exceeds the counter -- upward only -- and
+// also completes a half-burned pair (rb_partial) even when
+// the latched version equals the effective level, so the
+// level never rests on a single bit. A failed/interrupted
+// burn leaves rollback_pending set and boot_allow up (the
+// image already booted); the next boot re-attempts after
+// its boot_success. Versions
 // above 32 cannot be represented by the counter and fail
 // closed. cpu_hold = ~boot_allow; integrator must also AND
 // pwr_seq cpu_hold. A pwr fault at any time drops boot_allow.
@@ -40,6 +55,9 @@ module rom_verifier (
     input  wire         boot_success,   // pulse from booted FW
     // signature stub interface (algorithm unselected)
     output reg          sig_req,
+    output wire [255:0] sig_pubkey,   // latched key for verifier
+    output wire [5:0]   sig_image_sec_version, // latched, must be
+                                      // covered by signature
     input  wire         sig_done,
     input  wire         sig_ok,
     // otp_controller command port (verifier owns it while busy)
@@ -77,6 +95,10 @@ module rom_verifier (
     reg [7:0] diff0, diff1;             // OR of byte XORs
     reg       cmd_issued;
     reg [5:0] rb_current;               // counter incl. new burns
+    reg [255:0] pubkey_r;               // latched at start
+    reg [5:0]   version_r;              // latched at start
+    assign sig_pubkey = pubkey_r;
+    assign sig_image_sec_version = version_r;
 
     assign cpu_hold = ~boot_allow;
     assign busy = (state != S_IDLE && state != S_DONE &&
@@ -90,7 +112,7 @@ module rom_verifier (
     wire [255:0] sha_digest;
     sha256_1block u_sha (
         .clk(clk), .rst_n(rst_n), .start(sha_start),
-        .msg({pubkey, 184'd0}), .msg_len_bytes(6'd32),
+        .msg({pubkey_r, 184'd0}), .msg_len_bytes(6'd32),
         .busy(sha_busy), .done(sha_done), .err(sha_err),
         .digest(sha_digest));
 
@@ -149,6 +171,7 @@ module rom_verifier (
             rollback_pending <= 1'b0; rollback_done <= 1'b0;
             rollback_error <= 1'b0; cmd_issued <= 1'b0;
             cmp_idx <= 6'd0; diff0 <= 8'd0; diff1 <= 8'd0;
+            pubkey_r <= 256'd0; version_r <= 6'd0;
         end else begin
             sha_start <= 1'b0;
             otp_cmd_valid <= 1'b0;
@@ -161,6 +184,8 @@ module rom_verifier (
             end else case (state)
             S_IDLE, S_DONE, S_FAIL: begin
                 if (start) begin
+                    pubkey_r <= pubkey;
+                    version_r <= image_sec_version;
                     boot_allow <= 1'b0; boot_fail <= 1'b0;
                     selected_valid <= 1'b0; error_code <= ERR_NONE;
                     rollback_error <= 1'b0;
@@ -214,9 +239,9 @@ module rom_verifier (
             S_DECIDE: begin
                 if (map_rb_corrupt) fail(ERR_ROLLBACK);
                 else if (!match0 && !match1) fail(ERR_KEY);
-                else if (image_sec_version > 6'd32)
+                else if (version_r > 6'd32)
                     fail(ERR_VERSION);
-                else if (image_sec_version < rollback_count)
+                else if (version_r < rollback_count)
                     fail(ERR_ROLLBACK);
                 else begin
                     selected_slot  <= match0 ? 1'b0 : 1'b1;
@@ -232,14 +257,14 @@ module rom_verifier (
                     else begin
                         boot_allow <= 1'b1; boot_fail <= 1'b0;
                         rollback_pending <=
-                            (image_sec_version > rb_current);
+                            (version_r > rb_current) || rb_partial_r;
                         state <= S_WAIT_SUCCESS;
                     end
                 end
             end
             S_WAIT_SUCCESS: begin
                 if (boot_success) begin
-                    if (image_sec_version > rb_current) begin
+                    if ((version_r > rb_current) || rb_partial_r) begin
                         otp_cmd <= CMD_INCR_RB; cmd_issued <= 1'b0;
                         rollback_error <= 1'b0;
                         state <= S_RB_BURN;
@@ -248,6 +273,8 @@ module rom_verifier (
                         state <= S_DONE;
                     end
                 end else if (start) begin
+                    pubkey_r <= pubkey;
+                    version_r <= image_sec_version;
                     boot_allow <= 1'b0; selected_valid <= 1'b0;
                     state <= S_WAIT_SEQ;
                 end
@@ -269,7 +296,7 @@ module rom_verifier (
                         // pair: level unchanged, burn next pair
                         // if still below image version.
                         rb_partial_r <= 1'b0;
-                        if (rb_current >= image_sec_version) begin
+                        if (rb_current >= version_r) begin
                             rollback_pending <= 1'b0;
                             rollback_done <= 1'b1;
                             state <= S_DONE;
@@ -280,7 +307,7 @@ module rom_verifier (
                     end else begin
                         rb_current <= rb_current + 6'd1;
                         if (rb_current + 6'd1 >=
-                            image_sec_version) begin
+                            version_r) begin
                             rollback_pending <= 1'b0;
                             rollback_done <= 1'b1;
                             state <= S_DONE;

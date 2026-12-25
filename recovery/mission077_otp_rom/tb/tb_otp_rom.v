@@ -73,13 +73,17 @@ module tb_otp_rom;
     wire rollback_done, rollback_error;
     wire [3:0] ver_error_code;
     wire [5:0] ver_rb_count;
+    wire [255:0] sig_pubkey;
+    wire [5:0] sig_image_sec_version;
     reg sig_done_r;
     rom_verifier u_ver (
         .clk(clk), .rst_n(rst_n), .start(start),
         .seq_ok(seq_ok), .pwr_fault(pwr_fault),
         .pubkey(pubkey), .image_sec_version(image_sec_version),
         .boot_success(boot_success),
-        .sig_req(sig_req), .sig_done(sig_done_r),
+        .sig_req(sig_req), .sig_pubkey(sig_pubkey),
+        .sig_image_sec_version(sig_image_sec_version),
+        .sig_done(sig_done_r),
         .sig_ok(sig_ok_cfg),
         .otp_cmd_valid(ver_cmd_valid), .otp_cmd(ver_cmd),
         .otp_cmd_addr(ver_cmd_addr), .otp_cmd_slot(ver_cmd_slot),
@@ -593,6 +597,91 @@ module tb_otp_rom;
         boot(KEY0, 6'd0);
         check(boot_allow, "boots when sig stub accepts");
         end_case;
+
+        // 13. Regression (owner probe 1): key/version swap
+        //     while signature pending must not affect boot;
+        //     verifier receives latched key + version.
+        begin_case("regression key swap during sig pending");
+        do_reset(1'b1, 1'b1);
+        provision(1'b0, HASH0);
+        @(negedge clk);
+        pubkey = KEY0; image_sec_version = 6'd1;
+        tb_owns_otp = 1'b0; start = 1'b1;
+        @(negedge clk); start = 1'b0;
+        timeout_c = 0;
+        while (!sig_req && timeout_c < 20000) begin
+            @(negedge clk); timeout_c = timeout_c + 1;
+        end
+        check(sig_req, "sig_req asserted");
+        check(sig_pubkey == KEY0, "sig verifier gets latched key");
+        check(sig_image_sec_version == 6'd1,
+              "sig verifier gets latched version");
+        pubkey = KEY_WRONG; image_sec_version = 6'd32;
+        timeout_c = 0;
+        while (!boot_allow && !boot_fail && timeout_c < 20000) begin
+            @(negedge clk); timeout_c = timeout_c + 1;
+        end
+        check(boot_allow && !boot_fail,
+              "boot_allow despite live-input swap");
+        check(sig_pubkey == KEY0 &&
+              sig_image_sec_version == 6'd1,
+              "latched copies unchanged after swap");
+        check(rollback_pending, "pending for latched v1");
+        end_case;
+
+        // 14. Regression (owner probe 2): mutating
+        //     image_sec_version to 32 after boot must not
+        //     exhaust the rollback counter on boot_success.
+        begin_case("regression version mutation no exhaustion");
+        // continues case 13 state: booted latched v1, pending
+        image_sec_version = 6'd32;
+        boot_success_and_wait;
+        check(saw_rb_done && !rollback_pending, "burn done");
+        read_map;
+        check(otp_rb_count == 6'd1,
+              "counter burned only to latched v1, not 32");
+        check(fuse_map[516] && fuse_map[517] && !fuse_map[518],
+              "only pair0 burned");
+        end_case;
+
+        // 15. Regression (owner probe 3): half-burned pair
+        //     (A=1,B=0) rebooted at same version must set
+        //     pending and complete the pair on boot_success.
+        begin_case("regression half-burned pair completed");
+        do_reset(1'b1, 1'b1);
+        provision(1'b0, HASH0);
+        boot(KEY0, 6'd1);
+        check(boot_allow && rollback_pending, "v1 boots, pending");
+        fork
+            boot_success_and_wait;
+            begin : ploss_c
+                // pair0 bit B = 517; kill power mid-pulse
+                wait (fuse_burn_req && fuse_burn_addr == 10'd517);
+                repeat (2) @(negedge clk);
+                power_loss = 1'b1;
+                repeat (6) @(negedge clk);
+                power_loss = 1'b0;
+            end
+        join
+        check(saw_rb_error && rollback_pending,
+              "bit B burn interrupted, still pending");
+        read_map;
+        check(fuse_map[516] && !fuse_map[517],
+              "pair0 partial A=1 B=0");
+        do_reset(1'b0, 1'b1);
+        boot(KEY0, 6'd1);
+        check(boot_allow, "v1 boots at partial level");
+        check(rollback_pending,
+              "pending set to complete partial pair");
+        boot_success_and_wait;
+        check(saw_rb_done && !rollback_pending,
+              "pair completion burn done");
+        read_map;
+        check(fuse_map[516] && fuse_map[517],
+              "pair0 both bits after completion");
+        check(otp_rb_count == 6'd1, "counter still 1");
+        end_case;
+
 
         if (errors == 0) begin
             $display("ALL PASS: mission077 otp/rom prototype");
