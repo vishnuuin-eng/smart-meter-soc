@@ -1,0 +1,12 @@
+* Mission055 bias as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt BIAS049_055 vss vdd pb_fold nxb pb_tail nb_cascn pb_bias
+M0 nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1
+M1 nxb nxb vss vss nfet_03v3 w=10u l=8u m=1
+M2 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1
+M3 pb_fold pb_fold vss vss nfet_03v3 w=10u l=6u m=2
+M4 pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1u m=3
+M5 vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+M6 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=2
+M7 vss vss vss vss nfet_03v3 w=10u l=6u m=2
+M8 vss vss vss vss nfet_03v3 w=10u l=8u m=2
+.ends BIAS049_055

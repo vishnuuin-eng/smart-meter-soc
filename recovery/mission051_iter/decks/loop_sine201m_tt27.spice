@@ -1,0 +1,57 @@
+m051 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+Vcm vcm 0 1.65
+Vin vin 0 SIN(1.65 0.201 12800)
+Bvdac vdac 0 V={v(qh)>1.65 ? 1.25 : 2.05}
+Vphi1 phi1 0 PULSE(0 3.3 0 1n 1n 534n 1.220703125e-06)
+Vphi1b phi1b 0 PULSE(3.3 0 0 1n 1n 534n 1.220703125e-06)
+Vphi2 phi2 0 PULSE(0 3.3 610.35n 1n 1n 534n 1.220703125e-06)
+Vphi2b phi2b 0 PULSE(3.3 0 610.35n 1n 1n 534n 1.220703125e-06)
+Vrst rst 0 PULSE(0 3.3 0 1n 1n 2.44u 100u)
+Vrstb rstb 0 PULSE(0 3.3 2.44u 1n 1n 97.56u 100u)
+Vphi1e phi1e 0 PULSE(0 3.3 0 1n 1n 474n 1.220703125e-06)
+Vphi1eb phi1eb 0 PULSE(3.3 0 0 1n 1n 474n 1.220703125e-06)
+Vphi2e phi2e 0 PULSE(0 3.3 610.35n 1n 1n 474n 1.220703125e-06)
+Vphi2eb phi2eb 0 PULSE(3.3 0 610.35n 1n 1n 474n 1.220703125e-06)
+Xota1 vcm n1 out1 vdd 0 pb_tail pb_fold nb_cascn ota_I
+Cs1 ns1 nb1 2p
+Cd1 nd1 nb1 2p
+Cf1 out1 n1 4p
+Xs1 ns1 vin phi1 phi1b vdd 0 tg049
+Xs2 ns1 vcm phi2 phi2b vdd 0 tg049
+Xs3 nd1 vdac phi1 phi1b vdd 0 tg049
+Xs4 nd1 vcm phi2 phi2b vdd 0 tg049
+Xs5 nb1 vcm phi1e phi1eb vdd 0 tg049
+Xs6 nb1 n1 phi2e phi2eb vdd 0 tg049
+Xr1 out1 n1 rst rstb vdd 0 tg049
+Xota2 vcm n2 out2 vdd 0 pb_tail pb_fold nb_cascn ota_I
+Cs2 ns2 nb2 0.25p
+Cd2 nd2 nb2 0.25p
+Cf2 out2 n2 1p
+Cl2 out2 0 1p
+Xt1 ns2 out1 phi1 phi1b vdd 0 tg_q
+Xt2 ns2 vcm phi2 phi2b vdd 0 tg_q
+Xt3 nd2 vdac phi1 phi1b vdd 0 tg_q
+Xt4 nd2 vcm phi2 phi2b vdd 0 tg_q
+Xt5 nb2 vcm phi1e phi1eb vdd 0 tg_q
+Xt6 nb2 n2 phi2e phi2eb vdd 0 tg_h
+Xr2 out2 n2 rst rstb vdd 0 tg_q
+Sq out2 qh phi2 0 swmod
+.model swmod sw(vt=1.65 vh=0.05 ron=50 roff=1g)
+Cqh qh 0 1p
+.ic v(qh)=1.65 v(out1)=1.65 v(out2)=1.65
+.tran 4n 0.00015625
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/raw/loop_sine201m_tt27.csv v(out1) v(out2) v(vdac) i(vdd)
+.endc
+.end

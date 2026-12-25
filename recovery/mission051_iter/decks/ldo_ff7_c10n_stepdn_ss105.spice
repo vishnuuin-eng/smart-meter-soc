@@ -1,0 +1,24 @@
+m051 ss105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.options temp=105
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+Vdd vdd 0 3.0
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=0.5
+Vref vref 0 1.216
+Xldo vref out vdd 0 pb_tail pb_fold nb_cascn ldo051 cc=5p rz=1k cff=7p cfb=0.01p ibuf=100u passm=50 bufm=2
+Iload out 0 PULSE(5m 0.1m 5u 100n 100n 20u 50u)
+Cout oc 0 10n
+Resr out oc 0.001
+Dclamp 0 out dmod
+.model dmod d(is=1e-14)
+.tran 5n 40u
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/raw/ldo_ff7_c10n_stepdn_ss105.csv v(out) i(vdd)
+.endc
+.end

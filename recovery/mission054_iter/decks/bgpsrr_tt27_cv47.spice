@@ -1,0 +1,35 @@
+m054 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/blocks054.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/bias_gen_lp.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/ota_fc_v3.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/bandgap.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/comp_latch.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/variants050.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/variants052.spice
+.param r2len=1269
+.param r1len=114
+Vdd vdd 0 DC 3.3 AC 1
+Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap_casc22
+Xldp1 ibp ibp vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1 icp1 vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibn ibn 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2 icn2 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Rref vref 0 10meg
+Cpg xbg.pg vdd 50p
+Cvref vref 0 47p
+.ac dec 10 1 10meg
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/raw/bgpsrr_tt27_cv47.csv vm(vref)
+.endc
+.end

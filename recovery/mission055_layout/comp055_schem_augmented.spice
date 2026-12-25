@@ -1,0 +1,22 @@
+* Mission055 comp as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt COMP_T2X2_055 vss vdd va vb nt2 outp outb nsw2 pb_t2 clk2 nt1 inp inn nsw1 pb_t1 clk1n
+M0 nsw1 clk1n vdd vdd pfet_03v3 w=10u l=1u m=2
+M1 nsw1 nsw1 nsw1 nsw1 pfet_03v3 w=10u l=2u m=2
+M2 nsw2 clk2 vss vss nfet_03v3 w=10u l=1u m=2
+M3 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u m=1
+M4 nt2 pb_t2 nsw2 vss nfet_03v3 w=10u l=1u m=2
+M5 outb clk2 vdd vdd pfet_03v3 w=10u l=1u m=2
+M6 outb outp vdd vdd pfet_03v3 w=10u l=1u m=3
+M7 outb vb nt2 vss nfet_03v3 w=10u l=1u m=4
+M8 outp clk2 vdd vdd pfet_03v3 w=10u l=1u m=2
+M9 outp outb vdd vdd pfet_03v3 w=10u l=1u m=3
+M10 outp va nt2 vss nfet_03v3 w=10u l=1u m=4
+M11 va inp nt1 vdd pfet_03v3 w=10u l=2u m=4
+M12 va va vss vss nfet_03v3 w=10u l=4u m=1
+M13 vb inn nt1 vdd pfet_03v3 w=10u l=2u m=4
+M14 vb vb vss vss nfet_03v3 w=10u l=4u m=1
+M15 vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+M16 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=2
+M17 vss vss vss vss nfet_03v3 w=10u l=1u m=4
+M18 vss vss vss vss nfet_03v3 w=10u l=4u m=2
+.ends COMP_T2X2_055

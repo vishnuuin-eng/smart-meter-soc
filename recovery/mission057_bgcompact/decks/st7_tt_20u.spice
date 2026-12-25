@@ -1,0 +1,35 @@
+mission057 st7_tt_20u
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=25 seed=1 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/mission057_bgcompact/bgcompact.spice
+Vdd vdd 0 PULSE(0 3.3 1u 2e-05 2e-05 10 20)
+Xbg vdd 0 vref ibp ibn icp1 icn2 bgcompact r1len=57u r2len=581u seed2len=280u
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsibn ibnx ibn 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1
+Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1
+Rref vref 0 100meg
+
+.tran 1.25e-07 0.0005 uic
+.meas tran vref_f find v(vref) at=0.000499
+.meas tran vref_max max v(vref) from=0 to=0.0005
+.meas tran nt1_f find v(xbg.nt1) at=0.000499
+.meas tran nt2_f find v(xbg.nt2) at=0.000499
+.meas tran pg_f find v(xbg.pg) at=0.000499
+.meas tran st_f find v(xbg.st) at=0.000499
+.meas tran vbc_f find v(xbg.vbc) at=0.000499
+.meas tran nb_f find v(xbg.nb) at=0.000499
+.meas tran idd_f find i(vdd) at=0.000499
+.meas tran ibp_f find i(vsibp) at=0.000499
+.meas tran ibn_f find i(vsibn) at=0.000499
+.meas tran icp_f find i(vsicp) at=0.000499
+.meas tran icn_f find i(vsicn) at=0.000499
+.end

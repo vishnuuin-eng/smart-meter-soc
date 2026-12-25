@@ -1,0 +1,32 @@
+m052 tt 27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include src/bias_gen_lp.spice
+.include src/ota_fc_v3.spice
+.include src/bandgap.spice
+.include src/comp_latch.spice
+.include src/variants050.spice
+.include src/variants052.spice
+Vdd vdd 0 3.3
+Rpb pb_tail 0 716667
+Rnb vdd pb_fold 816667
+Xgen vdd 0 pb_tail pb_fold nb_cascn bias_gen_lp
+Vin inp 0 1.81
+Vclk clk 0 PULSE(0 3.3 5u 2n 2n 5e-06 1e-05)
+Vclkb clkb 0 PULSE(3.3 0 5u 2n 2n 5e-06 1e-05)
+Xdrv inp out out vdd 0 pb_tail pb_fold nb_cascn clk clkb ota_drv2_chop
+Cl out 0 22p
+
+.tran 50n 80u 0 50n
+.control
+run
+
+set filetype=ascii
+write raw/mc_chopdrv_7.raw v(out) i(vdd)
+.endc
+.end

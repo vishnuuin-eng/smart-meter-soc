@@ -1,0 +1,34 @@
+m052 tt 27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include src/bias_gen_lp.spice
+.include src/ota_fc_v3.spice
+.include src/bandgap.spice
+.include src/comp_latch.spice
+.include src/variants050.spice
+.include src/variants052.spice
+.param r2len=1269
+.param r1len=114
+Vdd vdd 0 3.3 AC 1
+Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap_casc11_b2cc05
+Xldp1 ibp ibp vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1 icp1 vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibn ibn 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2 icn2 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Rref vref 0 10meg
+Cpg xbg.pg vdd 50p
+
+.nodeset v(vref)=1.216 v(xbg.nt1)=0.75 v(xbg.nt2)=0.75 v(xbg.pg)=2.2
+.noise v(vref) vdd dec 20 1 10meg
+.control
+run
+setplot noise1
+set filetype=ascii
+write raw/nz_1_b2cc05.raw onoise_spectrum
+.endc
+.end

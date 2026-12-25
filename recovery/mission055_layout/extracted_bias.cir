@@ -1,0 +1,30 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 24/12/2026 22:33
+
+* cell BIAS049_055
+* pin NB_CASCN
+* pin NXB
+* pin PB_BIAS
+* pin PB_FOLD
+* pin PB_TAIL
+* pin VDD
+* pin VSS
+.SUBCKT BIAS049_055 NB_CASCN NXB PB_BIAS PB_FOLD PB_TAIL VDD VSS
+* device instance $1 r0 *1 15.8,67 pfet_03v3
+M$1 VDD VDD VDD VDD pfet_03v3 L=2U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $2 r0 *1 11.2,67 pfet_03v3
+M$2 PB_BIAS PB_BIAS VDD VDD pfet_03v3 L=2U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $3 r0 *1 6.6,67 pfet_03v3
+M$3 NB_CASCN PB_BIAS VDD VDD pfet_03v3 L=2U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $5 r0 *1 15.9,48 pfet_03v3
+M$5 VDD VDD VDD VDD pfet_03v3 L=1U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $6 r0 *1 12.3,48 pfet_03v3
+M$6 PB_TAIL PB_TAIL VDD VDD pfet_03v3 L=1U W=30U AS=30P AD=30P PS=66U PD=66U
+* device instance $10 r0 *1 26.2,29 nfet_03v3
+M$10 VSS VSS VSS VSS nfet_03v3 L=8U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $11 r0 *1 15.6,29 nfet_03v3
+M$11 NXB NXB VSS VSS nfet_03v3 L=8U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $13 r0 *1 29.8,10 nfet_03v3
+M$13 VSS VSS VSS VSS nfet_03v3 L=6U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $14 r0 *1 21.2,10 nfet_03v3
+M$14 PB_FOLD PB_FOLD VSS VSS nfet_03v3 L=6U W=20U AS=20P AD=20P PS=44U PD=44U
+.ENDS BIAS049_055

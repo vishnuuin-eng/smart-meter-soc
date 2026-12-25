@@ -1,0 +1,97 @@
+{
+ "block": "bias",
+ "top": "BIAS049_055",
+ "fill": false,
+ "rows": {
+  "MBNR": {
+   "fingers": 4,
+   "L": 6,
+   "pmos": false,
+   "w_um": 33.8,
+   "y": 5.0,
+   "nets": [
+    "vss",
+    "pb_fold"
+   ],
+   "assign": "DAAD"
+  },
+  "DNB": {
+   "fingers": 3,
+   "L": 8,
+   "pmos": false,
+   "w_um": 31.2,
+   "y": 24.0,
+   "nets": [
+    "vss",
+    "nxb"
+   ],
+   "assign": "DAD"
+  },
+  "MBPR": {
+   "fingers": 5,
+   "L": 1,
+   "pmos": true,
+   "w_um": 17.4,
+   "y": 43.0,
+   "nets": [
+    "vdd",
+    "pb_tail"
+   ],
+   "assign": "DAAAD"
+  },
+  "SRC_DIODE": {
+   "fingers": 4,
+   "L": 2,
+   "pmos": true,
+   "w_um": 17.8,
+   "y": 62.0,
+   "nets": [
+    "vdd",
+    "nb_cascn",
+    "pb_bias"
+   ],
+   "assign": "DSDD"
+  }
+ },
+ "nets": [
+  "vss",
+  "vdd",
+  "pb_fold",
+  "nxb",
+  "pb_tail",
+  "nb_cascn",
+  "pb_bias"
+ ],
+ "coverage": {
+  "bbox_um": [
+   -2.0,
+   1.4,
+   51.0,
+   77.6
+  ],
+  "w_um": 53.0,
+  "h_um": 76.2,
+  "area_um2": 4039,
+  "cov_pct": {
+   "COMP": 25.51,
+   "POLY": 16.92,
+   "M1": 6.35,
+   "M2": 3.27,
+   "M3": 5.48,
+   "M4": 1.86,
+   "M5": 0.0,
+   "MT": 0.0
+  }
+ },
+ "pex_geom_area_um2": {
+  "vss": 130.7,
+  "vdd": 138.2,
+  "pb_fold": 29.8,
+  "nxb": 24.2,
+  "pb_tail": 40.8,
+  "nb_cascn": 28.5,
+  "pb_bias": 36.2
+ },
+ "device_groups": 9,
+ "fingers_total": 16
+}

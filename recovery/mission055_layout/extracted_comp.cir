@@ -1,0 +1,60 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 24/12/2026 22:28
+
+* cell COMP_T2X2_055
+* pin CLK1N
+* pin CLK2
+* pin INN
+* pin INP
+* pin NSW1
+* pin NSW2
+* pin NT1
+* pin NT2
+* pin OUTB
+* pin OUTP
+* pin PB_T1
+* pin PB_T2
+* pin VA
+* pin VB
+* pin VDD
+* pin VSS
+.SUBCKT COMP_T2X2_055 CLK1N CLK2 INN INP NSW1 NSW2 NT1 NT2 OUTB OUTP PB_T1
++ PB_T2 VA VB VDD VSS
+* device instance $1 r0 *1 48.3,112.1 pfet_03v3
+M$1 VDD VDD VDD VDD pfet_03v3 L=1U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $2 r0 *1 44.7,112.1 pfet_03v3
+M$2 NSW1 CLK1N VDD VDD pfet_03v3 L=1U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $4 r0 *1 37.5,112.1 pfet_03v3
+M$4 OUTB CLK2 VDD VDD pfet_03v3 L=1U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $5 r0 *1 33.9,112.1 pfet_03v3
+M$5 OUTP CLK2 VDD VDD pfet_03v3 L=1U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $8 r0 *1 5.1,112.1 pfet_03v3
+M$8 OUTB OUTP VDD VDD pfet_03v3 L=1U W=30U AS=30P AD=30P PS=66U PD=66U
+* device instance $9 r0 *1 8.7,112.1 pfet_03v3
+M$9 OUTP OUTB VDD VDD pfet_03v3 L=1U W=30U AS=30P AD=30P PS=66U PD=66U
+* device instance $15 r0 *1 11.2,93.1 pfet_03v3
+M$15 NSW1 NSW1 NSW1 NSW1 pfet_03v3 L=2U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $16 r0 *1 6.6,93.1 pfet_03v3
+M$16 NT1 PB_T1 NSW1 NSW1 pfet_03v3 L=2U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $18 r0 *1 43.4,71.3 pfet_03v3
+M$18 VDD VDD VDD VDD pfet_03v3 L=2U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $19 r0 *1 38.8,71.3 pfet_03v3
+M$19 VA INP NT1 VDD pfet_03v3 L=2U W=40U AS=40P AD=40P PS=88U PD=88U
+* device instance $21 r0 *1 11.2,71.3 pfet_03v3
+M$21 VB INN NT1 VDD pfet_03v3 L=2U W=40U AS=40P AD=40P PS=88U PD=88U
+* device instance $28 r0 *1 15.9,50.8 nfet_03v3
+M$28 NSW2 CLK2 VSS VSS nfet_03v3 L=1U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $29 r0 *1 19.5,50.8 nfet_03v3
+M$29 VSS VSS VSS VSS nfet_03v3 L=1U W=40U AS=40P AD=40P PS=88U PD=88U
+* device instance $31 r0 *1 8.7,50.8 nfet_03v3
+M$31 NT2 PB_T2 NSW2 VSS nfet_03v3 L=1U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $35 r0 *1 30.3,29 nfet_03v3
+M$35 OUTP VA NT2 VSS nfet_03v3 L=1U W=40U AS=40P AD=40P PS=88U PD=88U
+* device instance $38 r0 *1 8.7,29 nfet_03v3
+M$38 OUTB VB NT2 VSS nfet_03v3 L=1U W=40U AS=40P AD=40P PS=88U PD=88U
+* device instance $44 r0 *1 22.8,10 nfet_03v3
+M$44 VSS VSS VSS VSS nfet_03v3 L=4U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $45 r0 *1 16.2,10 nfet_03v3
+M$45 VB VB VSS VSS nfet_03v3 L=4U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $46 r0 *1 9.6,10 nfet_03v3
+M$46 VA VA VSS VSS nfet_03v3 L=4U W=10U AS=10P AD=10P PS=22U PD=22U
+.ENDS COMP_T2X2_055

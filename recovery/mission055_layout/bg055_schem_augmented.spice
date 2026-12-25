@@ -1,0 +1,42 @@
+* Mission055 bg as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt BG_CASC22_MOS055 vss vdd s_nd1 s_na nb_cascn s_nd2 pg pb_fold nn ibp nx icp1 s_nt nt2 nt1 pb_tail s_nb s_no nbref d1 d2 d3 d6 d7 d8 pcb vref ibn icn2
+M0 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1
+M1 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1
+M2 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1
+M3 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1
+M4 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2
+M5 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3
+M6 ibn pcb d7 vdd pfet_03v3 w=10u l=4u m=8
+M7 ibp nn vss vss nfet_03v3 w=10u l=2u m=2
+M8 icn2 pcb d8 vdd pfet_03v3 w=10u l=4u m=12
+M9 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4
+M10 nb_cascn nb_cascn nx vss nfet_03v3 w=10u l=4u m=2
+M11 nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1
+M12 nn nn vss vss nfet_03v3 w=10u l=2u m=1
+M13 nn pcb d6 vdd pfet_03v3 w=10u l=4u m=4
+M14 nt1 pcb d1 vdd pfet_03v3 w=10u l=4u m=4
+M15 nt2 pcb d2 vdd pfet_03v3 w=10u l=4u m=4
+M16 nx pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+M17 pb_fold pb_fold vss vss nfet_03v3 w=10u l=2u m=1
+M18 pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=2u m=1
+M19 pcb pcb nbref vdd pfet_03v3 w=10u l=4u m=4
+M20 pg nb_cascn s_nd2 vss nfet_03v3 w=10u l=4u m=2
+M21 pg s_na s_no s_no pfet_03v3 w=10u l=4u m=24
+M22 s_na nb_cascn s_nd1 vss nfet_03v3 w=10u l=4u m=2
+M23 s_na s_na s_nb s_nb pfet_03v3 w=10u l=4u m=24
+M24 s_nb s_nb s_nb s_nb pfet_03v3 w=10u l=4u m=2
+M25 s_nb s_nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M26 s_nd1 nt2 s_nt s_nt pfet_03v3 w=10u l=2u m=48
+M27 s_nd1 pb_fold vss vss nfet_03v3 w=10u l=2u m=5
+M28 s_nd2 nt1 s_nt s_nt pfet_03v3 w=10u l=2u m=48
+M29 s_nd2 pb_fold vss vss nfet_03v3 w=10u l=2u m=5
+M30 s_no s_nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M31 s_no s_no s_no s_no pfet_03v3 w=10u l=4u m=2
+M32 s_nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8
+M33 s_nt s_nt s_nt s_nt pfet_03v3 w=10u l=2u m=8
+M34 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=4
+M35 vdd vdd vdd vdd pfet_03v3 w=10u l=4u m=4
+M36 vref pcb d3 vdd pfet_03v3 w=10u l=4u m=4
+M37 vss vss vss vss nfet_03v3 w=10u l=2u m=4
+M38 vss vss vss vss nfet_03v3 w=10u l=4u m=4
+.ends BG_CASC22_MOS055

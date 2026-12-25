@@ -1,0 +1,162 @@
+{
+ "block": "comp",
+ "top": "COMP_T2X2_055",
+ "fill": {
+  "comp_tiles": 71,
+  "poly_tiles": 21,
+  "DM1": 95,
+  "DM2": 255,
+  "DM3": 105,
+  "DM4": 116,
+  "DM5": 228,
+  "DMT": 228
+ },
+ "rows": {
+  "LOAD": {
+   "fingers": 4,
+   "L": 4,
+   "pmos": false,
+   "w_um": 25.8,
+   "y": 5.0,
+   "nets": [
+    "vss",
+    "va",
+    "vb"
+   ],
+   "assign": "DABD"
+  },
+  "LATCHN": {
+   "fingers": 10,
+   "L": 1,
+   "pmos": false,
+   "w_um": 35.4,
+   "y": 24.0,
+   "nets": [
+    "vss",
+    "va",
+    "vb",
+    "nt2",
+    "outp",
+    "outb"
+   ],
+   "assign": "DABBAABBAD"
+  },
+  "TAIL2SW2": {
+   "fingers": 6,
+   "L": 1,
+   "pmos": false,
+   "w_um": 21.0,
+   "y": 45.8,
+   "nets": [
+    "vss",
+    "nt2",
+    "nsw2",
+    "pb_t2",
+    "clk2"
+   ],
+   "assign": "DTTSSD"
+  },
+  "INP": {
+   "fingers": 10,
+   "L": 2,
+   "pmos": true,
+   "w_um": 45.4,
+   "y": 66.3,
+   "nets": [
+    "vdd",
+    "va",
+    "vb",
+    "nt1",
+    "inp",
+    "inn"
+   ],
+   "assign": "DABBAABBAD"
+  },
+  "TAIL1": {
+   "fingers": 3,
+   "L": 2,
+   "pmos": true,
+   "w_um": 13.2,
+   "y": 88.1,
+   "nets": [
+    "nt1",
+    "nsw1",
+    "pb_t1"
+   ],
+   "assign": "DTD"
+  },
+  "LATCHP_PRE_SW1": {
+   "fingers": 14,
+   "L": 1,
+   "pmos": true,
+   "w_um": 49.8,
+   "y": 107.1,
+   "nets": [
+    "vdd",
+    "outp",
+    "outb",
+    "clk2",
+    "nsw1",
+    "clk1n"
+   ],
+   "assign": "DPPPPPPPPPPSSD"
+  }
+ },
+ "nets": [
+  "vss",
+  "vdd",
+  "va",
+  "vb",
+  "nt2",
+  "outp",
+  "outb",
+  "nsw2",
+  "pb_t2",
+  "clk2",
+  "nt1",
+  "inp",
+  "inn",
+  "nsw1",
+  "pb_t1",
+  "clk1n"
+ ],
+ "coverage": {
+  "bbox_um": [
+   -2.0,
+   1.4,
+   80.5,
+   126.6
+  ],
+  "w_um": 82.5,
+  "h_um": 125.2,
+  "area_um2": 10329,
+  "cov_pct": {
+   "COMP": 28.91,
+   "POLY": 15.13,
+   "M1": 39.11,
+   "M2": 43.97,
+   "M3": 35.28,
+   "M4": 31.94,
+   "M5": 35.32,
+   "MT": 35.32
+  }
+ },
+ "pex_geom_area_um2": {
+  "vss": 245.1,
+  "vdd": 211.3,
+  "va": 158.0,
+  "vb": 158.3,
+  "nt2": 121.3,
+  "outp": 159.1,
+  "outb": 165.9,
+  "nsw2": 53.1,
+  "pb_t2": 46.4,
+  "clk2": 120.6,
+  "nt1": 126.1,
+  "inp": 57.3,
+  "inn": 58.1,
+  "nsw1": 119.2,
+  "pb_t1": 47.0,
+  "clk1n": 33.7
+ }
+}

@@ -1,0 +1,85 @@
+m056 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/blocks054.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission056_afe/blocks056.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/bias_gen_lp.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/ota_fc_v3.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/bandgap.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/comp_latch.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/variants050.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission052_iter/src/variants052.spice
+Vdd vdd 0 3.3
+Vphi1 phi1 0 PULSE(0 3.3 0 1n 1n 534n 1.220703125e-06)
+Vphi1b phi1b 0 PULSE(3.3 0 0 1n 1n 534n 1.220703125e-06)
+Vphi2 phi2 0 PULSE(0 3.3 610.35n 1n 1n 534n 1.220703125e-06)
+Vphi2b phi2b 0 PULSE(3.3 0 610.35n 1n 1n 534n 1.220703125e-06)
+Vrst rst 0 PULSE(0 3.3 0 1n 1n 2.44u 1000u)
+Vrstb rstb 0 PULSE(0 3.3 2.44u 1n 1n 997.56u 1000u)
+Vphi1e phi1e 0 PULSE(0 3.3 0 1n 1n 474n 1.220703125e-06)
+Vphi1eb phi1eb 0 PULSE(3.3 0 0 1n 1n 474n 1.220703125e-06)
+Vphi2e phi2e 0 PULSE(0 3.3 610.35n 1n 1n 474n 1.220703125e-06)
+Vphi2eb phi2eb 0 PULSE(3.3 0 610.35n 1n 1n 474n 1.220703125e-06)
+Vchop chop 0 PULSE(3.3 0 1.162703u 30n 30n 1.188703u 2.441406u)
+Vchopb chop_b 0 PULSE(0 3.3 1.194703u 30n 30n 1.186703u 2.441406u)
+Vchbr chbr 0 PULSE(1.6 0 1.239203u 2n 2n 1.200203u 2.441406u)
+Vchbrb chbr_b 0 PULSE(0 1.6 1.246203u 2n 2n 1.193203u 2.441406u)
+Vclk clk 0 PULSE(0 3.3 0 2n 2n 4.8828125u 9.765625u)
+Vclkb clkb 0 PULSE(3.3 0 0 2n 2n 4.8828125u 9.765625u)
+Vpgaout pgaout 0 1.851
+Rlpf pgaout lpf 400k
+Clpf lpf 0 7.95p
+Rpb_d pb_tail_d 0 716667
+Rnb_d vdd pb_fold_d 816667
+Xgen_d vdd 0 pb_tail_d pb_fold_d nb_cascn_d bias_gen_lp
+Xdrv lpf drv drv vdd 0 pb_tail_d pb_fold_d nb_cascn_d clk clkb ota_drv2_chop_x2
+Cb drv 0 20p
+Rdiv1 vdd vtap 47.2k
+Rdiv2 vtap 0 47.2k
+Rassist vtap vcm 23.6k
+XbiasR vdd 0 pb_tail_r pb_fold_r nb_cascn_r bias049 kscale=0.25
+XbufR vtap vcm vcm vdd 0 pb_tail_r pb_fold_r nb_cascn_r ota_I
+Cdec vcm 0 10p
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+Bvdac vdac 0 V={v(qh)>v(vcm) ? v(vcm)-0.4 : v(vcm)+0.4}
+Xota1 vcm n1 out1 vdd 0 pb_tail pb_fold nb_cascn ota_I
+Cs1 ns1 nb1 2p
+Cd1 nd1 nb1 2p
+Cf1 out1 n1 4p
+Xs1 ns1 drv phi1 phi1b vdd 0 tg049
+Xs2 ns1 vcm phi2 phi2b vdd 0 tg049
+Xs3 nd1 vdac phi1 phi1b vdd 0 tg049
+Xs4 nd1 vcm phi2 phi2b vdd 0 tg049
+Xs5 nb1 vcm phi1e phi1eb vdd 0 tg049
+Xs6 nb1 n1 phi2e phi2eb vdd 0 tg049
+Xr1 out1 n1 rst rstb vdd 0 tg049
+Xota2 vcm n2 out2 vdd 0 pb_tail pb_fold nb_cascn ota_I
+Cs2 ns2 nb2 0.25p
+Cd2 nd2 nb2 0.25p
+Cf2 out2 n2 1p
+Cl2 out2 0 1p
+Xt1 ns2 out1 phi1 phi1b vdd 0 tg_q
+Xt2 ns2 vcm phi2 phi2b vdd 0 tg_q
+Xt3 nd2 vdac phi1 phi1b vdd 0 tg_q
+Xt4 nd2 vcm phi2 phi2b vdd 0 tg_q
+Xt5 nb2 vcm phi1e phi1eb vdd 0 tg_q
+Xt6 nb2 n2 phi2e phi2eb vdd 0 tg_h
+Xr2 out2 n2 rst rstb vdd 0 tg_q
+Sq out2 qh phi2 0 swmod
+.model swmod sw(vt=1.65 vh=0.05 ron=50 roff=1g)
+Cqh qh 0 1p
+.ic v(lpf)=1.851 v(drv)=1.851 v(out1)=1.65 v(out2)=1.65 v(qh)=1.65 v(vcm)=1.65
+.tran 4n 97.65625u 0 8n uic
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission056_afe/raw/chain_dc201_bypass_tt27.csv v(pgaout) v(lpf) v(drv) v(vcm) v(out1) v(out2) v(vdac) i(vdd)
+.endc
+.end

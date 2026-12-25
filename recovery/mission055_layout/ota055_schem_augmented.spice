@@ -1,0 +1,21 @@
+* Mission055 ota as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt OTA_I055 vss vdd nd1c na nb_cascn nd2c out nd1b pb_fold nd2b nt nd1a g1 nd2a g2 pb_tail nb no
+M0 na na nb nb pfet_03v3 w=10u l=2u m=8
+M1 na nb_cascn nd1c vss nfet_03v3 w=10u l=3u m=6
+M2 nb nb nb nb pfet_03v3 w=10u l=2u m=1
+M3 nb nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M4 nd1a g1 nt nt pfet_03v3 w=10u l=2u m=8
+M5 nd1b pb_fold vss vss nfet_03v3 w=10u l=6u m=8
+M6 nd2a g2 nt nt pfet_03v3 w=10u l=2u m=8
+M7 nd2b pb_fold vss vss nfet_03v3 w=10u l=6u m=8
+M8 no nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M9 no no no no pfet_03v3 w=10u l=2u m=1
+M10 nt nt nt nt pfet_03v3 w=10u l=2u m=2
+M11 nt pb_tail vdd vdd pfet_03v3 w=10u l=1u m=24
+M12 out na no no pfet_03v3 w=10u l=2u m=8
+M13 out nb_cascn nd2c vss nfet_03v3 w=10u l=3u m=6
+M14 vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+M15 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=2
+M16 vss vss vss vss nfet_03v3 w=10u l=3u m=2
+M17 vss vss vss vss nfet_03v3 w=10u l=6u m=4
+.ends OTA_I055

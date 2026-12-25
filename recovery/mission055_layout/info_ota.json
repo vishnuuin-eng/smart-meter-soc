@@ -1,0 +1,169 @@
+{
+ "block": "ota",
+ "top": "OTA_I055",
+ "fill": false,
+ "rows": {
+  "NCASC": {
+   "fingers": 14,
+   "L": 3,
+   "pmos": false,
+   "w_um": 77.8,
+   "y": 5.0,
+   "nets": [
+    "vss",
+    "nd1c",
+    "na",
+    "nb_cascn",
+    "nd2c",
+    "out"
+   ],
+   "assign": "DABBAABBAABBAD"
+  },
+  "FOLD1": {
+   "fingers": 10,
+   "L": 6,
+   "pmos": false,
+   "w_um": 85.4,
+   "y": 26.8,
+   "nets": [
+    "vss",
+    "nd1b",
+    "pb_fold",
+    "nd2b"
+   ],
+   "assign": "DAAAABBBBD"
+  },
+  "FOLD2": {
+   "fingers": 10,
+   "L": 6,
+   "pmos": false,
+   "w_um": 85.4,
+   "y": 46.0,
+   "nets": [
+    "vss",
+    "nd1b",
+    "pb_fold",
+    "nd2b"
+   ],
+   "assign": "DBBBBAAAAD"
+  },
+  "INP": {
+   "fingers": 18,
+   "L": 2,
+   "pmos": true,
+   "w_um": 82.2,
+   "y": 65.2,
+   "nets": [
+    "nt",
+    "nd1a",
+    "g1",
+    "nd2a",
+    "g2"
+   ],
+   "assign": "DABBAABBAABBAABBAD"
+  },
+  "TAIL": {
+   "fingers": 26,
+   "L": 1,
+   "pmos": true,
+   "w_um": 93.0,
+   "y": 85.7,
+   "nets": [
+    "vdd",
+    "nt",
+    "pb_tail"
+   ],
+   "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAD"
+  },
+  "PMIR": {
+   "fingers": 14,
+   "L": 2,
+   "pmos": true,
+   "w_um": 63.8,
+   "y": 104.7,
+   "nets": [
+    "vdd",
+    "nb",
+    "no"
+   ],
+   "assign": "DABBAABBAABBAD"
+  },
+  "PCASC": {
+   "fingers": 18,
+   "L": 2,
+   "pmos": true,
+   "w_um": 88.8,
+   "y": 123.7,
+   "nets": [
+    "na",
+    "out",
+    "nb",
+    "no"
+   ],
+   "assign": "DAAAAAAAABBBBBBBBD"
+  }
+ },
+ "nets": [
+  "vss",
+  "vdd",
+  "nd1c",
+  "na",
+  "nb_cascn",
+  "nd2c",
+  "out",
+  "nd1b",
+  "pb_fold",
+  "nd2b",
+  "nt",
+  "nd1a",
+  "g1",
+  "nd2a",
+  "g2",
+  "pb_tail",
+  "nb",
+  "no"
+ ],
+ "coverage": {
+  "bbox_um": [
+   -2.0,
+   1.4,
+   126.7,
+   140.6
+  ],
+  "w_um": 128.7,
+  "h_um": 139.2,
+  "area_um2": 17915,
+  "cov_pct": {
+   "COMP": 31.53,
+   "POLY": 18.0,
+   "M1": 8.87,
+   "M2": 5.27,
+   "M3": 9.77,
+   "M4": 1.85,
+   "M5": 0.0,
+   "MT": 0.0
+  }
+ },
+ "pex_geom_area_um2": {
+  "vss": 348.4,
+  "vdd": 274.3,
+  "nd1c": 76.3,
+  "na": 246.1,
+  "nb_cascn": 99.7,
+  "nd2c": 87.3,
+  "out": 215.3,
+  "nd1b": 128.8,
+  "pb_fold": 175.4,
+  "nd2b": 142.8,
+  "nt": 269.5,
+  "nd1a": 88.7,
+  "g1": 89.5,
+  "nd2a": 98.1,
+  "g2": 98.9,
+  "pb_tail": 135.1,
+  "nb": 246.5,
+  "no": 205.0
+ },
+ "device_groups": 18,
+ "fingers_total": 110
+}
