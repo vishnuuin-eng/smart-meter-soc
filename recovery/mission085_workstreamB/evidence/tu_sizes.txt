@@ -1,0 +1,205 @@
+== build/tu/dlms_aare.o
+   text	   data	    bss	    dec	    hex	filename
+    614	      0	      0	    614	    266	build/tu/dlms_aare.o
+dlms_build_aare 614
+== build/tu/dlms_block.o
+   text	   data	    bss	    dec	    hex	filename
+   2242	      0	      0	   2242	    8c2	build/tu/dlms_block.o
+datetime_bound 340
+dlms_blk_parse_range 318
+capture_col 264
+encode_entry 244
+dlms_blk_datablock 196
+blk_next_match 196
+dlms_blk_hook_direct 152
+dlms_blk_last4 144
+dlms_blk_count 74
+dlms_blk_encode 66
+dlms_blk_fetch 64
+put_axdr_len 58
+blk_scan_init 52
+OUTLINED_FUNCTION_0 20
+dlms_blk_scan_init 18
+OUTLINED_FUNCTION_2 18
+OUTLINED_FUNCTION_1 18
+== build/tu/dlms_crypto.o
+   text	   data	    bss	    dec	    hex	filename
+   2634	      0	      0	   2634	    a4a	build/tu/dlms_crypto.o
+dlms_key_wrap 324
+dlms_key_unwrap 302
+dlms_decipher 296
+dlms_cipher 268
+gcm_tag 242
+gcm_ctr 218
+ghash_mul 200
+aes128_hw_block 182
+dlms_gcm_decrypt 130
+dlms_gcm_encrypt 114
+ghash_data 104
+suite0_iv_aad 82
+make_j0 42
+OUTLINED_FUNCTION_2 26
+dlms_aes128_expand 22
+OUTLINED_FUNCTION_3 22
+OUTLINED_FUNCTION_1 20
+OUTLINED_FUNCTION_0 20
+dlms_aes128_encrypt 10
+dlms_aes128_decrypt 10
+== build/tu/dlms_hdlc.o
+   text	   data	    bss	    dec	    hex	filename
+   7216	      0	      0	   7216	   1c30	build/tu/dlms_hdlc.o
+dlms_hdlc_feed 2726
+get_one 1408
+process_get 912
+blk_parse 332
+blk_datablock 328
+build2 242
+desc_len 200
+aarq_field 162
+inner_prim 104
+put_capture_obj 88
+ber_len 86
+frame_apdu 84
+dlms_hdlc_init 84
+ic_rx_accept 60
+fcs 58
+assoc_clear 58
+blk_op 56
+blk_esize 40
+ic_tx_next 36
+OUTLINED_FUNCTION_3 30
+OUTLINED_FUNCTION_0 30
+OUTLINED_FUNCTION_4 22
+OUTLINED_FUNCTION_1 22
+OUTLINED_FUNCTION_2 20
+OUTLINED_FUNCTION_5 16
+== build/tu/dlms_model.o
+   text	   data	    bss	    dec	    hex	filename
+   1554	      0	      0	   1554	    612	build/tu/dlms_model.o
+dlms_on_window 930
+energy_add 178
+isqrt64 152
+div64_32 150
+clamp_sum 46
+dlms_init 40
+dlms_set_phase_cal 32
+dlms_set_gain_q14 26
+== build/tu/dlms_profile.o
+   text	   data	    bss	    dec	    hex	filename
+    462	      0	      0	    462	    1ce	build/tu/dlms_profile.o
+dlms_profile_maybe_capture 296
+dlms_profile_entry_datetime 100
+dlms_profile_get 42
+dlms_profile_init 24
+== build/tu/lib.o
+   text	   data	    bss	    dec	    hex	filename
+     38	      0	      0	     38	     26	build/tu/lib.o
+memcpy 22
+memset 16
+== build/tu/main.o
+   text	   data	    bss	    dec	    hex	filename
+   2398	      0	   1796	   4194	   1062	build/tu/main.o
+boot_init 820
+metrology_window_isr 460
+main 308
+service_dlms 240
+set_hook 146
+blk_hook 112
+dlms_clock 96
+aare_hook 76
+overlay_run 58
+dlms_clock_set 58
+ms_mailbox 24
+== build/tu/meter_state.o
+   text	   data	    bss	    dec	    hex	filename
+   2274	      0	      0	   2274	    8e2	build/tu/meter_state.o
+ms_scan 866
+ms_write_record 518
+ms_prepare_save 286
+ms_load2 134
+ms_provision_cal 126
+ms_cal_valid 120
+ms_energy_valid 80
+ms_save2 78
+ms_save 20
+ms_load 20
+OUTLINED_FUNCTION_0 14
+OUTLINED_FUNCTION_1 12
+== build/tu/overlay.o
+   text	   data	    bss	    dec	    hex	filename
+    190	      0	      0	    190	     be	build/tu/overlay.o
+overlay_load 140
+overlay_crc32 50
+== build/tu/overlay_aare.o
+   text	   data	    bss	    dec	    hex	filename
+    666	      0	      0	    666	    29a	build/tu/overlay_aare.o
+dlms_build_aare 614
+overlay_aare_entry 52
+== build/tu/overlay_boot.o
+   text	   data	    bss	    dec	    hex	filename
+    930	      0	      0	    930	    3a2	build/tu/overlay_boot.o
+pf_iter_next 400
+read_header 168
+pf_iter_init 128
+pf_get 66
+pf_crc16 54
+overlay_boot_entry 46
+get32 30
+pf_count 20
+get16 18
+== build/tu/overlay_dlms.o
+   text	   data	    bss	    dec	    hex	filename
+    892	      0	      0	    892	    37c	build/tu/overlay_dlms.o
+overlay_dlms_entry 880
+== build/tu/overlay_flush.o
+   text	   data	    bss	    dec	    hex	filename
+    922	      0	      0	    922	    39a	build/tu/overlay_flush.o
+pf_iter_next 400
+read_header 168
+pf_iter_init 128
+pf_get 66
+pf_crc16 54
+overlay_flush_entry 38
+get32 30
+pf_count 20
+get16 18
+== build/tu/profile_flash.o
+   text	   data	    bss	    dec	    hex	filename
+    884	      0	      0	    884	    374	build/tu/profile_flash.o
+pf_iter_next 400
+read_header 168
+pf_iter_init 128
+pf_get 66
+pf_crc16 54
+get32 30
+pf_count 20
+get16 18
+== build/tu/sec_store.o
+   text	   data	    bss	    dec	    hex	filename
+   2312	      0	      4	   2316	    90c	build/tu/sec_store.o
+sec_init 750
+sec_provision 558
+ic_append 298
+sec_rng 208
+read_prov 184
+sec_rng_reseed 88
+sec_persist 74
+sec_needs_persist 34
+put32 30
+get32 30
+OUTLINED_FUNCTION_0 26
+get16 18
+put16 14
+== build/tu/spi_flash.o
+   text	   data	    bss	    dec	    hex	filename
+    680	      0	      0	    680	    2a8	build/tu/spi_flash.o
+flash_program 174
+flash_read 110
+wait_ready 106
+flash_erase 72
+cmd_addr 62
+write_enable 56
+spi_flash_ops_init 36
+spi_xfer 34
+OUTLINED_FUNCTION_0 18
+OUTLINED_FUNCTION_1 12

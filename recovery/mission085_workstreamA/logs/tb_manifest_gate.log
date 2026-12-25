@@ -1,0 +1,45 @@
+warning: Some design elements have no explicit time unit and/or
+       : time precision. This may cause confusing timing results.
+       : Affected design elements are:
+       :   -- module manifest_gate declared here: mission080_manifest_loader/rtl/manifest_gate.v:64
+       :   -- module rom_verifier declared here: mission077_otp_rom/rtl/rom_verifier.v:47
+       :   -- module sha256_1block declared here: mission077_otp_rom/rtl/sha256_1block.v:14
+       :   -- module sha256_stream declared here: mission080_manifest_loader/rtl/sha256_stream.v:24
+mission080_manifest_loader/rtl/manifest_gate.v:204: warning: @* is sensitive to all 9 words in array 'ent_slot'.
+mission080_manifest_loader/rtl/manifest_gate.v:205: warning: @* is sensitive to all 9 words in array 'ent_kind'.
+mission080_manifest_loader/rtl/manifest_gate.v:227: warning: @* is sensitive to all 9 words in array 'ent_kind'.
+mission080_manifest_loader/rtl/manifest_gate.v:228: warning: @* is sensitive to all 9 words in array 'ent_slot'.
+mission080_manifest_loader/rtl/manifest_gate.v:229: warning: @* is sensitive to all 9 words in array 'ent_hash'.
+mission080_manifest_loader/rtl/manifest_gate.v:230: warning: @* is sensitive to all 9 words in array 'ent_len'.
+mission080_manifest_loader/rtl/manifest_gate.v:230: warning: @* is sensitive to all 9 words in array 'ent_entry'.
+PASS sha len0
+PASS sha len1
+PASS sha len55
+PASS sha len56 pad2blk
+PASS sha len64
+PASS sha len119
+PASS sha len128
+PASS sha len300
+PASS sha abort idle no done
+PASS sha restart after abort
+PASS load before manifest rejected
+PASS manifest verified digest/version/abi
+PASS rollback pending v2>counter1
+PASS resident readback ok
+PASS overlay readback ok
+PASS old valid-MAC overlay rejected hash
+PASS good hash bad MAC rejected
+PASS SRAM write fault caught readback
+PASS unknown slot rejected
+PASS length mismatch rejected
+PASS entry mismatch rejected
+PASS rollback burned to 2 after success
+PASS pwr fault mid-hash fails load err6
+PASS no late ld_ok after pwr abort
+PASS manifest re-ingest after pwr fault
+PASS load ok after pwr recovery
+PASS tampered manifest not verified
+PASS load after tamper rejected
+CASES 28 ERRORS 0
+ALL PASS
+mission080_manifest_loader/tb/tb_manifest_gate.v:315: $finish called at 46210000 (1ps)

@@ -1,0 +1,259 @@
+Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -T src/resident085.ld ../../fw/boot.S src/main085.c src/hdlc_res085.c src/overlay2_085.c ../../fw/dlms_model.c ../../fw/dlms_profile.c ../../fw/lib.c -Wl,-Map=build/resident.map -o build/resident.elf
+src/main085.c:76:39: warning: unused function 'ms_mailbox' [-Wunused-function]
+   76 | __attribute__((noinline)) static void ms_mailbox(int st)
+      |                                       ^~~~~~~~~~
+src/main085.c:230:13: warning: unused function 'dlms_clock_set' [-Wunused-function]
+  230 | static void dlms_clock_set(const uint8_t dt[12])
+      |             ^~~~~~~~~~~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.riscv.attributes) is being placed in '.riscv.attributes'
+ld.lld: warning: build/resident.elf.lto.o:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   4738	      0	   2104	   6842	   1aba	build/resident.elf
+-rwxrwx--- 1 root nogroup 4606 Dec 25 14:43 build/resident.bin
++ python3 ../../recovery/mission069_rtlfw/fw/check_bank0.py build/resident.elf
+_start=0x0 trap_entry=0x60 fault_spin=0xb4 overlay2_call=0x74c overlay2_loaded=0x7b0 metrology_window_isr=0x18a __hot_start=0x0 __hot_end=0xa22 main=0xa44
+BANK0 CHECK PASS hot_end=0xa22 main=0xa44
+exit=0
++ python3 ../../recovery/mission069_rtlfw/fw/check_callgraph_bank0.py build/resident.elf --allow ../../recovery/mission069_rtlfw/fw/bank0_indirect_allow.json
+roots=trap_entry,overlay2_call bank1=0x1000 reached=['clamp_sum', 'div64_32', 'dlms_clock', 'energy_add', 'fault_spin', 'isqrt64', 'mailbox_sync', 'metrology_window_isr', 'overlay2_call', 'trap_entry']
+ALLOWED INDIRECT: overlay2_call 0x7ae: jr a5 [allowlisted: tail jump to HW-verified overlay entry, executed only AFTER load completes (poll loop exited, STATUS OK+VALID); entry range checked in C to 0x1400..0x1FFF before the jump. Not reachable during a load. Any other indirect site on trap/ISR/poll paths must be listed here with its full target set or the build fails.]
+CALLGRAPH BANK0 CHECK PASS (10 functions reachable, all < 0x1000, indirect sites allowlisted=1)
+exit=0
++ python3 ../../recovery/mission069_rtlfw/fw/check_rodata_bank0.py build/resident.elf
+rodata sections: ['.rodata@0xa22+0x0']
+RODATA BANK0 CHECK PASS (no .rodata in bank1 resident region)
+exit=0
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_get085.c -Wl,-Map=build/slot_get.map -o build/slot_get.elf
+src/slot_get085.c:78:38: warning: unused parameter 'avail' [-Wunused-parameter]
+   78 |                             uint16_t avail, uint8_t *out, uint16_t cap)
+      |                                      ^
+In file included from src/slot_get085.c:14:
+../../fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+../../fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+src/slot_get085.c:69:17: warning: unused function 'put_axdr_len' [-Wunused-function]
+   69 | static uint16_t put_axdr_len(uint8_t *out, uint32_t v)
+      |                 ^~~~~~~~~~~~
+4 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   1976	      0	      0	   1976	    7b8	build/slot_get.elf
+-rwxrwx--- 1 root nogroup 1976 Dec 25 14:43 build/slot_get.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_profile085.c -Wl,-Map=build/slot_profile.map -o build/slot_profile.elf
+src/slot_profile085.c:144:38: warning: unused parameter 'avail' [-Wunused-parameter]
+  144 |                             uint16_t avail, uint8_t *out, uint16_t cap)
+      |                                      ^
+In file included from src/slot_profile085.c:15:
+../../fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+../../fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+3 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   2628	      0	      0	   2628	    a44	build/slot_profile.elf
+-rwxrwx--- 1 root nogroup 2628 Dec 25 14:43 build/slot_profile.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_assoc085.c -Wl,-Map=build/slot_assoc.map -o build/slot_assoc.elf
+src/slot_assoc085.c:57:17: warning: unused function 'ic_tx_next' [-Wunused-function]
+   57 | static uint32_t ic_tx_next(dlms_hdlc_t *h)
+      |                 ^~~~~~~~~~
+src/slot_assoc085.c:67:12: warning: unused function 'ic_rx_accept' [-Wunused-function]
+   67 | static int ic_rx_accept(dlms_hdlc_t *h, uint32_t ic)
+      |            ^~~~~~~~~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   2446	      0	      0	   2446	    98e	build/slot_assoc.elf
+-rwxrwx--- 1 root nogroup 2446 Dec 25 14:43 build/slot_assoc.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_crypto085.c -Wl,-Map=build/slot_crypto.map -o build/slot_crypto.elf
+src/slot_crypto085.c:156:14: warning: comparison of integers of different signs: 'int' and 'unsigned int' [-Wsign-compare]
+  156 |     if (plen > DLMS_MAX_FRAME) return 0;
+      |         ~~~~ ^ ~~~~~~~~~~~~~~
+1 warning generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   2636	      0	      0	   2636	    a4c	build/slot_crypto.elf
+-rwxrwx--- 1 root nogroup 2636 Dec 25 14:43 build/slot_crypto.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_set085.c -Wl,-Map=build/slot_set.map -o build/slot_set.elf
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+    960	      0	      0	    960	    3c0	build/slot_set.elf
+-rwxrwx--- 1 root nogroup 960 Dec 25 14:43 build/slot_set.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_sec085.c -Wl,-Map=build/slot_sec.map -o build/slot_sec.elf
+In file included from src/slot_sec085.c:12:
+../../fw/profile_flash.c:22:39: warning: unused function 'pf_put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+src/slot_sec085.c:7:15: note: expanded from macro 'put32'
+    7 | #define put32 pf_put32
+      |               ^~~~~~~~
+In file included from src/slot_sec085.c:12:
+../../fw/profile_flash.c:26:39: warning: unused function 'pf_put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+src/slot_sec085.c:9:15: note: expanded from macro 'put16'
+    9 | #define put16 pf_put16
+      |               ^~~~~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   2476	      0	      0	   2476	    9ac	build/slot_sec.elf
+-rwxrwx--- 1 root nogroup 2476 Dec 25 14:43 build/slot_sec.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_pf085.c -Wl,-Map=build/slot_pf.map -o build/slot_pf.elf
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   2206	      0	      0	   2206	    89e	build/slot_pf.elf
+-rwxrwx--- 1 root nogroup 2206 Dec 25 14:43 build/slot_pf.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_state085.c -Wl,-Map=build/slot_state.map -o build/slot_state.elf
+In file included from src/slot_state085.c:12:
+../../fw/profile_flash.c:22:39: warning: unused function 'pf_put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+src/slot_state085.c:7:15: note: expanded from macro 'put32'
+    7 | #define put32 pf_put32
+      |               ^~~~~~~~
+In file included from src/slot_state085.c:12:
+../../fw/profile_flash.c:26:39: warning: unused function 'pf_put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+src/slot_state085.c:9:15: note: expanded from macro 'put16'
+    9 | #define put16 pf_put16
+      |               ^~~~~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   2658	      0	      0	   2658	    a62	build/slot_state.elf
+-rwxrwx--- 1 root nogroup 2658 Dec 25 14:43 build/slot_state.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_blk_parse085.c -Wl,-Map=build/slot_blk_parse.map -o build/slot_blk_parse.elf
+In file included from src/slot_blk_parse085.c:10:
+../../fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+../../fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+    970	      0	      0	    970	    3ca	build/slot_blk_parse.elf
+-rwxrwx--- 1 root nogroup 970 Dec 25 14:43 build/slot_blk_parse.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_blk_count085.c -Wl,-Map=build/slot_blk_count.map -o build/slot_blk_count.elf
+In file included from src/slot_blk_count085.c:10:
+../../fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+../../fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   1520	      0	      0	   1520	    5f0	build/slot_blk_count.elf
+-rwxrwx--- 1 root nogroup 1520 Dec 25 14:43 build/slot_blk_count.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_blk_fetch085.c -Wl,-Map=build/slot_blk_fetch.map -o build/slot_blk_fetch.elf
+In file included from src/slot_blk_fetch085.c:10:
+../../fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+../../fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   1606	      0	      0	   1606	    646	build/slot_blk_fetch.elf
+-rwxrwx--- 1 root nogroup 1606 Dec 25 14:43 build/slot_blk_fetch.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_blk_last4085.c -Wl,-Map=build/slot_blk_last4.map -o build/slot_blk_last4.elf
+In file included from src/slot_blk_last4085.c:10:
+../../fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+../../fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   1646	      0	      0	   1646	    66e	build/slot_blk_last4.elf
+-rwxrwx--- 1 root nogroup 1646 Dec 25 14:43 build/slot_blk_last4.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_blk_encode085.c -Wl,-Map=build/slot_blk_encode.map -o build/slot_blk_encode.elf
+In file included from src/slot_blk_encode085.c:10:
+../../fw/profile_flash.c:22:39: warning: unused function 'put32' [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+../../fw/profile_flash.c:26:39: warning: unused function 'put16' [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+2 warnings generated.
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+    676	      0	      0	    676	    2a4	build/slot_blk_encode.elf
+-rwxrwx--- 1 root nogroup 676 Dec 25 14:43 build/slot_blk_encode.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_frame085.c -Wl,-Map=build/slot_frame.map -o build/slot_frame.elf
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+   1042	      0	      0	   1042	    412	build/slot_frame.elf
+-rwxrwx--- 1 root nogroup 1042 Dec 25 14:43 build/slot_frame.bin
++ clang --target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn -Wall -Wextra -I../../fw -Isrc -DDLMS_CRYPTO_HW_AES -T src/overlay085.ld src/slot_boot085.c -Wl,-Map=build/slot_boot.map -o build/slot_boot.elf
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+exit=0
+   text	   data	    bss	    dec	    hex	filename
+    570	      0	      0	    570	    23a	build/slot_boot.elf
+-rwxrwx--- 1 root nogroup 570 Dec 25 14:43 build/slot_boot.bin
+BUILD085 overall fail=0

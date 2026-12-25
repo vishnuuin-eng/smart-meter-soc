@@ -1,0 +1,11 @@
+PASS manifest verified pre-boot
+PASS resident boot via gate
+PASS good overlay loads
+FAIL old overlay rejected, valid never rose
+FAIL good overlay after failure loads
+FAIL pwr fault mid-hash fails load
+PASS manifest re-ingest recovery
+PASS good overlay after pwr recovery
+CASES 8 ERRORS 3
+FAILURES 3
+mission085_workstreamA/tb_loader_gate_NEG080.v:342: $finish called at 253850000 (1ps)

@@ -1,0 +1,502 @@
+{
+ "inputs": {
+  "macro_um": [
+   301.3,
+   515.81
+  ],
+  "macro_area_um2": 155413.55299999999,
+  "sram_20_um2": 3108271.0599999996,
+  "sram_12_um2": 1864962.636,
+  "freed_by_halving_imem_um2": 1243308.4239999999,
+  "logic_cell_measured_um2": 1191000.0,
+  "logic_nominal_um2": 1037000.0,
+  "haircut": 0.9448,
+  "afe_estimates_um2": {
+   "baseline_parallel": 1270000.0,
+   "cap_share": 406926,
+   "ccia": 513426,
+   "mux_single_chain_066": 272926
+  }
+ },
+ "current_mux": {
+  "afe_um2": 330000.0,
+  "sram_um2": 3108271.0599999996,
+  "free_geom_um2": 3013328.9400000004,
+  "free_reported_um2": 2847000.0,
+  "gpl_density_reported": 0.47,
+  "drt_violations_iter4_verified": 259
+ },
+ "variants": {
+  "afe_1.20mm2": {
+   "afe_target_um2": 1200000.0,
+   "afe_rect": [
+    380.0,
+    380.0,
+    2920.0,
+    853.0
+   ],
+   "afe_area_um2": 1201420.0,
+   "afe_h_um": 473,
+   "north_h_um": 2067.0,
+   "pitch_x_um": 600.0,
+   "pitch_y_um": 675.6,
+   "chan_x_um": 298.7,
+   "chan_y_um": 159.79,
+   "east_strip_um": 438.7,
+   "north_strip_um": 160.0,
+   "afe_to_macro_um": 40.0,
+   "macros": [
+    {
+     "name": "imem_lane0_b0",
+     "rect": [
+      380.0,
+      893.0,
+      681.3,
+      1408.81
+     ]
+    },
+    {
+     "name": "imem_lane0_b1",
+     "rect": [
+      380.0,
+      1568.6,
+      681.3,
+      2084.4
+     ]
+    },
+    {
+     "name": "dmem_lane0",
+     "rect": [
+      380.0,
+      2244.19,
+      681.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane1_b0",
+     "rect": [
+      980.0,
+      893.0,
+      1281.3,
+      1408.81
+     ]
+    },
+    {
+     "name": "imem_lane1_b1",
+     "rect": [
+      980.0,
+      1568.6,
+      1281.3,
+      2084.4
+     ]
+    },
+    {
+     "name": "dmem_lane1",
+     "rect": [
+      980.0,
+      2244.19,
+      1281.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane2_b0",
+     "rect": [
+      1580.0,
+      893.0,
+      1881.3,
+      1408.81
+     ]
+    },
+    {
+     "name": "imem_lane2_b1",
+     "rect": [
+      1580.0,
+      1568.6,
+      1881.3,
+      2084.4
+     ]
+    },
+    {
+     "name": "dmem_lane2",
+     "rect": [
+      1580.0,
+      2244.19,
+      1881.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane3_b0",
+     "rect": [
+      2180.0,
+      893.0,
+      2481.3,
+      1408.81
+     ]
+    },
+    {
+     "name": "imem_lane3_b1",
+     "rect": [
+      2180.0,
+      1568.6,
+      2481.3,
+      2084.4
+     ]
+    },
+    {
+     "name": "dmem_lane3",
+     "rect": [
+      2180.0,
+      2244.19,
+      2481.3,
+      2760.0
+     ]
+    }
+   ],
+   "sram_area_um2": 1864962.636,
+   "logic_region_um2": 3385217.364,
+   "logic_density_geom": 0.3518,
+   "logic_density_gpl_est": 0.3724,
+   "core_occupancy_hard": 0.4753,
+   "overlaps_nonzero": [],
+   "oob": [],
+   "window_occ_max_logic_bearing": 0.9669,
+   "window_occ_mean_logic_bearing": 0.6113,
+   "window_um": 317.5,
+   "window_note": "8x8 core grid, uniform-logic assumption; windows fully inside AFE/macro excluded (trivially 100%)",
+   "afe_margin_vs_est": {
+    "baseline_parallel": -68580,
+    "cap_share": 794494,
+    "ccia": 687994,
+    "mux_single_chain_066": 928494
+   },
+   "afe_partition_placeholder": {
+    "V_I_N_zones_each_um": [
+     550,
+     473
+    ],
+    "shared_zone_um": [
+     890,
+     473
+    ],
+    "note": "zone placeholder only, no block placement"
+   }
+  },
+  "afe_1.35mm2": {
+   "afe_target_um2": 1350000.0,
+   "afe_rect": [
+    380.0,
+    380.0,
+    2920.0,
+    912.0
+   ],
+   "afe_area_um2": 1351280.0,
+   "afe_h_um": 532,
+   "north_h_um": 2008.0,
+   "pitch_x_um": 600.0,
+   "pitch_y_um": 646.1,
+   "chan_x_um": 298.7,
+   "chan_y_um": 130.29,
+   "east_strip_um": 438.7,
+   "north_strip_um": 160.0,
+   "afe_to_macro_um": 40.0,
+   "macros": [
+    {
+     "name": "imem_lane0_b0",
+     "rect": [
+      380.0,
+      952.0,
+      681.3,
+      1467.81
+     ]
+    },
+    {
+     "name": "imem_lane0_b1",
+     "rect": [
+      380.0,
+      1598.1,
+      681.3,
+      2113.9
+     ]
+    },
+    {
+     "name": "dmem_lane0",
+     "rect": [
+      380.0,
+      2244.19,
+      681.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane1_b0",
+     "rect": [
+      980.0,
+      952.0,
+      1281.3,
+      1467.81
+     ]
+    },
+    {
+     "name": "imem_lane1_b1",
+     "rect": [
+      980.0,
+      1598.1,
+      1281.3,
+      2113.9
+     ]
+    },
+    {
+     "name": "dmem_lane1",
+     "rect": [
+      980.0,
+      2244.19,
+      1281.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane2_b0",
+     "rect": [
+      1580.0,
+      952.0,
+      1881.3,
+      1467.81
+     ]
+    },
+    {
+     "name": "imem_lane2_b1",
+     "rect": [
+      1580.0,
+      1598.1,
+      1881.3,
+      2113.9
+     ]
+    },
+    {
+     "name": "dmem_lane2",
+     "rect": [
+      1580.0,
+      2244.19,
+      1881.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane3_b0",
+     "rect": [
+      2180.0,
+      952.0,
+      2481.3,
+      1467.81
+     ]
+    },
+    {
+     "name": "imem_lane3_b1",
+     "rect": [
+      2180.0,
+      1598.1,
+      2481.3,
+      2113.9
+     ]
+    },
+    {
+     "name": "dmem_lane3",
+     "rect": [
+      2180.0,
+      2244.19,
+      2481.3,
+      2760.0
+     ]
+    }
+   ],
+   "sram_area_um2": 1864962.636,
+   "logic_region_um2": 3235357.364,
+   "logic_density_geom": 0.3681,
+   "logic_density_gpl_est": 0.3896,
+   "core_occupancy_hard": 0.4985,
+   "overlaps_nonzero": [],
+   "oob": [],
+   "window_occ_max_logic_bearing": 0.9678,
+   "window_occ_mean_logic_bearing": 0.6379,
+   "window_um": 317.5,
+   "window_note": "8x8 core grid, uniform-logic assumption; windows fully inside AFE/macro excluded (trivially 100%)",
+   "afe_margin_vs_est": {
+    "baseline_parallel": 81280,
+    "cap_share": 944354,
+    "ccia": 837854,
+    "mux_single_chain_066": 1078354
+   },
+   "afe_partition_placeholder": {
+    "V_I_N_zones_each_um": [
+     550,
+     532
+    ],
+    "shared_zone_um": [
+     890,
+     532
+    ],
+    "note": "zone placeholder only, no block placement"
+   }
+  },
+  "afe_1.50mm2": {
+   "afe_target_um2": 1500000.0,
+   "afe_rect": [
+    380.0,
+    380.0,
+    2920.0,
+    971.0
+   ],
+   "afe_area_um2": 1501140.0,
+   "afe_h_um": 591,
+   "north_h_um": 1949.0,
+   "pitch_x_um": 600.0,
+   "pitch_y_um": 616.6,
+   "chan_x_um": 298.7,
+   "chan_y_um": 100.79,
+   "east_strip_um": 438.7,
+   "north_strip_um": 160.0,
+   "afe_to_macro_um": 40.0,
+   "macros": [
+    {
+     "name": "imem_lane0_b0",
+     "rect": [
+      380.0,
+      1011.0,
+      681.3,
+      1526.81
+     ]
+    },
+    {
+     "name": "imem_lane0_b1",
+     "rect": [
+      380.0,
+      1627.6,
+      681.3,
+      2143.4
+     ]
+    },
+    {
+     "name": "dmem_lane0",
+     "rect": [
+      380.0,
+      2244.19,
+      681.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane1_b0",
+     "rect": [
+      980.0,
+      1011.0,
+      1281.3,
+      1526.81
+     ]
+    },
+    {
+     "name": "imem_lane1_b1",
+     "rect": [
+      980.0,
+      1627.6,
+      1281.3,
+      2143.4
+     ]
+    },
+    {
+     "name": "dmem_lane1",
+     "rect": [
+      980.0,
+      2244.19,
+      1281.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane2_b0",
+     "rect": [
+      1580.0,
+      1011.0,
+      1881.3,
+      1526.81
+     ]
+    },
+    {
+     "name": "imem_lane2_b1",
+     "rect": [
+      1580.0,
+      1627.6,
+      1881.3,
+      2143.4
+     ]
+    },
+    {
+     "name": "dmem_lane2",
+     "rect": [
+      1580.0,
+      2244.19,
+      1881.3,
+      2760.0
+     ]
+    },
+    {
+     "name": "imem_lane3_b0",
+     "rect": [
+      2180.0,
+      1011.0,
+      2481.3,
+      1526.81
+     ]
+    },
+    {
+     "name": "imem_lane3_b1",
+     "rect": [
+      2180.0,
+      1627.6,
+      2481.3,
+      2143.4
+     ]
+    },
+    {
+     "name": "dmem_lane3",
+     "rect": [
+      2180.0,
+      2244.19,
+      2481.3,
+      2760.0
+     ]
+    }
+   ],
+   "sram_area_um2": 1864962.636,
+   "logic_region_um2": 3085497.364,
+   "logic_density_geom": 0.386,
+   "logic_density_gpl_est": 0.4086,
+   "core_occupancy_hard": 0.5217,
+   "overlaps_nonzero": [],
+   "oob": [],
+   "window_occ_max_logic_bearing": 0.9687,
+   "window_occ_mean_logic_bearing": 0.622,
+   "window_um": 317.5,
+   "window_note": "8x8 core grid, uniform-logic assumption; windows fully inside AFE/macro excluded (trivially 100%)",
+   "afe_margin_vs_est": {
+    "baseline_parallel": 231140,
+    "cap_share": 1094214,
+    "ccia": 987714,
+    "mux_single_chain_066": 1228214
+   },
+   "afe_partition_placeholder": {
+    "V_I_N_zones_each_um": [
+     550,
+     591
+    ],
+    "shared_zone_um": [
+     890,
+     591
+    ],
+    "note": "zone placeholder only, no block placement"
+   }
+  }
+ }
+}

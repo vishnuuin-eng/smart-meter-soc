@@ -1,0 +1,111 @@
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -Dpf_crc16=pf_crc16_085_get -Dpf_count=pf_count_085_get -Dpf_iter_init=pf_iter_init_085_get -Dpf_iter_next=pf_iter_next_085_get -Dpf_get=pf_get_085_get -Ddlms_build_aare=dlms_build_aare_085_get -Ddlms_aes128_encrypt=dlms_aes128_encrypt_085_get -Ddlms_aes128_decrypt=dlms_aes128_decrypt_085_get -Ddlms_aes128_expand=dlms_aes128_expand_085_get -Ddlms_gcm_encrypt=dlms_gcm_encrypt_085_get -Ddlms_gcm_decrypt=dlms_gcm_decrypt_085_get -Ddlms_key_wrap=dlms_key_wrap_085_get -Ddlms_key_unwrap=dlms_key_unwrap_085_get -Ddlms_cipher=dlms_cipher_085_get -Ddlms_decipher=dlms_decipher_085_get -Doverlay_dlms_entry=overlay_dlms_entry_085_get -Doverlay_entry=entry_get -Dmemcpy=m085_memcpy_get -Dmemset=m085_memset_get -c src/slot_get085.c -o build/host/slot_get.o
+src/slot_get085.c:12: warning: "PF_INIT_IN_OVERLAY" redefined
+   12 | #define PF_INIT_IN_OVERLAY
+      | 
+<command-line>: note: this is the location of the previous definition
+src/slot_get085.c:13: warning: "PF_APPEND_IN_OVERLAY" redefined
+   13 | #define PF_APPEND_IN_OVERLAY
+      | 
+<command-line>: note: this is the location of the previous definition
+src/slot_get085.c: In function 'get_profile':
+src/slot_get085.c:78:38: warning: unused parameter 'avail' [-Wunused-parameter]
+   78 |                             uint16_t avail, uint8_t *out, uint16_t cap)
+      |                             ~~~~~~~~~^~~~~
+src/slot_get085.c: At top level:
+src/slot_get085.c:69:17: warning: 'put_axdr_len' defined but not used [-Wunused-function]
+   69 | static uint16_t put_axdr_len(uint8_t *out, uint32_t v)
+      |                 ^~~~~~~~~~~~
+In file included from src/slot_get085.c:14:
+../../fw/profile_flash.c:26:39: warning: 'put16' defined but not used [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+../../fw/profile_flash.c:22:39: warning: 'put32' defined but not used [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -Dpf_crc16=pf_crc16_085_profile -Dpf_count=pf_count_085_profile -Dpf_iter_init=pf_iter_init_085_profile -Dpf_iter_next=pf_iter_next_085_profile -Dpf_get=pf_get_085_profile -Ddlms_build_aare=dlms_build_aare_085_profile -Ddlms_aes128_encrypt=dlms_aes128_encrypt_085_profile -Ddlms_aes128_decrypt=dlms_aes128_decrypt_085_profile -Ddlms_aes128_expand=dlms_aes128_expand_085_profile -Ddlms_gcm_encrypt=dlms_gcm_encrypt_085_profile -Ddlms_gcm_decrypt=dlms_gcm_decrypt_085_profile -Ddlms_key_wrap=dlms_key_wrap_085_profile -Ddlms_key_unwrap=dlms_key_unwrap_085_profile -Ddlms_cipher=dlms_cipher_085_profile -Ddlms_decipher=dlms_decipher_085_profile -Doverlay_dlms_entry=overlay_dlms_entry_085_profile -Doverlay_entry=entry_profile -Dmemcpy=m085_memcpy_profile -Dmemset=m085_memset_profile -c src/slot_profile085.c -o build/host/slot_profile.o
+src/slot_profile085.c:13: warning: "PF_INIT_IN_OVERLAY" redefined
+   13 | #define PF_INIT_IN_OVERLAY
+      | 
+<command-line>: note: this is the location of the previous definition
+src/slot_profile085.c:14: warning: "PF_APPEND_IN_OVERLAY" redefined
+   14 | #define PF_APPEND_IN_OVERLAY
+      | 
+<command-line>: note: this is the location of the previous definition
+src/slot_profile085.c: In function 'get_profile':
+src/slot_profile085.c:144:38: warning: unused parameter 'avail' [-Wunused-parameter]
+  144 |                             uint16_t avail, uint8_t *out, uint16_t cap)
+      |                             ~~~~~~~~~^~~~~
+In file included from src/slot_profile085.c:15:
+../../fw/profile_flash.c: At top level:
+../../fw/profile_flash.c:26:39: warning: 'put16' defined but not used [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+../../fw/profile_flash.c:22:39: warning: 'put32' defined but not used [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -Dpf_crc16=pf_crc16_085_frame -Dpf_count=pf_count_085_frame -Dpf_iter_init=pf_iter_init_085_frame -Dpf_iter_next=pf_iter_next_085_frame -Dpf_get=pf_get_085_frame -Ddlms_build_aare=dlms_build_aare_085_frame -Ddlms_aes128_encrypt=dlms_aes128_encrypt_085_frame -Ddlms_aes128_decrypt=dlms_aes128_decrypt_085_frame -Ddlms_aes128_expand=dlms_aes128_expand_085_frame -Ddlms_gcm_encrypt=dlms_gcm_encrypt_085_frame -Ddlms_gcm_decrypt=dlms_gcm_decrypt_085_frame -Ddlms_key_wrap=dlms_key_wrap_085_frame -Ddlms_key_unwrap=dlms_key_unwrap_085_frame -Ddlms_cipher=dlms_cipher_085_frame -Ddlms_decipher=dlms_decipher_085_frame -Doverlay_dlms_entry=overlay_dlms_entry_085_frame -Doverlay_entry=entry_frame -Dmemcpy=m085_memcpy_frame -Dmemset=m085_memset_frame -c src/slot_frame085.c -o build/host/slot_frame.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -Dpf_crc16=pf_crc16_085_assoc -Dpf_count=pf_count_085_assoc -Dpf_iter_init=pf_iter_init_085_assoc -Dpf_iter_next=pf_iter_next_085_assoc -Dpf_get=pf_get_085_assoc -Ddlms_build_aare=dlms_build_aare_085_assoc -Ddlms_aes128_encrypt=dlms_aes128_encrypt_085_assoc -Ddlms_aes128_decrypt=dlms_aes128_decrypt_085_assoc -Ddlms_aes128_expand=dlms_aes128_expand_085_assoc -Ddlms_gcm_encrypt=dlms_gcm_encrypt_085_assoc -Ddlms_gcm_decrypt=dlms_gcm_decrypt_085_assoc -Ddlms_key_wrap=dlms_key_wrap_085_assoc -Ddlms_key_unwrap=dlms_key_unwrap_085_assoc -Ddlms_cipher=dlms_cipher_085_assoc -Ddlms_decipher=dlms_decipher_085_assoc -Doverlay_dlms_entry=overlay_dlms_entry_085_assoc -Doverlay_entry=entry_assoc -Dmemcpy=m085_memcpy_assoc -Dmemset=m085_memset_assoc -c src/slot_assoc085.c -o build/host/slot_assoc.o
+src/slot_assoc085.c:67:12: warning: 'ic_rx_accept' defined but not used [-Wunused-function]
+   67 | static int ic_rx_accept(dlms_hdlc_t *h, uint32_t ic)
+      |            ^~~~~~~~~~~~
+src/slot_assoc085.c:57:17: warning: 'ic_tx_next' defined but not used [-Wunused-function]
+   57 | static uint32_t ic_tx_next(dlms_hdlc_t *h)
+      |                 ^~~~~~~~~~
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -Dpf_crc16=pf_crc16_085_crypto -Dpf_count=pf_count_085_crypto -Dpf_iter_init=pf_iter_init_085_crypto -Dpf_iter_next=pf_iter_next_085_crypto -Dpf_get=pf_get_085_crypto -Ddlms_build_aare=dlms_build_aare_085_crypto -Ddlms_aes128_encrypt=dlms_aes128_encrypt_085_crypto -Ddlms_aes128_decrypt=dlms_aes128_decrypt_085_crypto -Ddlms_aes128_expand=dlms_aes128_expand_085_crypto -Ddlms_gcm_encrypt=dlms_gcm_encrypt_085_crypto -Ddlms_gcm_decrypt=dlms_gcm_decrypt_085_crypto -Ddlms_key_wrap=dlms_key_wrap_085_crypto -Ddlms_key_unwrap=dlms_key_unwrap_085_crypto -Ddlms_cipher=dlms_cipher_085_crypto -Ddlms_decipher=dlms_decipher_085_crypto -Doverlay_dlms_entry=overlay_dlms_entry_085_crypto -Doverlay_entry=entry_crypto -Dmemcpy=m085_memcpy_crypto -Dmemset=m085_memset_crypto -c src/slot_crypto085.c -o build/host/slot_crypto.o
+src/slot_crypto085.c: In function 'glo_dec':
+src/slot_crypto085.c:156:14: warning: comparison of integer expressions of different signedness: 'int' and 'unsigned int' [-Wsign-compare]
+  156 |     if (plen > DLMS_MAX_FRAME) return 0;
+      |              ^
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -Dpf_crc16=pf_crc16_085_set -Dpf_count=pf_count_085_set -Dpf_iter_init=pf_iter_init_085_set -Dpf_iter_next=pf_iter_next_085_set -Dpf_get=pf_get_085_set -Ddlms_build_aare=dlms_build_aare_085_set -Ddlms_aes128_encrypt=dlms_aes128_encrypt_085_set -Ddlms_aes128_decrypt=dlms_aes128_decrypt_085_set -Ddlms_aes128_expand=dlms_aes128_expand_085_set -Ddlms_gcm_encrypt=dlms_gcm_encrypt_085_set -Ddlms_gcm_decrypt=dlms_gcm_decrypt_085_set -Ddlms_key_wrap=dlms_key_wrap_085_set -Ddlms_key_unwrap=dlms_key_unwrap_085_set -Ddlms_cipher=dlms_cipher_085_set -Ddlms_decipher=dlms_decipher_085_set -Doverlay_dlms_entry=overlay_dlms_entry_085_set -Doverlay_entry=entry_set -Dmemcpy=m085_memcpy_set -Dmemset=m085_memset_set -c src/slot_set085.c -o build/host/slot_set.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -Ddlms_hdlc_feed=feed085 -c src/hdlc_res085.c -o build/host/hdlc_res.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c tests/host_compare.c -o build/host/host_compare.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c ../../fw/dlms_hdlc.c -o build/host/prod_dlms_hdlc.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c ../../fw/dlms_block.c -o build/host/prod_dlms_block.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c ../../fw/dlms_model.c -o build/host/prod_dlms_model.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c ../../fw/dlms_profile.c -o build/host/prod_dlms_profile.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c ../../fw/profile_flash.c -o build/host/prod_profile_flash.o
+../../fw/profile_flash.c:26:39: warning: 'put16' defined but not used [-Wunused-function]
+   26 | __attribute__((noinline)) static void put16(uint8_t *p, uint16_t v) { p[0]=v; p[1]=v>>8; }
+      |                                       ^~~~~
+../../fw/profile_flash.c:22:39: warning: 'put32' defined but not used [-Wunused-function]
+   22 | __attribute__((noinline)) static void put32(uint8_t *p, uint32_t v)
+      |                                       ^~~~~
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c ../../fw/dlms_crypto.c -o build/host/prod_dlms_crypto.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c ../../fw/dlms_aare.c -o build/host/prod_dlms_aare.o
+exit=0
++ cc -std=c99 -O1 -Wall -Wextra -I../../fw -Isrc -DPF_INIT_IN_OVERLAY -DPF_APPEND_IN_OVERLAY -c ../../fw/overlay_dlms.c -o build/host/prod_overlay_dlms.o
+exit=0
++ cc build/host/hdlc_res.o build/host/host_compare.o build/host/prod_dlms_aare.o build/host/prod_dlms_block.o build/host/prod_dlms_crypto.o build/host/prod_dlms_hdlc.o build/host/prod_dlms_model.o build/host/prod_dlms_profile.o build/host/prod_overlay_dlms.o build/host/prod_profile_flash.o build/host/slot_assoc.o build/host/slot_crypto.o build/host/slot_frame.o build/host/slot_get.o build/host/slot_profile.o build/host/slot_set.o -o build/host/host_compare
+exit=0
++ ./build/host/host_compare
+ok   step 1 SNRM (prod 9 B, cand 9 B)
+ok   step 2 AARQ no-auth (prod 57 B, cand 57 B)
+ok   step 3 GET energy (prod 23 B, cand 23 B)
+ok   step 4 GET clock (prod 32 B, cand 32 B)
+ok   step 5 GET profile entries_in_use (prod 23 B, cand 23 B)
+ok   step 6 GET profile buffer (block path) (prod 128 B, cand 128 B)
+ok   step 7 GET-next (none/wrong) (prod 24 B, cand 24 B)
+ok   step 8 GET with-list mixed profile (prod 135 B, cand 135 B)
+ok   step 9 SET capture_period (prod 18 B, cand 18 B)
+period prod=900 cand=900
+ok   step 10 RLRQ (prod 19 B, cand 19 B)
+ok   step 11 bad FCS drop (prod 0 B, cand 0 B)
+ok   step 12 GET gated after RLRQ (prod 0 B, cand 0 B)
+slot calls: 1:5 2:1 3:1 8:8 11:1 12:1 13:1 14:2 15:20
+PASS (0 errors)
+exit=0
+HOST_COMPARE overall fail=0
