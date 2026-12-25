@@ -1,0 +1,21 @@
+# Raw EDA / simulation artefacts: keep local under SHA-256 manifest, regenerate from pushed scripts/decks.
+# Never push these: GitHub single-file limit 100 MB, repo soft limit ~1 GB.
+__pycache__/
+.venv/
+*.pyc
+*.odb
+*.def
+*.sdf
+*.raw
+*.gds
+*.oas
+*.lef.orig
+pnr/runs/
+**/runs/RUN_*/
+*.vcd
+*.fst
+*.tr0
+*.swp
+.DS_Store
+*.muse-github-snapshot-sync.json
+*.muse-github-snapshot-sync.json.tmp-*
