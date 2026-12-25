@@ -1,0 +1,22 @@
+== pre-fix (bug reproduced, stale 0)
+clash 1cyc injected on read 0x1200
+clash 3cyc injected on read 0x1204
+assist bank1 write during bank0 read 0x0800
+FAIL bank1 read 1cyc clash got=00000000 exp=c0ffee11
+FAIL bank1 read 3cyc clash got=00000000 exp=12345678
+ok   bank0 read bank1 write = 0b0b0b0b
+ok   sequence done = 0000d09e
+TB_IMEM_CLASH FAIL errors=2
+tb/tb_imem_clash.v:135: $finish called at 8050000 (1ps)
+== post-fix
+clash 1cyc injected on read 0x1200
+clash 3cyc injected on read 0x1204
+assist bank1 write during bank0 read 0x0800
+clash 1cyc in wait cycle on read 0x1208
+ok   bank1 read 1cyc clash = c0ffee11
+ok   bank1 read 3cyc clash = 12345678
+ok   bank0 read bank1 write = 0b0b0b0b
+ok   bank1 read wait-cyc clash = 5a5aa5a5
+ok   sequence done = 0000d09e
+TB_IMEM_CLASH PASS
+tb/tb_imem_clash.v:142: $finish called at 10150000 (1ps)

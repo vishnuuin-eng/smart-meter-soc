@@ -78,13 +78,31 @@ done
 $CC $PFLAGS probe_normal_pass.S -o probe_normal_pass.elf
 python3 check_callgraph_bank0.py probe_normal_pass.elf --allow bank0_indirect_allow.json
 
-# Mission072 .rodata audit: constants in bank1 resident region fail.
+# Mission072 .rodata audit + Mission073 owner gap: resident.ld
+# used to merge *(.rodata .rodata.*) into .text, so the linked
+# ELF had no .rodata section / R symbols and the audit was blind
+# in the real layout (negative probe bypassed resident.ld).
+# Now .rodata is its own section between .text.hot and .text
+# with ASSERT(__rodata_end <= 0x1000); probes go through
+# resident.ld.
 python3 check_rodata_bank0.py resident.elf
 python3 check_rodata_bank0.py resident_big.elf
+# Positive: real constant visible as .rodata section + R symbol.
+$CC $FLAGS -Wl,--undefined=probe_const_table -T resident.ld $M/fw/boot.S resident_skeleton.c overlay2.c $M/fw/lib.c probe_rodata_const.c -o resident_rodata.elf
+python3 check_rodata_bank0.py resident_rodata.elf
+# Negative through resident.ld: 3800 B .rodata crosses 0x1000,
+# link MUST fail on the rodata ASSERT.
+if $CC $FLAGS -Wl,--undefined=probe_rodata_big_start -T resident.ld $M/fw/boot.S resident_skeleton.c overlay2.c $M/fw/lib.c probe_rodata_big.S -o resident_rodata_bad.elf 2>probe_rodata.log; then
+  echo "error: bank1 rodata link unexpectedly succeeded"; exit 1
+else
+  echo "bank1 rodata link correctly rejected:"
+  grep -i "rodata in bank1" probe_rodata.log || cat probe_rodata.log
+fi
+# Audit unit probe (synthetic layout, checker logic only):
 printf '.section .rodata,"a"\n.globl probe_const\nprobe_const: .word 0x12345678\n' > probe_rodata.S
 $CC $PFLAGS -Wl,--section-start=.rodata=0x1000 probe_rodata.S -o probe_rodata_bad.elf
-if python3 check_rodata_bank0.py probe_rodata_bad.elf > probe_rodata.log 2>&1; then
-  echo "error: bank1 rodata NOT caught"; cat probe_rodata.log; exit 1
+if python3 check_rodata_bank0.py probe_rodata_bad.elf > probe_rodata_audit.log 2>&1; then
+  echo "error: bank1 rodata NOT caught by audit"; cat probe_rodata_audit.log; exit 1
 else
-  echo "bank1 rodata correctly rejected:"; grep FAIL probe_rodata.log
+  echo "bank1 rodata correctly rejected by audit:"; grep FAIL probe_rodata_audit.log
 fi

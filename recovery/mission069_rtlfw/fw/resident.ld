@@ -8,7 +8,11 @@
  *   metrology_window_isr AND all its callees, memcpy/memset and
  *   compiler runtime helpers reachable from the ISR.
  * Tag such code HOT (.text.hot, see overlay2.h) / .rodata.hot
- * for constants it reads. Cold resident code may fill the rest
+ * for constants it reads. ALL other .rodata is pinned in its
+ * own section below 0x1000 too (Mission073: merging .rodata
+ * into .text hid bank1 constants from check_rodata_bank0.py --
+ * no .rodata section, no R symbols in the linked ELF). Cold
+ * resident code may fill the rest
  * of bank0 and continue into 0x1000-0x13FF; it must not run
  * (directly, via ISR, or via function pointer) during a load.
  * The ASSERTs below make a bank0 overflow a link error, not a
@@ -41,10 +45,14 @@ SECTIONS {
         *(.rodata.hot.*)
         __hot_end = .;
     } > rom
+    .rodata : {
+        __rodata_start = .;
+        *(.rodata .rodata.*)
+        __rodata_end = .;
+    } > rom
     .text : {
         KEEP(*(.text.cold.filler)) /* Mission070 test filler only */
         *(.text .text.*)
-        *(.rodata .rodata.*)
     } > rom
     .mailbox (NOLOAD) : { . = ALIGN(4); . += 132; } > ram
     .data : {
@@ -66,9 +74,11 @@ SECTIONS {
     ASSERT(overlay2_call < 0x1000, "overlay2_call poll loop must be in bank0")
     ASSERT(metrology_window_isr < 0x1000,
            "metrology_window_isr must be in bank0 (tag HOT)")
-    ASSERT(SIZEOF(.text.hot) + SIZEOF(.text) + SIZEOF(.data) <= 0x1400,
+    ASSERT(__rodata_end <= 0x1000,
+           "rodata in bank1: constants must stay below 0x1000 (assist owns bank1 during overlay load); shrink/tag .rodata.hot or revisit 5+3 split")
+    ASSERT(SIZEOF(.text.hot) + SIZEOF(.rodata) + SIZEOF(.text) + SIZEOF(.data) <= 0x1400,
            "resident exceeds 5 KB")
-    ASSERT(SIZEOF(.text.hot) + SIZEOF(.text) + SIZEOF(.data) <= 4608,
+    ASSERT(SIZEOF(.text.hot) + SIZEOF(.rodata) + SIZEOF(.text) + SIZEOF(.data) <= 4608,
            "resident breaks 10% reserve")
     ASSERT(__bss_end <= __stack_top - 0x200,
            "bss leaves <512 B stack")

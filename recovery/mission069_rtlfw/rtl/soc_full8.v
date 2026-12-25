@@ -354,13 +354,29 @@ module soc_full8 #(
     // FIFO pops are on MMIO addresses, ready immediately).
     reg dmem_wait;
     // sync-SRAM wait for dmem and imem reads; imem read also
-    // stalls while assist writes same bank (port collision)
+    // stalls while assist writes same bank (port collision).
+    // Mission073 (owner): stalling only the clash cycle is NOT
+    // enough -- if the clash steals the address-presentation
+    // cycle, the macro port took the write address and Q in the
+    // following cycle is stale (sync SRAM). imem_reread forces
+    // one full re-presentation cycle after the clash ends
+    // before bus_ready, so Q is the requested word.
     wire mem_rd = bus_req && !bus_we && (is_dmem || is_imem);
     wire imem_wr_clash = boot_wr_en && (boot_wr_addr[12] == bus_addr[12]);
-    wire bus_ready = !(mem_rd && (!dmem_wait || imem_wr_clash));
+    wire clash_rd = mem_rd && is_imem && imem_wr_clash;
+    reg imem_reread;
+    wire bus_ready = !(mem_rd && (!dmem_wait || imem_wr_clash ||
+                                   imem_reread));
     always @(posedge clk) begin
-        if (!rst_n_s) dmem_wait <= 1'b0;
-        else dmem_wait <= mem_rd && !bus_ready;
+        if (!rst_n_s) begin
+            dmem_wait <= 1'b0;
+            imem_reread <= 1'b0;
+        end else begin
+            dmem_wait <= mem_rd && !bus_ready;
+            // set while clashing, clear after the re-presentation
+            // cycle (clash over, reread asserted, ready held 0)
+            imem_reread <= clash_rd;
+        end
     end
 
     wire [31:0] imem_rdata = fetch_bad_d ? 32'h00000000 : imem_q;

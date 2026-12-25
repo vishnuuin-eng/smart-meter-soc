@@ -5,8 +5,13 @@ Call-graph guard covers code only. Constants read during an
 overlay load must also not live in bank1 (>=0x1000, assist-owned
 during load; resident cold region is 0x1000..0x13FF). This audit
 fails if any .rodata* section or R-type symbol intersects
-[bank1, resident_end). .rodata.hot is placed in .text.hot by
-resident.ld, so correctly tagged constants pass by address.
+[bank1, resident_end). resident.ld (Mission073) places .rodata
+in its own section between .text.hot and .text with
+ASSERT(__rodata_end <= 0x1000) -- before that, .rodata merged
+into .text hid bank1 constants from this audit entirely.
+.rodata.hot is placed in .text.hot, so tagged constants pass
+by address. This audit is the second line of defence (e.g. a
+linker-script regression); the ASSERT is the first.
 Limits: address audit only -- it cannot prove a constant is/isn't
 read during a load; anything in bank1 is treated as unsafe.
 Usage: check_rodata_bank0.py <elf> [--bank1 0x1000] [--end 0x1400]
