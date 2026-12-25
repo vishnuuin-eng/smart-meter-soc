@@ -1,0 +1,49 @@
+boot_verify (candidate):
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$24983 ($_SDFF_PN0_) from module boot_verify (D = $auto$simplemap.cc:189:logic_reduce$12177, Q = \imem_wr_en, rval = 1'0).
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+    11040 cells
+     1223   $_DFFE_PP_
+     5242   $_MUX_
+      108   $_SDFFE_PN0P_
+        5   $_SDFFE_PN1P_
+        1   $_SDFFE_PP0P_
+        5   $_SDFF_PN0_
+        1   $_SDFF_PN1_
+boot_loader (production):
+3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+4.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+4.6. Executing OPT_DFF pass (perform DFF optimizations).
+4.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+4.13. Executing OPT_DFF pass (perform DFF optimizations).
+4.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+4.20. Executing OPT_DFF pass (perform DFF optimizations).
+4.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+4.27. Executing OPT_DFF pass (perform DFF optimizations).
+5.23. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+6.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+6.20. Executing OPT_DFF pass (perform DFF optimizations).
+     2396 cells
+      252   $_DFFE_PP_
+      781   $_MUX_
+       74   $_SDFFE_PN0P_
+        1   $_SDFFE_PN1N_
+        1   $_SDFF_PN0_
+        1   $_SDFF_PP0_

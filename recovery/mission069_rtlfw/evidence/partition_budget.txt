@@ -1,0 +1,48 @@
+Mission069 resident budget. [M]=measured, [E]=estimate.
+Sources: Mission068 LTO blobs; per-function no-LTO sizes compiled
+this slice with pinned clang 23.1.8 -Oz (overstate final LTO);
+overlay2.c measured this slice.
+
+Resident pieces:
+  boot.S _start+trap                     192  [M068]
+  metrology ISR blob (LTO, incl dlms_on_window, profile
+    capture, UART/RTC/relay drain)      1542  [M068]
+  main 296 [M068] + hooks set146/aare76/blk112 [M noLTO]
+    + overlay2 dispatch 106 [M]          ~650  [E sum]
+  boot_init resident subset (SPI/JEDEC/clock/state trigger;
+    sec/pf init move to overlay slot 5) 400-600 [E; boot_init
+    noLTO total 820 M, LTO blob 1842 incl inlined callees]
+  SPI flash driver as resident service (read110+prog174+
+    erase72+wait106+cmd62+we56+xfer34+ops36=650 noLTO [M];
+    LTO final ~494 [M068])             494-650
+  lib/rodata/outlined                  200-390 [E068]
+  auth verify in resident                    0  [HW assist]
+  TOTAL resident                      3478-4024 [E sum]
+
+Split decision:
+  4K resident: 10% reserve usable 3686 -> breaks reserve over
+    most of range, hard-fit only at low end. Born-full, same
+    trap as 16K imem at 11 B spare. REJECT.
+  5K resident: reserve usable 4608, headroom 584-1130 for
+    POR/bias_valid FW + security growth. PASS.
+  6K resident: headroom wasted; overlay 2K < dlms_hdlc_feed
+    2726 [M] and crypto+sec ~2400 [E] -> HDLC/crypto slots
+    split, more reloads/cross-calls. REJECT.
+  SW auth verify instead of HW assist: +1300-1500 [M068] ->
+    resident 4778-5524 breaks even 5K reserve; and boot image
+    authenticity is impossible in SW (resident itself is
+    loaded by CRC boot). HW assist required regardless; once
+    present, overlay verify costs 0 resident bytes and
+    dispatch (106 B [M]) is smaller than production CRC
+    loader (~190 B [M068]).
+
+Overlay slots (3K window), non-resident ~10.7-11.2K [E]:
+  1 HDLC feed+assoc   feed 2726 [M] (+assoc helpers: tight,
+                      may split assoc to slot 2) [E]
+  2 DLMS GET          get_one 1408 + process_get 912 [M]
+  3 DLMS SET/block    existing payloads <=1152 each [M068]
+  4 crypto+sec        crypto ~2400 / sec_store ~2100 [E from
+                      M function sizes; may need 2 slots]
+  5 boot/state/profile boot remainder + state + pf append [E]
+  Realistic slot count 5-7 with duplication of small helpers;
+  cross-slot calls only via resident trampoline/service table.

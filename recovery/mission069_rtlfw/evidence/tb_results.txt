@@ -1,0 +1,8 @@
+iverilog 12.0, tb_soc_full8 full SoC + SPI flash model, 2026-12-25
+normal    PASS (A seq2 boot, ovl1 entry 42, ctx 1ad23894, IRQ during
+          overlay taken+returned, corrupt slot2 -1 fail-closed,
+          fetch gate fault+halt pc=1400, payload never re-executed)
+fallback  PASS (A MAC corrupt -> B seq1 boots, same FW checks)
+bothbad   PASS (boot_fail, CPU held pc=0, mailbox untouched)
+wrongabi  PASS (overlay abi2 vs resident abi1 rejected -1)
+wrongslot PASS (overlay slot_id7 vs requested 1 rejected -1)
