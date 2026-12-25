@@ -1,0 +1,29 @@
+m048 tt 27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include src/bias_gen_lp.spice
+.include src/ota_fc_v3.spice
+.include src/bandgap.spice
+Vdd vdd 0 PULSE(0 3.3 1u 20u 20u 10m 20m)
+Xbg vdd 0 vref ibp ibn icp1 icn2 bandgap
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsibn ibnx ibn 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Rref vref 0 10meg
+.tran 1u 250u
+.control
+run
+set filetype=ascii
+write raw/smoke_bg.raw v(vref) v(vdd) i(vdd) i(vsibp) i(vsibn) i(vsicp) i(vsicn) v(xbg.nt1) v(xbg.nt2) v(xbg.pg)
+.endc
+.end

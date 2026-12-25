@@ -1,0 +1,55 @@
+{
+ "discovery_top": "K46-4",
+ "discovery_verdict": "INFO",
+ "synthesis": {
+  "verdict": "ABSTAIN",
+  "reason": "no candidate passes all hard gates",
+  "ranked": [],
+  "excluded": [
+   {
+    "name": "PSRR candidate as-is",
+    "verdict": "FAIL",
+    "gates": [
+     {
+      "name": "D screen",
+      "metric": "d_screen_uv",
+      "op": "<=",
+      "threshold": 500,
+      "value": 542,
+      "verdict": "FAIL"
+     },
+     {
+      "name": "PSRR@fchop",
+      "metric": "psrr_db",
+      "op": ">=",
+      "threshold": 60,
+      "value": 60.1,
+      "verdict": "PASS"
+     }
+    ]
+   },
+   {
+    "name": "restored-LSB candidate (nominal only)",
+    "verdict": "NOT_QUALIFIED",
+    "gates": [
+     {
+      "name": "D screen",
+      "metric": "d_screen_uv",
+      "op": "<=",
+      "threshold": 500,
+      "value": null,
+      "verdict": "NOT_QUALIFIED"
+     },
+     {
+      "name": "PSRR@fchop",
+      "metric": "psrr_db",
+      "op": ">=",
+      "threshold": 60,
+      "value": 60.1,
+      "verdict": "PASS"
+     }
+    ]
+   }
+  ]
+ }
+}

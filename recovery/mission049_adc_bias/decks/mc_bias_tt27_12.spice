@@ -1,0 +1,25 @@
+m049 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=1
+VsenT vdd vt 0
+Xtail_d nt pb_tail vt vt pfet_03v3 w=10u l=1.0u m=24 par=24
+Vnt nt 0 1.9
+VsenF vf vfd 0
+Xfold_d vfd pb_fold 0 0 nfet_03v3 w=10u l=6u m=8 par=8
+Vvf vf 0 1.0
+Xota1 vcm1 out1 out1 vdd 0 pb_tail pb_fold nb_cascn ota_I
+Xota2 vcm1 out2 out2 vdd 0 pb_tail pb_fold nb_cascn ota_I
+Vcm1 vcm1 0 1.65
+Cl1 out1 0 3p
+Cl2 out2 0 3p
+.control
+op
+print i(vsent) i(vsenf) v(out1) i(vdd)
+.endc
+.end

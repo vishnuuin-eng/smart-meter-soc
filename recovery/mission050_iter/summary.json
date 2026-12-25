@@ -1,0 +1,36 @@
+{
+ "driver": {
+  "fc_tt27_MHz": 1.0,
+  "fc_pvt_MHz": [
+   0.79,
+   1.26
+  ],
+  "idd_tt27_uA": 52.1,
+  "en100k_nV": 36.3,
+  "flicker_10_500_uV": 5.06,
+  "sc_err_tt27_mV": 0.66,
+  "sc_err_ss105_mV": 1.38,
+  "mc_offset_sigma_mV": 0.98
+ },
+ "bandgap_casc9": {
+  "psrr_dc_tt27_dB": 49.3,
+  "psrr_100k_tt27_dB": 47.4,
+  "psrr_dc_ss105_dB": 15.6,
+  "noise_1_500_tt27_uV": 61.4,
+  "vref_tt27": 1.2153,
+  "box_TC_tt_ppmK": 20.8,
+  "mc_sigma_mV": 9.08,
+  "trim_LSB_mV": 2.29,
+  "trim_range_mV": 36.7,
+  "startup_ss105": "FAIL stuck 0.525V",
+  "slow_ramp_peak_V": 1.431
+ },
+ "comparator_t2x2": {
+  "delay_ssm40_1mV_fixedtail_ns": 240,
+  "delay_ssm40_1mV_bgfed_ns": 146,
+  "kick_CM_max_tt27_mV": 18.6,
+  "kick_diff_mV": -0.31,
+  "energy_tt27_pJ": 45.7
+ },
+ "verdict": "CONDITIONAL_PASS local only, production HOLD, no push"
+}

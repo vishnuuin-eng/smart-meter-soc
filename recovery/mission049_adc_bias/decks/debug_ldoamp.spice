@@ -1,0 +1,19 @@
+debug
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.options temp=105
+.include blocks049.spice
+Vdd vdd 0 3.0
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=0.25
+Vin inp 0 DC 1.216 AC 1
+Xota inp out out vdd 0 pb_tail pb_fold nb_cascn ota_I
+Cl out 0 1p
+.ac dec 20 10 100meg
+.control
+op
+print v(out) i(vdd)
+run
+wrdata raw/debug_ldoamp.csv vm(out) vp(out)
+.endc
+.end

@@ -1,0 +1,26 @@
+* b_lpf_drv500k_cb20p behavioral
+Vsrc src 0 1.29
+Rlpf src lpf 400k
+Clpf lpf 0 7.95p
+Gdrv 0 bkt lpf bkt 6.9115e-05
+Rout bkt vcm 10meg
+Cb bkt 0 2.000e-11
+
+Vphi1 phi1 0 PULSE(0 3.3 0 2n 2n 534n 1.220703u)
+Vphi2 phi2 0 PULSE(0 3.3 610n 2n 2n 534n 1.220703u)
+S1 ns bkt phi1 0 sw
+S2 ns vcm phi2 0 sw
+S3 nb vcm phi1 0 sw
+S4 nb vcm phi2 0 sw
+Cs ns nb 2p
+.model sw sw(vt=1.65 vh=0.1 ron=200 roff=1e12)
+Vvcm vcm 0 1.45
+.ic v(ns)=1.45 v(nb)=1.45
+
+.ic v(lpf)=1.29 v(bkt)=1.29
+.tran 2n 122.0703u
+.control
+run
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission047/lpf_adc/results/b_lpf_drv500k_cb20p.txt v(ns) v(bkt)
+.endc
+.end

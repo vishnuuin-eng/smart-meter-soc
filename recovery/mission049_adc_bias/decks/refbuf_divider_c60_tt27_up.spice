@@ -1,0 +1,23 @@
+m049 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+Vdd vdd 0 3.3
+Rth vsrc out 5.7k
+Vsrc vsrc 0 1.65
+Cdec out 0 60p
+Ck vk 0 1p
+.ic v(vk)=2.45 v(out)=1.65
+Sk vk out kick 0 swmod
+.model swmod sw(vt=1.65 vh=0.1 ron=20 roff=1g)
+Vkick kick 0 PULSE(0 3.3 1u 1n 1n 5u 20u)
+.tran 1n 4u
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/raw/refbuf_divider_c60_tt27_up.csv v(out) i(vdd)
+.endc
+.end

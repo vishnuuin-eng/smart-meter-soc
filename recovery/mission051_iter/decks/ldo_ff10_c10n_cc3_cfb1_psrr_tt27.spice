@@ -1,0 +1,24 @@
+m051 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+Vdd vdd 0 DC 3.3 AC 1
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=0.5
+Vref vref 0 1.216
+Xldo vref out vdd 0 pb_tail pb_fold nb_cascn ldo051 cc=3p rz=1k cff=10p cfb=1p ibuf=100u passm=50 bufm=2
+Iload out 0 1m
+Cout oc 0 10n
+Resr out oc 0.001
+Dclamp 0 out dmod
+.model dmod d(is=1e-14)
+.ac dec 20 10 100meg
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/raw/ldo_ff10_c10n_cc3_cfb1_psrr_tt27.csv vm(out)
+.endc
+.end

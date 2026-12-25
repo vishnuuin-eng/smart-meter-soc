@@ -1,0 +1,27 @@
+m048 tt 27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include src/comp_latch.spice
+Vdd vdd 0 3.3
+Vinp inp 0 1.6509999999999998
+Vinn inn 0 1.649
+Vclk1 clk1n 0 PULSE(3.3 0 0.5u 2n 2n 0.4u 2u)
+Vclk2 clk2 0 PULSE(0 3.3 0.52u 2n 2n 0.4u 2u)
+Vpb1 pb_t1 0 2.15
+Vpb2 pb_t2 0 0.95
+Xcmp inp inn outp outb clk1n clk2 pb_t1 pb_t2 vdd 0 comp_latch
+Clp outp 0 20f
+Clb outb 0 20f
+.ic v(outp)=3.3 v(outb)=3.3
+.tran 1n 1.2u
+.control
+run
+set filetype=ascii
+write raw/compmc_tt27_2_9.raw v(outp) v(outb) v(inp) v(inn) i(vdd)
+.endc
+.end

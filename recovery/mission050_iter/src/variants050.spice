@@ -1,0 +1,549 @@
+* Mission050 variants (local only, production HOLD). Derived from
+* mission048 src copies; originals unmodified.
+* ota_big: ota_fc_v3 with input pair m12->m48 (W480u L2u, WL=960um2 ea)
+* for servo flicker / driver flicker. All else identical.
+.subckt ota_big inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=2u m=48 par=48
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=2u m=48 par=48
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=2u m=5 par=5
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=2u m=5 par=5
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=12 par=12
+.ends ota_big
+
+* ota_drv: driver-sized FC: input m24 (W240 L2, WL480), tail m4,
+* fold m3, cascode m4, mirror m2/m8. Bias unit = Ibias (pb diodes
+* W10L2); tail=4x, input 2x/side, fold 3x/side, branch 1x.
+.subckt ota_drv inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=2u m=24 par=24
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=2u m=24 par=24
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=2u m=3 par=3
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=2u m=3 par=3
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=4 par=4
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=4 par=4
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=8 par=8
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=8 par=8
+.ends ota_drv
+
+* bandgap_casc: PMOS cascode on all pg mirrors (core+vref+outputs),
+* cascode gate pcb from resistor-fed diode stack (Mp diode m1 +
+* cascode diode m4 L4, R 2864u/4u ppolyf_u_1k ~716k to vss, ~2-3uA).
+* Servo = ota_big (flicker). R2 length param via .param r2len (um
+* numeric, default 1072) for trim-code sims. Cpg external.
+* NOTE trim model: ideal length change, switch Ron/mismatch NOT incl.
+.subckt bandgap_casc vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_big
+* cascode bias stack: vdd - MpD(diode,gate=nbref) - McD(diode,gate=pcb) - R - vss
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+* branch1
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+* branch2
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+* branch3 vref, R2 trimmable length
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+* PMOS sources (cascoded)
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+* NMOS sinks (plain, as 048)
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=2u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=8000u r_width=4u
+.ends bandgap_casc
+
+* bandgap_big: 048 bandgap but servo ota_big only (flicker isolation)
+.subckt bandgap_big vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_big
+Xmp1 nt1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 nt2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 vref pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+XR2 vref e3 vdd ppolyf_u r_length=1072u r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 nn pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmp7 ibn pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmp8 icn2 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=2u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=8000u r_width=4u
+.ends bandgap_big
+
+* comp_v2: params t1m (stage1 tail m), t2m (stage2 tail m),
+* lpm (latch PMOS m), lnm (latch NMOS m), ldm (diode load m),
+* inp m fixed 4. Neutralization caps external (va/inn, vb/inp).
+.subckt comp_v2 inp inn outp outb clk1n clk2 pb_t1 pb_t2 vdd vss
+XmT1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u m={t1m} par={t1m}
+XmS1 nsw1 clk1n vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+XmInP va inp nt1 vdd pfet_03v3 w=10u l=2u m=4 par=4
+XmInN vb inn nt1 vdd pfet_03v3 w=10u l=2u m=4 par=4
+XmLP va va vss vss nfet_03v3 w=10u l=4u m={ldm} par={ldm}
+XmLN vb vb vss vss nfet_03v3 w=10u l=4u m={ldm} par={ldm}
+XmT2 nt2 pb_t2 nsw2 nsw2 nfet_03v3 w=10u l=2u m={t2m} par={t2m}
+XmS2 nsw2 clk2 vss vss nfet_03v3 w=10u l=1u m=2 par=2
+XmNB outp va nt2 nt2 nfet_03v3 w=10u l=1u m={lnm} par={lnm}
+XmNA outb vb nt2 nt2 nfet_03v3 w=10u l=1u m={lnm} par={lnm}
+XmPA outb outp vdd vdd pfet_03v3 w=10u l=1u m={lpm} par={lpm}
+XmPB outp outb vdd vdd pfet_03v3 w=10u l=1u m={lpm} par={lpm}
+XmPreP outp clk2 vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+XmPreN outb clk2 vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+.ends comp_v2
+
+* ota_drv2: flicker-enlarged driver: input m48 L4 (WL1920), fold m12 L4,
+* mirror m8 L4, cascode-mirror m16 L4, NMOS cascode m8 L4, tail m4 L2.
+.subckt ota_drv2 inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=4u m=48 par=48
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=4u m=48 par=48
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=4u m=12 par=12
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=4u m=12 par=12
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=8 par=8
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=8 par=8
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=4u m=8 par=8
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=4u m=8 par=8
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=16 par=16
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=16 par=16
+.ends ota_drv2
+
+* ota_servo2: servo flicker-enlarged: input m96 L4 (WL3840), fold m20 L4,
+* mirror m12 L4, cmirror m24 L4, ncascode m8 L4, tail m8 (as v3 ratios)
+.subckt ota_servo2 inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 nd1 inp nt nt pfet_03v3 w=10u l=4u m=96 par=96
+Xmp2 nd2 inn nt nt pfet_03v3 w=10u l=4u m=96 par=96
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=4u m=20 par=20
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=4u m=20 par=20
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=8 par=8
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=8 par=8
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=4u m=12 par=12
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=4u m=12 par=12
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=24 par=24
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=24 par=24
+.ends ota_servo2
+
+* bandgap_casc2: casc + servo2 + PSRR fixes:
+*  - servo bias mirror-fed from pg/nn (L4 half-ratio ~3uA) with weak
+*    10x resistor feeds retained for startup only
+*  - Rseed 2M->10M (40000u/4u ppolyf_u_1k) + seed also from vref 2M
+*    (vref seed current is supply-independent once running)
+.subckt bandgap_casc2 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=28640u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=32640u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_servo2
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=28640u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+* servo bias mirror feeds (~3uA: L4 half ratio vs core L2 unit)
+Xmpb db pg vdd vdd pfet_03v3 w=10u l=4u m=1 par=1
+Xmcb pb_fold pcb db db pfet_03v3 w=10u l=4u m=2 par=2
+Xmnb pb_tail nn vss vss nfet_03v3 w=10u l=4u m=1 par=1
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=2u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=40000u r_width=4u
+XRseed2 vref nt1 vss ppolyf_u_1k r_length=8000u r_width=4u
+.ends bandgap_casc2
+
+* bandgap_casc3: casc2 with startup/seed fixes: weak feeds 3x (8600u),
+* pcb stack R restored 2864u, vref-seed 680k (2720u) restoring seed
+* current ~1.05uA total (vs 1.3uA trimmed-in original).
+.subckt bandgap_casc3 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=8600u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=9800u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_servo2
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+Xmpb db pg vdd vdd pfet_03v3 w=10u l=4u m=1 par=1
+Xmcb pb_fold pcb db db pfet_03v3 w=10u l=4u m=2 par=2
+Xmnb pb_tail nn vss vss nfet_03v3 w=10u l=4u m=1 par=1
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=40000u r_width=4u
+XRseed2 vref nt1 vss ppolyf_u_1k r_length=2720u r_width=4u
+.ends bandgap_casc3
+
+* bandgap_casc4: casc3 seed fix + servo2 + cascode, but STRONG resistor
+* servo bias (048 style), no mirror bias feed. Startup/PSRR isolation.
+.subckt bandgap_casc4 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_servo2
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=40000u r_width=4u
+XRseed2 vref nt1 vss ppolyf_u_1k r_length=2720u r_width=4u
+.ends bandgap_casc4
+
+* bandgap_casc5: casc4 with vref-seed 450k restoring total seed ~1.28uA
+.subckt bandgap_casc5 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_servo2
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=40000u r_width=4u
+XRseed2 vref nt1 vss ppolyf_u_1k r_length=1800u r_width=4u
+.ends bandgap_casc5
+
+* bandgap_casc6: casc4 seed vdd length 20000u
+.subckt bandgap_casc6 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_servo2
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=20000u r_width=4u
+XRseed2 vref nt1 vss ppolyf_u_1k r_length=2720u r_width=4u
+.ends bandgap_casc6
+
+* bandgap_casc5: casc4 with vref-seed 450k restoring total seed ~1.28uA
+
+* bandgap_casc7: casc4 seed vdd length 10000u
+.subckt bandgap_casc7 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_servo2
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=10000u r_width=4u
+XRseed2 vref nt1 vss ppolyf_u_1k r_length=2720u r_width=4u
+.ends bandgap_casc7
+
+* bandgap_casc5: casc4 with vref-seed 450k restoring total seed ~1.28uA
+
+* bandgap_casc8: casc4 without vref seed (10M vdd seed only)
+.subckt bandgap_casc8 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_servo2
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=40000u r_width=4u
+.ends bandgap_casc8
+
+* bandgap_casc5: casc4 with vref-seed 450k restoring total seed ~1.28uA
+
+* bandgap_casc9: casc4 with ota_big servo (not servo2)
+.subckt bandgap_casc9 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_big
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=4 par=4
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=4 par=4
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=4 par=4
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=4 par=4
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=4 par=4
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=8 par=8
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=12 par=12
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=40000u r_width=4u
+XRseed2 vref nt1 vss ppolyf_u_1k r_length=2720u r_width=4u
+.ends bandgap_casc9
+
+* bandgap_casc5: casc4 with vref-seed 450k restoring total seed ~1.28uA
+
+* bandgap_casc10: casc9 cascodes widened x3 (ss105 headroom)
+
+* bandgap_casc10: casc9 cascodes widened x3 (ss105 headroom)
+.subckt bandgap_casc10 vdd vss vref ibp ibn icp1 icn2
+Xbggen vdd vss pb_tail pb_fold nb_cascn bias_gen_lp
+XRpb pb_tail vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+XRnb vdd pb_fold vss ppolyf_u_1k r_length=3264u r_width=4u
+Xservo nt2 nt1 pg vdd vss pb_tail pb_fold nb_cascn ota_big
+Xmpd nbref nbref vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmcd pcb pcb nbref nbref pfet_03v3 w=10u l=4u m=12 par=12
+XRpcb pcb vss vdd ppolyf_u_1k r_length=2864u r_width=4u
+Xmp1 d1 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc1 nt1 pcb d1 d1 pfet_03v3 w=10u l=4u m=12 par=12
+Xq1 vss vss nt1 pnp_10p00x10p00
+Xmp2 d2 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc2 nt2 pcb d2 d2 pfet_03v3 w=10u l=4u m=12 par=12
+XR1 nt2 e2 vdd ppolyf_u r_length=114u r_width=4u
+Xq2a vss vss e2 pnp_10p00x10p00
+Xq2b vss vss e2 pnp_10p00x10p00
+Xq2c vss vss e2 pnp_10p00x10p00
+Xq2d vss vss e2 pnp_10p00x10p00
+Xq2e vss vss e2 pnp_10p00x10p00
+Xq2f vss vss e2 pnp_10p00x10p00
+Xq2g vss vss e2 pnp_10p00x10p00
+Xq2h vss vss e2 pnp_10p00x10p00
+Xmp3 d3 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc3 vref pcb d3 d3 pfet_03v3 w=10u l=4u m=12 par=12
+XR2 vref e3 vdd ppolyf_u r_length={r2len*1u} r_width=4u
+Xq3 vss vss e3 pnp_10p00x10p00
+Xmp6 d6 pg vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmc6 nn pcb d6 d6 pfet_03v3 w=10u l=4u m=12 par=12
+Xmp7 d7 pg vdd vdd pfet_03v3 w=10u l=2u m=2 par=2
+Xmc7 ibn pcb d7 d7 pfet_03v3 w=10u l=4u m=24 par=24
+Xmp8 d8 pg vdd vdd pfet_03v3 w=10u l=2u m=3 par=3
+Xmc8 icn2 pcb d8 d8 pfet_03v3 w=10u l=4u m=36 par=36
+Xmn0 nn nn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Xmn1 ibp nn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xmn2 icp1 nn vss vss nfet_03v3 w=10u l=4u m=4 par=4
+XRseed vdd nt1 vss ppolyf_u_1k r_length=40000u r_width=4u
+XRseed2 vref nt1 vss ppolyf_u_1k r_length=2720u r_width=4u
+.ends bandgap_casc10

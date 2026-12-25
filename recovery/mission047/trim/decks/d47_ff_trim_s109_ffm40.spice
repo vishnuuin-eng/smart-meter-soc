@@ -1,0 +1,370 @@
+d47_ff_trim_s109_ffm40
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.options seed=109
+.options temp=-40
+.subckt ota_fcmid_chop inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b nd1c nd2c
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=24 par=24
+Xmp1 nd1a g1 nt nt pfet_03v3 w=10u l=1.1u m=14 par=14
+Xmp2 nd2a g2 nt nt pfet_03v3 w=10u l=1.1u m=14 par=14
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnc1 na nb_cascn nd1c vss nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmnc2 out nb_cascn nd2c vss nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpc1 na na nb nb pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmpc2 out na no no pfet_03v3 w=10u l=2.0u m=8 par=8
+* chop switches/clamps verbatim topology/sizes from core125 ota_chop (mission034 A)
+Xswi1n inp chop g1 vss nfet_03v3 w=6u l=0.5u m=1 par=1
+Xswi1p inp chop_b g1 vdd pfet_03v3 w=6u l=0.5u m=1 par=1
+Xswi2n inn chop_b g1 vss nfet_03v3 w=6u l=0.5u m=1 par=1
+Xswi2p inn chop g1 vdd pfet_03v3 w=6u l=0.5u m=1 par=1
+Xswi3n inn chop g2 vss nfet_03v3 w=6u l=0.5u m=1 par=1
+Xswi3p inn chop_b g2 vdd pfet_03v3 w=6u l=0.5u m=1 par=1
+Xswi4n inp chop_b g2 vss nfet_03v3 w=6u l=0.5u m=1 par=1
+Xswi4p inp chop g2 vdd pfet_03v3 w=6u l=0.5u m=1 par=1
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+Xswm1n nd1a chbr nd1c vss nfet_03v3 w=9u l=0.5u m=1 par=1
+Xswm2n nd1a chbr_b nd2c vss nfet_03v3 w=9u l=0.5u m=1 par=1
+Xswm3n nd2a chbr nd2c vss nfet_03v3 w=9u l=0.5u m=1 par=1
+Xswm4n nd2a chbr_b nd1c vss nfet_03v3 w=9u l=0.5u m=1 par=1
+Xcla0 nd1a nd1a cla0 vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xcla1 cla0 cla0 vss vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xclb0 nd2a nd2a clb0 vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xclb1 clb0 clb0 vss vss nfet_03v3 w=10u l=0.5u m=1 par=1
+.ends ota_fcmid_chop
+.subckt trim_ref_shared vdd vss pb_trim_p nb_trim_i dis_trim_b
+Xref_p pb_trim_p pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=11 par=11
+Xref_sink pb_trim_p nb_trim_i vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+Xref_off pb_trim_p dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends trim_ref_shared
+.subckt trim_dac_ota vdd vss nd1c nd2c pb_trim_p clampL clampR clampD
++ selL0 selL1 selL2 selL3 selL4 selL5 selL6 selL7 selL8 selL9
++ selL10 selL11 selL12 selL13 selL14 selL15 selL16 selL17 selL18 selL19
++ selL20 selL21 selL22 selL23 selL24 selL25 selL26 selL27 selL28 selL29
++ selL30 selR0 selR1 selR2 selR3 selR4 selR5 selR6 selR7 selR8
++ selR9 selR10 selR11 selR12 selR13 selR14 selR15 selR16 selR17 selR18
++ selR19 selR20 selR21 selR22 selR23 selR24 selR25 selR26 selR27 selR28
++ selR29 selR30 selD0 selD1 selD2 selD3 selD4 selD5 selD6 selD7
++ selD8 selD9 selD10 selD11 selD12 selD13 selD14 selD15 selD16 selD17
++ selD18 selD19 selD20 selD21 selD22 selD23 selD24 selD25 selD26 selD27
++ selD28 selD29 selD30
+* PFET unit sources: 256 nA nominal each [P], gate pb_trim_p, s=b=vdd
+Xtr_u0 tru0 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u1 tru1 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u2 tru2 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u3 tru3 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u4 tru4 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u5 tru5 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u6 tru6 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u7 tru7 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u8 tru8 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u9 tru9 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u10 tru10 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u11 tru11 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u12 tru12 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u13 tru13 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u14 tru14 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u15 tru15 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u16 tru16 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u17 tru17 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u18 tru18 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u19 tru19 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u20 tru20 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u21 tru21 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u22 tru22 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u23 tru23 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u24 tru24 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u25 tru25 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u26 tru26 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u27 tru27 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u28 tru28 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u29 tru29 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_u30 tru30 pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+* NMOS steering switches (active-high sel, 3.6 V logic from external decoder):
+*  exactly one of selLk/selRk/selDk = 1 per unit k at all times (decoder interlock).
+Xtr_swL0 tru0 selL0 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR0 tru0 selR0 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD0 tru0 selD0 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL1 tru1 selL1 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR1 tru1 selR1 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD1 tru1 selD1 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL2 tru2 selL2 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR2 tru2 selR2 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD2 tru2 selD2 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL3 tru3 selL3 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR3 tru3 selR3 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD3 tru3 selD3 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL4 tru4 selL4 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR4 tru4 selR4 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD4 tru4 selD4 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL5 tru5 selL5 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR5 tru5 selR5 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD5 tru5 selD5 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL6 tru6 selL6 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR6 tru6 selR6 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD6 tru6 selD6 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL7 tru7 selL7 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR7 tru7 selR7 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD7 tru7 selD7 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL8 tru8 selL8 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR8 tru8 selR8 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD8 tru8 selD8 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL9 tru9 selL9 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR9 tru9 selR9 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD9 tru9 selD9 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL10 tru10 selL10 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR10 tru10 selR10 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD10 tru10 selD10 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL11 tru11 selL11 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR11 tru11 selR11 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD11 tru11 selD11 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL12 tru12 selL12 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR12 tru12 selR12 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD12 tru12 selD12 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL13 tru13 selL13 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR13 tru13 selR13 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD13 tru13 selD13 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL14 tru14 selL14 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR14 tru14 selR14 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD14 tru14 selD14 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL15 tru15 selL15 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR15 tru15 selR15 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD15 tru15 selD15 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL16 tru16 selL16 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR16 tru16 selR16 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD16 tru16 selD16 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL17 tru17 selL17 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR17 tru17 selR17 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD17 tru17 selD17 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL18 tru18 selL18 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR18 tru18 selR18 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD18 tru18 selD18 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL19 tru19 selL19 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR19 tru19 selR19 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD19 tru19 selD19 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL20 tru20 selL20 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR20 tru20 selR20 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD20 tru20 selD20 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL21 tru21 selL21 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR21 tru21 selR21 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD21 tru21 selD21 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL22 tru22 selL22 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR22 tru22 selR22 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD22 tru22 selD22 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL23 tru23 selL23 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR23 tru23 selR23 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD23 tru23 selD23 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL24 tru24 selL24 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR24 tru24 selR24 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD24 tru24 selD24 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL25 tru25 selL25 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR25 tru25 selR25 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD25 tru25 selD25 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL26 tru26 selL26 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR26 tru26 selR26 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD26 tru26 selD26 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL27 tru27 selL27 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR27 tru27 selR27 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD27 tru27 selD27 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL28 tru28 selL28 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR28 tru28 selR28 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD28 tru28 selD28 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL29 tru29 selL29 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR29 tru29 selR29 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD29 tru29 selD29 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swL30 tru30 selL30 tr_busL vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swR30 tru30 selR30 tr_busR vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Xtr_swD30 tru30 selD30 tr_busD vss nfet_03v3 w=0.6u l=0.5u m=1 par=1
+* NMOS diode mirror inputs: m16 unit elements, ratio to m1 output = 1/16
+Xtr_mirL_in tr_busL tr_busL vss vss nfet_03v3 w=0.6u l=6u m=16 par=16
+Xtr_mirR_in tr_busR tr_busR vss vss nfet_03v3 w=0.6u l=6u m=16 par=16
+Xtr_mirD_in tr_busD tr_busD vss vss nfet_03v3 w=0.6u l=6u m=16 par=16
+* NMOS mirror outputs: sink 16 nA/unit nominal from nd1c/nd2c; dummy output
+*  (d=vss, Vds=0, no current) matches gate loading/layout symmetry of L/R buses
+Xtr_mirL_out nd1c tr_busL vss vss nfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_mirR_out nd2c tr_busR vss vss nfet_03v3 w=0.6u l=6u m=1 par=1
+Xtr_mirD_out vss tr_busD vss vss nfet_03v3 w=0.6u l=6u m=1 par=1
+* Bus clamps: pull bus to vss (output device off, defined leakage state) when
+*  0 units are steered to that bus. Never on with units steered (decoder interlock).
+Xtr_clL tr_busL clampL vss vss nfet_03v3 w=0.6u l=0.5u m=2 par=2
+Xtr_clR tr_busR clampR vss vss nfet_03v3 w=0.6u l=0.5u m=2 par=2
+Xtr_clD tr_busD clampD vss vss nfet_03v3 w=0.6u l=0.5u m=2 par=2
+.ends trim_dac_ota
+.subckt trim_bias_gen034c vdd vss vref nb_trim_i dis_trim_b
+Xinv_p en_b dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xinv_n en_b dis_trim_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xmp_ref vx pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_out nb_trim_i pb_mir vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+XRset vx vss vdd ppolyf_u r_length=1034.4u r_width=1u
+Xnb_diode nb_trim_i nb_trim_i vss vss nfet_03v3 w=2.2u l=7.9u m=2 par=2
+Xmp_mir_d nd_d nd_d vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmp_mir_o pb_mir nd_d vdd vdd pfet_03v3 w=0.6u l=6u m=4 par=4
+Xmn_inp pb_mir vref nt vss nfet_03v3 w=2u l=5u m=1 par=1
+Xmn_inn nd_d vx nt vss nfet_03v3 w=2u l=5u m=1 par=1
+Xmn_tail nt nbias vss vss nfet_03v3 w=20u l=2u m=1 par=1
+XRbias vdd nbias_r vss ppolyf_u_1k r_length=700u r_width=1u
+Xmn_bias_en nbias_r dis_trim_b nbias vss nfet_03v3 w=5u l=0.5u m=1 par=1
+Xnbias_diode nbias nbias vss vss nfet_03v3 w=2.2u l=7.9u m=8 par=8
+Xccomp vdd pb_mir vdd vdd pfet_03v3 w=20u l=20u m=1 par=1
+Xpd_nb nb_trim_i en_b vss vss nfet_03v3 w=2u l=0.5u m=2 par=2
+Xpd_vx vx en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpd_nbias nbias en_b vss vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xpu_pb pb_mir dis_trim_b vdd vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends trim_bias_gen034c
+Vdd vdd 0 3.6
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=3 par=3
+Xmbbias pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xmbnr pb_fold pb_fold 0 0 nfet_03v3 w=10u l=6u m=2 par=2
+Xsrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xdnb2 nxb nxb 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xdnb1 nb_cascn nb_cascn nxb vss nfet_03v3 w=10u l=2u m=1 par=1
+Cnb nb_cascn 0 1p
+Ipb pb_tail 0 9.0u
+Ipb2 pb_bias 0 6.0u
+Inb 0 pb_fold 11.5u
+Vref_bg vref_bg 0 1.216
+Xgen vdd 0 vref_bg nb_trim_i dis_trim_b trim_bias_gen034c
+Xtrimref vdd 0 pb_trim_p nb_trim_i dis_trim_b trim_ref_shared
+Xtrim vdd 0 nd1c nd2c pb_trim_p clampL clampR clampD
++ selL0 selL1 selL2 selL3 selL4 selL5 selL6 selL7 selL8 selL9 selL10 selL11 selL12 selL13 selL14 selL15 selL16 selL17 selL18 selL19 selL20 selL21 selL22 selL23 selL24 selL25 selL26 selL27 selL28 selL29 selL30
++ selR0 selR1 selR2 selR3 selR4 selR5 selR6 selR7 selR8 selR9 selR10 selR11 selR12 selR13 selR14 selR15 selR16 selR17 selR18 selR19 selR20 selR21 selR22 selR23 selR24 selR25 selR26 selR27 selR28 selR29 selR30
++ selD0 selD1 selD2 selD3 selD4 selD5 selD6 selD7 selD8 selD9 selD10 selD11 selD12 selD13 selD14 selD15 selD16 selD17 selD18 selD19 selD20 selD21 selD22 selD23 selD24 selD25 selD26 selD27 selD28 selD29 selD30
++ trim_dac_ota
+VclampL clampL 0 0
+VclampR clampR 0 3.6
+VclampD clampD 0 0
+Vdis_trim_b dis_trim_b 0 3.6
+VselL0 selL0 0 3.6
+VselR0 selR0 0 0
+VselD0 selD0 0 0
+VselL1 selL1 0 3.6
+VselR1 selR1 0 0
+VselD1 selD1 0 0
+VselL2 selL2 0 3.6
+VselR2 selR2 0 0
+VselD2 selD2 0 0
+VselL3 selL3 0 3.6
+VselR3 selR3 0 0
+VselD3 selD3 0 0
+VselL4 selL4 0 3.6
+VselR4 selR4 0 0
+VselD4 selD4 0 0
+VselL5 selL5 0 3.6
+VselR5 selR5 0 0
+VselD5 selD5 0 0
+VselL6 selL6 0 3.6
+VselR6 selR6 0 0
+VselD6 selD6 0 0
+VselL7 selL7 0 3.6
+VselR7 selR7 0 0
+VselD7 selD7 0 0
+VselL8 selL8 0 3.6
+VselR8 selR8 0 0
+VselD8 selD8 0 0
+VselL9 selL9 0 3.6
+VselR9 selR9 0 0
+VselD9 selD9 0 0
+VselL10 selL10 0 3.6
+VselR10 selR10 0 0
+VselD10 selD10 0 0
+VselL11 selL11 0 3.6
+VselR11 selR11 0 0
+VselD11 selD11 0 0
+VselL12 selL12 0 3.6
+VselR12 selR12 0 0
+VselD12 selD12 0 0
+VselL13 selL13 0 3.6
+VselR13 selR13 0 0
+VselD13 selD13 0 0
+VselL14 selL14 0 3.6
+VselR14 selR14 0 0
+VselD14 selD14 0 0
+VselL15 selL15 0 3.6
+VselR15 selR15 0 0
+VselD15 selD15 0 0
+VselL16 selL16 0 3.6
+VselR16 selR16 0 0
+VselD16 selD16 0 0
+VselL17 selL17 0 3.6
+VselR17 selR17 0 0
+VselD17 selD17 0 0
+VselL18 selL18 0 3.6
+VselR18 selR18 0 0
+VselD18 selD18 0 0
+VselL19 selL19 0 0
+VselR19 selR19 0 0
+VselD19 selD19 0 3.6
+VselL20 selL20 0 0
+VselR20 selR20 0 0
+VselD20 selD20 0 3.6
+VselL21 selL21 0 0
+VselR21 selR21 0 0
+VselD21 selD21 0 3.6
+VselL22 selL22 0 0
+VselR22 selR22 0 0
+VselD22 selD22 0 3.6
+VselL23 selL23 0 0
+VselR23 selR23 0 0
+VselD23 selD23 0 3.6
+VselL24 selL24 0 0
+VselR24 selR24 0 0
+VselD24 selD24 0 3.6
+VselL25 selL25 0 0
+VselR25 selR25 0 0
+VselD25 selD25 0 3.6
+VselL26 selL26 0 0
+VselR26 selR26 0 0
+VselD26 selD26 0 3.6
+VselL27 selL27 0 0
+VselR27 selR27 0 0
+VselD27 selD27 0 3.6
+VselL28 selL28 0 0
+VselR28 selR28 0 0
+VselD28 selD28 0 3.6
+VselL29 selL29 0 0
+VselR29 selR29 0 0
+VselD29 selD29 0 3.6
+VselL30 selL30 0 0
+VselR30 selR30 0 0
+VselD30 selD30 0 3.6
+Vchop chop 0 PWL(0.000n 3.6 1162.703n 3.6 1192.703n 0 2415.406n 0 2445.406n 3.6 3604.109n 3.6 3634.109n 0 4856.812n 0 4886.812n 3.6 6045.515n 3.6 6075.515n 0 7298.219n 0 7328.219n 3.6 8486.922n 3.6 8516.922n 0 9739.625n 0 9769.625n 3.6 10928.328n 3.6 10958.328n 0 12181.031n 0 12211.031n 3.6 13369.734n 3.6 13399.734n 0 14622.437n 0 14652.437n 3.6 14652.438n 3.6)
+Vchopb chop_b 0 PWL(0.000n 0 1194.703n 0 1224.703n 3.6 2383.406n 3.6 2413.406n 0 3636.109n 0 3666.109n 3.6 4824.812n 3.6 4854.812n 0 6077.515n 0 6107.515n 3.6 7266.219n 3.6 7296.219n 0 8518.922n 0 8548.922n 3.6 9707.625n 3.6 9737.625n 0 10960.328n 0 10990.328n 3.6 12149.031n 3.6 12179.031n 0 13401.734n 0 13431.734n 3.6 14590.437n 3.6 14620.437n 0 14648.437n 0)
+Vchbr chbr 0 PWL(0.000n 1.6 1239.203n 1.6 1241.203n 0 2466.906n 0 2468.906n 1.6 3680.609n 1.6 3682.609n 0 4908.312n 0 4910.312n 1.6 6122.015n 1.6 6124.015n 0 7349.719n 0 7351.719n 1.6 8563.422n 1.6 8565.422n 0 9791.125n 0 9793.125n 1.6 11004.828n 1.6 11006.828n 0 12232.531n 0 12234.531n 1.6 13446.234n 1.6 13448.234n 0 14648.437n 0)
+Vchbrb chbr_b 0 PWL(0.000n 0 1246.203n 0 1248.203n 1.6 2459.906n 1.6 2461.906n 0 3687.609n 0 3689.609n 1.6 4901.312n 1.6 4903.312n 0 6129.015n 0 6131.015n 1.6 7342.719n 1.6 7344.719n 0 8570.422n 0 8572.422n 1.6 9784.125n 1.6 9786.125n 0 11011.828n 0 11013.828n 1.6 12225.531n 1.6 12227.531n 0 13453.234n 0 13455.234n 1.6 14648.437n 1.6)
+Vcm vcm 0 1.65
+Xota vcm n1 out vdd 0 pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b nd1c nd2c ota_fcmid_chop
+Cs ns nb1 2p
+Cd nd nb1 2p
+Cf out n1 4p
+Cl out 0 3p
+Ccc out ncc 2p
+Rcc ncc nd2c 2k
+.model swmod sw(vt=0.5 vh=0.05 ron=20 roff=1e10)
+S1 ns vin phi1 0 swmod
+S2 ns vcm phi2 0 swmod
+S1d nd vdac phi1 0 swmod
+S2d nd vcm phi2 0 swmod
+S3 nb1 vcm phi1 0 swmod
+S4 nb1 n1 phi2 0 swmod
+Srst out n1 rst 0 swmod
+Vin vin 0 PWL(0 2.05 1220.703n 2.05 1221.703n 1.25 2441.406n 1.25 2442.406n 2.05 3662.109n 2.05 3663.109n 1.25 4882.812n 1.25 4883.812n 2.05 6103.516n 2.05 6104.516n 1.25 7324.219n 1.25 7325.219n 2.05 8544.922n 2.05 8545.922n 1.25 9765.625n 1.25 9766.625n 2.05 10986.328n 2.05 10987.328n 1.25 12207.031n 1.25 12208.031n 2.05 13427.734n 2.05 13428.734n 1.25 14648.438n 1.25)
+Vdac vdac 0 1.65
+Vphi1 phi1 0 PULSE(0 3.6 0 2n 2n 534n 1220.7031n)
+Vphi2 phi2 0 PULSE(0 3.6 610n 2n 2n 534n 1220.7031n)
+Vrst rst 0 PULSE(0 3.6 0 2n 2n 40n 29.2969u)
+.ic v(nb_trim_i)=0.880003 v(pb_trim_p)=2.446307 v(xgen.vx)=1.216832 v(xgen.pb_mir)=2.141402 v(xgen.nt)=0.089359 v(xgen.nd_d)=1.749751 v(xgen.en_b)=0.000000 v(out)=1.65 v(n1)=1.65 v(ns)=1.65 v(nd)=1.65 v(nb1)=1.65
+.tran 1n 1.46484e-05 0 1n uic
+.control
+op
+print i(vdd) v(out) v(nb_cascn) v(pb_fold) v(pb_tail)
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission047/trim/raw/d47_ff_trim_s109_ffm40.raw i(vdd) v(out) v(nb_trim_i) v(xgen.vx) v(xota.nd1a) v(xota.nd2a) v(nd1c) v(nd2c)
+.endc
+.end

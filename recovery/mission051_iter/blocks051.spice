@@ -1,0 +1,51 @@
+* Mission051 blocks. Base OTA/bias/tg049/ldo049* reused from mission049
+* (included before this file in decks). New: shrunk TG switches,
+* LDO051 (source-follower gate buffer + VDD->gate feedforward Cff +
+* optional cascode pass), quantizer latch behavioural for loop subset.
+
+* Half-size TG: n2/0.5 m1 + p2/0.5 m2 (unit fingers halved in count)
+.subckt tg_h a b phi phib vdd vss
+Xn a phi b vss nfet_03v3 w=2u l=0.5u m=1 par=1
+Xp a phib b vdd pfet_03v3 w=2u l=0.5u m=2 par=2
+.ends tg_h
+
+* Quarter TG: n1/0.5 m1 + p2/0.5 m1
+.subckt tg_q a b phi phib vdd vss
+Xn a phi b vss nfet_03v3 w=1u l=0.5u m=1 par=1
+Xp a phib b vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+.ends tg_q
+
+* LDO051 [A: 2.5V, 0.1-5mA, owner spec pending]
+* ota_I error amp (scaled bias in TB) + PFET source-follower gate buffer
+* + PMOS pass + divider 1.05M/1M. Compensation: Miller Cc ga->out with
+* Rz, feedforward Cff vdd->gp (gate tracks VDD at HF, Vsg held),
+* optional Cfb fb->out (divider feedforward).
+.subckt ldo051 vref out vdd vss pb_tail pb_fold nb_cascn
+.param cc=5p rz=1k cff=10p cfb=0.01p ibuf=100u passm=50 bufm=2
+Xerr fb vref ga vdd vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd gp {ibuf}
+Xpass out gp vdd vdd pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+R1 out fb 1.05meg
+R2 fb vss 1meg
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vdd gp {cff}
+Cfb fb out {cfb}
+.ends ldo051
+
+* LDO051C: cascode pass variant. Pass drain -> cascode PMOS (gate bias
+* vbc fixture in TB) -> out. Shields out from pass Cgd/VDD coupling.
+.subckt ldo051c vref out vdd vss pb_tail pb_fold nb_cascn vbc
+.param cc=5p rz=1k cff=10p ibuf=100u passm=50 bufm=2 casm=50
+Xerr fb vref ga vdd vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd gp {ibuf}
+Xpass pd gp vdd vdd pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+Xcas out vbc pd pd pfet_03v3 w=10u l=0.5u m={casm} par={casm}
+R1 out fb 1.05meg
+R2 fb vss 1meg
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vdd gp {cff}
+.ends ldo051c
