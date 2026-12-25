@@ -8,7 +8,7 @@
  *   metrology_window_isr AND all its callees, memcpy/memset and
  *   compiler runtime helpers reachable from the ISR.
  * Tag such code HOT (.text.hot, see overlay2.h) / .rodata.hot
- * for constants it reads. ALL other .rodata is pinned in its
+ * for constants it reads. ALL other .rodata/.srodata is pinned in its
  * own section below 0x1000 too (Mission073: merging .rodata
  * into .text hid bank1 constants from check_rodata_bank0.py --
  * no .rodata section, no R symbols in the linked ELF). Cold
@@ -43,11 +43,13 @@ SECTIONS {
         *(.text.__lshrdi3)
         *(.rodata.hot)
         *(.rodata.hot.*)
+        *(.srodata.hot)
+        *(.srodata.hot.*)
         __hot_end = .;
     } > rom
     .rodata : {
         __rodata_start = .;
-        *(.rodata .rodata.*)
+        *(.srodata .srodata.* .rodata .rodata.*)
         __rodata_end = .;
     } > rom
     .text : {

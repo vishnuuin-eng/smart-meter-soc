@@ -11,7 +11,7 @@ case "$("$CC" --version | head -1)" in
   *"clang version 23.1.8"*) ;;
   *) echo "error: unqualified clang (pin 23.1.8)"; exit 1;;
 esac
-FLAGS="--target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld"
+FLAGS="--target=riscv32 -march=rv32imc_zicsr -mabi=ilp32 -Oz -flto -fno-jump-tables -ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--undefined=memcpy -Wl,--undefined=memset -ffreestanding -nostdlib -nostartfiles -fuse-ld=lld -Wl,--orphan-handling=warn"
 $CC $FLAGS -T resident.ld $M/fw/boot.S resident_skeleton.c overlay2.c $M/fw/lib.c -o resident.elf
 $SIZE resident.elf
 $OBJCOPY -O binary resident.elf resident.bin
@@ -105,4 +105,17 @@ if python3 check_rodata_bank0.py probe_rodata_bad.elf > probe_rodata_audit.log 2
   echo "error: bank1 rodata NOT caught by audit"; cat probe_rodata_audit.log; exit 1
 else
   echo "bank1 rodata correctly rejected by audit:"; grep FAIL probe_rodata_audit.log
+fi
+
+# Mission074 owner .srodata gap: *(.rodata .rodata.*) does not
+# match .srodata; orphan placement escaped ASSERT/size sums.
+# resident.ld now *(.srodata .srodata.* .rodata .rodata.*) and
+# build uses --orphan-handling=warn (see FLAGS).
+$CC $FLAGS -Wl,--undefined=probe_sconst -T resident.ld $M/fw/boot.S resident_skeleton.c overlay2.c $M/fw/lib.c probe_srodata_const.c -o resident_srodata.elf
+python3 check_rodata_bank0.py resident_srodata.elf
+if $CC $FLAGS -Wl,--undefined=probe_srodata_big_start -T resident.ld $M/fw/boot.S resident_skeleton.c overlay2.c $M/fw/lib.c probe_srodata_big.S -o resident_srodata_bad.elf 2>probe_srodata.log; then
+  echo "error: bank1 srodata link unexpectedly succeeded"; exit 1
+else
+  echo "bank1 srodata link correctly rejected:"
+  grep -i "rodata in bank1" probe_srodata.log || cat probe_srodata.log
 fi

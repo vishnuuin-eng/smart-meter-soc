@@ -4,7 +4,7 @@
 Call-graph guard covers code only. Constants read during an
 overlay load must also not live in bank1 (>=0x1000, assist-owned
 during load; resident cold region is 0x1000..0x13FF). This audit
-fails if any .rodata* section or R-type symbol intersects
+fails if any .rodata*/.srodata* section or R-type symbol intersects
 [bank1, resident_end). resident.ld (Mission073) places .rodata
 in its own section between .text.hot and .text with
 ASSERT(__rodata_end <= 0x1000) -- before that, .rodata merged
@@ -36,7 +36,7 @@ def main():
     bad, seen = [], []
     for line in run([OBJDUMP, "-h", a.elf]).splitlines():
         m = re.match(r"\s*\d+\s+(\S+)\s+([0-9a-f]+)\s+([0-9a-f]+)\s+\S+", line)
-        if not m or not m.group(1).startswith(".rodata"):
+        if not m or not (m.group(1).startswith(".rodata") or m.group(1).startswith(".srodata")):
             continue
         name, size, vma = m.group(1), int(m.group(2), 16), int(m.group(3), 16)
         seen.append(f"{name}@{vma:#x}+{size:#x}")

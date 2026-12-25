@@ -1,0 +1,106 @@
+Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
+ld.lld: warning: <internal>:(.riscv.attributes) is being placed in '.riscv.attributes'
+ld.lld: warning: resident.elf.lto.o:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+   text	   data	    bss	    dec	    hex	filename
+    574	      0	     16	    590	    24e	resident.elf
+ld.lld: warning: payload1.elf.lto.o:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.riscv.attributes) is being placed in '.riscv.attributes'
+ld.lld: warning: <internal>:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+   text	   data	    bss	    dec	    hex	filename
+     76	      0	      0	     76	     4c	payload1.elf
+-rwxrwx--- 1 root nogroup  76 Dec 25 10:07 payload1.bin
+-rwxrwx--- 1 root nogroup 442 Dec 25 10:07 resident.bin
+ld.lld: warning: <internal>:(.riscv.attributes) is being placed in '.riscv.attributes'
+ld.lld: warning: resident_big.elf.lto.o:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+   text	   data	    bss	    dec	    hex	filename
+   4680	      0	     16	   4696	   1258	resident_big.elf
+_start=0x0 trap_entry=0x60 fault_spin=0xb4 overlay2_call=0xc0 overlay2_loaded=0x124 metrology_window_isr=0xb6 __hot_start=0x0 __hot_end=0x154 main=0x154
+BANK0 CHECK PASS hot_end=0x154 main=0x154
+_start=0x0 trap_entry=0x60 fault_spin=0xb4 overlay2_call=0xc0 overlay2_loaded=0x124 metrology_window_isr=0xb6 __hot_start=0x0 __hot_end=0x154 main=0x115a
+BANK0 CHECK PASS hot_end=0x154 main=0x115a
+-rwxrwx--- 1 root nogroup 4548 Dec 25 10:07 resident_big.bin
+hot-overflow link correctly rejected:
+ld.lld: error: HOT SET EXCEEDS BANK0: code that runs during overlay load must fit below 0x1000; tag ISR callees HOT or revisit 5+3 split
+roots=trap_entry,overlay2_call bank1=0x1000 reached=['fault_spin', 'metrology_window_isr', 'overlay2_call', 'trap_entry']
+ALLOWED INDIRECT: overlay2_call 0x122: jr a5 [allowlisted: tail jump to HW-verified overlay entry, executed only AFTER load completes (poll loop exited, STATUS OK+VALID); entry range checked in C to 0x1400..0x1FFF before the jump. Not reachable during a load. Any other indirect site on trap/ISR/poll paths must be listed here with its full target set or the build fails.]
+CALLGRAPH BANK0 CHECK PASS (4 functions reachable, all < 0x1000, indirect sites allowlisted=1)
+roots=trap_entry,overlay2_call bank1=0x1000 reached=['fault_spin', 'metrology_window_isr', 'overlay2_call', 'trap_entry']
+ALLOWED INDIRECT: overlay2_call 0x122: jr a5 [allowlisted: tail jump to HW-verified overlay entry, executed only AFTER load completes (poll loop exited, STATUS OK+VALID); entry range checked in C to 0x1400..0x1FFF before the jump. Not reachable during a load. Any other indirect site on trap/ISR/poll paths must be listed here with its full target set or the build fails.]
+CALLGRAPH BANK0 CHECK PASS (4 functions reachable, all < 0x1000, indirect sites allowlisted=1)
+ld.lld: warning: <internal>:(.riscv.attributes) is being placed in '.riscv.attributes'
+ld.lld: warning: resident_untagged_bad.elf.lto.o:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+_start=0x0 trap_entry=0x60 fault_spin=0xb4 overlay2_call=0xba overlay2_loaded=0x11e metrology_window_isr=0xb6 __hot_start=0x0 __hot_end=0x14e main=0x1160
+BANK0 CHECK PASS hot_end=0x14e main=0x1160
+untagged bank1 ISR callee correctly rejected:
+FAIL: metrology_window_isr 0xb6 -> untagged_callee 0x1156 >= 0x1000 (untagged/cold callee on load-time path)
+CALLGRAPH BANK0 CHECK FAIL
+ld.lld: warning: <internal>:(.riscv.attributes) is being placed in '.riscv.attributes'
+ld.lld: warning: resident_indirect_bad.elf.lto.o:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+unlisted indirect ISR call correctly rejected:
+FAIL: metrology_window_isr 0xc8: jr a5 indirect call/jump on load-time path, targets not listed
+CALLGRAPH BANK0 CHECK FAIL
+ld.lld: warning: cannot find entry symbol _start; not setting start address
+guard probe allowlist_scope correctly rejected:
+FAIL: overlay2_call 0x2: jr a5 indirect call/jump on load-time path, targets not listed
+FAIL: overlay2_call 0x4: jr a4 indirect call/jump on load-time path, targets not listed
+CALLGRAPH BANK0 CHECK FAIL
+ld.lld: warning: cannot find entry symbol _start; not setting start address
+guard probe jalr_ra correctly rejected:
+FAIL: trap_entry 0x0: jalr ra indirect call/jump on load-time path, targets not listed
+CALLGRAPH BANK0 CHECK FAIL
+ld.lld: warning: cannot find entry symbol _start; not setting start address
+guard probe fallthrough correctly rejected:
+FAIL: reachable cold_fallthrough_target at 0x1000 >= 0x1000 (via trap_entry fall-through)
+CALLGRAPH BANK0 CHECK FAIL
+ld.lld: warning: cannot find entry symbol _start; not setting start address
+roots=trap_entry,overlay2_call bank1=0x1000 reached=['overlay2_call', 'trap_entry']
+ALLOWED INDIRECT: overlay2_call 0x2: jr a5 [allowlisted: tail jump to HW-verified overlay entry, executed only AFTER load completes (poll loop exited, STATUS OK+VALID); entry range checked in C to 0x1400..0x1FFF before the jump. Not reachable during a load. Any other indirect site on trap/ISR/poll paths must be listed here with its full target set or the build fails.]
+CALLGRAPH BANK0 CHECK PASS (2 functions reachable, all < 0x1000, indirect sites allowlisted=1)
+rodata sections: ['.rodata@0x154+0x0']
+RODATA BANK0 CHECK PASS (no .rodata in bank1 resident region)
+rodata sections: ['.rodata@0x154+0x0']
+RODATA BANK0 CHECK PASS (no .rodata in bank1 resident region)
+ld.lld: warning: <internal>:(.riscv.attributes) is being placed in '.riscv.attributes'
+ld.lld: warning: resident_rodata.elf.lto.o:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+rodata sections: ['.rodata@0x154+0x10']
+RODATA BANK0 CHECK PASS (no .rodata in bank1 resident region)
+bank1 rodata link correctly rejected:
+ld.lld: error: rodata in bank1: constants must stay below 0x1000 (assist owns bank1 during overlay load); shrink/tag .rodata.hot or revisit 5+3 split
+ld.lld: warning: cannot find entry symbol _start; not setting start address
+bank1 rodata correctly rejected by audit:
+FAIL: section .rodata 0x1000..0x1004 intersects bank1 [0x1000,0x1400)
+FAIL: rodata symbol probe_const at 0x1000 in bank1
+RODATA BANK0 CHECK FAIL
+ld.lld: warning: <internal>:(.riscv.attributes) is being placed in '.riscv.attributes'
+ld.lld: warning: resident_srodata.elf.lto.o:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.comment) is being placed in '.comment'
+ld.lld: warning: <internal>:(.symtab) is being placed in '.symtab'
+ld.lld: warning: <internal>:(.shstrtab) is being placed in '.shstrtab'
+ld.lld: warning: <internal>:(.strtab) is being placed in '.strtab'
+rodata sections: ['.rodata@0x154+0x4']
+RODATA BANK0 CHECK PASS (no .rodata in bank1 resident region)
+bank1 srodata link correctly rejected:
+ld.lld: error: rodata in bank1: constants must stay below 0x1000 (assist owns bank1 during overlay load); shrink/tag .rodata.hot or revisit 5+3 split
