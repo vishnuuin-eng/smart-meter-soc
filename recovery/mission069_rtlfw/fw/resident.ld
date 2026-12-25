@@ -82,6 +82,11 @@ SECTIONS {
            "resident exceeds 5 KB")
     ASSERT(SIZEOF(.text.hot) + SIZEOF(.rodata) + SIZEOF(.text) + SIZEOF(.data) <= 4608,
            "resident breaks 10% reserve")
+    /* Mission075 owner gap: SIZEOF sums miss alignment padding
+     * between sections (e.g. .data load-address alignment).
+     * The end address is the real resident footprint. */
+    ASSERT(__data_load + SIZEOF(.data) <= 4608,
+           "resident breaks 10% reserve")
     ASSERT(__bss_end <= __stack_top - 0x200,
            "bss leaves <512 B stack")
 }

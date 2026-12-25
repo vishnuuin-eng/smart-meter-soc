@@ -119,3 +119,15 @@ else
   echo "bank1 srodata link correctly rejected:"
   grep -i "rodata in bank1" probe_srodata.log || cat probe_srodata.log
 fi
+
+# Mission075 owner reserve-padding gap: SIZEOF-sum ASSERTs miss
+# alignment padding between sections. Probe section sum is
+# 4052 B (<=4608, old ASSERT passes) but .data load alignment
+# pushes __data_load+SIZEOF(.data) to 4612 (>4608). End-address
+# ASSERT in resident.ld MUST reject it.
+if $CC $FLAGS -Wl,--undefined=probe_pad_data -T resident.ld $M/fw/boot.S probe_reserve_padding.S resident_skeleton.c overlay2.c $M/fw/lib.c -o probe_reserve_padding.elf 2>probe_reserve_padding.log; then
+  echo "error: reserve padding overrun NOT caught"; exit 1
+else
+  echo "reserve padding overrun correctly rejected:"
+  grep -i "resident breaks 10% reserve" probe_reserve_padding.log || cat probe_reserve_padding.log
+fi
