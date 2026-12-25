@@ -1,0 +1,78 @@
+* Mission068 mux+CGA+OTA as-laid augmented LVS schematic (same netlist as 067, compacted placement)
+* dummies incl; OTA NCASC bulk=vss; g1=vcm g2=inn; mux TG = tg_big size (assumption)
+.subckt MUXCGAOTA068 vinV vin selV vinI selI vinN selN az az_b amp amp_b g8 g8b adc pq pq_b smp smp_b selV_b selI_b selN_b cinL out vcm vdd vss inn cinBr pb_tail pb_fold nb_cascn
+M0 adc pq adc vdd pfet_03v3 w=8u l=0.5u m=2
+M1 adc pq out vss nfet_03v3 w=8u l=0.5u m=2
+M2 adc pq_b adc vss nfet_03v3 w=8u l=0.5u m=1
+M3 adc pq_b out vdd pfet_03v3 w=8u l=0.5u m=4
+M4 adc smp adc vdd pfet_03v3 w=8u l=0.5u m=2
+M5 adc smp out vss nfet_03v3 w=8u l=0.5u m=2
+M6 adc smp_b adc vss nfet_03v3 w=8u l=0.5u m=1
+M7 adc smp_b out vdd pfet_03v3 w=8u l=0.5u m=4
+M8 cinBr g8 cinBr vss nfet_03v3 w=8u l=0.5u m=1
+M9 cinBr g8b cinBr vdd pfet_03v3 w=8u l=0.5u m=2
+M10 cinL amp cinL vdd pfet_03v3 w=8u l=0.5u m=2
+M11 cinL amp vin vss nfet_03v3 w=8u l=0.5u m=2
+M12 cinL amp_b cinL vss nfet_03v3 w=8u l=0.5u m=1
+M13 cinL amp_b vin vdd pfet_03v3 w=8u l=0.5u m=4
+M14 cinL az cinL vdd pfet_03v3 w=8u l=0.5u m=2
+M15 cinL az vcm vss nfet_03v3 w=8u l=0.5u m=2
+M16 cinL az_b cinL vss nfet_03v3 w=8u l=0.5u m=1
+M17 cinL az_b vcm vdd pfet_03v3 w=8u l=0.5u m=4
+M18 inn az inn vdd pfet_03v3 w=8u l=0.5u m=4
+M19 inn az out vss nfet_03v3 w=8u l=0.5u m=2
+M20 inn az_b inn vss nfet_03v3 w=8u l=0.5u m=2
+M21 inn az_b out vdd pfet_03v3 w=8u l=0.5u m=4
+M22 inn g8 cinBr vss nfet_03v3 w=8u l=0.5u m=2
+M23 inn g8 inn vdd pfet_03v3 w=8u l=0.5u m=2
+M24 inn g8b cinBr vdd pfet_03v3 w=8u l=0.5u m=4
+M25 inn g8b inn vss nfet_03v3 w=8u l=0.5u m=1
+M26 vcm az inn vss nfet_03v3 w=8u l=0.5u m=2
+M27 vcm az_b inn vdd pfet_03v3 w=8u l=0.5u m=4
+M28 vcm g8 cinBr vdd pfet_03v3 w=8u l=0.5u m=4
+M29 vcm g8b cinBr vss nfet_03v3 w=8u l=0.5u m=2
+M30 vdd vdd vdd vdd pfet_03v3 w=8u l=0.5u m=4
+M31 vin selI vinI vss nfet_03v3 w=8u l=0.5u m=2
+M32 vin selI_b vinI vdd pfet_03v3 w=8u l=0.5u m=4
+M33 vin selN vinN vss nfet_03v3 w=8u l=0.5u m=2
+M34 vin selN_b vinN vdd pfet_03v3 w=8u l=0.5u m=4
+M35 vin selV vinV vss nfet_03v3 w=8u l=0.5u m=2
+M36 vin selV_b vinV vdd pfet_03v3 w=8u l=0.5u m=4
+M37 vss vss vss vss nfet_03v3 w=8u l=0.5u m=2
+C0 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C1 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C2 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C3 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C4 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C5 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C6 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C7 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C8 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C9 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C10 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C11 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C12 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C13 cinL cinBr cap_mim_2f0fF l=25u w=20u
+C14 cinL inn cap_mim_2f0fF l=25u w=20u
+C15 cinL inn cap_mim_2f0fF l=25u w=20u
+C16 out inn cap_mim_2f0fF l=25u w=20u
+C17 out inn cap_mim_2f0fF l=25u w=20u
+M38 na na nb nb pfet_03v3 w=10u l=2u m=8
+M39 na nb_cascn nd1a vss nfet_03v3 w=10u l=3u m=6
+M40 nb nb nb nb pfet_03v3 w=10u l=2u m=1
+M41 nb nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M42 nd1a vcm nt nt pfet_03v3 w=10u l=2u m=8
+M43 nd1a pb_fold vss vss nfet_03v3 w=10u l=6u m=8
+M44 nd2a inn nt nt pfet_03v3 w=10u l=2u m=8
+M45 nd2a pb_fold vss vss nfet_03v3 w=10u l=6u m=8
+M46 no nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M47 no no no no pfet_03v3 w=10u l=2u m=1
+M48 nt nt nt nt pfet_03v3 w=10u l=2u m=2
+M49 nt pb_tail vdd vdd pfet_03v3 w=10u l=1u m=24
+M50 out na no no pfet_03v3 w=10u l=2u m=8
+M51 out nb_cascn nd2a vss nfet_03v3 w=10u l=3u m=6
+M52 vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+M53 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=2
+M54 vss vss vss vss nfet_03v3 w=10u l=3u m=2
+M55 vss vss vss vss nfet_03v3 w=10u l=6u m=4
+.ends MUXCGAOTA068

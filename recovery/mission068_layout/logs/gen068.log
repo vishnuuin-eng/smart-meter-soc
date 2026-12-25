@@ -1,0 +1,303 @@
+{
+ "switches_main": 11,
+ "switch_nets": [
+  "vss",
+  "vdd",
+  "vinV",
+  "vin",
+  "selV",
+  "vinI",
+  "selI",
+  "vinN",
+  "selN",
+  "vcm",
+  "cinL",
+  "az",
+  "az_b",
+  "amp",
+  "amp_b",
+  "out",
+  "inn",
+  "cinBr",
+  "g8",
+  "g8b",
+  "adc",
+  "pq",
+  "pq_b",
+  "smp",
+  "smp_b",
+  "selV_b",
+  "selI_b",
+  "selN_b"
+ ],
+ "rows": {
+  "SW_N": {
+   "fingers": 32,
+   "pmos": false,
+   "y": 35.0,
+   "nets": [
+    "vss",
+    "vinV",
+    "vin",
+    "selV",
+    "vinI",
+    "selI",
+    "vinN",
+    "selN",
+    "vcm",
+    "cinL",
+    "az",
+    "az_b",
+    "amp",
+    "amp_b",
+    "out",
+    "inn",
+    "cinBr",
+    "g8",
+    "g8b",
+    "adc",
+    "pq",
+    "pq_b",
+    "smp",
+    "smp_b"
+   ]
+  },
+  "SW_P1": {
+   "fingers": 32,
+   "pmos": true,
+   "y": 78.2,
+   "nets": [
+    "vdd",
+    "vinV",
+    "vin",
+    "vinI",
+    "vinN",
+    "vcm",
+    "cinL",
+    "az",
+    "az_b",
+    "amp",
+    "amp_b",
+    "out",
+    "inn",
+    "selV_b",
+    "selI_b",
+    "selN_b"
+   ]
+  },
+  "SW_P2": {
+   "fingers": 32,
+   "pmos": true,
+   "y": 111.0,
+   "nets": [
+    "vdd",
+    "vcm",
+    "az",
+    "az_b",
+    "out",
+    "inn",
+    "cinBr",
+    "g8",
+    "g8b",
+    "adc",
+    "pq",
+    "pq_b",
+    "smp",
+    "smp_b"
+   ]
+  }
+ },
+ "switch_block": {
+  "x": [
+   8.0,
+   158.20000000000002
+  ],
+  "y": [
+   26,
+   141.2
+  ],
+  "w": 150.2,
+  "h": 115.2
+ },
+ "cap_block": {
+  "x": [
+   167.0,
+   427.5
+  ],
+  "y": [
+   35,
+   112
+  ],
+  "units": 18,
+  "pitch": [
+   29.0,
+   32
+  ]
+ },
+ "ota": {
+  "offset": [
+   442.0,
+   30.0
+  ],
+  "shapes": 2597,
+  "bbox": [
+   440.0,
+   31.4,
+   568.7,
+   170.6
+  ]
+ },
+ "ports": [
+  "vinV",
+  "vin",
+  "selV",
+  "vinI",
+  "selI",
+  "vinN",
+  "selN",
+  "az",
+  "az_b",
+  "amp",
+  "amp_b",
+  "g8",
+  "g8b",
+  "adc",
+  "pq",
+  "pq_b",
+  "smp",
+  "smp_b",
+  "selV_b",
+  "selI_b",
+  "selN_b",
+  "cinL",
+  "out",
+  "vcm",
+  "vdd",
+  "vss",
+  "inn",
+  "cinBr",
+  "pb_tail",
+  "pb_fold",
+  "nb_cascn"
+ ],
+ "drawn_bbox": [
+  8.0,
+  7.5,
+  568.7,
+  198.6
+ ],
+ "shelf068": {
+  "tall_west_zone": [
+   0,
+   0,
+   575,
+   200
+  ],
+  "east_zone": [
+   575,
+   0,
+   1650,
+   200
+  ],
+  "east_shelves": {
+   "E_N": [
+    575,
+    104,
+    1648,
+    198
+   ],
+   "E_S": [
+    575,
+    2,
+    1648,
+    96
+   ],
+   "channel": [
+    575,
+    96,
+    1648,
+    104
+   ]
+  },
+  "west_void_bins": {
+   "W_N_cap": [
+    166,
+    116,
+    430,
+    174
+   ],
+   "W_N_sw": [
+    8,
+    145,
+    158,
+    174
+   ]
+  },
+  "north_track_channel": [
+   0,
+   176,
+   575,
+   198
+  ],
+  "south_track_channel": [
+   0,
+   2,
+   575,
+   24
+  ],
+  "note": "geometry bins for pack068.py; east/other blocks NOT drawn in this GDS"
+ },
+ "core": {
+  "bbox_um": [
+   8.0,
+   7.5,
+   568.7,
+   198.6
+  ],
+  "area_um2": 107150,
+  "cov_pct": {
+   "COMP": 7.34,
+   "POLY": 3.42,
+   "M1": 2.37,
+   "M2": 2.54,
+   "M3": 4.94,
+   "M4": 13.13,
+   "M5": 10.78,
+   "MT": 0.0,
+   "NWELL": 7.87
+  }
+ },
+ "fill": {
+  "DCOMP": 4857,
+  "DPOLY_all": 4808,
+  "DM1": 5783,
+  "DM2": 11691,
+  "DM3": 7876,
+  "DM4": 4727,
+  "DM5": 7155,
+  "DMT": 7874
+ },
+ "frame": {
+  "bbox_um": [
+   0,
+   0,
+   1650,
+   200
+  ],
+  "area_um2": 330000,
+  "cov_pct": {
+   "COMP": 25.93,
+   "POLY": 53.56,
+   "M1": 63.86,
+   "M2": 57.51,
+   "M3": 61.27,
+   "M4": 40.07,
+   "M5": 38.19,
+   "MT": 38.74,
+   "NWELL": 2.56
+  }
+ },
+ "device_lines": 56,
+ "cap_units": 18
+}
+GEN068_DONE

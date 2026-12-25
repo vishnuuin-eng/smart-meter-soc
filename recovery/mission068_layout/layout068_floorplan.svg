@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1023" height="170" viewBox="0 0 1023 170" font-family="monospace" font-size="9">
+<rect x="0" y="0" width="100%" height="100%" fill="white"/>
+<text x="4" y="13" font-size="12">Mission068 shelf redesign 1650x200um NO FILL - solid=drawn mux/CGA/OTA, outline=geometry-estimate blocks (S2 ks1.10), dashed=bins/channels</text>
+<rect x="5.0" y="54.5" width="93.1" height="71.4" fill="#cfe3ff" stroke="#1450a0" stroke-dasharray="none"/>
+<text x="8.0" y="66.5">SW_drawn 150x115</text>
+<rect x="103.5" y="72.6" width="164.3" height="47.7" fill="#cfe3ff" stroke="#1450a0" stroke-dasharray="none"/>
+<text x="106.5" y="84.6">CAP18_drawn 265x77</text>
+<rect x="272.8" y="36.2" width="79.8" height="86.3" fill="#cfe3ff" stroke="#1450a0" stroke-dasharray="none"/>
+<text x="275.8" y="48.2">OTA_drawn 129x139</text>
+<rect x="5.0" y="18.9" width="347.6" height="14.0" fill="none" stroke="#888" stroke-dasharray="4 3"/>
+<text x="8.0" y="30.9">N_track_channel 561x23</text>
+<rect x="5.0" y="127.1" width="347.6" height="13.6" fill="none" stroke="#888" stroke-dasharray="4 3"/>
+<text x="8.0" y="139.1">S_track_channel 561x22</text>
+<rect x="356.5" y="77.5" width="665.3" height="5.0" fill="none" stroke="#888" stroke-dasharray="4 3"/>
+<text x="359.5" y="89.5">E_channel 1073x8</text>
+<rect x="102.9" y="34.1" width="163.7" height="36.0" fill="none" stroke="#c06000" stroke-dasharray="6 3"/>
+<rect x="5.0" y="34.1" width="93.0" height="18.0" fill="none" stroke="#c06000" stroke-dasharray="6 3"/>
+<rect x="356.5" y="19.2" width="665.3" height="58.3" fill="none" stroke="#c06000" stroke-dasharray="6 3"/>
+<rect x="356.5" y="82.5" width="665.3" height="58.3" fill="none" stroke="#c06000" stroke-dasharray="6 3"/>
+<rect x="102.9" y="34.1" width="155.0" height="36.0" fill="none" stroke="#a03030"/>
+<text x="105.9" y="46.1">Aux_chop_trim#0</text>
+<text x="105.9" y="57.1">250x58 14k</text>
+<rect x="5.0" y="34.1" width="86.4" height="18.0" fill="none" stroke="#a03030"/>
+<text x="8.0" y="46.1">Bias</text>
+<text x="8.0" y="57.1">139x29 4k</text>
+<rect x="356.5" y="19.2" width="99.0" height="58.3" fill="none" stroke="#a03030"/>
+<text x="359.5" y="31.2">PQ_buffer</text>
+<text x="359.5" y="42.2">160x94 15k</text>
+<rect x="457.9" y="19.2" width="68.1" height="58.3" fill="none" stroke="#a03030"/>
+<text x="460.9" y="31.2">Comparator</text>
+<text x="460.9" y="42.2">110x94 10k</text>
+<rect x="528.5" y="19.2" width="111.7" height="58.3" fill="none" stroke="#a03030"/>
+<text x="531.5" y="31.2">StateCaps_x2</text>
+<text x="531.5" y="42.2">180x94 16k</text>
+<rect x="642.6" y="37.8" width="100.1" height="39.7" fill="none" stroke="#a03030"/>
+<text x="645.6" y="49.8">CAP_extra_21p5</text>
+<text x="645.6" y="60.8">162x64 10k</text>
+<rect x="745.2" y="19.2" width="69.3" height="58.3" fill="none" stroke="#a03030"/>
+<text x="748.2" y="31.2">Aux_chop_trim#1</text>
+<text x="748.2" y="42.2">112x94 10k</text>
+<rect x="817.0" y="19.2" width="13.2" height="58.3" fill="none" stroke="#a03030"/>
+<text x="820.0" y="31.2">OTA_upsize_allow</text>
+<text x="820.0" y="42.2">21x94 2k</text>
+<rect x="832.7" y="19.2" width="145.1" height="58.3" fill="none" stroke="#a03030"/>
+<text x="835.7" y="31.2">SharedResistors</text>
+<text x="835.7" y="42.2">234x94 22k</text>
+<rect x="356.5" y="82.5" width="144.0" height="58.3" fill="none" stroke="#a03030"/>
+<text x="359.5" y="94.5">Ref_hybrid</text>
+<text x="359.5" y="105.5">232x94 21k</text>
+<rect x="503.0" y="82.5" width="147.7" height="58.3" fill="none" stroke="#a03030"/>
+<text x="506.0" y="94.5">Bandgap</text>
+<text x="506.0" y="105.5">238x94 22k</text>
+<rect x="653.2" y="82.5" width="33.0" height="58.3" fill="none" stroke="#a03030"/>
+<text x="656.2" y="94.5">BG_notch</text>
+<text x="656.2" y="105.5">53x94 5k</text>
+<rect x="688.7" y="82.5" width="320.9" height="58.3" fill="none" stroke="#a03030"/>
+<text x="691.7" y="94.5">LDO</text>
+<text x="691.7" y="105.5">518x94 48k</text>
+<text x="4" y="162">signal flow W-&gt;E: mux SW -&gt; CGA caps -&gt; OTA (tall-west) -&gt; PQ/comp/state (E_N); Ref/BG/LDO E_S. Geometry pass != drawn/DRC/LVS fit. S1/S3 overflow, see pack068_results.json</text></svg>

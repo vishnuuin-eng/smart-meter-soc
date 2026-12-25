@@ -1,0 +1,1118 @@
+{
+ "frame": [
+  1650,
+  200
+ ],
+ "keepout_um2": 330000,
+ "gap_um": 4.0,
+ "drawn": [
+  {
+   "name": "SW_drawn",
+   "x0": 8,
+   "y0": 26,
+   "x1": 158.2,
+   "y1": 141.2,
+   "w": 150.2,
+   "h": 115.2,
+   "area_bbox": 17303,
+   "note": "150.2x115.2 drawn 067/068"
+  },
+  {
+   "name": "CAP18_drawn",
+   "x0": 167,
+   "y0": 35,
+   "x1": 432,
+   "y1": 112,
+   "w": 265,
+   "h": 77,
+   "area_bbox": 20405,
+   "note": "265x77 conservative bbox, 18pF drawn"
+  },
+  {
+   "name": "OTA_drawn",
+   "x0": 440,
+   "y0": 31.4,
+   "x1": 568.7,
+   "y1": 170.6,
+   "w": 128.7,
+   "h": 139.2,
+   "area_bbox": 17915,
+   "note": "128.7x139.2 drawn ota055"
+  },
+  {
+   "name": "N_track_channel",
+   "x0": 8,
+   "y0": 176,
+   "x1": 568.7,
+   "y1": 198.6,
+   "w": 560.7,
+   "h": 22.6,
+   "area_bbox": 12672,
+   "note": "M5 cinL/out/vcm/vdd + nd straps"
+  },
+  {
+   "name": "S_track_channel",
+   "x0": 8,
+   "y0": 2,
+   "x1": 568.7,
+   "y1": 24,
+   "w": 560.7,
+   "h": 22,
+   "area_bbox": 12335,
+   "note": "M5 vss/inn/cinBr"
+  },
+  {
+   "name": "E_channel",
+   "x0": 575,
+   "y0": 96,
+   "x1": 1648,
+   "y1": 104,
+   "w": 1073,
+   "h": 8,
+   "area_bbox": 8584,
+   "note": "east shelf routing channel"
+  }
+ ],
+ "bins": {
+  "W_N_cap": {
+   "x": 166,
+   "y": 116,
+   "w": 264,
+   "h": 58,
+   "area": 15312
+  },
+  "W_N_sw": {
+   "x": 8,
+   "y": 145,
+   "w": 150,
+   "h": 29,
+   "area": 4350
+  },
+  "E_N": {
+   "x": 575,
+   "y": 104,
+   "w": 1073,
+   "h": 94,
+   "area": 100862
+  },
+  "E_S": {
+   "x": 575,
+   "y": 2,
+   "w": 1073,
+   "h": 94,
+   "area": 100862
+  }
+ },
+ "bin_area_total": 221386,
+ "ledger": {
+  "total_066": 272926,
+  "switch_drawn": 17303,
+  "switch_allowance_066": 13433,
+  "switch_excess": 3870,
+  "total_S1": 276796,
+  "drawn_blocks_area": 55277
+ },
+ "alternatives": {
+  "two_shelf_92": "OTA h139.2 > 92 FAIL; SW h115.2 > 92 FAIL (066 shelf)",
+  "rotate_OTA": "139.2w x 128.7h still > 92 shelf, +10.5um width: no shelf gain",
+  "unequal_shelves": "148 tall + 8 channel + 40 low: low shelf 1650x40=66,000um2 << shared 138,926 FAIL",
+  "tall_west": "ADOPTED: west full-height signal zone + east two shelves h94 + west void bins"
+ },
+ "scenarios": {
+  "S1_066_areas_upsize20k": {
+   "note": "066 ledger + drawn switch excess; OTA +20k 3x-clock upsize allowance retained",
+   "upsize": 20000,
+   "capex": 10336,
+   "geometry_need_um2": 221519,
+   "total_with_drawn_um2": 276796,
+   "bins": {
+    "W_N_cap": {
+     "x": 166,
+     "y": 116,
+     "w": 264,
+     "h": 58,
+     "used_w": 250.0,
+     "spare_w": 14.0,
+     "occupancy_pct": 94.7,
+     "overflow_w": 0.0
+    },
+    "W_N_sw": {
+     "x": 8,
+     "y": 145,
+     "w": 150,
+     "h": 29,
+     "used_w": 139.3,
+     "spare_w": 10.7,
+     "occupancy_pct": 92.9,
+     "overflow_w": 0.0
+    },
+    "E_N": {
+     "x": 575,
+     "y": 104,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1193.6,
+     "spare_w": -120.6,
+     "occupancy_pct": 111.2,
+     "overflow_w": 120.6
+    },
+    "E_S": {
+     "x": 575,
+     "y": 2,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1053.4,
+     "spare_w": 19.6,
+     "occupancy_pct": 98.2,
+     "overflow_w": 0.0
+    }
+   },
+   "placed": [
+    {
+     "name": "Aux_chop_trim#0",
+     "bin": "W_N_cap",
+     "x": 166,
+     "y": 116,
+     "w": 250.0,
+     "h": 58,
+     "area": 14500,
+     "x1": 416.0,
+     "y1": 174
+    },
+    {
+     "name": "Bias",
+     "bin": "W_N_sw",
+     "x": 8,
+     "y": 145,
+     "w": 139.3,
+     "h": 29,
+     "area": 4039,
+     "x1": 147.3,
+     "y1": 174
+    },
+    {
+     "name": "PQ_buffer",
+     "bin": "E_N",
+     "x": 575,
+     "y": 104,
+     "w": 159.6,
+     "h": 94,
+     "area": 15000,
+     "x1": 734.6,
+     "y1": 198
+    },
+    {
+     "name": "Comparator",
+     "bin": "E_N",
+     "x": 738.6,
+     "y": 104,
+     "w": 109.9,
+     "h": 94,
+     "area": 10329,
+     "x1": 848.5,
+     "y1": 198
+    },
+    {
+     "name": "StateCaps_x2",
+     "bin": "E_N",
+     "x": 852.5,
+     "y": 104,
+     "w": 180.1,
+     "h": 94,
+     "area": 16928,
+     "x1": 1032.5,
+     "y1": 198
+    },
+    {
+     "name": "CAP_extra_21p5",
+     "bin": "E_N",
+     "x": 1036.5,
+     "y": 104,
+     "w": 161.5,
+     "h": 64,
+     "area": 10336,
+     "x1": 1198.0,
+     "y1": 168
+    },
+    {
+     "name": "Aux_chop_trim#1",
+     "bin": "E_N",
+     "x": 1202.0,
+     "y": 104,
+     "w": 111.7,
+     "h": 94,
+     "area": 10500,
+     "x1": 1313.7,
+     "y1": 198
+    },
+    {
+     "name": "OTA_upsize_allow",
+     "bin": "E_N",
+     "x": 1317.7,
+     "y": 104,
+     "w": 212.8,
+     "h": 94,
+     "area": 20000,
+     "x1": 1530.5,
+     "y1": 198
+    },
+    {
+     "name": "SharedResistors",
+     "bin": "E_N",
+     "x": 1534.5,
+     "y": 104,
+     "w": 234.0,
+     "h": 94,
+     "area": 22000,
+     "x1": 1768.6,
+     "y1": 198
+    },
+    {
+     "name": "Ref_hybrid",
+     "bin": "E_S",
+     "x": 575,
+     "y": 2,
+     "w": 232.3,
+     "h": 94,
+     "area": 21835,
+     "x1": 807.3,
+     "y1": 96
+    },
+    {
+     "name": "Bandgap",
+     "bin": "E_S",
+     "x": 811.3,
+     "y": 2,
+     "w": 238.3,
+     "h": 94,
+     "area": 22398,
+     "x1": 1049.6,
+     "y1": 96
+    },
+    {
+     "name": "BG_notch",
+     "bin": "E_S",
+     "x": 1053.6,
+     "y": 2,
+     "w": 53.2,
+     "h": 94,
+     "area": 5000,
+     "x1": 1106.8,
+     "y1": 96
+    },
+    {
+     "name": "LDO",
+     "bin": "E_S",
+     "x": 1110.8,
+     "y": 2,
+     "w": 517.6,
+     "h": 94,
+     "area": 48654,
+     "x1": 1628.4,
+     "y1": 96
+    }
+   ],
+   "overlaps": [],
+   "out_of_bounds": [
+    "SharedResistors"
+   ],
+   "verdict": "GEOMETRY_PACK_FAIL"
+  },
+  "S2_ks110_upsize2k": {
+   "note": "OTA ks1.10 (066) instead of 3x upsize: 2k allowance for bias-device growth",
+   "upsize": 2000,
+   "capex": 10336,
+   "geometry_need_um2": 203519,
+   "total_with_drawn_um2": 258796,
+   "bins": {
+    "W_N_cap": {
+     "x": 166,
+     "y": 116,
+     "w": 264,
+     "h": 58,
+     "used_w": 250.0,
+     "spare_w": 14.0,
+     "occupancy_pct": 94.7,
+     "overflow_w": 0.0
+    },
+    "W_N_sw": {
+     "x": 8,
+     "y": 145,
+     "w": 150,
+     "h": 29,
+     "used_w": 139.3,
+     "spare_w": 10.7,
+     "occupancy_pct": 92.9,
+     "overflow_w": 0.0
+    },
+    "E_N": {
+     "x": 575,
+     "y": 104,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1002.1,
+     "spare_w": 70.9,
+     "occupancy_pct": 93.4,
+     "overflow_w": 0.0
+    },
+    "E_S": {
+     "x": 575,
+     "y": 2,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1053.4,
+     "spare_w": 19.6,
+     "occupancy_pct": 98.2,
+     "overflow_w": 0.0
+    }
+   },
+   "placed": [
+    {
+     "name": "Aux_chop_trim#0",
+     "bin": "W_N_cap",
+     "x": 166,
+     "y": 116,
+     "w": 250.0,
+     "h": 58,
+     "area": 14500,
+     "x1": 416.0,
+     "y1": 174
+    },
+    {
+     "name": "Bias",
+     "bin": "W_N_sw",
+     "x": 8,
+     "y": 145,
+     "w": 139.3,
+     "h": 29,
+     "area": 4039,
+     "x1": 147.3,
+     "y1": 174
+    },
+    {
+     "name": "PQ_buffer",
+     "bin": "E_N",
+     "x": 575,
+     "y": 104,
+     "w": 159.6,
+     "h": 94,
+     "area": 15000,
+     "x1": 734.6,
+     "y1": 198
+    },
+    {
+     "name": "Comparator",
+     "bin": "E_N",
+     "x": 738.6,
+     "y": 104,
+     "w": 109.9,
+     "h": 94,
+     "area": 10329,
+     "x1": 848.5,
+     "y1": 198
+    },
+    {
+     "name": "StateCaps_x2",
+     "bin": "E_N",
+     "x": 852.5,
+     "y": 104,
+     "w": 180.1,
+     "h": 94,
+     "area": 16928,
+     "x1": 1032.5,
+     "y1": 198
+    },
+    {
+     "name": "CAP_extra_21p5",
+     "bin": "E_N",
+     "x": 1036.5,
+     "y": 104,
+     "w": 161.5,
+     "h": 64,
+     "area": 10336,
+     "x1": 1198.0,
+     "y1": 168
+    },
+    {
+     "name": "Aux_chop_trim#1",
+     "bin": "E_N",
+     "x": 1202.0,
+     "y": 104,
+     "w": 111.7,
+     "h": 94,
+     "area": 10500,
+     "x1": 1313.7,
+     "y1": 198
+    },
+    {
+     "name": "OTA_upsize_allow",
+     "bin": "E_N",
+     "x": 1317.7,
+     "y": 104,
+     "w": 21.3,
+     "h": 94,
+     "area": 2000,
+     "x1": 1339.0,
+     "y1": 198
+    },
+    {
+     "name": "SharedResistors",
+     "bin": "E_N",
+     "x": 1343.0,
+     "y": 104,
+     "w": 234.0,
+     "h": 94,
+     "area": 22000,
+     "x1": 1577.1,
+     "y1": 198
+    },
+    {
+     "name": "Ref_hybrid",
+     "bin": "E_S",
+     "x": 575,
+     "y": 2,
+     "w": 232.3,
+     "h": 94,
+     "area": 21835,
+     "x1": 807.3,
+     "y1": 96
+    },
+    {
+     "name": "Bandgap",
+     "bin": "E_S",
+     "x": 811.3,
+     "y": 2,
+     "w": 238.3,
+     "h": 94,
+     "area": 22398,
+     "x1": 1049.6,
+     "y1": 96
+    },
+    {
+     "name": "BG_notch",
+     "bin": "E_S",
+     "x": 1053.6,
+     "y": 2,
+     "w": 53.2,
+     "h": 94,
+     "area": 5000,
+     "x1": 1106.8,
+     "y1": 96
+    },
+    {
+     "name": "LDO",
+     "bin": "E_S",
+     "x": 1110.8,
+     "y": 2,
+     "w": 517.6,
+     "h": 94,
+     "area": 48654,
+     "x1": 1628.4,
+     "y1": 96
+    }
+   ],
+   "overlaps": [],
+   "out_of_bounds": [],
+   "verdict": "GEOMETRY_PACK_PASS"
+  },
+  "S4_ks110_upsize5k": {
+   "note": "ks1.10 + extra reserve (e.g. differential Gm2) 5k",
+   "upsize": 5000,
+   "capex": 10336,
+   "geometry_need_um2": 206519,
+   "total_with_drawn_um2": 261796,
+   "bins": {
+    "W_N_cap": {
+     "x": 166,
+     "y": 116,
+     "w": 264,
+     "h": 58,
+     "used_w": 250.0,
+     "spare_w": 14.0,
+     "occupancy_pct": 94.7,
+     "overflow_w": 0.0
+    },
+    "W_N_sw": {
+     "x": 8,
+     "y": 145,
+     "w": 150,
+     "h": 29,
+     "used_w": 139.3,
+     "spare_w": 10.7,
+     "occupancy_pct": 92.9,
+     "overflow_w": 0.0
+    },
+    "E_N": {
+     "x": 575,
+     "y": 104,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1034.0,
+     "spare_w": 39.0,
+     "occupancy_pct": 96.4,
+     "overflow_w": 0.0
+    },
+    "E_S": {
+     "x": 575,
+     "y": 2,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1053.4,
+     "spare_w": 19.6,
+     "occupancy_pct": 98.2,
+     "overflow_w": 0.0
+    }
+   },
+   "placed": [
+    {
+     "name": "Aux_chop_trim#0",
+     "bin": "W_N_cap",
+     "x": 166,
+     "y": 116,
+     "w": 250.0,
+     "h": 58,
+     "area": 14500,
+     "x1": 416.0,
+     "y1": 174
+    },
+    {
+     "name": "Bias",
+     "bin": "W_N_sw",
+     "x": 8,
+     "y": 145,
+     "w": 139.3,
+     "h": 29,
+     "area": 4039,
+     "x1": 147.3,
+     "y1": 174
+    },
+    {
+     "name": "PQ_buffer",
+     "bin": "E_N",
+     "x": 575,
+     "y": 104,
+     "w": 159.6,
+     "h": 94,
+     "area": 15000,
+     "x1": 734.6,
+     "y1": 198
+    },
+    {
+     "name": "Comparator",
+     "bin": "E_N",
+     "x": 738.6,
+     "y": 104,
+     "w": 109.9,
+     "h": 94,
+     "area": 10329,
+     "x1": 848.5,
+     "y1": 198
+    },
+    {
+     "name": "StateCaps_x2",
+     "bin": "E_N",
+     "x": 852.5,
+     "y": 104,
+     "w": 180.1,
+     "h": 94,
+     "area": 16928,
+     "x1": 1032.5,
+     "y1": 198
+    },
+    {
+     "name": "CAP_extra_21p5",
+     "bin": "E_N",
+     "x": 1036.5,
+     "y": 104,
+     "w": 161.5,
+     "h": 64,
+     "area": 10336,
+     "x1": 1198.0,
+     "y1": 168
+    },
+    {
+     "name": "Aux_chop_trim#1",
+     "bin": "E_N",
+     "x": 1202.0,
+     "y": 104,
+     "w": 111.7,
+     "h": 94,
+     "area": 10500,
+     "x1": 1313.7,
+     "y1": 198
+    },
+    {
+     "name": "OTA_upsize_allow",
+     "bin": "E_N",
+     "x": 1317.7,
+     "y": 104,
+     "w": 53.2,
+     "h": 94,
+     "area": 5000,
+     "x1": 1370.9,
+     "y1": 198
+    },
+    {
+     "name": "SharedResistors",
+     "bin": "E_N",
+     "x": 1374.9,
+     "y": 104,
+     "w": 234.0,
+     "h": 94,
+     "area": 22000,
+     "x1": 1609.0,
+     "y1": 198
+    },
+    {
+     "name": "Ref_hybrid",
+     "bin": "E_S",
+     "x": 575,
+     "y": 2,
+     "w": 232.3,
+     "h": 94,
+     "area": 21835,
+     "x1": 807.3,
+     "y1": 96
+    },
+    {
+     "name": "Bandgap",
+     "bin": "E_S",
+     "x": 811.3,
+     "y": 2,
+     "w": 238.3,
+     "h": 94,
+     "area": 22398,
+     "x1": 1049.6,
+     "y1": 96
+    },
+    {
+     "name": "BG_notch",
+     "bin": "E_S",
+     "x": 1053.6,
+     "y": 2,
+     "w": 53.2,
+     "h": 94,
+     "area": 5000,
+     "x1": 1106.8,
+     "y1": 96
+    },
+    {
+     "name": "LDO",
+     "bin": "E_S",
+     "x": 1110.8,
+     "y": 2,
+     "w": 517.6,
+     "h": 94,
+     "area": 48654,
+     "x1": 1628.4,
+     "y1": 96
+    }
+   ],
+   "overlaps": [],
+   "out_of_bounds": [],
+   "verdict": "GEOMETRY_PACK_PASS"
+  },
+  "S3_drawn_cap_density": {
+   "note": "extra 21.5pF at drawn cap density 1114um2/pF (20059/18) not 066 compact 481",
+   "upsize": 2000,
+   "capex": 23957,
+   "geometry_need_um2": 217140,
+   "total_with_drawn_um2": 272417,
+   "bins": {
+    "W_N_cap": {
+     "x": 166,
+     "y": 116,
+     "w": 264,
+     "h": 58,
+     "used_w": 250.0,
+     "spare_w": 14.0,
+     "occupancy_pct": 94.7,
+     "overflow_w": 0.0
+    },
+    "W_N_sw": {
+     "x": 8,
+     "y": 145,
+     "w": 150,
+     "h": 29,
+     "used_w": 139.3,
+     "spare_w": 10.7,
+     "occupancy_pct": 92.9,
+     "overflow_w": 0.0
+    },
+    "E_N": {
+     "x": 575,
+     "y": 104,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1214.9,
+     "spare_w": -141.9,
+     "occupancy_pct": 113.2,
+     "overflow_w": 141.9
+    },
+    "E_S": {
+     "x": 575,
+     "y": 2,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1053.4,
+     "spare_w": 19.6,
+     "occupancy_pct": 98.2,
+     "overflow_w": 0.0
+    }
+   },
+   "placed": [
+    {
+     "name": "Aux_chop_trim#0",
+     "bin": "W_N_cap",
+     "x": 166,
+     "y": 116,
+     "w": 250.0,
+     "h": 58,
+     "area": 14500,
+     "x1": 416.0,
+     "y1": 174
+    },
+    {
+     "name": "Bias",
+     "bin": "W_N_sw",
+     "x": 8,
+     "y": 145,
+     "w": 139.3,
+     "h": 29,
+     "area": 4039,
+     "x1": 147.3,
+     "y1": 174
+    },
+    {
+     "name": "PQ_buffer",
+     "bin": "E_N",
+     "x": 575,
+     "y": 104,
+     "w": 159.6,
+     "h": 94,
+     "area": 15000,
+     "x1": 734.6,
+     "y1": 198
+    },
+    {
+     "name": "Comparator",
+     "bin": "E_N",
+     "x": 738.6,
+     "y": 104,
+     "w": 109.9,
+     "h": 94,
+     "area": 10329,
+     "x1": 848.5,
+     "y1": 198
+    },
+    {
+     "name": "StateCaps_x2",
+     "bin": "E_N",
+     "x": 852.5,
+     "y": 104,
+     "w": 180.1,
+     "h": 94,
+     "area": 16928,
+     "x1": 1032.5,
+     "y1": 198
+    },
+    {
+     "name": "CAP_extra_21p5",
+     "bin": "E_N",
+     "x": 1036.5,
+     "y": 104,
+     "w": 374.3,
+     "h": 64,
+     "area": 23957,
+     "x1": 1410.9,
+     "y1": 168
+    },
+    {
+     "name": "Aux_chop_trim#1",
+     "bin": "E_N",
+     "x": 1414.9,
+     "y": 104,
+     "w": 111.7,
+     "h": 94,
+     "area": 10500,
+     "x1": 1526.6,
+     "y1": 198
+    },
+    {
+     "name": "OTA_upsize_allow",
+     "bin": "E_N",
+     "x": 1530.6,
+     "y": 104,
+     "w": 21.3,
+     "h": 94,
+     "area": 2000,
+     "x1": 1551.8,
+     "y1": 198
+    },
+    {
+     "name": "SharedResistors",
+     "bin": "E_N",
+     "x": 1555.8,
+     "y": 104,
+     "w": 234.0,
+     "h": 94,
+     "area": 22000,
+     "x1": 1789.9,
+     "y1": 198
+    },
+    {
+     "name": "Ref_hybrid",
+     "bin": "E_S",
+     "x": 575,
+     "y": 2,
+     "w": 232.3,
+     "h": 94,
+     "area": 21835,
+     "x1": 807.3,
+     "y1": 96
+    },
+    {
+     "name": "Bandgap",
+     "bin": "E_S",
+     "x": 811.3,
+     "y": 2,
+     "w": 238.3,
+     "h": 94,
+     "area": 22398,
+     "x1": 1049.6,
+     "y1": 96
+    },
+    {
+     "name": "BG_notch",
+     "bin": "E_S",
+     "x": 1053.6,
+     "y": 2,
+     "w": 53.2,
+     "h": 94,
+     "area": 5000,
+     "x1": 1106.8,
+     "y1": 96
+    },
+    {
+     "name": "LDO",
+     "bin": "E_S",
+     "x": 1110.8,
+     "y": 2,
+     "w": 517.6,
+     "h": 94,
+     "area": 48654,
+     "x1": 1628.4,
+     "y1": 96
+    }
+   ],
+   "overlaps": [],
+   "out_of_bounds": [
+    "SharedResistors"
+   ],
+   "verdict": "GEOMETRY_PACK_FAIL"
+  },
+  "S5_compact_cap_pitch": {
+   "note": "HYPOTHETICAL extra caps at 648um2/pF (27x24 pitch/unit), not drawn/DRC-checked",
+   "upsize": 2000,
+   "capex": 13932,
+   "geometry_need_um2": 207115,
+   "total_with_drawn_um2": 262392,
+   "bins": {
+    "W_N_cap": {
+     "x": 166,
+     "y": 116,
+     "w": 264,
+     "h": 58,
+     "used_w": 250.0,
+     "spare_w": 14.0,
+     "occupancy_pct": 94.7,
+     "overflow_w": 0.0
+    },
+    "W_N_sw": {
+     "x": 8,
+     "y": 145,
+     "w": 150,
+     "h": 29,
+     "used_w": 139.3,
+     "spare_w": 10.7,
+     "occupancy_pct": 92.9,
+     "overflow_w": 0.0
+    },
+    "E_N": {
+     "x": 575,
+     "y": 104,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1058.3,
+     "spare_w": 14.7,
+     "occupancy_pct": 98.6,
+     "overflow_w": 0.0
+    },
+    "E_S": {
+     "x": 575,
+     "y": 2,
+     "w": 1073,
+     "h": 94,
+     "used_w": 1053.4,
+     "spare_w": 19.6,
+     "occupancy_pct": 98.2,
+     "overflow_w": 0.0
+    }
+   },
+   "placed": [
+    {
+     "name": "Aux_chop_trim#0",
+     "bin": "W_N_cap",
+     "x": 166,
+     "y": 116,
+     "w": 250.0,
+     "h": 58,
+     "area": 14500,
+     "x1": 416.0,
+     "y1": 174
+    },
+    {
+     "name": "Bias",
+     "bin": "W_N_sw",
+     "x": 8,
+     "y": 145,
+     "w": 139.3,
+     "h": 29,
+     "area": 4039,
+     "x1": 147.3,
+     "y1": 174
+    },
+    {
+     "name": "PQ_buffer",
+     "bin": "E_N",
+     "x": 575,
+     "y": 104,
+     "w": 159.6,
+     "h": 94,
+     "area": 15000,
+     "x1": 734.6,
+     "y1": 198
+    },
+    {
+     "name": "Comparator",
+     "bin": "E_N",
+     "x": 738.6,
+     "y": 104,
+     "w": 109.9,
+     "h": 94,
+     "area": 10329,
+     "x1": 848.5,
+     "y1": 198
+    },
+    {
+     "name": "StateCaps_x2",
+     "bin": "E_N",
+     "x": 852.5,
+     "y": 104,
+     "w": 180.1,
+     "h": 94,
+     "area": 16928,
+     "x1": 1032.5,
+     "y1": 198
+    },
+    {
+     "name": "CAP_extra_21p5",
+     "bin": "E_N",
+     "x": 1036.5,
+     "y": 104,
+     "w": 217.7,
+     "h": 64,
+     "area": 13932,
+     "x1": 1254.2,
+     "y1": 168
+    },
+    {
+     "name": "Aux_chop_trim#1",
+     "bin": "E_N",
+     "x": 1258.2,
+     "y": 104,
+     "w": 111.7,
+     "h": 94,
+     "area": 10500,
+     "x1": 1369.9,
+     "y1": 198
+    },
+    {
+     "name": "OTA_upsize_allow",
+     "bin": "E_N",
+     "x": 1373.9,
+     "y": 104,
+     "w": 21.3,
+     "h": 94,
+     "area": 2000,
+     "x1": 1395.2,
+     "y1": 198
+    },
+    {
+     "name": "SharedResistors",
+     "bin": "E_N",
+     "x": 1399.2,
+     "y": 104,
+     "w": 234.0,
+     "h": 94,
+     "area": 22000,
+     "x1": 1633.3,
+     "y1": 198
+    },
+    {
+     "name": "Ref_hybrid",
+     "bin": "E_S",
+     "x": 575,
+     "y": 2,
+     "w": 232.3,
+     "h": 94,
+     "area": 21835,
+     "x1": 807.3,
+     "y1": 96
+    },
+    {
+     "name": "Bandgap",
+     "bin": "E_S",
+     "x": 811.3,
+     "y": 2,
+     "w": 238.3,
+     "h": 94,
+     "area": 22398,
+     "x1": 1049.6,
+     "y1": 96
+    },
+    {
+     "name": "BG_notch",
+     "bin": "E_S",
+     "x": 1053.6,
+     "y": 2,
+     "w": 53.2,
+     "h": 94,
+     "area": 5000,
+     "x1": 1106.8,
+     "y1": 96
+    },
+    {
+     "name": "LDO",
+     "bin": "E_S",
+     "x": 1110.8,
+     "y": 2,
+     "w": 517.6,
+     "h": 94,
+     "area": 48654,
+     "x1": 1628.4,
+     "y1": 96
+    }
+   ],
+   "overlaps": [],
+   "out_of_bounds": [],
+   "verdict": "GEOMETRY_PACK_PASS"
+  }
+ },
+ "sensitivity_S2": {
+  "spare_bin_area_um2": 8507,
+  "compact_estimate_blocks_um2": 52257,
+  "uniform_growth_breakeven_x": 1.163,
+  "note": "geometry only; aspect/gap/density/differential-CGA growth not included"
+ }
+}
