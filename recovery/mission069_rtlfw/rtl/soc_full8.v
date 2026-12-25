@@ -193,7 +193,12 @@ module soc_full8 #(
                 .overlay_valid(overlay_valid),
                 .overlay_entry(overlay_entry),
                 .resident_len(resident_len_w),
-                .overlay_len(overlay_len_w), .busy(assist_busy));
+                .overlay_len(overlay_len_w), .busy(assist_busy),
+                // Mission080: manifest gate not yet wired into
+                // SoC (fetch/readback arbitration open);
+                // REQUIRE_MANIFEST defaults 0 = interim MAC.
+                .manifest_load_ok(1'b0),
+                .manifest_load_fail(1'b0));
         end else begin : g_noboot
             assign boot_wr_en = 1'b0;
             assign boot_wr_addr = 11'd0;

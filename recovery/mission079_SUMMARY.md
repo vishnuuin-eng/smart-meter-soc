@@ -38,3 +38,11 @@ readback-hash decision, imem data-read range audit,
 manifest retention, OTP qualification, DLMS/device keys,
 licensed IS 16444/15959 + tender, independent security +
 ROM review, 5+3 partitioned production ELF guards.
+
+Correction (owner review, Mission 080): the status above
+overstated integration. Accurate record for Mission 079:
+"No XIP and exact-length fetch implemented; per-load tag
+check uses the interim MAC; signed manifest specified, not
+integrated." Mission 080 implemented the manifest gate in
+RTL (candidate, not yet wired into soc_full8); see
+mission080_SUMMARY.md.

@@ -47,6 +47,17 @@
 //    owns SPI pins + AES port; CPU SPI/AES MMIO is gated off.
 //    Resident ISR uses neither (checked fw/main.c) so metrology
 //    latency is unaffected; main-loop DLMS waits for the load.
+// Mission080: optional manifest gate hook. With
+// REQUIRE_MANIFEST=1, a MAC tag match alone no longer raises
+// boot_done/overlay_valid: the loader pulses load_check_req
+// (kind/slot/len/entry) and waits in S_WAIT_MANIFEST for the
+// manifest_gate SRAM-readback verdict (manifest_load_ok /
+// manifest_load_fail). Interim MAC is necessary, never
+// sufficient; an old validly-tagged overlay is rejected by
+// the gate hash. Default 0 = Mission069/079 behaviour
+// (interim MAC only) until manifest fetch + readback port
+// arbitration are wired in soc_full8 -- do not claim the
+// signed manifest gates production boot yet.
 // Mission079 EXECUTED == VERIFIED requirement: code executes
 // only from the on-chip imem copy whose bytes were MAC'd as
 // they were written (never XIP from flash). resident_len /
@@ -70,7 +81,8 @@ module boot_verify #(
     parameter integer RESIDENT_BYTES = 5120,
     parameter integer OVERLAY_BYTES  = 3072,
     parameter [12:0]  OVERLAY_BASE   = 13'h1400,
-    parameter integer PWR_DELAY = 10000
+    parameter integer PWR_DELAY = 10000,
+    parameter integer REQUIRE_MANIFEST = 0
 ) (
     input  wire        clk,
     input  wire        rst_n,          // synchronous, active low
@@ -100,13 +112,21 @@ module boot_verify #(
     output reg  [12:0] overlay_entry,
     output reg  [12:0] resident_len,   // verified bytes, 0 until boot tag ok
     output reg  [12:0] overlay_len,    // verified bytes, 0 unless overlay_valid
-    output wire        busy
+    output wire        busy,
+    // Mission080 manifest gate hook (REQUIRE_MANIFEST=1)
+    input  wire        manifest_load_ok,   // gate ld_valid&&ld_ok
+    input  wire        manifest_load_fail, // gate ld_valid&&!ld_ok
+    output reg         load_check_req,     // pulse on MAC match
+    output reg         load_kind,          // 0 resident 1 overlay
+    output reg  [7:0]  load_slot,
+    output reg  [12:0] load_len,
+    output reg  [12:0] load_entry_off
 );
     localparam [31:0] MAGIC_BOOT = 32'h32544D53; // 'SMT2' LE
     localparam [31:0] MAGIC_OVL  = 32'h324C564F; // 'OVL2' LE
     localparam S_DELAY=4'd0, S_HDR=4'd1, S_GAP=4'd2, S_STREAM=4'd3,
                S_AESW=4'd4, S_AESP=4'd5, S_AESR=4'd6, S_CMP=4'd7,
-               S_IDLE=4'd8, S_FAIL=4'd9, S_PAUSE=4'd10;
+               S_IDLE=4'd8, S_FAIL=4'd9, S_PAUSE=4'd10, S_WAIT_MANIFEST=4'd11;
     reg [3:0] state, ret_state;
     reg mode_ovl, tried_other, sel_slot, fallback_pend;
     reg hdr_checked, pick_done, load_started, ovl_hdr_pend;
@@ -245,11 +265,15 @@ module boot_verify #(
             aes_req <= 1'b0; aes_we <= 1'b0;
             valid_a <= 1'b0; valid_b <= 1'b0;
             done_ok <= 1'b0; err_flag <= 1'b0; start_pend <= 1'b0;
+            load_check_req <= 1'b0; load_kind <= 1'b0;
+            load_slot <= 8'd0; load_len <= 13'd0;
+            load_entry_off <= 13'd0;
             ovl_slot_addr <= 24'd0; boot_abi <= 8'd0; boot_seq <= 16'd0;
             byte_pos <= 13'd0;
         end else begin
             imem_wr_en <= 1'b0;
             aes_req <= 1'b0;
+            load_check_req <= 1'b0;
 
             if (bus_req && bus_we && boot_done && state == S_IDLE) begin
                 if (bus_addr == 4'd1) ovl_slot_addr <= bus_wdata[23:0];
@@ -478,6 +502,15 @@ module boot_verify #(
                         {16'd0, word_buf[15:0]} :
                         {8'd0, word_buf};
                     byte_in_word <= 2'd0;
+                end else if (mac_x == tag_expect &&
+                              REQUIRE_MANIFEST != 0) begin
+                    load_check_req <= 1'b1;
+                    load_kind <= mode_ovl;
+                    load_slot <= mode_ovl ? expect_slot_id : 8'd0;
+                    load_len <= img_len;
+                    load_entry_off <= mode_ovl ? img_entry_off
+                                               : 13'd0;
+                    state <= S_WAIT_MANIFEST;
                 end else if (mac_x == tag_expect) begin
                     if (!mode_ovl) begin
                         boot_done <= 1'b1;
@@ -509,6 +542,40 @@ module boot_verify #(
                 end
             end
 
+            S_WAIT_MANIFEST: begin
+                if (manifest_load_fail) begin
+                    // Same disposition as MAC mismatch.
+                    if (!mode_ovl) begin
+                        if (!tried_other && other_valid) begin
+                            tried_other <= 1'b1;
+                            fallback_pend <= 1'b1;
+                            sel_slot <= ~sel_slot;
+                            load_started <= 1'b0;
+                            state <= S_GAP;
+                        end else retry_or_fail;
+                    end else begin
+                        err_flag <= 1'b1;
+                        overlay_valid <= 1'b0; overlay_len <= 13'd0;
+                        mode_ovl <= 1'b0;
+                        state <= S_IDLE;
+                    end
+                end else if (manifest_load_ok) begin
+                    if (!mode_ovl) begin
+                        boot_done <= 1'b1;
+                        resident_len <= img_len;
+                        boot_slot <= sel_slot;
+                        boot_abi <= sel_slot ? abi_b : abi_a;
+                        boot_seq <= sel_slot ? seq_b : seq_a;
+                    end else begin
+                        overlay_valid <= 1'b1;
+                        overlay_len <= img_len;
+                        overlay_entry <= OVERLAY_BASE + img_entry_off;
+                        done_ok <= 1'b1;
+                    end
+                    mode_ovl <= 1'b0;
+                    state <= S_IDLE;
+                end
+            end
             S_IDLE: if (start_pend) state <= S_GAP;
             S_FAIL: boot_fail <= 1'b1;
             default: state <= S_FAIL;
