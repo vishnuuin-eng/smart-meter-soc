@@ -1,0 +1,190 @@
+* NGSPICE file created from OTA_I055_FLAT.ext - technology: gf180mcuD
+
+.subckt OTA_I055_FLAT VSS VDD ND1C NA NB_CASCN ND2C OUT ND1B PB_FOLD ND2B NT ND1A
++ G1 ND2A G2 PB_TAIL NB NO
+X0 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X1 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0.28n ps=0.616m w=10u l=6u
+X2 NO NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X3 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X4 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X5 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X6 NT NT NT NT pfet_03v3 ad=10p pd=22u as=0.44n ps=0.968m w=10u l=2u
+X7 OUT NA NO NO pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X8 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X9 NO NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X10 OUT NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X11 NB NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X12 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X13 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X14 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X15 OUT NA NO NO pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X16 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X17 NA NA NB NB pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X18 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X19 ND1B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X20 ND2B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X21 NA NA NB NB pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X22 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X23 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X24 NA NA NB NB pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X25 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X26 OUT NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X27 ND1B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X28 OUT NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X29 ND2A G2 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X30 OUT NA NO NO pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X31 OUT NA NO NO pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X32 ND2B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X33 NO NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X34 ND1B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X35 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0.44n ps=0.968m w=10u l=1u
+X36 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X37 ND1B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X38 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X39 ND2A G2 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X40 OUT NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X41 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X42 OUT NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X43 ND2A G2 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X44 NA NA NB NB pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X45 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X46 NB NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X47 OUT NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X48 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X49 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X50 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X51 NO NO NO NO pfet_03v3 ad=10p pd=22u as=0.16n ps=0.352m w=10u l=2u
+X52 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X53 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X54 NO NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X55 ND2A G2 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X56 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X57 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X58 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X59 ND2A G2 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X60 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X61 NA NA NB NB pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X62 ND2B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X63 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X64 NT NT NT NT pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X65 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=3u
+X66 NB NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X67 NO NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X68 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X69 ND1B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X70 ND2B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X71 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X72 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X73 NA NA NB NB pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X74 ND2B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X75 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X76 NB NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X77 ND2B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X78 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X79 OUT NA NO NO pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X80 NA NA NB NB pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X81 ND2B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X82 OUT NA NO NO pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X83 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X84 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X85 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X86 OUT NA NO NO pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X87 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X88 NA NA NB NB pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X89 ND2B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X90 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X91 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X92 OUT NA NO NO pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X93 ND1B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X94 ND2A G2 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X95 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X96 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X97 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X98 ND1B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X99 NB NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X100 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X101 NO NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X102 ND1B PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=6u
+X103 NB NB VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X104 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X105 NB NB NB NB pfet_03v3 ad=10p pd=22u as=0.16n ps=0.352m w=10u l=2u
+X106 ND2A G2 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X107 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X108 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=1u
+X109 ND2A G2 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+C0 NB NO 18.8427f
+C1 NB VDD 26.2224f
+C2 NB NA 17.185f
+C3 NB OUT 3.7797f
+C4 NB PB_TAIL 0.33006f
+C5 NO VDD 5.68117f
+C6 NO NA 10.7147f
+C7 NO OUT 8.0674f
+C8 VDD NT 31.5542f
+C9 VDD NA 0.48649f
+C10 VDD PB_TAIL 24.6513f
+C11 VDD G1 0.41019f
+C12 VDD G2 3.68123f
+C13 VDD ND1A 0.13754f
+C14 VDD ND2A 0.9958f
+C15 NT NA 0.20978f
+C16 NT OUT 0.4612f
+C17 NT PB_TAIL 21.2452f
+C18 NT G1 9.74816f
+C19 NT G2 9.88734f
+C20 NT ND1A 14.1609f
+C21 NT ND2A 7.41346f
+C22 NT PB_FOLD 1.46699f
+C23 NT ND2B 2.53702f
+C24 NT ND1B 0.10231f
+C25 NA OUT 9.56489f
+C26 NA PB_TAIL 0.1027f
+C27 NA G2 0.10708f
+C28 NA PB_FOLD 0.20431f
+C29 NA ND2B 0.21305f
+C30 NA ND1B 0.21305f
+C31 NA NB_CASCN 9.84516f
+C32 NA ND1C 8.08503f
+C33 NA ND2C 2.32426f
+C34 OUT PB_TAIL 0.10708f
+C35 OUT G2 0.10614f
+C36 OUT PB_FOLD 0.80449f
+C37 OUT ND2B 0.26289f
+C38 OUT ND1B 1.32045f
+C39 OUT NB_CASCN 3.70232f
+C40 OUT ND1C 2.05904f
+C41 OUT ND2C 9.14698f
+C42 PB_TAIL G2 0.33081f
+C43 G1 G2 0.79435f
+C44 G1 ND1A 11.06f
+C45 G1 ND2A 7.35141f
+C46 G1 ND2B 0.19747f
+C47 G2 ND1A 0.67612f
+C48 G2 ND2A 12.0114f
+C49 G2 ND2B 0.19258f
+C50 ND1A ND2A 0.56802f
+C51 PB_FOLD ND2B 15.8676f
+C52 PB_FOLD ND1B 15.3697f
+C53 ND2B ND1B 0.46603f
+C54 NB_CASCN ND1C 3.66052f
+C55 NB_CASCN ND2C 9.59085f
+C56 ND1C ND2C 0.40858f
+C57 ND2C VSS 4.27796f
+C58 ND1C VSS 9.62283f
+C59 NB_CASCN VSS 17.8703f
+C60 ND1B VSS 18.5633f
+C61 ND2B VSS 13.9441f
+C62 PB_FOLD VSS 48.1587f
+C63 ND2A VSS 1.80782f
+C64 ND1A VSS 1.7464f
+C65 G2 VSS 3.89568f
+C66 G1 VSS 2.98412f
+C67 PB_TAIL VSS 6.54165f
+C68 OUT VSS 12.3463f
+C69 NA VSS 12.6181f
+C70 NT VSS 0.16888p
+C71 VDD VSS 0.31518p
+C72 NO VSS 94.2646f
+C73 NB VSS 94.1468f
+.ends
+

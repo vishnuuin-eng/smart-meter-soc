@@ -1,0 +1,58 @@
+
+Magic 8.3 revision 715 - Compiled on Fri Dec 18 06:18:43 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=4096]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Loading "help2.tcl" from command line.
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+    [run] [options]	run exttospice on current cell
+			use "run -help" to get standard options
+    default		reset to default values
+    format [<type>]	set output format
+    rthresh [<value>]	set resistance threshold value
+    cthresh [<value>]	set capacitance threshold value
+    merge [<type>]		merge parallel transistors
+    extresist [on|off]	incorporate information from extresist
+    resistor tee [on|off]	model resistor capacitance as a T-network
+    scale [on|off]		use .option card for scaling
+    short [voltage|resistor|none]
+			set method for handling shorted ports
+    subcircuits [top|descend] [on|off|auto]
+			standard cells become subcircuit calls
+    hierarchy [on|off]	output hierarchical spice for LVS
+    blackbox [on|off]	output abstract views as black-box entries
+    renumber [on|off]	on = number instances X1, X2, etc.
+			off = keep instance ID names
+    global [on|off]	on = merge unconnected global nets by name
+    lvs    		apply typical default settings for LVS
+    help			print help information
+all 		       extract all the nets
+threshold [value]    set minimum network resistance threshold (milliohms)
+minresist [value]    set minimum individual resistance threshold (milliohms)
+mindelay  [value]    set minimum network delay threshold (picoseconds)
+prune     [value]    set tolerance for removing negligible resistors (0 = off)
+tolerance [value]    set ratio between resistor and device resistance (deprecated)
+simplify [on/off]    turn on/off simplification of resistor nets
+extout   [on/off]    turn on/off writing of .res.ext file
+lumped   [on/off]    turn on/off writing of updated lumped resistances
+silent   [on/off]    turn on/off printing of net statistics
+debug	  [on/off]    turn on/off printing of detailed information
+skip     mask        don't extract these types
+force	  names	      force these nets to be extracted
+ignore	  names	      don't extract these nets
+include  names	      extract only these nets
+box      type        extract the signal under the box on layer type
+cell	  cellname    extract the network for the cell named cellname
+blackbox [on/off]    treat subcircuits with ports as black boxes
+fasthenry [freq]     extract subcircuit network geometry into .fh file
+geometry	      extract network centerline geometry (experimental)
+stats		      print extresist statistics
+help                 print this message

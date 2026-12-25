@@ -1,0 +1,38 @@
+
+Magic 8.3 revision 715 - Compiled on Fri Dec 18 06:18:43 UTC 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=4096]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Loading "help.tcl" from command line.
+Input style import: scaleFactor=10, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    obsactive mvobsactive filldiff fillpoly m1hole obsm1 fillm1 obsv1 m2hole obsm2 fillm2 obsv2 m3hole obsm3 fillm3 m4hole obsm4 fillm4 m5hole obsm5 fillm5 glass fillblock lvstext obscomment 
+
+Global Commands
+---------------
+
+Layout Commands
+---------------
+extresist [args]	patch .ext file with resistance info
+
+Global Commands
+---------------
+
+Layout Commands
+---------------
+ext2sim [args]	convert extracted file(s) to a sim format file; type
+			"ext2sim help" for information on options
+ext2spice [args]	convert extracted file(s) to a SPICE format file; type
+			"ext2spice help" for information on options
+extract option		circuit extractor; type "extract help"
+			for information on options
+exttosim [args]	convert extracted file(s) to a sim format file; type
+			"exttosim help" for information on options
+exttospice [args]	convert extracted file(s) to a SPICE format file; type
+			"exttospice help" for information on options
