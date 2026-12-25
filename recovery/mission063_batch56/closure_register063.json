@@ -1,0 +1,238 @@
+{
+ "mission": "Mission063 Batch5/6",
+ "supersedes": "Mission047C BLOCKER_REGISTER.json (19 blockers)",
+ "note": "Statuses carried from Mission047 unless 063 measured evidence updates text; no status upgraded on estimates. Reserved gates unchanged: POR42, foundry send, RTL freeze, adoption, spec change, tapeout.",
+ "blockers": [
+  {
+   "id": "SM-P0-ADC-20MV",
+   "sev": "P0",
+   "status": "CONDITIONAL",
+   "criterion": "SNDR>=85dB @20mVpk (provisional spec)",
+   "measured": "PGAx8+LPF50k est 86.9dB ss105 (046, estimate not tran-noise); SC canceller 85.8; unqualified",
+   "next": "ADC input-type freeze; PGA re-qual on PSRR core; tran-noise",
+   "evidence": "Mission044-046 checkpoints",
+   "evidence_kind": "estimate",
+   "reserved": true
+  },
+  {
+   "id": "SM-P0-FLICKER",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "SNDR>=85dB fnoicor=1",
+   "measured": "78.5-78.7dB unchopped retained; chopped closure estimate only, CHOPPED_NOISE_BLOCKED history",
+   "next": "foundry fnoicor disposition (reserved send); sampled chopped-noise proof",
+   "evidence": "SM-RECOVERY-008; Mission033/034",
+   "evidence_kind": "measured",
+   "reserved": true
+  },
+  {
+   "id": "SM-P0-CHOP-COLD",
+   "sev": "P0",
+   "status": "CONDITIONAL",
+   "criterion": "SC/D err<=500uV all corners incl cold",
+   "measured": "Core trim MC PASS screens 100-344uV; PSRR candidate ff FAIL 542+clip (046)",
+   "next": "trim MC rerun restored LSB~75uV ff/ss",
+   "evidence": "Mission042-046",
+   "evidence_kind": "measured",
+   "reserved": false
+  },
+  {
+   "id": "SM-P0-AFE-AREA",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "AFE fits restated keepout incl all aux",
+   "measured": "OTA 18.7k um2 excl bias-R/Cnb; shared passives 3.3-4.9k/chip; LPF +2.8k/ch not in keepout",
+   "next": "area restate incl LPF/shared passives or overlay proof",
+   "evidence": "Mission043-046",
+   "evidence_kind": "analytic",
+   "reserved": false
+  },
+  {
+   "id": "SM-P0-ROUTING",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "Digital DRT 0 violations",
+   "measured": "259 iter4 preserved; freeze unsigned; unchanged 031-046 (OTA focus)",
+   "next": "RTL freeze decision (reserved) then routing closure",
+   "evidence": "SM-RECOVERY-008",
+   "evidence_kind": "measured",
+   "reserved": true
+  },
+  {
+   "id": "SM-P0-FOUNDRY-DRC",
+   "sev": "P0",
+   "status": "RETIRED",
+   "criterion": "KLayout foundry deck completes",
+   "measured": "KLayout 0.30.14 runs deck; fill DRC0, core density-only violations remain tracked under aux layout",
+   "next": "none (density items in SM-P1-AUX-LAYOUT)",
+   "evidence": "Mission034/043 checkpoints",
+   "evidence_kind": "measured",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-POR",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "raw nb overshoot<=50mV / bias_valid gating",
+   "measured": "332-407mV retained; Cpg screen prelim; POR42 execution reserved, owner fills open",
+   "next": "owner fills + POR42 approval (reserved)",
+   "evidence": "CHV26/POR42 plan; MEMORY",
+   "evidence_kind": "measured",
+   "reserved": true
+  },
+  {
+   "id": "SM-P1-FW-MEM",
+   "sev": "P1",
+   "status": "CONDITIONAL",
+   "criterion": "FW+authz in 16KB >=10% reserve",
+   "measured": "063 measured: base FW rebuild 14718B byte-identical to committed, reserve 1666B=10.17% (10% gate PASS, 27B margin); integrated authz 16016B reserve FAIL retained (012)",
+   "next": "overlay slot allocation owner decision",
+   "evidence": "Mission012/013; mission063_batch56/results063.json",
+   "evidence_kind": "measured",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-SECURITY",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "authenticated boot/overlay",
+   "measured": "CRC32 prototype only",
+   "next": "ROM RoT plan within reserve",
+   "evidence": "SM-RECOVERY-008",
+   "evidence_kind": "documented",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-METROLOGY",
+   "sev": "P1",
+   "status": "CONDITIONAL",
+   "criterion": "Class1 IS16444 (licensed limits TBD)",
+   "measured": "R-EN worst 0.387% vs proposed 0.5%; phase cal mandatory (K46-3)",
+   "next": "licensed standards; end-to-end chain; phase-cal design",
+   "evidence": "energy study; Mission046 P1",
+   "evidence_kind": "analytic",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-OFFSET-MC",
+   "sev": "P1",
+   "status": "CONDITIONAL",
+   "criterion": "offset/D MC screen <=500uV, yield stated",
+   "measured": "n=11 screens PASS core, FAIL ff PSRR candidate; n=11 is not yield; PGA sigma_in 144-161uV cal mandatory",
+   "next": "restored-LSB MC + SAR cal measurement path",
+   "evidence": "Mission042-046",
+   "evidence_kind": "measured",
+   "reserved": false
+  },
+  {
+   "id": "SM-P2-STANDARDS",
+   "sev": "P2",
+   "status": "BLOCKED",
+   "criterion": "numeric IS/IEC limits",
+   "measured": "TBD licensed texts",
+   "next": "owner procurement",
+   "evidence": "SM-RECOVERY-008",
+   "evidence_kind": "documented",
+   "reserved": true
+  },
+  {
+   "id": "SM-P1-PSRR-FCHOP",
+   "sev": "P1",
+   "status": "CONDITIONAL",
+   "criterion": "PSRR@fchop>=60dB PM>=35 all ss",
+   "measured": "candidate 60.1 ss105/61.4 ss-40 PM42.4/36.3 thin margin; D cost -1107uV",
+   "next": "trim MC rerun on candidate (see CHOP-COLD)",
+   "evidence": "Mission045/046",
+   "evidence_kind": "screen",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-PGA-RIPPLE",
+   "sev": "P1",
+   "status": "CONDITIONAL",
+   "criterion": "PGA ripple/offset/dynamic gain qualified",
+   "measured": "LPF50k ripple 0.31-0.37mVpp; dynamic gain -4% ff-40 cal residual <=0.91%; offset cal mandatory",
+   "next": "LPF R TC/process spread; MOS-cap qual @105C; gain-cal design",
+   "evidence": "Mission045/046",
+   "evidence_kind": "screen",
+   "reserved": false
+  },
+  {
+   "id": "SM-P0-ADC-KICKBACK",
+   "sev": "P0",
+   "status": "FAIL",
+   "criterion": "ADC sampling does not collapse PGA/LPF gain",
+   "measured": "Cs0.5p R400k gain -7.89->-6.78, shift +23mV; LPF/SC-ADC exclusive w/o buffer",
+   "next": "ADC input-type freeze; buffer or CT input design",
+   "evidence": "Mission046 kickback decks",
+   "evidence_kind": "screen",
+   "reserved": true
+  },
+  {
+   "id": "SM-P1-AUX-LAYOUT",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "aux/chop/trim/bias layout DRC0+LVS PASS routed",
+   "measured": "aux drawn 18.69k DRC 7 density-only; LVS aux FAIL unrouted/no frozen aux schematic",
+   "next": "freeze aux schematic, route, LVS",
+   "evidence": "Mission044",
+   "evidence_kind": "measured",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-RC-PEX",
+   "sev": "P1",
+   "status": "BLOCKED",
+   "criterion": "RC PEX + post-layout sim",
+   "measured": "Magic extresist blocked; cap-only PEX only; analytic R 33-49ohm negligible [E]",
+   "next": "RC extraction path (KLayout/other) + post-layout decks",
+   "evidence": "Mission043/044",
+   "evidence_kind": "documented",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-CM-RANGE",
+   "sev": "P1",
+   "status": "RETIRED",
+   "criterion": "CM range disposition",
+   "measured": "owner freeze CM<=1.70V keep PMOS (044); 2.05V excluded, NMOS redesign only if hard requirement returns",
+   "next": "none unless spec changes (reserved)",
+   "evidence": "Mission043/044",
+   "evidence_kind": "owner_decision",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-SAR-CAL",
+   "sev": "P1",
+   "status": "CONDITIONAL",
+   "criterion": "SAR offset cal implemented end-to-end",
+   "measured": "sar_cal.py analytic PASS; no RTL/FSM, no D-sign measurement deck",
+   "next": "measurement deck + RTL FSM + refresh policy",
+   "evidence": "Mission046",
+   "evidence_kind": "screen",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-DIGITAL-LINT",
+   "sev": "P1",
+   "status": "FAIL",
+   "criterion": "Verilator --lint-only -Wall chip_top clean (WIDTHTRUNC fatal by design)",
+   "measured": "063: LINT FAIL 1 warning WIDTHTRUNC rtl/droop_comp.v:83 term[2:0] from 4-bit conditional (branches yield 0-4, truncation benign, gate still fails)",
+   "next": "size term conditional to 3 bits (term_idx-4'd5 -> 3-bit expr) and rerun lint; do not waive WIDTHTRUNC",
+   "evidence": "mission063_batch56/logs/verilator_lint_chip_top.log",
+   "evidence_kind": "measured",
+   "reserved": false
+  },
+  {
+   "id": "SM-P1-VERDICT-AUDIT",
+   "sev": "P1",
+   "status": "CONDITIONAL",
+   "criterion": "Every regression TB gives an explicit PASS/FAIL verdict in both simulators",
+   "measured": "063 Icarus 36 TBs: 27 explicit PASS, 9 print-only (metrology/mux/post/post_serial/small/v3/v4/robust/cic_bits), 0 FAIL; run_verilator.sh HEX map omits tb_overlay (imem uninitialised there), ERROR grep false-fails droop readmemh path case",
+   "next": "add tb_overlay hex to run_verilator.sh; give print-only benches self-checks or keep labelled SKIP; scope ERROR grep to verdict lines",
+   "evidence": "mission063_batch56/DIGITAL_REGRESSION_063.md",
+   "evidence_kind": "measured",
+   "reserved": false
+  }
+ ]
+}

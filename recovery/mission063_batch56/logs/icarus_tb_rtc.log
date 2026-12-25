@@ -1,0 +1,22 @@
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:82: $readmemh(tb/soc_test.hex): Not enough words in the file for the requested range [0:4095].
+ok: reset YEAR=0 (2024)
+ok: reset MONTH=1
+ok: reset DAYS=1
+ok: reset CTRL.en=0 (stopped)
+ok: disabled: SUBSEC stays 0
+ok: leap rollover 2024-02-28 23:59:59 -> 02-29 00:00:00
+ok: non-leap rollover 2025-02-28 -> 03-01
+ok: year rollover 2024-12-31 -> 2025-01-01
+ok: STATUS.sec_pend set after second rollover
+ok: STATUS.sec_pend W1C cleared
+ok: irq_alarm fires at alarm time
+ok: alarm fired at SECONDS==12
+ok: irq_sec level high (sec_pend & sec_irq_en)
+ok: STATUS W1C: alarm cleared, sec_pend kept
+ok: irqs gated off by CTRL enables
+ok: TRIM +32: second lasts ~32736 ticks (30.5ppm x32)
+  trim+32 measured second = 32736 clks (expect ~32736)
+ok: ext mode: SUBSEC advanced ~200 over 200 crystal cycles
+  ext mode subsec delta = 200 (expect ~200)
+TB_RTC PASS (all checks)
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_rtc.v:159: $finish called at 2694330000 (1ps)

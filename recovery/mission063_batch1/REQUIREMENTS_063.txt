@@ -1,0 +1,11 @@
+# Mission063 Batch1 staged requirements — observed versions 2026-12-25.
+# NOT a tested fresh-venv install. Missions 060-062 need stdlib only
+# (+ klayout module from pnr-venv for gen062.py).
+# System python (/usr/bin/python3) for numerical work:
+numpy==1.26.4
+scipy==1.11.4
+# Python 3.12.3 observed. AEIC RD-011B separately requires
+# Python 3.13 + numpy 2.3.5 + scipy 1.17.0 (owner PC, do not conflate).
+# EDA (not pip): ngspice-42, KLayout 0.30.14 (wrapper), Magic 8.3.x,
+# Yosys 0.33, Verilator 5.020, Icarus 12.0, riscv64-unknown-elf-gcc 13.2.0,
+# gf180mcuD PDK rev 354ca965b3ea7bc881dc849e27f00d1e1d7a2376 (external).

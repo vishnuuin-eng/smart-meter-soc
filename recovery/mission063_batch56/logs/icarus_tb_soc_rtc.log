@@ -1,0 +1,12 @@
+  mailbox magic=c0ffee02 count=1 after 98626 cycles
+  snapshot 2026-3-1 0:0:1 subsec=201
+ok: mailbox magic (RTC alarm ISR ran)
+ok: exactly one alarm interrupt
+ok: date rolled 2026-02-28 -> 03-01
+ok: alarm fired at 00:00:01
+ok: SUBSEC small at alarm (second boundary)
+ok: irq_rtc_alarm pin pulsed
+ok: cpu not faulted
+ok: cpu back in WFI after ISR
+TB_SOC_RTC PASS (all checks)
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_soc_rtc.v:77: $finish called at 992295000 (1ps)

@@ -1,0 +1,12 @@
+ok: cpu in WFI before first byte
+  echo: dlms  mailbox magic=c0ffee03 count=4 last=S
+ok: 4 echo bytes received
+ok: echo is case-flipped "dlms"
+ok: mailbox magic
+ok: mailbox rx count == 4
+ok: mailbox last byte == 'S'
+ok: irq_uart pin asserted
+ok: cpu not faulted
+ok: cpu back in WFI after echo
+tb_soc_uart PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_soc_uart.v:114: $finish called at 59165000 (1ps)

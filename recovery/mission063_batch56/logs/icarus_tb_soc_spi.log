@@ -1,0 +1,16 @@
+  jedec=00ef4018 rd_first=00000050 rd_sum=1400 rd_last=0000005f irq_byte=0000005a irq_cnt=1 ovr=00000000 cs_txns=4 cap_bytes=45
+ok: mailbox magic (firmware completed)
+ok: JEDEC ID EF4018
+ok: burst read first byte 0x50
+ok: burst read sum == 1400
+ok: burst read last byte 0x5F
+ok: no fifo overruns during bursts
+ok: loopback IRQ byte 0x5A count 1
+ok: irq_spi pin asserted
+ok: 4 CS0 transactions (jedec/write/read/loopback)
+ok: MOSI stream exact (cmd/addr/pattern/dummies)
+ok: at least 44 MOSI bytes captured
+ok: cpu not faulted
+ok: cpu back in WFI
+tb_soc_spi PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_soc_spi.v:147: $finish called at 42225000 (1ps)

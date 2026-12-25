@@ -1,0 +1,30 @@
+id,block,item,gate,evidence_value,classification,source,root_cause_or_fix,next_action
+OTA-1,OTA,RC post-layout UGB ss105,>=8 MHz pref",7.935 MHz fine-interp (7.844 grid m062),VERIFIED_FAIL,063 run063b ota2_ss105_rc,-10.4% vs schematic 8.86; caps ~50% of gap; R ~0,Bias kscale1.05 candidate + re-verify settling/noise/MC
+OTA-2,OTA,RC PM ss105,>=35 deg",52.6 deg,VERIFIED_PASS,063 run063b,,Margin retained at ks1.05 (52.7)
+OTA-3,OTA,Gate-contact hypothesis (gate R x0.25/0),UGB recovery,UGB unchanged 7.844 grid; all-R x0 also unchanged,FALSIFIED,063 run063,Extracted R is not UGB limiter; do not spend layout on double-ended gate contacts for UGB,Redirect to cap/device-parasitic + bias
+OTA-4,OTA,Cap attribution,diagnostic,all-C x0 ->8.398; NA/OUT-C x0 ->8.128; internal-C x0 ->8.303,VERIFIED,063 run063b,NA/OUT/internal caps distributed; residual gap = extracted device ad/as/bulk/Rnf-link delta vs schematic,Compare extracted vs schematic device parasitics; compact NA/OUT routing
+OTA-5,OTA,Bias boost fix,>=8 MHz,ks1.05: 8.153 MHz PM52.7 Idd123.7->129.9uA (+5%); ks1.10: 8.365,VERIFIED_PASS_SCREEN,063 run063b,+1.9% margin only at ks1.05; power/noise/settling cost unmeasured,ks1.10 preferred for margin; full PVT+settling+noise+MC before adoption
+PGA-1,PGA,DC gain/offset CM1.65,gain8,7.9997-7.9998 offset -1.6..+2.0uV in-ref,VERIFIED_PASS,m060,Real m044 PGA; m059 collapse was deck topology,None DC
+PGA-2,PGA,Dynamic chopped gain,calibratable,base err -1.73..-3.96%; SC held -0.60..-2.11%,VERIFIED_FAIL_UNCAL,045/060,Chop injection/edge timing; nochop exact,Per-die 1pt cal mandatory
+PGA-3,PGA,Gain cal residual,energy budget TBD,1pt tt27 max resid 1.24% base / 0.83% SC; temp-table 1.34/0.89%,ESTIMATE,045 arithmetic on measured gains,Process spread dominates temp,Owner energy-accuracy budget; per-die cal + temp sensor table
+PGA-4,PGA,Gain asymmetry/THD,not cal'able,asym 0.6-2.6% base 0.6-1.75% SC; THD 0.19% ss105 0.45% ff-40,VERIFIED_FAIL,045 sine DFT,Sign-dependent injection,Chop edge/delay trim study; spec for THD owed
+PGA-5,PGA,Ripple pre-LPF,system TBD,16-64 mVpp; LPF50k 0.31-0.37; SC held 0.1-0.2uVpp,VERIFIED,045/046/060,Edge-spike comb even harmonics,Architecture pick gated by ADC input type
+PGA-6,PGA,Offset MC + SAR trim,screen <=500uV class,untrim sigma_in 144-161uV screen 440-505; chopped SAR resid -2.6/+19.4uV 2 seeds,VERIFIED_SCREEN,045 MC n11 + 060 SAR,Static SAR falsified (-992uV created),Chopped-averaged SAR + digital fine cal; corner MC n>=31
+PGA-7,PGA,SNDR20 noise,>=85dB <=0.795uV,LPF R400k est 0.641uV 86.9dB ss105; SC+Rser 85.8; SC alone 82.9 FAIL,ESTIMATE_PASS_CONDITIONAL,045/046,Buffer alias dominates SC; LPF invalid if SC ADC >=0.5pF,ADC input-type freeze (owner); tran-noise qual
+ADC-1,ADC,Flicker fnoicor=1 SNDR201,>=85dB,77.6 ss125 / 78.8 tt27 dB,VERIFIED_FAIL,m062 flicker062, k=3.35x flicker; sizing x4.9-6.4 implausible,Foundry fnoicor definition OR chop tran-noise qual
+ADC-2,ADC,Flicker chop residual needed,>=85dB,r<=0.394 ss125 / 0.454 tt (6.9-8.1dB suppression),ESTIMATE,062 analytic,Optimistic: injection/ripple/white folding excluded,Integrator chop tran-noise deck vs fchop
+ADC-3,ADC,20mV direct SNDR,>=85dB,67.7dB f0 tt27,VERIFIED_FAIL,062,Signal 10x smaller; noise floor fixed,PGAx8 path only + sensor scaling freeze
+ADC-4,ADC,20mV via PGA,>=85dB,86.9dB est LPF / 85.8 SC+Rser ss105,ESTIMATE_PASS_CONDITIONAL,045/046,Referral/SC-pin factor + ADC noise excluded,Freeze referral + ADC input; end-to-end tran-noise
+BG-1,BG,Slow-ramp/TC/ripple m061,peak<1.276 TC<=25 ripple<0.5mV,1.252V worst; TC13.3/22.0/20.9; ripple73-134uVpp,VERIFIED_PASS,m061,Diode floor + TC recentre + W1 chop switches,POR blanking still mandatory (owner POR42)
+BG-2,BG,MC mismatch donly tt25,trim range TBD,n31 mean1.21630 sigma11.44mV (0.94%) range1.187-1.244 repeat sigma10.97,VERIFIED_FAIL_UNTRIMMED,063 run063,3sigma=34.3mV =2.82%,Trim >=+-2.9% 6-bit class (57 codes @0.1% step); PNP/R mismatch coverage unverified
+BG-3,BG,MC mismatch chop static tt25,trim range TBD,n31 mean1.21976 sigma7.23mV (0.59%) repeat 9.82 unstable,VERIFIED_SCREEN,063 run063,Static phase: chop offset cancellation NOT included; sigma may change chopped-averaged,Chopped-averaged MC tran; do not claim chop sigma benefit yet
+BG-4,BG,MC ss105 donly,sigma transfer,n15 sigma9.52mV mean1.22046,VERIFIED_SCREEN,063 run063,Sigma not worse hot (small n),Larger n + ff-40
+BG-5,BG,Noise .noise fnoicor0,<=20uVrms 1-500Hz prov,56.4uVrms donly / 56.5 chopA; 10-500Hz 43.1,VERIFIED_FAIL,063 run063b,Servo flicker; Cv47p no in-band effect (wideband 252->115uV 1-1MHz),Chop must supply >=9dB in-band rejection - tran-noise proof owed
+BG-6,BG,Noise fnoicor1,<=20uVrms prov,191.2uVrms 1-500Hz,VERIFIED_FAIL,063 run063b,19.6dB over provisional gate,Foundry fnoicor + larger servo pair / chop qual
+BG-7,BG,Chopped noise benefit,>=9dB needed,static-phase .noise identical donly vs chopA (56.4 vs 56.5),NOT_QUALIFIED,063 run063b,.noise cannot show chopping; alias/folding unmeasured,Tran-noise or PSS/PNoise-equivalent deck
+VCM-1,Vcm,Clean ripple splitx4+Kelvin5k,no spec exists,1.23-1.62mVpp corners; avg err +0.33..0.36mV,VERIFIED,m060,Packet charge-sharing Q/Cdec,Owner/system Vcm ripple spec owed
+VCM-2,Vcm,Dirty ripple,no spec,9.4-9.8mVpp,VERIFIED_FAIL_RISK,m060,Only SC packet loads may use dirty node,Keep PGA/ref on clean; audit all Vcm loads
+VCM-3,Vcm,In-band rejection budget,<=0.2uVrms alloc assumed,need 68dB clean / 85dB dirty; LPF50k gives 4.2dB @64kHz,ESTIMATE,063 analytic,Demod/decimation must supply ~64dB - unproven,End-to-end packet+ADC decimation sim; freeze allocation
+VCM-4,Vcm,Comp-cap/FF pulse,ripple fix,both falsified m060,FALSIFIED,m060,,Do not retry as drawn
+SYS-1,System,ADC input type + referral + sensor scaling,freeze,unfrozen,BLOCKED_OWNER_FREEZE,045/046/062,Gates PGA LPF vs SC and 20mV closure,Owner decision batch
+SYS-2,System,POR42/bias_valid,owner gate,unapproved; BG invalid during ramp/dip,NOT_QUALIFIED,m061,Diode floor removes overshoot not invalid window,Owner POR42 fills + approval

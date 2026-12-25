@@ -1,0 +1,13 @@
+ok: cpu in WFI before SNRM
+  UA bytes=9: 7e a0 07 21 03 73 01 40 7e
+ok: UA frame received (9 bytes)
+ok: UA byte-exact
+  total rx=32 resp ctrl=30 apdu=c4 01 41 result=00 tag=06 val=00000000
+ok: GET-response frame received (23 bytes)
+ok: response header dest/src/ctrl (N(R)=1, final)
+ok: LLC + GET-response normal, invoke echo, data tag
+ok: Vrms value 0 before first window
+ok: closing flag
+ok: cpu not faulted
+tb_soc_dlms PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_soc_dlms.v:129: $finish called at 7654195000 (1ps)

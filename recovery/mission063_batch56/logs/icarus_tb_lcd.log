@@ -1,0 +1,15 @@
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:82: $readmemh(tb/soc_test.hex): Not enough words in the file for the requested range [0:4095].
+ok: disabled: com/seg blank
+ok: FB2 readback
+ok: DIV readback
+ok: 8 phases: com one-hot seq, pol flip, seg=fb^pol (zero DC)
+ok: STATUS frame_pend set
+ok: STATUS frame_count advancing
+ok: W1C clears frame_pend/irq
+ok: all_on: every segment on both polarities
+  blink: lit=2 blank=2 of 4 frames
+ok: blink shift0: alternate lit/blank frames
+ok: disable: outputs blank
+ok: disabled: frame_count frozen
+tb_lcd PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_lcd.v:150: $finish called at 4140000 (1ps)

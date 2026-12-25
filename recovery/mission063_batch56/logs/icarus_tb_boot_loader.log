@@ -1,0 +1,26 @@
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:82: $readmemh(tb/soc_test.hex): Not enough words in the file for the requested range [0:4095].
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:82: $readmemh(tb/soc_test.hex): Not enough words in the file for the requested range [0:4095].
+  ok: crc32 123456789 vector
+scenario: 1 A seq1 only
+  boot_done=1 boot_fail=0 slot=0 dmem0=0x00000111 cycles=10971
+  ok: 1 boots slot A
+  ok: 1 marker 0x111
+scenario: 2 A seq1 B seq2
+  boot_done=1 boot_fail=0 slot=1 dmem0=0x00000222 cycles=10971
+  ok: 2 boots slot B
+  ok: 2 marker 0x222
+scenario: 3 B seq2 corrupt CRC
+  boot_done=1 boot_fail=0 slot=0 dmem0=0x00000111 cycles=11294
+  ok: 3 falls back to A
+  ok: 3 marker 0x111
+scenario: 5 A seq5 B seq3
+  boot_done=1 boot_fail=0 slot=0 dmem0=0x00000111 cycles=10971
+  ok: 5 boots slot A
+  ok: 5 marker 0x111
+scenario: 4 both erased
+  boot_done=0 boot_fail=1 slot=0 dmem0=0x00000000 cycles=31938
+  ok: 4 boot_fail asserted
+  ok: 4 cpu_fault pin driven
+  ok: 4 CPU never ran
+tb_boot_loader PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_boot_loader.v:195: $finish called at 7719450000 (1ps)

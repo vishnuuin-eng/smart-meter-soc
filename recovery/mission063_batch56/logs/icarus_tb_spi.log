@@ -1,0 +1,52 @@
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:82: $readmemh(tb/soc_test.hex): Not enough words in the file for the requested range [0:4095].
+ok: cs0 asserted in loopback mode test
+ok: sck idles at cpol
+ok: loopback rx ready
+ok: loopback byte exact (all modes)
+ok: cs released when disabled
+ok: cs0 asserted in loopback mode test
+ok: sck idles at cpol
+ok: loopback rx ready
+ok: loopback byte exact (all modes)
+ok: cs released when disabled
+ok: cs0 asserted in loopback mode test
+ok: sck idles at cpol
+ok: loopback rx ready
+ok: loopback byte exact (all modes)
+ok: cs released when disabled
+ok: cs0 asserted in loopback mode test
+ok: sck idles at cpol
+ok: loopback rx ready
+ok: loopback byte exact (all modes)
+ok: cs released when disabled
+ok: cs2 selected
+  slave cap: 9f 00 00 00
+ok: slave captured cmd+3 dummy MSB-first
+ok: rx[0] dummy during cmd
+ok: rx[1] JEDEC mfr EF
+ok: rx[2] JEDEC type 40
+ok: rx[3] JEDEC capacity 18
+ok: mode3 cs1 + sck idle high
+  mode3/lsb cap=96
+ok: slave captured LSB-first byte
+ok: rx LSB-first byte exact
+  sck period DIV=4: 100 ns (expect 100)
+ok: sck period = 2*(DIV+1) cycles
+ok: divider test loopback byte
+ok: irq low when idle (rx empty)
+ok: burst queued in FIFOs
+ok: rx irq asserted with 8 bytes ready
+ok: burst bytes in order
+ok: rx drained, irq low
+  rx level=8 status=00000819
+ok: rx fifo full at 8 after 9 bytes
+ok: rx overrun sticky set
+ok: err irq asserted on overrun
+ok: rx overrun W1C cleared
+ok: tx fifo full at 8
+ok: tx overrun sticky on 9th push
+ok: tx overrun W1C cleared
+ok: tx-empty irq when enabled+idle
+ok: irq low when disabled
+tb_spi PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_spi.v:264: $finish called at 38585000 (1ps)

@@ -1,0 +1,7 @@
+%Warning-WIDTHTRUNC: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/droop_comp.v:83:21: Operator ASSIGNW expects 3 bits on the Assign RHS, but Assign RHS's COND generates 4 bits.
+                                                                                                                       : ... note: In instance 'chip_top.u_droop'
+   83 |     wire [2:0] term = (term_idx < 5)  ? term_idx[2:0] :
+      |                     ^
+                     ... For warning description see https://verilator.org/warn/WIDTHTRUNC?v=5.020
+                     ... Use "/* verilator lint_off WIDTHTRUNC */" and lint_on around source to disable this message.
+%Error: Exiting due to 1 warning(s)

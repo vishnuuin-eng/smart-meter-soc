@@ -1,0 +1,13 @@
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:80: $readmemh(tb/soc_irq_test.hex): Not enough words in the file for the requested range [0:4095].
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:80: $readmemh(tb/soc_irq_test.hex): Not enough words in the file for the requested range [0:4095].
+  handler counter=1 after 5 feed blocks, seen_sleep=1
+ok: window IRQ woke CPU from WFI and handler ran (counter>=1)
+ok: CPU observed in WFI sleep state before wake
+  P_SUM from SRAM = 460867043455
+ok: P_SUM positive (PF0.8) read in IRQ handler
+ok: handler MUL 12345*6789 exact in SoC
+ok: handler DIV exact in SoC
+ok: handler REM exact in SoC
+ok: CPU not halted/faulted after MRET
+SOC_IRQ TEST PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_soc_irq.v:82: $finish called at 22506000 (1ps)

@@ -1,0 +1,25 @@
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:82: $readmemh(tb/soc_test.hex): Not enough words in the file for the requested range [0:4095].
+ok: GAIN_Q14 reset default 16384 (1.0)
+ok: STATUS clear at reset
+ok: CTRL clear at reset (DSP gated)
+ok: window1: STATUS.done set (irq_window path)
+ok: window1: irq_window asserted
+ok: window1: STATUS.first set
+ok: window1: Q_COUNT = WINDOW-31 = 225 (warm-up gating)
+  PERIOD=129 (expect ~128)
+ok: window1: PERIOD ~128 samples/cycle
+ok: window1: FLAGS.valid set after meter_post_serial
+  P_SUM=460870197735 P_CAL=460870197735
+ok: window1: P_SUM positive (import, PF0.8 lag)
+ok: window1: P_CAL == P_SUM at gain 1.0, creep 0
+ok: window1: FLAGS = valid only (no creep/tamper)
+ok: window2: STATUS.done set
+ok: window2: STATUS.first clear
+ok: window2: Q_COUNT = WINDOW = 256
+ok: window2: FLAGS.valid set
+ok: creep window: STATUS.done set
+ok: creep window: FLAGS.valid set
+ok: creep window: FLAGS.creep set
+ok: creep window: P_CAL zeroed by hardware
+SOC_TOP TEST PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_soc_top.v:137: $finish called at 54730000 (1ps)

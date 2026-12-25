@@ -1,0 +1,13 @@
+  irq_count=2 fb=00000f94 00000afd 00000d51 00000d1c
+ok: mailbox magic (firmware completed)
+ok: 2 frame IRQs handled via mip[22]+WFI
+ok: irq_lcd pin asserted
+ok: pol1 == ~pol0 (zero DC) and pixels == FB readback
+  decoded display value = 123456
+ok: display decodes to 123456
+ok: decimal point after last digit
+ok: SEG columns 12..31 blank (annunciators off)
+ok: cpu not faulted
+ok: cpu back in WFI (display CPU-free)
+tb_soc_lcd PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_soc_lcd.v:137: $finish called at 65386000 (1ps)

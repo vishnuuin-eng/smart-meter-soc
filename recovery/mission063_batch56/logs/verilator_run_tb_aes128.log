@@ -1,0 +1,16 @@
+  enc cycles=576
+PASS enc key=00010203..
+  dec cycles=776
+PASS dec key=00010203..
+  enc cycles=576
+PASS enc key=00000000..
+  dec cycles=776
+PASS dec key=00000000..
+  enc cycles=576
+PASS enc key=2b7e1516..
+  dec cycles=776
+PASS dec key=2b7e1516..
+PASS zeroize + write-only key/data
+PASS start-while-busy ignored
+tb_aes128 PASS
+- /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_aes128.v:123: Verilog $finish

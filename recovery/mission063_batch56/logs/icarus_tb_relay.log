@@ -1,0 +1,29 @@
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:82: $readmemh(tb/soc_test.hex): Not enough words in the file for the requested range [0:4095].
+ok: reset: state=connected, idle
+ok: reset: coils off
+ok: un-armed CMD rejected (pend)
+ok: un-armed CMD: no pulse, still connected
+ok: irq on reject pend
+ok: reject pend W1C clears
+ok: wrong magic: not armed
+ok: magic arms window
+ok: zc_en: coil waits for zero crossing
+ok: STATUS zc_wait + busy
+ok: pulse fires on zero crossing (reset coil)
+  disconnect pulse width = 60 clk (expect ~50)
+ok: pulse width >= PULSE_MS ticks
+ok: state=disconnected, done pend
+ok: busy CMD rejected during pulse
+ok: op_count = 1
+ok: fb mismatch (welded) -> fault pend, back to idle
+ok: pendings W1C clear
+ok: expired arm: CMD rejected, no pulse
+ok: timeout path: still waiting at 2 ms
+ok: zc timeout fires pulse anyway (disconnect safety)
+ok: state=connected, zc_missed pended
+ok: fb matches state: no fault
+ok: op_count = 2
+ok: coils never both on
+ok: disabled: no coil drive
+tb_relay PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_relay.v:149: $finish called at 4295000 (1ps)

@@ -1,0 +1,16 @@
+  irq_count=3 pend_or=00000028 state_disc=0 state_fin=1 ops=2
+  set_pulses=1 (25002 clk) reset_pulses=1 (25002 clk)
+ok: mailbox magic (fw done)
+ok: 3 relay IRQs via mip[23]+WFI (reject, done, done)
+ok: pendings seen = reject|done, no fault/zc_missed
+ok: state disconnected after CMD 0
+ok: state connected after CMD 1
+ok: op_count = 2
+ok: exactly one reset + one set coil pulse
+ok: coil pulses >= 2 ms programmed (tick-phase quantisation)
+ok: coils never both on
+ok: aux contact ends connected
+ok: cpu not faulted
+ok: cpu back in WFI
+tb_soc_relay PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_soc_relay.v:102: $finish called at 804065000 (1ps)

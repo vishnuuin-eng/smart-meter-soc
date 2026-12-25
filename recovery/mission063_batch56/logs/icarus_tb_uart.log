@@ -1,0 +1,27 @@
+WARNING: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rtl/soc_mem.v:82: $readmemh(tb/soc_test.hex): Not enough words in the file for the requested range [0:4095].
+ok: loopback: rx_ready
+ok: loopback: irq asserted (rx ready)
+ok: loopback: byte0 0x55
+ok: loopback: byte1 0xA3
+ok: loopback: fifo drained
+ok: 7E1: 'A' received
+ok: 7E1: 0x7F received
+ok: 7E1: no error flags
+ok: parity error sticky set
+ok: parity-error byte delivered
+ok: parity sticky W1C cleared
+ok: framing error sticky set
+ok: break sticky set
+ok: framing/break W1C cleared
+ok: false-start glitch: no byte
+ok: overrun: rx level capped at 8
+ok: overrun sticky set
+ok: fifo order 0..7 preserved
+ok: tx: start bit 0
+ok: tx: data 0x96 LSB-first
+ok: tx: stop bit 1
+ok: tx: idle after frame
+  9600 baud start-bit width: 10410 ns (expect ~10413)
+ok: baud: 9600 start bit within 1%
+tb_uart PASS
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/tb/tb_uart.v:180: $finish called at 126115000 (1ps)
