@@ -1,0 +1,28 @@
+m059 pga_gain8 ss 105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ss
+.options temp=105 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/mission058_layout/src/blocks049.spice
+.include /home/hatch/workspace/mission058_layout/src/blocks054.spice
+.include /home/hatch/workspace/mission059_afe_fix/blocks059.spice
+.include /home/hatch/workspace/mission059_afe_fix/driver059.spice
+.include /home/hatch/workspace/mission057_bgcompact/bgcompact.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+Vcm vcm 0 1.65
+Vin inp 0 PULSE(1.65 1.67 5u 10n 10n 20u 40u)
+Xota inp inn out vdd 0 pb_tail pb_fold nb_cascn ota_I
+Rin inn vcm 10k
+Rf out inn 70k
+Cl out 0 3p
+.ic v(out)=1.65 v(inn)=1.65
+.tran 20n 30u uic
+.meas tran out_pre find v(out) at=4.9u
+.meas tran out_1u find v(out) at=6u
+.meas tran out_5u find v(out) at=10u
+.meas tran out_f find v(out) at=24.9u
+.meas tran out_max max v(out) from=5u to=25u
+.end

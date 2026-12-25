@@ -1,0 +1,25 @@
+* Mission058 ldo as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt LDO058 vss vdd nd1c na nb_cascn nd2c ga nd1b pb_fold nd2b nt nd1a fb nd2a vref pb_tail nb no gp out gpass
+M0 ga na no no pfet_03v3 w=10u l=2u m=8
+M1 ga nb_cascn nd2c vss nfet_03v3 w=10u l=3u m=6
+M2 gp gp gp gp pfet_03v3 w=10u l=0.5u m=2
+M3 na na nb nb pfet_03v3 w=10u l=2u m=8
+M4 na nb_cascn nd1c vss nfet_03v3 w=10u l=3u m=6
+M5 nb nb nb nb pfet_03v3 w=10u l=2u m=1
+M6 nb nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M7 nd1a fb nt nt pfet_03v3 w=10u l=2u m=8
+M8 nd1b pb_fold vss vss nfet_03v3 w=10u l=6u m=8
+M9 nd2a vref nt nt pfet_03v3 w=10u l=2u m=8
+M10 nd2b pb_fold vss vss nfet_03v3 w=10u l=6u m=8
+M11 no nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M12 no no no no pfet_03v3 w=10u l=2u m=1
+M13 nt nt nt nt pfet_03v3 w=10u l=2u m=2
+M14 nt pb_tail vdd vdd pfet_03v3 w=10u l=1u m=24
+M15 out gpass vdd vdd pfet_03v3 w=10u l=0.5u m=200
+M16 vdd vdd vdd vdd pfet_03v3 w=10u l=0.5u m=8
+M17 vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+M18 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=2
+M19 vss ga gp gp pfet_03v3 w=10u l=0.5u m=8
+M20 vss vss vss vss nfet_03v3 w=10u l=3u m=2
+M21 vss vss vss vss nfet_03v3 w=10u l=6u m=2
+.ends LDO058

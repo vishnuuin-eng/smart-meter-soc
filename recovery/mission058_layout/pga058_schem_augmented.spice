@@ -1,0 +1,46 @@
+* Mission058 pga as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt PGA058 vss vdd nd1c na nb_cascn nd2c pga_out nd1b pb_fold nd2b nt nd1a g1 nd2a g2 pb_tail nb no inp chop inn chop_b chbr chbr_b cs1 phi_s1 cs2 phi_s2 phi_s1b phi_s2b held phi_h phi_hb
+M0 cs1 phi_h held vss nfet_03v3 w=4u l=0.5u m=4
+M1 cs1 phi_hb held vdd pfet_03v3 w=8u l=0.5u m=4
+M2 cs2 phi_h held vss nfet_03v3 w=4u l=0.5u m=4
+M3 cs2 phi_hb held vdd pfet_03v3 w=8u l=0.5u m=4
+M4 inn chop g1 vdd pfet_03v3 w=2u l=0.5u m=1
+M5 inn chop g2 vss nfet_03v3 w=2u l=0.5u m=1
+M6 inn chop_b g1 vss nfet_03v3 w=2u l=0.5u m=1
+M7 inn chop_b g2 vdd pfet_03v3 w=2u l=0.5u m=1
+M8 inp chop g1 vss nfet_03v3 w=2u l=0.5u m=1
+M9 inp chop g2 vdd pfet_03v3 w=2u l=0.5u m=1
+M10 inp chop_b g1 vdd pfet_03v3 w=2u l=0.5u m=1
+M11 inp chop_b g2 vss nfet_03v3 w=2u l=0.5u m=1
+M12 na na nb nb pfet_03v3 w=10u l=2u m=8
+M13 na nb_cascn nd1c vss nfet_03v3 w=10u l=3u m=6
+M14 nb nb nb nb pfet_03v3 w=10u l=2u m=1
+M15 nb nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M16 nd1a chbr nd1c vss nfet_03v3 w=3u l=0.5u m=1
+M17 nd1a chbr_b nd2c vss nfet_03v3 w=3u l=0.5u m=1
+M18 nd1a g1 nt nt pfet_03v3 w=10u l=2u m=8
+M19 nd1b pb_fold vss vss nfet_03v3 w=10u l=6u m=8
+M20 nd2a chbr nd2c vss nfet_03v3 w=3u l=0.5u m=1
+M21 nd2a chbr_b nd1c vss nfet_03v3 w=3u l=0.5u m=1
+M22 nd2a g2 nt nt pfet_03v3 w=10u l=2u m=8
+M23 nd2b pb_fold vss vss nfet_03v3 w=10u l=6u m=8
+M24 no nb vdd vdd pfet_03v3 w=10u l=2u m=6
+M25 no no no no pfet_03v3 w=10u l=2u m=1
+M26 nt nt nt nt pfet_03v3 w=10u l=2u m=2
+M27 nt pb_tail vdd vdd pfet_03v3 w=10u l=1u m=24
+M28 pga_out na no no pfet_03v3 w=10u l=2u m=8
+M29 pga_out nb_cascn nd2c vss nfet_03v3 w=10u l=3u m=6
+M30 pga_out phi_s1 cs1 vss nfet_03v3 w=4u l=0.5u m=4
+M31 pga_out phi_s1b cs1 vdd pfet_03v3 w=8u l=0.5u m=4
+M32 pga_out phi_s2 cs2 vss nfet_03v3 w=4u l=0.5u m=4
+M33 pga_out phi_s2b cs2 vdd pfet_03v3 w=8u l=0.5u m=4
+M34 vdd vdd vdd vdd pfet_03v3 w=2u l=0.5u m=2
+M35 vdd vdd vdd vdd pfet_03v3 w=8u l=0.5u m=4
+M36 vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+M37 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=2
+M38 vss vss vss vss nfet_03v3 w=2u l=0.5u m=2
+M39 vss vss vss vss nfet_03v3 w=3u l=0.5u m=2
+M40 vss vss vss vss nfet_03v3 w=4u l=0.5u m=4
+M41 vss vss vss vss nfet_03v3 w=10u l=3u m=2
+M42 vss vss vss vss nfet_03v3 w=10u l=6u m=2
+.ends PGA058

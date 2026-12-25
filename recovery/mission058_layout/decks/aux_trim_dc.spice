@@ -1,0 +1,21 @@
+* mission058 post-layout subset tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include /home/hatch/workspace/mission058_layout/src/blocks049.spice
+.include /home/hatch/workspace/mission058_layout/src/blocks054.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+
+* trim unit W0.6 L6, pb_trim_p from ref diode stack approx bias 2.6V labelled
+Vbt pb_trim_p 0 2.6
+Xtr tru pb_trim_p vdd vdd pfet_03v3 w=0.6u l=6u m=1 par=1
+Xsw tru sel tr_busL 0 nfet_03v3 w=0.6u l=0.5u m=1 par=1
+Vsel sel 0 3.3
+Vbus tr_busL 0 1.0
+Cpex tru 0 20f
+.op
+.control
+run
+print v(tru) i(Vbus) i(Vdd)
+.endc
+.end

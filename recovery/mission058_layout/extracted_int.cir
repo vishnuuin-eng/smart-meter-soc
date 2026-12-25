@@ -1,0 +1,91 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 24/12/2026 23:48
+
+* cell INT_SW058
+* pin N1
+* pin N2
+* pin NB1
+* pin NB2
+* pin ND1
+* pin ND2
+* pin NS1
+* pin NS2
+* pin OUT1
+* pin OUT2
+* pin PHI1
+* pin PHI1B
+* pin PHI1E
+* pin PHI1EB
+* pin PHI2
+* pin PHI2B
+* pin PHI2E
+* pin PHI2EB
+* pin RST
+* pin RSTB
+* pin VCM
+* pin VDAC
+* pin VDD
+* pin VIN
+* pin VSS
+.SUBCKT INT_SW058 N1 N2 NB1 NB2 ND1 ND2 NS1 NS2 OUT1 OUT2 PHI1 PHI1B PHI1E
++ PHI1EB PHI2 PHI2B PHI2E PHI2EB RST RSTB VCM VDAC VDD VIN VSS
+* device instance $1 r0 *1 44.65,89.1 pfet_03v3
+M$1 VCM PHI2B ND2 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $3 r0 *1 38.45,89.1 pfet_03v3
+M$3 VDAC PHI1B ND2 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $4 r0 *1 22.95,89.1 pfet_03v3
+M$4 VCM PHI2B NS2 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $5 r0 *1 84.95,89.1 pfet_03v3
+M$5 N2 RSTB OUT2 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $7 r0 *1 53.95,89.1 pfet_03v3
+M$7 VCM PHI1EB NB2 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $11 r0 *1 10.55,89.1 pfet_03v3
+M$11 OUT1 PHI1B NS2 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $13 r0 *1 91.15,89.1 pfet_03v3
+M$13 VDD VDD VDD VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $14 r0 *1 66.35,89.1 pfet_03v3
+M$14 N2 PHI2EB NB2 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $31 r0 *1 47.75,61.4 nfet_03v3
+M$31 VSS VSS VSS VSS nfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $32 r0 *1 16.75,61.4 nfet_03v3
+M$32 VDAC PHI1 ND2 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $33 r0 *1 13.65,61.4 nfet_03v3
+M$33 VCM PHI2 NS2 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $35 r0 *1 22.95,61.4 nfet_03v3
+M$35 VCM PHI2 ND2 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $36 r0 *1 7.45,61.4 nfet_03v3
+M$36 OUT1 PHI1 NS2 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $38 r0 *1 44.65,61.4 nfet_03v3
+M$38 N2 RST OUT2 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $41 r0 *1 32.25,61.4 nfet_03v3
+M$41 VCM PHI1E NB2 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $45 r0 *1 35.35,61.4 nfet_03v3
+M$45 N2 PHI2E NB2 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $47 r0 *1 44.65,33.7 pfet_03v3
+M$47 VCM PHI2B ND1 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $49 r0 *1 38.45,33.7 pfet_03v3
+M$49 VDAC PHI1B ND1 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $50 r0 *1 22.95,33.7 pfet_03v3
+M$50 VCM PHI2B NS1 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $51 r0 *1 84.95,33.7 pfet_03v3
+M$51 N1 RSTB OUT1 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $53 r0 *1 53.95,33.7 pfet_03v3
+M$53 VCM PHI1EB NB1 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $57 r0 *1 10.55,33.7 pfet_03v3
+M$57 VIN PHI1B NS1 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $60 r0 *1 66.35,33.7 pfet_03v3
+M$60 N1 PHI2EB NB1 VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $78 r0 *1 16.75,6 nfet_03v3
+M$78 VDAC PHI1 ND1 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $79 r0 *1 13.65,6 nfet_03v3
+M$79 VCM PHI2 NS1 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $81 r0 *1 22.95,6 nfet_03v3
+M$81 VCM PHI2 ND1 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $82 r0 *1 7.45,6 nfet_03v3
+M$82 VIN PHI1 NS1 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $84 r0 *1 44.65,6 nfet_03v3
+M$84 N1 RST OUT1 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $87 r0 *1 32.25,6 nfet_03v3
+M$87 VCM PHI1E NB1 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $91 r0 *1 35.35,6 nfet_03v3
+M$91 N1 PHI2E NB1 VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+.ENDS INT_SW058

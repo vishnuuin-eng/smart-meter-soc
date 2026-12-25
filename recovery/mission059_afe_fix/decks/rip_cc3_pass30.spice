@@ -1,0 +1,31 @@
+m059 rip cc3_pass30
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=25 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/mission058_layout/src/blocks049.spice
+.include /home/hatch/workspace/mission058_layout/src/blocks054.spice
+.include /home/hatch/workspace/mission059_afe_fix/blocks059.spice
+.include /home/hatch/workspace/mission059_afe_fix/driver059.spice
+.include /home/hatch/workspace/mission059_afe_fix/pga059.spice
+.include /home/hatch/workspace/mission057_bgcompact/bgcompact.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+Vref vref 0 1.216
+Xvcm vref vcmbuf vdd 0 pb_tail pb_fold nb_cascn refgen059 cc=3p rz=1k passm=30 isink=100u
+Riso vcmbuf vcm 200
+Vhi vhi 0 2.05
+Vphi phi 0 PULSE(0 3.3 1u 2n 2n 7.8125u 15.625u)
+Vphib phib 0 PULSE(3.3 0 1u 2n 2n 7.8125u 15.625u)
+Xsw1 x vhi phi phib vdd 0 tg049
+Xsw2 x vcm phib phi vdd 0 tg049
+Csc x vcm 2p
+Cdec vcm 0 20p
+.ic v(vcm)=1.65 v(vcmbuf)=1.65 v(x)=1.65
+.tran 10n 62.5u uic
+.meas tran vcm_max max v(vcm) from=46.875u to=62.5u
+.meas tran vcm_min min v(vcm) from=46.875u to=62.5u
+.meas tran vcm_avg avg v(vcm) from=46.875u to=62.5u
+.end

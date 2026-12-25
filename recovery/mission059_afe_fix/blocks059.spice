@@ -1,0 +1,32 @@
+* Mission059 AFE integration fixes. Local only, production HOLD.
+* Vcm/DAC refs derived from bandgap vref=1.216V (mission057 bgcompact),
+* NOT VDD/2: Vcm = vref*(1+Rtop/Rbot) = 1.216*1.3571 = 1.650V fixed
+* over supply; Vdacp = 2*vref = 2.432V; Vdacn = vref*0.7143 = 0.869V
+* (= 2*Vcm - Vdacp, symmetric +/-0.782V about Vcm).
+* Buffer = ota_I error amp + PMOS pass + NMOS class-A sink (refbuf_b
+* topology, mission049), Miller Cc/Rz. Resistors ideal in sim, ratio
+* only matters; layout = ppolyf_u matched string, 350k/125k class
+* (~3.5uA/string). Error-amp input CM = vref (1.216V), inside PMOS
+* pair range at VDD=3.0; output 1.65V set by divider, not by CM limit.
+.subckt refgen059 vref out vdd vss pb_tail pb_fold nb_cascn
++ params: rtop=125k rbot=350k cc=2p rz=2k isink=30u passm=10
+Xerr fb vref gp vdd vss pb_tail pb_fold nb_cascn ota_I
+Xpass out gp vdd vdd pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+Xsink out gn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xdgn gn gn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Isink vdd gn {isink}
+Rtop out fb {rtop}
+Rbot fb vss {rbot}
+Ccm gp gcm {cc}
+Rzm gcm out {rz}
+.ends refgen059
+
+* Vdacn: divider tap 0.5263*Vcm(buffered) into unity refbuf_b follower.
+* NOT hung on vref: bg vref branch is 6uA class, a 350k string (3.5uA)
+* collapsed vref 1.216->0.938V in first m059 run (measured). vref node
+* is gate-load only; all resistive strings hang on buffered nodes.
+.subckt vdacn059 vcm out vdd vss pb_tail pb_fold nb_cascn
+R1 vcm tap 474k
+R2 tap vss 526k
+Xbuf tap out vdd vss pb_tail pb_fold nb_cascn refbuf_b
+.ends vdacn059

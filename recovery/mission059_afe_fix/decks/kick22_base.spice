@@ -1,0 +1,30 @@
+m059 kick22 base
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=25 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/mission058_layout/src/blocks049.spice
+.include /home/hatch/workspace/mission058_layout/src/blocks054.spice
+.include /home/hatch/workspace/mission059_afe_fix/blocks059.spice
+.include /home/hatch/workspace/mission059_afe_fix/driver059.spice
+.include /home/hatch/workspace/mission059_afe_fix/pga059.spice
+.include /home/hatch/workspace/mission057_bgcompact/bgcompact.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+Vs1 vs1 0 1.66
+Rs1 vs1 inp 5k
+Cs1 inp 0 22p
+Vclk clk 0 PULSE(0 3.3 1u 2n 2n 7.8125u 15.625u)
+Vclkb clkb 0 PULSE(3.3 0 1u 2n 2n 7.8125u 15.625u)
+Xdrv inp out out vdd 0 pb_tail pb_fold nb_cascn clk clkb ota_drv2_chop_x2
+Cl out 0 22p
+.ic v(out)=1.66 v(inp)=1.66
+.tran 10n 62.5u uic
+.meas tran inp_max max v(inp) from=46.875u to=62.5u
+.meas tran inp_min min v(inp) from=46.875u to=62.5u
+.meas tran out_max max v(out) from=46.875u to=62.5u
+.meas tran out_min min v(out) from=46.875u to=62.5u
+.meas tran out_avg avg v(out) from=46.875u to=62.5u
+.end

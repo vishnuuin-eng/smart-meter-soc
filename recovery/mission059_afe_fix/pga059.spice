@@ -1,0 +1,91 @@
+* extracted ota_fcmid_chop (mission044) + tailx2 ota_I variant m059
+.subckt ota_fcmid_chop inp inn out vdd vss pb_tail pb_fold nb_cascn chop chop_b chbr chbr_b nd1c nd2c
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=24 par=24
+Xmp1 nd1a g1 nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmp2 nd2a g2 nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnc1 na nb_cascn nd1c vss nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmnc2 out nb_cascn nd2c vss nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpc1 na na nb nb pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmpc2 out na no no pfet_03v3 w=10u l=2.0u m=8 par=8
+* chop switches/clamps verbatim topology/sizes from core125 ota_chop (mission034 A)
+Xswi1n inp chop g1 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi1p inp chop_b g1 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi2n inn chop_b g1 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi2p inn chop g1 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi3n inn chop g2 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi3p inn chop_b g2 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi4n inp chop_b g2 vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xswi4p inp chop g2 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+Xswm1n nd1a chbr nd1c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm2n nd1a chbr_b nd2c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm3n nd2a chbr nd2c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xswm4n nd2a chbr_b nd1c vss nfet_03v3 w=3.0u l=0.5u m=1 par=1
+Xcla0 nd1a nd1a cla0 vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xcla1 cla0 cla0 vss vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xclb0 nd2a nd2a clb0 vss nfet_03v3 w=10u l=0.5u m=1 par=1
+Xclb1 clb0 clb0 vss vss nfet_03v3 w=10u l=0.5u m=1 par=1
+.ends ota_fcmid_chop
+.subckt ota_I_tailx2 inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=48 par=48
+Xmp1 nd1a inp nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmp2 nd2a inn nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnc1 na nb_cascn nd1a nd1a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmnc2 out nb_cascn nd2a nd2a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpc1 na na nb nb pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmpc2 out na no no pfet_03v3 w=10u l=2.0u m=8 par=8
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+.ends ota_I_tailx2
+.subckt ota_I_mirx2 inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=24 par=24
+Xmp1 nd1a inp nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmp2 nd2a inn nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnc1 na nb_cascn nd1a nd1a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmnc2 out nb_cascn nd2a nd2a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2.0u m=12 par=12
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2.0u m=12 par=12
+Xmpc1 na na nb nb pfet_03v3 w=10u l=2.0u m=16 par=16
+Xmpc2 out na no no pfet_03v3 w=10u l=2.0u m=16 par=16
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+.ends ota_I_mirx2
+.subckt bias059_tailx2 vdd vss pb_tail pb_fold nb_cascn
+.param kscale=1
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=6 par=6
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=6u m=2 par=2
+Xsrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Rnb nb_cascn nxb 90k
+Xdnb nxb nxb vss vss nfet_03v3 w=10u l=8u m=1 par=1
+Cnb nb_cascn vss 10.0p
+Xdiodeb pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Ipb pb_tail vss {9.0u*kscale}
+Ipb2 pb_bias vss {6.0u*kscale}
+Inb vdd pb_fold {11.5u*kscale}
+.ends bias059_tailx2
+.subckt ota_I_mirL4 inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=24 par=24
+Xmp1 nd1a inp nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmp2 nd2a inn nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnc1 na nb_cascn nd1a nd1a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmnc2 out nb_cascn nd2a nd2a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=4.0u m=6 par=6
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=4.0u m=6 par=6
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4.0u m=8 par=8
+Xmpc2 out na no no pfet_03v3 w=10u l=4.0u m=8 par=8
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+.ends ota_I_mirL4

@@ -1,0 +1,506 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 24/12/2026 23:37
+
+* cell OTA_CHOP_TRIM_AUX058
+* pin CHBR
+* pin CHBR_B
+* pin CHOP
+* pin CHOP_B
+* pin CLA0
+* pin CLB0
+* pin DIS_TRIM_B
+* pin EN_B
+* pin G1
+* pin G2
+* pin INN
+* pin INP
+* pin NBIAS
+* pin NBIAS_R
+* pin NB_TRIM_I
+* pin ND1A
+* pin ND1C
+* pin ND2A
+* pin ND2C
+* pin PB_MIR
+* pin PB_TRIM_P
+* pin SEL_D
+* pin SEL_L
+* pin SEL_R
+* pin TRU0
+* pin TRU1
+* pin TRU10
+* pin TRU11
+* pin TRU12
+* pin TRU13
+* pin TRU14
+* pin TRU15
+* pin TRU16
+* pin TRU17
+* pin TRU18
+* pin TRU19
+* pin TRU2
+* pin TRU20
+* pin TRU21
+* pin TRU22
+* pin TRU23
+* pin TRU24
+* pin TRU25
+* pin TRU26
+* pin TRU27
+* pin TRU28
+* pin TRU29
+* pin TRU3
+* pin TRU30
+* pin TRU4
+* pin TRU5
+* pin TRU6
+* pin TRU7
+* pin TRU8
+* pin TRU9
+* pin TR_BUSD
+* pin TR_BUSL
+* pin TR_BUSR
+* pin VDD
+* pin VSS
+.SUBCKT OTA_CHOP_TRIM_AUX058 CHBR CHBR_B CHOP CHOP_B CLA0 CLB0 DIS_TRIM_B EN_B
++ G1 G2 INN INP NBIAS NBIAS_R NB_TRIM_I ND1A ND1C ND2A ND2C PB_MIR PB_TRIM_P
++ SEL_D SEL_L SEL_R TRU0 TRU1 TRU10 TRU11 TRU12 TRU13 TRU14 TRU15 TRU16 TRU17
++ TRU18 TRU19 TRU2 TRU20 TRU21 TRU22 TRU23 TRU24 TRU25 TRU26 TRU27 TRU28 TRU29
++ TRU3 TRU30 TRU4 TRU5 TRU6 TRU7 TRU8 TRU9 TR_BUSD TR_BUSL TR_BUSR VDD VSS
+* device instance $1 r0 *1 69.45,321.6 nfet_03v3
+M$1 VSS VSS VSS VSS nfet_03v3 L=0.5U W=38.8U AS=38.8P AD=38.8P PS=109.6U
++ PD=109.6U
+* device instance $2 r0 *1 66.35,321.6 nfet_03v3
+M$2 TRU30 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $3 r0 *1 60.15,321.6 nfet_03v3
+M$3 TRU30 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $4 r0 *1 57.05,321.6 nfet_03v3
+M$4 TRU29 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $5 r0 *1 50.85,321.6 nfet_03v3
+M$5 TRU29 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $6 r0 *1 47.75,321.6 nfet_03v3
+M$6 TRU28 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $7 r0 *1 44.65,321.6 nfet_03v3
+M$7 TRU28 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $8 r0 *1 13.65,321.6 nfet_03v3
+M$8 TRU25 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $9 r0 *1 10.55,321.6 nfet_03v3
+M$9 TRU24 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $10 r0 *1 16.75,321.6 nfet_03v3
+M$10 TRU25 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $11 r0 *1 7.45,321.6 nfet_03v3
+M$11 TRU24 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $12 r0 *1 19.85,321.6 nfet_03v3
+M$12 TRU25 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $13 r0 *1 41.55,321.6 nfet_03v3
+M$13 TRU28 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $14 r0 *1 22.95,321.6 nfet_03v3
+M$14 TRU26 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $15 r0 *1 63.25,321.6 nfet_03v3
+M$15 TRU30 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $16 r0 *1 4.35,321.6 nfet_03v3
+M$16 TRU24 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $17 r0 *1 32.25,321.6 nfet_03v3
+M$17 TRU27 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $18 r0 *1 53.95,321.6 nfet_03v3
+M$18 TRU29 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $20 r0 *1 26.05,321.6 nfet_03v3
+M$20 TRU26 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $21 r0 *1 29.15,321.6 nfet_03v3
+M$21 TRU26 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $22 r0 *1 35.35,321.6 nfet_03v3
+M$22 TRU27 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $23 r0 *1 38.45,321.6 nfet_03v3
+M$23 TRU27 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $24 r0 *1 72.8,301.8 pfet_03v3
+M$24 VDD VDD VDD VDD pfet_03v3 L=6U W=7.2U AS=7.2P AD=7.2P PS=38.4U PD=38.4U
+* device instance $25 r0 *1 64.2,301.8 pfet_03v3
+M$25 TRU30 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $26 r0 *1 55.6,301.8 pfet_03v3
+M$26 TRU29 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $28 r0 *1 47,301.8 pfet_03v3
+M$28 TRU28 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $29 r0 *1 12.6,301.8 pfet_03v3
+M$29 TRU24 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $30 r0 *1 21.2,301.8 pfet_03v3
+M$30 TRU25 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $31 r0 *1 29.8,301.8 pfet_03v3
+M$31 TRU26 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $32 r0 *1 38.4,301.8 pfet_03v3
+M$32 TRU27 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $34 r0 *1 72.55,274.2 nfet_03v3
+M$34 TRU23 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $35 r0 *1 69.45,274.2 nfet_03v3
+M$35 TRU23 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $36 r0 *1 75.65,274.2 nfet_03v3
+M$36 TRU23 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $37 r0 *1 66.35,274.2 nfet_03v3
+M$37 TRU22 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $38 r0 *1 60.15,274.2 nfet_03v3
+M$38 TRU22 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $39 r0 *1 57.05,274.2 nfet_03v3
+M$39 TRU21 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $40 r0 *1 50.85,274.2 nfet_03v3
+M$40 TRU21 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $41 r0 *1 47.75,274.2 nfet_03v3
+M$41 TRU20 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $42 r0 *1 44.65,274.2 nfet_03v3
+M$42 TRU20 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $43 r0 *1 13.65,274.2 nfet_03v3
+M$43 TRU17 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $44 r0 *1 10.55,274.2 nfet_03v3
+M$44 TRU16 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $45 r0 *1 16.75,274.2 nfet_03v3
+M$45 TRU17 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $46 r0 *1 7.45,274.2 nfet_03v3
+M$46 TRU16 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $47 r0 *1 19.85,274.2 nfet_03v3
+M$47 TRU17 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $48 r0 *1 41.55,274.2 nfet_03v3
+M$48 TRU20 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $49 r0 *1 22.95,274.2 nfet_03v3
+M$49 TRU18 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $50 r0 *1 63.25,274.2 nfet_03v3
+M$50 TRU22 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $51 r0 *1 4.35,274.2 nfet_03v3
+M$51 TRU16 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $52 r0 *1 32.25,274.2 nfet_03v3
+M$52 TRU19 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $53 r0 *1 53.95,274.2 nfet_03v3
+M$53 TRU21 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $55 r0 *1 26.05,274.2 nfet_03v3
+M$55 TRU18 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $56 r0 *1 29.15,274.2 nfet_03v3
+M$56 TRU18 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $57 r0 *1 35.35,274.2 nfet_03v3
+M$57 TRU19 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $58 r0 *1 38.45,274.2 nfet_03v3
+M$58 TRU19 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $60 r0 *1 72.8,253.1 pfet_03v3
+M$60 TRU23 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $61 r0 *1 64.2,253.1 pfet_03v3
+M$61 TRU22 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $62 r0 *1 55.6,253.1 pfet_03v3
+M$62 TRU21 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $64 r0 *1 47,253.1 pfet_03v3
+M$64 TRU20 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $65 r0 *1 12.6,253.1 pfet_03v3
+M$65 TRU16 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $66 r0 *1 21.2,253.1 pfet_03v3
+M$66 TRU17 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $67 r0 *1 29.8,253.1 pfet_03v3
+M$67 TRU18 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $68 r0 *1 38.4,253.1 pfet_03v3
+M$68 TRU19 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $70 r0 *1 72.55,225.5 nfet_03v3
+M$70 TRU15 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $71 r0 *1 69.45,225.5 nfet_03v3
+M$71 TRU15 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $72 r0 *1 75.65,225.5 nfet_03v3
+M$72 TRU15 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $73 r0 *1 66.35,225.5 nfet_03v3
+M$73 TRU14 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $74 r0 *1 60.15,225.5 nfet_03v3
+M$74 TRU14 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $75 r0 *1 57.05,225.5 nfet_03v3
+M$75 TRU13 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $76 r0 *1 50.85,225.5 nfet_03v3
+M$76 TRU13 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $77 r0 *1 47.75,225.5 nfet_03v3
+M$77 TRU12 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $78 r0 *1 44.65,225.5 nfet_03v3
+M$78 TRU12 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $79 r0 *1 13.65,225.5 nfet_03v3
+M$79 TRU9 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $80 r0 *1 10.55,225.5 nfet_03v3
+M$80 TRU8 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $81 r0 *1 16.75,225.5 nfet_03v3
+M$81 TRU9 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $82 r0 *1 7.45,225.5 nfet_03v3
+M$82 TRU8 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $83 r0 *1 19.85,225.5 nfet_03v3
+M$83 TRU9 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $84 r0 *1 41.55,225.5 nfet_03v3
+M$84 TRU12 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $85 r0 *1 22.95,225.5 nfet_03v3
+M$85 TRU10 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $86 r0 *1 63.25,225.5 nfet_03v3
+M$86 TRU14 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $87 r0 *1 4.35,225.5 nfet_03v3
+M$87 TRU8 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $88 r0 *1 32.25,225.5 nfet_03v3
+M$88 TRU11 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $89 r0 *1 53.95,225.5 nfet_03v3
+M$89 TRU13 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $91 r0 *1 26.05,225.5 nfet_03v3
+M$91 TRU10 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $92 r0 *1 29.15,225.5 nfet_03v3
+M$92 TRU10 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $93 r0 *1 35.35,225.5 nfet_03v3
+M$93 TRU11 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $94 r0 *1 38.45,225.5 nfet_03v3
+M$94 TRU11 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $96 r0 *1 72.8,204.4 pfet_03v3
+M$96 TRU15 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $97 r0 *1 64.2,204.4 pfet_03v3
+M$97 TRU14 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $98 r0 *1 55.6,204.4 pfet_03v3
+M$98 TRU13 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $100 r0 *1 47,204.4 pfet_03v3
+M$100 TRU12 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $101 r0 *1 12.6,204.4 pfet_03v3
+M$101 TRU8 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $102 r0 *1 21.2,204.4 pfet_03v3
+M$102 TRU9 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $103 r0 *1 29.8,204.4 pfet_03v3
+M$103 TRU10 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $104 r0 *1 38.4,204.4 pfet_03v3
+M$104 TRU11 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $106 r0 *1 72.55,176.8 nfet_03v3
+M$106 TRU7 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $107 r0 *1 69.45,176.8 nfet_03v3
+M$107 TRU7 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $108 r0 *1 75.65,176.8 nfet_03v3
+M$108 TRU7 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $109 r0 *1 66.35,176.8 nfet_03v3
+M$109 TRU6 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $110 r0 *1 60.15,176.8 nfet_03v3
+M$110 TRU6 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $111 r0 *1 57.05,176.8 nfet_03v3
+M$111 TRU5 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $112 r0 *1 50.85,176.8 nfet_03v3
+M$112 TRU5 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $113 r0 *1 47.75,176.8 nfet_03v3
+M$113 TRU4 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $114 r0 *1 44.65,176.8 nfet_03v3
+M$114 TRU4 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $115 r0 *1 13.65,176.8 nfet_03v3
+M$115 TRU1 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $116 r0 *1 10.55,176.8 nfet_03v3
+M$116 TRU0 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $117 r0 *1 16.75,176.8 nfet_03v3
+M$117 TRU1 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $118 r0 *1 7.45,176.8 nfet_03v3
+M$118 TRU0 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $119 r0 *1 19.85,176.8 nfet_03v3
+M$119 TRU1 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $120 r0 *1 41.55,176.8 nfet_03v3
+M$120 TRU4 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $121 r0 *1 22.95,176.8 nfet_03v3
+M$121 TRU2 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $122 r0 *1 63.25,176.8 nfet_03v3
+M$122 TRU6 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $123 r0 *1 4.35,176.8 nfet_03v3
+M$123 TRU0 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $124 r0 *1 32.25,176.8 nfet_03v3
+M$124 TRU3 SEL_L TR_BUSL VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $125 r0 *1 53.95,176.8 nfet_03v3
+M$125 TRU5 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $127 r0 *1 26.05,176.8 nfet_03v3
+M$127 TRU2 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $128 r0 *1 29.15,176.8 nfet_03v3
+M$128 TRU2 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $129 r0 *1 35.35,176.8 nfet_03v3
+M$129 TRU3 SEL_R TR_BUSR VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $130 r0 *1 38.45,176.8 nfet_03v3
+M$130 TRU3 SEL_D TR_BUSD VSS nfet_03v3 L=0.5U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $132 r0 *1 72.8,155.7 pfet_03v3
+M$132 TRU7 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $133 r0 *1 64.2,155.7 pfet_03v3
+M$133 TRU6 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $134 r0 *1 55.6,155.7 pfet_03v3
+M$134 TRU5 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $136 r0 *1 47,155.7 pfet_03v3
+M$136 TRU4 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $137 r0 *1 12.6,155.7 pfet_03v3
+M$137 TRU0 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $138 r0 *1 21.2,155.7 pfet_03v3
+M$138 TRU1 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $139 r0 *1 29.8,155.7 pfet_03v3
+M$139 TRU2 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $140 r0 *1 38.4,155.7 pfet_03v3
+M$140 TRU3 PB_TRIM_P VDD VDD pfet_03v3 L=6U W=0.6U AS=0.6P AD=0.6P PS=3.2U
++ PD=3.2U
+* device instance $142 r0 *1 13.65,139.1 nfet_03v3
+M$142 NB_TRIM_I EN_B VSS VSS nfet_03v3 L=0.5U W=4U AS=4P AD=4P PS=12U PD=12U
+* device instance $143 r0 *1 7.45,139.1 nfet_03v3
+M$143 NBIAS_R DIS_TRIM_B NBIAS VSS nfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $145 r0 *1 4.35,139.1 nfet_03v3
+M$145 EN_B DIS_TRIM_B VSS VSS nfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $147 r0 *1 13.65,123.1 pfet_03v3
+M$147 VDD VDD VDD VDD pfet_03v3 L=0.5U W=8U AS=8P AD=8P PS=24U PD=24U
+* device instance $148 r0 *1 7.45,123.1 pfet_03v3
+M$148 EN_B DIS_TRIM_B VDD VDD pfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $149 r0 *1 10.55,123.1 pfet_03v3
+M$149 PB_MIR DIS_TRIM_B VDD VDD pfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $150 r0 *1 4.35,123.1 pfet_03v3
+M$150 PB_TRIM_P DIS_TRIM_B VDD VDD pfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $152 r0 *1 57.45,109.6 nfet_03v3
+M$152 VSS VSS VSS VSS nfet_03v3 L=7.9U W=4.4U AS=4.4P AD=4.4P PS=12.8U PD=12.8U
+* device instance $153 r0 *1 46.95,109.6 nfet_03v3
+M$153 NB_TRIM_I NB_TRIM_I VSS VSS nfet_03v3 L=7.9U W=4.4U AS=4.4P AD=4.4P
++ PS=12.8U PD=12.8U
+* device instance $155 r0 *1 25.95,109.6 nfet_03v3
+M$155 PB_TRIM_P NB_TRIM_I VSS VSS nfet_03v3 L=7.9U W=4.4U AS=4.4P AD=4.4P
++ PS=12.8U PD=12.8U
+* device instance $159 r0 *1 141.6,96.8 pfet_03v3
+M$159 NB_TRIM_I PB_MIR VDD VDD pfet_03v3 L=6U W=9.6U AS=9.6P AD=9.6P PS=51.2U
++ PD=51.2U
+* device instance $177 r0 *1 141.6,86.1 pfet_03v3
+M$177 PB_TRIM_P PB_TRIM_P VDD VDD pfet_03v3 L=6U W=9.6U AS=9.6P AD=9.6P
++ PS=51.2U PD=51.2U
+* device instance $194 r0 *1 13.65,66.8 nfet_03v3
+M$194 CLB0 CLB0 VSS VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $195 r0 *1 10.55,66.8 nfet_03v3
+M$195 ND2A ND2A CLB0 VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $196 r0 *1 7.45,66.8 nfet_03v3
+M$196 CLA0 CLA0 VSS VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $198 r0 *1 4.35,66.8 nfet_03v3
+M$198 ND1A ND1A CLA0 VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $200 r0 *1 13.65,43.7 nfet_03v3
+M$200 ND2A CHBR_B ND1C VSS nfet_03v3 L=0.5U W=3U AS=3P AD=3P PS=8U PD=8U
+* device instance $201 r0 *1 10.55,43.7 nfet_03v3
+M$201 ND2A CHBR ND2C VSS nfet_03v3 L=0.5U W=3U AS=3P AD=3P PS=8U PD=8U
+* device instance $202 r0 *1 7.45,43.7 nfet_03v3
+M$202 ND1A CHBR_B ND2C VSS nfet_03v3 L=0.5U W=3U AS=3P AD=3P PS=8U PD=8U
+* device instance $203 r0 *1 4.35,43.7 nfet_03v3
+M$203 ND1A CHBR ND1C VSS nfet_03v3 L=0.5U W=3U AS=3P AD=3P PS=8U PD=8U
+* device instance $207 r0 *1 13.65,24.6 pfet_03v3
+M$207 INP CHOP G2 VDD pfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $208 r0 *1 7.45,24.6 pfet_03v3
+M$208 INN CHOP G1 VDD pfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $209 r0 *1 10.55,24.6 pfet_03v3
+M$209 INN CHOP_B G2 VDD pfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $210 r0 *1 4.35,24.6 pfet_03v3
+M$210 INP CHOP_B G1 VDD pfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $213 r0 *1 13.65,6 nfet_03v3
+M$213 INP CHOP_B G2 VSS nfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $214 r0 *1 7.45,6 nfet_03v3
+M$214 INN CHOP_B G1 VSS nfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $215 r0 *1 10.55,6 nfet_03v3
+M$215 INN CHOP G2 VSS nfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+* device instance $216 r0 *1 4.35,6 nfet_03v3
+M$216 INP CHOP G1 VSS nfet_03v3 L=0.5U W=2U AS=2P AD=2P PS=6U PD=6U
+.ENDS OTA_CHOP_TRIM_AUX058

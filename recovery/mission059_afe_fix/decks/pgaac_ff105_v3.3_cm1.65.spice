@@ -1,0 +1,26 @@
+m059 pga_ac ff 105 3.3 cm1.65
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ff
+.options temp=105 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/mission058_layout/src/blocks049.spice
+.include /home/hatch/workspace/mission058_layout/src/blocks054.spice
+.include /home/hatch/workspace/mission059_afe_fix/blocks059.spice
+.include /home/hatch/workspace/mission059_afe_fix/driver059.spice
+.include /home/hatch/workspace/mission057_bgcompact/bgcompact.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+Vin inp 0 1.65 ac 0.5
+Vinn inn 0 1.65 ac -0.5
+Xota inp inn out vdd 0 pb_tail pb_fold nb_cascn ota_I
+Cl out 0 3p
+.control
+op
+print v(out) v(xota.nt) v(xota.nd1a) v(xota.na) i(Vdd)
+ac dec 20 10 100Meg
+meas ac gain_db max vdb(out) from=10 to=100Meg
+meas ac ugb when vdb(out)=0 from=10 to=100Meg
+.endc
+.end

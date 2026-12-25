@@ -1,0 +1,51 @@
+* Mission054 blocks. ldo054 = ldo051 + series gate damping Rg (buffer
+* source gp -> pass gate gpass), Cff to gpass, optional out->gpass
+* damping cap cfo, optional fb->out cfb. All params swept in TB.
+.subckt ldo054 vref out vdd vss pb_tail pb_fold nb_cascn
+.param cc=2p rz=1k cff=10p cfb=2p ibuf=100u passm=50 bufm=2 rg=0.01 cfo=0.01p
+Xerr fb vref ga vdd vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd gp {ibuf}
+Rg gp gpass {rg}
+Xpass out gpass vdd vdd pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+R1 out fb 1.05meg
+R2 fb vss 1meg
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vdd gpass {cff}
+Cfb fb out {cfb}
+Cfo out gpass {cfo}
+.ends ldo054
+
+* ota_drv2_chop scaled x2/x4 (all core m doubled/quadrupled, chop TG
+* switches W20->40/80): proper bias scaling vs drv_bias resistor change
+* which shifted bias_gen_lp operating point (measured worse, run054 drv).
+.subckt ota_drv2_chop_x2 inp inn out vdd vss pb_tail pb_fold nb_cascn clk clkb
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 a1 g1 nt nt pfet_03v3 w=10u l=4u m=96 par=96
+Xmp2 a2 g2 nt nt pfet_03v3 w=10u l=4u m=96 par=96
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=4u m=24 par=24
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=4u m=24 par=24
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=16 par=16
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=16 par=16
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=4u m=16 par=16
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=4u m=16 par=16
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=32 par=32
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=32 par=32
+Xswi1n inp clk g1 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswi1p inp clkb g1 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswi2n inn clk g2 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswi2p inn clkb g2 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswi3n inp clkb g2 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswi3p inp clk g2 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswi4n inn clkb g1 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswi4p inn clk g1 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd1n a1 clk nd1 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd1p a1 clkb nd1 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd2n a2 clk nd2 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd2p a2 clkb nd2 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd3n a1 clkb nd2 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd3p a1 clk nd2 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd4n a2 clkb nd1 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd4p a2 clk nd1 vdd pfet_03v3 w=40u l=1u m=1 par=1
+.ends ota_drv2_chop_x2

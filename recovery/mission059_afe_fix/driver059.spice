@@ -1,0 +1,68 @@
+* Mission059 LPF driver chop-kickback variants. Base = mission054
+* ota_drv2_chop_x2 (input chop TG W40/L1 x8: huge channel charge into
+* PGA/LPF source node). Fix: input switches W40->W4 (gate load only,
+* Ron still << source R, tau=Ron*Cgate(ns) << chop half-period),
+* branch switches unchanged W40; dummy variant adds half-size dummy
+* TGs on inp/inn with opposite clock for charge cancellation.
+.subckt ota_drv059_small inp inn out vdd vss pb_tail pb_fold nb_cascn clk clkb
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 a1 g1 nt nt pfet_03v3 w=10u l=4u m=96 par=96
+Xmp2 a2 g2 nt nt pfet_03v3 w=10u l=4u m=96 par=96
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=4u m=24 par=24
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=4u m=24 par=24
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=16 par=16
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=16 par=16
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=4u m=16 par=16
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=4u m=16 par=16
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=32 par=32
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=32 par=32
+Xswi1n inp clk g1 vss nfet_03v3 w=4u l=1u m=1 par=1
+Xswi1p inp clkb g1 vdd pfet_03v3 w=4u l=1u m=1 par=1
+Xswi2n inn clk g2 vss nfet_03v3 w=4u l=1u m=1 par=1
+Xswi2p inn clkb g2 vdd pfet_03v3 w=4u l=1u m=1 par=1
+Xswi3n inp clkb g2 vss nfet_03v3 w=4u l=1u m=1 par=1
+Xswi3p inp clk g2 vdd pfet_03v3 w=4u l=1u m=1 par=1
+Xswi4n inn clkb g1 vss nfet_03v3 w=4u l=1u m=1 par=1
+Xswi4p inn clk g1 vdd pfet_03v3 w=4u l=1u m=1 par=1
+Xswd1n a1 clk nd1 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd1p a1 clkb nd1 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd2n a2 clk nd2 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd2p a2 clkb nd2 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd3n a1 clkb nd2 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd3p a1 clk nd2 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd4n a2 clkb nd1 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd4p a2 clk nd1 vdd pfet_03v3 w=40u l=1u m=1 par=1
+.ends ota_drv059_small
+.subckt ota_drv059_small_dummy inp inn out vdd vss pb_tail pb_fold nb_cascn clk clkb
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8 par=8
+Xmp1 a1 g1 nt nt pfet_03v3 w=10u l=4u m=96 par=96
+Xmp2 a2 g2 nt nt pfet_03v3 w=10u l=4u m=96 par=96
+Xmnf1 nd1 pb_fold vss vss nfet_03v3 w=10u l=4u m=24 par=24
+Xmnf2 nd2 pb_fold vss vss nfet_03v3 w=10u l=4u m=24 par=24
+Xmnc1 na nb_cascn nd1 nd1 nfet_03v3 w=10u l=4u m=16 par=16
+Xmnc2 out nb_cascn nd2 nd2 nfet_03v3 w=10u l=4u m=16 par=16
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=4u m=16 par=16
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=4u m=16 par=16
+Xmpc1 na na nb nb pfet_03v3 w=10u l=4u m=32 par=32
+Xmpc2 out na no no pfet_03v3 w=10u l=4u m=32 par=32
+Xswi1n inp clk g1 vss nfet_03v3 w=4u l=1u m=1 par=1
+Xswi1p inp clkb g1 vdd pfet_03v3 w=4u l=1u m=1 par=1
+Xswi2n inn clk g2 vss nfet_03v3 w=4u l=1u m=1 par=1
+Xswi2p inn clkb g2 vdd pfet_03v3 w=4u l=1u m=1 par=1
+Xswi3n inp clkb g2 vss nfet_03v3 w=4u l=1u m=1 par=1
+Xswi3p inp clk g2 vdd pfet_03v3 w=4u l=1u m=1 par=1
+Xswi4n inn clkb g1 vss nfet_03v3 w=4u l=1u m=1 par=1
+Xswi4p inn clk g1 vdd pfet_03v3 w=4u l=1u m=1 par=1
+Xswd1n a1 clk nd1 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd1p a1 clkb nd1 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd2n a2 clk nd2 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd2p a2 clkb nd2 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd3n a1 clkb nd2 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd3p a1 clk nd2 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xswd4n a2 clkb nd1 vss nfet_03v3 w=40u l=1u m=1 par=1
+Xswd4p a2 clk nd1 vdd pfet_03v3 w=40u l=1u m=1 par=1
+Xduminpn inp clkb inp vss nfet_03v3 w=2u l=1u m=1 par=1
+Xduminpp inp clk inp vdd pfet_03v3 w=2u l=1u m=1 par=1
+Xduminnn inn clk inn vss nfet_03v3 w=2u l=1u m=1 par=1
+Xduminnp inn clkb inn vdd pfet_03v3 w=2u l=1u m=1 par=1
+.ends ota_drv059_small_dummy

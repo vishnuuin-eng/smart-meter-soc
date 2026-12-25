@@ -1,0 +1,26 @@
+* Mission058 ref as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt REF_HYBRID058 vss vdd nd1c na nb_cascn nd2c gp nd1b pb_fold nd2b nt nd1a out nd2a inp pb_tail nb no gn
+M0 gn gn vss vss nfet_03v3 w=10u l=2u m=1
+M1 gp na no no pfet_03v3 w=10u l=2u m=4
+M2 gp nb_cascn nd2c vss nfet_03v3 w=10u l=3u m=3
+M3 na na nb nb pfet_03v3 w=10u l=2u m=4
+M4 na nb_cascn nd1c vss nfet_03v3 w=10u l=3u m=3
+M5 nb nb nb nb pfet_03v3 w=10u l=2u m=1
+M6 nb nb vdd vdd pfet_03v3 w=10u l=2u m=3
+M7 nd1a out nt nt pfet_03v3 w=10u l=2u m=4
+M8 nd1b pb_fold vss vss nfet_03v3 w=10u l=6u m=4
+M9 nd2a inp nt nt pfet_03v3 w=10u l=2u m=4
+M10 nd2b pb_fold vss vss nfet_03v3 w=10u l=6u m=4
+M11 no nb vdd vdd pfet_03v3 w=10u l=2u m=3
+M12 no no no no pfet_03v3 w=10u l=2u m=1
+M13 nt nt nt nt pfet_03v3 w=10u l=2u m=2
+M14 nt pb_tail vdd vdd pfet_03v3 w=10u l=1u m=12
+M15 out gn vss vss nfet_03v3 w=10u l=2u m=1
+M16 out gp vdd vdd pfet_03v3 w=10u l=0.5u m=5
+M17 vdd vdd vdd vdd pfet_03v3 w=10u l=0.5u m=2
+M18 vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+M19 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=2
+M20 vss vss vss vss nfet_03v3 w=10u l=2u m=2
+M21 vss vss vss vss nfet_03v3 w=10u l=3u m=2
+M22 vss vss vss vss nfet_03v3 w=10u l=6u m=2
+.ends REF_HYBRID058

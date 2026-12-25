@@ -1,0 +1,38 @@
+* Mission058 driver as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt DRIVER_X2_058 vss vdd nd1 na nb_cascn nd2 out pb_fold nt a1 g1 a2 g2 pb_tail nb no inp clk inn clkb
+M0 a1 clk nd1 vss nfet_03v3 w=10u l=1u m=4
+M1 a1 clk nd2 vdd pfet_03v3 w=10u l=1u m=4
+M2 a1 clkb nd1 vdd pfet_03v3 w=10u l=1u m=4
+M3 a1 clkb nd2 vss nfet_03v3 w=10u l=1u m=4
+M4 a1 g1 nt nt pfet_03v3 w=10u l=4u m=96
+M5 a2 clk nd1 vdd pfet_03v3 w=10u l=1u m=4
+M6 a2 clk nd2 vss nfet_03v3 w=10u l=1u m=4
+M7 a2 clkb nd1 vss nfet_03v3 w=10u l=1u m=4
+M8 a2 clkb nd2 vdd pfet_03v3 w=10u l=1u m=4
+M9 a2 g2 nt nt pfet_03v3 w=10u l=4u m=96
+M10 inn clk g1 vdd pfet_03v3 w=10u l=1u m=4
+M11 inn clk g2 vss nfet_03v3 w=10u l=1u m=4
+M12 inn clkb g1 vss nfet_03v3 w=10u l=1u m=4
+M13 inn clkb g2 vdd pfet_03v3 w=10u l=1u m=4
+M14 inp clk g1 vss nfet_03v3 w=10u l=1u m=4
+M15 inp clk g2 vdd pfet_03v3 w=10u l=1u m=4
+M16 inp clkb g1 vdd pfet_03v3 w=10u l=1u m=4
+M17 inp clkb g2 vss nfet_03v3 w=10u l=1u m=4
+M18 na na nb nb pfet_03v3 w=10u l=4u m=32
+M19 na nb_cascn nd1 vss nfet_03v3 w=10u l=4u m=16
+M20 nb nb nb nb pfet_03v3 w=10u l=4u m=1
+M21 nb nb vdd vdd pfet_03v3 w=10u l=4u m=16
+M22 nd1 pb_fold vss vss nfet_03v3 w=10u l=4u m=24
+M23 nd2 pb_fold vss vss nfet_03v3 w=10u l=4u m=24
+M24 no nb vdd vdd pfet_03v3 w=10u l=4u m=16
+M25 no no no no pfet_03v3 w=10u l=4u m=1
+M26 nt nt nt nt pfet_03v3 w=10u l=4u m=8
+M27 nt pb_tail vdd vdd pfet_03v3 w=10u l=2u m=8
+M28 out na no no pfet_03v3 w=10u l=4u m=32
+M29 out nb_cascn nd2 vss nfet_03v3 w=10u l=4u m=16
+M30 vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+M31 vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=2
+M32 vdd vdd vdd vdd pfet_03v3 w=10u l=4u m=2
+M33 vss vss vss vss nfet_03v3 w=10u l=1u m=2
+M34 vss vss vss vss nfet_03v3 w=10u l=4u m=4
+.ends DRIVER_X2_058

@@ -1,0 +1,21 @@
+* mission058 post-layout subset tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.include /home/hatch/workspace/mission058_layout/src/blocks049.spice
+.include /home/hatch/workspace/mission058_layout/src/blocks054.spice
+Vdd vdd 0 3.3
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+
+Vin vin 0 1.85
+Vphi phi1 0 3.3
+Vphib phi1b 0 0
+Xtg ns vin phi1 phi1b vdd 0 tg049
+Rload ns vcm 10k
+Vcm vcm 0 1.65
+Cpex ns 0 50f
+.op
+.control
+run
+print v(ns) i(Vdd)
+.endc
+.end

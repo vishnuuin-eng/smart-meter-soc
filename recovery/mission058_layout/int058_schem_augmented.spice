@@ -1,0 +1,33 @@
+* Mission058 int as-laid augmented LVS schematic (dummies incl, bulk as laid)
+.subckt INT_SW058 vss vdd ns1 vin phi1 vcm phi2 nd1 vdac nb1 phi1e n1 phi2e out1 rst phi1b phi2b phi1eb phi2eb rstb ns2 nd2 nb2 n2 out2
+M0 n1 phi2e nb1 vss nfet_03v3 w=2u l=0.5u m=2
+M1 n1 phi2eb nb1 vdd pfet_03v3 w=2u l=0.5u m=4
+M2 n1 rst out1 vss nfet_03v3 w=2u l=0.5u m=2
+M3 n1 rstb out1 vdd pfet_03v3 w=2u l=0.5u m=4
+M4 n2 phi2e nb2 vss nfet_03v3 w=2u l=0.5u m=2
+M5 n2 phi2eb nb2 vdd pfet_03v3 w=2u l=0.5u m=4
+M6 n2 rst out2 vss nfet_03v3 w=2u l=0.5u m=2
+M7 n2 rstb out2 vdd pfet_03v3 w=2u l=0.5u m=4
+M8 out1 phi1 ns2 vss nfet_03v3 w=2u l=0.5u m=2
+M9 out1 phi1b ns2 vdd pfet_03v3 w=2u l=0.5u m=4
+M10 vcm phi1e nb1 vss nfet_03v3 w=2u l=0.5u m=2
+M11 vcm phi1e nb2 vss nfet_03v3 w=2u l=0.5u m=2
+M12 vcm phi1eb nb1 vdd pfet_03v3 w=2u l=0.5u m=4
+M13 vcm phi1eb nb2 vdd pfet_03v3 w=2u l=0.5u m=4
+M14 vcm phi2 nd1 vss nfet_03v3 w=2u l=0.5u m=2
+M15 vcm phi2 nd2 vss nfet_03v3 w=2u l=0.5u m=2
+M16 vcm phi2 ns1 vss nfet_03v3 w=2u l=0.5u m=2
+M17 vcm phi2 ns2 vss nfet_03v3 w=2u l=0.5u m=2
+M18 vcm phi2b nd1 vdd pfet_03v3 w=2u l=0.5u m=4
+M19 vcm phi2b nd2 vdd pfet_03v3 w=2u l=0.5u m=4
+M20 vcm phi2b ns1 vdd pfet_03v3 w=2u l=0.5u m=4
+M21 vcm phi2b ns2 vdd pfet_03v3 w=2u l=0.5u m=4
+M22 vdac phi1 nd1 vss nfet_03v3 w=2u l=0.5u m=2
+M23 vdac phi1 nd2 vss nfet_03v3 w=2u l=0.5u m=2
+M24 vdac phi1b nd1 vdd pfet_03v3 w=2u l=0.5u m=4
+M25 vdac phi1b nd2 vdd pfet_03v3 w=2u l=0.5u m=4
+M26 vdd vdd vdd vdd pfet_03v3 w=2u l=0.5u m=4
+M27 vin phi1 ns1 vss nfet_03v3 w=2u l=0.5u m=2
+M28 vin phi1b ns1 vdd pfet_03v3 w=2u l=0.5u m=4
+M29 vss vss vss vss nfet_03v3 w=2u l=0.5u m=4
+.ends INT_SW058

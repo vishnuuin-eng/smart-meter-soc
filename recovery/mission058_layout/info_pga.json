@@ -1,0 +1,298 @@
+{
+ "block": "pga",
+ "top": "PGA058",
+ "fill": false,
+ "rows": {
+  "NCASC": {
+   "fingers": 14,
+   "L": 3,
+   "pmos": false,
+   "w_um": 77.8,
+   "y": 5.0,
+   "nets": [
+    "vss",
+    "nd1c",
+    "na",
+    "nb_cascn",
+    "nd2c",
+    "pga_out"
+   ],
+   "assign": "DABBAABBAABBAD"
+  },
+  "FOLD": {
+   "fingers": 18,
+   "L": 6,
+   "pmos": false,
+   "w_um": 154.2,
+   "y": 30.3,
+   "nets": [
+    "vss",
+    "nd1b",
+    "pb_fold",
+    "nd2b"
+   ],
+   "assign": "DAAAABBBBBBBBAAAAD"
+  },
+  "INP": {
+   "fingers": 18,
+   "L": 2,
+   "pmos": true,
+   "w_um": 82.2,
+   "y": 53.0,
+   "nets": [
+    "nt",
+    "nd1a",
+    "g1",
+    "nd2a",
+    "g2"
+   ],
+   "assign": "DABBAABBAABBAABBAD"
+  },
+  "TAIL": {
+   "fingers": 26,
+   "L": 1,
+   "pmos": true,
+   "w_um": 93.0,
+   "y": 77.0,
+   "nets": [
+    "vdd",
+    "nt",
+    "pb_tail"
+   ],
+   "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAD"
+  },
+  "PMIR": {
+   "fingers": 14,
+   "L": 2,
+   "pmos": true,
+   "w_um": 63.8,
+   "y": 98.4,
+   "nets": [
+    "vdd",
+    "nb",
+    "no"
+   ],
+   "assign": "DABBAABBAABBAD"
+  },
+  "PCASC": {
+   "fingers": 18,
+   "L": 2,
+   "pmos": true,
+   "w_um": 88.8,
+   "y": 119.80000000000001,
+   "nets": [
+    "na",
+    "pga_out",
+    "nb",
+    "no"
+   ],
+   "assign": "DAAAAAAAABBBBBBBBD"
+  },
+  "CHOPIN_N": {
+   "fingers": 6,
+   "L": 0.5,
+   "pmos": false,
+   "w_um": 18.0,
+   "y": 142.5,
+   "nets": [
+    "vss",
+    "g1",
+    "g2",
+    "inp",
+    "chop",
+    "inn",
+    "chop_b"
+   ],
+   "assign": "DABCDD"
+  },
+  "CHOPIN_P": {
+   "fingers": 6,
+   "L": 0.5,
+   "pmos": true,
+   "w_um": 18.0,
+   "y": 161.1,
+   "nets": [
+    "vdd",
+    "g1",
+    "g2",
+    "inp",
+    "chop",
+    "inn",
+    "chop_b"
+   ],
+   "assign": "DABCDD"
+  },
+  "CHOPBR_N": {
+   "fingers": 6,
+   "L": 0.5,
+   "pmos": false,
+   "w_um": 18.0,
+   "y": 179.7,
+   "nets": [
+    "vss",
+    "nd1c",
+    "nd2c",
+    "nd1a",
+    "nd2a",
+    "chbr",
+    "chbr_b"
+   ],
+   "assign": "DABCDD"
+  },
+  "SAMP_N": {
+   "fingers": 10,
+   "L": 0.5,
+   "pmos": false,
+   "w_um": 30.4,
+   "y": 199.29999999999998,
+   "nets": [
+    "vss",
+    "pga_out",
+    "cs1",
+    "phi_s1",
+    "cs2",
+    "phi_s2"
+   ],
+   "assign": "DAAAABBBBD"
+  },
+  "SAMP_P": {
+   "fingers": 10,
+   "L": 0.5,
+   "pmos": true,
+   "w_um": 30.4,
+   "y": 218.6,
+   "nets": [
+    "vdd",
+    "pga_out",
+    "cs1",
+    "cs2",
+    "phi_s1b",
+    "phi_s2b"
+   ],
+   "assign": "DAAAABBBBD"
+  },
+  "HOLD_N": {
+   "fingers": 10,
+   "L": 0.5,
+   "pmos": false,
+   "w_um": 30.4,
+   "y": 241.9,
+   "nets": [
+    "vss",
+    "cs1",
+    "cs2",
+    "held",
+    "phi_h"
+   ],
+   "assign": "DAAAABBBBD"
+  },
+  "HOLD_P": {
+   "fingers": 10,
+   "L": 0.5,
+   "pmos": true,
+   "w_um": 30.4,
+   "y": 259.9,
+   "nets": [
+    "vdd",
+    "cs1",
+    "cs2",
+    "held",
+    "phi_hb"
+   ],
+   "assign": "DAAAABBBBD"
+  }
+ },
+ "nets": [
+  "vss",
+  "vdd",
+  "nd1c",
+  "na",
+  "nb_cascn",
+  "nd2c",
+  "pga_out",
+  "nd1b",
+  "pb_fold",
+  "nd2b",
+  "nt",
+  "nd1a",
+  "g1",
+  "nd2a",
+  "g2",
+  "pb_tail",
+  "nb",
+  "no",
+  "inp",
+  "chop",
+  "inn",
+  "chop_b",
+  "chbr",
+  "chbr_b",
+  "cs1",
+  "phi_s1",
+  "cs2",
+  "phi_s2",
+  "phi_s1b",
+  "phi_s2b",
+  "held",
+  "phi_h",
+  "phi_hb"
+ ],
+ "coverage": {
+  "bbox_um": [
+   -2.0,
+   1.4,
+   210.4,
+   276.1
+  ],
+  "w_um": 212.4,
+  "h_um": 274.7,
+  "area_um2": 58346,
+  "cov_pct": {
+   "COMP": 10.89,
+   "POLY": 5.6,
+   "M1": 3.33,
+   "M2": 2.52,
+   "M3": 12.26,
+   "M4": 2.73,
+   "M5": 0.0,
+   "MT": 0.0
+  }
+ },
+ "pex_geom_area_um2": {
+  "vss": 1139.7,
+  "vdd": 998.2,
+  "nd1c": 316.8,
+  "na": 317.2,
+  "nb_cascn": 136.4,
+  "nd2c": 328.4,
+  "pga_out": 603.1,
+  "nd1b": 117.0,
+  "pb_fold": 140.0,
+  "nd2b": 108.5,
+  "nt": 345.0,
+  "nd1a": 311.7,
+  "g1": 408.8,
+  "nd2a": 319.8,
+  "g2": 416.2,
+  "pb_tail": 171.8,
+  "nb": 321.4,
+  "no": 279.9,
+  "inp": 249.3,
+  "chop": 250.1,
+  "inn": 254.4,
+  "chop_b": 258.9,
+  "chbr": 124.7,
+  "chbr_b": 125.0,
+  "cs1": 569.1,
+  "phi_s1": 131.3,
+  "cs2": 558.8,
+  "phi_s2": 130.9,
+  "phi_s1b": 136.6,
+  "phi_s2b": 132.7,
+  "held": 338.2,
+  "phi_h": 155.0,
+  "phi_hb": 155.9
+ },
+ "device_groups": 43,
+ "fingers_total": 166
+}

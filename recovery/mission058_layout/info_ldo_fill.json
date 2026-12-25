@@ -1,0 +1,233 @@
+{
+ "block": "ldo",
+ "top": "LDO058",
+ "fill": {
+  "comp_tiles": 314,
+  "poly_tiles": 90,
+  "DM1": 397,
+  "DM2": 1153,
+  "DM3": 618,
+  "DM4": 685,
+  "DM5": 1147,
+  "DMT": 1147
+ },
+ "rows": {
+  "NCASC": {
+   "fingers": 14,
+   "L": 3,
+   "pmos": false,
+   "w_um": 77.8,
+   "y": 5.0,
+   "nets": [
+    "vss",
+    "nd1c",
+    "na",
+    "nb_cascn",
+    "nd2c",
+    "ga"
+   ],
+   "assign": "DABBAABBAABBAD"
+  },
+  "FOLD": {
+   "fingers": 18,
+   "L": 6,
+   "pmos": false,
+   "w_um": 154.2,
+   "y": 30.3,
+   "nets": [
+    "vss",
+    "nd1b",
+    "pb_fold",
+    "nd2b"
+   ],
+   "assign": "DAAAABBBBBBBBAAAAD"
+  },
+  "INP": {
+   "fingers": 18,
+   "L": 2,
+   "pmos": true,
+   "w_um": 82.2,
+   "y": 53.0,
+   "nets": [
+    "nt",
+    "nd1a",
+    "fb",
+    "nd2a",
+    "vref"
+   ],
+   "assign": "DABBAABBAABBAABBAD"
+  },
+  "TAIL": {
+   "fingers": 26,
+   "L": 1,
+   "pmos": true,
+   "w_um": 93.0,
+   "y": 77.0,
+   "nets": [
+    "vdd",
+    "nt",
+    "pb_tail"
+   ],
+   "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAD"
+  },
+  "PMIR": {
+   "fingers": 14,
+   "L": 2,
+   "pmos": true,
+   "w_um": 63.8,
+   "y": 98.4,
+   "nets": [
+    "vdd",
+    "nb",
+    "no"
+   ],
+   "assign": "DABBAABBAABBAD"
+  },
+  "PCASC": {
+   "fingers": 18,
+   "L": 2,
+   "pmos": true,
+   "w_um": 88.8,
+   "y": 119.80000000000001,
+   "nets": [
+    "na",
+    "ga",
+    "nb",
+    "no"
+   ],
+   "assign": "DAAAAAAAABBBBBBBBD"
+  },
+  "BUF": {
+   "fingers": 10,
+   "L": 0.5,
+   "pmos": true,
+   "w_um": 30.4,
+   "y": 142.5,
+   "nets": [
+    "vss",
+    "ga",
+    "gp"
+   ],
+   "assign": "DAAAAAAAAD"
+  },
+  "PASS1": {
+   "fingers": 52,
+   "L": 0.5,
+   "pmos": true,
+   "w_um": 160.6,
+   "y": 163.9,
+   "nets": [
+    "vdd",
+    "out",
+    "gpass"
+   ],
+   "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD"
+  },
+  "PASS2": {
+   "fingers": 52,
+   "L": 0.5,
+   "pmos": true,
+   "w_um": 160.6,
+   "y": 185.3,
+   "nets": [
+    "vdd",
+    "out",
+    "gpass"
+   ],
+   "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD"
+  },
+  "PASS3": {
+   "fingers": 52,
+   "L": 0.5,
+   "pmos": true,
+   "w_um": 160.6,
+   "y": 206.70000000000002,
+   "nets": [
+    "vdd",
+    "out",
+    "gpass"
+   ],
+   "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD"
+  },
+  "PASS4": {
+   "fingers": 52,
+   "L": 0.5,
+   "pmos": true,
+   "w_um": 160.6,
+   "y": 228.10000000000002,
+   "nets": [
+    "vdd",
+    "out",
+    "gpass"
+   ],
+   "assign": "DAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD"
+  }
+ },
+ "nets": [
+  "vss",
+  "vdd",
+  "nd1c",
+  "na",
+  "nb_cascn",
+  "nd2c",
+  "ga",
+  "nd1b",
+  "pb_fold",
+  "nd2b",
+  "nt",
+  "nd1a",
+  "fb",
+  "nd2a",
+  "vref",
+  "pb_tail",
+  "nb",
+  "no",
+  "gp",
+  "out",
+  "gpass"
+ ],
+ "coverage": {
+  "bbox_um": [
+   -2.0,
+   1.4,
+   198.8,
+   243.7
+  ],
+  "w_um": 200.8,
+  "h_um": 242.3,
+  "area_um2": 48654,
+  "cov_pct": {
+   "COMP": 34.16,
+   "POLY": 15.52,
+   "M1": 37.87,
+   "M2": 42.55,
+   "M3": 40.41,
+   "M4": 36.84,
+   "M5": 37.72,
+   "MT": 37.72
+  }
+ },
+ "pex_geom_area_um2": {
+  "vss": 637.7,
+  "vdd": 1500.9,
+  "nd1c": 116.8,
+  "na": 324.9,
+  "nb_cascn": 140.2,
+  "nd2c": 127.9,
+  "ga": 427.9,
+  "nd1b": 120.8,
+  "pb_fold": 143.8,
+  "nd2b": 112.4,
+  "nt": 352.7,
+  "nd1a": 129.2,
+  "fb": 130.0,
+  "nd2a": 138.7,
+  "vref": 139.5,
+  "pb_tail": 175.6,
+  "nb": 329.1,
+  "no": 287.6,
+  "gp": 174.5,
+  "out": 1051.6,
+  "gpass": 1032.0
+ }
+}
