@@ -1,0 +1,27 @@
+m068
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission055_layout/src/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission068_layout/decks/rc_sim.spice
+Vdd vdd 0 3.3
+Vcm vcm 0 1.65
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049
+VinI vinI 0 PWL(0 1.65 100n 1.65 101n 1.66 900n 1.66)
+Xdut vcm vin_x 0 vinI vdd vcm 0 0 vdd vdd 0 vdd 0 adc_x vdd 0 0 vdd vdd 0 vdd pb_tail pb_fold nb_cascn cinl_x out_x vcm vdd 0 inn_x cinbr_x MUXCGAOTA068
+Cl out_x 0 1p
+Cadc adc_x vcm 2p
+Rfb out_x inn_x 100meg
+.ic v(inn_x)=1.65 v(cinl_x)=1.65 v(cinbr_x)=1.65 v(out_x)=1.65 v(adc_x)=1.65
+.tran 1n 900n
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission068_layout/raw/cga_tt27_rc_tran.csv v(out_x)
+.endc
+.end

@@ -1,0 +1,42 @@
+config.yaml macro instances: total=20 imem=16 dmem=4
+imem locations: [(380, 580), (380, 1168), (380, 1756), (380, 2344), (877, 580), (877, 1168), (877, 1756), (877, 2344), (1374, 580), (1374, 1168), (1374, 1756), (1374, 2344), (1871, 580), (1871, 1168), (1871, 1756), (1871, 2344)]
+dmem locations: [(2368, 580), (2368, 1168), (2368, 1756), (2368, 2344)]
+DIE_AREA DIE_AREA: [0, 0, 3300, 3300]
+CORE_AREA CORE_AREA: [380, 380, 2920, 2920]
+FP_OBSTRUCTIONS FP_OBSTRUCTIONS:
+
+macro 301.3 x 515.81 um = 155413.6 um2 = 0.1554 mm2  [LEF SIZE, measured]
+  20 macros A total SRAM (16 imem+4 dmem): 3,108,271 um2 = 3.108 mm2
+  16 macros A imem 16KB: 2,486,617 um2 = 2.487 mm2
+  12 macros B total SRAM (8 imem+4 dmem): 1,864,963 um2 = 1.865 mm2
+   8 macros B imem 8KB / saved vs A: 1,243,308 um2 = 1.243 mm2
+   4 macros dmem 4KB: 621,654 um2 = 0.622 mm2
+
+die 10,890,000 um2, core [380,380]-[2920,2920] 6,451,600 um2, AFE keepout 1650x200=330,000 um2
+A core occupancy SRAM+logic(claimed)+keepout = 4,475,271 (69.4% of core)
+
+Halving imem saves 8 macros = 1,243,308 um2
+Parallel AFE deltas vs mux est 272,926 (Mission064/066 estimates):
+  cap-share parallel: AFE 406,926 delta +134,000 net core saving after SRAM +1,109,308 um2
+  CT parallel: AFE 439,926 delta +167,000 net core saving after SRAM +1,076,308 um2
+  CCIA parallel: AFE 513,426 delta +240,500 net core saving after SRAM +1,002,808 um2
+  baseline parallel: AFE 1,273,599 delta +1,000,673 net core saving after SRAM +242,635 um2
+AFE keepout scenarios (drawn+guard+routing allowance):
+  keepout 1,200,000: +870,000 vs current 330k keepout -> net +373,308; +927,074 vs mux est -> net +316,234 um2
+  keepout 1,350,000: +1,020,000 vs current 330k keepout -> net +223,308; +1,077,074 vs mux est -> net +166,234 um2
+  keepout 1,500,000: +1,170,000 vs current 330k keepout -> net +73,308; +1,227,074 vs mux est -> net +16,234 um2
+
+4KB direct-mapped XIP cache tag cost (24b flash addr, +1 valid bit;
+flop area 43.9 um2 liberty dyn_dfxtp_2 .. 59 um2 PNR_RESULTS dfxtp_2):
+  line  16B lines 256 tag 13b flops 3328 area 146,099-196,352 um2 (excl. controller/mux/decode)
+  line  32B lines 128 tag 13b flops 1664 area 73,050-98,176 um2 (excl. controller/mux/decode)
+  line  64B lines  64 tag 13b flops  832 area 36,525-49,088 um2 (excl. controller/mux/decode)
+  line 128B lines  32 tag 13b flops  416 area 18,262-24,544 um2 (excl. controller/mux/decode)
+  line 256B lines  16 tag 13b flops  208 area 9,131-12,272 um2 (excl. controller/mux/decode)
+
+SPI fill times (8 bit/B, excl. cmd/addr overhead):
+  cache line 32B: @1000000Hz 0.26 ms, @5MHz 0.051 ms
+  cache line 128B: @1000000Hz 1.02 ms, @5MHz 0.205 ms
+  current overlay payload max: @1000000Hz 9.22 ms, @5MHz 1.843 ms
+  4KB overlay slot: @1000000Hz 32.77 ms, @5MHz 6.554 ms
+UART byte time: 9600 baud 8N1 = 1.042 ms/B; 115200 = 86.8 us/B

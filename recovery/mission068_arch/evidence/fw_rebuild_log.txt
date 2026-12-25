@@ -1,0 +1,11 @@
+Rebuild 2026-12-25 (copy of fw/ in /tmp, repo tree untouched):
+  bash fw/build_soc_fw.sh  (pinned clang+lld 23.1.8, -Oz -flto rv32imc_zicsr)
+  toolchain: Ubuntu clang version 23.1.8
+  llvm-size: text 14850 data 0 bss 1796 (text incl. non-alloc attrs)
+  .text section 14718 B @0x0; .mailbox 132 B @0x4000; .data 0; .bss 1796 B @0x4088
+  soc_fw.bin 14718 B, sha256 03362eb72fa2e02f0d89aaafdc033c3d1b4ece633300530e0f3289202012d17e
+  byte-identical to checked-in fw/soc_fw.bin (same sha256) [MEASURED]
+  imem reserve 1666 B = 10.2% of 16 KB; linker ASSERT image <=14745 B (10% gate)
+Per-TU pre-LTO sizes (same flags, no -flto, -ffunction-sections): see SUMMARY.md table.
+  NOTE pre-LTO sums overstate final (no cross-TU inlining); final LTO symbol
+  sizes in fw_symbols_nm.txt are the measured resident blobs.
