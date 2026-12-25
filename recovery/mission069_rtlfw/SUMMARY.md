@@ -139,3 +139,10 @@ build_candidate.sh,resident.{elf,bin},payload1.{elf,bin}},
 tb/{tb_soc_full8.v,make_flash.py},
 evidence/{partition_budget.txt,build_candidate_log.txt,
 synth_compare.txt,tb_results.txt}. No push, no zip.
+
+## Mission070 addendum — bank0 gap fixed
+Owner-found: resident could outgrow bank0 while load faults
+fetch >=0x1000. Fixed: .text.hot pinned + ASSERT __hot_end
+<=0x1000, HOT tagging, check_bank0.py, big-resident (4548B,
+main 0x115a) + IRQ-during-load TB mode5 PASS 6/6, hot-overflow
+link rejected. See ../mission070_SUMMARY.md.

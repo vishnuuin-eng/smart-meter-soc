@@ -6,6 +6,9 @@
 //  2 bothbad   boot_fail, CPU held, mailbox never written
 //  3 wrongabi  overlay abi mismatch -> call returns -1
 //  4 wrongslot overlay slot_id mismatch -> call returns -1
+//  5 big       Mission070: resident 4548B (main >=0x1000),
+//              IRQ forced DURING overlay load (assist_busy),
+//              hot ISR+poll in bank0 must not fault
 `timescale 1ns/1ps
 module tb_soc_full8;
     reg clk = 0, rst_n = 0;
@@ -103,6 +106,15 @@ module tb_soc_full8;
             irq_sent = 0; t = 0;
             while (mb(6) !== 32'hD09E && t < 8000000) begin
                 repeat (20) @(posedge clk); t = t + 20;
+                if (!irq_sent && mode == 5 && dut.assist_busy &&
+                    dut.boot_done && dut.u_cpu.pc < 32'h1000) begin
+                    force dut.irq_uart = 1'b1;
+                    repeat (50) @(posedge clk);
+                    release dut.irq_uart;
+                    irq_sent = 1;
+                    $display("IRQ forced during overlay LOAD at pc=%x",
+                             dut.u_cpu.pc);
+                end
                 if (!irq_sent && dut.u_cpu.pc >= 32'h1400 &&
                     dut.u_cpu.pc < 32'h2000) begin
                     force dut.irq_uart = 1'b1;
@@ -114,7 +126,7 @@ module tb_soc_full8;
                 end
             end
             check(mb(0), 32'hB007, "resident booted");
-            if (mode == 0 || mode == 1) begin
+            if (mode == 0 || mode == 1 || mode == 5) begin
                 check(mb(1), 32'd42, "overlay entry return");
                 check(mb(2), 32'h1AD23894, "overlay ctx result");
                 if (mb(3) == 0) begin
@@ -140,8 +152,12 @@ module tb_soc_full8;
                               dut.u_cpu.pc);
             if (mode == 1)
                 check({31'd0, dut.boot_slot}, 32'd1, "fell back to slot B");
-            if (mode == 0)
+            if (mode == 0 || mode == 5)
                 check({31'd0, dut.boot_slot}, 32'd0, "booted slot A seq2");
+            if (mode == 5 && !irq_sent) begin
+                errors = errors + 1;
+                $display("FAIL IRQ during load never forced");
+            end
         end
         if (errors == 0) $display("TB_SOC_FULL8 MODE=%0d PASS", mode);
         else $display("TB_SOC_FULL8 MODE=%0d FAIL errors=%0d", mode, errors);

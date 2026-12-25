@@ -26,6 +26,16 @@
 #include <stdbool.h>
 
 #define RESIDENT_ABI   1u
+/* HOT: code that can execute during an overlay load (ISR and
+ * every callee, overlay2_call poll loop, trap path). Hardware
+ * faults fetch >=0x1000 while the assist owns bank1, so HOT
+ * code + HOT_RODATA constants are pinned to bank0 by
+ * resident.ld with a link-time ASSERT (__hot_end<=0x1000).
+ * Production partition MUST tag: metrology_window_isr,
+ * dlms_on_window, dlms_clock, dlms_profile_maybe_capture,
+ * mailbox_sync, meter_rd64 and any helper they call. */
+#define HOT __attribute__((section(".text.hot"), used))
+#define HOT_RODATA __attribute__((section(".rodata.hot"), used))
 #define OVERLAY_BASE2  0x1400u
 #define OVERLAY_MAX2   3072u
 #define RESIDENT_MAX   5120u

@@ -1,0 +1,76 @@
+== normal mode0
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+IRQ forced during overlay at pc=00000078
+ok   resident booted = 0000b007
+ok   overlay entry return = 0000002a
+ok   overlay ctx result = 1ad23894
+ok   IRQ during overlay count=1
+ok   corrupt slot2 fail-closed -1 = ffffffff
+ok   loaded slot cleared = 00000000
+ok   sequence done = 0000d09e
+ok   never executed invalid overlay = 00000000
+ok   fetch gate fault+halt pc=00001400
+ok   booted slot A seq2 = 00000000
+TB_SOC_FULL8 MODE=0 PASS
+tb/tb_soc_full8.v:164: $finish called at 97907950000 (1ps)
+== fallback mode1
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+IRQ forced during overlay at pc=00000076
+ok   resident booted = 0000b007
+ok   overlay entry return = 0000002a
+ok   overlay ctx result = 1ad23894
+ok   IRQ during overlay count=1
+ok   corrupt slot2 fail-closed -1 = ffffffff
+ok   loaded slot cleared = 00000000
+ok   sequence done = 0000d09e
+ok   never executed invalid overlay = 00000000
+ok   fetch gate fault+halt pc=00001400
+ok   fell back to slot B = 00000001
+TB_SOC_FULL8 MODE=1 PASS
+tb/tb_soc_full8.v:164: $finish called at 100341950000 (1ps)
+== bothbad mode2
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+ok   boot_fail asserted = 00000001
+ok   mailbox untouched (CPU held) = 00000000
+ok   pc held at 0 = 00000000
+TB_SOC_FULL8 MODE=2 PASS
+tb/tb_soc_full8.v:164: $finish called at 15970050000 (1ps)
+== wrongabi mode3
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+IRQ forced during overlay at pc=00001400
+ok   resident booted = 0000b007
+ok   bad overlay rejected -1 = ffffffff
+ok   corrupt slot2 fail-closed -1 = ffffffff
+ok   loaded slot cleared = 00000000
+ok   sequence done = 0000d09e
+ok   never executed invalid overlay = 00000000
+ok   fetch gate fault+halt pc=00001400
+TB_SOC_FULL8 MODE=3 PASS
+tb/tb_soc_full8.v:164: $finish called at 4403950000 (1ps)
+== wrongslot mode4
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+IRQ forced during overlay at pc=00001400
+ok   resident booted = 0000b007
+ok   bad overlay rejected -1 = ffffffff
+ok   corrupt slot2 fail-closed -1 = ffffffff
+ok   loaded slot cleared = 00000000
+ok   sequence done = 0000d09e
+ok   never executed invalid overlay = 00000000
+ok   fetch gate fault+halt pc=00001400
+TB_SOC_FULL8 MODE=4 PASS
+tb/tb_soc_full8.v:164: $finish called at 4403950000 (1ps)
+== big mode5
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+IRQ forced during overlay LOAD at pc=00000078
+ok   resident booted = 0000b007
+ok   overlay entry return = 0000002a
+ok   overlay ctx result = 1ad23894
+ok   IRQ during overlay count=1
+ok   corrupt slot2 fail-closed -1 = ffffffff
+ok   loaded slot cleared = 00000000
+ok   sequence done = 0000d09e
+ok   never executed invalid overlay = 00000000
+ok   fetch gate fault+halt pc=00001400
+ok   booted slot A seq2 = 00000000
+TB_SOC_FULL8 MODE=5 PASS
+tb/tb_soc_full8.v:164: $finish called at 119699950000 (1ps)

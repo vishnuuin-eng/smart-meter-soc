@@ -6,10 +6,9 @@
 
 static uint32_t g_loaded;
 
-uint32_t overlay2_loaded(void) { return g_loaded; }
+HOT uint32_t overlay2_loaded(void) { return g_loaded; }
 
-__attribute__((section(".text.hot")))
-int overlay2_call(uint32_t slot_id, void *ctx)
+HOT int overlay2_call(uint32_t slot_id, void *ctx)
 {
     if (slot_id == 0 || slot_id > 15u)
         return -1;

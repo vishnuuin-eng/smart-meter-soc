@@ -1,7 +1,16 @@
 Ubuntu clang version 23.1.8 (++20261201074025+07d1eed783f3-1~exp1~20261201194036.104)
    text	   data	    bss	    dec	    hex	filename
-    554	      0	     16	    570	    23a	resident.elf
+    574	      0	     16	    590	    24e	resident.elf
    text	   data	    bss	    dec	    hex	filename
      76	      0	      0	     76	     4c	payload1.elf
--rwxrwx--- 1 root nogroup  76 Dec 25 08:30 payload1.bin
--rwxrwx--- 1 root nogroup 422 Dec 25 08:30 resident.bin
+-rwxrwx--- 1 root nogroup  76 Dec 25 09:47 payload1.bin
+-rwxrwx--- 1 root nogroup 442 Dec 25 09:47 resident.bin
+   text	   data	    bss	    dec	    hex	filename
+   4680	      0	     16	   4696	   1258	resident_big.elf
+_start=0x0 trap_entry=0x60 fault_spin=0xb4 overlay2_call=0xc0 overlay2_loaded=0x124 metrology_window_isr=0xb6 __hot_start=0x0 __hot_end=0x154 main=0x154
+BANK0 CHECK PASS hot_end=0x154 main=0x154
+_start=0x0 trap_entry=0x60 fault_spin=0xb4 overlay2_call=0xc0 overlay2_loaded=0x124 metrology_window_isr=0xb6 __hot_start=0x0 __hot_end=0x154 main=0x115a
+BANK0 CHECK PASS hot_end=0x154 main=0x115a
+-rwxrwx--- 1 root nogroup 4548 Dec 25 09:47 resident_big.bin
+hot-overflow link correctly rejected:
+ld.lld: error: HOT SET EXCEEDS BANK0: code that runs during overlay load must fit below 0x1000; tag ISR callees HOT or revisit 5+3 split

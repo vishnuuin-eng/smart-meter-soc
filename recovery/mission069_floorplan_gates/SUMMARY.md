@@ -28,13 +28,13 @@ DRT (TritonRoute) violation trajectory, measured:
 
 | iteration | violations at completion | note |
 |---|---|---|
-| 0 | **8,351** | regions: 0% until 30% (2,192), 60% 4,393, 80% 6,270 |
-| 1 | **3,456** | −59% vs iter0 |
+| 0 | **10,588** (DRT-0199 final) | 8,351 at 100% was pre-recheck count; regions: 0% until 30% (2,192), 60% 4,393, 80% 6,270. Corrected Mission070 per owner log read |
+| 1 | **3,456** (DRT-0199) | −67% vs iter0 final 10,588 |
 | 2 | 3,183 at 60% when cap killed it | flattening: −8% at 60% point |
 | 3 | not reached | DRT_OPT_ITERS=3 bound not exhausted; time cap hit first |
 
 **Convergence NOT claimed — violations ≠ 0, DRT did not finish.**
-Context, honestly: iter0 magnitude matches the old floorplan's history
+Context, honestly: iter0 final magnitude (10,588) is same class as old floorplan
 (8,338 @iter0 in 5ab; 259 @iter4 preserved, 231 @iter5 unverified), so
 this floorplan's DRT tail looks similar-class, neither proven better
 nor worse; the iter1→2 flattening (3,456 → 3,183@60%) is the same

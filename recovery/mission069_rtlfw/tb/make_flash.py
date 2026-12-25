@@ -20,11 +20,13 @@ def emit(path, segments):
                 f.write("%02x\n" % byte)
 
 mode = sys.argv[1]
+if mode == "big":  # Mission070: resident >4KB, main in bank1
+    resident = open(os.path.join(FW, "resident_big.bin"), "rb").read()
 bootA = pack("boot", resident, KEY, seq=2, abi=1)
 bootB = pack("boot", resident, KEY, seq=1, abi=1)
 ovl1 = pack("ovl", payload, KEY, seq=1, abi=1, slot_id=1)
 ovl2bad = corrupt(pack("ovl", payload, KEY, seq=1, abi=1, slot_id=2))
-if mode == "normal":
+if mode in ("normal", "big"):
     segs = [(0x000000, bootA), (0x020000, bootB),
             (0x0D1000, ovl1), (0x0D2000, ovl2bad)]
 elif mode == "fallback":   # A corrupt MAC, B valid older

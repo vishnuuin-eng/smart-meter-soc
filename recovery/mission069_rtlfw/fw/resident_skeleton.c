@@ -11,7 +11,7 @@
 typedef struct { uint32_t in, out, loops; } ctx_t;
 static ctx_t g_ctx;
 
-void metrology_window_isr(void) { MAILBOX[3]++; }
+HOT void metrology_window_isr(void) { MAILBOX[3]++; }
 
 int main(void)
 {
