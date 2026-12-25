@@ -1,0 +1,53 @@
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+[200000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[255724] overlay load start slot=9 pc=00000738
+[289348] overlay load start slot=5 pc=00000738
+[400000] heartbeat pc=00000738 busy=1 boot_done=1 loads=2
+[407848] overlay load start slot=6 pc=00000738
+[600000] heartbeat pc=00001c7e busy=0 boot_done=1 loads=3
+[800000] heartbeat pc=00001c78 busy=0 boot_done=1 loads=3
+[1000000] heartbeat pc=00001c70 busy=0 boot_done=1 loads=3
+[1200000] heartbeat pc=00001c78 busy=0 boot_done=1 loads=3
+[1400000] heartbeat pc=00001c6c busy=0 boot_done=1 loads=3
+[1488408] overlay load start slot=4 pc=00000738
+[1600000] heartbeat pc=00000738 busy=1 boot_done=1 loads=4
+[1645899] overlay load start slot=3 pc=00000738
+[1702666] overlay load start slot=9 pc=00000738
+[1734804] wait_sleep done t=1734794 sleeping=1 fault=0 pc=00000a80
+  mb[0]=dead0000
+  mb[1]=dead0001
+  mb[2]=dead0002
+  mb[3]=dead0003
+  mb[4]=dead0004
+  mb[5]=dead0005
+  mb[6]=dead0006
+  mb[7]=dead0007
+  mb[8]=dead0008
+  mb[9]=dead0009
+  mb[10]=dead000a
+  mb[11]=dead000b
+  mb[12]=dead000c
+  mb[13]=dead000d
+  mb[14]=dead000e
+  mb[15]=dead000f
+  mb[16]=dead0010
+  mb[17]=dead0011
+  mb[18]=dead0012
+  mb[19]=dead0013
+  mb[20]=dead0014
+  mb[21]=dead0015
+  mb[22]=dead0016
+  mb[23]=dead0017
+  mb[24]=dead0018
+  mb[25]=dead0019
+  mb[26]=dead001a
+  mb[27]=00000003
+  mb[28]=00000002
+  mb[29]=00000000
+  mb[30]=ffffffff
+  mb[31]=dead001f
+  mb[32]=00000001
+  pc=00000a80 pc_max=00001e52 fault=0 halted=0 sleeping=1 boot_slot=0 loads=6 traps=0 jedec=1 rd=101 pp=0 se=0 tx_n=0 cyc=1734804
+ok    except bothbad, checked by eye) = 00000000
+TB_M087 MODE=3 PASS cyc=1734804
+tb/tb_m087.v:253: $finish called at 173480350000 (1ps)

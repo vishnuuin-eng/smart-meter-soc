@@ -1,0 +1,144 @@
+{
+ "variant": "A75",
+ "m2_adjustment": 0.75,
+ "seed": 42,
+ "threads": 4,
+ "droute_end_iter": 2,
+ "cap_s": 3300,
+ "exit": 124,
+ "start_utc": "2026-12-25T16:07:23+00:00",
+ "end_utc": "2026-12-25T17:02:23+00:00",
+ "odb": "mission069_floorplan_gates step-40 chip_pads.odb",
+ "odb_sha256_prefix": "23733881675fb14c",
+ "grt": {
+  "congestion": 3,
+  "m2_demand": 67347,
+  "m4_demand": 163422,
+  "wl_um": 4951909,
+  "vias": 410645,
+  "reproduces_mission086_a75_grt_exactly": true
+ },
+ "drt": {
+  "iter0": {
+   "trajectory": [
+    [
+     10,
+     0
+    ],
+    [
+     20,
+     0
+    ],
+    [
+     30,
+     1166
+    ],
+    [
+     40,
+     1166
+    ],
+    [
+     50,
+     1166
+    ],
+    [
+     60,
+     2500
+    ],
+    [
+     70,
+     2500
+    ],
+    [
+     80,
+     3563
+    ],
+    [
+     90,
+     3563
+    ],
+    [
+     100,
+     4833
+    ]
+   ],
+   "final_violations": 6694
+  },
+  "iter1": {
+   "trajectory": [
+    [
+     10,
+     6694
+    ],
+    [
+     20,
+     6694
+    ],
+    [
+     30,
+     5594
+    ],
+    [
+     40,
+     5594
+    ],
+    [
+     50,
+     5594
+    ],
+    [
+     60,
+     4244
+    ],
+    [
+     70,
+     4244
+    ]
+   ],
+   "final_violations": null
+  }
+ },
+ "iter0": {
+  "elapsed": "00:35:30",
+  "cpu": "00:22:58",
+  "peak_mem_mb": 1921.87,
+  "viol_by_layer": {
+   "Metal2": 5143,
+   "Metal3": 1128,
+   "Metal4": 277
+  },
+  "m2_share_pct": 76.8,
+  "wl_um": 3858666,
+  "vias": 325207,
+  "layer_wl_um": {
+   "Metal2": 686883,
+   "Metal3": 1186929,
+   "Metal4": 1327955,
+   "Metal5": 656898
+  }
+ },
+ "comparison": {
+  "baseline_iter0_final": 10588,
+  "a75_iter0_final": 6694,
+  "a75_vs_baseline_iter0_pct": -36.8,
+  "trajectory_vs_baseline_pct": {
+   "30": -46.8,
+   "40": -46.8,
+   "50": -46.8,
+   "60": -43.1,
+   "80": -43.2,
+   "100": -42.1
+  },
+  "a_at_30_40": 964,
+  "a75_at_30_40": 1166,
+  "a_vs_a75_viol_pct": -17.3,
+  "a_vs_a75_grt_vias_pct": 14.6,
+  "baseline_iter1_final": 3456,
+  "a75_iter1_at_70pct": 4244,
+  "a75_iter1_final": "NOT_RUN",
+  "iter2": "NOT_RUN"
+ },
+ "convergence_claimed": false,
+ "production": "frozen/HOLD",
+ "pushed": false
+}

@@ -1,0 +1,46 @@
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+[200000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[400000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[600000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[800000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[1000000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[1200000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[1400000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[1438096] wait_sleep done t=1438087 sleeping=0 fault=1 pc=00000000
+  mb[0]=dead0000
+  mb[1]=dead0001
+  mb[2]=dead0002
+  mb[3]=dead0003
+  mb[4]=dead0004
+  mb[5]=dead0005
+  mb[6]=dead0006
+  mb[7]=dead0007
+  mb[8]=dead0008
+  mb[9]=dead0009
+  mb[10]=dead000a
+  mb[11]=dead000b
+  mb[12]=dead000c
+  mb[13]=dead000d
+  mb[14]=dead000e
+  mb[15]=dead000f
+  mb[16]=dead0010
+  mb[17]=dead0011
+  mb[18]=dead0012
+  mb[19]=dead0013
+  mb[20]=dead0014
+  mb[21]=dead0015
+  mb[22]=dead0016
+  mb[23]=dead0017
+  mb[24]=dead0018
+  mb[25]=dead0019
+  mb[26]=dead001a
+  mb[27]=dead001b
+  mb[28]=dead001c
+  mb[29]=dead001d
+  mb[30]=dead001e
+  mb[31]=dead001f
+  mb[32]=dead0020
+  pc=00000000 pc_max=00000000 fault=1 halted=0 sleeping=0 boot_slot=0 loads=0 traps=0 jedec=0 rd=12 pp=0 se=0 tx_n=0 cyc=1438097
+FAIL  except bothbad, checked by eye) got=00000001 exp=00000000
+TB_M087 MODE=3 FAIL errors=1 cyc=1438097
+tb/tb_m087.v:253: $finish called at 143809650000 (1ps)

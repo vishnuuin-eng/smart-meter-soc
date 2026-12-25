@@ -1,0 +1,75 @@
+ERROR: ../../rtl/soc_mem.v:82: $readmemh: Unable to open tb/soc_test.hex for reading.
+[200000] heartbeat pc=00000000 busy=1 boot_done=0 loads=0
+[255724] overlay load start slot=9 pc=00000738
+[255724] UART+relay IRQ forced during overlay load pc=00000738
+[289348] overlay load start slot=5 pc=00000738
+[400000] heartbeat pc=00000738 busy=1 boot_done=1 loads=2
+[600000] heartbeat pc=00001bf4 busy=0 boot_done=1 loads=2
+[689192] overlay load start slot=6 pc=00000738
+[800000] heartbeat pc=00000740 busy=1 boot_done=1 loads=3
+[1000000] heartbeat pc=00001e30 busy=0 boot_done=1 loads=3
+[1200000] heartbeat pc=000016a2 busy=0 boot_done=1 loads=3
+[1400000] heartbeat pc=000016aa busy=0 boot_done=1 loads=3
+[1600000] heartbeat pc=0000169e busy=0 boot_done=1 loads=3
+[1769752] overlay load start slot=4 pc=00000738
+[1800000] heartbeat pc=00000740 busy=1 boot_done=1 loads=4
+[1927243] overlay load start slot=3 pc=00000738
+[1984010] overlay load start slot=9 pc=00000738
+[2000000] heartbeat pc=00000738 busy=1 boot_done=1 loads=6
+[2200000] heartbeat pc=00000192 busy=0 boot_done=1 loads=6
+[2400000] heartbeat pc=00000178 busy=0 boot_done=1 loads=6
+[2600000] heartbeat pc=0000016a busy=0 boot_done=1 loads=6
+[2800000] heartbeat pc=0000015c busy=0 boot_done=1 loads=6
+[3000000] heartbeat pc=0000004e busy=0 boot_done=1 loads=6
+[3200000] heartbeat pc=00000040 busy=0 boot_done=1 loads=6
+[3400000] heartbeat pc=00000084 busy=0 boot_done=1 loads=6
+[3600000] heartbeat pc=00000078 busy=0 boot_done=1 loads=6
+[3800000] heartbeat pc=0000006c busy=0 boot_done=1 loads=6
+[4000000] heartbeat pc=00000062 busy=0 boot_done=1 loads=6
+[4200000] heartbeat pc=000002ba busy=0 boot_done=1 loads=6
+[4255724] wait_sleep done t=4000000 sleeping=0 fault=0 pc=000002c2
+[4258724] IRQ released traps=5315
+ok   back to WFI after coincidence = 00000001
+ok   MAGIC untouched (no window proc) = dead0000
+ok   MB_SEQ untouched = dead0001
+ok   MB_UART_COUNT written by ISR = 00000000
+ok   MB_RELAY_STAT written by ISR = 00000000
+ok   ded, back to WFI (no FLAGS spin) = 00000001
+ok   MB_MAGIC still untouched = dead0000
+  mb[0]=dead0000
+  mb[1]=dead0001
+  mb[2]=dead0002
+  mb[3]=dead0003
+  mb[4]=dead0004
+  mb[5]=dead0005
+  mb[6]=dead0006
+  mb[7]=dead0007
+  mb[8]=dead0008
+  mb[9]=dead0009
+  mb[10]=dead000a
+  mb[11]=dead000b
+  mb[12]=dead000c
+  mb[13]=dead000d
+  mb[14]=dead000e
+  mb[15]=dead000f
+  mb[16]=dead0010
+  mb[17]=00000000
+  mb[18]=dead0012
+  mb[19]=00000000
+  mb[20]=00000000
+  mb[21]=dead0015
+  mb[22]=dead0016
+  mb[23]=dead0017
+  mb[24]=dead0018
+  mb[25]=dead0019
+  mb[26]=00000000
+  mb[27]=00000001
+  mb[28]=00000002
+  mb[29]=00000000
+  mb[30]=ffffffff
+  mb[31]=dead001f
+  mb[32]=00000001
+  pc=00000a80 pc_max=00001e52 fault=0 halted=0 sleeping=1 boot_slot=0 loads=6 traps=5316 jedec=1 rd=229 pp=2 se=1 tx_n=0 cyc=4298774
+ok    except bothbad, checked by eye) = 00000000
+TB_M087 MODE=1 PASS cyc=4298774
+tb/tb_m087.v:253: $finish called at 429877350000 (1ps)
