@@ -35,3 +35,28 @@ else
   echo "hot-overflow link correctly rejected:"
   grep -i "HOT SET EXCEEDS BANK0\|bank0" hotbad_link.log | head -3 || cat hotbad_link.log
 fi
+
+# Mission071 owner gap2: call-graph guard on the linked ELF.
+# ASSERTs/check_bank0.py only cover HOT-tagged code + a name list;
+# an untagged ISR callee in bank1 links cleanly past both. The
+# call-graph checker follows direct transfers from trap_entry and
+# overlay2_call and fails on any reachable >=0x1000 target and on
+# any indirect site not listed in bank0_indirect_allow.json.
+python3 check_callgraph_bank0.py resident.elf --allow bank0_indirect_allow.json
+python3 check_callgraph_bank0.py resident_big.elf --allow bank0_indirect_allow.json
+# Negative 1: untagged ISR callee pushed into bank1 by cold filler.
+# Old guards PASS this ELF; call-graph guard MUST reject it.
+$CC $FLAGS -T resident.ld $M/fw/boot.S filler_cold.S untagged_isr_test.c overlay2.c $M/fw/lib.c -o resident_untagged_bad.elf
+python3 check_bank0.py resident_untagged_bad.elf
+if python3 check_callgraph_bank0.py resident_untagged_bad.elf --allow bank0_indirect_allow.json > untagged_cg.log 2>&1; then
+  echo "error: untagged bank1 ISR callee NOT caught"; cat untagged_cg.log; exit 1
+else
+  echo "untagged bank1 ISR callee correctly rejected:"; grep FAIL untagged_cg.log
+fi
+# Negative 2: indirect call on ISR path, targets not listed.
+$CC $FLAGS -T resident.ld $M/fw/boot.S indirect_isr_test.c overlay2.c $M/fw/lib.c -o resident_indirect_bad.elf
+if python3 check_callgraph_bank0.py resident_indirect_bad.elf --allow bank0_indirect_allow.json > indirect_cg.log 2>&1; then
+  echo "error: unlisted indirect ISR call NOT caught"; cat indirect_cg.log; exit 1
+else
+  echo "unlisted indirect ISR call correctly rejected:"; grep FAIL indirect_cg.log
+fi

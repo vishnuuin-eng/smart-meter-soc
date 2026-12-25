@@ -1,0 +1,4 @@
+roots=trap_entry,overlay2_call bank1=0x1000 reached=['fault_spin', 'metrology_window_isr', 'overlay2_call', 'trap_entry']
+ALLOWED INDIRECT: overlay2_call 0x12c: jr a5 [allowlisted: tail jump to HW-verified overlay entry, executed only AFTER load completes (poll loop exited, STATUS OK+VALID); entry range checked in C to 0x1400..0x1FFF before the jump. Not reachable during a load. Any other indirect site on trap/ISR/poll paths must be listed here with its full target set or the build fails.]
+FAIL: metrology_window_isr 0xc8: jr a5 indirect call/jump on load-time path, targets not listed
+CALLGRAPH BANK0 CHECK FAIL

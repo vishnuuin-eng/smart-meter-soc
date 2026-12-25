@@ -33,7 +33,12 @@
  * resident.ld with a link-time ASSERT (__hot_end<=0x1000).
  * Production partition MUST tag: metrology_window_isr,
  * dlms_on_window, dlms_clock, dlms_profile_maybe_capture,
- * mailbox_sync, meter_rd64 and any helper they call. */
+ * mailbox_sync, meter_rd64 and any helper they call.
+ * Mission071: tagging is no longer the only guard --
+ * check_callgraph_bank0.py walks the linked ELF from trap_entry
+ * and overlay2_call and fails the build on any reachable
+ * >=0x1000 target (tagged or not) and on any indirect site not
+ * listed in bank0_indirect_allow.json. */
 #define HOT __attribute__((section(".text.hot"), used))
 #define HOT_RODATA __attribute__((section(".rodata.hot"), used))
 #define OVERLAY_BASE2  0x1400u
