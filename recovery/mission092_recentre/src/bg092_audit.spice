@@ -1,0 +1,148 @@
+* Mission092 audit copy of bg091: 0V sense sources only + voff
+* Mission091 bg091: copy of bg061_donly (mission061) with startup
+* redesign only (see inline). No layout, production HOLD.
+.subckt bg092_audit vdd vss vref ibp ibn icp1 icn2
++ params: r1len=57u r2len=578u voff=0 seed2len=345u clampw=0.5u diodw=10u seedrlen=500u detw=20u rdetlen=10u
+* ---- PMOS cascode mirror branches (unit W24 L2 + casc W24 L1) ----
+* branch1 -> nt1/Q1, branch2 -> nt2/R1/Q2x8, branch3 -> vref/R2/Q3
+Xmp1 x1 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc1 nt1b1 vbc x1 x1 pfet_03v3 w=6u l=1u m=4 par=4
+Vs_b1 nt1b1 nt1 0
+Xmp2 x2 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc2 nt2b2 vbc x2 x2 pfet_03v3 w=6u l=1u m=4 par=4
+Vs_b2 nt2b2 nt2 0
+Xmp3 x3 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc3 vrefb3 vbc x3 x3 pfet_03v3 w=6u l=1u m=4 par=4
+Vs_b3 vrefb3 vref 0
+* nn feed branch (NMOS mirror diode) 1 unit
+Xmp6 x6 pg vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmc6 nnb6 vbc x6 x6 pfet_03v3 w=6u l=1u m=4 par=4
+Vs_b6 nnb6 nn 0
+* ibn/icn2 output-scaled (9/13 fingers for 12/18uA at Icore5.5u)
+Xmp7 x7 pg vdd vdd pfet_03v3 w=6u l=2u m=9 par=9
+Xmc7 ibnb7 vbc x7 x7 pfet_03v3 w=6u l=1u m=9 par=9
+Vs_b7 ibnb7 ibn 0
+Xmp8 x8 pg vdd vdd pfet_03v3 w=6u l=2u m=13 par=13
+Xmc8 icn2b8 vbc x8 x8 pfet_03v3 w=6u l=1u m=13 par=13
+Vs_b8 icn2b8 icn2 0
+* nb replica feed 0.5 unit
+Xmp9 x9 pg vdd vdd pfet_03v3 w=6u l=2u m=2 par=2
+Xmc9 nbb9 vbc x9 x9 pfet_03v3 w=6u l=1u m=2 par=2
+Vs_b9 nbb9 nb 0
+* ---- core PNPs + resistors ----
+Xq1 c1 b1 nt1q pnp_05p00x05p00
+Vs_q1c c1 0 0
+Vs_q1b b1 0 0
+Vs_q1e nt1 nt1q 0
+XR1 nt2 e2r vdd ppolyf_u r_length={r1len} r_width=2u
+Vs_r1 e2r e2 0
+Xq2a c2 b2 e2q pnp_05p00x05p00
+Xq2b c2 b2 e2q pnp_05p00x05p00
+Xq2c c2 b2 e2q pnp_05p00x05p00
+Xq2d c2 b2 e2q pnp_05p00x05p00
+Xq2e c2 b2 e2q pnp_05p00x05p00
+Xq2f c2 b2 e2q pnp_05p00x05p00
+Xq2g c2 b2 e2q pnp_05p00x05p00
+Xq2h c2 b2 e2q pnp_05p00x05p00
+Vs_q2c c2 0 0
+Vs_q2b b2 0 0
+Vs_q2e e2 e2q 0
+XR2 vref e3r vdd ppolyf_u r_length={r2len} r_width=2u
+Vs_r2 e3r e3 0
+Xq3 c3 b3 e3q pnp_05p00x05p00
+Vs_q3c c3 0 0
+Vs_q3b b3 0 0
+Vs_q3e e3 e3q 0
+* seed2/TC-boost: vref->nt1 current (casc22 XRseed2 function,
+* 840k as ppolyf_u_3k W1 L280 vs 2720u W4 ppolyf_u_1k)
+XRseed2 vref nt1s vss ppolyf_u_3k r_length={seed2len} r_width=1u
+Vs_seed2 nt1s nt1 0
+* ---- NMOS mirror: diode unit W12 L2, cascode sinks ----
+Xmn0 nn nn vss vss nfet_03v3 w=6u l=2u m=2 par=2
+Xmn1 y1 nn vss vss nfet_03v3 w=6.6u l=2u m=4 par=4
+Xmnc1 ibp nb y1 y1 nfet_03v3 w=6.6u l=1u m=4 par=4
+Xmn2 y2 nn vss vss nfet_03v3 w=6.6u l=2u m=8 par=8
+Xmnc2 icp1 nb y2 y2 nfet_03v3 w=6.6u l=1u m=8 par=8
+* ---- cascode bias diode stacks, 3uA ----
+* vbc: PMOS diode stack (unit W, half current) + NMOS sink 0.5u
+Xmvb1 xb xb vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xmvb2 vbc vbc xb xb pfet_03v3 w=6u l=1u m=4 par=4
+Xmvbn vbc vdd vss vss nfet_03v3 w=0.5u l=30u m=1 par=1
+* nb: NMOS diode stack fed by Xmp9/Xmc9 0.5 unit
+Xmnb1 nb nb yb vss nfet_03v3 w=6u l=1u m=2 par=2
+Xmnb2 yb yb vss vss nfet_03v3 w=6u l=2u m=2 par=2
+* ---- servo: scaled folded cascode, bias = mirrors of Icore ----
+* tail gate=pg W28 L2 (~7u), input W160 L4 x2, fold W40 L8 gate=nn
+* (5u/side), ncasc W28 L8 gate=nb, PMOS cascode mirror load diode-left
+Xstail sttx pg vdd vdd pfet_03v3 w=7u l=2u m=4 par=4
+Vs_stail sttx stt 0
+Xsin1 snd1x nt2 stt stt pfet_03v3 w=10u l=4u m=16 par=16
+Vs_sin1 snd1x snd1 0
+Xsin2 snd2x nt1off stt stt pfet_03v3 w=10u l=4u m=16 par=16
+Vs_sin2 snd2x snd2 0
+Voff nt1off nt1 {voff}
+Xsfd1 snd1 nn sfd1s sfd1s nfet_03v3 w=5u l=8u m=8 par=8
+Vs_sfd1 sfd1s 0 0
+Xsfd2 snd2 nn sfd2s sfd2s nfet_03v3 w=5u l=8u m=8 par=8
+Vs_sfd2 sfd2s 0 0
+Xsnc1 snax nb snd1 snd1 nfet_03v3 w=7u l=8u m=4 par=4
+Vs_snc1 sna snax 0
+Xsnc2 pgdx nb snd2 snd2 nfet_03v3 w=7u l=8u m=4 par=4
+Vs_snc2 pgd pgdx 0
+Xoutd pgx pg pgd pgd nfet_03v3 w={diodw} l=1u m=1 par=1
+Vs_outd pg pgx 0
+Xspref snb snb vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xspout sno snb vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xspc1 snax2 sna snb snb pfet_03v3 w=10u l=2u m=16 par=16
+Vs_spc1 snax2 sna 0
+Xspc2 pgx2 sna sno sno pfet_03v3 w=10u l=2u m=16 par=16
+Vs_spc2 pgx2 pg 0
+* ---- active startup detector ----
+* Mission091 startup redesign (Pandey-style, diagnostic):
+* root cause 090 ff-40 slow ramp: Xsdet2 (W20, gate=nt2) pulled st
+* low at vdd~1.24V when nt2 reached 0.68V with vref~0.02V, seed
+* turned off before core latched, degenerate vref~0.11V/nt1~0.11V/
+* nt2~0.61V state held detector off (diag_base_ff-40_r200.csv).
+* Fix: (1) nt2 detector REMOVED - nt2~Vbe is not proof of start;
+* (2) vref detector resistor-degenerated 100k (threshold raised
+* moderately; diode degeneration was tried first and REJECTED:
+* threshold ~1.5V>vref, seed stayed on, OP vref 1.72V tt27 [M]
+* logs/nom091_tt_27.log v1 - only a truly risen vref releases); (3) supply-proportional
+* seed currents (vdd via ppolyf_u_3k resistors, Pandey
+* DOI10.1049/el.2014.4203 style) into BOTH BG arms nt1/nt2 plus
+* weaker seed into vref arm, MASKED OFF by stb once st falls
+* (started) - no standing seed current in normal operation;
+* (4) existing pg seed retained. Detector W20 + 30k degeneration
+* (variant B [M]: ss-40 r1us vref peak +106mV with W8/100k ->
+* +0.13mV; weaker seed variant A did NOT fix peak, +104mV).
+* Seed R: arms 500u/1u 3k-sheet
+* =1.5Mohm (~1.7uA/arm at 3.3V), vref 1500u=4.5Mohm (~0.57uA).
+Xsup stsup vss vdd vdd pfet_03v3 w=0.5u l=20u m=1 par=1
+Vs_sup stsup st 0
+Xsdet st vref ddet vss nfet_03v3 w={detw} l=1u m=1 par=1
+XRddet ddetr vss vss ppolyf_u_3k r_length={rdetlen} r_width=1u
+Vs_det ddet ddetr 0
+Xseedd pgse pg seedm seedm nfet_03v3 w={diodw} l=1u m=1 par=1
+Vs_seedd pg pgse 0
+Xsseed seedm st vss vss nfet_03v3 w=0.5u l=8u m=1 par=1
+Xinvp stb st vdd vdd pfet_03v3 w=2u l=1u m=1 par=1
+Xinvn stb st vss vss nfet_03v3 w=1u l=1u m=1 par=1
+XRseedA vdd seedA vss ppolyf_u_3k r_length={seedrlen} r_width=1u
+XseedA nt1sA stb seedA seedA pfet_03v3 w=4u l=1u m=1 par=1
+Vs_seedA nt1sA nt1 0
+XRseedB vdd seedB vss ppolyf_u_3k r_length={seedrlen} r_width=1u
+XseedB nt2sB stb seedB seedB pfet_03v3 w=4u l=1u m=1 par=1
+Vs_seedB nt2sB nt2 0
+XRseedC vdd seedC vss ppolyf_u_3k r_length={seedrlen*3} r_width=1u
+XseedC vrefsC stb seedC seedC pfet_03v3 w=4u l=1u m=1 par=1
+Vs_seedC vrefsC vref 0
+XCst st vss cap_mim_2f0_m3m4_noshield c_length=25u c_width=5u
+* ---- caps: Cvref 7p MIM, Cpg 3p MIM ----
+XCvref vref vss cap_mim_2f0_m3m4_noshield c_length=70u c_width=50u
+XCpg pg vdd cap_mim_2f0_m3m4_noshield c_length=50u c_width=30u
+* pg clamp: 2x stacked PMOS diodes vdd->pg (sharp: off at Vsg=0.93,
+* on at Vsg>~1.35), limits mirror Vsg in slow ramp
+Xclamp1 clm clm vdd vdd pfet_03v3 w={clampw} l=1u m=1 par=1
+Xclamp2 pgcl pg clm clm pfet_03v3 w={clampw} l=1u m=1 par=1
+Vs_clamp pgcl pg 0
+.ends bg092_audit

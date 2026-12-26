@@ -1,0 +1,63 @@
+m092
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission090_bg_por/src/bg090_ptat_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission092_headroom_startup/src/bg092.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission092_headroom_startup/src/bg091_dac.spice
+Vdd vdd 0 3.3
+Xbg vdd 0 vref ibp ibn icp1 icn2 bg092 
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsibn ibnx ibn 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Rref vref 0 100meg
+Cvref vref 0 47p
+Xdac vdd 0 vref s0 sb0 s1 sb1 s2 sb2 s3 sb3 s4 sb4 s5 sb5 s6 sb6 s7 sb7 bg091_dac
+Vs0 s0 0 0.0
+Vsb0 sb0 0 3.3
+Vs1 s1 0 0.0
+Vsb1 sb1 0 3.3
+Vs2 s2 0 0.0
+Vsb2 sb2 0 3.3
+Vs3 s3 0 0.0
+Vsb3 sb3 0 3.3
+Vs4 s4 0 0.0
+Vsb4 sb4 0 3.3
+Vs5 s5 0 0.0
+Vsb5 sb5 0 3.3
+Vs6 s6 0 0.0
+Vsb6 sb6 0 3.3
+Vs7 s7 0 3.3
+Vsb7 sb7 0 0.0
+Xptat vdd 0 vref xbg.pg xbg.vbc t0 tb0 t1 tb1 t2 tb2 t3 tb3 t4 tb4 t5 tb5 bg090_ptat
+Vt0 t0 0 0.0
+Vtb0 tb0 0 3.3
+Vt1 t1 0 0.0
+Vtb1 tb1 0 3.3
+Vt2 t2 0 0.0
+Vtb2 tb2 0 3.3
+Vt3 t3 0 0.0
+Vtb3 tb3 0 3.3
+Vt4 t4 0 0.0
+Vtb4 tb4 0 3.3
+Vt5 t5 0 3.3
+Vtb5 tb5 0 0.0
+Bcurv vdd vref I={-0.059648331*0*i(vsibp)}
+.nodeset v(vref)=1.216 v(xbg.nt1)=0.71 v(xbg.nt2)=0.71 v(xbg.pg)=2.36 v(xdac.vr)=1.216 v(xdac.gp)=2.4 v(xdac.na)=0.67 v(xdac.nb)=0.67 v(xdac.gn)=0.67 v(xdac.gnb)=0.67 v(xdac.nbc)=1.53 v(xdac.gpc)=1.70 v(xdac.tail)=0.35 v(xdac.dl)=2.5 v(xptat.na)=0.67 v(xptat.nb)=0.67 v(xptat.gn)=0.67 v(xptat.gnb)=0.67 v(xptat.nbc)=1.53
+.control
+op
+print v(vref) i(vdd) v(xbg.pg) v(xbg.vbc) v(xbg.nb) v(xbg.nt1) v(xbg.nt2) v(xbg.st) v(xbg.stb) v(xbg.nn) v(xbg.x1) v(xbg.x2) v(xbg.x3) v(xbg.x6) v(xbg.x9) v(xbg.e2) v(xbg.e3) v(xbg.stt) v(xbg.snd1) v(xbg.snd2) v(xbg.sna) v(xbg.pgd) v(xbg.snb) v(xbg.sno) v(xbg.xb) v(xbg.yb) v(xbg.y1) v(xbg.y2) v(xbg.seedm) v(xbg.seedA) v(xbg.seedB) v(xbg.seedC) v(xbg.clm) v(xbg.ddet)
+print @m.xbg.xmp1.m0[id] @m.xbg.xmp1.m0[vgs] @m.xbg.xmp1.m0[vds] @m.xbg.xmp1.m0[vth] @m.xbg.xmp1.m0[vdsat] @m.xbg.xmc1.m0[id] @m.xbg.xmc1.m0[vgs] @m.xbg.xmc1.m0[vds] @m.xbg.xmc1.m0[vth] @m.xbg.xmc1.m0[vdsat] @m.xbg.xmp2.m0[id] @m.xbg.xmp2.m0[vgs] @m.xbg.xmp2.m0[vds] @m.xbg.xmp2.m0[vth] @m.xbg.xmp2.m0[vdsat] @m.xbg.xmc2.m0[id] @m.xbg.xmc2.m0[vgs] @m.xbg.xmc2.m0[vds] @m.xbg.xmc2.m0[vth] @m.xbg.xmc2.m0[vdsat] @m.xbg.xmp3.m0[id] @m.xbg.xmp3.m0[vgs] @m.xbg.xmp3.m0[vds] @m.xbg.xmp3.m0[vth] @m.xbg.xmp3.m0[vdsat] @m.xbg.xmc3.m0[id] @m.xbg.xmc3.m0[vgs] @m.xbg.xmc3.m0[vds] @m.xbg.xmc3.m0[vth] @m.xbg.xmc3.m0[vdsat] @m.xbg.xmp6.m0[id] @m.xbg.xmp6.m0[vgs] @m.xbg.xmp6.m0[vds] @m.xbg.xmp6.m0[vth] @m.xbg.xmp6.m0[vdsat] @m.xbg.xmc6.m0[id] @m.xbg.xmc6.m0[vgs] @m.xbg.xmc6.m0[vds] @m.xbg.xmc6.m0[vth] @m.xbg.xmc6.m0[vdsat] @m.xbg.xmp7.m0[id] @m.xbg.xmp7.m0[vgs] @m.xbg.xmp7.m0[vds] @m.xbg.xmp7.m0[vth] @m.xbg.xmp7.m0[vdsat] @m.xbg.xmc7.m0[id] @m.xbg.xmc7.m0[vgs] @m.xbg.xmc7.m0[vds] @m.xbg.xmc7.m0[vth] @m.xbg.xmc7.m0[vdsat] @m.xbg.xmp8.m0[id] @m.xbg.xmp8.m0[vgs] @m.xbg.xmp8.m0[vds] @m.xbg.xmp8.m0[vth] @m.xbg.xmp8.m0[vdsat] @m.xbg.xmc8.m0[id] @m.xbg.xmc8.m0[vgs] @m.xbg.xmc8.m0[vds] @m.xbg.xmc8.m0[vth] @m.xbg.xmc8.m0[vdsat] @m.xbg.xmp9.m0[id] @m.xbg.xmp9.m0[vgs] @m.xbg.xmp9.m0[vds] @m.xbg.xmp9.m0[vth] @m.xbg.xmp9.m0[vdsat] @m.xbg.xmc9.m0[id] @m.xbg.xmc9.m0[vgs] @m.xbg.xmc9.m0[vds] @m.xbg.xmc9.m0[vth] @m.xbg.xmc9.m0[vdsat] @m.xbg.xmn0.m0[id] @m.xbg.xmn0.m0[vgs] @m.xbg.xmn0.m0[vds] @m.xbg.xmn0.m0[vth] @m.xbg.xmn0.m0[vdsat] @m.xbg.xmn1.m0[id] @m.xbg.xmn1.m0[vgs] @m.xbg.xmn1.m0[vds] @m.xbg.xmn1.m0[vth] @m.xbg.xmn1.m0[vdsat] @m.xbg.xmnc1.m0[id] @m.xbg.xmnc1.m0[vgs] @m.xbg.xmnc1.m0[vds] @m.xbg.xmnc1.m0[vth] @m.xbg.xmnc1.m0[vdsat] @m.xbg.xmn2.m0[id] @m.xbg.xmn2.m0[vgs] @m.xbg.xmn2.m0[vds] @m.xbg.xmn2.m0[vth] @m.xbg.xmn2.m0[vdsat] @m.xbg.xmnc2.m0[id] @m.xbg.xmnc2.m0[vgs] @m.xbg.xmnc2.m0[vds] @m.xbg.xmnc2.m0[vth] @m.xbg.xmnc2.m0[vdsat] @m.xbg.xmvb1.m0[id] @m.xbg.xmvb1.m0[vgs] @m.xbg.xmvb1.m0[vds] @m.xbg.xmvb1.m0[vth] @m.xbg.xmvb1.m0[vdsat] @m.xbg.xmvb2.m0[id] @m.xbg.xmvb2.m0[vgs] @m.xbg.xmvb2.m0[vds] @m.xbg.xmvb2.m0[vth] @m.xbg.xmvb2.m0[vdsat] @m.xbg.xmvbn.m0[id] @m.xbg.xmvbn.m0[vgs] @m.xbg.xmvbn.m0[vds] @m.xbg.xmvbn.m0[vth] @m.xbg.xmvbn.m0[vdsat] @m.xbg.xmnb1.m0[id] @m.xbg.xmnb1.m0[vgs] @m.xbg.xmnb1.m0[vds] @m.xbg.xmnb1.m0[vth] @m.xbg.xmnb1.m0[vdsat] @m.xbg.xmnb2.m0[id] @m.xbg.xmnb2.m0[vgs] @m.xbg.xmnb2.m0[vds] @m.xbg.xmnb2.m0[vth] @m.xbg.xmnb2.m0[vdsat] @m.xbg.xstail.m0[id] @m.xbg.xstail.m0[vgs] @m.xbg.xstail.m0[vds] @m.xbg.xstail.m0[vth] @m.xbg.xstail.m0[vdsat] @m.xbg.xsin1.m0[id] @m.xbg.xsin1.m0[vgs] @m.xbg.xsin1.m0[vds] @m.xbg.xsin1.m0[vth] @m.xbg.xsin1.m0[vdsat] @m.xbg.xsin2.m0[id] @m.xbg.xsin2.m0[vgs] @m.xbg.xsin2.m0[vds] @m.xbg.xsin2.m0[vth] @m.xbg.xsin2.m0[vdsat] @m.xbg.xsfd1.m0[id] @m.xbg.xsfd1.m0[vgs] @m.xbg.xsfd1.m0[vds] @m.xbg.xsfd1.m0[vth] @m.xbg.xsfd1.m0[vdsat] @m.xbg.xsfd2.m0[id] @m.xbg.xsfd2.m0[vgs] @m.xbg.xsfd2.m0[vds] @m.xbg.xsfd2.m0[vth] @m.xbg.xsfd2.m0[vdsat] @m.xbg.xsnc1.m0[id] @m.xbg.xsnc1.m0[vgs] @m.xbg.xsnc1.m0[vds] @m.xbg.xsnc1.m0[vth] @m.xbg.xsnc1.m0[vdsat] @m.xbg.xsnc2.m0[id] @m.xbg.xsnc2.m0[vgs] @m.xbg.xsnc2.m0[vds] @m.xbg.xsnc2.m0[vth] @m.xbg.xsnc2.m0[vdsat] @m.xbg.xoutd.m0[id] @m.xbg.xoutd.m0[vgs] @m.xbg.xoutd.m0[vds] @m.xbg.xoutd.m0[vth] @m.xbg.xoutd.m0[vdsat] @m.xbg.xspref.m0[id] @m.xbg.xspref.m0[vgs] @m.xbg.xspref.m0[vds] @m.xbg.xspref.m0[vth] @m.xbg.xspref.m0[vdsat] @m.xbg.xspout.m0[id] @m.xbg.xspout.m0[vgs] @m.xbg.xspout.m0[vds] @m.xbg.xspout.m0[vth] @m.xbg.xspout.m0[vdsat] @m.xbg.xspc1.m0[id] @m.xbg.xspc1.m0[vgs] @m.xbg.xspc1.m0[vds] @m.xbg.xspc1.m0[vth] @m.xbg.xspc1.m0[vdsat] @m.xbg.xspc2.m0[id] @m.xbg.xspc2.m0[vgs] @m.xbg.xspc2.m0[vds] @m.xbg.xspc2.m0[vth] @m.xbg.xspc2.m0[vdsat] @m.xbg.xsup.m0[id] @m.xbg.xsup.m0[vgs] @m.xbg.xsup.m0[vds] @m.xbg.xsup.m0[vth] @m.xbg.xsup.m0[vdsat] @m.xbg.xsdet.m0[id] @m.xbg.xsdet.m0[vgs] @m.xbg.xsdet.m0[vds] @m.xbg.xsdet.m0[vth] @m.xbg.xsdet.m0[vdsat] @m.xbg.xseedd.m0[id] @m.xbg.xseedd.m0[vgs] @m.xbg.xseedd.m0[vds] @m.xbg.xseedd.m0[vth] @m.xbg.xseedd.m0[vdsat] @m.xbg.xsseed.m0[id] @m.xbg.xsseed.m0[vgs] @m.xbg.xsseed.m0[vds] @m.xbg.xsseed.m0[vth] @m.xbg.xsseed.m0[vdsat] @m.xbg.xinvp.m0[id] @m.xbg.xinvp.m0[vgs] @m.xbg.xinvp.m0[vds] @m.xbg.xinvp.m0[vth] @m.xbg.xinvp.m0[vdsat] @m.xbg.xinvn.m0[id] @m.xbg.xinvn.m0[vgs] @m.xbg.xinvn.m0[vds] @m.xbg.xinvn.m0[vth] @m.xbg.xinvn.m0[vdsat] @m.xbg.xseedA.m0[id] @m.xbg.xseedA.m0[vgs] @m.xbg.xseedA.m0[vds] @m.xbg.xseedA.m0[vth] @m.xbg.xseedA.m0[vdsat] @m.xbg.xseedB.m0[id] @m.xbg.xseedB.m0[vgs] @m.xbg.xseedB.m0[vds] @m.xbg.xseedB.m0[vth] @m.xbg.xseedB.m0[vdsat] @m.xbg.xseedC.m0[id] @m.xbg.xseedC.m0[vgs] @m.xbg.xseedC.m0[vds] @m.xbg.xseedC.m0[vth] @m.xbg.xseedC.m0[vdsat] @m.xbg.xclamp1.m0[id] @m.xbg.xclamp1.m0[vgs] @m.xbg.xclamp1.m0[vds] @m.xbg.xclamp1.m0[vth] @m.xbg.xclamp1.m0[vdsat] @m.xbg.xclamp2.m0[id] @m.xbg.xclamp2.m0[vgs] @m.xbg.xclamp2.m0[vds] @m.xbg.xclamp2.m0[vth] @m.xbg.xclamp2.m0[vdsat]
+.endc
+.end

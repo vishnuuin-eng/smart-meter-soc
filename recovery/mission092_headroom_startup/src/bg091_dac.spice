@@ -1,0 +1,112 @@
+* Mission091 const DAC: copy of bg068_dac with standing source
+* recentred -10mV: standw 6u->4.5u per finger (total W12->W9,
+* standing 384nA->~288nA, mid-code net ~-96nA ~ -9.8mV at
+* Reff~102k). LSB/range slope unchanged in principle; range
+* shifts down (more negative correction headroom, where the
+* +5..+14mV nominal offset of Mission090 needed it).
+* Mission068 const-offset trim DAC (transistor level, GF180MCU 3.3V)
+* Architecture: offset-binary segmented current DAC injecting into vref.
+*  - Const reference: servo amp A1 forces vr=vref across Rref (ppolyf_u,
+*    same type as BG R2) => Iref=vref/Rref=768nA nominal, ratio-metric:
+*    trim voltage = Itrim*(R2+1/gm3), R2/Rref ratio cancels resistor
+*    corner/TC (tc1=-90ppm/K both). ppolyf_u_3k rejected: tc1=-1670ppm/K.
+*  - PMOS DAC array: 8 binary segments, unit=24nA (Iref/32), unit device
+*    W1.5 L4 + cascode W1.5 L1, segment k width x2^k. Units always ON
+*    (gate=gp), steered by NMOS switches to node A (output diode) or
+*    node B (dump diode, matched voltage) => no off-unit leakage path
+*    into output, offset-binary standing current.
+*  - Attenuation mirror 8:1: NMOS diode W24L2+casc W24L1 (node A) ->
+*    output sink W3L2+casc W3L1 into vref. LSB out = 3nA (~0.306mV).
+*  - Standing source: PMOS mirror of Iref/2 = 384nA (W12L2+casc) into
+*    vref = mid-code (128) sink. Net trim = 384n - code*3n approx,
+*    range +/-~38mV, zero net at code 128 nominal. Mirror/amp offsets
+*    are absorbed by code selection at trim temperature.
+*  - Control pins s0..s7 (bit=1 -> segment to A), sb0..sb7 complement.
+*    Drive 0/3.3V. In production: trim register + level shifters (not
+*    modelled, digital area/power excluded from estimates).
+* Ports: vdd vss vref s0 sb0 s1 sb1 ... s7 sb7
+.subckt bg091_dac vdd vss vref s0 sb0 s1 sb1 s2 sb2 s3 sb3 s4 sb4 s5 sb5 s6 sb6 s7 sb7
++ params: rreflen=4514u standw=4.5u
+* ---- A1 servo amp: NMOS input pair W20L2, PMOS mirror load W10L2 ----
+* M1 gate=vr (diode side), M2 gate=vref (output side): vr up -> gp up
+* -> PMOS source current down -> vr down (negative feedback).
+Xa1 dl vr tail vss nfet_03v3 w=10u l=2u m=2 par=2
+Xa2 gp vref tail vss nfet_03v3 w=10u l=2u m=2 par=2
+Xalp1 dl dl vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xalp2 gp dl vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xatail tail nbias vss vss nfet_03v3 w=10u l=2u m=1 par=1
+* bias: NMOS diode + ppolyf_u_3k resistor to vdd (~4uA, TC irrelevant)
+Xabias nbias nbias vss vss nfet_03v3 w=10u l=2u m=1 par=1
+XRbias vdd nbias vss ppolyf_u_3k r_length=720u r_width=1u
+* compensation cap gp-vdd 2pF MIM
+XCgp gp vdd cap_mim_2f0_m3m4_noshield c_length=40u c_width=25u
+* ---- reference branch: Pref W24L2 + cascode diode W12L1, Rref vr->gnd ----
+Xpref prd gp vdd vdd pfet_03v3 w=6u l=2u m=4 par=4
+Xprec vr gpc prd prd pfet_03v3 w=6u l=1u m=2 par=2
+* gpc bias: two PMOS diodes W3L2 in series sunk by NMOS mirror of amp
+* bias (~400nA) => gpc~1.6V, DAC unit/cascode saturation headroom.
+* (Single-diode gpc=2.46V starved standing source/unit Vsd: measured
+* vref@128 -6.6mV in first pass, preserved in SUMMARY.)
+Xpgpc1 gpcm gpcm vdd vdd pfet_03v3 w=3u l=2u m=1 par=1
+Xpgpc2 gpc gpc gpcm gpcm pfet_03v3 w=3u l=2u m=1 par=1
+Xngpc gpc nbias vss vss nfet_03v3 w=1u l=2u m=1 par=1
+XRref vr vss vdd ppolyf_u r_length={rreflen} r_width=1u
+* ---- standing source 384nA: PMOS W12L2 + cascode W6L1 into vref ----
+Xpstand std gp vdd vdd pfet_03v3 w={standw} l=2u m=2 par=2
+Xpstandc vref gpc std std pfet_03v3 w=6u l=1u m=1 par=1
+* ---- DAC segments: unit W1.5L4 (24nA), binary widths, cascode W=1.5*2^k L1 ----
+* seg0 1x
+Xpd0 d0 gp vdd vdd pfet_03v3 w=1.5u l=4u m=1 par=1
+Xpdc0 c0 gpc d0 d0 pfet_03v3 w=1.5u l=1u m=1 par=1
+Xsw0a c0 s0 na vss nfet_03v3 w=2u l=1u m=1 par=1
+Xsw0b c0 sb0 nb vss nfet_03v3 w=2u l=1u m=1 par=1
+* seg1 2x
+Xpd1 d1 gp vdd vdd pfet_03v3 w=3u l=4u m=1 par=1
+Xpdc1 c1 gpc d1 d1 pfet_03v3 w=3u l=1u m=1 par=1
+Xsw1a c1 s1 na vss nfet_03v3 w=2u l=1u m=1 par=1
+Xsw1b c1 sb1 nb vss nfet_03v3 w=2u l=1u m=1 par=1
+* seg2 4x
+Xpd2 d2 gp vdd vdd pfet_03v3 w=6u l=4u m=1 par=1
+Xpdc2 c2 gpc d2 d2 pfet_03v3 w=6u l=1u m=1 par=1
+Xsw2a c2 s2 na vss nfet_03v3 w=2u l=1u m=1 par=1
+Xsw2b c2 sb2 nb vss nfet_03v3 w=2u l=1u m=1 par=1
+* seg3 8x
+Xpd3 d3 gp vdd vdd pfet_03v3 w=12u l=4u m=1 par=1
+Xpdc3 c3 gpc d3 d3 pfet_03v3 w=12u l=1u m=1 par=1
+Xsw3a c3 s3 na vss nfet_03v3 w=2u l=1u m=1 par=1
+Xsw3b c3 sb3 nb vss nfet_03v3 w=2u l=1u m=1 par=1
+* seg4 16x
+Xpd4 d4 gp vdd vdd pfet_03v3 w=12u l=4u m=2 par=2
+Xpdc4 c4 gpc d4 d4 pfet_03v3 w=12u l=1u m=2 par=2
+Xsw4a c4 s4 na vss nfet_03v3 w=4u l=1u m=1 par=1
+Xsw4b c4 sb4 nb vss nfet_03v3 w=4u l=1u m=1 par=1
+* seg5 32x
+Xpd5 d5 gp vdd vdd pfet_03v3 w=12u l=4u m=4 par=4
+Xpdc5 c5 gpc d5 d5 pfet_03v3 w=12u l=1u m=4 par=4
+Xsw5a c5 s5 na vss nfet_03v3 w=4u l=1u m=1 par=1
+Xsw5b c5 sb5 nb vss nfet_03v3 w=4u l=1u m=1 par=1
+* seg6 64x
+Xpd6 d6 gp vdd vdd pfet_03v3 w=12u l=4u m=8 par=8
+Xpdc6 c6 gpc d6 d6 pfet_03v3 w=12u l=1u m=8 par=8
+Xsw6a c6 s6 na vss nfet_03v3 w=8u l=1u m=1 par=1
+Xsw6b c6 sb6 nb vss nfet_03v3 w=8u l=1u m=1 par=1
+* seg7 128x
+Xpd7 d7 gp vdd vdd pfet_03v3 w=12u l=4u m=16 par=16
+Xpdc7 c7 gpc d7 d7 pfet_03v3 w=12u l=1u m=16 par=16
+Xsw7a c7 s7 na vss nfet_03v3 w=8u l=1u m=1 par=1
+Xsw7b c7 sb7 nb vss nfet_03v3 w=8u l=1u m=1 par=1
+* ---- node A attenuation diode W24L2 + cascode diode W24L1 ----
+Xna_d gn gn vss vss nfet_03v3 w=6u l=2u m=4 par=4
+Xna_c na nbc gn gn nfet_03v3 w=6u l=1u m=4 par=4
+* cascode bias nbc: diode stack fed by PMOS copy of Iref/2
+Xpnb nbd gp vdd vdd pfet_03v3 w=6u l=2u m=2 par=2
+Xpbnbc nbc gpc nbd nbd pfet_03v3 w=6u l=1u m=1 par=1
+Xnnbc nbc nbc yb vss nfet_03v3 w=3u l=1u m=1 par=1
+Xnnb yb yb vss vss nfet_03v3 w=3u l=2u m=1 par=1
+* ---- node B dump diode (matched to A) ----
+Xnb_d gnb gnb vss vss nfet_03v3 w=6u l=2u m=4 par=4
+Xnb_c nb nbc gnb gnb nfet_03v3 w=6u l=1u m=4 par=4
+* ---- output sink 1/8: W3L2 + cascode W3L1, drain=vref ----
+Xnout yo gn vss vss nfet_03v3 w=3u l=2u m=1 par=1
+Xnoutc vref nbc yo yo nfet_03v3 w=3u l=1u m=1 par=1
+.ends bg091_dac

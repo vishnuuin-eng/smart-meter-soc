@@ -1,0 +1,63 @@
+m092
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission090_bg_por/src/bg090_ptat_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission092_headroom_startup/src/bg092.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission092_headroom_startup/src/bg091_dac.spice
+Vdd vdd 0 PWL(0 0 200u 3.3 500u 3.3)
+Xbg vdd 0 vref ibp ibn icp1 icn2 bg092 rseedpg=3meg seedrlen=125u
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xbl1 ibn ibn ybl 0 nfet_03v3 w=1u l=1u m=1 par=1
+Xbl2 ybl ybl 0 0 nfet_03v3 w=1u l=2u m=1 par=1
+Rref vref 0 100meg
+Cvref vref 0 47p
+Xdac vdd 0 vref s0 sb0 s1 sb1 s2 sb2 s3 sb3 s4 sb4 s5 sb5 s6 sb6 s7 sb7 bg091_dac
+Vs0 s0 0 0.0
+Vsb0 sb0 0 3.3
+Vs1 s1 0 0.0
+Vsb1 sb1 0 3.3
+Vs2 s2 0 0.0
+Vsb2 sb2 0 3.3
+Vs3 s3 0 0.0
+Vsb3 sb3 0 3.3
+Vs4 s4 0 0.0
+Vsb4 sb4 0 3.3
+Vs5 s5 0 0.0
+Vsb5 sb5 0 3.3
+Vs6 s6 0 0.0
+Vsb6 sb6 0 3.3
+Vs7 s7 0 3.3
+Vsb7 sb7 0 0.0
+Xptat vdd 0 vref xbg.pg xbg.vbc t0 tb0 t1 tb1 t2 tb2 t3 tb3 t4 tb4 t5 tb5 bg090_ptat
+Vt0 t0 0 0.0
+Vtb0 tb0 0 3.3
+Vt1 t1 0 0.0
+Vtb1 tb1 0 3.3
+Vt2 t2 0 0.0
+Vtb2 tb2 0 3.3
+Vt3 t3 0 0.0
+Vtb3 tb3 0 3.3
+Vt4 t4 0 0.0
+Vtb4 tb4 0 3.3
+Vt5 t5 0 3.3
+Vtb5 tb5 0 0.0
+Bcurv vdd vref I={-0.059648331*0*i(vsibp)}
+.ic v(vref)=0 v(xbg.pg)=0
+.tran 0.5u 500u 0 0.5u uic
+.control
+run
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission092_headroom_startup/raw/tr092L_rseed3mseedr125_tt27_r200.csv v(vdd) v(vref) v(xbg.nt1) v(xbg.nt2) v(xbg.st) v(xbg.stb) v(xbg.pg) v(xbg.nb) v(xbg.nn) v(xbg.vbc) v(xbg.seedm) i(vdd)
+.endc
+.end
