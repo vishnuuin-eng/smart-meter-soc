@@ -1,0 +1,33 @@
+m094 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission093_comp_noise/src/blocks093.spice
+Vdd vdd 0 3.3
+Vinn inn 0 1.65
+Cinp inp 0 2p
+Cinn inn 0 2p
+Vinp inp 0 PWL(0 1.695000 1.2207u 1.695000 1.2407u 1.620000 2.4414u 1.620000 2.4614u 1.665000 3.6621u 1.665000 3.6821u 1.642500 4.8828u 1.642500 4.9028u 1.652000 6.1035u 1.652000 6.1235u 1.649250 7.3242u 1.649250 7.3442u 1.650375 8.5449u 1.650375 8.5649u 1.649800 9.7656u 1.649800)
+Vclk2 clk2 0 PULSE(0 3.3 0.90u 2n 2n 0.25u 1.220703125u)
+Vclk1 clk1n 0 PULSE(3.3 0 0.90u 2n 2n 0.25u 1.220703125u)
+Vpb1 pb_t1 0 2.15
+Vpb2 pb_t2 0 0.95
+Vrefcm vrefcm 0 1.65
+Xpre inp inn cp cn vdd 0 vrefcm vo vgaux nb preamp091 rbias=600k maintm=6 auxm=2 qm=1 ccomp=15p
+Cbp cp 0 1p
+Cbn cn 0 1p
+Xcmp cp cn outp outb clk1n clk2 pb_t1 pb_t2 vdd 0 va vb comp091
+Clp outp 0 20f
+Clb outb 0 20f
+.ic v(outp)=3.3 v(outb)=3.3 v(cp)=1.65 v(cn)=1.65
+.tran 1n 9.7656u
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission094_int2/raw/comp_tt27_realistic_k0p25.csv v(inp) v(cp) v(cn) v(outp) v(outb) i(vdd)
+.endc
+.end

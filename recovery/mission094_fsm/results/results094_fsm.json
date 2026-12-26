@@ -1,0 +1,255 @@
+{
+  "overall": "PASS",
+  "summary": {
+    "pass": 32,
+    "fail": 0,
+    "limit": 2,
+    "monitor_errors": 0
+  },
+  "results": [
+    {
+      "test": "T00_poweron_clkstopped_oklow",
+      "status": "PASS",
+      "detail": "bias_valid=0 with clk stopped and por=bo=0 (X state gated by ok_raw)"
+    },
+    {
+      "test": "T01a_fast_ramp_no_early",
+      "status": "PASS",
+      "detail": "no valid 1 us after naive AND (por&bo) asserts on fast ramp"
+    },
+    {
+      "test": "T01b_fast_ramp_dwell",
+      "status": "PASS",
+      "detail": "valid only after 300-306 us continuous ok on fast ramp"
+    },
+    {
+      "test": "T02_slow_ramp_r1000",
+      "status": "PASS",
+      "detail": "slow ramp: valid >=1212 us abs, full dwell after final bo rise"
+    },
+    {
+      "test": "T03_slow_ramp_r5000",
+      "status": "PASS",
+      "detail": "5 ms ramp: no valid before bo reassert + full dwell"
+    },
+    {
+      "test": "T04_ramp_r1_early_por",
+      "status": "PASS",
+      "detail": "por at 0.6 us still dwell-gated 300 us"
+    },
+    {
+      "test": "T05a_brownout_async_kill",
+      "status": "PASS",
+      "detail": "bias_valid falls <0.1 us after bo fall (async, no clk wait)"
+    },
+    {
+      "test": "T05b_brownout_no_fast_revalid",
+      "status": "PASS",
+      "detail": "still invalid 200 us after brownout recovery (full re-dwell)"
+    },
+    {
+      "test": "T05c_brownout_recovery_dwell",
+      "status": "PASS",
+      "detail": "revalid only after full 300 us dwell post-brownout"
+    },
+    {
+      "test": "T06_hysteresis_dip_2v95",
+      "status": "PASS",
+      "detail": "dip above trip_dn 2.90 V keeps valid (hysteresis, by design)"
+    },
+    {
+      "test": "T07a_deep_dip_invalid",
+      "status": "PASS",
+      "detail": "invalid throughout deep dip"
+    },
+    {
+      "test": "T07b_deep_dip_recovery",
+      "status": "PASS",
+      "detail": "full dwell after deep-dip recovery, por-first order"
+    },
+    {
+      "test": "T08a_glitch_valid_kills",
+      "status": "PASS",
+      "detail": "20 ns bo glitch kills valid and does not self-restore"
+    },
+    {
+      "test": "T08b_glitch_full_redwell",
+      "status": "PASS",
+      "detail": "full re-dwell after sub-clock glitch"
+    },
+    {
+      "test": "T09a_dwell_glitch_no_partial",
+      "status": "PASS",
+      "detail": "glitch at 299 us into dwell: still invalid 200 us later"
+    },
+    {
+      "test": "T09b_dwell_glitch_redwell",
+      "status": "PASS",
+      "detail": "counter restarted from zero after dwell glitch"
+    },
+    {
+      "test": "T10a_chatter_never_valid",
+      "status": "PASS",
+      "detail": "chattering ok (100/10 us) never accumulates dwell"
+    },
+    {
+      "test": "T10b_chatter_then_clean",
+      "status": "PASS",
+      "detail": "clean continuous ok after chatter validates after dwell"
+    },
+    {
+      "test": "T11a_clkstop_holds_valid",
+      "status": "PASS",
+      "detail": "valid held while clk stopped and ok high (state retained)"
+    },
+    {
+      "test": "T11b_clkstop_brownout_kill",
+      "status": "PASS",
+      "detail": "brownout kills valid with clk stopped (async path)"
+    },
+    {
+      "test": "T12a_clkstop_dwell_no_assert",
+      "status": "PASS",
+      "detail": "no valid assertion while clk stopped mid-dwell (fail-safe)"
+    },
+    {
+      "test": "T12b_clk_resume_completes",
+      "status": "PASS",
+      "detail": "dwell resumes and completes ~200 us after clk restart"
+    },
+    {
+      "test": "T13_stall_bo_corrects",
+      "status": "PASS",
+      "detail": "spurious ok < dwell then bo drops: never valid"
+    },
+    {
+      "test": "T14_por_never",
+      "status": "PASS",
+      "detail": "bo alone never validates (degenerate BG fail-safe)"
+    },
+    {
+      "test": "T15_bo_never",
+      "status": "PASS",
+      "detail": "por alone never validates (brownout/low-vdd fail-safe)"
+    },
+    {
+      "test": "T16a_illegal_state_safe",
+      "status": "PASS",
+      "detail": "illegal state 2'b11 decodes bias_valid=0"
+    },
+    {
+      "test": "T16b_illegal_state_recovers",
+      "status": "PASS",
+      "detail": "recovers via IDLE + full dwell after illegal state"
+    },
+    {
+      "test": "T17a_param10_no_early",
+      "status": "PASS",
+      "detail": "10-cycle instance invalid at 9 us"
+    },
+    {
+      "test": "T17b_param10_asserts",
+      "status": "PASS",
+      "detail": "10-cycle instance asserts within 19 us"
+    },
+    {
+      "test": "T17c_param10_glitch",
+      "status": "PASS",
+      "detail": "10-cycle instance glitch-killed, re-dwelling"
+    },
+    {
+      "test": "L01_hysteresis_band_stall",
+      "status": "LIMIT",
+      "detail": "continuous spurious ok >dwell in 2.90-3.03V band validates; needs bo trip/sequence fix upstream"
+    },
+    {
+      "test": "L02_seed312_alt_vref",
+      "status": "LIMIT",
+      "detail": "wrong-but-plausible vref invisible to FSM; needs vref window/root-cause upstream"
+    },
+    {
+      "test": "T18_random_invariant",
+      "status": "PASS",
+      "detail": "200k randomised cycles + glitches: invariant never violated"
+    },
+    {
+      "test": "T19_final_clean_valid",
+      "status": "PASS",
+      "detail": "clean ok validates after random phase"
+    }
+  ],
+  "analytic_naive_vs_fsm": [
+    {
+      "scenario": "r1 ss-40 (por 0.6us)",
+      "naive_and_us": 0.6,
+      "fsm_valid_us_est": 303.6,
+      "early_assert_prevented_us": 303.0,
+      "note": "091 t_por; bo early, never drops"
+    },
+    {
+      "scenario": "r1 tt27 (por 8.5us)",
+      "naive_and_us": 8.5,
+      "fsm_valid_us_est": 311.5,
+      "early_assert_prevented_us": 303.0,
+      "note": "091 t_por"
+    },
+    {
+      "scenario": "r50 ff-40 (por 31.9us)",
+      "naive_and_us": 31.9,
+      "fsm_valid_us_est": 334.9,
+      "early_assert_prevented_us": 303.0,
+      "note": "093 bo never drops fast ramp; naive at vdd~2.1V"
+    },
+    {
+      "scenario": "r200 ff-40 (por 99.6us)",
+      "naive_and_us": 99.6,
+      "fsm_valid_us_est": 486.0,
+      "early_assert_prevented_us": 386.4,
+      "note": "bo reassert vdd3.012 at ~183us [E]"
+    },
+    {
+      "scenario": "r1000 ff-40 (por 500.9us)",
+      "naive_and_us": 500.9,
+      "fsm_valid_us_est": 1215.0,
+      "early_assert_prevented_us": 714.1,
+      "note": "093 bo drops 1.82V, reasserts 3.012V"
+    },
+    {
+      "scenario": "r5000 ff-40 (por 2943us)",
+      "naive_and_us": 2943.0,
+      "fsm_valid_us_est": 4867.0,
+      "early_assert_prevented_us": 1924.0,
+      "note": "091 t_por; bo reassert 3.012V"
+    }
+  ],
+  "clock_sensitivity": [
+    {
+      "f_clk_mhz": 0.5,
+      "dwell_us": 600.0
+    },
+    {
+      "f_clk_mhz": 0.8,
+      "dwell_us": 375.0
+    },
+    {
+      "f_clk_mhz": 1.0,
+      "dwell_us": 300.0
+    },
+    {
+      "f_clk_mhz": 1.25,
+      "dwell_us": 240.0
+    },
+    {
+      "f_clk_mhz": 2.0,
+      "dwell_us": 150.0
+    }
+  ],
+  "flops_est": {
+    "state": 2,
+    "counter_300": 9,
+    "ok_sync": 2,
+    "total": 13,
+    "note": "[E] count from RTL, no synth run"
+  },
+  "labels": "TB = RTL simulation [M-sim]; analytic = [E] on 091/093 [M]; clock 1MHz/dwell300 = [P], clock source [U]"
+}

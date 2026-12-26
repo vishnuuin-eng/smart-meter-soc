@@ -1,0 +1,41 @@
+m094 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/bias_gen.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/adc/ota_fc_v3.spice
+.model swmod sw(vt=0.5 vh=0.05 ron=20 roff=1e10)
+Vdd vdd 0 3.3
+Vcm vcm 0 1.65
+Vx1 vx1 0 2.05
+Vdac vdac 0 2.05
+Ipb pb_tail 0 12u
+Inb 0 pb_fold 12u
+Xbg vdd 0 pb_tail pb_fold nb_cascn pb_cascp bias_gen
+Xota vcm n2 out vdd 0 pb_tail pb_fold nb_cascn ota_fc_v3
+Vphi1 phi1 0 PULSE(0 3.3 0.05u 5n 5n 0.5u 1.220703125u)
+Vphi2 phi2 0 PULSE(0 3.3 0.65u 5n 5n 0.5u 1.220703125u)
+Vrst rst 0 PULSE(0 3.3 0 5n 5n 0.04u 20u)
+Cs2 ns2 nb2 0.25p
+Cd2 nd2 nb2 0.25p
+Cf2 out n2 4p
+Cl2 out 0 1.0p
+S1 ns2 vx1 phi1 0 swmod
+S2 ns2 vcm phi2 0 swmod
+S3 nb2 vcm phi1 0 swmod
+S4 nb2 n2 phi2 0 swmod
+S5 nd2 vdac phi1 0 swmod
+S6 nd2 vcm phi2 0 swmod
+Srst out n2 rst 0 swmod
+.ic v(out)=1.65 v(n2)=1.65 v(ns2)=1.65 v(nd2)=1.65 v(nb2)=1.65
+.tran 1n 7.3242u
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission094_int2/raw/int2_tt27_cf4_sum800.csv v(out) v(n2) i(vdd)
+.endc
+.end
