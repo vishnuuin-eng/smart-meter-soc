@@ -1,0 +1,414 @@
+{
+ "pilot": "GF180 ota_fc_v3 PM closure ss105 CL1pF",
+ "specs_frozen": {
+  "gain_db": {
+   "lo": 60.0,
+   "hi": null
+  },
+  "ugb_hz": {
+   "lo": 10000000.0,
+   "hi": null
+  },
+  "pm_deg": {
+   "lo": 45.0,
+   "hi": null
+  }
+ },
+ "budget_sims_per_arm": 12,
+ "sensitivities_B": {
+  "dPM_dccomp_deg_per_pf": 15.328000000000003,
+  "dPM_dminput_deg": 4.298000000000002,
+  "dPM_dibias_deg": 18.951,
+  "dUGB_dccomp_hz_per_pf": -9612215.927832987
+ },
+ "arms": {
+  "A_grid": {
+   "search_sims_measured": {
+    "value": 6,
+    "kind": "measured",
+    "provenance": "pilot run counter"
+   },
+   "search_wall_s_measured": {
+    "value": 6.0,
+    "kind": "measured",
+    "provenance": "time.time around arm"
+   },
+   "valid_designs": 1,
+   "sims_to_first_valid": 6,
+   "winner": {
+    "tag": "A5_c1.25",
+    "ccomp_pf": 1.25,
+    "minput": 12,
+    "ib_ua": 12.0,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 72.046,
+    "ugb_hz": 12037925.684814433,
+    "pm_deg": 45.406,
+    "idd_a": 6.0876599792017815e-05,
+    "wall_s": 1.328,
+    "deck_sha256": "dee7366336b7b7560c9e1ac5e93ab9f0cd0d4fa38f23761817c2982a2e7e2b59",
+    "raw_sha256": "be76827cce9a63e5e16dead0228e795fb1b2aecc8e92e30ace29dedb1d58129e",
+    "pass_ss105_specs": true
+   },
+   "runs": [
+    {
+     "tag": "A0_c0.00",
+     "ccomp_pf": 0.0,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 68.306,
+     "ugb_hz": 20609182.172962192,
+     "pm_deg": 33.291,
+     "idd_a": 6.116451571355934e-05,
+     "wall_s": 0.814,
+     "deck_sha256": "2c03ac5080878125e2f6c4e20b4b0cabdf6bc7873ac1d7f0de700f4b7e0d7d1f",
+     "raw_sha256": "1138bff4d46d44bd69017310a7ee046babcae2f187da8a8e8ba1eee6363c0f5e",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "A1_c0.25",
+     "ccomp_pf": 0.25,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 69.187,
+     "ugb_hz": 17824726.033910934,
+     "pm_deg": 36.105,
+     "idd_a": 6.110694526911265e-05,
+     "wall_s": 2.205,
+     "deck_sha256": "b5092891de461d78410ad057d29cc651d45997c36c60f98b30958b51e67e50c0",
+     "raw_sha256": "03afdee5ffd244ef3ff646bc9129463e96414ffa9999db61661cb73dee9c70da",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "A2_c0.50",
+     "ccomp_pf": 0.5,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 70.066,
+     "ugb_hz": 15803074.209045699,
+     "pm_deg": 40.955,
+     "idd_a": 6.104936844971822e-05,
+     "wall_s": 0.893,
+     "deck_sha256": "3e32ad181b9624f524c9e014fe7dad9bafd755ce79a21950a34a8f187b8f9ae9",
+     "raw_sha256": "621a5d8a5adc15f33985f244c868f850ca4b40686d918bf01ab014c21f69d65a",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "A3_c0.75",
+     "ccomp_pf": 0.75,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 70.892,
+     "ugb_hz": 14259243.177817639,
+     "pm_deg": 41.04,
+     "idd_a": 6.099178526039238e-05,
+     "wall_s": 0.319,
+     "deck_sha256": "6fe1862357d23e98bc515596d95f0cbe62a0ed67a8d99df14626e69202f391a0",
+     "raw_sha256": "ad2b017882350b0a84020dbfe59c827b7388c712654e4066cac422cdc44961f7",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "A4_c1.00",
+     "ccomp_pf": 1.0,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 71.585,
+     "ugb_hz": 13035705.462996583,
+     "pm_deg": 43.271,
+     "idd_a": 6.093419570615084e-05,
+     "wall_s": 0.365,
+     "deck_sha256": "5089cbca350d6dee650951002300ecd57371323354de749e01b51af7a380b66f",
+     "raw_sha256": "3ccf8542dfee26e5e0c56a045db4659ef4e4d4a72c8e97020435eeb8ecfb7dbb",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "A5_c1.25",
+     "ccomp_pf": 1.25,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 72.046,
+     "ugb_hz": 12037925.684814433,
+     "pm_deg": 45.406,
+     "idd_a": 6.0876599792017815e-05,
+     "wall_s": 1.328,
+     "deck_sha256": "dee7366336b7b7560c9e1ac5e93ab9f0cd0d4fa38f23761817c2982a2e7e2b59",
+     "raw_sha256": "be76827cce9a63e5e16dead0228e795fb1b2aecc8e92e30ace29dedb1d58129e",
+     "pass_ss105_specs": true
+    }
+   ],
+   "winner_corner_verification": [
+    {
+     "tag": "A_grid_verify_typical27",
+     "ccomp_pf": 1.25,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "typical",
+     "temp_c": 27,
+     "gain_db": 72.061,
+     "ugb_hz": 14193034.726108035,
+     "pm_deg": 41.71,
+     "idd_a": 6.1458181718959e-05,
+     "wall_s": 0.6,
+     "deck_sha256": "ea7db3ef1877d8a67d80cc118407d75de68b8c7c75fcb75e78a31e5df0ef3433",
+     "raw_sha256": "aca5291c8e8e4ea37035355d1343d8e01e90cf8cfb9ad195c6b98cd2ff4a459e",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "A_grid_verify_ss-40",
+     "ccomp_pf": 1.25,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": -40,
+     "gain_db": 72.058,
+     "ugb_hz": 15987923.488382211,
+     "pm_deg": 45.683,
+     "idd_a": 6.122770628872481e-05,
+     "wall_s": 0.793,
+     "deck_sha256": "038b0f30b312e7c4720eafd2dcfc55720963a58534cade014ad71f16c8a77281",
+     "raw_sha256": "1b29957a737e98aaf74cdb92b3c242729663c451546c901069c03aafcec82c4f",
+     "pass_ss105_specs": true
+    },
+    {
+     "tag": "A_grid_verify_ff105",
+     "ccomp_pf": 1.25,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ff",
+     "temp_c": 105,
+     "gain_db": 72.228,
+     "ugb_hz": 12848246.298445066,
+     "pm_deg": 40.856,
+     "idd_a": 6.131222015602997e-05,
+     "wall_s": 1.204,
+     "deck_sha256": "7c4cfdd2b3cf5b31a4fbe8eb35c466d4bbca013e45ba876f7b7c91e7f502491d",
+     "raw_sha256": "455a2b3583855d7d5482c8d5e89bc8f12b321f1c2a806f2dac28d2b5937dc5db",
+     "pass_ss105_specs": false
+    }
+   ],
+   "cpa": {
+    "value": null,
+    "kind": "unknown",
+    "reason": "human+licence cost unknown; aeic.cpa/1.0 forbids 0",
+    "partial_measured": "search sims + wall time above"
+   }
+  },
+  "B_sensitivity": {
+   "search_sims_measured": {
+    "value": 6,
+    "kind": "measured",
+    "provenance": "pilot run counter"
+   },
+   "search_wall_s_measured": {
+    "value": 6.26,
+    "kind": "measured",
+    "provenance": "time.time around arm"
+   },
+   "valid_designs": 1,
+   "sims_to_first_valid": 6,
+   "winner": {
+    "tag": "B5_secant1.54",
+    "ccomp_pf": 1.54,
+    "minput": 12,
+    "ib_ua": 12.0,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 72.172,
+    "ugb_hz": 11085524.241322344,
+    "pm_deg": 47.49,
+    "idd_a": 6.0809780570580706e-05,
+    "wall_s": 0.673,
+    "deck_sha256": "7fd25239e9809501274a29f0bda163297a9448756d48c4123512d611302aae85",
+    "raw_sha256": "afb9087186c1e8bc6e06b3f171c36c1e5d06c16ee6dad3ea9cf5cd8bf8c2d405",
+    "pass_ss105_specs": true
+   },
+   "runs": [
+    {
+     "tag": "B0_base",
+     "ccomp_pf": 0.0,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 68.306,
+     "ugb_hz": 20609182.172962192,
+     "pm_deg": 33.291,
+     "idd_a": 6.116451571355934e-05,
+     "wall_s": 0.57,
+     "deck_sha256": "9c090814d172189a8306b6a25149a2fa9645d949ecbb670b472f27a64577e117",
+     "raw_sha256": "d7f99ab34f3455d0e30e9c8400cf92d83f89c08d9952348707374754e0d14c92",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "B1_ccomp",
+     "ccomp_pf": 0.5,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 70.066,
+     "ugb_hz": 15803074.209045699,
+     "pm_deg": 40.955,
+     "idd_a": 6.104936844971822e-05,
+     "wall_s": 0.523,
+     "deck_sha256": "30c608a4a9750a0c9ee40052381432005e956fc690d5c1b4bc463b540a3a8629",
+     "raw_sha256": "3af0fe8885376d51c8c8e9bc6cfee22a22f1315d45f4980316c614c12952202d",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "B2_minput",
+     "ccomp_pf": 0.0,
+     "minput": 8,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 67.192,
+     "ugb_hz": 19183232.646301076,
+     "pm_deg": 37.589,
+     "idd_a": 6.05078644536979e-05,
+     "wall_s": 1.867,
+     "deck_sha256": "d4b69ab871bf8aafbac5799fb39d2091701d9d1dde781c436e902667e401e381",
+     "raw_sha256": "cfaea38b37621cc7f54c6d96ab9a7feaf31079ee72997ac24704764cff15ca69",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "B3_ibias",
+     "ccomp_pf": 0.0,
+     "minput": 12,
+     "ib_ua": 8.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 53.818,
+     "ugb_hz": 13261998.632649519,
+     "pm_deg": 52.242,
+     "idd_a": 6.74834103217144e-05,
+     "wall_s": 0.309,
+     "deck_sha256": "bf9ceea5285116f2647f5e3dca84f92eec3e8a93eeb07f2a7693b731bf9a7ff4",
+     "raw_sha256": "69134b6ca17bf3e662416436aa73d3aa563ce329bf70364af633b386d7abf5ea",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "B4_secant0.894",
+     "ccomp_pf": 0.894,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 71.313,
+     "ugb_hz": 13522459.201575724,
+     "pm_deg": 43.246,
+     "idd_a": 6.095861445405984e-05,
+     "wall_s": 2.306,
+     "deck_sha256": "a61cfcc5bbcb61fd24dda78a104f50c2e6702a9cbb8237c9f4f8a2e925d59660",
+     "raw_sha256": "3a9cc589a1540cf21f5324b7de2eefe9c9503f6ddd1b642c6d305685d6b8cee0",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "B5_secant1.54",
+     "ccomp_pf": 1.54,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": 105,
+     "gain_db": 72.172,
+     "ugb_hz": 11085524.241322344,
+     "pm_deg": 47.49,
+     "idd_a": 6.0809780570580706e-05,
+     "wall_s": 0.673,
+     "deck_sha256": "7fd25239e9809501274a29f0bda163297a9448756d48c4123512d611302aae85",
+     "raw_sha256": "afb9087186c1e8bc6e06b3f171c36c1e5d06c16ee6dad3ea9cf5cd8bf8c2d405",
+     "pass_ss105_specs": true
+    }
+   ],
+   "winner_corner_verification": [
+    {
+     "tag": "B_sensitivity_verify_typical27",
+     "ccomp_pf": 1.54,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "typical",
+     "temp_c": 27,
+     "gain_db": 72.158,
+     "ugb_hz": 13121676.497379823,
+     "pm_deg": 43.685,
+     "idd_a": 6.138992900824283e-05,
+     "wall_s": 0.693,
+     "deck_sha256": "f5cdc4935f372969d185b1b880b6f9d229c889265e4921adb7b4202823e70306",
+     "raw_sha256": "dbae4edc061fe3c0f6fc42a42508d1864982532475159f2f5eac412e7c159177",
+     "pass_ss105_specs": false
+    },
+    {
+     "tag": "B_sensitivity_verify_ss-40",
+     "ccomp_pf": 1.54,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ss",
+     "temp_c": -40,
+     "gain_db": 72.13,
+     "ugb_hz": 14703143.571814457,
+     "pm_deg": 47.681,
+     "idd_a": 6.115941323638791e-05,
+     "wall_s": 0.616,
+     "deck_sha256": "d783e2257ef68bef2cc3c8c340c474c9e61f1c88467d8fd9971efc7adea102ef",
+     "raw_sha256": "cccf68e582a9f893aaa14480615ed15400c7ae81a62b41676b60c3229e6e7218",
+     "pass_ss105_specs": true
+    },
+    {
+     "tag": "B_sensitivity_verify_ff105",
+     "ccomp_pf": 1.54,
+     "minput": 12,
+     "ib_ua": 12.0,
+     "corner": "ff",
+     "temp_c": 105,
+     "gain_db": 72.355,
+     "ugb_hz": 11887332.863178702,
+     "pm_deg": 42.915,
+     "idd_a": 6.124448926066494e-05,
+     "wall_s": 0.705,
+     "deck_sha256": "bb819f34a4d28347f0d0f150dba46d165e035528b6e3ee40a6eebdc2feeb6e16",
+     "raw_sha256": "65d3e982664da943ae113e876d15a038b89c246cf7a38838f91164dcd3717cbf",
+     "pass_ss105_specs": false
+    }
+   ],
+   "cpa": {
+    "value": null,
+    "kind": "unknown",
+    "reason": "human+licence cost unknown; aeic.cpa/1.0 forbids 0",
+    "partial_measured": "search sims + wall time above"
+   }
+  }
+ },
+ "independent_verification_B_winner": {
+  "schema": "aeic.evidence/2.0",
+  "candidate_id": "ota-pilot-B-winner",
+  "verdict": "QUALIFIED",
+  "gate_results": {
+   "gain_db": true,
+   "ugb_hz": true,
+   "pm_deg": true
+  },
+  "errors": [],
+  "manifest_digest": "cac1dc6607515ab12fb2179bff2bd4303741cde90c14a48cd5b048101c73c9a1",
+  "artifact_hashes_computed": {
+   "deck": "7fd25239e9809501274a29f0bda163297a9448756d48c4123512d611302aae85",
+   "raw": "afb9087186c1e8bc6e06b3f171c36c1e5d06c16ee6dad3ea9cf5cd8bf8c2d405"
+  },
+  "submitted_flags_ignored": {},
+  "digest": "6db21c86109512bc7fa7875a342050f9c3969af8786d662007fa56773307de85"
+ },
+ "manifest_digest": "cac1dc6607515ab12fb2179bff2bd4303741cde90c14a48cd5b048101c73c9a1",
+ "total_sims_measured": 18
+}

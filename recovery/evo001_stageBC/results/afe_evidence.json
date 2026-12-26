@@ -1,0 +1,67 @@
+{
+ "PGA096": {
+  "schema": "aeic.evidence/2.0",
+  "candidate_id": "pga096",
+  "verdict": "NOT_QUALIFIED",
+  "gate_results": {
+   "gain_err_pct": true,
+   "asym_pct": true
+  },
+  "errors": [
+   "PARTIAL_MANIFEST",
+   "STALE_HASH:layout",
+   "STALE_HASH:pex"
+  ],
+  "manifest_digest": "e5704e8c5c9a9a285fcce72ae581d34631b6485302949a13b76389209aa2d4c6",
+  "artifact_hashes_computed": {
+   "schematic": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+   "raw": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+  },
+  "submitted_flags_ignored": {},
+  "digest": "c3f0ac321f3cab39027ba284a3148295c6877b5c9bacd9dc220e42908d5ccb23"
+ },
+ "LDO097": {
+  "schema": "aeic.evidence/2.0",
+  "candidate_id": "ldo097",
+  "verdict": "NOT_QUALIFIED",
+  "gate_results": {
+   "psrr_db": true,
+   "brownout_ma": false
+  },
+  "errors": [
+   "BELOW_SPEC:brownout_ma:nom=-34.9<-5",
+   "PARTIAL_MANIFEST",
+   "STALE_HASH:layout",
+   "STALE_HASH:pex"
+  ],
+  "manifest_digest": "a566050a1e0b20171d22ad93db9c4199c18cacf8248f4c11114c809b4d18de24",
+  "artifact_hashes_computed": {
+   "schematic": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+   "raw": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+  },
+  "submitted_flags_ignored": {},
+  "digest": "a08e306f3c60af5ef65b14efa41c41fe7fb4b1618bcd5d85c94e71798e06c13e"
+ },
+ "BG093": {
+  "schema": "aeic.evidence/2.0",
+  "candidate_id": "bg093",
+  "verdict": "NOT_QUALIFIED",
+  "gate_results": {
+   "nb_overshoot_mv": true,
+   "trim_mc_pass": false
+  },
+  "errors": [
+   "MISSING_GATE:trim_mc_pass",
+   "PARTIAL_MANIFEST",
+   "STALE_HASH:layout",
+   "STALE_HASH:pex"
+  ],
+  "manifest_digest": "2bdef0275e3c3e689898057b71f53dbd4a2b8629e92d4fcda6d44c46be096668",
+  "artifact_hashes_computed": {
+   "schematic": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+   "raw": "454349e422f05297191ead13e21d3db520e5abef52055e4964b82fb213f593a1"
+  },
+  "submitted_flags_ignored": {},
+  "digest": "d7d6870a69dd75bbfe69bc4ab3ec0fd3b0199767cad26dd2f87274fa78283f05"
+ }
+}
