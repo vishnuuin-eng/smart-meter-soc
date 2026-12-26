@@ -1,0 +1,20 @@
+tgft_base_L50_ffm40
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.options temp=-40
+Vdd vdd 0 3.6
+Vsrc src 0 PULSE(1.3499999999999999 1.55 1u 10n 10n 1u 4u)
+Vgn gn 0 0.0
+Vgp gp 0 3.6
+Xn src gn ld 0 nfet_03v3 w=1.5u l=0.5u m=1 par=1
+Xp src gp ld vdd pfet_03v3 w=1.5u l=0.5u m=1 par=1
+Cld ld 0 1p
+.ic v(ld)=1.3499999999999999
+.tran 1n 3u 0 1n uic
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission088_analog/raw/tgft_base_L50_ffm40.raw v(ld) v(src)
+.endc
+.end

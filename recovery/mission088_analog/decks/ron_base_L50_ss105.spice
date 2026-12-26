@@ -1,0 +1,17 @@
+ron_base_L50_ss105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.options temp=105
+Vdd vdd 0 3.0
+Vgn gn 0 3.0
+Vgp gp 0 -0.0
+Vsrc src 0 1.45
+Vdrn drn src 0.01
+Xn src gn drn 0 nfet_03v3 w=1.5u l=0.5u m=1 par=1
+Xp src gp drn vdd pfet_03v3 w=1.5u l=0.5u m=1 par=1
+.control
+dc Vsrc 0.2 3.1 0.1
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission088_analog/raw/ron_base_L50_ss105.txt v(src) i(vdrn)
+.endc
+.end
