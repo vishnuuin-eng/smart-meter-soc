@@ -1,0 +1,17 @@
+sa tt27 trip_up 3.027 trip_dn 2.903 hyst 123mV idd@3.3 2.29uA
+sa ss-40 trip_up 3.031 trip_dn 2.891 hyst 141mV idd@3.3 1.12uA
+sa ff-40 trip_up 3.025 trip_dn 2.922 hyst 103mV idd@3.3 2.73uA
+sa ss105 trip_up 3.036 trip_dn 2.882 hyst 155mV idd@3.3 1.96uA
+sa ff105 trip_up 3.024 trip_dn 2.922 hyst 102mV idd@3.3 3.62uA
+mc tt27 trip_up_V mean 3.0282 sig 0.0070 CI[0.0056,0.0093] min 3.0165 max 3.0366
+mc tt27 trip_down_V mean 2.9071 sig 0.0050 CI[0.0040,0.0066] min 2.9007 max 2.9132
+mc tt27 hyst_mV mean 121.0680 sig 4.2713 CI[3.4243,5.6786] min 115.4643 max 125.4423
+mc tt27 idd_at_3p3_uA mean 2.2133 sig 0.1300 CI[0.1042,0.1728] min 1.8115 max 2.3188
+bo093_dip1.8_tt27 {'corner': 'tt', 'temp': 27, 'kind': 'dip', 'dip': 1.8, 'vref_final': 1.215, 'idd_final_uA': 123.193, 'bo_final': 3.3, 'bo_min_dip': -0.0, 'valid_frac_dip': 0.0, 'vref_dip': 1.212, 'nb_dip': 1.602, 'st_max_dip': 0.01, 't_revalid_us': 270.034}
+bo093_dip2.7_ff-40 {'fail': 'no_csv', 'log_tail': 'TIMEOUT'}
+bo093_dip2.7_ss-40 {'corner': 'ss', 'temp': -40, 'kind': 'dip', 'dip': 2.7, 'vref_final': 1.219, 'idd_final_uA': 83.115, 'bo_final': 3.3, 'bo_min_dip': -0.0, 'valid_frac_dip': 0.0, 'vref_dip': 1.219, 'nb_dip': 1.968, 'st_max_dip': 0.047, 't_revalid_us': 270.082}
+bo093_dip2.7_tt27 {'corner': 'tt', 'temp': 27, 'kind': 'dip', 'dip': 2.7, 'vref_final': 1.215, 'idd_final_uA': 122.949, 'bo_final': 3.3, 'bo_min_dip': 0.0, 'valid_frac_dip': 0.0, 'vref_dip': 1.215, 'nb_dip': 1.606, 'st_max_dip': 0.034, 't_revalid_us': 270.025}
+bo093_dip2.95_tt27 {'corner': 'tt', 'temp': 27, 'kind': 'dip', 'dip': 2.95, 'vref_final': 1.215, 'idd_final_uA': 122.566, 'bo_final': 3.3, 'bo_min_dip': 2.949, 'valid_frac_dip': 1.0, 'vref_dip': 1.215, 'nb_dip': 1.606, 'st_max_dip': 0.044, 't_revalid_us': 270.026}
+bo093_start_r1000_tt27 {'corner': 'tt', 'temp': 27, 'kind': 'start', 'dip': 1000, 'vref_final': 1.215, 'idd_final_uA': 122.836, 'bo_final': 3.3, 't_bo_assert_us': 208.474, 'vdd_at_assert': 0.688, 'vref_at_assert': 0.003, 'verr_at_assert_mV': -1212.114, 'settle_1mV_us': 598.022}
+bo093_start_r50_tt27 {'corner': 'tt', 'temp': 27, 'kind': 'start', 'dip': 50, 'vref_final': 1.215, 'idd_final_uA': 122.942, 'bo_final': 3.3, 't_bo_assert_us': 13.476, 'vdd_at_assert': 0.889, 'vref_at_assert': 0.003, 'verr_at_assert_mV': -1211.198, 'settle_1mV_us': 81.646}
+BROWNOUT093_DONE

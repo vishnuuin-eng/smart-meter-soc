@@ -1,0 +1,38 @@
+* Mission093 brownout comparator MASKED variant: + Xmask pulldown on
+* bo_valid gated by BG startup node st (st high = not started, falls
+* when vref risen; st export owed like nt1/pg taps). Fixes measured
+* early-assert: unmasked bo asserts at vdd 0.69-0.89V before vref
+* rises and on fast ramp never deasserts (vdiv=1.337>vref always).
+* Ports: vdd vss vref st_in bo_valid
+* Mission093 brownout / vdd-valid comparator (diagnostic candidate,
+* schematic only, production HOLD, POR42 NOT executed).
+* Need (091): BG stays alive at vdd=1.8V and por091 does not detect
+* brownout; vdd>3.0 was behavioral [B]. This is the transistor version.
+* Topology: ppolyf_u_3k divider vdd->vdiv (ratio r2/(r1+r2)=405/1000
+* =0.405, total 3Mohm, ~1.1uA at 3.3V, same resistor type both arms so
+* ratio tracks corner/TC), PMOS pair gate-only sensing vref vs vdiv
+* (no divider load on vref), supply-proportional tail resistor
+* (por091 style, works before BG bias exists), NMOS mirror load,
+* resistor-degenerated hysteresis sink on db gated by bo_valid,
+* skewed inverter (weak P / strong N, por091 v2 lesson).
+* Polarity: vdiv>vref (vdd high) -> Xb conducts less than Xa ->
+* mirror sinks db low -> bo_valid high. vdiv<vref -> db high ->
+* bo_valid low. vdd->0: db->0, bo_valid->vdd (low) = invalid,
+* fail-safe direction. Rising trip (hys off) ~vref/0.405 = 3.00V
+* at vref=1.216V; hysteresis lowers falling trip.
+* Ports: vdd vss vref bo_valid
+.subckt brownout093m vdd vss vref st_in bo_valid
++ params: r1len=595u r2len=405u pairw=8u pairl=4u hysw=2u hysrlen=1000u
+XRdiv1 vdd vdiv vss ppolyf_u_3k r_length={r1len} r_width=1u
+XRdiv2 vdiv vss vss ppolyf_u_3k r_length={r2len} r_width=1u
+XRtail vdd tail vss ppolyf_u_3k r_length=300u r_width=1u
+Xa da vref tail tail pfet_03v3 w={pairw} l={pairl} m=1 par=1
+Xb db vdiv tail tail pfet_03v3 w={pairw} l={pairl} m=1 par=1
+Xla da da vss vss nfet_03v3 w=5u l=4u m=1 par=1
+Xlb db da vss vss nfet_03v3 w=5u l=4u m=1 par=1
+Xhys db bo_valid hysn vss nfet_03v3 w={hysw} l=1u m=1 par=1
+XRhys hysn vss vss ppolyf_u_3k r_length={hysrlen} r_width=1u
+Xinvp bo_valid db vdd vdd pfet_03v3 w=0.5u l=10u m=1 par=1
+Xinvn bo_valid db vss vss nfet_03v3 w=12u l=1u m=1 par=1
+Xmask bo_valid st_in vss vss nfet_03v3 w=4u l=1u m=1 par=1
+.ends brownout093m

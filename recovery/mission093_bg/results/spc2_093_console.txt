@@ -1,0 +1,60 @@
+== nominal corners x VDD: spc2 margin mV / vref / idd ==
+ff-40 v3.0 spc2 48mV vov -17 vref 1.2127 idd 120.6 pg 2.148 sno 2.239 sna 1.534 worst [('sdet', -410), ('spc2', 48), ('mc9', 555)]
+ff-40 v3.3 spc2 48mV vov -17 vref 1.2127 idd 122.9 pg 2.448 sno 2.539 sna 1.834 worst [('sdet', -397), ('spc2', 48), ('outd', 571)]
+ff-40 v3.6 spc2 48mV vov -17 vref 1.2127 idd 125.3 pg 2.748 sno 2.839 sna 2.134 worst [('sdet', -382), ('spc2', 48), ('outd', 571)]
+ss-40 v3.0 spc2 44mV vov -26 vref 1.2191 idd 79.9 pg 1.923 sno 2.007 sna 1.068 worst [('sdet', -243), ('mc9', -102), ('snc1', -75)]
+ss-40 v3.3 spc2 44mV vov -26 vref 1.2188 idd 81.7 pg 2.223 sno 2.307 sna 1.368 worst [('sdet', -224), ('spc2', 44), ('mc9', 129)]
+ss-40 v3.6 spc2 44mV vov -26 vref 1.2188 idd 83.7 pg 2.523 sno 2.607 sna 1.668 worst [('sdet', -203), ('spc2', 44), ('mc9', 393)]
+tt27 v3.0 spc2 68mV vov -33 vref 1.2147 idd 119.0 pg 2.067 sno 2.186 sna 1.444 worst [('sdet', -415), ('spc2', 68), ('snc2', 409)]
+tt27 v3.3 spc2 68mV vov -33 vref 1.2147 idd 120.7 pg 2.367 sno 2.486 sna 1.744 worst [('sdet', -403), ('spc2', 68), ('sin1', 536)]
+tt27 v3.6 spc2 68mV vov -33 vref 1.2147 idd 122.4 pg 2.667 sno 2.787 sna 2.045 worst [('sdet', -389), ('spc2', 68), ('sin1', 535)]
+ss105 v3.0 spc2 93mV vov -52 vref 1.2225 idd 121.2 pg 1.992 sno 2.146 sna 1.381 worst [('sdet', -428), ('spc2', 93), ('snc2', 213)]
+ss105 v3.3 spc2 93mV vov -52 vref 1.2225 idd 122.5 pg 2.292 sno 2.446 sna 1.681 worst [('sdet', -417), ('spc2', 93), ('sin1', 373)]
+ss105 v3.6 spc2 93mV vov -52 vref 1.2225 idd 123.8 pg 2.592 sno 2.746 sna 1.982 worst [('sdet', -405), ('spc2', 93), ('sin1', 373)]
+ff105 v3.0 spc2 102mV vov -39 vref 1.2109 idd 182.5 pg 2.205 sno 2.373 sna 1.838 worst [('sdet', -600), ('spc2', 102), ('outd', 402)]
+ff105 v3.3 spc2 102mV vov -39 vref 1.2109 idd 184.1 pg 2.505 sno 2.674 sna 2.138 worst [('sdet', -592), ('spc2', 102), ('outd', 402)]
+ff105 v3.6 spc2 103mV vov -39 vref 1.2109 idd 185.8 pg 2.805 sno 2.974 sna 2.438 worst [('sdet', -583), ('spc2', 103), ('outd', 402)]
+tt105 v3.0 spc2 96mV vov -46 vref 1.2149 idd 145.8 pg 2.101 sno 2.261 sna 1.611 worst [('sdet', -512), ('spc2', 96), ('sin1', 388)]
+tt105 v3.3 spc2 96mV vov -46 vref 1.2149 idd 147.2 pg 2.401 sno 2.561 sna 1.911 worst [('sdet', -502), ('spc2', 96), ('sin1', 388)]
+tt105 v3.6 spc2 96mV vov -47 vref 1.2149 idd 148.6 pg 2.702 sno 2.861 sna 2.212 worst [('sdet', -491), ('spc2', 96), ('sin1', 388)]
+tt-40 v3.0 spc2 45mV vov -22 vref 1.2147 idd 96.4 pg 2.037 sno 2.123 sna 1.302 worst [('sdet', -325), ('spc2', 45), ('mc9', 213)]
+tt-40 v3.3 spc2 45mV vov -22 vref 1.2147 idd 98.4 pg 2.337 sno 2.424 sna 1.602 worst [('sdet', -308), ('spc2', 45), ('mc9', 476)]
+tt-40 v3.6 spc2 45mV vov -22 vref 1.2147 idd 100.6 pg 2.637 sno 2.724 sna 1.903 worst [('sdet', -290), ('spc2', 45), ('sin1', 655)]
+== variants (spc2 margin mV, dvref vs base mV, didd uA) ==
+base ff-40 spc2 48 spc1 661 dvref +0.00mV didd +0.00uA
+base ss-40 spc2 44 spc1 898 dvref +0.00mV didd +0.00uA
+base tt27 spc2 68 spc1 690 dvref +0.00mV didd +0.00uA
+base ss105 spc2 93 spc1 702 dvref +0.00mV didd +0.00uA
+spcw15 ff-40 spc2 52 spc1 650 dvref -0.00mV didd +0.00uA
+spcw15 ss-40 spc2 47 spc1 886 dvref -0.00mV didd -0.00uA
+spcw15 tt27 spc2 72 spc1 675 dvref -0.00mV didd -0.00uA
+spcw15 ss105 spc2 98 spc1 683 dvref -0.00mV didd +0.00uA
+spcw20 ff-40 spc2 54 spc1 642 dvref -0.00mV didd +0.00uA
+spcw20 ss-40 spc2 49 spc1 877 dvref -0.00mV didd -0.00uA
+spcw20 tt27 spc2 75 spc1 664 dvref -0.00mV didd -0.00uA
+spcw20 ss105 spc2 100 spc1 669 dvref -0.00mV didd +0.00uA
+sprefw15 ff-40 spc2 67 spc1 661 dvref -0.00mV didd +0.00uA
+sprefw15 ss-40 spc2 62 spc1 898 dvref -0.00mV didd -0.00uA
+sprefw15 tt27 spc2 91 spc1 690 dvref -0.00mV didd -0.00uA
+sprefw15 ss105 spc2 121 spc1 702 dvref -0.00mV didd +0.00uA
+sprefw20 ff-40 spc2 79 spc1 661 dvref -0.00mV didd +0.00uA
+sprefw20 ss-40 spc2 74 spc1 898 dvref -0.00mV didd -0.00uA
+sprefw20 tt27 spc2 106 spc1 690 dvref -0.00mV didd -0.00uA
+sprefw20 ss105 spc2 141 spc1 702 dvref -0.00mV didd +0.00uA
+spcw15ref15 ff-40 spc2 71 spc1 650 dvref -0.00mV didd +0.00uA
+spcw15ref15 ss-40 spc2 65 spc1 886 dvref -0.00mV didd -0.00uA
+spcw15ref15 tt27 spc2 95 spc1 675 dvref -0.00mV didd -0.00uA
+spcw15ref15 ss105 spc2 126 spc1 683 dvref -0.00mV didd +0.00uA
+diodw5 ff-40 spc2 48 spc1 661 dvref -0.00mV didd +0.00uA
+diodw5 ss-40 spc2 44 spc1 898 dvref +0.00mV didd -0.00uA
+diodw5 tt27 spc2 68 spc1 690 dvref -0.00mV didd -0.00uA
+diodw5 ss105 spc2 93 spc1 702 dvref -0.00mV didd +0.00uA
+diodw20 ff-40 spc2 48 spc1 661 dvref +0.00mV didd +0.00uA
+diodw20 ss-40 spc2 44 spc1 898 dvref +0.00mV didd +0.00uA
+diodw20 tt27 spc2 68 spc1 690 dvref +0.00mV didd +0.00uA
+diodw20 ss105 spc2 93 spc1 702 dvref +0.00mV didd +0.00uA
+== mismatch MC spc2 margin ==
+tt27 spc2 margin mean 67 sig 3 CI[2,4] min 63 max 72 lt0 0 lt25 0
+ss-40 spc2 margin mean 43 sig 3 CI[2,4] min 39 max 48 lt0 0 lt25 0
+ff-40 spc2 margin mean 47 sig 3 CI[2,4] min 44 max 52 lt0 0 lt25 0
+SPC2_093_DONE 101
