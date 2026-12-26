@@ -1,0 +1,23 @@
+m091x
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_comp_ldo/src/blocks091.spice
+Vdd vdd 0 3.3
+Vinp inp 0 PULSE(1.6525 2.1025 10u 10n 10n 50u 100u)
+Vinn inn 0 PULSE(1.6475 2.0975 10u 10n 10n 50u 100u)
+Vrefcm vrefcm 0 1.65
+Xpre inp inn cp cn vdd 0 vrefcm vo vgaux nb preamp091 ccomp=15p
+Cbp cp 0 1p
+Cbn cn 0 1p
+.tran 0.05u 30u
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_comp_ldo/raw/cmstep_tt27.csv v(cp) v(cn) v(vo)
+.endc
+.end

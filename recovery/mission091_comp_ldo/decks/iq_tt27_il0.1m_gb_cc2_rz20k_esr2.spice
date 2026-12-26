@@ -1,0 +1,29 @@
+m091 tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/blocks054.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_comp_ldo/src/blocks091.spice
+Vdd vdd 0 DC 3.3 AC 0
+Rpre vdd vpre 10
+Cpre vpre 0 100n
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=2
+Vref vref 0 DC 1.216 AC 0
+Xldo vref out vdd 0 pb_tail pb_fold nb_cascn vdd vpre fb fbx ldo091 cc=2p rz=20k cff=10p cfb=1p ibuf=200u passm=200 bufm=32 rg=0.01 cfo=0.01p
+Rfb fb fbx 0.01
+Iload out 0 0.1m
+Cout oc 0 100n
+Resr out oc 2
+Dclamp 0 out dmod
+.model dmod d(is=1e-14)
+.op
+.control
+run
+print v(out) i(vdd)
+.endc
+.end

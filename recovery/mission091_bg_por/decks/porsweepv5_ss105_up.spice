@@ -1,0 +1,28 @@
+m091
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ss
+.options temp=105 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/bgcompact.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission061_bg/src/bg061.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission068_bg/src/bg068_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission090_bg_por/src/bg090_ptat_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_bg_por/src/bg091.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_bg_por/src/bg091_chop.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_bg_por/src/bg091_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_bg_por/src/por091.spice
+Vdd vdd 0 3.3
+Vnt1 nt1 0 0.5834757
+Vref vref 0 0
+Xpor vdd 0 vref nt1 por_out por091_cmp invpw=0.5u invpl=10u invnw=12u hysrlen=500u
+.dc Vref 0 1.35 0.005
+.control
+run
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_bg_por/raw/porsweepv5_ss105_up.csv v(vref) v(por_out) i(vdd) v(xpor.db)
+.endc
+.end

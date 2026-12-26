@@ -1,0 +1,26 @@
+m091 ffm40
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.options temp=-40 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_comp_ldo/src/blocks091.spice
+Vdd vdd 0 3.3
+Vinp inp 0 1.65
+Vinn inn 0 1.65
+Vrefcm vrefcm 0 1.65
+Xpre inp inn cp cn vdd 0 vrefcm vo vgaux nb preamp091 ccomp=20p rd1=1g rd2=1g
+Rd1 vo vgauxx 800k
+Rd2 vgauxx nb 200k
+Vinj vgauxx vgaux DC 0 AC 1
+Cbp cp 0 1p
+Cbn cn 0 1p
+.ac dec 20 10 100meg
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_comp_ldo/raw/loop_ffm40_cc20p.csv vr(vgauxx) vi(vgauxx) vr(vgaux) vi(vgaux)
+.endc
+.end

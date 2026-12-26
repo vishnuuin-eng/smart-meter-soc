@@ -1,0 +1,62 @@
+drv_ron_ss105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.options temp=105
+
+.subckt drv_n gn vdd cmd cmd_b div
+XpreA xpre pg vdd vdd pfet_05v0 w=8u l=0.7u m=1 par=1
+XpreB xpre cmd t t pfet_05v0 w=8u l=0.7u m=1 par=1
+Xpgcl pg cmd_b 0 0 nfet_05v0 w=4u l=0.7u m=1 par=1
+Cpg cmd pg 1500f
+Xlink gn cmd_b t t pfet_05v0 w=6u l=0.7u m=1 par=1
+Xpd gn cmd_b 0 0 nfet_05v0 w=6u l=0.7u m=1 par=1
+Xbcl b cmd_b 0 0 nfet_05v0 w=2u l=1u m=1 par=1
+Cb t b 600f
+Cdiv1 div b 300f
+Cdiv2 b 0 200f
+.ends drv_n
+.subckt drv_p gp vdd cmd cmd_b divb
+Xpu gp cmd vdd vdd pfet_05v0 w=6u l=0.7u m=1 par=1
+Xlink gp cmd u u nfet_05v0 w=6u l=0.7u m=1 par=1
+XupdB u cmd_b xupd u nfet_05v0 w=8u l=1u m=1 par=1
+XupdA xupd pg2 0 u nfet_05v0 w=8u l=0.7u m=1 par=1
+Xpg2cl pg2 cmd vdd vdd pfet_05v0 w=8u l=0.7u m=1 par=1
+Cpg2 cmd_b pg2 1500f
+XcpreA xcpre pg vdd vdd pfet_05v0 w=8u l=0.7u m=1 par=1
+XcpreB xcpre cmd c vdd pfet_05v0 w=8u l=0.7u m=1 par=1
+Xpgcl pg cmd_b 0 0 nfet_05v0 w=4u l=0.7u m=1 par=1
+Cpg cmd pg 1500f
+Cb u c 800f
+Cdiv1 divb c 400f
+Cdiv2 c vdd 100f
+.ends drv_p
+Vdd vdd 0 3.0
+VcmdA cmdA 0 PULSE(3.0 0 1.170703u 10n 10n 1.188703u 2.441406u)
+VcmdAb cmdA_b 0 PULSE(0 3.0 1.170703u 10n 10n 1.188703u 2.441406u)
+VdivA divA 0 PULSE(3.0 0 1.195703u 10n 10n 1.188703u 2.441406u)
+VdivAb divA_b 0 PULSE(0 3.0 1.195703u 10n 10n 1.188703u 2.441406u)
+VcmdB cmdB 0 PULSE(0 3.0 1.202703u 10n 10n 1.186703u 2.441406u)
+VcmdBb cmdB_b 0 PULSE(3.0 0 1.202703u 10n 10n 1.186703u 2.441406u)
+VdivB divB 0 PULSE(0 3.0 1.227703u 10n 10n 1.186703u 2.441406u)
+VdivBb divB_b 0 PULSE(3.0 0 1.227703u 10n 10n 1.186703u 2.441406u)
+Vsrc src 0 PWL(0.0000u 0.50 9.7556u 0.50 9.7656u 0.75 19.5212u 0.75 19.5312u 1.00 29.2869u 1.00 29.2969u 1.25 39.0525u 1.25 39.0625u 1.50 48.8181u 1.50 48.8281u 1.75 58.5837u 1.75 58.5937u 2.00 68.3494u 2.00 68.3594u 2.25 78.1150u 2.25 78.1250u 2.50 87.8806u 2.50)
+Vdrn drn src 0.01
+XdrvnA chn vdd cmdA cmdA_b divA drv_n
+XdrvnB chn_b vdd cmdB cmdB_b divB drv_n
+XdrvpB chp vdd cmdB cmdB_b divB_b drv_p
+XdrvpA chp_b vdd cmdA cmdA_b divA_b drv_p
+Xtg0n src chn drn 0 nfet_03v3 w=1.25u l=0.5u m=1 par=1
+Xtg0p src chp_b drn vdd pfet_03v3 w=1.25u l=0.5u m=1 par=1
+Xtg1n src chn drn 0 nfet_03v3 w=1.25u l=0.5u m=1 par=1
+Xtg1p src chp_b drn vdd pfet_03v3 w=1.25u l=0.5u m=1 par=1
+Xtg2n src chn drn 0 nfet_03v3 w=1.25u l=0.5u m=1 par=1
+Xtg2p src chp_b drn vdd pfet_03v3 w=1.25u l=0.5u m=1 par=1
+Xtg3n src chn drn 0 nfet_03v3 w=1.25u l=0.5u m=1 par=1
+Xtg3p src chp_b drn vdd pfet_03v3 w=1.25u l=0.5u m=1 par=1
+.tran 5n 87.891u 0 5n uic
+.control
+run
+set filetype=ascii
+write /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_pga/raw/drv_ron_ss105.raw i(vdd) v(vdd) v(src) i(vdrn) v(chn) v(chn_b) v(chp) v(chp_b) v(cmdA) v(cmdB) v(cmdA_b) v(cmdB_b) v(divA) v(divB) v(xdrvnA.t) v(xdrvnA.b) v(xdrvnB.t) v(xdrvnB.b) v(xdrvpA.u) v(xdrvpA.c) v(xdrvpB.u) v(xdrvpB.c) v(xdrvna.pg) v(xdrvpa.pg) v(xdrvpa.pg2)
+.endc
+.end
