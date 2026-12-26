@@ -1,0 +1,73 @@
+{
+ "L1_nb_overshoot_mV": {
+  "typ": 332.2,
+  "ss": 406.7,
+  "ff": 374.6,
+  "gate": 50,
+  "exceedance_x": {
+   "typ": 6.64,
+   "ss": 8.13,
+   "ff": 7.49
+  }
+ },
+ "vref_peak_V": {
+  "chv26_old_bg": [
+   2.32,
+   2.73
+  ],
+  "bg061_donly_worst_ssm40_200u": 1.252,
+  "bg061_tt_ramps_max": 1.218,
+  "L5_band": [
+   1.156,
+   1.276
+  ],
+  "bg061_margin_to_L5_top_mV": 24.0,
+  "note": "bg061 fixes vref overshoot on tested ramps/corners; nb overshoot with bg061 feed NOT measured - L1 verdict unchanged"
+ },
+ "L5_window_pct": 4.93,
+ "settle_vs_L6_dwell": {
+  "048_Cpg50_settle1pct_ssm40_us": {
+   "us": 24,
+   "x_L6_20us": 1.2
+  },
+  "054_Cvref47_settle_ssm40_us": {
+   "us": 193,
+   "x_L6_20us": 9.7
+  },
+  "056_blanking_estimate_us": {
+   "us": 300,
+   "x_L6_20us": 15.0
+  },
+  "048_Cpg20_settle01pct_20u_ramp_us": {
+   "us": 22,
+   "x_L6_20us": 1.1
+  }
+ },
+ "dwell_gap": "L6 dwell starts at in-band entry (L5 +-4.93% window), not at accuracy settle; a vref entering 1.276V early can complete 20us dwell while still >0.1% from final if accuracy settle is 193-300us (Cvref47/ss-40). Dwell must be max(20us, t_settle_accuracy - t_inband_entry) or window tightened to accuracy band; t_inband_entry not recorded in 054/056/061 decks [U].",
+ "nb_finals_V": {
+  "typ": 1.459,
+  "ss": 1.683,
+  "ff": 1.235
+ },
+ "nb_final_spread_mV": 448,
+ "nb_fixed_window": "spread 448mV >> 100mV (+-50) window: fixed absolute nb window cannot pass all corners; tracking replica or settle+vref+dwell required [P]",
+ "L7_threshold_mV": {
+  "offset0_hyst0": 50.0,
+  "offset5_hyst5": 42.5,
+  "offset10_hyst10": 35.0
+ },
+ "kick_charge_fC": 37.2,
+ "kick_cm_vs_cnode_mV_E": {
+  "2pF": 18.6,
+  "5pF": 7.4,
+  "10pF": 3.7,
+  "20pF": 1.9
+ },
+ "ldo_ripple_transfer_mVpp_per_100mVpp": {
+  "7dB": 44.7,
+  "9dB": 35.5,
+  "16.4dB": 15.1,
+  "20.3dB": 9.7,
+  "40dB": 1.0
+ }
+}

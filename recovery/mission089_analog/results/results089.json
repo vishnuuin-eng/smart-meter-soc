@@ -1,0 +1,2835 @@
+{
+ "meta": {
+  "ngspice": "/home/hatch/workspace/tools/ngspice42/usr/bin/ngspice",
+  "decks": 69,
+  "source069_pga_sha256": "995afd38dd3dc504dfc3de7ddd1d935b958a825419ec29ba91515bc9e63968bd",
+  "candidates": {
+   "boost09_w075": {
+    "switch_w_um": 0.75,
+    "switch_l_um": 0.5,
+    "boost_V": 0.9
+   },
+   "boost09_w10": {
+    "switch_w_um": 1.0,
+    "switch_l_um": 0.5,
+    "boost_V": 0.9
+   },
+   "boost05_w15": {
+    "switch_w_um": 1.5,
+    "switch_l_um": 0.5,
+    "boost_V": 0.5
+   }
+  },
+  "preregistered_gate": {
+   "fold_resid_uV_max": 0.55,
+   "asym_pct_max": 0.5,
+   "gain_err_pct_abs_max": 2.0,
+   "system_sndr20_dB_min": 85.0
+  },
+  "pdk_min_L": {
+   "model": "sm141064.ngspice: .subckt nfet_03v3/pfet_03v3 default l=2.8e-7; all 16 bins lmin=2.8e-7 (first bin 0.28-0.5um)",
+   "drc": "klayout poly2.rb PL.2_LV gate width (channel length) 0.28um; 3.3V devices are non-dualgate (comp.rb comp_3p3v = not v5_xtor/dualgate; dualgate = 5/6V thick gate, PL.2_MV 0.6/0.5/0.7/0.55um does not apply)",
+   "model_file_sha256": "69a7ab877344a6d477fdd11440457f64e7ad88a624504a737a161da463de8bc8",
+   "drc_poly2_sha256": "e7539c43ebdcf8a7df97af90ace817d845f9bf5c109c058e332e26838dd38aef",
+   "qualified_min_L_um": 0.28
+  },
+  "boost_note": "[U] ideal split boosted clocks, no bootstrap cap/driver/level-shifter; n on=Vdd+boost off=0, p on=-boost off=Vdd, same 30n edges/timing as chop",
+  "reference_088": "boost_L50 (+0.9V w1.5) numbers imported from mission088 results088.json, not re-run",
+  "elapsed_s": 690.4
+ },
+ "pga_noise_ss105_f1": {
+  "pganoise_boost09_w075_ss105_f1": {
+   "cand": "boost09_w075",
+   "corner": "ss105",
+   "inref_unchopped_uV": 15.6,
+   "psd_fc_nVrtHz": 25.9,
+   "fold_resid_uV": 0.5544,
+   "ac_gain_50Hz": 7.998,
+   "ac_peak_dB_rel": 0.0,
+   "ac_bw_kHz": 158.5,
+   "idd_uA": 326.4
+  },
+  "pganoise_boost09_w10_ss105_f1": {
+   "cand": "boost09_w10",
+   "corner": "ss105",
+   "inref_unchopped_uV": 15.599,
+   "psd_fc_nVrtHz": 24.32,
+   "fold_resid_uV": 0.52,
+   "ac_gain_50Hz": 7.998,
+   "ac_peak_dB_rel": 0.0,
+   "ac_bw_kHz": 158.5,
+   "idd_uA": 326.4
+  },
+  "pganoise_boost05_w15_ss105_f1": {
+   "cand": "boost05_w15",
+   "corner": "ss105",
+   "inref_unchopped_uV": 15.599,
+   "psd_fc_nVrtHz": 23.83,
+   "fold_resid_uV": 0.5093,
+   "ac_gain_50Hz": 7.998,
+   "ac_peak_dB_rel": 0.0,
+   "ac_bw_kHz": 158.5,
+   "idd_uA": 326.4
+  }
+ },
+ "pga_tran_chopped": {
+  "boost09_w075_ss105": {
+   "gain_avg": -7.8352,
+   "gain_err_pct": -2.059,
+   "asym_pct": 0.352,
+   "offset_inref_uV": 0.2,
+   "ripple_pp_mV": 52.17,
+   "ripple0_pp_mV": 15.29,
+   "ripple_harm_mVpk_dvp20": [
+    0.64,
+    1.599,
+    0.466,
+    1.707,
+    0.606,
+    2.251,
+    0.787
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.049,
+    0.053,
+    0.06,
+    0.071,
+    0.087,
+    0.095,
+    0.117
+   ],
+   "idd_mA": 0.3261,
+   "settle_dev_uV_inref_max": 318.9,
+   "settle_spread_mV_max": 0.759,
+   "oxide_bound_all_V": 4.423,
+   "oxide_bound_settled_V": 2.677,
+   "term_range_all_V": [
+    1.223,
+    3.523
+   ],
+   "term_range_settled_V": [
+    1.223,
+    1.672
+   ],
+   "clock_range_V": [
+    -0.9,
+    3.9
+   ]
+  },
+  "boost09_w075_ssm40": {
+   "gain_avg": -7.777,
+   "gain_err_pct": -2.788,
+   "asym_pct": 0.478,
+   "offset_inref_uV": 9.5,
+   "ripple_pp_mV": 64.73,
+   "ripple0_pp_mV": 15.96,
+   "ripple_harm_mVpk_dvp20": [
+    1.56,
+    1.818,
+    0.706,
+    1.298,
+    0.611,
+    1.352,
+    0.68
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.059,
+    0.026,
+    0.034,
+    0.022,
+    0.039,
+    0.029,
+    0.053
+   ],
+   "idd_mA": 0.3276,
+   "settle_dev_uV_inref_max": 444.9,
+   "settle_spread_mV_max": 1.227,
+   "oxide_bound_all_V": 4.358,
+   "oxide_bound_settled_V": 2.684,
+   "term_range_all_V": [
+    1.216,
+    3.458
+   ],
+   "term_range_settled_V": [
+    1.216,
+    1.675
+   ],
+   "clock_range_V": [
+    -0.9,
+    3.9
+   ]
+  },
+  "boost09_w075_tt27": {
+   "gain_avg": -7.7996,
+   "gain_err_pct": -2.505,
+   "asym_pct": 0.405,
+   "offset_inref_uV": 11.3,
+   "ripple_pp_mV": 61.96,
+   "ripple0_pp_mV": 16.33,
+   "ripple_harm_mVpk_dvp20": [
+    1.387,
+    1.664,
+    0.638,
+    1.259,
+    0.579,
+    1.422,
+    0.695
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.061,
+    0.032,
+    0.036,
+    0.025,
+    0.042,
+    0.033,
+    0.06
+   ],
+   "idd_mA": 0.329,
+   "settle_dev_uV_inref_max": 398.8,
+   "settle_spread_mV_max": 1.085,
+   "oxide_bound_all_V": 4.606,
+   "oxide_bound_settled_V": 2.985,
+   "term_range_all_V": [
+    1.215,
+    3.706
+   ],
+   "term_range_settled_V": [
+    1.215,
+    1.678
+   ],
+   "clock_range_V": [
+    -0.9,
+    4.2
+   ]
+  },
+  "boost09_w075_ffm40": {
+   "gain_avg": -7.7358,
+   "gain_err_pct": -3.303,
+   "asym_pct": 0.398,
+   "offset_inref_uV": 13.5,
+   "ripple_pp_mV": 68.76,
+   "ripple0_pp_mV": 18.06,
+   "ripple_harm_mVpk_dvp20": [
+    2.19,
+    2.254,
+    0.971,
+    1.524,
+    0.8,
+    1.453,
+    0.826
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.091,
+    0.039,
+    0.046,
+    0.025,
+    0.043,
+    0.023,
+    0.048
+   ],
+   "idd_mA": 0.3294,
+   "settle_dev_uV_inref_max": 514.3,
+   "settle_spread_mV_max": 1.49,
+   "oxide_bound_all_V": 4.772,
+   "oxide_bound_settled_V": 3.283,
+   "term_range_all_V": [
+    1.217,
+    3.872
+   ],
+   "term_range_settled_V": [
+    1.217,
+    1.676
+   ],
+   "clock_range_V": [
+    -0.9,
+    4.5
+   ]
+  },
+  "boost09_w10_ss105": {
+   "gain_avg": -7.8067,
+   "gain_err_pct": -2.416,
+   "asym_pct": 0.387,
+   "offset_inref_uV": 3.2,
+   "ripple_pp_mV": 55.75,
+   "ripple0_pp_mV": 16.08,
+   "ripple_harm_mVpk_dvp20": [
+    0.91,
+    1.8,
+    0.581,
+    1.766,
+    0.691,
+    2.201,
+    0.856
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.074,
+    0.057,
+    0.068,
+    0.069,
+    0.092,
+    0.09,
+    0.12
+   ],
+   "idd_mA": 0.3261,
+   "settle_dev_uV_inref_max": 365.7,
+   "settle_spread_mV_max": 0.939,
+   "oxide_bound_all_V": 4.407,
+   "oxide_bound_settled_V": 2.677,
+   "term_range_all_V": [
+    1.223,
+    3.507
+   ],
+   "term_range_settled_V": [
+    1.223,
+    1.671
+   ],
+   "clock_range_V": [
+    -0.9,
+    3.9
+   ]
+  },
+  "boost09_w10_ssm40": {
+   "gain_avg": -7.744,
+   "gain_err_pct": -3.2,
+   "asym_pct": 0.486,
+   "offset_inref_uV": 11.9,
+   "ripple_pp_mV": 65.2,
+   "ripple0_pp_mV": 16.57,
+   "ripple_harm_mVpk_dvp20": [
+    2.041,
+    2.139,
+    0.909,
+    1.481,
+    0.758,
+    1.468,
+    0.797
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.097,
+    0.035,
+    0.051,
+    0.025,
+    0.051,
+    0.029,
+    0.063
+   ],
+   "idd_mA": 0.3276,
+   "settle_dev_uV_inref_max": 501.2,
+   "settle_spread_mV_max": 1.439,
+   "oxide_bound_all_V": 4.349,
+   "oxide_bound_settled_V": 2.681,
+   "term_range_all_V": [
+    1.219,
+    3.449
+   ],
+   "term_range_settled_V": [
+    1.219,
+    1.671
+   ],
+   "clock_range_V": [
+    -0.9,
+    3.9
+   ]
+  },
+  "boost09_w10_tt27": {
+   "gain_avg": -7.7717,
+   "gain_err_pct": -2.854,
+   "asym_pct": 0.41,
+   "offset_inref_uV": 14.7,
+   "ripple_pp_mV": 62.45,
+   "ripple0_pp_mV": 16.99,
+   "ripple_harm_mVpk_dvp20": [
+    1.827,
+    1.937,
+    0.819,
+    1.406,
+    0.707,
+    1.494,
+    0.787
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.102,
+    0.045,
+    0.054,
+    0.032,
+    0.056,
+    0.035,
+    0.072
+   ],
+   "idd_mA": 0.329,
+   "settle_dev_uV_inref_max": 447.1,
+   "settle_spread_mV_max": 1.301,
+   "oxide_bound_all_V": 4.581,
+   "oxide_bound_settled_V": 2.983,
+   "term_range_all_V": [
+    1.217,
+    3.681
+   ],
+   "term_range_settled_V": [
+    1.217,
+    1.675
+   ],
+   "clock_range_V": [
+    -0.9,
+    4.2
+   ]
+  },
+  "boost09_w10_ffm40": {
+   "gain_avg": -7.7076,
+   "gain_err_pct": -3.654,
+   "asym_pct": 0.347,
+   "offset_inref_uV": 16.1,
+   "ripple_pp_mV": 67.63,
+   "ripple0_pp_mV": 18.57,
+   "ripple_harm_mVpk_dvp20": [
+    2.714,
+    2.569,
+    1.189,
+    1.714,
+    0.954,
+    1.592,
+    0.947
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.131,
+    0.051,
+    0.065,
+    0.033,
+    0.059,
+    0.03,
+    0.064
+   ],
+   "idd_mA": 0.3295,
+   "settle_dev_uV_inref_max": 561.9,
+   "settle_spread_mV_max": 1.743,
+   "oxide_bound_all_V": 4.733,
+   "oxide_bound_settled_V": 3.278,
+   "term_range_all_V": [
+    1.222,
+    3.833
+   ],
+   "term_range_settled_V": [
+    1.222,
+    1.671
+   ],
+   "clock_range_V": [
+    -0.9,
+    4.5
+   ]
+  },
+  "boost05_w15_ss105": {
+   "gain_avg": -7.8147,
+   "gain_err_pct": -2.317,
+   "asym_pct": 0.604,
+   "offset_inref_uV": 3.3,
+   "ripple_pp_mV": 54.87,
+   "ripple0_pp_mV": 16.43,
+   "ripple_harm_mVpk_dvp20": [
+    0.73,
+    1.656,
+    0.472,
+    1.641,
+    0.564,
+    2.038,
+    0.703
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.087,
+    0.057,
+    0.073,
+    0.068,
+    0.096,
+    0.088,
+    0.124
+   ],
+   "idd_mA": 0.3261,
+   "settle_dev_uV_inref_max": 370.6,
+   "settle_spread_mV_max": 0.993,
+   "oxide_bound_all_V": 3.995,
+   "oxide_bound_settled_V": 2.276,
+   "term_range_all_V": [
+    1.224,
+    3.495
+   ],
+   "term_range_settled_V": [
+    1.224,
+    1.671
+   ],
+   "clock_range_V": [
+    -0.5,
+    3.5
+   ]
+  },
+  "boost05_w15_ssm40": {
+   "gain_avg": -7.7608,
+   "gain_err_pct": -2.99,
+   "asym_pct": 1.024,
+   "offset_inref_uV": 11.4,
+   "ripple_pp_mV": 60.74,
+   "ripple0_pp_mV": 16.81,
+   "ripple_harm_mVpk_dvp20": [
+    1.43,
+    1.784,
+    0.64,
+    1.251,
+    0.541,
+    1.258,
+    0.579
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.114,
+    0.033,
+    0.058,
+    0.023,
+    0.057,
+    0.028,
+    0.07
+   ],
+   "idd_mA": 0.3276,
+   "settle_dev_uV_inref_max": 505.3,
+   "settle_spread_mV_max": 1.39,
+   "oxide_bound_all_V": 3.943,
+   "oxide_bound_settled_V": 2.278,
+   "term_range_all_V": [
+    1.222,
+    3.443
+   ],
+   "term_range_settled_V": [
+    1.222,
+    1.673
+   ],
+   "clock_range_V": [
+    -0.5,
+    3.5
+   ]
+  },
+  "boost05_w15_tt27": {
+   "gain_avg": -7.7721,
+   "gain_err_pct": -2.849,
+   "asym_pct": 0.709,
+   "offset_inref_uV": 16.0,
+   "ripple_pp_mV": 60.86,
+   "ripple0_pp_mV": 17.38,
+   "ripple_harm_mVpk_dvp20": [
+    1.685,
+    1.834,
+    0.747,
+    1.328,
+    0.633,
+    1.395,
+    0.689
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.137,
+    0.05,
+    0.07,
+    0.034,
+    0.069,
+    0.036,
+    0.083
+   ],
+   "idd_mA": 0.329,
+   "settle_dev_uV_inref_max": 464.8,
+   "settle_spread_mV_max": 1.349,
+   "oxide_bound_all_V": 4.161,
+   "oxide_bound_settled_V": 2.58,
+   "term_range_all_V": [
+    1.22,
+    3.661
+   ],
+   "term_range_settled_V": [
+    1.22,
+    1.673
+   ],
+   "clock_range_V": [
+    -0.5,
+    3.8
+   ]
+  },
+  "boost05_w15_ffm40": {
+   "gain_avg": -7.7013,
+   "gain_err_pct": -3.734,
+   "asym_pct": 0.621,
+   "offset_inref_uV": 16.9,
+   "ripple_pp_mV": 66.64,
+   "ripple0_pp_mV": 18.77,
+   "ripple_harm_mVpk_dvp20": [
+    2.66,
+    2.543,
+    1.152,
+    1.693,
+    0.91,
+    1.56,
+    0.885
+   ],
+   "ripple_harm_mVpk_dv0": [
+    0.171,
+    0.056,
+    0.083,
+    0.037,
+    0.074,
+    0.034,
+    0.079
+   ],
+   "idd_mA": 0.3295,
+   "settle_dev_uV_inref_max": 591.2,
+   "settle_spread_mV_max": 1.832,
+   "oxide_bound_all_V": 4.297,
+   "oxide_bound_settled_V": 2.874,
+   "term_range_all_V": [
+    1.226,
+    3.797
+   ],
+   "term_range_settled_V": [
+    1.226,
+    1.668
+   ],
+   "clock_range_V": [
+    -0.5,
+    4.1
+   ]
+  }
+ },
+ "switch_TG_ron_vs_vcm_Vds10mV": {
+  "ron_boost09_w075_ss105": {
+   "cand": "boost09_w075",
+   "corner": "ss105",
+   "vdd": 3.0,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    4171.3,
+    4302.8,
+    4447.0,
+    4599.8,
+    4748.0,
+    4872.9,
+    4983.3,
+    5096.5,
+    5220.7,
+    5359.7,
+    5516.2,
+    5693.4,
+    5894.9,
+    6125.5,
+    6391.0,
+    6698.9,
+    7059.1,
+    7484.9,
+    7994.2,
+    8611.7,
+    9371.3,
+    10314.6,
+    11468.7,
+    12713.4,
+    13470.2,
+    13294.4,
+    12783.8,
+    12271.9,
+    11793.0,
+    11343.5
+   ],
+   "ron_at_1p45_ohm": 6010.2,
+   "ron_max_inrail_ohm": 13470.2,
+   "vcm_at_ron_max_inrail": 2.6,
+   "ron_min_inrail_ohm": 4171.3,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost09_w075_ssm40": {
+   "cand": "boost09_w075",
+   "corner": "ssm40",
+   "vdd": 3.0,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    2682.0,
+    2750.5,
+    2827.3,
+    2910.3,
+    3001.8,
+    3098.5,
+    3173.7,
+    3232.2,
+    3296.4,
+    3372.0,
+    3461.9,
+    3568.8,
+    3696.4,
+    3849.6,
+    4034.8,
+    4261.1,
+    4541.4,
+    4894.8,
+    5350.7,
+    5956.4,
+    6790.3,
+    7962.5,
+    9384.1,
+    10059.0,
+    9761.9,
+    9358.5,
+    8987.1,
+    8644.8,
+    8326.7,
+    8028.2
+   ],
+   "ron_at_1p45_ohm": 3773.0,
+   "ron_max_inrail_ohm": 10059.0,
+   "vcm_at_ron_max_inrail": 2.5,
+   "ron_min_inrail_ohm": 2682.0,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost09_w075_tt27": {
+   "cand": "boost09_w075",
+   "corner": "tt27",
+   "vdd": 3.3,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    2949.1,
+    3013.4,
+    3083.5,
+    3156.8,
+    3222.7,
+    3266.7,
+    3301.4,
+    3338.5,
+    3381.3,
+    3431.0,
+    3488.6,
+    3555.2,
+    3632.1,
+    3721.0,
+    3823.8,
+    3942.9,
+    4081.5,
+    4243.7,
+    4434.7,
+    4661.5,
+    4933.9,
+    5265.2,
+    5674.7,
+    6190.7,
+    6853.4,
+    7707.7,
+    8714.0,
+    9451.0,
+    9443.8,
+    9158.3
+   ],
+   "ron_at_1p45_ohm": 3676.6,
+   "ron_max_inrail_ohm": 9451.0,
+   "vcm_at_ron_max_inrail": 2.9,
+   "ron_min_inrail_ohm": 2949.1,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost09_w075_ffm40": {
+   "cand": "boost09_w075",
+   "corner": "ffm40",
+   "vdd": 3.6,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    2175.1,
+    2205.3,
+    2238.0,
+    2271.1,
+    2291.8,
+    2294.4,
+    2294.6,
+    2297.4,
+    2303.5,
+    2313.3,
+    2327.1,
+    2345.2,
+    2368.1,
+    2396.2,
+    2430.2,
+    2470.9,
+    2519.2,
+    2576.4,
+    2644.0,
+    2724.1,
+    2819.2,
+    2932.8,
+    3069.6,
+    3236.2,
+    3441.7,
+    3700.0,
+    4031.9,
+    4470.5,
+    5067.5,
+    5866.4
+   ],
+   "ron_at_1p45_ohm": 2382.1,
+   "ron_max_inrail_ohm": 5866.4,
+   "vcm_at_ron_max_inrail": 3.1,
+   "ron_min_inrail_ohm": 2175.1,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost09_w10_ss105": {
+   "cand": "boost09_w10",
+   "corner": "ss105",
+   "vdd": 3.0,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    3152.6,
+    3251.1,
+    3359.4,
+    3474.7,
+    3588.2,
+    3684.5,
+    3768.1,
+    3853.0,
+    3946.0,
+    4050.3,
+    4168.2,
+    4302.1,
+    4454.8,
+    4630.1,
+    4832.5,
+    5068.1,
+    5344.7,
+    5672.8,
+    6067.1,
+    6547.4,
+    7141.4,
+    7883.8,
+    8795.8,
+    9766.5,
+    10293.7,
+    10108.1,
+    9714.3,
+    9327.8,
+    8966.6,
+    8627.6
+   ],
+   "ron_at_1p45_ohm": 4542.5,
+   "ron_max_inrail_ohm": 10293.7,
+   "vcm_at_ron_max_inrail": 2.6,
+   "ron_min_inrail_ohm": 3152.6,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost09_w10_ssm40": {
+   "cand": "boost09_w10",
+   "corner": "ssm40",
+   "vdd": 3.0,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    2016.9,
+    2068.1,
+    2125.6,
+    2187.7,
+    2256.3,
+    2329.9,
+    2389.5,
+    2434.3,
+    2482.6,
+    2539.7,
+    2607.6,
+    2688.6,
+    2785.7,
+    2902.4,
+    3044.1,
+    3217.7,
+    3433.6,
+    3707.0,
+    4061.7,
+    4536.2,
+    5195.0,
+    6126.8,
+    7227.7,
+    7663.5,
+    7405.8,
+    7099.0,
+    6817.6,
+    6558.2,
+    6317.1,
+    6090.9
+   ],
+   "ron_at_1p45_ohm": 2844.1,
+   "ron_max_inrail_ohm": 7663.5,
+   "vcm_at_ron_max_inrail": 2.5,
+   "ron_min_inrail_ohm": 2016.9,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost09_w10_tt27": {
+   "cand": "boost09_w10",
+   "corner": "tt27",
+   "vdd": 3.3,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    2234.7,
+    2282.9,
+    2335.5,
+    2390.9,
+    2442.3,
+    2477.1,
+    2503.2,
+    2530.6,
+    2562.3,
+    2599.4,
+    2642.6,
+    2692.7,
+    2750.9,
+    2818.2,
+    2896.3,
+    2987.2,
+    3093.2,
+    3217.5,
+    3364.4,
+    3539.5,
+    3750.5,
+    4008.3,
+    4328.5,
+    4734.4,
+    5259.1,
+    5938.8,
+    6731.2,
+    7262.4,
+    7211.3,
+    6989.6
+   ],
+   "ron_at_1p45_ohm": 2784.5,
+   "ron_max_inrail_ohm": 7262.4,
+   "vcm_at_ron_max_inrail": 2.9,
+   "ron_min_inrail_ohm": 2234.7,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost09_w10_ffm40": {
+   "cand": "boost09_w10",
+   "corner": "ffm40",
+   "vdd": 3.6,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    1650.9,
+    1673.6,
+    1698.1,
+    1723.3,
+    1741.0,
+    1743.8,
+    1743.6,
+    1745.2,
+    1749.4,
+    1756.5,
+    1766.6,
+    1780.1,
+    1797.3,
+    1818.5,
+    1844.3,
+    1875.2,
+    1912.1,
+    1955.8,
+    2007.6,
+    2069.1,
+    2142.3,
+    2230.0,
+    2336.0,
+    2465.5,
+    2625.9,
+    2828.5,
+    3090.4,
+    3439.3,
+    3918.0,
+    4557.1
+   ],
+   "ron_at_1p45_ohm": 1807.9,
+   "ron_max_inrail_ohm": 4557.1,
+   "vcm_at_ron_max_inrail": 3.1,
+   "ron_min_inrail_ohm": 1650.9,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost05_w15_ss105": {
+   "cand": "boost05_w15",
+   "corner": "ss105",
+   "vdd": 3.0,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    2256.8,
+    2341.7,
+    2437.1,
+    2542.2,
+    2660.0,
+    2793.0,
+    2943.9,
+    3108.7,
+    3268.5,
+    3418.3,
+    3576.3,
+    3757.9,
+    3973.1,
+    4232.5,
+    4550.0,
+    4945.8,
+    5449.5,
+    6105.4,
+    6971.5,
+    8070.4,
+    9112.0,
+    9317.2,
+    8865.6,
+    8355.0,
+    7895.7,
+    7485.7,
+    7116.8,
+    6781.9,
+    6475.3,
+    6192.0
+   ],
+   "ron_at_1p45_ohm": 4102.8,
+   "ron_max_inrail_ohm": 9317.2,
+   "vcm_at_ron_max_inrail": 2.3,
+   "ron_min_inrail_ohm": 2256.8,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost05_w15_ssm40": {
+   "cand": "boost05_w15",
+   "corner": "ssm40",
+   "vdd": 3.0,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    1417.2,
+    1461.7,
+    1513.1,
+    1569.7,
+    1633.8,
+    1707.0,
+    1791.8,
+    1891.0,
+    2007.8,
+    2129.9,
+    2240.1,
+    2364.6,
+    2520.4,
+    2721.0,
+    2986.2,
+    3349.3,
+    3869.7,
+    4658.9,
+    5862.6,
+    7062.6,
+    7056.1,
+    6579.8,
+    6154.0,
+    5786.6,
+    5465.8,
+    5182.5,
+    4929.5,
+    4701.4,
+    4493.6,
+    4302.2
+   ],
+   "ron_at_1p45_ohm": 2620.7,
+   "ron_max_inrail_ohm": 7062.6,
+   "vcm_at_ron_max_inrail": 2.1,
+   "ron_min_inrail_ohm": 1417.2,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost05_w15_tt27": {
+   "cand": "boost05_w15",
+   "corner": "tt27",
+   "vdd": 3.3,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    1564.8,
+    1604.8,
+    1649.4,
+    1697.4,
+    1750.3,
+    1808.9,
+    1874.1,
+    1943.7,
+    2004.2,
+    2053.7,
+    2105.3,
+    2165.4,
+    2236.7,
+    2321.8,
+    2423.9,
+    2547.5,
+    2698.7,
+    2886.2,
+    3123.0,
+    3429.0,
+    3835.3,
+    4388.4,
+    5127.1,
+    5894.2,
+    6126.7,
+    5902.5,
+    5642.4,
+    5405.2,
+    5189.0,
+    4990.5
+   ],
+   "ron_at_1p45_ohm": 2279.2,
+   "ron_max_inrail_ohm": 6126.7,
+   "vcm_at_ron_max_inrail": 2.6,
+   "ron_min_inrail_ohm": 1564.8,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  },
+  "ron_boost05_w15_ffm40": {
+   "cand": "boost05_w15",
+   "corner": "ffm40",
+   "vdd": 3.6,
+   "vcm_V": [
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    1.1,
+    1.2,
+    1.3,
+    1.4,
+    1.5,
+    1.6,
+    1.7,
+    1.8,
+    1.9,
+    2.0,
+    2.1,
+    2.2,
+    2.3,
+    2.4,
+    2.5,
+    2.6,
+    2.7,
+    2.8,
+    2.9,
+    3.0,
+    3.1
+   ],
+   "ron_ohm": [
+    1136.1,
+    1154.3,
+    1174.4,
+    1195.7,
+    1218.8,
+    1244.1,
+    1271.7,
+    1299.3,
+    1315.6,
+    1325.3,
+    1336.8,
+    1352.0,
+    1371.5,
+    1396.0,
+    1426.4,
+    1463.6,
+    1509.2,
+    1565.0,
+    1633.6,
+    1718.6,
+    1825.4,
+    1961.9,
+    2140.5,
+    2381.7,
+    2720.1,
+    3207.6,
+    3816.1,
+    4127.9,
+    4042.4,
+    3910.5
+   ],
+   "ron_at_1p45_ohm": 1383.8,
+   "ron_max_inrail_ohm": 4127.9,
+   "vcm_at_ron_max_inrail": 2.9,
+   "ron_min_inrail_ohm": 1136.1,
+   "note_above_vdd": "Vcm>vdd points include bulk-diode conduction, not Ron"
+  }
+ },
+ "tg_injection_1pF": {
+  "tginj_boost09_w075_ss105_vcm0p5": {
+   "cand": "boost09_w075",
+   "corner": "ss105",
+   "vcm": 0.5,
+   "cload_pF": 1.0,
+   "pre_V": 0.5,
+   "post_V": 0.49895,
+   "delta_mV": -1.045,
+   "Q_fC": -1.045,
+   "peak_dev_mV": 1.049
+  },
+  "tginj_boost09_w075_ss105_vcm1p45": {
+   "cand": "boost09_w075",
+   "corner": "ss105",
+   "vcm": 1.45,
+   "cload_pF": 1.0,
+   "pre_V": 1.45,
+   "post_V": 1.44983,
+   "delta_mV": -0.172,
+   "Q_fC": -0.172,
+   "peak_dev_mV": 0.172
+  },
+  "tginj_boost09_w075_ss105_vcm2p5": {
+   "cand": "boost09_w075",
+   "corner": "ss105",
+   "vcm": 2.5,
+   "cload_pF": 1.0,
+   "pre_V": 2.5,
+   "post_V": 2.50148,
+   "delta_mV": 1.478,
+   "Q_fC": 1.478,
+   "peak_dev_mV": 1.482
+  },
+  "tginj_boost09_w075_ffm40_vcm0p5": {
+   "cand": "boost09_w075",
+   "corner": "ffm40",
+   "vcm": 0.5,
+   "cload_pF": 1.0,
+   "pre_V": 0.5,
+   "post_V": 0.49924,
+   "delta_mV": -0.757,
+   "Q_fC": -0.757,
+   "peak_dev_mV": 0.762
+  },
+  "tginj_boost09_w075_ffm40_vcm1p45": {
+   "cand": "boost09_w075",
+   "corner": "ffm40",
+   "vcm": 1.45,
+   "cload_pF": 1.0,
+   "pre_V": 1.45,
+   "post_V": 1.44948,
+   "delta_mV": -0.516,
+   "Q_fC": -0.516,
+   "peak_dev_mV": 0.524
+  },
+  "tginj_boost09_w075_ffm40_vcm2p5": {
+   "cand": "boost09_w075",
+   "corner": "ffm40",
+   "vcm": 2.5,
+   "cload_pF": 1.0,
+   "pre_V": 2.5,
+   "post_V": 2.50123,
+   "delta_mV": 1.227,
+   "Q_fC": 1.227,
+   "peak_dev_mV": 1.23
+  },
+  "tginj_boost09_w10_ss105_vcm0p5": {
+   "cand": "boost09_w10",
+   "corner": "ss105",
+   "vcm": 0.5,
+   "cload_pF": 1.0,
+   "pre_V": 0.5,
+   "post_V": 0.49877,
+   "delta_mV": -1.229,
+   "Q_fC": -1.229,
+   "peak_dev_mV": 1.232
+  },
+  "tginj_boost09_w10_ss105_vcm1p45": {
+   "cand": "boost09_w10",
+   "corner": "ss105",
+   "vcm": 1.45,
+   "cload_pF": 1.0,
+   "pre_V": 1.45,
+   "post_V": 1.44977,
+   "delta_mV": -0.229,
+   "Q_fC": -0.229,
+   "peak_dev_mV": 0.23
+  },
+  "tginj_boost09_w10_ss105_vcm2p5": {
+   "cand": "boost09_w10",
+   "corner": "ss105",
+   "vcm": 2.5,
+   "cload_pF": 1.0,
+   "pre_V": 2.5,
+   "post_V": 2.50187,
+   "delta_mV": 1.871,
+   "Q_fC": 1.871,
+   "peak_dev_mV": 1.874
+  },
+  "tginj_boost09_w10_ffm40_vcm0p5": {
+   "cand": "boost09_w10",
+   "corner": "ffm40",
+   "vcm": 0.5,
+   "cload_pF": 1.0,
+   "pre_V": 0.5,
+   "post_V": 0.49914,
+   "delta_mV": -0.858,
+   "Q_fC": -0.858,
+   "peak_dev_mV": 0.863
+  },
+  "tginj_boost09_w10_ffm40_vcm1p45": {
+   "cand": "boost09_w10",
+   "corner": "ffm40",
+   "vcm": 1.45,
+   "cload_pF": 1.0,
+   "pre_V": 1.45,
+   "post_V": 1.44935,
+   "delta_mV": -0.647,
+   "Q_fC": -0.647,
+   "peak_dev_mV": 0.658
+  },
+  "tginj_boost09_w10_ffm40_vcm2p5": {
+   "cand": "boost09_w10",
+   "corner": "ffm40",
+   "vcm": 2.5,
+   "cload_pF": 1.0,
+   "pre_V": 2.5,
+   "post_V": 2.50156,
+   "delta_mV": 1.562,
+   "Q_fC": 1.562,
+   "peak_dev_mV": 1.564
+  },
+  "tginj_boost05_w15_ss105_vcm0p5": {
+   "cand": "boost05_w15",
+   "corner": "ss105",
+   "vcm": 0.5,
+   "cload_pF": 1.0,
+   "pre_V": 0.5,
+   "post_V": 0.49859,
+   "delta_mV": -1.414,
+   "Q_fC": -1.414,
+   "peak_dev_mV": 1.418
+  },
+  "tginj_boost05_w15_ss105_vcm1p45": {
+   "cand": "boost05_w15",
+   "corner": "ss105",
+   "vcm": 1.45,
+   "cload_pF": 1.0,
+   "pre_V": 1.45,
+   "post_V": 1.44966,
+   "delta_mV": -0.338,
+   "Q_fC": -0.338,
+   "peak_dev_mV": 0.338
+  },
+  "tginj_boost05_w15_ss105_vcm2p5": {
+   "cand": "boost05_w15",
+   "corner": "ss105",
+   "vcm": 2.5,
+   "cload_pF": 1.0,
+   "pre_V": 2.5,
+   "post_V": 2.50231,
+   "delta_mV": 2.315,
+   "Q_fC": 2.315,
+   "peak_dev_mV": 2.318
+  },
+  "tginj_boost05_w15_ffm40_vcm0p5": {
+   "cand": "boost05_w15",
+   "corner": "ffm40",
+   "vcm": 0.5,
+   "cload_pF": 1.0,
+   "pre_V": 0.5,
+   "post_V": 0.49904,
+   "delta_mV": -0.959,
+   "Q_fC": -0.959,
+   "peak_dev_mV": 0.964
+  },
+  "tginj_boost05_w15_ffm40_vcm1p45": {
+   "cand": "boost05_w15",
+   "corner": "ffm40",
+   "vcm": 1.45,
+   "cload_pF": 1.0,
+   "pre_V": 1.45,
+   "post_V": 1.44917,
+   "delta_mV": -0.827,
+   "Q_fC": -0.827,
+   "peak_dev_mV": 0.843
+  },
+  "tginj_boost05_w15_ffm40_vcm2p5": {
+   "cand": "boost05_w15",
+   "corner": "ffm40",
+   "vcm": 2.5,
+   "cload_pF": 1.0,
+   "pre_V": 2.5,
+   "post_V": 2.50209,
+   "delta_mV": 2.086,
+   "Q_fC": 2.086,
+   "peak_dev_mV": 2.088
+  }
+ },
+ "tg_feedthrough_off_1pF": {},
+ "tg_leakage_off": {},
+ "system_sndr_E_rss": {
+  "adc_side_prePGA_uV_ktc2": 0.3981,
+  "adc_side_prePGA_uV_ktc8": 0.2532,
+  "per_cand": {
+   "boost09_w075": {
+    "pga_fold_resid_uV": 0.5544,
+    "total_uV": 0.6825,
+    "sndr20_system_dB": 86.33,
+    "sndr20_ktc8_dB": 87.31,
+    "sndr20_pga_only_dB": 88.13
+   },
+   "boost09_w10": {
+    "pga_fold_resid_uV": 0.52,
+    "total_uV": 0.6549,
+    "sndr20_system_dB": 86.69,
+    "sndr20_ktc8_dB": 87.77,
+    "sndr20_pga_only_dB": 88.69
+   },
+   "boost05_w15": {
+    "pga_fold_resid_uV": 0.5093,
+    "total_uV": 0.6464,
+    "sndr20_system_dB": 86.8,
+    "sndr20_ktc8_dB": 87.91,
+    "sndr20_pga_only_dB": 88.87
+   }
+  }
+ },
+ "gate_verdict": {
+  "boost09_w075": {
+   "fold_resid_uV": 0.5544,
+   "fold_pass": false,
+   "asym_max_pct": 0.478,
+   "asym_worst_corner": "ssm40",
+   "asym_pass": true,
+   "gain_err_max_pct": 3.303,
+   "gain_worst_corner": "ffm40",
+   "gain_pass": false,
+   "sndr20_dB": 86.33,
+   "sndr_pass": true,
+   "oxide_bound_all_V": 4.772,
+   "oxide_bound_settled_V": 3.283,
+   "oxide_vs_3p6_pass_all": false,
+   "oxide_vs_3p6_pass_settled": true,
+   "ALL_PASS": false
+  },
+  "boost09_w10": {
+   "fold_resid_uV": 0.52,
+   "fold_pass": true,
+   "asym_max_pct": 0.486,
+   "asym_worst_corner": "ssm40",
+   "asym_pass": true,
+   "gain_err_max_pct": 3.654,
+   "gain_worst_corner": "ffm40",
+   "gain_pass": false,
+   "sndr20_dB": 86.69,
+   "sndr_pass": true,
+   "oxide_bound_all_V": 4.733,
+   "oxide_bound_settled_V": 3.278,
+   "oxide_vs_3p6_pass_all": false,
+   "oxide_vs_3p6_pass_settled": true,
+   "ALL_PASS": false
+  },
+  "boost05_w15": {
+   "fold_resid_uV": 0.5093,
+   "fold_pass": true,
+   "asym_max_pct": 1.024,
+   "asym_worst_corner": "ssm40",
+   "asym_pass": false,
+   "gain_err_max_pct": 3.734,
+   "gain_worst_corner": "ffm40",
+   "gain_pass": false,
+   "sndr20_dB": 86.8,
+   "sndr_pass": true,
+   "oxide_bound_all_V": 4.297,
+   "oxide_bound_settled_V": 2.874,
+   "oxide_vs_3p6_pass_all": false,
+   "oxide_vs_3p6_pass_settled": true,
+   "ALL_PASS": false
+  }
+ },
+ "gain_cal_E": {
+  "boost09_w075": {
+   "gain_err_pct": {
+    "ss105": -2.059,
+    "ssm40": -2.788,
+    "tt27": -2.505,
+    "ffm40": -3.303
+   },
+   "correction_needed_pct": {
+    "ss105": 2.102,
+    "ssm40": 2.868,
+    "tt27": 2.569,
+    "ffm40": 3.416
+   },
+   "tt27_cal_residual_pct": {
+    "ss105": 0.457,
+    "ssm40": -0.29,
+    "tt27": 0.0,
+    "ffm40": -0.819
+   },
+   "tt27_cal_residual_max_abs_pct": 0.819,
+   "correction_span_pp": 1.314,
+   "trim_half_range_needed_pct_corner_only": 3.416,
+   "trim_half_range_with_2pp_margin_pct": 5.416,
+   "temp_slope_ss_pp_per_145C": 0.729,
+   "lsb_bits_nominal_centred": {
+    "step_0.2pct": {
+     "quant_resid_max_pct": 0.1,
+     "codes": 36,
+     "bits": 6
+    },
+    "step_0.1pct": {
+     "quant_resid_max_pct": 0.05,
+     "codes": 70,
+     "bits": 7
+    },
+    "step_0.05pct": {
+     "quant_resid_max_pct": 0.025,
+     "codes": 138,
+     "bits": 8
+    }
+   },
+   "note": "[E] corner-only; MC/mismatch/ageing NOT_RUN so real range must exceed this. Cal fixes mean gain only, not asym (nonlinearity) or ripple. Packet/trim circuit not simulated; %/LSB/bits only [U for circuit]."
+  },
+  "boost09_w10": {
+   "gain_err_pct": {
+    "ss105": -2.416,
+    "ssm40": -3.2,
+    "tt27": -2.854,
+    "ffm40": -3.654
+   },
+   "correction_needed_pct": {
+    "ss105": 2.476,
+    "ssm40": 3.306,
+    "tt27": 2.938,
+    "ffm40": 3.793
+   },
+   "tt27_cal_residual_pct": {
+    "ss105": 0.451,
+    "ssm40": -0.356,
+    "tt27": 0.0,
+    "ffm40": -0.824
+   },
+   "tt27_cal_residual_max_abs_pct": 0.824,
+   "correction_span_pp": 1.317,
+   "trim_half_range_needed_pct_corner_only": 3.793,
+   "trim_half_range_with_2pp_margin_pct": 5.793,
+   "temp_slope_ss_pp_per_145C": 0.784,
+   "lsb_bits_nominal_centred": {
+    "step_0.2pct": {
+     "quant_resid_max_pct": 0.1,
+     "codes": 39,
+     "bits": 6
+    },
+    "step_0.1pct": {
+     "quant_resid_max_pct": 0.05,
+     "codes": 77,
+     "bits": 7
+    },
+    "step_0.05pct": {
+     "quant_resid_max_pct": 0.025,
+     "codes": 153,
+     "bits": 8
+    }
+   },
+   "note": "[E] corner-only; MC/mismatch/ageing NOT_RUN so real range must exceed this. Cal fixes mean gain only, not asym (nonlinearity) or ripple. Packet/trim circuit not simulated; %/LSB/bits only [U for circuit]."
+  },
+  "boost05_w15": {
+   "gain_err_pct": {
+    "ss105": -2.317,
+    "ssm40": -2.99,
+    "tt27": -2.849,
+    "ffm40": -3.734
+   },
+   "correction_needed_pct": {
+    "ss105": 2.372,
+    "ssm40": 3.082,
+    "tt27": 2.933,
+    "ffm40": 3.879
+   },
+   "tt27_cal_residual_pct": {
+    "ss105": 0.548,
+    "ssm40": -0.145,
+    "tt27": 0.0,
+    "ffm40": -0.911
+   },
+   "tt27_cal_residual_max_abs_pct": 0.911,
+   "correction_span_pp": 1.507,
+   "trim_half_range_needed_pct_corner_only": 3.879,
+   "trim_half_range_with_2pp_margin_pct": 5.879,
+   "temp_slope_ss_pp_per_145C": 0.673,
+   "lsb_bits_nominal_centred": {
+    "step_0.2pct": {
+     "quant_resid_max_pct": 0.1,
+     "codes": 40,
+     "bits": 6
+    },
+    "step_0.1pct": {
+     "quant_resid_max_pct": 0.05,
+     "codes": 79,
+     "bits": 7
+    },
+    "step_0.05pct": {
+     "quant_resid_max_pct": 0.025,
+     "codes": 157,
+     "bits": 8
+    }
+   },
+   "note": "[E] corner-only; MC/mismatch/ageing NOT_RUN so real range must exceed this. Cal fixes mean gain only, not asym (nonlinearity) or ripple. Packet/trim circuit not simulated; %/LSB/bits only [U for circuit]."
+  },
+  "ref088_boost09_w15": {
+   "gain_err_pct": {
+    "ss105": -2.978,
+    "ssm40": -3.767,
+    "tt27": -3.337,
+    "ffm40": -4.088
+   },
+   "correction_needed_pct": {
+    "ss105": 3.069,
+    "ssm40": 3.914,
+    "tt27": 3.452,
+    "ffm40": 4.262
+   },
+   "tt27_cal_residual_pct": {
+    "ss105": 0.371,
+    "ssm40": -0.445,
+    "tt27": 0.0,
+    "ffm40": -0.777
+   },
+   "tt27_cal_residual_max_abs_pct": 0.777,
+   "correction_span_pp": 1.193,
+   "trim_half_range_needed_pct_corner_only": 4.262,
+   "trim_half_range_with_2pp_margin_pct": 6.262,
+   "temp_slope_ss_pp_per_145C": 0.789,
+   "lsb_bits_nominal_centred": {
+    "step_0.2pct": {
+     "quant_resid_max_pct": 0.1,
+     "codes": 44,
+     "bits": 6
+    },
+    "step_0.1pct": {
+     "quant_resid_max_pct": 0.05,
+     "codes": 87,
+     "bits": 7
+    },
+    "step_0.05pct": {
+     "quant_resid_max_pct": 0.025,
+     "codes": 172,
+     "bits": 8
+    }
+   },
+   "note": "[E] corner-only; MC/mismatch/ageing NOT_RUN so real range must exceed this. Cal fixes mean gain only, not asym (nonlinearity) or ripple. Packet/trim circuit not simulated; %/LSB/bits only [U for circuit]."
+  }
+ },
+ "ripple_lpf_canceller_E": {
+  "boost09_w075": {
+   "worst_corner": "ffm40",
+   "ripple_pp_mV": 68.76,
+   "harm_mVpk_k1_7": [
+    2.19,
+    2.254,
+    0.971,
+    1.524,
+    0.8,
+    1.453,
+    0.826
+   ],
+   "fchop_kHz": 409.6,
+   "lpf": {
+    "fc1k_1pole": {
+     "resid_ripple_mVpp_bound": 0.0222,
+     "resid_inref_uVpp": 2.8,
+     "atten_fchop_dB": -52.2,
+     "signal_droop_500Hz_pct": -10.557
+    },
+    "fc1k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0,
+     "resid_inref_uVpp": 0.0,
+     "atten_fchop_dB": -104.5,
+     "signal_droop_500Hz_pct": -2.986
+    },
+    "fc2k_1pole": {
+     "resid_ripple_mVpp_bound": 0.0444,
+     "resid_inref_uVpp": 5.5,
+     "atten_fchop_dB": -46.2,
+     "signal_droop_500Hz_pct": -2.986
+    },
+    "fc2k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0001,
+     "resid_inref_uVpp": 0.0,
+     "atten_fchop_dB": -92.5,
+     "signal_droop_500Hz_pct": -0.195
+    },
+    "fc5k_1pole": {
+     "resid_ripple_mVpp_bound": 0.1109,
+     "resid_inref_uVpp": 13.9,
+     "atten_fchop_dB": -38.3,
+     "signal_droop_500Hz_pct": -0.496
+    },
+    "fc5k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0009,
+     "resid_inref_uVpp": 0.1,
+     "atten_fchop_dB": -76.5,
+     "signal_droop_500Hz_pct": -0.005
+    },
+    "fc10k_1pole": {
+     "resid_ripple_mVpp_bound": 0.2217,
+     "resid_inref_uVpp": 27.7,
+     "atten_fchop_dB": -32.2,
+     "signal_droop_500Hz_pct": -0.125
+    },
+    "fc10k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0036,
+     "resid_inref_uVpp": 0.5,
+     "atten_fchop_dB": -64.5,
+     "signal_droop_500Hz_pct": -0.0
+    }
+   },
+   "canceller": {
+    "depth_20dB": {
+     "resid_ripple_mVpp": 6.876,
+     "resid_inref_uVpp": 859.5
+    },
+    "depth_30dB": {
+     "resid_ripple_mVpp": 2.1744,
+     "resid_inref_uVpp": 271.8
+    },
+    "depth_40dB": {
+     "resid_ripple_mVpp": 0.6876,
+     "resid_inref_uVpp": 86.0
+    },
+    "depth_needed_for_1.0mVpp_dB": 36.7,
+    "depth_needed_for_0.16mVpp_dB": 52.7
+   },
+   "note": "[E] from measured harmonics at dv=+20mV worst corner; LPF=Butterworth magnitude only (phase/settling/driver load NOT_RUN, LPF between PGA and SC ADC input interacts with ADC charge kickback [U]); canceller=synchronous notch/sampled demod depth scenarios, circuit NOT_RUN. No pre-registered ripple gate exists; 1mVpp out=125uVpp in-ref and 0.16mVpp=20uVpp in-ref are illustrative targets."
+  },
+  "boost09_w10": {
+   "worst_corner": "ffm40",
+   "ripple_pp_mV": 67.63,
+   "harm_mVpk_k1_7": [
+    2.714,
+    2.569,
+    1.189,
+    1.714,
+    0.954,
+    1.592,
+    0.947
+   ],
+   "fchop_kHz": 409.6,
+   "lpf": {
+    "fc1k_1pole": {
+     "resid_ripple_mVpp_bound": 0.0264,
+     "resid_inref_uVpp": 3.3,
+     "atten_fchop_dB": -52.2,
+     "signal_droop_500Hz_pct": -10.557
+    },
+    "fc1k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0,
+     "resid_inref_uVpp": 0.0,
+     "atten_fchop_dB": -104.5,
+     "signal_droop_500Hz_pct": -2.986
+    },
+    "fc2k_1pole": {
+     "resid_ripple_mVpp_bound": 0.0529,
+     "resid_inref_uVpp": 6.6,
+     "atten_fchop_dB": -46.2,
+     "signal_droop_500Hz_pct": -2.986
+    },
+    "fc2k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0002,
+     "resid_inref_uVpp": 0.0,
+     "atten_fchop_dB": -92.5,
+     "signal_droop_500Hz_pct": -0.195
+    },
+    "fc5k_1pole": {
+     "resid_ripple_mVpp_bound": 0.1322,
+     "resid_inref_uVpp": 16.5,
+     "atten_fchop_dB": -38.3,
+     "signal_droop_500Hz_pct": -0.496
+    },
+    "fc5k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0011,
+     "resid_inref_uVpp": 0.1,
+     "atten_fchop_dB": -76.5,
+     "signal_droop_500Hz_pct": -0.005
+    },
+    "fc10k_1pole": {
+     "resid_ripple_mVpp_bound": 0.2643,
+     "resid_inref_uVpp": 33.0,
+     "atten_fchop_dB": -32.2,
+     "signal_droop_500Hz_pct": -0.125
+    },
+    "fc10k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0044,
+     "resid_inref_uVpp": 0.6,
+     "atten_fchop_dB": -64.5,
+     "signal_droop_500Hz_pct": -0.0
+    }
+   },
+   "canceller": {
+    "depth_20dB": {
+     "resid_ripple_mVpp": 6.763,
+     "resid_inref_uVpp": 845.4
+    },
+    "depth_30dB": {
+     "resid_ripple_mVpp": 2.1386,
+     "resid_inref_uVpp": 267.3
+    },
+    "depth_40dB": {
+     "resid_ripple_mVpp": 0.6763,
+     "resid_inref_uVpp": 84.5
+    },
+    "depth_needed_for_1.0mVpp_dB": 36.6,
+    "depth_needed_for_0.16mVpp_dB": 52.5
+   },
+   "note": "[E] from measured harmonics at dv=+20mV worst corner; LPF=Butterworth magnitude only (phase/settling/driver load NOT_RUN, LPF between PGA and SC ADC input interacts with ADC charge kickback [U]); canceller=synchronous notch/sampled demod depth scenarios, circuit NOT_RUN. No pre-registered ripple gate exists; 1mVpp out=125uVpp in-ref and 0.16mVpp=20uVpp in-ref are illustrative targets."
+  },
+  "boost05_w15": {
+   "worst_corner": "ffm40",
+   "ripple_pp_mV": 66.64,
+   "harm_mVpk_k1_7": [
+    2.66,
+    2.543,
+    1.152,
+    1.693,
+    0.91,
+    1.56,
+    0.885
+   ],
+   "fchop_kHz": 409.6,
+   "lpf": {
+    "fc1k_1pole": {
+     "resid_ripple_mVpp_bound": 0.0259,
+     "resid_inref_uVpp": 3.2,
+     "atten_fchop_dB": -52.2,
+     "signal_droop_500Hz_pct": -10.557
+    },
+    "fc1k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0,
+     "resid_inref_uVpp": 0.0,
+     "atten_fchop_dB": -104.5,
+     "signal_droop_500Hz_pct": -2.986
+    },
+    "fc2k_1pole": {
+     "resid_ripple_mVpp_bound": 0.0518,
+     "resid_inref_uVpp": 6.5,
+     "atten_fchop_dB": -46.2,
+     "signal_droop_500Hz_pct": -2.986
+    },
+    "fc2k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0002,
+     "resid_inref_uVpp": 0.0,
+     "atten_fchop_dB": -92.5,
+     "signal_droop_500Hz_pct": -0.195
+    },
+    "fc5k_1pole": {
+     "resid_ripple_mVpp_bound": 0.1296,
+     "resid_inref_uVpp": 16.2,
+     "atten_fchop_dB": -38.3,
+     "signal_droop_500Hz_pct": -0.496
+    },
+    "fc5k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0011,
+     "resid_inref_uVpp": 0.1,
+     "atten_fchop_dB": -76.5,
+     "signal_droop_500Hz_pct": -0.005
+    },
+    "fc10k_1pole": {
+     "resid_ripple_mVpp_bound": 0.2591,
+     "resid_inref_uVpp": 32.4,
+     "atten_fchop_dB": -32.2,
+     "signal_droop_500Hz_pct": -0.125
+    },
+    "fc10k_2pole": {
+     "resid_ripple_mVpp_bound": 0.0043,
+     "resid_inref_uVpp": 0.5,
+     "atten_fchop_dB": -64.5,
+     "signal_droop_500Hz_pct": -0.0
+    }
+   },
+   "canceller": {
+    "depth_20dB": {
+     "resid_ripple_mVpp": 6.664,
+     "resid_inref_uVpp": 833.0
+    },
+    "depth_30dB": {
+     "resid_ripple_mVpp": 2.1073,
+     "resid_inref_uVpp": 263.4
+    },
+    "depth_40dB": {
+     "resid_ripple_mVpp": 0.6664,
+     "resid_inref_uVpp": 83.3
+    },
+    "depth_needed_for_1.0mVpp_dB": 36.5,
+    "depth_needed_for_0.16mVpp_dB": 52.4
+   },
+   "note": "[E] from measured harmonics at dv=+20mV worst corner; LPF=Butterworth magnitude only (phase/settling/driver load NOT_RUN, LPF between PGA and SC ADC input interacts with ADC charge kickback [U]); canceller=synchronous notch/sampled demod depth scenarios, circuit NOT_RUN. No pre-registered ripple gate exists; 1mVpp out=125uVpp in-ref and 0.16mVpp=20uVpp in-ref are illustrative targets."
+  },
+  "ref088_boost09_w15_pp_only": {
+   "ss105": 60.73,
+   "ssm40": 66.81,
+   "tt27": 65.25,
+   "ffm40": 68.75
+  }
+ },
+ "ripple_fullspectrum_E": {
+  "per_cand_corner": {
+   "boost09_w075": {
+    "ss105": {
+     "ripple_pp_mV": 52.16,
+     "ripple_rms_mV": 4.816,
+     "ripple_p1_p99_mV": 30.48,
+     "harm_k1_7_energy_frac": 0.262,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0099,
+       "resid_inref_uVpp": 1.2,
+       "resid_rms_uV_inref": 0.28
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0197,
+       "resid_inref_uVpp": 2.5,
+       "resid_rms_uV_inref": 0.55
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0494,
+       "resid_inref_uVpp": 6.2,
+       "resid_rms_uV_inref": 1.39
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0003,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.01
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.0987,
+       "resid_inref_uVpp": 12.3,
+       "resid_rms_uV_inref": 2.77
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0012,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.04
+      }
+     }
+    },
+    "ssm40": {
+     "ripple_pp_mV": 64.61,
+     "ripple_rms_mV": 6.203,
+     "ripple_p1_p99_mV": 40.56,
+     "harm_k1_7_energy_frac": 0.138,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.014,
+       "resid_inref_uVpp": 1.7,
+       "resid_rms_uV_inref": 0.42
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0279,
+       "resid_inref_uVpp": 3.5,
+       "resid_rms_uV_inref": 0.85
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0695,
+       "resid_inref_uVpp": 8.7,
+       "resid_rms_uV_inref": 2.11
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0005,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.02
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1384,
+       "resid_inref_uVpp": 17.3,
+       "resid_rms_uV_inref": 4.23
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.002,
+       "resid_inref_uVpp": 0.3,
+       "resid_rms_uV_inref": 0.09
+      }
+     }
+    },
+    "tt27": {
+     "ripple_pp_mV": 61.87,
+     "ripple_rms_mV": 5.717,
+     "ripple_p1_p99_mV": 37.04,
+     "harm_k1_7_energy_frac": 0.146,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0126,
+       "resid_inref_uVpp": 1.6,
+       "resid_rms_uV_inref": 0.38
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0252,
+       "resid_inref_uVpp": 3.1,
+       "resid_rms_uV_inref": 0.77
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0628,
+       "resid_inref_uVpp": 7.8,
+       "resid_rms_uV_inref": 1.92
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0005,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.02
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1249,
+       "resid_inref_uVpp": 15.6,
+       "resid_rms_uV_inref": 3.84
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0018,
+       "resid_inref_uVpp": 0.2,
+       "resid_rms_uV_inref": 0.08
+      }
+     }
+    },
+    "ffm40": {
+     "ripple_pp_mV": 68.31,
+     "ripple_rms_mV": 6.545,
+     "ripple_p1_p99_mV": 42.05,
+     "harm_k1_7_energy_frac": 0.193,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0167,
+       "resid_inref_uVpp": 2.1,
+       "resid_rms_uV_inref": 0.56
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0335,
+       "resid_inref_uVpp": 4.2,
+       "resid_rms_uV_inref": 1.12
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0834,
+       "resid_inref_uVpp": 10.4,
+       "resid_rms_uV_inref": 2.8
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0007,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.03
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1658,
+       "resid_inref_uVpp": 20.7,
+       "resid_rms_uV_inref": 5.6
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0028,
+       "resid_inref_uVpp": 0.3,
+       "resid_rms_uV_inref": 0.12
+      }
+     }
+    }
+   },
+   "boost09_w10": {
+    "ss105": {
+     "ripple_pp_mV": 55.74,
+     "ripple_rms_mV": 5.041,
+     "ripple_p1_p99_mV": 30.21,
+     "harm_k1_7_energy_frac": 0.267,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0107,
+       "resid_inref_uVpp": 1.3,
+       "resid_rms_uV_inref": 0.33
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0214,
+       "resid_inref_uVpp": 2.7,
+       "resid_rms_uV_inref": 0.65
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0535,
+       "resid_inref_uVpp": 6.7,
+       "resid_rms_uV_inref": 1.63
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0004,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.01
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1071,
+       "resid_inref_uVpp": 13.4,
+       "resid_rms_uV_inref": 3.26
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0015,
+       "resid_inref_uVpp": 0.2,
+       "resid_rms_uV_inref": 0.05
+      }
+     }
+    },
+    "ssm40": {
+     "ripple_pp_mV": 65.08,
+     "ripple_rms_mV": 6.345,
+     "ripple_p1_p99_mV": 39.83,
+     "harm_k1_7_energy_frac": 0.188,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0165,
+       "resid_inref_uVpp": 2.1,
+       "resid_rms_uV_inref": 0.53
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0329,
+       "resid_inref_uVpp": 4.1,
+       "resid_rms_uV_inref": 1.05
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.082,
+       "resid_inref_uVpp": 10.2,
+       "resid_rms_uV_inref": 2.63
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0007,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.03
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1631,
+       "resid_inref_uVpp": 20.4,
+       "resid_rms_uV_inref": 5.27
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0026,
+       "resid_inref_uVpp": 0.3,
+       "resid_rms_uV_inref": 0.11
+      }
+     }
+    },
+    "tt27": {
+     "ripple_pp_mV": 62.35,
+     "ripple_rms_mV": 5.858,
+     "ripple_p1_p99_mV": 37.57,
+     "harm_k1_7_energy_frac": 0.191,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0149,
+       "resid_inref_uVpp": 1.9,
+       "resid_rms_uV_inref": 0.48
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0297,
+       "resid_inref_uVpp": 3.7,
+       "resid_rms_uV_inref": 0.95
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0739,
+       "resid_inref_uVpp": 9.2,
+       "resid_rms_uV_inref": 2.39
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0006,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.02
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1471,
+       "resid_inref_uVpp": 18.4,
+       "resid_rms_uV_inref": 4.77
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0023,
+       "resid_inref_uVpp": 0.3,
+       "resid_rms_uV_inref": 0.1
+      }
+     }
+    },
+    "ffm40": {
+     "ripple_pp_mV": 67.2,
+     "ripple_rms_mV": 6.667,
+     "ripple_p1_p99_mV": 42.42,
+     "harm_k1_7_energy_frac": 0.255,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0198,
+       "resid_inref_uVpp": 2.5,
+       "resid_rms_uV_inref": 0.68
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0396,
+       "resid_inref_uVpp": 5.0,
+       "resid_rms_uV_inref": 1.35
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.01
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.099,
+       "resid_inref_uVpp": 12.4,
+       "resid_rms_uV_inref": 3.38
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0009,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.04
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1976,
+       "resid_inref_uVpp": 24.7,
+       "resid_rms_uV_inref": 6.75
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0034,
+       "resid_inref_uVpp": 0.4,
+       "resid_rms_uV_inref": 0.15
+      }
+     }
+    }
+   },
+   "boost05_w15": {
+    "ss105": {
+     "ripple_pp_mV": 54.84,
+     "ripple_rms_mV": 4.751,
+     "ripple_p1_p99_mV": 29.15,
+     "harm_k1_7_energy_frac": 0.247,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0096,
+       "resid_inref_uVpp": 1.2,
+       "resid_rms_uV_inref": 0.29
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0193,
+       "resid_inref_uVpp": 2.4,
+       "resid_rms_uV_inref": 0.57
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0482,
+       "resid_inref_uVpp": 6.0,
+       "resid_rms_uV_inref": 1.43
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0003,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.01
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.0963,
+       "resid_inref_uVpp": 12.0,
+       "resid_rms_uV_inref": 2.87
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0013,
+       "resid_inref_uVpp": 0.2,
+       "resid_rms_uV_inref": 0.04
+      }
+     }
+    },
+    "ssm40": {
+     "ripple_pp_mV": 60.63,
+     "ripple_rms_mV": 5.681,
+     "ripple_p1_p99_mV": 37.29,
+     "harm_k1_7_energy_frac": 0.146,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0131,
+       "resid_inref_uVpp": 1.6,
+       "resid_rms_uV_inref": 0.39
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0262,
+       "resid_inref_uVpp": 3.3,
+       "resid_rms_uV_inref": 0.78
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0654,
+       "resid_inref_uVpp": 8.2,
+       "resid_rms_uV_inref": 1.96
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0005,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.02
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1302,
+       "resid_inref_uVpp": 16.3,
+       "resid_rms_uV_inref": 3.92
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0019,
+       "resid_inref_uVpp": 0.2,
+       "resid_rms_uV_inref": 0.08
+      }
+     }
+    },
+    "tt27": {
+     "ripple_pp_mV": 60.77,
+     "ripple_rms_mV": 5.527,
+     "ripple_p1_p99_mV": 34.74,
+     "harm_k1_7_energy_frac": 0.186,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.014,
+       "resid_inref_uVpp": 1.7,
+       "resid_rms_uV_inref": 0.44
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0279,
+       "resid_inref_uVpp": 3.5,
+       "resid_rms_uV_inref": 0.88
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0695,
+       "resid_inref_uVpp": 8.7,
+       "resid_rms_uV_inref": 2.21
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0005,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.02
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1384,
+       "resid_inref_uVpp": 17.3,
+       "resid_rms_uV_inref": 4.42
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0022,
+       "resid_inref_uVpp": 0.3,
+       "resid_rms_uV_inref": 0.09
+      }
+     }
+    },
+    "ffm40": {
+     "ripple_pp_mV": 66.14,
+     "ripple_rms_mV": 6.394,
+     "ripple_p1_p99_mV": 40.13,
+     "harm_k1_7_energy_frac": 0.266,
+     "raw_dt_median_ns": 2.0,
+     "lpf": {
+      "fc1k_1pole": {
+       "resid_pp_mV": 0.0194,
+       "resid_inref_uVpp": 2.4,
+       "resid_rms_uV_inref": 0.66
+      },
+      "fc1k_2pole": {
+       "resid_pp_mV": 0.0,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.0
+      },
+      "fc2k_1pole": {
+       "resid_pp_mV": 0.0389,
+       "resid_inref_uVpp": 4.9,
+       "resid_rms_uV_inref": 1.32
+      },
+      "fc2k_2pole": {
+       "resid_pp_mV": 0.0001,
+       "resid_inref_uVpp": 0.0,
+       "resid_rms_uV_inref": 0.01
+      },
+      "fc5k_1pole": {
+       "resid_pp_mV": 0.0971,
+       "resid_inref_uVpp": 12.1,
+       "resid_rms_uV_inref": 3.31
+      },
+      "fc5k_2pole": {
+       "resid_pp_mV": 0.0008,
+       "resid_inref_uVpp": 0.1,
+       "resid_rms_uV_inref": 0.04
+      },
+      "fc10k_1pole": {
+       "resid_pp_mV": 0.1938,
+       "resid_inref_uVpp": 24.2,
+       "resid_rms_uV_inref": 6.62
+      },
+      "fc10k_2pole": {
+       "resid_pp_mV": 0.0034,
+       "resid_inref_uVpp": 0.4,
+       "resid_rms_uV_inref": 0.14
+      }
+     }
+    }
+   }
+  },
+  "note": "[E] complex Butterworth H(f) applied to full DFT of measured last-2-period ripple (dv=+20mV); supersedes k1-7-only bound in ripple_lpf_canceller_E, which misses chop-edge spike harmonics. Interpolation from variable-step tran (median dt in data); >~50MHz content indicative only. LPF phase/settling/SC-ADC kickback interaction NOT_RUN [U]."
+ },
+ "gain_recentre_E": {
+  "boost09_w075": {
+   "recentre_shift_pct": 2.569,
+   "residual_err_pct_if_shift_applies_equally": {
+    "ss105": 0.457,
+    "ssm40": -0.291,
+    "tt27": -0.0,
+    "ffm40": -0.819
+   },
+   "max_abs_residual_pct": 0.819,
+   "note": "[E] hypothesis only: resistor-ratio recentre assumed to shift all corners equally; noise/ripple/asym change NOT_RUN, needs re-sim before any gate claim. Pre-registered uncalibrated gate verdict unchanged (FAIL)."
+  },
+  "boost09_w10": {
+   "recentre_shift_pct": 2.938,
+   "residual_err_pct_if_shift_applies_equally": {
+    "ss105": 0.451,
+    "ssm40": -0.356,
+    "tt27": 0.0,
+    "ffm40": -0.823
+   },
+   "max_abs_residual_pct": 0.823,
+   "note": "[E] hypothesis only: resistor-ratio recentre assumed to shift all corners equally; noise/ripple/asym change NOT_RUN, needs re-sim before any gate claim. Pre-registered uncalibrated gate verdict unchanged (FAIL)."
+  },
+  "boost05_w15": {
+   "recentre_shift_pct": 2.933,
+   "residual_err_pct_if_shift_applies_equally": {
+    "ss105": 0.548,
+    "ssm40": -0.145,
+    "tt27": 0.0,
+    "ffm40": -0.911
+   },
+   "max_abs_residual_pct": 0.911,
+   "note": "[E] hypothesis only: resistor-ratio recentre assumed to shift all corners equally; noise/ripple/asym change NOT_RUN, needs re-sim before any gate claim. Pre-registered uncalibrated gate verdict unchanged (FAIL)."
+  },
+  "ref088_boost09_w15": {
+   "recentre_shift_pct": 3.452,
+   "residual_err_pct_if_shift_applies_equally": {
+    "ss105": 0.371,
+    "ssm40": -0.445,
+    "tt27": -0.0,
+    "ffm40": -0.777
+   },
+   "max_abs_residual_pct": 0.777,
+   "note": "[E] hypothesis only: resistor-ratio recentre assumed to shift all corners equally; noise/ripple/asym change NOT_RUN, needs re-sim before any gate claim. Pre-registered uncalibrated gate verdict unchanged (FAIL)."
+  }
+ }
+}
