@@ -1,0 +1,35 @@
+m097ldo tt105
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=1
+.param sw_stat_global=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=105 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.options seed=973035
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/blocks054.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission097_ldo/src/ldo097.spice
+Vdd vdd 0 DC 3.3 AC 1
+Rpre vdd vsw 4.01414
+Cpre vpre 0 8.3022e-08
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=2
+Vref vref 0 DC 1.216 AC 0
+Xldo vref out vdd 0 pb_tail pb_fold nb_cascn vdd vsw vpre fb fbx ns gc gpre ldo097 cc=3.02543e-12 rz=142252 cff=1.00411e-11 cfb=6.61164e-12 prem=100 cgpre=5e-12 rgpd=3.3e+06 revm=8 cmpa=1 cmpb=2 pullm=8 divl=0.000135229 md1=-0.000043 md2=-0.000008 md3=-0.001436 md4=-0.001342 md5=-0.000306 md6=-0.001232 md7=0.000356 md8=-0.000225 md9=-0.002592 md10=-0.000344 md11=-0.001346 md12=0.000757 md13=0.001130 md14=-0.000078 md15=0.000501 md16=-0.000689 md17=-0.000062 md18=0.000601 md19=-0.000250 md20=-0.000805 md21=0.000577 md22=-0.000668 md23=-0.000444 md24=0.001394 md25=-0.000709 md26=-0.000170 md27=0.000058 md28=-0.000773 md29=-0.001559 md30=0.000632 md31=-0.000191 md32=0.001606 md33=-0.000189 md34=-0.000486 md35=0.000475 md36=-0.000560 md37=-0.000559 md38=0.000109 md39=-0.001373 md40=0.000987 md41=-0.000871
+Rfb fb fbx 0.01
+Iload out 0 0
+Cout oc 0 1.58162e-07
+Resr out oc 0.0341409
+Rbleed out 0 25156.9
+Dclamp 0 out dmod
+.model dmod d(is=1e-14)
+.nodeset v(out)=2.493 v(vpre)=3.3 v(vsw)=3.3 v(gpre)=0 v(fb)=1.216 v(fbx)=1.216
+.control
+op
+print v(out) i(vdd) v(fb) v(vpre) v(gpre)
+ac dec 20 10 100meg
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission097_ldo/raw/mcf_tt105_il0_s973035_psrr.csv vm(out)
+.endc
+.end

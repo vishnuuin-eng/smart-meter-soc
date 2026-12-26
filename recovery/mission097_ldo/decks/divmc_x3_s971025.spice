@@ -1,0 +1,32 @@
+m097ldo tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=1
+.param sw_stat_global=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.options seed=971025
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/blocks054.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission097_ldo/src/ldo097.spice
+Vdd vdd 0 DC 3.3 AC 0
+Rpre vdd vsw 5
+Cpre vpre 0 1e-07
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=2
+Vref vref 0 DC 1.216 AC 0
+Xldo vref out vdd 0 pb_tail pb_fold nb_cascn vdd vsw vpre fb fbx ns gc gpre ldo097 cc=3e-12 rz=150000 cff=1e-11 cfb=6e-12 prem=100 cgpre=5e-12 rgpd=3.3e+06 revm=8 cmpa=1 cmpb=2 pullm=8 divl=0.000135229 md1=-0.001713 md2=0.001120 md3=-0.001859 md4=0.000464 md5=-0.000887 md6=0.002614 md7=0.000367 md8=-0.000159 md9=0.002672 md10=0.000637 md11=-0.000247 md12=0.002402 md13=-0.001563 md14=-0.000115 md15=-0.001661 md16=0.000207 md17=0.000463 md18=-0.000019 md19=0.000738 md20=-0.001046 md21=-0.000752 md22=-0.000173 md23=0.000692 md24=0.001920 md25=0.000886 md26=-0.003028 md27=-0.005005 md28=0.001328 md29=-0.002356 md30=0.001266 md31=0.001272 md32=-0.000106 md33=-0.002516 md34=0.005130 md35=-0.001064 md36=-0.001932 md37=-0.000704 md38=0.002380 md39=0.003218 md40=-0.000226 md41=0.001303
+Rfb fb fbx 0.01
+Iload out 0 0.1m
+Cout oc 0 1.5e-07
+Resr out oc 0.05
+Rbleed out 0 24930
+Dclamp 0 out dmod
+.model dmod d(is=1e-14)
+.nodeset v(out)=2.493 v(vpre)=3.3 v(vsw)=3.3 v(gpre)=0 v(fb)=1.216 v(fbx)=1.216
+.control
+op
+print v(out) i(vdd) v(fb) v(vpre) v(vsw) v(gpre) v(ns) v(gc)
+.endc
+.end
