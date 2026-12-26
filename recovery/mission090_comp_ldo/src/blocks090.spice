@@ -1,0 +1,93 @@
+* Mission090 blocks (schematic only, production HOLD, layout gated).
+* comp090 = mission050 comp_v2 copy, input-pair multiplier param inm,
+* va/vb exposed for hold caps. t1m=1 t2m=2 lpm=3 lnm=4 ldm=1 = t2x2 pick.
+.subckt comp090 inp inn outp outb clk1n clk2 pb_t1 pb_t2 vdd vss va vb
+.param t1m=1 t2m=2 lpm=3 lnm=4 ldm=1 inm=4
+XmT1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u m={t1m} par={t1m}
+XmS1 nsw1 clk1n vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+XmInP va inp nt1 vdd pfet_03v3 w=10u l=2u m={inm} par={inm}
+XmInN vb inn nt1 vdd pfet_03v3 w=10u l=2u m={inm} par={inm}
+XmLP va va vss vss nfet_03v3 w=10u l=4u m={ldm} par={ldm}
+XmLN vb vb vss vss nfet_03v3 w=10u l=4u m={ldm} par={ldm}
+XmT2 nt2 pb_t2 nsw2 nsw2 nfet_03v3 w=10u l=2u m={t2m} par={t2m}
+XmS2 nsw2 clk2 vss vss nfet_03v3 w=10u l=1u m=2 par=2
+XmNB outp va nt2 nt2 nfet_03v3 w=10u l=1u m={lnm} par={lnm}
+XmNA outb vb nt2 nt2 nfet_03v3 w=10u l=1u m={lnm} par={lnm}
+XmPA outb outp vdd vdd pfet_03v3 w=10u l=1u m={lpm} par={lpm}
+XmPB outp outb vdd vdd pfet_03v3 w=10u l=1u m={lpm} par={lpm}
+XmPreP outp clk2 vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+XmPreN outb clk2 vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+.ends comp090
+
+* comp090c: PMOS cascode (m4 L1) between input pair drains and diode
+* loads, gate bias pbc fixture pin. Shields input Cgd from va/vb swing.
+.subckt comp090c inp inn outp outb clk1n clk2 pb_t1 pb_t2 vdd vss va vb pbc
+.param t1m=1 t2m=2 lpm=3 lnm=4 ldm=1 inm=4 casm=4
+XmT1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u m={t1m} par={t1m}
+XmS1 nsw1 clk1n vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+XmInP vc1 inp nt1 vdd pfet_03v3 w=10u l=2u m={inm} par={inm}
+XmInN vc2 inn nt1 vdd pfet_03v3 w=10u l=2u m={inm} par={inm}
+XmCP va pbc vc1 vdd pfet_03v3 w=10u l=1u m={casm} par={casm}
+XmCN vb pbc vc2 vdd pfet_03v3 w=10u l=1u m={casm} par={casm}
+XmLP va va vss vss nfet_03v3 w=10u l=4u m={ldm} par={ldm}
+XmLN vb vb vss vss nfet_03v3 w=10u l=4u m={ldm} par={ldm}
+XmT2 nt2 pb_t2 nsw2 nsw2 nfet_03v3 w=10u l=2u m={t2m} par={t2m}
+XmS2 nsw2 clk2 vss vss nfet_03v3 w=10u l=1u m=2 par=2
+XmNB outp va nt2 nt2 nfet_03v3 w=10u l=1u m={lnm} par={lnm}
+XmNA outb vb nt2 nt2 nfet_03v3 w=10u l=1u m={lnm} par={lnm}
+XmPA outb outp vdd vdd pfet_03v3 w=10u l=1u m={lpm} par={lpm}
+XmPB outp outb vdd vdd pfet_03v3 w=10u l=1u m={lpm} par={lpm}
+XmPreP outp clk2 vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+XmPreN outb clk2 vdd vdd pfet_03v3 w=10u l=1u m=2 par=2
+.ends comp090c
+
+* preamp090: continuous NMOS diff pair + resistive loads to vdd.
+* Ideal tail fixture itail [E: real bias gen + CMFB owed]. Output CM
+* = vdd-(itail/2)*rload; rload=165k,itail=20u -> CM 1.65V tt nominal.
+* NOTE output CM tracks vdd/resistor/tail PVT (no CMFB) - risk flagged.
+.subckt preamp090 inp inn outp outb vdd vss
+.param itail=20u rload=165k inm=8
+Xm1 outb inp nt vss nfet_03v3 w=10u l=2u m={inm} par={inm}
+Xm2 outp inn nt vss nfet_03v3 w=10u l=2u m={inm} par={inm}
+Rl1 vdd outb {rload}
+Rl2 vdd outp {rload}
+It nt vss {itail}
+.ends preamp090
+
+* ldo090 = mission054 ldo054 copy with split supplies (vdd_ea for error
+* amp+buffer bias, vdd_pass for pass source+Cff) and fb/fbx break for
+* loop-gain injection. Tie all to vdd + fb=fbx short = fp2 baseline.
+.subckt ldo090 vref out vdd vss pb_tail pb_fold nb_cascn vdd_ea vdd_pass fb fbx
+.param cc=5p rz=5k cff=10p cfb=1p ibuf=50u passm=200 bufm=8 rg=0.01 cfo=0.01p r1=1.05meg r2=1meg
+Xerr fb vref ga vdd_ea vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd_ea gp {ibuf}
+Rg gp gpass {rg}
+Xpass out gpass vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+R1 out fbx {r1}
+R2 fbx vss {r2}
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vdd_pass gpass {cff}
+Cfb fb out {cfb}
+Cfo out gpass {cfo}
+.ends ldo090
+
+* ldo090c: cascode-pass variant, cascode gate bias vbc fixture pin
+* [E: bias generator owed, dropout cost measured].
+.subckt ldo090c vref out vdd vss pb_tail pb_fold nb_cascn vdd_ea vdd_pass fb fbx vbc
+.param cc=5p rz=5k cff=10p cfb=1p ibuf=50u passm=200 bufm=8 rg=0.01 cfo=0.01p r1=1.05meg r2=1meg casm=200
+Xerr fb vref ga vdd_ea vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd_ea gp {ibuf}
+Rg gp gpass {rg}
+Xpass pd gpass vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+Xcas out vbc pd pd pfet_03v3 w=10u l=0.5u m={casm} par={casm}
+R1 out fbx {r1}
+R2 fbx vss {r2}
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vdd_pass gpass {cff}
+Cfb fb out {cfb}
+Cfo out gpass {cfo}
+.ends ldo090c
