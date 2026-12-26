@@ -1,0 +1,45 @@
+scr3_short_rg1500_rs5k {'vout_short_V': 0.001, 'idd_short_mA': 8.706, 'idd_peak_mA': 189.963, 'overshoot_rec_mV': 0.002, 'recover10mV_us_after_release': 57.452}
+scr3_short_rg2000_rs5k {'vout_short_V': 0.001, 'idd_short_mA': 8.634, 'idd_peak_mA': 189.963, 'overshoot_rec_mV': 0.001, 'recover10mV_us_after_release': 55.447}
+scr3_short_rg2k_rs4k {'vout_short_V': 0.001, 'idd_short_mA': 12.14, 'idd_peak_mA': 189.963, 'overshoot_rec_mV': 0.0, 'recover10mV_us_after_release': 38.132}
+scr3_short_rg1k_rs4k {'vout_short_V': 0.001, 'idd_short_mA': 11.349, 'idd_peak_mA': 189.963, 'overshoot_rec_mV': 0.0, 'recover10mV_us_after_release': 43.218}
+Traceback (most recent call last):
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission095_ldo/scripts/run095.py", line 553, in <module>
+    R["screen3_short"] = pmap(short_item,
+                         ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission095_ldo/scripts/run095.py", line 72, in pmap
+    with ThreadPoolExecutor(max_workers=w) as ex: return list(ex.map(fn, items))
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 58, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission095_ldo/scripts/run095.py", line 275, in short_item
+    rc, rows = tran_run(tag, d)
+               ^^^^^^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission095_ldo/scripts/run095.py", line 216, in tran_run
+    rc, txt = run(tag, d); return rc, csv(tag)
+              ^^^^^^^^^^^
+  File "/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission095_ldo/scripts/run095.py", line 51, in run
+    r = subprocess.run([NG, "-b", f"{OUT}/decks/{name}.spice"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/usr/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/home/hatch/workspace/tools/ngspice42/usr/bin/ngspice', '-b', '/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission095_ldo/decks/scr3_short_rg500_rs5k.spice']' timed out after 900 seconds

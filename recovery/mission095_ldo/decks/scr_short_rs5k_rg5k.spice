@@ -1,0 +1,36 @@
+m095ldo tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/blocks054.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission095_ldo/src/ldo095.spice
+Vdd vdd 0 DC 3.3 AC 0
+Rpre vdd vpre 5
+Cpre vpre 0 1e-07
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=2
+Vref vref 0 DC 1.216 AC 0
+Xldo vref out vdd 0 pb_tail pb_fold nb_cascn vdd vpre fb fbx ns gc ldo095_lim cc=2e-12 rz=100000 cff=1e-11 cfb=2e-12 ibuf=200u passm=200 bufm=32 rg=5000 cfo=0.01p r1=1.05e+06 r2=1e+06 sensem=2 rsense=5000 invm=2 clampm=8 rgc=200000 cgc=1p cns=0.01p invl=2u
+Rfb fb fbx 0.01
+Iload out 0 0.1m
+Cout oc 0 1.5e-07
+Resr out oc 0.05
+Rbleed out 0 24930
+Dclamp 0 out dmod
+.model dmod d(is=1e-14)
+Sshort out nsh ctrl 0 swmod
+Rsh nsh 0 0.1
+.model swmod sw(vt=1.65 vh=0.1 ron=0.01 roff=1e9)
+Vctrl ctrl 0 PULSE(0 3.3 20u 10n 10n 80u 400u)
+.tran 50n 180u 0 200n
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission095_ldo/raw/scr_short_rs5k_rg5k.csv v(out) i(vdd) v(vpre) v(ns) v(gc)
+.endc
+.end

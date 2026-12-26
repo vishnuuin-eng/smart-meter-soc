@@ -1,0 +1,77 @@
+* Mission095-B LDO blocks (GF180 3.3V schematic only, production HOLD,
+* layout gated, <=105C). ldo095_base = mission091 ldo091 copy (093 final:
+* cc2p cfb2p rz100k cff10p ibuf200u bufm32 passm200).
+* ldo095_lim adds replica-sense current limit / soft-start candidate:
+* Xsense (sensem/passm replica of pass, gate=gpass, source=vdd_pass)
+* -> Rsense to vss gives Vsense ~ Ilim*(sensem/passm)*rsense;
+* Xinv (NMOS) pulls gc down when Vsense rises, Rgc pulls gc up to
+* vdd_pass (clamp off in normal operation), Xclamp (PMOS vdd_pass->gpass)
+* pulls pass gate up, fighting only Ibuf (source-follower buffer turns
+* off when gpass > ga+|Vtp|). Cgc/Cns compensate the clamp loop.
+* ns/gc pins exposed for observation. No enable pin (as 091/093);
+* vref/bias are fixtures in the testbench.
+.subckt ldo095_base vref out vdd vss pb_tail pb_fold nb_cascn vdd_ea vdd_pass fb fbx
+.param cc=2p rz=100k cff=10p cfb=2p ibuf=200u passm=200 bufm=32 rg=0.01 cfo=0.01p r1=1.05meg r2=1meg
+Xerr fb vref ga vdd_ea vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd_ea gp {ibuf}
+Rg gp gpass {rg}
+Xpass out gpass vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+R1 out fbx {r1}
+R2 fbx vss {r2}
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vdd_pass gpass {cff}
+Cfb fb out {cfb}
+Cfo out gpass {cfo}
+.ends ldo095_base
+
+.subckt ldo095_lim vref out vdd vss pb_tail pb_fold nb_cascn vdd_ea vdd_pass fb fbx ns gc
+.param cc=2p rz=100k cff=10p cfb=2p ibuf=200u passm=200 bufm=32 rg=0.01 cfo=0.01p r1=1.05meg r2=1meg
++ sensem=2 rsense=5k invm=2 clampm=8 rgc=200k cgc=1p cns=0.01p invl=2u
+Xerr fb vref ga vdd_ea vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd_ea gp {ibuf}
+Rg gp gpass {rg}
+Xpass out gpass vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+Xsense ns gpass vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={sensem} par={sensem}
+Rsense ns vss {rsense}
+Cns ns vss {cns}
+Xinv gc ns vss vss nfet_03v3 w=10u l={invl} m={invm} par={invm}
+Rgc vdd_pass gc {rgc}
+Cgc gc vss {cgc}
+Xclamp gpass gc vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={clampm} par={clampm}
+R1 out fbx {r1}
+R2 fbx vss {r2}
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vdd_pass gpass {cff}
+Cfb fb out {cfb}
+Cfo out gpass {cfo}
+.ends ldo095_lim
+
+* ldo095_limga: clamp acts on EA output ga (high-Z, Miller node) instead
+* of pass gate; rg stays 0.01. Screen3 alternative only.
+.subckt ldo095_limga vref out vdd vss pb_tail pb_fold nb_cascn vdd_ea vdd_pass fb fbx ns gc
+.param cc=2p rz=100k cff=10p cfb=2p ibuf=200u passm=200 bufm=32 rg=0.01 cfo=0.01p r1=1.05meg r2=1meg
++ sensem=2 rsense=5k invm=8 clampm=8 rgc=20k cgc=0.01p cns=0.01p invl=2u
+Xerr fb vref ga vdd_ea vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd_ea gp {ibuf}
+Rg gp gpass {rg}
+Xpass out gpass vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+Xsense ns gpass vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={sensem} par={sensem}
+Rsense ns vss {rsense}
+Cns ns vss {cns}
+Xinv gc ns vss vss nfet_03v3 w=10u l={invl} m={invm} par={invm}
+Rgc vdd_pass gc {rgc}
+Cgc gc vss {cgc}
+Xclamp ga gc vdd_pass vdd_pass pfet_03v3 w=10u l=0.5u m={clampm} par={clampm}
+R1 out fbx {r1}
+R2 fbx vss {r2}
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vdd_pass gpass {cff}
+Cfb fb out {cfb}
+Cfo out gpass {cfo}
+.ends ldo095_limga
