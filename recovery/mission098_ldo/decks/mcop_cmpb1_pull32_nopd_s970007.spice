@@ -1,0 +1,32 @@
+m098ldo tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=1
+.param sw_stat_global=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.options seed=970007
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/blocks054.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission098_ldo/src/ldo098.spice
+Vdd vdd 0 DC 3.3 AC 0
+Rpre vdd vsw 5
+Cpre vpre 0 1e-07
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=2
+Vref vref 0 DC 1.216 AC 0
+Xldo vref out vdd 0 pb_tail pb_fold nb_cascn vdd vsw vpre fb fbx ns gc gpre ldo098 cc=3e-12 rz=150000 cff=1e-11 cfb=6e-12 prem=100 cgpre=5e-12 rgpd=3.3e+06 revm=8 revl=5e-07 cmpa=1 cmpb=1 pullm=32 divl=0.000135229 tailm=2 cmpw=2e-06 cmpl=2e-06 loadm=1 invpm=1 invpl=2e-06 invnm=1 invnl=2e-06 pdm=0.0001 pdw=1e-06 pdl=2e-05 hysm=0.0001 hysw=1e-06 hysl=2e-05 alnm=0.0001 alnw=1e-06 alnl=2e-05 pdnbm=0.0001 pdbm=0.0001 pdbw=2e-06 pdbl=2e-06 pddm=0.0001 pdgrm=0.0001 pdgrl=5e-05 pdgcm=0.0001 md1=0.000406 md2=0.000144 md3=0.000272 md4=0.000506 md5=-0.000380 md6=-0.000289 md7=-0.001703 md8=-0.000367 md9=-0.000178 md10=0.000323 md11=-0.001334 md12=-0.000551 md13=-0.000907 md14=-0.000229 md15=-0.000001 md16=0.000057 md17=0.001095 md18=-0.001056 md19=-0.000551 md20=0.000508 md21=-0.000647 md22=0.000214 md23=0.000799 md24=-0.000395 md25=0.000807 md26=-0.000496 md27=-0.002134 md28=-0.000048 md29=0.000114 md30=-0.000357 md31=0.000693 md32=0.001851 md33=-0.000931 md34=0.000420 md35=-0.000529 md36=0.000514 md37=0.000519 md38=0.000837 md39=-0.000347 md40=0.001276 md41=0.000534
+Rfb fb fbx 0.01
+Iload out 0 0.1m
+Cout oc 0 1.5e-07
+Resr out oc 0.05
+Rbleed out 0 24930
+Dclamp 0 out dmod
+.model dmod d(is=1e-14)
+.nodeset v(out)=2.493 v(vpre)=3.3 v(vsw)=3.3 v(gpre)=0 v(fb)=1.216 v(fbx)=1.216
+.control
+op
+print v(out) i(vdd) v(vpre) v(vsw) v(gpre) v(xldo.cout2) v(xldo.gdrv) v(xldo.na) v(xldo.nb) v(xldo.body) v(xldo.cn1) v(xldo.tail) v(fb) v(ns) v(gc)
+.endc
+.end

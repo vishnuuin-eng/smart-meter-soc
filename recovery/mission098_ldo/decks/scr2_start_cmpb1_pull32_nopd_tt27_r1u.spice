@@ -1,0 +1,34 @@
+m098ldo tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission049_adc_bias/blocks049.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission051_iter/blocks051.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission054_iter/blocks054.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission098_ldo/src/ldo098.spice
+Vdd vdd 0 PWL(0 0 1e-06 3.3 0.000601 3.3)
+Rpre vdd vsw 5
+Cpre vpre 0 1e-07
+Xbias vdd 0 pb_tail pb_fold nb_cascn bias049 kscale=2
+Vref vref 0 PWL(0 0 1e-06 1.216 0.000601 1.216)
+Xldo vref out vdd 0 pb_tail pb_fold nb_cascn vdd vsw vpre fb fbx ns gc gpre ldo098 cc=3e-12 rz=150000 cff=1e-11 cfb=6e-12 prem=100 cgpre=5e-12 rgpd=3.3e+06 revm=8 revl=5e-07 cmpa=1 cmpb=1 pullm=32 divl=0.000135229 tailm=2 cmpw=2e-06 cmpl=2e-06 loadm=1 invpm=1 invpl=2e-06 invnm=1 invnl=2e-06 pdm=0.0001 pdw=1e-06 pdl=2e-05 hysm=0.0001 hysw=1e-06 hysl=2e-05 alnm=0.0001 alnw=1e-06 alnl=2e-05 pdnbm=0.0001 pdbm=0.0001 pdbw=2e-06 pdbl=2e-06 pddm=0.0001 pdgrm=0.0001 pdgrl=5e-05 pdgcm=0.0001
+Rfb fb fbx 0.01
+Iload out 0 0.1m
+Cout oc 0 1.5e-07
+Resr out oc 0.05
+Rbleed out 0 24930
+Dclamp 0 out dmod
+.model dmod d(is=1e-14)
+.nodeset v(out)=2.493 v(vpre)=3.3 v(vsw)=3.3 v(gpre)=0 v(fb)=1.216 v(fbx)=1.216
+.ic v(oc)=0 v(out)=0 v(vpre)=0 v(vsw)=0 v(gpre)=0 v(fb)=0 v(fbx)=0
+.tran 2e-08 0.000601 0 1e-07 uic
+.control
+run
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission098_ldo/raw/scr2_start_cmpb1_pull32_nopd_tt27_r1u.csv v(out) v(vdd) i(vdd) v(vpre) v(gpre)
+.endc
+.end
