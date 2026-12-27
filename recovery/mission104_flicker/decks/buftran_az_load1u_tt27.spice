@@ -1,0 +1,56 @@
+m104_buftran_az_load1u_tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission104_flicker/src/ref_buf104.spice
+Vdd vdd 0 3.3
+Vin vnotch 0 1.2074
+Xbgen vdd 0 pb_tail pb_fold nb_cascn bias_gen_buf
+Rpb pb_tail 0 2.55meg
+Rnb2 vdd pb_fold 2.55meg
+Xbuf vnotch vbuf vbuf_b vdd 0 pb_tail pb_fold nb_cascn az azb buf104_az
+Riso vbuf_b vbuf 3k
+Cdec vbuf 0 20p
+Vaz az 0 PULSE(3.3 0 1.8828e-06 2n 2n 9.76563e-06 1.95313e-05)
+Vazb azb 0 PULSE(0 3.3 1.8828e-06 2n 2n 9.76563e-06 1.95313e-05)
+Cq1 cq1 0 5p
+Xqsmp1n vbuf ckq1 cq1 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xqsmp1p vbuf ckqb1 cq1 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Xqshr1n cq1 ckqh vout 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xqshr1p cq1 ckqhb vout vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Xdqsmp1n cq1 ckqb1 cq1 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xdqsmp1p cq1 ckq1 cq1 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xdqshr1n vout ckqhb vout 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xdqshr1p vout ckqh vout vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Vckq1 ckq1 0 PULSE(0 3.3 1.88281e-06 2n 2n 6e-06 3.90625e-05)
+Vckqb1 ckqb1 0 PULSE(3.3 0 1.88281e-06 2n 2n 6e-06 3.90625e-05)
+Cq2 cq2 0 5p
+Xqsmp2n vbuf ckq2 cq2 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xqsmp2p vbuf ckqb2 cq2 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Xqshr2n cq2 ckqh vout 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xqshr2p cq2 ckqhb vout vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Xdqsmp2n cq2 ckqb2 cq2 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xdqsmp2p cq2 ckq2 cq2 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xdqshr2n vout ckqhb vout 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xdqshr2p vout ckqh vout vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Vckq2 ckq2 0 PULSE(0 3.3 2.14141e-05 2n 2n 6e-06 3.90625e-05)
+Vckqb2 ckqb2 0 PULSE(3.3 0 2.14141e-05 2n 2n 6e-06 3.90625e-05)
+Chold2 vout 0 20p
+Vckqh ckqh 0 PULSE(0 3.3 8.5e-06 2n 2n 3e-06 3.90625e-05)
+Vckqhb ckqhb 0 PULSE(3.3 0 8.5e-06 2n 2n 3e-06 3.90625e-05)
+.ic v(vbuf)=1.207 v(vout)=1.207 v(cq1)=1.207 v(cq2)=1.207 v(xbuf.g1)=1.207
+Rload vout 0 100meg
+Iload vout 0 1u
+.control
+op
+print v(vbuf) i(vdd)
+tran 50n 0.000625 0 50n
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission104_flicker/raw/buftran_az_load1u_tt27.csv v(vbuf) v(vout) i(vdd)
+.endc
+.end

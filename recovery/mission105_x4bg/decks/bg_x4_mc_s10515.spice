@@ -1,0 +1,211 @@
+m105_bg_x4_mc_s10515
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=1
+.options seed=10515
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission105_x4bg/src/bg090_ptat_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission105_x4bg/src/bg104_sin15mir15chop.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission105_x4bg/src/bg099_hys.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission105_x4bg/src/bg099_chop.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission105_x4bg/src/bg094_dac_wide.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission105_x4bg/src/por091.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission105_x4bg/src/ref_buf104.spice
+Vdd vdd 0 3.3
+Vph1 ph1 0 0
+Vph2 ph2 0 3.3
+Vph3 ph3 0 3.3
+Vsch sch 0 3.3
+Vschb schb 0 0
+XbgA vdd 0 vrefA ibpA ibnA icp1A icn2A ph1 ph2 ph3 sch schb bg104_sin15mir15chop
+Cnt1A xbgA.nt1 0 20p
+Cnt2A xbgA.nt2 0 20p
+VsibpA ibpA ibpxA 0
+VsicpA icp1A icp1xA 0
+VsibnA ibnxA ibnA 0
+VsicnA icn2xA icn2A 0
+Xldp1A ibpxA ibpxA vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2A icp1xA icp1xA vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1A ibnxA ibnxA 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2A icn2xA icn2xA 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+RrefA vrefA 0 100meg
+XdacA vdd 0 vrefA sA0 sAb0 sA1 sAb1 sA2 sAb2 sA3 sAb3 sA4 sAb4 sA5 sAb5 sA6 sAb6 sA7 sAb7 bg094_dac_wide standw=10.5u outw=6u rzlen=33u cgplen=160u
+VsA0 sA0 0 0.0
+VsAb0 sAb0 0 3.3
+VsA1 sA1 0 0.0
+VsAb1 sAb1 0 3.3
+VsA2 sA2 0 0.0
+VsAb2 sAb2 0 3.3
+VsA3 sA3 0 0.0
+VsAb3 sAb3 0 3.3
+VsA4 sA4 0 0.0
+VsAb4 sAb4 0 3.3
+VsA5 sA5 0 0.0
+VsAb5 sAb5 0 3.3
+VsA6 sA6 0 0.0
+VsAb6 sAb6 0 3.3
+VsA7 sA7 0 3.3
+VsAb7 sAb7 0 0.0
+XptatA vdd 0 vrefA xbgA.pg xbgA.vbc tA0 tAb0 tA1 tAb1 tA2 tAb2 tA3 tAb3 tA4 tAb4 tA5 tAb5 bg090_ptat standk=3.7
+VtA0 tA0 0 0.0
+VtAb0 tAb0 0 3.3
+VtA1 tA1 0 0.0
+VtAb1 tAb1 0 3.3
+VtA2 tA2 0 0.0
+VtAb2 tAb2 0 3.3
+VtA3 tA3 0 0.0
+VtAb3 tAb3 0 3.3
+VtA4 tA4 0 0.0
+VtAb4 tAb4 0 3.3
+VtA5 tA5 0 3.3
+VtAb5 tAb5 0 0.0
+.nodeset v(vrefA)=1.216 v(xbgA.nt1)=0.71 v(xbgA.nt2)=0.71 v(xbgA.pg)=2.36 v(xdacA.vr)=1.216 v(xdacA.gp)=2.4 v(xdacA.na)=0.67 v(xdacA.nb)=0.67 v(xdacA.gn)=0.67 v(xdacA.gnb)=0.67 v(xdacA.nbc)=1.53 v(xdacA.gpc)=1.70 v(xdacA.tail)=0.35 v(xdacA.dl)=2.5 v(xptatA.na)=0.67 v(xptatA.nb)=0.67 v(xptatA.gn)=0.67 v(xptatA.gnb)=0.67 v(xptatA.nbc)=1.53
+XbgB vdd 0 vrefB ibpB ibnB icp1B icn2B ph2 ph3 ph1 schb sch bg104_sin15mir15chop
+Cnt1B xbgB.nt1 0 20p
+Cnt2B xbgB.nt2 0 20p
+VsibpB ibpB ibpxB 0
+VsicpB icp1B icp1xB 0
+VsibnB ibnxB ibnB 0
+VsicnB icn2xB icn2B 0
+Xldp1B ibpxB ibpxB vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2B icp1xB icp1xB vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1B ibnxB ibnxB 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2B icn2xB icn2xB 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+RrefB vrefB 0 100meg
+XdacB vdd 0 vrefB sB0 sBb0 sB1 sBb1 sB2 sBb2 sB3 sBb3 sB4 sBb4 sB5 sBb5 sB6 sBb6 sB7 sBb7 bg094_dac_wide standw=10.5u outw=6u rzlen=33u cgplen=160u
+VsB0 sB0 0 0.0
+VsBb0 sBb0 0 3.3
+VsB1 sB1 0 0.0
+VsBb1 sBb1 0 3.3
+VsB2 sB2 0 0.0
+VsBb2 sBb2 0 3.3
+VsB3 sB3 0 0.0
+VsBb3 sBb3 0 3.3
+VsB4 sB4 0 0.0
+VsBb4 sBb4 0 3.3
+VsB5 sB5 0 0.0
+VsBb5 sBb5 0 3.3
+VsB6 sB6 0 0.0
+VsBb6 sBb6 0 3.3
+VsB7 sB7 0 3.3
+VsBb7 sBb7 0 0.0
+XptatB vdd 0 vrefB xbgB.pg xbgB.vbc tB0 tBb0 tB1 tBb1 tB2 tBb2 tB3 tBb3 tB4 tBb4 tB5 tBb5 bg090_ptat standk=3.7
+VtB0 tB0 0 0.0
+VtBb0 tBb0 0 3.3
+VtB1 tB1 0 0.0
+VtBb1 tBb1 0 3.3
+VtB2 tB2 0 0.0
+VtBb2 tBb2 0 3.3
+VtB3 tB3 0 0.0
+VtBb3 tBb3 0 3.3
+VtB4 tB4 0 0.0
+VtBb4 tBb4 0 3.3
+VtB5 tB5 0 3.3
+VtBb5 tBb5 0 0.0
+.nodeset v(vrefB)=1.216 v(xbgB.nt1)=0.71 v(xbgB.nt2)=0.71 v(xbgB.pg)=2.36 v(xdacB.vr)=1.216 v(xdacB.gp)=2.4 v(xdacB.na)=0.67 v(xdacB.nb)=0.67 v(xdacB.gn)=0.67 v(xdacB.gnb)=0.67 v(xdacB.nbc)=1.53 v(xdacB.gpc)=1.70 v(xdacB.tail)=0.35 v(xdacB.dl)=2.5 v(xptatB.na)=0.67 v(xptatB.nb)=0.67 v(xptatB.gn)=0.67 v(xptatB.gnb)=0.67 v(xptatB.nbc)=1.53
+XbgC vdd 0 vrefC ibpC ibnC icp1C icn2C ph3 ph1 ph2 sch schb bg104_sin15mir15chop
+Cnt1C xbgC.nt1 0 20p
+Cnt2C xbgC.nt2 0 20p
+VsibpC ibpC ibpxC 0
+VsicpC icp1C icp1xC 0
+VsibnC ibnxC ibnC 0
+VsicnC icn2xC icn2C 0
+Xldp1C ibpxC ibpxC vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2C icp1xC icp1xC vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1C ibnxC ibnxC 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2C icn2xC icn2xC 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+RrefC vrefC 0 100meg
+XdacC vdd 0 vrefC sC0 sCb0 sC1 sCb1 sC2 sCb2 sC3 sCb3 sC4 sCb4 sC5 sCb5 sC6 sCb6 sC7 sCb7 bg094_dac_wide standw=10.5u outw=6u rzlen=33u cgplen=160u
+VsC0 sC0 0 0.0
+VsCb0 sCb0 0 3.3
+VsC1 sC1 0 0.0
+VsCb1 sCb1 0 3.3
+VsC2 sC2 0 0.0
+VsCb2 sCb2 0 3.3
+VsC3 sC3 0 0.0
+VsCb3 sCb3 0 3.3
+VsC4 sC4 0 0.0
+VsCb4 sCb4 0 3.3
+VsC5 sC5 0 0.0
+VsCb5 sCb5 0 3.3
+VsC6 sC6 0 0.0
+VsCb6 sCb6 0 3.3
+VsC7 sC7 0 3.3
+VsCb7 sCb7 0 0.0
+XptatC vdd 0 vrefC xbgC.pg xbgC.vbc tC0 tCb0 tC1 tCb1 tC2 tCb2 tC3 tCb3 tC4 tCb4 tC5 tCb5 bg090_ptat standk=3.7
+VtC0 tC0 0 0.0
+VtCb0 tCb0 0 3.3
+VtC1 tC1 0 0.0
+VtCb1 tCb1 0 3.3
+VtC2 tC2 0 0.0
+VtCb2 tCb2 0 3.3
+VtC3 tC3 0 0.0
+VtCb3 tCb3 0 3.3
+VtC4 tC4 0 0.0
+VtCb4 tCb4 0 3.3
+VtC5 tC5 0 3.3
+VtCb5 tCb5 0 0.0
+.nodeset v(vrefC)=1.216 v(xbgC.nt1)=0.71 v(xbgC.nt2)=0.71 v(xbgC.pg)=2.36 v(xdacC.vr)=1.216 v(xdacC.gp)=2.4 v(xdacC.na)=0.67 v(xdacC.nb)=0.67 v(xdacC.gn)=0.67 v(xdacC.gnb)=0.67 v(xdacC.nbc)=1.53 v(xdacC.gpc)=1.70 v(xdacC.tail)=0.35 v(xdacC.dl)=2.5 v(xptatC.na)=0.67 v(xptatC.nb)=0.67 v(xptatC.gn)=0.67 v(xptatC.gnb)=0.67 v(xptatC.nbc)=1.53
+XbgD vdd 0 vrefD ibpD ibnD icp1D icn2D ph1 ph2 ph3 schb sch bg104_sin15mir15chop
+Cnt1D xbgD.nt1 0 20p
+Cnt2D xbgD.nt2 0 20p
+VsibpD ibpD ibpxD 0
+VsicpD icp1D icp1xD 0
+VsibnD ibnxD ibnD 0
+VsicnD icn2xD icn2D 0
+Xldp1D ibpxD ibpxD vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2D icp1xD icp1xD vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1D ibnxD ibnxD 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2D icn2xD icn2xD 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+RrefD vrefD 0 100meg
+XdacD vdd 0 vrefD sD0 sDb0 sD1 sDb1 sD2 sDb2 sD3 sDb3 sD4 sDb4 sD5 sDb5 sD6 sDb6 sD7 sDb7 bg094_dac_wide standw=10.5u outw=6u rzlen=33u cgplen=160u
+VsD0 sD0 0 0.0
+VsDb0 sDb0 0 3.3
+VsD1 sD1 0 0.0
+VsDb1 sDb1 0 3.3
+VsD2 sD2 0 0.0
+VsDb2 sDb2 0 3.3
+VsD3 sD3 0 0.0
+VsDb3 sDb3 0 3.3
+VsD4 sD4 0 0.0
+VsDb4 sDb4 0 3.3
+VsD5 sD5 0 0.0
+VsDb5 sDb5 0 3.3
+VsD6 sD6 0 0.0
+VsDb6 sDb6 0 3.3
+VsD7 sD7 0 3.3
+VsDb7 sDb7 0 0.0
+XptatD vdd 0 vrefD xbgD.pg xbgD.vbc tD0 tDb0 tD1 tDb1 tD2 tDb2 tD3 tDb3 tD4 tDb4 tD5 tDb5 bg090_ptat standk=3.7
+VtD0 tD0 0 0.0
+VtDb0 tDb0 0 3.3
+VtD1 tD1 0 0.0
+VtDb1 tDb1 0 3.3
+VtD2 tD2 0 0.0
+VtDb2 tDb2 0 3.3
+VtD3 tD3 0 0.0
+VtDb3 tDb3 0 3.3
+VtD4 tD4 0 0.0
+VtDb4 tDb4 0 3.3
+VtD5 tD5 0 3.3
+VtDb5 tDb5 0 0.0
+.nodeset v(vrefD)=1.216 v(xbgD.nt1)=0.71 v(xbgD.nt2)=0.71 v(xbgD.pg)=2.36 v(xdacD.vr)=1.216 v(xdacD.gp)=2.4 v(xdacD.na)=0.67 v(xdacD.nb)=0.67 v(xdacD.gn)=0.67 v(xdacD.gnb)=0.67 v(xdacD.nbc)=1.53 v(xdacD.gpc)=1.70 v(xdacD.tail)=0.35 v(xdacD.dl)=2.5 v(xptatD.na)=0.67 v(xptatD.nb)=0.67 v(xptatD.gn)=0.67 v(xptatD.gnb)=0.67 v(xptatD.nbc)=1.53
+CvrefA vrefA 0 47p
+RavgA vrefA vavg 100k
+CvrefB vrefB 0 47p
+RavgB vrefB vavg 100k
+CvrefC vrefC 0 47p
+RavgC vrefC vavg 100k
+CvrefD vrefD 0 47p
+RavgD vrefD vavg 100k
+Cvavg vavg 0 47p
+Ravgload vavg 0 100meg
+.control
+tran 200n 400u 0 200n uic
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission105_x4bg/raw/bg_x4_mc_s10515.csv v(vrefA) v(vrefB) v(vrefC) v(vrefD) v(vavg) i(vdd)
+.endc
+.end

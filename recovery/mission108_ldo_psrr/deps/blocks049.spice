@@ -1,0 +1,104 @@
+* Mission049 blocks: OTA I_merge_GH plain core (chop switches/clamps/trim
+* REMOVED for integrator use - delta vs mission041, re-verified here),
+* shared bias generator, reference-buffer variants, LDO candidate.
+* Unit finger W=10u everywhere in OTA core (par=m for Pelgrom area).
+
+.subckt ota_I inp inn out vdd vss pb_tail pb_fold nb_cascn
+Xmtail nt pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=24 par=24
+Xmp1 nd1a inp nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmp2 nd2a inn nt nt pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmnf1 nd1b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnf2 nd2b pb_fold vss vss nfet_03v3 w=10u l=6.0u m=8 par=8
+Xmnc1 na nb_cascn nd1a nd1a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmnc2 out nb_cascn nd2a nd2a nfet_03v3 w=10u l=3.0u m=6 par=6
+Xmpref nb nb vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpout no nb vdd vdd pfet_03v3 w=10u l=2.0u m=6 par=6
+Xmpc1 na na nb nb pfet_03v3 w=10u l=2.0u m=8 par=8
+Xmpc2 out na no no pfet_03v3 w=10u l=2.0u m=8 par=8
+Rnf1 nd1a nd1b 0.01
+Rnf2 nd2a nd2b 0.01
+.ends ota_I
+
+* Shared bias generator: diode stacks exactly as mission041 fixture,
+* master currents = bandgap mirror outputs (fixtures Ipb/Inb/Ipb2,
+* scaled by parameter kscale for scaled-OTA variants).
+* One generator drives Int1+Int2 (+refbuf/LDO error amps if shared).
+.subckt bias049 vdd vss pb_tail pb_fold nb_cascn
+.param kscale=1
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=3 par=3
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=6u m=2 par=2
+Xsrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Rnb nb_cascn nxb 90k
+Xdnb nxb nxb vss vss nfet_03v3 w=10u l=8u m=1 par=1
+Cnb nb_cascn vss 10.0p
+Xdiodeb pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Ipb pb_tail vss {9.0u*kscale}
+Ipb2 pb_bias vss {6.0u*kscale}
+Inb vdd pb_fold {11.5u*kscale}
+.ends bias049
+
+* Resistor-fed variant (no bandgap): master currents from VDD resistors.
+* R sized tt27/3.3V for same diode currents approx.
+.subckt bias049_r vdd vss pb_tail pb_fold nb_cascn
+.param kscale=1
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1.0u m=3 par=3
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=6u m=2 par=2
+Xsrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Rnb nb_cascn nxb 90k
+Xdnb nxb nxb vss vss nfet_03v3 w=10u l=8u m=1 par=1
+Cnb nb_cascn vss 10.0p
+Xdiodeb pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Rpb pb_tail vss 130k
+Rpb2 pb_bias vss 180k
+Rnb2 vdd pb_fold 145k
+.ends bias049_r
+
+* Transmission-gate switch, unit fingers n2/0.5 p4/0.5 (x2 option via m)
+.subckt tg049 a b phi phib vdd vss
+Xn a phi b vss nfet_03v3 w=2u l=0.5u m=2 par=2
+Xp a phib b vdd pfet_03v3 w=2u l=0.5u m=4 par=4
+.ends tg049
+
+* Reference buffer A: plain OTA-I follower (full or scaled bias via
+* separate bias049 instance in TB), decap external.
+* Reference buffer B: OTA-I error amp + PMOS pass + NMOS class-A sink
+* (class-AB source capability), Miller Cc gp->out, Rz series.
+* Pass W=10u m=10 (100u/0.5), sink diode-fed Isink fixture.
+.subckt refbuf_b inp out vdd vss pb_tail pb_fold nb_cascn
+.param cc=2p rz=2k isink=30u
+Xerr out inp gp vdd vss pb_tail pb_fold nb_cascn ota_I
+Xpass out gp vdd vdd pfet_03v3 w=10u l=0.5u m=10 par=10
+Xsink out gn vss vss nfet_03v3 w=10u l=2u m=2 par=2
+Xdgn gn gn vss vss nfet_03v3 w=10u l=2u m=1 par=1
+Isink vdd gn {isink}
+Ccm gp gcm {cc}
+Rzm gcm out {rz}
+.ends refbuf_b
+
+* LDO candidate [A: no LDO spec exists in project; 2.5V for
+* comparator/clock/digital, load 0.1-5mA, Cout external 0.1-10nF]
+* Error amp ota_I (scaled bias in TB), PMOS pass 500u/0.5,
+* divider R1/R2 sets Vout=Vref*(1+R1/R2), Miller Cc.
+.subckt ldo049 vref out vdd vss pb_tail pb_fold nb_cascn
+.param cc=5p rz=1k cg=0.01p
+Xerr fb vref gp vdd vss pb_tail pb_fold nb_cascn ota_I
+Xpass out gp vdd vdd pfet_03v3 w=10u l=0.5u m=50 par=50
+R1 out fb 1.05meg
+R2 fb vss 1meg
+Ccm gp gcm {cc}
+Rzm gcm out {rz}
+Cg gp vdd {cg}
+.ends ldo049
+
+* LDO v3: error amp + NMOS source-follower gate buffer + PMOS pass
+.subckt ldo049b vref out vdd vss pb_tail pb_fold nb_cascn
+.param cc=2p rz=1k ibuf=50u
+Xerr fb vref ga vdd vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m=2 par=2
+Ibuf vdd gp {ibuf}
+Xpass out gp vdd vdd pfet_03v3 w=10u l=0.5u m=50 par=50
+R1 out fb 1.05meg
+R2 fb vss 1meg
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+.ends ldo049b

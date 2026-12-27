@@ -1,0 +1,147 @@
+{
+ "budget": {
+  "bg_gate_uV": 38.9,
+  "bg_target_uV": 34.2,
+  "bg_ceiling_uV": 68.4,
+  "sndr20_gate_dB": 85.0,
+  "other_noise_uV": 0.41342515673820707,
+  "pga_fold_w125_ss105_uV": 0.5076,
+  "pga_fold_w175_ss105_uV": 0.4706
+ },
+ "buffer_shares_var_uV2": {
+  "input_var": 20.126011673078512,
+  "mirror_var": 20.042737815554194,
+  "tail_var": -0.9478937690527118,
+  "bias_var": 40.32750301342556,
+  "sym_total_var": 204.83250884102583,
+  "pfet_var": 42.53009784002964,
+  "nfet_var": 161.6286056362103,
+  "mosoff_var": 0.6738053451365115,
+  "anchor_total_var": 679.4893249688772,
+  "anchor_pfet_var": 186.51100343684334,
+  "anchor_nfet_var": 490.96279511190335
+ },
+ "buffer_unchopped_var_range": [
+  20.042737815554194,
+  60.37024082897976
+ ],
+ "buffer_psd25k_uVrtHz": 0.0512421125,
+ "buffer_ktc_uV": 4.0223724925409385,
+ "buffer_eff_uV": {
+  "lo": 6.126589208608287,
+  "hi": 8.823978600634812
+ },
+ "bg_static_ratio_dual_single": 0.706361079923366,
+ "candidates": {
+  "x1core_dynlo_buflo": {
+   "static_uV": 104.0251195641754,
+   "bg_eff_uV": 76.85442302222937,
+   "buffer_eff_uV": 6.126589208608287,
+   "total_uV": 77.09823236242718,
+   "sndr20_dB": 82.10218385993946,
+   "bg_input_equiv_uV": 0.8966559690948749,
+   "total_input_uV": 1.11021171275459,
+   "vs_38p9_gate_uV": 38.198232362427184,
+   "energy_power_err_pct_rms_1s": 0.005833089948473108
+  },
+  "x1core_dynlo_bufhi": {
+   "static_uV": 104.0251195641754,
+   "bg_eff_uV": 76.85442302222937,
+   "buffer_eff_uV": 8.823978600634812,
+   "total_uV": 77.3593235261545,
+   "sndr20_dB": 82.08300699173532,
+   "bg_input_equiv_uV": 0.8996924712721687,
+   "total_input_uV": 1.1126655665957463,
+   "vs_38p9_gate_uV": 38.4593235261545,
+   "energy_power_err_pct_rms_1s": 0.00585284355625511
+  },
+  "x1core_dynhi_buflo": {
+   "static_uV": 104.0251195641754,
+   "bg_eff_uV": 69.4584752787281,
+   "buffer_eff_uV": 6.126589208608287,
+   "total_uV": 69.72814986342831,
+   "sndr20_dB": 82.65118456261197,
+   "bg_input_equiv_uV": 0.8109415725003617,
+   "total_input_uV": 1.0422112809950632,
+   "vs_38p9_gate_uV": 30.828149863428315,
+   "energy_power_err_pct_rms_1s": 0.005275485022562011
+  },
+  "x1core_dynhi_bufhi": {
+   "static_uV": 104.0251195641754,
+   "bg_eff_uV": 69.4584752787281,
+   "buffer_eff_uV": 8.823978600634812,
+   "total_uV": 70.01672933228275,
+   "sndr20_dB": 82.62943007935404,
+   "bg_input_equiv_uV": 0.8142977649236871,
+   "total_input_uV": 1.044824851438615,
+   "vs_38p9_gate_uV": 31.116729332282752,
+   "energy_power_err_pct_rms_1s": 0.005297318337639813
+  },
+  "x2core_dynlo_buflo": {
+   "static_uV": 73.4792957945082,
+   "bg_eff_uV": 54.18592399293635,
+   "buffer_eff_uV": 6.126589208608287,
+   "total_uV": 54.53117873564912,
+   "sndr20_dB": 83.81539837720854,
+   "bg_input_equiv_uV": 0.6342001031262032,
+   "total_input_uV": 0.9114756667236367,
+   "vs_38p9_gate_uV": 15.631178735649122,
+   "energy_power_err_pct_rms_1s": 0.004125714180657664
+  },
+  "x2core_dynlo_bufhi": {
+   "static_uV": 73.4792957945082,
+   "bg_eff_uV": 54.18592399293635,
+   "buffer_eff_uV": 8.823978600634812,
+   "total_uV": 54.89969906395422,
+   "sndr20_dB": 83.78697756298529,
+   "bg_input_equiv_uV": 0.6384860114016905,
+   "total_input_uV": 0.9144629609665177,
+   "vs_38p9_gate_uV": 15.999699063954225,
+   "energy_power_err_pct_rms_1s": 0.004153595652864959
+  },
+  "x2core_dynhi_buflo": {
+   "static_uV": 73.4792957945082,
+   "bg_eff_uV": 48.95093122630654,
+   "buffer_eff_uV": 6.126589208608287,
+   "total_uV": 49.33283656200632,
+   "sndr20_dB": 84.21498710372198,
+   "bg_input_equiv_uV": 0.5737431458579328,
+   "total_input_uV": 0.8704937206223652,
+   "vs_38p9_gate_uV": 10.432836562006322,
+   "energy_power_err_pct_rms_1s": 0.00373241855567811
+  },
+  "x2core_dynhi_bufhi": {
+   "static_uV": 73.4792957945082,
+   "bg_eff_uV": 48.95093122630654,
+   "buffer_eff_uV": 8.823978600634812,
+   "total_uV": 49.739886070105285,
+   "sndr20_dB": 84.18383705210795,
+   "bg_input_equiv_uV": 0.5784771502568706,
+   "total_input_uV": 0.8736211613699162,
+   "vs_38p9_gate_uV": 10.839886070105287,
+   "energy_power_err_pct_rms_1s": 0.0037632150645145446
+  },
+  "x4core_extrap_dynlo_bufhi": {
+   "bg_eff_uV": 38.427211511114685,
+   "total_uV": 39.427315187118765,
+   "sndr20_dB": 84.95638976698972,
+   "energy_power_err_pct_rms_1s": 0.002982987662183328
+  },
+  "x4core_extrap_dynhi_bufhi": {
+   "bg_eff_uV": 34.72923763936405,
+   "total_uV": 35.83270217770189,
+   "sndr20_dB": 85.212553610991,
+   "energy_power_err_pct_rms_1s": 0.002711026809497183
+  }
+ },
+ "hold_ripple": {
+  "bgtran_single_chain": {
+   "vout_hold_pp_uV": 12.399999999912481,
+   "vout_hold_rmsdev_uV": 2.8132106014458955
+  },
+  "bgtran_dual_chain": {
+   "vout_hold_pp_uV": 16.420000000128,
+   "vout_hold_rmsdev_uV": 3.8528177126646224
+  }
+ }
+}

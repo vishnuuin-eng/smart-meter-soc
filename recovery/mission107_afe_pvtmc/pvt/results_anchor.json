@@ -1,0 +1,130 @@
+{
+ "meta": {
+  "mission": "107 child A AFE PVT",
+  "mode": "anchor",
+  "ngspice": "42",
+  "candidates": "PGA096 w1.25 iref15 Rf1.0; LDO098 cmpb1/pull32/Xpd; BG NOT_RUN",
+  "gates": {
+   "pga_gain_err_pct_abs_max": 2.0,
+   "pga_asym_pct_max": 0.5,
+   "ldo_vout_V_provisional": [
+    2.468,
+    2.518
+   ],
+   "ldo_psrr_ref_dB_098_measured_min": 30.7
+  },
+  "note": "schematic only, production HOLD, no push, <=105C, ideal LDO Vref fixture"
+ },
+ "pga": [
+  {
+   "cond": "tt27_v3p3",
+   "proc": "tt",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "gain_err_pct": 0.281,
+   "asym_pct": 0.071,
+   "offset_inref_uV": -0.4,
+   "ripple_pp_mV": 26.46,
+   "idd_mA": 0.3786,
+   "oxide_bound_V": 3.312,
+   "log_flags": [],
+   "pass": true
+  },
+  {
+   "cond": "ss105_v3p0",
+   "proc": "ss",
+   "temp_C": 105,
+   "vdd_V": 3.0,
+   "gain_err_pct": 0.555,
+   "asym_pct": 0.199,
+   "offset_inref_uV": -2.4,
+   "ripple_pp_mV": 22.06,
+   "idd_mA": 0.3649,
+   "oxide_bound_V": 3.032,
+   "log_flags": [],
+   "pass": true
+  },
+  {
+   "cond": "ffm40_v3p6",
+   "proc": "ff",
+   "temp_C": -40,
+   "vdd_V": 3.6,
+   "gain_err_pct": -0.505,
+   "asym_pct": 0.049,
+   "offset_inref_uV": -2.6,
+   "ripple_pp_mV": 29.75,
+   "idd_mA": 0.3956,
+   "oxide_bound_V": 3.641,
+   "log_flags": [],
+   "pass": true
+  }
+ ],
+ "ldo": [
+  {
+   "cond": "tt27_v3p3",
+   "proc": "tt",
+   "temp_C": 27,
+   "vdd_V": 3.3,
+   "iload_mA": 5,
+   "vout_V": 2.492296,
+   "idd_mA": 5.6325,
+   "iq_uA": 532.5,
+   "vpre_V": 3.204243,
+   "vgpre_V": 2.218875e-06,
+   "cout2_V": 0.4320789,
+   "log_flags": [],
+   "psrr_min_dB": 32.27,
+   "f_min_Hz": 1584893,
+   "psrr_1k_dB": 56.3,
+   "psrr_100k_dB": 54.34,
+   "psrr_819k_dB": 37.45,
+   "vout_pass_prov": true,
+   "psrr_vs_098": "ge_30.7",
+   "latch": false
+  },
+  {
+   "cond": "ss105_v3p0",
+   "proc": "ss",
+   "temp_C": 105,
+   "vdd_V": 3.0,
+   "iload_mA": 5,
+   "vout_V": 2.492028,
+   "idd_mA": 5.623,
+   "iq_uA": 523.0,
+   "vpre_V": 2.87724,
+   "vgpre_V": 5.087053e-06,
+   "cout2_V": 0.3256095,
+   "log_flags": [],
+   "psrr_min_dB": 30.67,
+   "f_min_Hz": 1122018,
+   "psrr_1k_dB": 65.0,
+   "psrr_100k_dB": 49.28,
+   "psrr_819k_dB": 32.13,
+   "vout_pass_prov": true,
+   "psrr_vs_098": "BELOW_098_MIN",
+   "latch": false
+  },
+  {
+   "cond": "ffm40_v3p6",
+   "proc": "ff",
+   "temp_C": -40,
+   "vdd_V": 3.6,
+   "iload_mA": 5,
+   "vout_V": 2.492799,
+   "idd_mA": 5.6356,
+   "iq_uA": 535.6,
+   "vpre_V": 3.523221,
+   "vgpre_V": 2.037942e-06,
+   "cout2_V": 0.5671742,
+   "log_flags": [],
+   "psrr_min_dB": 42.46,
+   "f_min_Hz": 5011872,
+   "psrr_1k_dB": 82.36,
+   "psrr_100k_dB": 49.66,
+   "psrr_819k_dB": 51.3,
+   "vout_pass_prov": true,
+   "psrr_vs_098": "ge_30.7",
+   "latch": false
+  }
+ ]
+}
