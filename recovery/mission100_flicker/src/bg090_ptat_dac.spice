@@ -1,0 +1,66 @@
+* Mission090-B PTAT slope trim DAC (transistor level, GF180MCU 3.3V)
+* Architecture: offset-binary segmented PTAT current DAC into vref,
+* orthogonal to bg068 const DAC (US9696744-style const/PTAT split).
+*  - Reference: BG core PMOS mirror gate pg (Icore = dVbe/R1, PTAT)
+*    + cascode bias vbc. No new reference branch / servo amp.
+*  - Segments: 6 binary PMOS units gate=pg, L=20u (long-L for ratio
+*    accuracy at nA currents + lambda), cascode gate=vbc, always ON,
+*    NMOS-steered to node A (output diode) or B (dump diode).
+*    Unit array current target 47nA @tt27 (=8x output LSB 5.9nA).
+*  - Attenuation mirror 8:1 NMOS (diode W24L2 -> sink W3L2, cascoded)
+*    into vref, copied from bg068_dac. LSB out target 5.9nA
+*    = 0.60mV @27C across R_eff~102k = slope LSB 2.0uV/K.
+*  - Standing source: PMOS gate=pg W=standk(4.8)x unit, cascode vbc,
+*    into vref. standk>4 compensates attenuation-mirror drain-voltage
+*    ratio error (measured mid-code slope -11.3uV/K at standk=4,
+*    tt27-85) => net ~zero at mid-code 32 nominal tt.
+*    Net trim current = Istand - code*ILSB (PTAT both terms).
+*    Range code0..63 = +64..-62 uV/K slope nominal.
+*  - nbc cascode bias: NMOS diode stack fed by small pg mirror branch.
+* Ports: vdd vss vref pg vbc t0 tb0 t1 tb1 ... t5 tb5
+* Drive t/tb 0/3.3V (trim register + level shifters not modelled).
+.subckt bg090_ptat vdd vss vref pg vbc t0 tb0 t1 tb1 t2 tb2 t3 tb3 t4 tb4 t5 tb5
++ params: uw=2.05u standk=4.8
+* ---- standing source 32 LSB out: W=4*uw L20 + cascode ----
+Xpstand std pg vdd vdd pfet_03v3 w={uw*standk} l=20u m=1 par=1
+Xpstandc vref vbc std std pfet_03v3 w={uw*standk} l=1u m=1 par=1
+* ---- segments: unit uw L20, binary widths, cascode L1 same width ----
+Xpd0 d0 pg vdd vdd pfet_03v3 w={uw} l=20u m=1 par=1
+Xpdc0 c0 vbc d0 d0 pfet_03v3 w={uw} l=1u m=1 par=1
+Xsw0a c0 t0 na vss nfet_03v3 w=2u l=1u m=1 par=1
+Xsw0b c0 tb0 nb vss nfet_03v3 w=2u l=1u m=1 par=1
+Xpd1 d1 pg vdd vdd pfet_03v3 w={uw*2} l=20u m=1 par=1
+Xpdc1 c1 vbc d1 d1 pfet_03v3 w={uw*2} l=1u m=1 par=1
+Xsw1a c1 t1 na vss nfet_03v3 w=2u l=1u m=1 par=1
+Xsw1b c1 tb1 nb vss nfet_03v3 w=2u l=1u m=1 par=1
+Xpd2 d2 pg vdd vdd pfet_03v3 w={uw*4} l=20u m=1 par=1
+Xpdc2 c2 vbc d2 d2 pfet_03v3 w={uw*4} l=1u m=1 par=1
+Xsw2a c2 t2 na vss nfet_03v3 w=2u l=1u m=1 par=1
+Xsw2b c2 tb2 nb vss nfet_03v3 w=2u l=1u m=1 par=1
+Xpd3 d3 pg vdd vdd pfet_03v3 w={uw*8} l=20u m=1 par=1
+Xpdc3 c3 vbc d3 d3 pfet_03v3 w={uw*8} l=1u m=1 par=1
+Xsw3a c3 t3 na vss nfet_03v3 w=4u l=1u m=1 par=1
+Xsw3b c3 tb3 nb vss nfet_03v3 w=4u l=1u m=1 par=1
+Xpd4 d4 pg vdd vdd pfet_03v3 w={uw*16} l=20u m=1 par=1
+Xpdc4 c4 vbc d4 d4 pfet_03v3 w={uw*16} l=1u m=1 par=1
+Xsw4a c4 t4 na vss nfet_03v3 w=4u l=1u m=1 par=1
+Xsw4b c4 tb4 nb vss nfet_03v3 w=4u l=1u m=1 par=1
+Xpd5 d5 pg vdd vdd pfet_03v3 w={uw*32} l=20u m=1 par=1
+Xpdc5 c5 vbc d5 d5 pfet_03v3 w={uw*32} l=1u m=1 par=1
+Xsw5a c5 t5 na vss nfet_03v3 w=8u l=1u m=1 par=1
+Xsw5b c5 tb5 nb vss nfet_03v3 w=8u l=1u m=1 par=1
+* ---- node A attenuation diode W24L2 + cascode diode W24L1 ----
+Xna_d gn gn vss vss nfet_03v3 w=6u l=2u m=4 par=4
+Xna_c na nbc gn gn nfet_03v3 w=6u l=1u m=4 par=4
+* ---- node B dump diode (matched to A) ----
+Xnb_d gnb gnb vss vss nfet_03v3 w=6u l=2u m=4 par=4
+Xnb_c nb nbc gnb gnb nfet_03v3 w=6u l=1u m=4 par=4
+* ---- nbc bias: diode stack fed by pg mirror ~0.38uA tt27 ----
+Xpnb nbd pg vdd vdd pfet_03v3 w=1.7u l=2u m=1 par=1
+Xpbnbc nbc vbc nbd nbd pfet_03v3 w=1.7u l=1u m=1 par=1
+Xnnbc nbc nbc yb vss nfet_03v3 w=3u l=1u m=1 par=1
+Xnnb yb yb vss vss nfet_03v3 w=3u l=2u m=1 par=1
+* ---- output sink 1/8: W3L2 + cascode W3L1, drain=vref ----
+Xnout yo gn vss vss nfet_03v3 w=3u l=2u m=1 par=1
+Xnoutc vref nbc yo yo nfet_03v3 w=3u l=1u m=1 par=1
+.ends bg090_ptat

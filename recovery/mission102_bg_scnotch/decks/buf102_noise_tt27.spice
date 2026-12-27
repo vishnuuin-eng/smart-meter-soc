@@ -1,0 +1,28 @@
+m102_buf102_noise_tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission102_bg_scnotch/src/ref_buf102.spice
+Vdd vdd 0 3.3 AC 1
+Vin vnotch 0 1.2074 AC 0
+Xbgen vdd 0 pb_tail pb_fold nb_cascn bias_gen_buf
+Rpb pb_tail 0 2.55meg
+Rnb2 vdd pb_fold 2.55meg
+Xbuf vnotch vout vbuf_b vdd 0 pb_tail pb_fold nb_cascn buf_ota102
+Riso vbuf_b vout 3k
+Cdec vout 0 20p
+Rload vout 0 100meg
+.control
+op
+print v(vout) i(vdd)
+noise v(vout) Vdd dec 25 0.1 10meg
+setplot noise1
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission102_bg_scnotch/raw/buf102_noise_tt27.csv onoise_spectrum
+.endc
+.end

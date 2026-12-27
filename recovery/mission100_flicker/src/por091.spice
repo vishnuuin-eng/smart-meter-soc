@@ -1,0 +1,40 @@
+* Mission091 Pandey-style POR comparator (diagnostic, schematic only;
+* POR42 NOT executed, owner-reserved).
+* Idea adapted from Pandey DOI10.1049/el.2014.4203 (known summary:
+* supply-proportional current into BG arms, opamp as comparator,
+* no separate startup, hysteresis ~30mV, masking): here the BG
+* arms themselves are the comparator inputs - gate-only sensing of
+* vref vs nt1 (Vbe arm), NO divider load on vref (a 100nA divider
+* would shift vref ~10mV at Reff~102k). Intentional input offset
+* by PMOS pair size ratio: Xb (gate=vref) W16L8 vs Xa (gate=nt1)
+* W2L8, ratio 8, trip at vref-nt1 = delta ~0.23V design target.
+* Normal delta: tt27 0.507V, ff-40 0.403V (090/diag [M]);
+* stuck delta ~0.01V. Tail bias is supply-proportional
+* (ppolyf_u_3k 300u/1u = 900kohm from vdd, ~2uA at 3.3V) so the
+* comparator works during ramp before BG bias exists.
+* Hysteresis: Xhys extra NMOS sink on db gated by por_out,
+* target ~30mV referred to vref (measured in sweep decks).
+* v1 REJECTED [M sweep]: por always high ss/ff105 and latched
+* on descending sweep tt - resistive tail collapses tail node
+* when Xb gate low so db swing is only ~0.07..0.9V (normal
+* inverter threshold too high) and Xhys W0.5L4 sink >> tail
+* current latches db low. v2: skewed inverter (weak PMOS
+* W0.5L4 / strong NMOS W4L1, threshold ~0.45V) + Xhys L40.
+* Masking: por_out is RAW started flag; bias_valid in decks =
+* por_out AND 300us dwell [B counter] AND vdd>3.0 [B], then
+* soft-start switch gates ibn load (090 candidate retained).
+* Ports: vdd vss vref nt1 por_out  (nt1 export from BG core is a
+* schematic change owed; decks tap xbg.nt1 hierarchically,
+* same status as pg/vbc taps in Mission090.)
+.subckt por091_cmp vdd vss vref nt1 por_out
++ params: hysw=2u hysrlen=2000u invpw=0.5u invpl=10u invnw=12u
+XRtail vdd tail vss ppolyf_u_3k r_length=300u r_width=1u
+Xa da nt1 tail tail pfet_03v3 w=2u l=8u m=1 par=1
+Xb db vref tail tail pfet_03v3 w=16u l=8u m=1 par=1
+Xla da da vss vss nfet_03v3 w=5u l=4u m=1 par=1
+Xlb db da vss vss nfet_03v3 w=5u l=4u m=1 par=1
+Xhys db por_out hysn vss nfet_03v3 w={hysw} l=1u m=1 par=1
+XRhys hysn vss vss ppolyf_u_3k r_length={hysrlen} r_width=1u
+Xinvp por_out db vdd vdd pfet_03v3 w={invpw} l={invpl} m=1 par=1
+Xinvn por_out db vss vss nfet_03v3 w={invnw} l=1u m=1 par=1
+.ends por091_cmp
