@@ -1,0 +1,44 @@
+m099
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg090_ptat_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg092_cand.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg099_hys.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg099_chop.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg094_dac_wide.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/por091.spice
+Vdd vdd 0 3.3
+Vtail pg_bias 0 2.367
+Vnn nn 0 0.80
+Vnb nb 0 1.606
+Vnt2 nt2 0 DC 0.709 AC 1
+Vnt1 nt1 0 0.709
+Xstail stt pg_bias vdd vdd pfet_03v3 w=7u l=2u m=4 par=4
+Xsin1 snd1 nt2 stt stt pfet_03v3 w=10u l=4u m=16 par=16
+Xsin2 snd2 nt1 stt stt pfet_03v3 w=10u l=4u m=16 par=16
+Xsfd1 snd1 nn 0 0 nfet_03v3 w=5u l=8u m=8 par=8
+Xsfd2 snd2 nn 0 0 nfet_03v3 w=5u l=8u m=8 par=8
+Xsnc1 sna nb snd1 snd1 nfet_03v3 w=7u l=8u m=4 par=4
+Xsnc2 pgd nb snd2 snd2 nfet_03v3 w=7u l=8u m=4 par=4
+Xoutd pg pg pgd pgd nfet_03v3 w=10u l=1u m=1 par=1
+Xspref snb snb vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xspout sno snb vdd vdd pfet_03v3 w=10u l=2u m=4 par=4
+Xspc1 sna sna snb snb pfet_03v3 w=10u l=2u m=16 par=16
+Xspc2 pg sna sno sno pfet_03v3 w=10u l=2u m=16 par=16
+Cpg pg vdd 5p
+.nodeset v(pg)=2.367 v(sna)=1.7 v(sno)=1.7 v(snb)=2.3 v(stt)=1.9
+.control
+op
+print v(pg) v(sna) v(sno) @m.xsin1.m0[id] @m.xsfd1.m0[id] @m.xspc2.m0[id]
+noise v(pg) Vnt2 dec 25 0.1 1meg
+setplot noise1
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/raw/ampnoise099_f1.csv frequency onoise_spectrum inoise_spectrum
+.endc
+.end

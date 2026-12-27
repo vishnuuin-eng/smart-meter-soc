@@ -1,0 +1,38 @@
+m099
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg090_ptat_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg092_cand.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg099_hys.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg099_chop.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg094_dac_wide.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/por091.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg099_noisevar.spice
+Vdd vdd 0 3.3 AC 1
+Xbg vdd 0 vref ibp ibn icp1 icn2 bg099_noisevar
+Vsibp ibp ibpx 0
+Vsicp icp1 icp1x 0
+Vsibn ibnx ibn 0
+Vsicn icn2x icn2 0
+Xldp1 ibpx ibpx vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1x icp1x vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibnx ibnx 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2x icn2x 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Rref vref 0 100meg
+Cvref vref 0 47p
+.nodeset v(vref)=1.216 v(xbg.nt1)=0.71 v(xbg.nt2)=0.71 v(xbg.pg)=2.36 v(xdac.vr)=1.216 v(xdac.gp)=2.4 v(xdac.na)=0.67 v(xdac.nb)=0.67 v(xdac.gn)=0.67 v(xdac.gnb)=0.67 v(xdac.nbc)=1.53 v(xdac.gpc)=1.70 v(xdac.tail)=0.35 v(xdac.dl)=2.5 v(xptat.na)=0.67 v(xptat.nb)=0.67 v(xptat.gn)=0.67 v(xptat.gnb)=0.67 v(xptat.nbc)=1.53
+.control
+op
+print v(vref) i(vdd)
+noise v(vref) Vdd dec 25 0.1 1meg
+setplot noise1
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/raw/ndec099_nodacptat.csv onoise_spectrum
+.endc
+.end

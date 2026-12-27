@@ -1,0 +1,32 @@
+m099
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg090_ptat_dac.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg092_cand.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg099_hys.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg099_chop.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/bg094_dac_wide.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/src/por091.spice
+Vdd vdd 0 3.3
+Vref vref 0 PWL(0 0 2m 1.3 2.2m 1.3 4.2m 0)
+Xsup st vss vdd vdd pfet_03v3 w=0.5u l=20u m=1 par=1
+Xsdet st vref ddet vss nfet_03v3 w=20u l=1u m=1 par=1
+XRddet ddet vss vss ppolyf_u_3k r_length=10u r_width=1u
+Xhys st stb vss vss nfet_03v3 w=0.5u l=50u m=1 par=1
+Xinvp stb st vdd vdd pfet_03v3 w=2u l=1u m=1 par=1
+Xinvn stb st vss vss nfet_03v3 w=1u l=1u m=1 par=1
+XCst st vss cap_mim_2f0_m3m4_noshield c_length=25u c_width=5u
+Vss vss 0 0
+.tran 2u 4.2m 0 2u
+.control
+run
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission099_bg/raw/hyst099_det_tt27_rfb50.csv v(vref) v(st) v(ddet)
+.endc
+.end
