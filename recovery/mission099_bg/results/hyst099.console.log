@@ -1,0 +1,24 @@
+det rfb0u tt27:up0.708/dn0.703/h5mV ss-40:up0.928/dn0.921/h7mV ff-40:up0.703/dn0.699/h4mV ss105:up0.699/dn0.692/h7mV ff105:up0.486/dn0.482/h4mV
+det rfb3000u tt27:up0.705/dn0.696/h9mV ss-40:up0.926/dn0.916/h10mV ff-40:up0.700/dn0.693/h7mV ss105:up0.696/dn0.685/h11mV ff105:up0.483/dn0.474/h8mV
+det rfb1000u tt27:up0.705/dn0.685/h20mV ss-40:up0.926/dn0.906/h20mV ff-40:up0.699/dn0.683/h17mV ss105:up0.696/dn0.672/h24mV ff105:up0.482/dn0.460/h22mV
+det rfb300u tt27:up0.705/dn0.651/h55mV ss-40:up0.925/dn0.873/h53mV ff-40:up0.699/dn0.650/h49mV ss105:up0.695/dn0.634/h62mV ff105:up0.481/dn0.425/h56mV
+det rfb100u tt27:up0.705/dn0.583/h122mV ss-40:up0.925/dn0.802/h123mV ff-40:up0.700/dn0.586/h114mV ss105:up0.695/dn0.556/h139mV ff105:up0.482/dn0.363/h119mV
+hyst099_por_tt27 nt10.709 delta_up0.331 delta_dn0.304 hyst27mV
+hyst099_por_ff-40 nt10.819 delta_up0.297 delta_dn0.274 hyst23mV
+hyst099_por_ss105 nt10.583 delta_up0.377 delta_dn0.347 hyst30mV
+hyst099_por_ff105 nt10.577 delta_up0.459 delta_dn0.435 hyst24mV
+base n32 started32 nb+max33.1mV over50=0 stEpMax3 chatter=1 ppMax0.000mV settleMax4018us
+  hyst099_tran_base_ss-40_r1000 stEp3 nb+0.3 vref1.2100
+rfb1000 n32 started32 nb+max6.8mV over50=0 stEpMax22 chatter=7 ppMax0.000mV settleMax4018us
+  hyst099_tran_rfb1000_ff-40_r1000 stEp4 nb+5.1 vref1.2033
+  hyst099_tran_rfb1000_ff-40_r5000 stEp22 nb+0.0 vref1.2033
+  hyst099_tran_rfb1000_ss-40_r1000 stEp5 nb+0.3 vref1.2100
+  hyst099_tran_rfb1000_ss-40_r5000 stEp8 nb+0.0 vref1.2100
+  hyst099_tran_rfb1000_ss-40_r50_s805 stEp2 nb+6.8 vref1.2193
+  hyst099_tran_rfb1000_tt27_r1000 stEp2 nb+0.1 vref1.2075
+  hyst099_tran_rfb1000_tt27_r5000 stEp2 nb+0.0 vref1.2075
+hyst099_dip_tt27_bg092_cand vrefFin1.2075 dipMin0.805 stDipMax0.00 stEp1 recTrue
+hyst099_dip_tt27_bg099_hys_hysrlen1000u vrefFin1.2075 dipMin0.804 stDipMax0.00 stEp1 recTrue
+hyst099_dip_ss-40_bg092_cand vrefFin1.2100 dipMin0.919 stDipMax0.00 stEp1 recTrue
+hyst099_dip_ss-40_bg099_hys_hysrlen1000u vrefFin1.2100 dipMin0.919 stDipMax0.00 stEp1 recTrue
+HYST099_DONE
