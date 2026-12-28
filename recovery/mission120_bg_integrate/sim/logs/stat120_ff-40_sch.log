@@ -1,0 +1,473 @@
+Using SPARSE 1.3 as Direct Linear Solver
+
+Note: No compatibility mode selected!
+
+
+Circuit: m120_stat120_ff-40_sch
+
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+
+Initial Transient Solution
+--------------------------
+
+Node                                   Voltage
+----                                   -------
+vdd                                          0
+ph1                                          0
+ph2                                        3.3
+ph3                                        3.3
+sch                                        3.3
+schb                                         0
+xbga.x1                           -3.22806e-20
+xbga.pg                            9.63883e-10
+xbga.nt1                          -3.75443e-21
+xbga.vbc                           2.20138e-18
+xbga.cx1                          -3.84912e-20
+xbga.x2                           -8.60697e-20
+xbga.nt2                              2.25e-19
+xbga.cx2                           2.85394e-20
+xbga.x3                           -1.22263e-19
+vrefa                             -3.74961e-21
+xbga.cx3                           1.16973e-19
+xbga.x6                           -3.26326e-28
+xbga.nn                            -6.5262e-28
+xbga.x7                            1.28863e-64
+ibna                               2.57713e-64
+xbga.x8                            1.59785e-64
+icn2a                              3.19555e-64
+xbga.x9                             2.6892e-24
+xbga.nb                            6.09668e-24
+xbga.xr1.11                           2.25e-19
+xbga.xr1.21                           2.25e-19
+xbga.e2                               2.25e-19
+xbga.xr2a.11                      -3.74961e-21
+xbga.xr2a.21                      -3.74961e-21
+xbga.e3a                          -3.74961e-21
+xbga.xr2b.11                      -3.74961e-21
+xbga.xr2b.21                      -3.74961e-21
+xbga.e3                           -3.74961e-21
+xbga.xrseed2.11                   -3.74961e-21
+xbga.xrseed2.21                   -3.75443e-21
+xbga.y1                           -1.98472e-22
+ibpa                              -3.96939e-22
+xbga.y2                           -1.19083e-22
+icp1a                             -2.38163e-22
+xbga.xb                            6.84061e-18
+xbga.yb                           -2.41992e-22
+xbga.stt                           3.06178e-11
+xbga.snd1                          1.65084e-11
+xbga.gsin1                            2.25e-19
+xbga.snd2                          5.27618e-11
+xbga.gsin2                        -3.75444e-21
+xbga.sna                           9.20999e-12
+xbga.ssc1                          1.65084e-11
+xbga.pgd                           2.78883e-10
+xbga.ssc2                          5.27618e-11
+xbga.snb                            7.3745e-12
+xbga.sno                          -3.30078e-10
+xbga.st                            1.34302e-21
+xbga.ddet                         -5.56435e-30
+xbga.xrddet.11                    -5.55517e-30
+xbga.xrddet.21                    -9.17809e-33
+xbga.seedp                          9.6388e-10
+xbga.seedm                         4.79765e-10
+xbga.xrseedpg.11                   9.63883e-10
+xbga.xrseedpg.21                    9.6388e-10
+xbga.stb                           1.73015e-20
+xbga.xrseeda.11                    1.03587e-29
+xbga.xrseeda.21                    7.69358e-26
+xbga.seeda                         7.69462e-26
+xbga.xrseedb.11                    2.04482e-29
+xbga.xrseedb.21                    1.51872e-25
+xbga.seedb                         1.51893e-25
+xbga.xrseedc.11                    1.62632e-29
+xbga.xrseedc.21                    3.61976e-25
+xbga.seedc                         3.61992e-25
+xbga.clm                           4.81941e-10
+ibpxa                             -3.96939e-22
+icp1xa                            -2.38163e-22
+ibnxa                              2.57713e-64
+icn2xa                             3.19555e-64
+xdaca.dl                             2.495e-19
+xdaca.vr                          -1.35537e-29
+xdaca.tail                         1.05863e-19
+xdaca.gp                           2.24844e-19
+xdaca.nbias                                  0
+xdaca.xrbias.11                              0
+xdaca.xrbias.21                              0
+xdaca.gpcap                        2.24844e-19
+xdaca.xrgpd.11                     2.24844e-19
+xdaca.xrgpd.21                     2.24844e-19
+xdaca.gpd                          2.24844e-19
+xdaca.prd                         -1.26596e-19
+xdaca.gpc                          4.10193e-19
+xdaca.gpcm                         5.51185e-19
+xdaca.xrref.11                     -1.3553e-29
+xdaca.xrref.21                    -7.00873e-34
+xdaca.std                         -1.56618e-21
+xdaca.d0                          -3.89163e-19
+xdaca.c0                          -6.01621e-19
+sa0                                          0
+xdaca.na                          -4.04405e-19
+sab0                                       3.3
+xdaca.nb                          -6.01621e-19
+xdaca.d1                           6.03612e-20
+xdaca.c1                          -4.04405e-19
+sa1                                        3.3
+sab1                                         0
+xdaca.d2                          -2.04245e-19
+xdaca.c2                          -4.04405e-19
+sa2                                        3.3
+sab2                                         0
+xdaca.d3                          -2.57829e-19
+xdaca.c3                          -6.01621e-19
+sa3                                          0
+sab3                                       3.3
+xdaca.d4                          -4.88128e-19
+xdaca.c4                          -4.04405e-19
+sa4                                        3.3
+sab4                                         0
+xdaca.d5                          -4.81659e-19
+xdaca.c5                          -4.04405e-19
+sa5                                        3.3
+sab5                                         0
+xdaca.d6                          -4.88127e-19
+xdaca.c6                          -4.04405e-19
+sa6                                        3.3
+sab6                                         0
+xdaca.d7                           -2.5783e-19
+xdaca.c7                          -6.01621e-19
+sa7                                          0
+sab7                                       3.3
+xdaca.gn                           -3.0053e-19
+xdaca.nbc                           3.7586e-14
+xdaca.nbd                          1.16803e-13
+xdaca.yb                          -4.58628e-16
+xdaca.gnb                         -6.56836e-19
+xdaca.yo                           6.64528e-18
+xptata.std                         6.17619e-20
+xptata.d0                         -1.72536e-19
+xptata.c0                         -3.35117e-19
+ta0                                          0
+xptata.na                         -2.59252e-19
+tab0                                       3.3
+xptata.nb                         -3.35117e-19
+xptata.d1                          -1.2548e-19
+xptata.c1                         -2.59252e-19
+ta1                                        3.3
+tab1                                         0
+xptata.d2                         -1.22713e-19
+xptata.c2                         -2.59252e-19
+ta2                                        3.3
+tab2                                         0
+xptata.d3                         -3.07272e-19
+xptata.c3                         -2.59252e-19
+ta3                                        3.3
+tab3                                         0
+xptata.d4                         -8.72033e-20
+xptata.c4                         -3.35117e-19
+ta4                                          0
+tab4                                       3.3
+xptata.d5                         -1.88111e-19
+xptata.c5                         -3.35117e-19
+ta5                                          0
+tab5                                       3.3
+xptata.gn                         -6.14005e-20
+xptata.nbc                         1.90914e-19
+xptata.gnb                        -1.07474e-19
+xptata.nbd                         1.26816e-19
+xptata.yb                          5.98876e-19
+xptata.yo                          2.64141e-19
+xbgb.x1                            2.02081e-19
+xbgb.pg                            9.63885e-10
+xbgb.nt1                          -3.75331e-21
+xbgb.vbc                           2.20138e-18
+xbgb.cx1                           2.88401e-20
+xbgb.x2                            1.97494e-19
+xbgb.nt2                          -1.62749e-19
+xbgb.cx2                          -1.75375e-19
+xbgb.x3                           -1.06899e-19
+vrefb                             -3.74961e-21
+xbgb.cx3                           7.09737e-20
+xbgb.x6                           -3.26332e-28
+xbgb.nn                           -6.52631e-28
+xbgb.x7                            1.43378e-64
+ibnb                               2.86742e-64
+xbgb.x8                            1.59785e-64
+icn2b                              3.19555e-64
+xbgb.x9                            2.68883e-24
+xbgb.nb                            6.09492e-24
+xbgb.xr1.11                       -1.62749e-19
+xbgb.xr1.21                       -1.62749e-19
+xbgb.e2                           -1.62749e-19
+xbgb.xr2a.11                      -3.74961e-21
+xbgb.xr2a.21                      -3.74961e-21
+xbgb.e3a                          -3.74961e-21
+xbgb.xr2b.11                      -3.74961e-21
+xbgb.xr2b.21                      -3.74961e-21
+xbgb.e3                           -3.74961e-21
+xbgb.xrseed2.11                   -3.74961e-21
+xbgb.xrseed2.21                   -3.75331e-21
+xbgb.y1                           -1.98472e-22
+ibpb                              -3.96939e-22
+xbgb.y2                           -1.19083e-22
+icp1b                             -2.38163e-22
+xbgb.xb                            6.84061e-18
+xbgb.yb                           -2.41989e-22
+xbgb.stt                           3.06179e-11
+xbgb.snd1                          5.27619e-11
+xbgb.gsin1                        -3.75331e-21
+xbgb.snd2                          1.65084e-11
+xbgb.gsin2                        -1.62749e-19
+xbgb.sna                           9.21001e-12
+xbgb.ssc1                          1.65084e-11
+xbgb.pgd                           2.78884e-10
+xbgb.ssc2                          5.27619e-11
+xbgb.snb                           7.37451e-12
+xbgb.sno                          -3.30078e-10
+xbgb.st                            1.23819e-21
+xbgb.ddet                            -5.13e-30
+xbgb.xrddet.11                    -5.12154e-30
+xbgb.xrddet.21                    -8.46166e-33
+xbgb.seedp                         9.63883e-10
+xbgb.seedm                         4.79767e-10
+xbgb.xrseedpg.11                   9.63885e-10
+xbgb.xrseedpg.21                   9.63883e-10
+xbgb.stb                           1.73015e-20
+xbgb.xrseeda.11                    1.03588e-29
+xbgb.xrseeda.21                    7.69366e-26
+xbgb.seeda                          7.6947e-26
+xbgb.xrseedb.11                   -1.02716e-29
+xbgb.xrseedb.21                    -7.6289e-26
+xbgb.seedb                        -7.62993e-26
+xbgb.xrseedc.11                    1.62632e-29
+xbgb.xrseedc.21                    3.61976e-25
+xbgb.seedc                         3.61992e-25
+xbgb.clm                           4.81943e-10
+ibpxb                             -3.96939e-22
+icp1xb                            -2.38163e-22
+ibnxb                              2.86742e-64
+icn2xb                             3.19555e-64
+xdacb.dl                           4.85864e-20
+xdacb.vr                          -4.43879e-29
+xdacb.tail                         1.47924e-19
+xdacb.gp                          -2.45745e-19
+xdacb.nbias                                  0
+xdacb.xrbias.11                              0
+xdacb.xrbias.21                              0
+xdacb.gpcap                       -2.45745e-19
+xdacb.xrgpd.11                    -2.45745e-19
+xdacb.xrgpd.21                    -2.45745e-19
+xdacb.gpd                         -2.45745e-19
+xdacb.prd                         -1.17329e-19
+xdacb.gpc                          4.10193e-19
+xdacb.gpcm                         5.51185e-19
+xdacb.xrref.11                    -4.43856e-29
+xdacb.xrref.21                    -2.29534e-33
+xdacb.std                         -6.35199e-20
+xdacb.d0                          -1.69124e-19
+xdacb.c0                          -1.43508e-19
+sb0                                          0
+xdacb.na                          -3.73054e-19
+sbb0                                       3.3
+xdacb.nb                          -1.43508e-19
+xdacb.d1                          -4.60225e-19
+xdacb.c1                          -3.73054e-19
+sb1                                        3.3
+sbb1                                         0
+xdacb.d2                          -4.77267e-19
+xdacb.c2                          -3.73054e-19
+sb2                                        3.3
+sbb2                                         0
+xdacb.d3                          -1.92653e-19
+xdacb.c3                          -1.43508e-19
+sb3                                          0
+sbb3                                       3.3
+xdacb.d4                          -4.66365e-19
+xdacb.c4                          -3.73054e-19
+sb4                                        3.3
+sbb4                                         0
+xdacb.d5                           -4.6637e-19
+xdacb.c5                          -3.73054e-19
+sb5                                        3.3
+sbb5                                         0
+xdacb.d6                          -4.66365e-19
+xdacb.c6                          -3.73054e-19
+sb6                                        3.3
+sbb6                                         0
+xdacb.d7                          -1.92652e-19
+xdacb.c7                          -1.43508e-19
+sb7                                          0
+sbb7                                       3.3
+xdacb.gn                           3.50499e-20
+xdacb.nbc                           3.7586e-14
+xdacb.nbd                          1.16803e-13
+xdacb.yb                           -4.5864e-16
+xdacb.gnb                          1.91042e-19
+xdacb.yo                           6.63629e-18
+xptatb.std                         3.47913e-20
+xptatb.d0                         -1.82228e-19
+xptatb.c0                         -3.51374e-19
+tb0                                          0
+xptatb.na                         -2.81056e-19
+tbb0                                       3.3
+xptatb.nb                         -3.51374e-19
+xptatb.d1                         -1.15702e-19
+xptatb.c1                         -2.81056e-19
+tb1                                        3.3
+tbb1                                         0
+xptatb.d2                         -6.69297e-20
+xptatb.c2                         -2.81056e-19
+tb2                                        3.3
+tbb2                                         0
+xptatb.d3                          -6.2884e-21
+xptatb.c3                         -2.81056e-19
+tb3                                        3.3
+tbb3                                         0
+xptatb.d4                         -1.53602e-19
+xptatb.c4                         -3.51374e-19
+tb4                                          0
+tbb4                                       3.3
+xptatb.d5                         -9.22237e-20
+xptatb.c5                         -3.51374e-19
+tb5                                          0
+tbb5                                       3.3
+xptatb.gn                         -5.07651e-20
+xptatb.nbc                         3.65871e-19
+xptatb.gnb                        -1.68755e-19
+xptatb.nbd                         4.31355e-19
+xptatb.yb                         -6.91949e-19
+xptatb.yo                          7.86133e-20
+csa1                              -3.74963e-21
+cks1                                       3.3
+cksb1                                        0
+cksh                                       3.3
+vnotch                            -3.74964e-21
+ckshb                                        0
+csa2                              -3.74965e-21
+cks2                                         0
+cksb2                                      3.3
+csa3                              -3.74965e-21
+cks3                                         0
+cksb3                                      3.3
+csb1                              -3.74963e-21
+csb2                              -3.74965e-21
+csb3                              -3.74965e-21
+pb_tail                                      0
+pb_fold                                      0
+nb_cascn                          -2.05946e-43
+xbgen.nx                           4.18878e-37
+xbuf.nt                            7.18703e-20
+xbuf.d1                           -2.33613e-19
+xbuf.d2                             2.5397e-19
+vbuf                               2.37145e-19
+xbuf.e1                           -1.89589e-19
+xbuf.nd1                          -2.33613e-19
+xbuf.e2                            2.37145e-19
+xbuf.nd2                            2.5397e-19
+xbuf.nb                           -2.56306e-19
+xbuf.no                            3.10671e-19
+xbuf.na                           -1.89589e-19
+vbuf_b                             2.37145e-19
+bch                                        3.3
+bchb                                         0
+cq1                                2.37145e-19
+ckq1                                       3.3
+ckqb1                                        0
+ckqh                                       3.3
+vout                               2.37145e-19
+ckqhb                                        0
+cq2                                2.37145e-19
+ckq2                                         0
+ckqb2                                      3.3
+vckqhb#branch                                0
+vckqh#branch                                 0
+vckqb2#branch                                0
+vckq2#branch                                 0
+vckqb1#branch                                0
+vckq1#branch                                 0
+vbchb#branch                                 0
+vbch#branch                                  0
+vckshb#branch                                0
+vcksh#branch                                 0
+vcksb3#branch                                0
+vcks3#branch                                 0
+vcksb2#branch                                0
+vcks2#branch                                 0
+vcksb1#branch                                0
+vcks1#branch                                 0
+vtbb5#branch                                 0
+vtb5#branch                                  0
+vtbb4#branch                                 0
+vtb4#branch                                  0
+vtbb3#branch                                 0
+vtb3#branch                                  0
+vtbb2#branch                                 0
+vtb2#branch                                  0
+vtbb1#branch                                 0
+vtb1#branch                                  0
+vtbb0#branch                                 0
+vtb0#branch                                  0
+vsbb7#branch                                 0
+vsb7#branch                                  0
+vsbb6#branch                                 0
+vsb6#branch                                  0
+vsbb5#branch                                 0
+vsb5#branch                                  0
+vsbb4#branch                                 0
+vsb4#branch                                  0
+vsbb3#branch                                 0
+vsb3#branch                                  0
+vsbb2#branch                                 0
+vsb2#branch                                  0
+vsbb1#branch                                 0
+vsb1#branch                                  0
+vsbb0#branch                                 0
+vsb0#branch                                  0
+vsicnb#branch                      3.11151e-75
+vsibnb#branch                      1.93293e-75
+vsicpb#branch                      9.52661e-34
+vsibpb#branch                      7.93884e-34
+vtab5#branch                                 0
+vta5#branch                                  0
+vtab4#branch                                 0
+vta4#branch                                  0
+vtab3#branch                                 0
+vta3#branch                                  0
+vtab2#branch                                 0
+vta2#branch                                  0
+vtab1#branch                                 0
+vta1#branch                                  0
+vtab0#branch                                 0
+vta0#branch                                  0
+vsab7#branch                                 0
+vsa7#branch                                  0
+vsab6#branch                                 0
+vsa6#branch                                  0
+vsab5#branch                                 0
+vsa5#branch                                  0
+vsab4#branch                                 0
+vsa4#branch                                  0
+vsab3#branch                                 0
+vsa3#branch                                  0
+vsab2#branch                                 0
+vsa2#branch                                  0
+vsab1#branch                                 0
+vsa1#branch                                  0
+vsab0#branch                                 0
+vsa0#branch                                  0
+vsicna#branch                      3.11151e-75
+vsibna#branch                      1.73725e-75
+vsicpa#branch                      9.52661e-34
+vsibpa#branch                      7.93884e-34
+vschb#branch                                 0
+vsch#branch                                  0
+vph3#branch                                  0
+vph2#branch                                  0
+vph1#branch                                  0
+vdd#branch                         -4.4827e-21
+
+ Reference value :  0.00000e+00 Reference value :  7.69222e-06 Reference value :  1.72335e-05 Reference value :  2.16815e-05 Reference value :  2.33759e-05 Reference value :  2.38174e-05 Reference value :  2.61883e-05 Reference value :  2.67079e-05 Reference value :  2.75460e-05 Reference value :  2.99465e-05 Reference value :  4.02039e-05 Reference value :  6.27039e-05 Reference value :  8.72039e-05 Reference value :  1.12204e-04 Reference value :  1.39704e-04 Reference value :  1.62704e-04 Reference value :  1.94704e-04 Reference value :  2.18704e-04 Reference value :  2.41704e-04 Reference value :  2.61204e-04 Reference value :  2.84204e-04 Reference value :  3.13204e-04 Reference value :  3.40204e-04 Reference value :  3.67204e-04 Reference value :  3.92704e-04 Reference value :  4.14204e-04 Reference value :  4.25470e-04 Reference value :  4.31927e-04 Reference value :  4.58927e-04 Reference value :  4.83927e-04 Reference value :  5.16927e-04 Reference value :  5.40927e-04 Reference value :  5.64927e-04 Reference value :  5.89927e-04 Reference value :  6.12927e-04 Reference value :  6.39427e-04 Reference value :  6.63427e-04 Reference value :  6.83927e-04 Reference value :  7.12927e-04 Reference value :  7.33427e-04 Reference value :  7.59927e-04 Reference value :  7.88427e-04 Reference value :  8.15427e-04 Reference value :  8.29427e-04 Reference value :  8.40927e-04 Reference value :  8.52427e-04 Reference value :  8.71927e-04 Reference value :  8.97927e-04 Reference value :  9.15927e-04 Reference value :  9.38427e-04 Reference value :  9.60427e-04 Reference value :  9.95927e-04 Reference value :  1.03343e-03 Reference value :  1.07493e-03 Reference value :  1.11543e-03 Reference value :  1.14893e-03 Reference value :  1.18543e-03 Reference value :  1.21643e-03 Reference value :  1.25993e-03 Reference value :  1.29593e-03 Reference value :  1.33543e-03 Reference value :  1.36793e-03 Reference value :  1.40493e-03 Reference value :  1.43493e-03 Reference value :  1.45893e-03 Reference value :  1.48343e-03 Reference value :  1.51293e-03 Reference value :  1.54743e-03 Reference value :  1.58393e-03 Reference value :  1.61693e-03 Reference value :  1.65293e-03 Reference value :  1.69443e-03 Reference value :  1.73693e-03 Reference value :  1.77743e-03 Reference value :  1.81293e-03 Reference value :  1.84643e-03 Reference value :  1.87743e-03 Reference value :  1.91093e-03 Reference value :  1.94543e-03 Reference value :  1.98493e-03
+No. of Data Rows : 4099
+Note: Simulation executed from .control section 
