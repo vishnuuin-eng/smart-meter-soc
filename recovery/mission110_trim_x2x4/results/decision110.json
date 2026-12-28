@@ -1,0 +1,417 @@
+{
+ "trim_pooled": {
+  "n": 64,
+  "gate_pass": "64/64",
+  "err27_mean_mV": 0.38631015625003107,
+  "err27_sigma_mV": 0.2082453878945349,
+  "errm40_mean_mV": 0.543969687500024,
+  "errm40_sigma_mV": 0.37776950528137654,
+  "maxerr_max_mV": 1.378110000000099,
+  "dyn_shift_note": "static trim; dynamic vout mean +0.43mV vs OP [M109] not in gate"
+ },
+ "x1": {
+  "sndr109_worst_dB": [
+   85.06,
+   85.32
+  ],
+  "margin_dB": [
+   0.06,
+   0.32
+  ],
+  "sndr_yield_cv10": [
+   0.5321,
+   0.6662
+  ],
+  "sig_db_assumed": 0.745,
+  "trim_err27_sigma_avg_mV": 0.2082453878945349,
+  "trim_errm40_sigma_avg_mV": 0.37776950528137654,
+  "idd_uA": 135,
+  "area_k_um2": 103
+ },
+ "x2": {
+  "sndr109_worst_dB": [
+   85.76,
+   85.91
+  ],
+  "margin_dB": [
+   0.76,
+   0.91
+  ],
+  "sndr_yield_cv10": [
+   0.8461,
+   0.889
+  ],
+  "sig_db_assumed": 0.745,
+  "trim_err27_sigma_avg_mV": 0.1472517259310486,
+  "trim_errm40_sigma_avg_mV": 0.26712337890994864,
+  "idd_uA": 250,
+  "area_k_um2": 145
+ },
+ "x4": {
+  "sndr109_worst_dB": [
+   86.15,
+   86.23
+  ],
+  "margin_dB": [
+   1.15,
+   1.23
+  ],
+  "sndr_yield_cv10": [
+   0.9386,
+   0.9506
+  ],
+  "sig_db_assumed": 0.745,
+  "trim_err27_sigma_avg_mV": 0.10412269394726745,
+  "trim_errm40_sigma_avg_mV": 0.18888475264068827,
+  "idd_uA": 499,
+  "area_k_um2": 289
+ },
+ "s14_sndr_x2_tt_est_dB": 85.69,
+ "s14_sndr_x4_tt_est_dB": 86.11,
+ "startup": {
+  "start110_x1_ffm40_r1": {
+   "started": true,
+   "nb_peak_max_mV": 39.934630000000084,
+   "vref_final": [
+    1.2037
+   ],
+   "st_episodes": [
+    6
+   ],
+   "vout_final": 1.1355,
+   "vout_pp_mV": 87.124,
+   "settle_us": 401,
+   "idd_uA": 138,
+   "idd_peak_uA": 576
+  },
+  "start110_x1_ffm40_r50": {
+   "started": true,
+   "nb_peak_max_mV": 40.37306500000004,
+   "vref_final": [
+    1.2037
+   ],
+   "st_episodes": [
+    5
+   ],
+   "vout_final": 1.1703,
+   "vout_pp_mV": 72.871,
+   "settle_us": 450,
+   "idd_uA": 138,
+   "idd_peak_uA": 621
+  },
+  "start110_x1_ffm40_r1000": {
+   "started": true,
+   "nb_peak_max_mV": 28.33367000000009,
+   "vref_final": [
+    1.2038
+   ],
+   "st_episodes": [
+    1
+   ],
+   "vout_final": 1.2028,
+   "vout_pp_mV": 1.823,
+   "settle_us": 1337,
+   "idd_uA": 138,
+   "idd_peak_uA": 273
+  },
+  "start110_x2_ffm40_r1": {
+   "started": true,
+   "nb_peak_max_mV": 46.601190000000074,
+   "vref_final": [
+    1.2038,
+    1.2038
+   ],
+   "st_episodes": [
+    6,
+    6
+   ],
+   "vout_final": 1.179,
+   "vout_pp_mV": 41.593,
+   "settle_us": 401,
+   "idd_uA": 261,
+   "idd_peak_uA": 1138
+  },
+  "start110_x2_ffm40_r50": {
+   "started": true,
+   "nb_peak_max_mV": 40.81804499999997,
+   "vref_final": [
+    1.2038,
+    1.2038
+   ],
+   "st_episodes": [
+    6,
+    6
+   ],
+   "vout_final": 1.1938,
+   "vout_pp_mV": 33.673,
+   "settle_us": 450,
+   "idd_uA": 261,
+   "idd_peak_uA": 1017
+  },
+  "start110_x2_ffm40_r1000": {
+   "started": true,
+   "nb_peak_max_mV": 8.250300000000044,
+   "vref_final": [
+    1.2038,
+    1.2038
+   ],
+   "st_episodes": [
+    1,
+    1
+   ],
+   "vout_final": 1.2043,
+   "vout_pp_mV": 0.102,
+   "settle_us": 1102,
+   "idd_uA": 261,
+   "idd_peak_uA": 355
+  },
+  "start110_x4_ffm40_r1": {
+   "started": true,
+   "nb_peak_max_mV": 42.2842699999999,
+   "vref_final": [
+    1.2038,
+    1.2038,
+    1.2038,
+    1.2038
+   ],
+   "st_episodes": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "vout_final": 1.1898,
+   "vout_pp_mV": 25.523,
+   "settle_us": 401,
+   "idd_uA": 509,
+   "idd_peak_uA": 2271
+  },
+  "start110_x4_ffm40_r50": {
+   "started": true,
+   "nb_peak_max_mV": 41.458600000000125,
+   "vref_final": [
+    1.2038,
+    1.2038,
+    1.2038,
+    1.2038
+   ],
+   "st_episodes": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "vout_final": 1.1983,
+   "vout_pp_mV": 21.133,
+   "settle_us": 450,
+   "idd_uA": 509,
+   "idd_peak_uA": 2044
+  },
+  "start110_x4_ffm40_r1000": {
+   "started": true,
+   "nb_peak_max_mV": 33.40841999999999,
+   "vref_final": [
+    1.2038,
+    1.2038,
+    1.2038,
+    1.2038
+   ],
+   "st_episodes": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "vout_final": 1.2043,
+   "vout_pp_mV": 0.149,
+   "settle_us": 1180,
+   "idd_uA": 509,
+   "idd_peak_uA": 602
+  },
+  "start110_x1_ffm40_r5000": {
+   "started": true,
+   "nb_peak_max_mV": 11.09720000000003,
+   "vref_final": [
+    1.2038
+   ],
+   "st_episodes": [
+    0
+   ],
+   "vout_final": 1.2043,
+   "vout_pp_mV": 0.115,
+   "settle_us": 3485,
+   "idd_uA": 138,
+   "idd_peak_uA": 231
+  },
+  "start110_x2_ffm40_r50_s801": {
+   "started": true,
+   "nb_peak_max_mV": 40.85014000000009,
+   "vref_final": [
+    1.2044,
+    1.2057
+   ],
+   "st_episodes": [
+    5,
+    5
+   ],
+   "vout_final": 1.1963,
+   "vout_pp_mV": 34.097,
+   "settle_us": 450,
+   "idd_uA": 261,
+   "idd_peak_uA": 996
+  },
+  "start110_x2_ffm40_r50_s802": {
+   "started": true,
+   "nb_peak_max_mV": 42.128685,
+   "vref_final": [
+    1.2003,
+    1.2035
+   ],
+   "st_episodes": [
+    5,
+    7
+   ],
+   "vout_final": 1.1927,
+   "vout_pp_mV": 34.926,
+   "settle_us": 450,
+   "idd_uA": 263,
+   "idd_peak_uA": 923
+  },
+  "start110_x2_ffm40_r50_s803": {
+   "started": true,
+   "nb_peak_max_mV": 41.4827499999999,
+   "vref_final": [
+    1.2027,
+    1.2027
+   ],
+   "st_episodes": [
+    6,
+    5
+   ],
+   "vout_final": 1.1955,
+   "vout_pp_mV": 33.196,
+   "settle_us": 450,
+   "idd_uA": 261,
+   "idd_peak_uA": 843
+  },
+  "start110_x2_ffm40_r50_s804": {
+   "started": true,
+   "nb_peak_max_mV": 41.14659999999981,
+   "vref_final": [
+    1.2044,
+    1.2034
+   ],
+   "st_episodes": [
+    5,
+    6
+   ],
+   "vout_final": 1.1959,
+   "vout_pp_mV": 33.725,
+   "settle_us": 450,
+   "idd_uA": 262,
+   "idd_peak_uA": 1252
+  },
+  "start110_x2_ffm40_r50_s805": {
+   "started": true,
+   "nb_peak_max_mV": 40.479624999999906,
+   "vref_final": [
+    1.206,
+    1.2059
+   ],
+   "st_episodes": [
+    6,
+    6
+   ],
+   "vout_final": 1.1936,
+   "vout_pp_mV": 34.407,
+   "settle_us": 450,
+   "idd_uA": 262,
+   "idd_peak_uA": 966
+  },
+  "start110_x2_ffm40_r50_s806": {
+   "started": true,
+   "nb_peak_max_mV": 41.79083500000003,
+   "vref_final": [
+    1.2074,
+    1.204
+   ],
+   "st_episodes": [
+    6,
+    6
+   ],
+   "vout_final": 1.1977,
+   "vout_pp_mV": 34.694,
+   "settle_us": 450,
+   "idd_uA": 262,
+   "idd_peak_uA": 952
+  },
+  "start110_x2_ffm40_r50_s807": {
+   "started": true,
+   "nb_peak_max_mV": 41.57674,
+   "vref_final": [
+    1.2063,
+    1.2073
+   ],
+   "st_episodes": [
+    7,
+    6
+   ],
+   "vout_final": 1.1974,
+   "vout_pp_mV": 36.364,
+   "settle_us": 450,
+   "idd_uA": 262,
+   "idd_peak_uA": 644
+  },
+  "start110_x2_ffm40_r50_s808": {
+   "started": true,
+   "nb_peak_max_mV": 38.48824499999992,
+   "vref_final": [
+    1.2053,
+    1.2086
+   ],
+   "st_episodes": [
+    5,
+    7
+   ],
+   "vout_final": 1.1979,
+   "vout_pp_mV": 33.975,
+   "settle_us": 450,
+   "idd_uA": 262,
+   "idd_peak_uA": 715
+  },
+  "start110_x2_ssm40_r50": {
+   "started": true,
+   "nb_peak_max_mV": 27.51764000000012,
+   "vref_final": [
+    1.2087,
+    1.2087
+   ],
+   "st_episodes": [
+    2,
+    2
+   ],
+   "vout_final": 1.1921,
+   "vout_pp_mV": 52.593,
+   "settle_us": 450,
+   "idd_uA": 177,
+   "idd_peak_uA": 1259
+  },
+  "start110_x2_ss105_r50": {
+   "started": true,
+   "nb_peak_max_mV": 14.86860499999998,
+   "vref_final": [
+    1.2127,
+    1.2127
+   ],
+   "st_episodes": [
+    2,
+    2
+   ],
+   "vout_final": 1.2029,
+   "vout_pp_mV": 33.4,
+   "settle_us": 450,
+   "idd_uA": 259,
+   "idd_peak_uA": 462
+  }
+ }
+}
