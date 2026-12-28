@@ -1,0 +1,12 @@
+Mission118 BG118_AUX KLayout foundry DRC (gf180mcu.drc, metal_level=4LM mim_option=B metal_top=11K)
+Command: shim/klayout -b -r $PDK/libs.tech/klayout/tech/drc/gf180mcu.drc -rd input=bg118_aux.gds -rd report=drc_aux.lyrdb -rd topcell=BG118_AUX -rd metal_level=4LM -rd mim_option=B -rd metal_top=11K
+2026-12-28 15:35:47 +0000: Memory Usage (428388K) : MIM Option selected: B
+2026-12-28 15:35:47 +0000: Memory Usage (428388K) : metal_level selected: 4LM
+2026-12-28 15:35:51 +0000: Memory Usage (470268K) : DRC RESULT: FAILURE (11 violation(s))
+2026-12-28 15:35:51 +0000: Memory Usage (470396K) :   'DCF.1a'             :     6 violation(s)
+2026-12-28 15:35:51 +0000: Memory Usage (470396K) :   'DCF.1b'             :     1 violation(s)
+2026-12-28 15:35:51 +0000: Memory Usage (470396K) :   'M1.4'               :     1 violation(s)
+2026-12-28 15:35:51 +0000: Memory Usage (470396K) :   'M2.4'               :     1 violation(s)
+2026-12-28 15:35:51 +0000: Memory Usage (470396K) :   'PL.8'               :     1 violation(s)
+2026-12-28 15:35:51 +0000: Memory Usage (470396K) :   'V3.4a'              :     1 violation(s)
+Geometry violations: 0. Remaining 11 are density/fill only: DCF.1a x6, DCF.1b x1, M1.4 x1, M2.4 x1, PL.8 x1, V3.4a x1.

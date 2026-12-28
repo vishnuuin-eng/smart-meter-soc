@@ -1,0 +1,109 @@
+* Mission118 BG118_NOTCHBUF augmented as-laid netlist (incl dummies)
+* buf104_chop2 + bias_gen_buf + SC notch + post SC averaging
+.subckt BG118_NOTCHBUF vdd vss vrefA vrefB vout vnotch vbuf cks1 cks2 cks3 cksb1 cksb2 cksb3 cksh ckshb bch bchb ckq1 ckq2 ckqb1 ckqb2 ckqh ckqhb
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=160u l=4u
+Mmp1 d1 vnotch nt nt pfet_03v3 w=240u l=4u
+Mmp2 d2 vbuf nt nt pfet_03v3 w=240u l=4u
+Mmnf1 d1 pb_fold vss vss nfet_03v3 w=100u l=4u
+Mmnf2 d2 pb_fold vss vss nfet_03v3 w=100u l=4u
+Mmnc1 e1 nb_cascn nd1 vss nfet_03v3 w=20u l=8u
+Mmnc2 e2 nb_cascn nd2 vss nfet_03v3 w=20u l=8u
+Mmpref nb nb vdd vdd pfet_03v3 w=20u l=4u
+Mmpout no nb vdd vdd pfet_03v3 w=20u l=4u
+Mmpc1 na na nb nb pfet_03v3 w=60u l=8u
+Mmpc2 vbuf_b na no no pfet_03v3 w=60u l=8u
+Mcb1 d1 bch nd1 vss nfet_03v3 w=10u l=0.5u
+Mcb2 d2 bchb nd1 vss nfet_03v3 w=10u l=0.5u
+Mcb3 d2 bch nd2 vss nfet_03v3 w=10u l=0.5u
+Mcb4 d1 bchb nd2 vss nfet_03v3 w=10u l=0.5u
+Mco1 e1 bch na vss nfet_03v3 w=10u l=0.5u
+Mco2 e2 bchb na vss nfet_03v3 w=10u l=0.5u
+Mco3 e2 bch vbuf_b vss nfet_03v3 w=10u l=0.5u
+Mco4 e1 bchb vbuf_b vss nfet_03v3 w=10u l=0.5u
+Mcbd1 d1 bchb d1 vss nfet_03v3 w=5u l=0.5u
+Mcbd2 d2 bchb d2 vss nfet_03v3 w=5u l=0.5u
+Mmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=20u l=4u
+Mmbnr pb_fold pb_fold vss vss nfet_03v3 w=20u l=4u
+Mmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=80u l=8u
+Mmbnref nx pb_fold vss vss nfet_03v3 w=20u l=4u
+MsmpA1n vrefA cks1 csA1 vss nfet_03v3 w=2u l=0.5u
+MsmpA1p vrefA cksb1 csA1 vdd pfet_03v3 w=4u l=0.5u
+MshrA1n csA1 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrA1p csA1 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpA1n csA1 cksb1 csA1 vss nfet_03v3 w=1u l=0.5u
+MdsmpA1p csA1 cks1 csA1 vdd pfet_03v3 w=2u l=0.5u
+MsmpA2n vrefA cks2 csA2 vss nfet_03v3 w=2u l=0.5u
+MsmpA2p vrefA cksb2 csA2 vdd pfet_03v3 w=4u l=0.5u
+MshrA2n csA2 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrA2p csA2 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpA2n csA2 cksb2 csA2 vss nfet_03v3 w=1u l=0.5u
+MdsmpA2p csA2 cks2 csA2 vdd pfet_03v3 w=2u l=0.5u
+MsmpA3n vrefA cks3 csA3 vss nfet_03v3 w=2u l=0.5u
+MsmpA3p vrefA cksb3 csA3 vdd pfet_03v3 w=4u l=0.5u
+MshrA3n csA3 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrA3p csA3 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpA3n csA3 cksb3 csA3 vss nfet_03v3 w=1u l=0.5u
+MdsmpA3p csA3 cks3 csA3 vdd pfet_03v3 w=2u l=0.5u
+MsmpB1n vrefB cks1 csB1 vss nfet_03v3 w=2u l=0.5u
+MsmpB1p vrefB cksb1 csB1 vdd pfet_03v3 w=4u l=0.5u
+MshrB1n csB1 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrB1p csB1 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpB1n csB1 cksb1 csB1 vss nfet_03v3 w=1u l=0.5u
+MdsmpB1p csB1 cks1 csB1 vdd pfet_03v3 w=2u l=0.5u
+MsmpB2n vrefB cks2 csB2 vss nfet_03v3 w=2u l=0.5u
+MsmpB2p vrefB cksb2 csB2 vdd pfet_03v3 w=4u l=0.5u
+MshrB2n csB2 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrB2p csB2 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpB2n csB2 cksb2 csB2 vss nfet_03v3 w=1u l=0.5u
+MdsmpB2p csB2 cks2 csB2 vdd pfet_03v3 w=2u l=0.5u
+MsmpB3n vrefB cks3 csB3 vss nfet_03v3 w=2u l=0.5u
+MsmpB3p vrefB cksb3 csB3 vdd pfet_03v3 w=4u l=0.5u
+MshrB3n csB3 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrB3p csB3 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpB3n csB3 cksb3 csB3 vss nfet_03v3 w=1u l=0.5u
+MdsmpB3p csB3 cks3 csB3 vdd pfet_03v3 w=2u l=0.5u
+Mdshr_n_agg vnotch ckshb vnotch vss nfet_03v3 w=6u l=0.5u
+Mdshr_p_agg vnotch cksh vnotch vdd pfet_03v3 w=12u l=0.5u
+Mqsmp1n vbuf ckq1 cq1 vss nfet_03v3 w=1u l=0.5u
+Mqsmp1p vbuf ckqb1 cq1 vdd pfet_03v3 w=2u l=0.5u
+Mqshr1n cq1 ckqh vout vss nfet_03v3 w=1u l=0.5u
+Mqshr1p cq1 ckqhb vout vdd pfet_03v3 w=2u l=0.5u
+Mdqsmp1n cq1 ckqb1 cq1 vss nfet_03v3 w=0.5u l=0.5u
+Mdqsmp1p cq1 ckq1 cq1 vdd pfet_03v3 w=1u l=0.5u
+Mqsmp2n vbuf ckq2 cq2 vss nfet_03v3 w=1u l=0.5u
+Mqsmp2p vbuf ckqb2 cq2 vdd pfet_03v3 w=2u l=0.5u
+Mqshr2n cq2 ckqh vout vss nfet_03v3 w=1u l=0.5u
+Mqshr2p cq2 ckqhb vout vdd pfet_03v3 w=2u l=0.5u
+Mdqsmp2n cq2 ckqb2 cq2 vss nfet_03v3 w=0.5u l=0.5u
+Mdqsmp2p cq2 ckq2 cq2 vdd pfet_03v3 w=1u l=0.5u
+Mdqshr_n_agg vout ckqhb vout vss nfet_03v3 w=1u l=0.5u
+Mdqshr_p_agg vout ckqh vout vdd pfet_03v3 w=2u l=0.5u
+Mdum_fold vss vss vss vss nfet_03v3 w=40u l=4u
+Mdum_casc_vss vss vss vss vss nfet_03v3 w=160u l=8u
+Mdum_l05_n vss vss vss vss nfet_03v3 w=20u l=0.5u
+Mdum_l05_p vdd vdd vdd vdd pfet_03v3 w=20u l=0.5u
+Mdum_pair nt nt nt nt pfet_03v3 w=80u l=4u
+Mdum_tail vdd vdd vdd vdd pfet_03v3 w=40u l=4u
+Mdum_mpc_nb nb nb nb nb pfet_03v3 w=40u l=8u
+Mdum_mpc_no no no no no pfet_03v3 w=40u l=8u
+CcsA1 csA1 vss cap_mim_2f0fF l=50u w=50u
+CcsA2 csA2 vss cap_mim_2f0fF l=50u w=50u
+CcsA3 csA3 vss cap_mim_2f0fF l=50u w=50u
+CcsB1 csB1 vss cap_mim_2f0fF l=50u w=50u
+CcsB2 csB2 vss cap_mim_2f0fF l=50u w=50u
+CcsB3 csB3 vss cap_mim_2f0fF l=50u w=50u
+CChold vnotch vss cap_mim_2f0fF l=100u w=100u
+CCdec vbuf vss cap_mim_2f0fF l=100u w=100u
+CCq1 cq1 vss cap_mim_2f0fF l=100u w=50u
+CCq2 cq2 vss cap_mim_2f0fF l=100u w=50u
+CChold2 vout vss cap_mim_2f0fF l=100u w=100u
+Rnb nb_cascn vdd vss 1329000 ppolyf_u_3k L=443U W=1U
+Rpb pb_tail vss vss 2550000 ppolyf_u_3k L=850U W=1U
+Rnb2 vdd pb_fold vss 2550000 ppolyf_u_3k L=850U W=1U
+Riso vbuf_b vbuf vdd 2992.5 ppolyf_u L=17.1U W=2U
+Rrnbdum vss vss vss 110700 ppolyf_u_3k L=73.8U W=2U
+Rresdum vss vss vss 212500 ppolyf_u_3k L=212.5U W=3U
+Rrisodum vdd vdd vdd 2992.5 ppolyf_u L=17.1U W=2U
+Dant_ckq1 vss ckq1 diode_nd2ps_03v3 AREA=4p PJ=8u
+Dant_ckq2 vss ckq2 diode_nd2ps_03v3 AREA=4p PJ=8u
+.ends BG118_NOTCHBUF

@@ -1,0 +1,317 @@
+{
+ "cell": "BG118_AUX",
+ "bands": {
+  "MOS_A_CHOP": {
+   "y": 12.0,
+   "channel_y": 19.6,
+   "nets": 15
+  },
+  "MOS_B_STARTUP": {
+   "y": 40.6,
+   "channel_y": 48.2,
+   "nets": 15
+  },
+  "RESISTORS": {
+   "y": 70.2,
+   "channel_y": 115.0,
+   "nets": 8
+  },
+  "CAPS": {
+   "y": 138.0,
+   "channel_y": 124.0,
+   "nets": 8
+  }
+ },
+ "groups": {
+  "CHB": {
+   "L": 0.5,
+   "pmos": false,
+   "fingers": 12,
+   "w_um": 33.85,
+   "x": 10.0,
+   "y": 12.0,
+   "Wmax": 5
+  },
+  "CHIN": {
+   "L": 0.5,
+   "pmos": false,
+   "fingers": 8,
+   "w_um": 22.45,
+   "x": 52.0,
+   "y": 12.0,
+   "Wmax": 1
+  },
+  "CHIP": {
+   "L": 0.5,
+   "pmos": true,
+   "fingers": 8,
+   "w_um": 22.45,
+   "x": 82.0,
+   "y": 12.0,
+   "Wmax": 2
+  },
+  "MVBN": {
+   "L": 30.0,
+   "pmos": false,
+   "fingers": 3,
+   "w_um": 96.7,
+   "x": 112.0,
+   "y": 12.0,
+   "Wmax": 0.5
+  },
+  "RSEEDB": {
+   "seg_len": 25.0,
+   "rows": 7,
+   "x": 216.0,
+   "y": 8.0,
+   "h_um": 25.2,
+   "active_segs": 5
+  },
+  "RDDET": {
+   "seg_len": 10.0,
+   "rows": 3,
+   "x": 256.0,
+   "y": 8.0,
+   "h_um": 10.8,
+   "active_segs": 1
+  },
+  "NMOS1": {
+   "L": 1.0,
+   "pmos": false,
+   "fingers": 9,
+   "w_um": 29.8,
+   "x": 10.0,
+   "y": 40.6,
+   "Wmax": 5
+  },
+  "PMOS1": {
+   "L": 1.0,
+   "pmos": true,
+   "fingers": 11,
+   "w_um": 57.3,
+   "x": 48.0,
+   "y": 40.6,
+   "Wmax": 2
+  },
+  "SUP": {
+   "L": 20.0,
+   "pmos": true,
+   "fingers": 3,
+   "w_um": 66.7,
+   "x": 118.0,
+   "y": 40.6,
+   "Wmax": 0.5
+  },
+  "SSEED": {
+   "L": 8.0,
+   "pmos": false,
+   "fingers": 3,
+   "w_um": 30.7,
+   "x": 192.0,
+   "y": 40.6,
+   "Wmax": 0.5
+  },
+  "RSEEDA": {
+   "seg_len": 25.0,
+   "rows": 7,
+   "x": 232.0,
+   "y": 36.6,
+   "h_um": 25.2,
+   "active_segs": 5
+  },
+  "RSEEDPG_A": {
+   "seg_len": 50.0,
+   "rows": 12,
+   "x": 14.0,
+   "y": 70.2,
+   "h_um": 43.2,
+   "active_segs": 10
+  },
+  "RSEEDPG_B": {
+   "seg_len": 50.0,
+   "rows": 12,
+   "x": 78.0,
+   "y": 70.2,
+   "h_um": 43.2,
+   "active_segs": 10
+  },
+  "RSEEDC": {
+   "seg_len": 37.5,
+   "rows": 12,
+   "x": 148.0,
+   "y": 70.2,
+   "h_um": 43.2,
+   "active_segs": 10
+  },
+  "RSEED2": {
+   "seg_len": 34.5,
+   "rows": 12,
+   "x": 206.0,
+   "y": 70.2,
+   "h_um": 43.2,
+   "active_segs": 10
+  }
+ },
+ "caps": {
+  "Cnb": {
+   "x": 10.0,
+   "y": 138.0,
+   "w_um": 100,
+   "h_um": 5,
+   "top": "nb",
+   "bot": "vss"
+  },
+  "Cst": {
+   "x": 117.2,
+   "y": 138.0,
+   "w_um": 25,
+   "h_um": 5,
+   "top": "st",
+   "bot": "vss"
+  },
+  "Cpg": {
+   "x": 224.4,
+   "y": 138.0,
+   "w_um": 50,
+   "h_um": 30,
+   "top": "pg",
+   "bot": "vdd"
+  },
+  "Cnt1": {
+   "x": 10.0,
+   "y": 149.2,
+   "w_um": 100,
+   "h_um": 100,
+   "top": "nt1",
+   "bot": "vss"
+  },
+  "Cnt2": {
+   "x": 117.2,
+   "y": 149.2,
+   "w_um": 100,
+   "h_um": 100,
+   "top": "nt2",
+   "bot": "vss"
+  },
+  "Cvref": {
+   "x": 224.4,
+   "y": 174.2,
+   "w_um": 50,
+   "h_um": 70,
+   "top": "vref",
+   "bot": "vss"
+  }
+ },
+ "spine_tracks": 18,
+ "spine_x": [
+  130.0,
+  149.8
+ ],
+ "bbox_um": [
+  1.6,
+  1.6,
+  282.4,
+  256.8
+ ],
+ "width_um": 280.8,
+ "height_um": 255.2,
+ "area_um2": 71660,
+ "aspect_ratio": 1.1,
+ "cap_list": [
+  {
+   "name": "Cnb",
+   "top_net": "nb",
+   "bot_net": "vss",
+   "w_um": 100,
+   "h_um": 5,
+   "area_um2": 500,
+   "cap_pf": 1.0,
+   "x": 10.0,
+   "y": 138.0
+  },
+  {
+   "name": "Cst",
+   "top_net": "st",
+   "bot_net": "vss",
+   "w_um": 25,
+   "h_um": 5,
+   "area_um2": 125,
+   "cap_pf": 0.25,
+   "x": 117.2,
+   "y": 138.0
+  },
+  {
+   "name": "Cpg",
+   "top_net": "pg",
+   "bot_net": "vdd",
+   "w_um": 50,
+   "h_um": 30,
+   "area_um2": 1500,
+   "cap_pf": 3.0,
+   "x": 224.4,
+   "y": 138.0
+  },
+  {
+   "name": "Cnt1",
+   "top_net": "nt1",
+   "bot_net": "vss",
+   "w_um": 100,
+   "h_um": 100,
+   "area_um2": 10000,
+   "cap_pf": 20.0,
+   "x": 10.0,
+   "y": 149.2
+  },
+  {
+   "name": "Cnt2",
+   "top_net": "nt2",
+   "bot_net": "vss",
+   "w_um": 100,
+   "h_um": 100,
+   "area_um2": 10000,
+   "cap_pf": 20.0,
+   "x": 117.2,
+   "y": 149.2
+  },
+  {
+   "name": "Cvref",
+   "top_net": "vref",
+   "bot_net": "vss",
+   "w_um": 50,
+   "h_um": 70,
+   "area_um2": 3500,
+   "cap_pf": 7.0,
+   "x": 224.4,
+   "y": 174.2
+  }
+ ],
+ "device_count": 61,
+ "active_device_count": 38,
+ "dummy_device_count": 23,
+ "pins": [
+  "vdd",
+  "vss",
+  "vref",
+  "nt1",
+  "nt2",
+  "pg",
+  "nb",
+  "vbc",
+  "gsin1",
+  "gsin2",
+  "snd1",
+  "snd2",
+  "ssc1",
+  "ssc2",
+  "ch",
+  "chb",
+  "st",
+  "stb"
+ ],
+ "COMP_cov_pct": 2.93,
+ "POLY_cov_pct": 4.34,
+ "M1_cov_pct": 3.4,
+ "M2_cov_pct": 1.7,
+ "M3_cov_pct": 41.37,
+ "M4_cov_pct": 36.98
+}
