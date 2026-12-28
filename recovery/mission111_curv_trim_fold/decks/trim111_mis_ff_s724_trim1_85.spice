@@ -1,0 +1,73 @@
+m111_trim111_mis_ff_s724_trim1_85
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ff
+.options temp=85 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.options seed=724
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission111_curv_trim_fold/src/bg099_hys.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission111_curv_trim_fold/src/bg099_chop.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission111_curv_trim_fold/src/bg109_dac_attstandwl3.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission111_curv_trim_fold/src/por091.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission111_curv_trim_fold/src/ref_buf104.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission111_curv_trim_fold/src/bg111_r2s15.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission111_curv_trim_fold/src/bg109_ptat_att3stand2.spice
+Vdd vdd 0 3.3
+Vph1 ph1 0 0
+Vph2 ph2 0 3.3
+Vph3 ph3 0 3.3
+Vsch sch 0 3.3
+Vschb schb 0 0
+XbgA vdd 0 vrefA ibpA ibnA icp1A icn2A ph1 ph2 ph3 sch schb bg111_r2s15
+Cnt1A xbgA.nt1 0 20p
+Cnt2A xbgA.nt2 0 20p
+VsibpA ibpA ibpxA 0
+VsicpA icp1A icp1xA 0
+VsibnA ibnxA ibnA 0
+VsicnA icn2xA icn2A 0
+Xldp1A ibpxA ibpxA vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2A icp1xA icp1xA vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1A ibnxA ibnxA 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2A icn2xA icn2xA 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+RrefA vrefA 0 100meg
+XdacA vdd 0 vrefA sA0 sAb0 sA1 sAb1 sA2 sAb2 sA3 sAb3 sA4 sAb4 sA5 sAb5 sA6 sAb6 sA7 sAb7 bg109_dac_attstandwl3 standw=14.705u outw=6u rzlen=33u cgplen=160u
+VsA0 sA0 0 0.0
+VsAb0 sAb0 0 3.3
+VsA1 sA1 0 0.0
+VsAb1 sAb1 0 3.3
+VsA2 sA2 0 0.0
+VsAb2 sAb2 0 3.3
+VsA3 sA3 0 3.3
+VsAb3 sAb3 0 0.0
+VsA4 sA4 0 0.0
+VsAb4 sAb4 0 3.3
+VsA5 sA5 0 0.0
+VsAb5 sAb5 0 3.3
+VsA6 sA6 0 0.0
+VsAb6 sAb6 0 3.3
+VsA7 sA7 0 3.3
+VsAb7 sAb7 0 0.0
+XptatA vdd 0 vrefA xbgA.pg xbgA.vbc tA0 tAb0 tA1 tAb1 tA2 tAb2 tA3 tAb3 tA4 tAb4 tA5 tAb5 bg109_ptat_att3stand2 standk=6.405
+VtA0 tA0 0 3.3
+VtAb0 tAb0 0 0.0
+VtA1 tA1 0 0.0
+VtAb1 tAb1 0 3.3
+VtA2 tA2 0 3.3
+VtAb2 tAb2 0 0.0
+VtA3 tA3 0 0.0
+VtAb3 tAb3 0 3.3
+VtA4 tA4 0 0.0
+VtAb4 tAb4 0 3.3
+VtA5 tA5 0 0.0
+VtAb5 tAb5 0 3.3
+.nodeset v(vrefA)=1.216 v(xbgA.nt1)=0.71 v(xbgA.nt2)=0.71 v(xbgA.pg)=2.36 v(xdacA.vr)=1.216 v(xdacA.gp)=2.4 v(xdacA.na)=0.67 v(xdacA.nb)=0.67 v(xdacA.gn)=0.67 v(xdacA.gnb)=0.67 v(xdacA.nbc)=1.53 v(xdacA.gpc)=1.70 v(xdacA.tail)=0.35 v(xdacA.dl)=2.5 v(xptatA.na)=0.67 v(xptatA.nb)=0.67 v(xptatA.gn)=0.67 v(xptatA.gnb)=0.67 v(xptatA.nbc)=1.53
+CvrefA vrefA 0 47p
+.control
+op
+print v(vrefA) i(vdd) v(xbgA.st) v(xbgA.nb) v(xbgA.pg)
+.endc
+.end
