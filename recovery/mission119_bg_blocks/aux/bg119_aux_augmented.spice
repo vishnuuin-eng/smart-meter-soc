@@ -1,0 +1,68 @@
+* Mission119 BG119_AUX augmented as-laid netlist (same devices as BG118_AUX)
+* Xseedd bulk=vss as laid (schematic seedm, retained). Rseedpg split
+* serpentine halves joined via internal net rpgm (bus). Caps drawn as
+* cap_mim_2f0_m3m4_noshield (c_length/c_width = top-plate dims in info
+* json); deck extracts cap_mim_2f0fF A/P, recorded below bot top.
+.subckt BG119_AUX vdd vss vref nt1 nt2 pg nb vbc gsin1 gsin2 snd1 snd2 ssc1 ssc2 ch chb st stb
+MDUMchb vss vss vss vss nfet_03v3 w=20.0u l=0.5u
+Mchb1 snd1 ch ssc1 vss nfet_03v3 w=10.0u l=0.5u
+Mchb2 snd2 chb ssc1 vss nfet_03v3 w=10.0u l=0.5u
+Mchb4 snd1 chb ssc2 vss nfet_03v3 w=10.0u l=0.5u
+Mchb3 snd2 ch ssc2 vss nfet_03v3 w=10.0u l=0.5u
+MDUMchin vss vss vss vss nfet_03v3 w=2.0u l=0.5u
+Mchi1n nt2 ch gsin1 vss nfet_03v3 w=1.0u l=0.5u
+Mchi2n nt1 chb gsin1 vss nfet_03v3 w=1.0u l=0.5u
+Mchd1 gsin1 chb gsin1 vss nfet_03v3 w=0.5u l=0.5u
+Mchd2 gsin2 chb gsin2 vss nfet_03v3 w=0.5u l=0.5u
+Mchi4n nt2 chb gsin2 vss nfet_03v3 w=1.0u l=0.5u
+Mchi3n nt1 ch gsin2 vss nfet_03v3 w=1.0u l=0.5u
+MDUMchip vdd vdd vdd vdd pfet_03v3 w=8.0u l=0.5u
+Mchi1p nt2 chb gsin1 vdd pfet_03v3 w=2.0u l=0.5u
+Mchi2p nt1 ch gsin1 vdd pfet_03v3 w=2.0u l=0.5u
+Mchi4p nt2 ch gsin2 vdd pfet_03v3 w=2.0u l=0.5u
+Mchi3p nt1 chb gsin2 vdd pfet_03v3 w=2.0u l=0.5u
+MDUMmvbn vss vss vss vss nfet_03v3 w=1.0u l=30.0u
+Mmvbn vbc vdd vss vss nfet_03v3 w=0.5u l=30.0u
+RRSEEDBdum0 vss vss vss 75000 ppolyf_u_3k L=25.0U W=1.0U
+RRSEEDBdum6 vss vss vss 75000 ppolyf_u_3k L=25.0U W=1.0U
+RRseedB vdd seedB vss 375000 ppolyf_u_3k L=125.0U W=1.0U
+RRDDETdum0 vss vss vss 30000 ppolyf_u_3k L=10.0U W=1.0U
+RRDDETdum2 vss vss vss 30000 ppolyf_u_3k L=10.0U W=1.0U
+RRddet ddet vss vss 30000 ppolyf_u_3k L=10.0U W=1.0U
+MDUMn1 vss vss vss vss nfet_03v3 w=10.0u l=1.0u
+Msdet st vref ddet vss nfet_03v3 w=20.0u l=1.0u
+Mseedd seedp seedp seedm vss nfet_03v3 w=10.0u l=1.0u
+Minvn stb st vss vss nfet_03v3 w=1.0u l=1.0u
+MDUMp1 vdd vdd vdd vdd pfet_03v3 w=2.0u l=1.0u
+Mclamp1 clm clm vdd vdd pfet_03v3 w=0.5u l=1.0u
+Minvp stb st vdd vdd pfet_03v3 w=2.0u l=1.0u
+MseedA nt1 stb seedA seedA pfet_03v3 w=4.0u l=1.0u
+MseedB nt2 stb seedB seedB pfet_03v3 w=4.0u l=1.0u
+MseedC vref stb seedC seedC pfet_03v3 w=4.0u l=1.0u
+Mclamp2 pg pg clm clm pfet_03v3 w=0.5u l=1.0u
+MDUMp1c clm clm clm clm pfet_03v3 w=2.0u l=1.0u
+MDUMsup vdd vdd vdd vdd pfet_03v3 w=1.0u l=20.0u
+Msup st vss vdd vdd pfet_03v3 w=0.5u l=20.0u
+MDUMsseed vss vss vss vss nfet_03v3 w=1.0u l=8.0u
+Msseed seedm st vss vss nfet_03v3 w=0.5u l=8.0u
+RRSEEDAdum0 vss vss vss 75000 ppolyf_u_3k L=25.0U W=1.0U
+RRSEEDAdum6 vss vss vss 75000 ppolyf_u_3k L=25.0U W=1.0U
+RRseedA vdd seedA vss 375000 ppolyf_u_3k L=125.0U W=1.0U
+RRSEEDPG_Adum0 vss vss vss 150000 ppolyf_u_3k L=50.0U W=1.0U
+RRSEEDPG_Adum11 vss vss vss 150000 ppolyf_u_3k L=50.0U W=1.0U
+RRSEEDPG_Bdum0 vss vss vss 150000 ppolyf_u_3k L=50.0U W=1.0U
+RRSEEDPG_Bdum11 vss vss vss 150000 ppolyf_u_3k L=50.0U W=1.0U
+RRseedpg pg seedp vss 3000000 ppolyf_u_3k L=1000.0U W=1.0U
+RRSEEDCdum0 vss vss vss 112500 ppolyf_u_3k L=37.5U W=1.0U
+RRSEEDCdum11 vss vss vss 112500 ppolyf_u_3k L=37.5U W=1.0U
+RRseedC vdd seedC vss 1125000 ppolyf_u_3k L=375.0U W=1.0U
+RRSEED2dum0 vss vss vss 103500 ppolyf_u_3k L=34.5U W=1.0U
+RRSEED2dum11 vss vss vss 103500 ppolyf_u_3k L=34.5U W=1.0U
+RRseed2 vref nt1 vss 1035000 ppolyf_u_3k L=345.0U W=1.0U
+CCnb vss nb cap_mim_2f0fF W=100u L=5u
+CCst vss st cap_mim_2f0fF W=25u L=5u
+CCpg vdd pg cap_mim_2f0fF W=50u L=30u
+CCnt1 vss nt1 cap_mim_2f0fF W=100u L=100u
+CCnt2 vss nt2 cap_mim_2f0fF W=100u L=100u
+CCvref vss vref cap_mim_2f0fF W=50u L=70u
+.ends BG119_AUX

@@ -1,0 +1,588 @@
+{
+ "const": {
+  "nets": {
+   "vdd": {
+    "stub_um": 788.6,
+    "bus_um": 960.3,
+    "trunk_um": 204.5,
+    "cap_fF": 324.2
+   },
+   "vss": {
+    "stub_um": 775.4,
+    "bus_um": 1008.9,
+    "trunk_um": 203.8,
+    "cap_fF": 329.5
+   },
+   "vref": {
+    "stub_um": 35.7,
+    "bus_um": 471.2,
+    "trunk_um": 184.8,
+    "cap_fF": 107.7
+   },
+   "s0": {
+    "stub_um": 17.4,
+    "bus_um": 73.8,
+    "trunk_um": 25.4,
+    "cap_fF": 18.5
+   },
+   "s1": {
+    "stub_um": 18.1,
+    "bus_um": 68.0,
+    "trunk_um": 24.6,
+    "cap_fF": 17.6
+   },
+   "s2": {
+    "stub_um": 18.9,
+    "bus_um": 62.2,
+    "trunk_um": 23.9,
+    "cap_fF": 16.7
+   },
+   "s3": {
+    "stub_um": 19.6,
+    "bus_um": 57.3,
+    "trunk_um": 23.1,
+    "cap_fF": 15.9
+   },
+   "s4": {
+    "stub_um": 18.4,
+    "bus_um": 51.6,
+    "trunk_um": 22.4,
+    "cap_fF": 14.7
+   },
+   "s5": {
+    "stub_um": 19.1,
+    "bus_um": 45.8,
+    "trunk_um": 21.6,
+    "cap_fF": 13.8
+   },
+   "s6": {
+    "stub_um": 15.9,
+    "bus_um": 40.0,
+    "trunk_um": 20.9,
+    "cap_fF": 12.2
+   },
+   "s7": {
+    "stub_um": 16.6,
+    "bus_um": 34.2,
+    "trunk_um": 20.1,
+    "cap_fF": 11.3
+   },
+   "sb0": {
+    "stub_um": 23.4,
+    "bus_um": 78.7,
+    "trunk_um": 19.4,
+    "cap_fF": 19.5
+   },
+   "sb1": {
+    "stub_um": 24.1,
+    "bus_um": 72.9,
+    "trunk_um": 18.6,
+    "cap_fF": 18.6
+   },
+   "sb2": {
+    "stub_um": 24.9,
+    "bus_um": 67.1,
+    "trunk_um": 17.9,
+    "cap_fF": 17.7
+   },
+   "sb3": {
+    "stub_um": 25.6,
+    "bus_um": 61.4,
+    "trunk_um": 17.1,
+    "cap_fF": 16.8
+   },
+   "sb4": {
+    "stub_um": 24.4,
+    "bus_um": 55.6,
+    "trunk_um": 16.4,
+    "cap_fF": 15.6
+   },
+   "sb5": {
+    "stub_um": 25.1,
+    "bus_um": 49.8,
+    "trunk_um": 15.6,
+    "cap_fF": 14.7
+   },
+   "sb6": {
+    "stub_um": 21.9,
+    "bus_um": 44.0,
+    "trunk_um": 14.9,
+    "cap_fF": 13.1
+   },
+   "sb7": {
+    "stub_um": 22.6,
+    "bus_um": 38.2,
+    "trunk_um": 14.1,
+    "cap_fF": 12.2
+   },
+   "dl": {
+    "stub_um": 18.5,
+    "bus_um": 175.4,
+    "trunk_um": 1.8,
+    "cap_fF": 31.6
+   },
+   "vr": {
+    "stub_um": 136.5,
+    "bus_um": 443.7,
+    "trunk_um": 121.8,
+    "cap_fF": 112.6
+   },
+   "tail": {
+    "stub_um": 28.8,
+    "bus_um": 179.3,
+    "trunk_um": 1.8,
+    "cap_fF": 34.1
+   },
+   "nbias": {
+    "stub_um": 47.5,
+    "bus_um": 216.7,
+    "trunk_um": 21.5,
+    "cap_fF": 46.2
+   },
+   "gp": {
+    "stub_um": 139.5,
+    "bus_um": 461.0,
+    "trunk_um": 100.6,
+    "cap_fF": 113.0
+   },
+   "gpcap": {
+    "stub_um": 25.8,
+    "bus_um": 257.6,
+    "trunk_um": 44.1,
+    "cap_fF": 52.0
+   },
+   "gpd": {
+    "stub_um": 198.0,
+    "bus_um": 353.3,
+    "trunk_um": 28.2,
+    "cap_fF": 96.1
+   },
+   "prd": {
+    "stub_um": 157.8,
+    "bus_um": 118.0,
+    "trunk_um": 1.8,
+    "cap_fF": 47.5
+   },
+   "gpcm": {
+    "stub_um": 154.9,
+    "bus_um": 84.5,
+    "trunk_um": 1.8,
+    "cap_fF": 41.7
+   },
+   "gpc": {
+    "stub_um": 238.9,
+    "bus_um": 414.7,
+    "trunk_um": 121.3,
+    "cap_fF": 126.3
+   },
+   "std": {
+    "stub_um": 142.4,
+    "bus_um": 195.8,
+    "trunk_um": 1.8,
+    "cap_fF": 57.2
+   },
+   "d0": {
+    "stub_um": 92.1,
+    "bus_um": 111.6,
+    "trunk_um": 49.7,
+    "cap_fF": 41.4
+   },
+   "d1": {
+    "stub_um": 92.9,
+    "bus_um": 315.8,
+    "trunk_um": 23.2,
+    "cap_fF": 70.5
+   },
+   "d2": {
+    "stub_um": 41.9,
+    "bus_um": 128.3,
+    "trunk_um": 50.4,
+    "cap_fF": 35.1
+   },
+   "d3": {
+    "stub_um": 34.9,
+    "bus_um": 299.4,
+    "trunk_um": 24.0,
+    "cap_fF": 57.5
+   },
+   "d4": {
+    "stub_um": 51.9,
+    "bus_um": 355.5,
+    "trunk_um": 51.2,
+    "cap_fF": 73.4
+   },
+   "d5": {
+    "stub_um": 91.8,
+    "bus_um": 518.5,
+    "trunk_um": 51.2,
+    "cap_fF": 106.7
+   },
+   "d6": {
+    "stub_um": 176.7,
+    "bus_um": 469.2,
+    "trunk_um": 51.2,
+    "cap_fF": 114.0
+   },
+   "d7": {
+    "stub_um": 357.9,
+    "bus_um": 543.5,
+    "trunk_um": 51.2,
+    "cap_fF": 158.6
+   },
+   "c0": {
+    "stub_um": 83.1,
+    "bus_um": 121.5,
+    "trunk_um": 39.4,
+    "cap_fF": 39.9
+   },
+   "c1": {
+    "stub_um": 84.1,
+    "bus_um": 263.6,
+    "trunk_um": 39.4,
+    "cap_fF": 62.8
+   },
+   "c2": {
+    "stub_um": 83.3,
+    "bus_um": 122.1,
+    "trunk_um": 39.4,
+    "cap_fF": 40.0
+   },
+   "c3": {
+    "stub_um": 79.6,
+    "bus_um": 247.1,
+    "trunk_um": 39.4,
+    "cap_fF": 59.4
+   },
+   "c4": {
+    "stub_um": 92.1,
+    "bus_um": 126.2,
+    "trunk_um": 39.4,
+    "cap_fF": 42.3
+   },
+   "c5": {
+    "stub_um": 125.2,
+    "bus_um": 230.7,
+    "trunk_um": 39.4,
+    "cap_fF": 65.0
+   },
+   "c6": {
+    "stub_um": 184.9,
+    "bus_um": 148.4,
+    "trunk_um": 39.4,
+    "cap_fF": 62.5
+   },
+   "c7": {
+    "stub_um": 324.8,
+    "bus_um": 202.4,
+    "trunk_um": 39.4,
+    "cap_fF": 96.4
+   },
+   "na": {
+    "stub_um": 361.0,
+    "bus_um": 115.2,
+    "trunk_um": 1.8,
+    "cap_fF": 83.7
+   },
+   "nb": {
+    "stub_um": 370.0,
+    "bus_um": 110.8,
+    "trunk_um": 1.8,
+    "cap_fF": 84.6
+   },
+   "gn": {
+    "stub_um": 283.8,
+    "bus_um": 420.6,
+    "trunk_um": 97.0,
+    "cap_fF": 132.0
+   },
+   "gnb": {
+    "stub_um": 270.6,
+    "bus_um": 192.8,
+    "trunk_um": 1.8,
+    "cap_fF": 79.8
+   },
+   "nbc": {
+    "stub_um": 251.2,
+    "bus_um": 597.4,
+    "trunk_um": 174.7,
+    "cap_fF": 165.3
+   },
+   "nbd": {
+    "stub_um": 161.3,
+    "bus_um": 113.1,
+    "trunk_um": 1.8,
+    "cap_fF": 47.4
+   },
+   "yb": {
+    "stub_um": 52.6,
+    "bus_um": 212.4,
+    "trunk_um": 1.8,
+    "cap_fF": 43.7
+   },
+   "yo": {
+    "stub_um": 56.0,
+    "bus_um": 207.7,
+    "trunk_um": 1.8,
+    "cap_fF": 43.6
+   }
+  },
+  "total_cap_fF": 3574.2,
+  "density_pct": {
+   "COMP": 15.41,
+   "NWELL": 32.95,
+   "POLY": 18.12,
+   "NPLUS": 7.98,
+   "PPLUS": 25.37,
+   "M1": 7.88,
+   "M2": 3.93,
+   "M3": 13.15,
+   "M4": 6.83
+  },
+  "bbox_area_um2": 74583
+ },
+ "ptat": {
+  "nets": {
+   "vdd": {
+    "stub_um": 262.4,
+    "bus_um": 670.9,
+    "trunk_um": 122.1,
+    "cap_fF": 171.7
+   },
+   "vss": {
+    "stub_um": 574.0,
+    "bus_um": 449.8,
+    "trunk_um": 121.3,
+    "cap_fF": 192.3
+   },
+   "vref": {
+    "stub_um": 11.1,
+    "bus_um": 60.2,
+    "trunk_um": 8.9,
+    "cap_fF": 12.9
+   },
+   "pg": {
+    "stub_um": 76.0,
+    "bus_um": 535.8,
+    "trunk_um": 120.6,
+    "cap_fF": 116.3
+   },
+   "vbc": {
+    "stub_um": 85.0,
+    "bus_um": 266.6,
+    "trunk_um": 72.2,
+    "cap_fF": 68.1
+   },
+   "t0": {
+    "stub_um": 18.0,
+    "bus_um": 130.5,
+    "trunk_um": 71.5,
+    "cap_fF": 34.1
+   },
+   "t1": {
+    "stub_um": 18.8,
+    "bus_um": 124.7,
+    "trunk_um": 70.7,
+    "cap_fF": 33.2
+   },
+   "t2": {
+    "stub_um": 19.5,
+    "bus_um": 119.0,
+    "trunk_um": 70.0,
+    "cap_fF": 32.3
+   },
+   "t3": {
+    "stub_um": 18.3,
+    "bus_um": 113.2,
+    "trunk_um": 69.2,
+    "cap_fF": 31.1
+   },
+   "t4": {
+    "stub_um": 19.0,
+    "bus_um": 107.4,
+    "trunk_um": 68.5,
+    "cap_fF": 30.2
+   },
+   "t5": {
+    "stub_um": 15.8,
+    "bus_um": 101.6,
+    "trunk_um": 67.7,
+    "cap_fF": 28.6
+   },
+   "tb0": {
+    "stub_um": 22.5,
+    "bus_um": 132.7,
+    "trunk_um": 67.0,
+    "cap_fF": 34.7
+   },
+   "tb1": {
+    "stub_um": 23.3,
+    "bus_um": 126.9,
+    "trunk_um": 66.2,
+    "cap_fF": 33.8
+   },
+   "tb2": {
+    "stub_um": 24.0,
+    "bus_um": 121.1,
+    "trunk_um": 65.5,
+    "cap_fF": 32.9
+   },
+   "tb3": {
+    "stub_um": 22.8,
+    "bus_um": 115.4,
+    "trunk_um": 64.7,
+    "cap_fF": 31.6
+   },
+   "tb4": {
+    "stub_um": 23.5,
+    "bus_um": 109.6,
+    "trunk_um": 64.0,
+    "cap_fF": 30.7
+   },
+   "tb5": {
+    "stub_um": 20.3,
+    "bus_um": 103.8,
+    "trunk_um": 63.2,
+    "cap_fF": 29.1
+   },
+   "std": {
+    "stub_um": 60.7,
+    "bus_um": 116.7,
+    "trunk_um": 1.8,
+    "cap_fF": 29.8
+   },
+   "d0": {
+    "stub_um": 159.5,
+    "bus_um": 206.1,
+    "trunk_um": 58.4,
+    "cap_fF": 69.9
+   },
+   "d1": {
+    "stub_um": 153.0,
+    "bus_um": 295.3,
+    "trunk_um": 35.3,
+    "cap_fF": 79.7
+   },
+   "d2": {
+    "stub_um": 67.3,
+    "bus_um": 238.9,
+    "trunk_um": 59.1,
+    "cap_fF": 58.6
+   },
+   "d3": {
+    "stub_um": 52.4,
+    "bus_um": 262.9,
+    "trunk_um": 36.1,
+    "cap_fF": 56.5
+   },
+   "d4": {
+    "stub_um": 77.4,
+    "bus_um": 431.6,
+    "trunk_um": 59.9,
+    "cap_fF": 91.4
+   },
+   "d5": {
+    "stub_um": 129.7,
+    "bus_um": 497.7,
+    "trunk_um": 59.9,
+    "cap_fF": 111.4
+   },
+   "c0": {
+    "stub_um": 98.7,
+    "bus_um": 136.7,
+    "trunk_um": 1.8,
+    "cap_fF": 39.9
+   },
+   "c1": {
+    "stub_um": 98.9,
+    "bus_um": 193.8,
+    "trunk_um": 1.8,
+    "cap_fF": 49.1
+   },
+   "c2": {
+    "stub_um": 97.0,
+    "bus_um": 147.1,
+    "trunk_um": 1.8,
+    "cap_fF": 41.2
+   },
+   "c3": {
+    "stub_um": 87.1,
+    "bus_um": 187.0,
+    "trunk_um": 1.8,
+    "cap_fF": 45.9
+   },
+   "c4": {
+    "stub_um": 110.8,
+    "bus_um": 157.1,
+    "trunk_um": 1.8,
+    "cap_fF": 45.3
+   },
+   "c5": {
+    "stub_um": 150.3,
+    "bus_um": 176.7,
+    "trunk_um": 1.8,
+    "cap_fF": 55.6
+   },
+   "na": {
+    "stub_um": 227.0,
+    "bus_um": 231.9,
+    "trunk_um": 24.8,
+    "cap_fF": 81.4
+   },
+   "nb": {
+    "stub_um": 234.5,
+    "bus_um": 219.6,
+    "trunk_um": 24.8,
+    "cap_fF": 80.8
+   },
+   "gn": {
+    "stub_um": 59.6,
+    "bus_um": 231.0,
+    "trunk_um": 23.3,
+    "cap_fF": 51.0
+   },
+   "gnb": {
+    "stub_um": 59.4,
+    "bus_um": 179.8,
+    "trunk_um": 1.8,
+    "cap_fF": 39.7
+   },
+   "nbc": {
+    "stub_um": 128.3,
+    "bus_um": 181.8,
+    "trunk_um": 47.8,
+    "cap_fF": 58.9
+   },
+   "nbd": {
+    "stub_um": 356.1,
+    "bus_um": 74.8,
+    "trunk_um": 1.8,
+    "cap_fF": 76.3
+   },
+   "yb": {
+    "stub_um": 64.3,
+    "bus_um": 53.5,
+    "trunk_um": 1.8,
+    "cap_fF": 20.4
+   },
+   "yo": {
+    "stub_um": 24.3,
+    "bus_um": 39.3,
+    "trunk_um": 1.8,
+    "cap_fF": 10.9
+   }
+  },
+  "total_cap_fF": 2137.3,
+  "density_pct": {
+   "COMP": 34.14,
+   "NWELL": 33.58,
+   "POLY": 28.08,
+   "NPLUS": 13.73,
+   "PPLUS": 31.31,
+   "M1": 8.35,
+   "M2": 4.79,
+   "M3": 10.35,
+   "M4": 2.33
+  },
+  "bbox_area_um2": 32525
+ }
+}

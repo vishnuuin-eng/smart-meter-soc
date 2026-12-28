@@ -1,0 +1,87 @@
+m119
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission119_bg_blocks/dac/bg119_dac_const_sim.spice
+Vdd vdd 0 PWL(0 0 10u 3.3)
+Vref vref 0 1.216
+Vs0 s0 0 0
+Vs1 s1 0 0
+Vs2 s2 0 0
+Vs3 s3 0 0
+Vs4 s4 0 0
+Vs5 s5 0 0
+Vs6 s6 0 0
+Vs7 s7 0 3.3
+Vsb0 sb0 0 3.3
+Vsb1 sb1 0 3.3
+Vsb2 sb2 0 3.3
+Vsb3 sb3 0 3.3
+Vsb4 sb4 0 3.3
+Vsb5 sb5 0 3.3
+Vsb6 sb6 0 3.3
+Vsb7 sb7 0 0
+Xdac vdd 0 vref s0 s1 s2 s3 s4 s5 s6 s7 sb0 sb1 sb2 sb3 sb4 sb5 sb6 sb7 x.dl x.vr x.tail x.nbias x.gp x.gpcap x.gpd x.prd x.gpcm x.gpc x.std x.d0 x.d1 x.d2 x.d3 x.d4 x.d5 x.d6 x.d7 x.c0 x.c1 x.c2 x.c3 x.c4 x.c5 x.c6 x.c7 x.na x.nb x.gn x.gnb x.nbc x.nbd x.yb x.yo BG119_DAC_CONST
+Cp_vref x.vref 0 107.7f
+Cp_s0 x.s0 0 18.5f
+Cp_s1 x.s1 0 17.6f
+Cp_s2 x.s2 0 16.7f
+Cp_s3 x.s3 0 15.9f
+Cp_s4 x.s4 0 14.7f
+Cp_s5 x.s5 0 13.8f
+Cp_s6 x.s6 0 12.2f
+Cp_s7 x.s7 0 11.3f
+Cp_sb0 x.sb0 0 19.5f
+Cp_sb1 x.sb1 0 18.6f
+Cp_sb2 x.sb2 0 17.7f
+Cp_sb3 x.sb3 0 16.8f
+Cp_sb4 x.sb4 0 15.6f
+Cp_sb5 x.sb5 0 14.7f
+Cp_sb6 x.sb6 0 13.1f
+Cp_sb7 x.sb7 0 12.2f
+Cp_dl x.dl 0 31.6f
+Cp_vr x.vr 0 112.6f
+Cp_tail x.tail 0 34.1f
+Cp_nbias x.nbias 0 46.2f
+Cp_gp x.gp 0 113.0f
+Cp_gpcap x.gpcap 0 52.0f
+Cp_gpd x.gpd 0 96.1f
+Cp_prd x.prd 0 47.5f
+Cp_gpcm x.gpcm 0 41.7f
+Cp_gpc x.gpc 0 126.3f
+Cp_std x.std 0 57.2f
+Cp_d0 x.d0 0 41.4f
+Cp_d1 x.d1 0 70.5f
+Cp_d2 x.d2 0 35.1f
+Cp_d3 x.d3 0 57.5f
+Cp_d4 x.d4 0 73.4f
+Cp_d5 x.d5 0 106.7f
+Cp_d6 x.d6 0 114.0f
+Cp_d7 x.d7 0 158.6f
+Cp_c0 x.c0 0 39.9f
+Cp_c1 x.c1 0 62.8f
+Cp_c2 x.c2 0 40.0f
+Cp_c3 x.c3 0 59.4f
+Cp_c4 x.c4 0 42.3f
+Cp_c5 x.c5 0 65.0f
+Cp_c6 x.c6 0 62.5f
+Cp_c7 x.c7 0 96.4f
+Cp_na x.na 0 83.7f
+Cp_nb x.nb 0 84.6f
+Cp_gn x.gn 0 132.0f
+Cp_gnb x.gnb 0 79.8f
+Cp_nbc x.nbc 0 165.3f
+Cp_nbd x.nbd 0 47.4f
+Cp_yb x.yb 0 43.7f
+Cp_yo x.yo 0 43.6f
+.nodeset v(x.vr)=1.216 v(x.gp)=2.4 v(x.na)=0.67 v(x.nb)=0.67 v(x.gn)=0.67 v(x.gnb)=0.67 v(x.nbc)=1.53 v(x.gpc)=1.70 v(x.tail)=0.35 v(x.dl)=2.5
+.control
+tran 2u 3m uic
+print i(vref) i(vdd) v(x.gp) v(x.vr) v(x.gpc)
+.endc
+.end

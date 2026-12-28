@@ -1,0 +1,52 @@
+* Mission119 BG PTAT trim DAC as-laid augmented LVS netlist
+* bg109_ptat_att3stand2 uw=2.05u standk=6.405
+* NMOS cascode bulk=vss as-laid (schematic gn/yo)
+.subckt BG119_DAC_PTAT vdd vss vref pg vbc t0 t1 t2 t3 t4 t5 tb0 tb1 tb2 tb3 tb4 tb5 std d0 d1 d2 d3 d4 d5 c0 c1 c2 c3 c4 c5 na nb gn gnb nbc nbd yb yo
+Msw0a_0 c0 t0 na vss nfet_03v3 w=2u l=1u
+Msw0b_1 c0 tb0 nb vss nfet_03v3 w=2u l=1u
+Mpdc0_2 c0 vbc d0 d0 pfet_03v3 w=2.05u l=1u
+Msw1a_3 c1 t1 na vss nfet_03v3 w=2u l=1u
+Msw1b_4 c1 tb1 nb vss nfet_03v3 w=2u l=1u
+Mpdc1_5 c1 vbc d1 d1 pfet_03v3 w=4.1u l=1u
+Msw2a_6 c2 t2 na vss nfet_03v3 w=2u l=1u
+Msw2b_7 c2 tb2 nb vss nfet_03v3 w=2u l=1u
+Mpdc2_8 c2 vbc d2 d2 pfet_03v3 w=8.2u l=1u
+Msw3a_9 c3 t3 na vss nfet_03v3 w=4u l=1u
+Msw3b_10 c3 tb3 nb vss nfet_03v3 w=4u l=1u
+Mpdc3_11 c3 vbc d3 d3 pfet_03v3 w=16.4u l=1u
+Msw4a_12 c4 t4 na vss nfet_03v3 w=4u l=1u
+Msw4b_13 c4 tb4 nb vss nfet_03v3 w=4u l=1u
+Mpdc4_14 c4 vbc d4 d4 pfet_03v3 w=32.8u l=1u
+Msw5a_15 c5 t5 na vss nfet_03v3 w=8u l=1u
+Msw5b_16 c5 tb5 nb vss nfet_03v3 w=8u l=1u
+Mpdc5_17 c5 vbc d5 d5 pfet_03v3 w=65.6u l=1u
+MDUM_d0_18 d0 d0 d0 d0 pfet_03v3 w=2.05u l=1u
+Mpd0_19 d0 pg vdd vdd pfet_03v3 w=2.05u l=20u
+MDUM_d1_20 d1 d1 d1 d1 pfet_03v3 w=4.1u l=1u
+Mpd1_21 d1 pg vdd vdd pfet_03v3 w=4.1u l=20u
+Mpd2_22 d2 pg vdd vdd pfet_03v3 w=8.2u l=20u
+Mpd3_23 d3 pg vdd vdd pfet_03v3 w=16.4u l=20u
+Mpd4_24 d4 pg vdd vdd pfet_03v3 w=32.8u l=20u
+Mpd5_25 d5 pg vdd vdd pfet_03v3 w=65.6u l=20u
+Mna_d_26 gn gn vss vss nfet_03v3 w=72u l=6u
+Mnb_d_27 gnb gnb vss vss nfet_03v3 w=72u l=6u
+Mna_c_28 na nbc gn vss nfet_03v3 w=72u l=3u
+Mnb_c_29 nb nbc gnb vss nfet_03v3 w=72u l=3u
+Mnnbc_30 nbc nbc yb vss nfet_03v3 w=3u l=1u
+Mpbnbc_31 nbc vbc nbd nbd pfet_03v3 w=1.7u l=1u
+MDUM_nbd_32 nbd nbd nbd nbd pfet_03v3 w=3.4u l=1u
+Mpnb_33 nbd pg vdd vdd pfet_03v3 w=1.7u l=2u
+Mpstand_34 std pg vdd vdd pfet_03v3 w=13.13u l=40u
+MDUM_std_35 std std std std pfet_03v3 w=26.26u l=2u
+MDUM_vdd_36 vdd vdd vdd vdd pfet_03v3 w=3.4u l=2u
+MDUM_vdd_37 vdd vdd vdd vdd pfet_03v3 w=65.6u l=20u
+MDUM_vdd_38 vdd vdd vdd vdd pfet_03v3 w=26.26u l=40u
+Mnoutc_39 vref nbc yo vss nfet_03v3 w=9u l=3u
+Mpstandc_40 vref vbc std std pfet_03v3 w=13.13u l=2u
+MDUM_vss_41 vss vss vss vss nfet_03v3 w=22u l=1u
+MDUM_vss_42 vss vss vss vss nfet_03v3 w=6u l=2u
+MDUM_vss_43 vss vss vss vss nfet_03v3 w=54u l=3u
+MDUM_vss_44 vss vss vss vss nfet_03v3 w=54u l=6u
+Mnnb_45 yb yb vss vss nfet_03v3 w=3u l=2u
+Mnout_46 yo gn vss vss nfet_03v3 w=9u l=6u
+.ends BG119_DAC_PTAT

@@ -1,0 +1,91 @@
+* Mission119 BG const trim DAC as-laid augmented LVS netlist
+* bg109_dac_attstandwl3 standw=14.705u outw=6u rzlen=33u cgplen=160u
+* Rz drawn ppolyf_u_3k L33 W1 = 99k = ideal Rz
+* XCmil drawn 12.5x2 (area 25um2, 50fF) not 1x25: via3 enclosure
+* NMOS cascode bulk=vss as-laid (schematic gn/yo)
+.subckt BG119_DAC_CONST vdd vss vref s0 s1 s2 s3 s4 s5 s6 s7 sb0 sb1 sb2 sb3 sb4 sb5 sb6 sb7 dl vr tail nbias gp gpcap gpd prd gpcm gpc std d0 d1 d2 d3 d4 d5 d6 d7 c0 c1 c2 c3 c4 c5 c6 c7 na nb gn gnb nbc nbd yb yo
+Xpdc0_0 c0 gpc d0 d0 pfet_03v3 w=1.5u l=1u m=1 par=1
+Xsw0a_1 c0 s0 na vss nfet_03v3 w=2.0u l=1u m=1 par=1
+Xsw0b_2 c0 sb0 nb vss nfet_03v3 w=2.0u l=1u m=1 par=1
+Xpdc1_3 c1 gpc d1 d1 pfet_03v3 w=3.0u l=1u m=1 par=1
+Xsw1a_4 c1 s1 na vss nfet_03v3 w=2.0u l=1u m=1 par=1
+Xsw1b_5 c1 sb1 nb vss nfet_03v3 w=2.0u l=1u m=1 par=1
+Xpdc2_6 c2 gpc d2 d2 pfet_03v3 w=6.0u l=1u m=1 par=1
+Xsw2a_7 c2 s2 na vss nfet_03v3 w=2.0u l=1u m=1 par=1
+Xsw2b_8 c2 sb2 nb vss nfet_03v3 w=2.0u l=1u m=1 par=1
+Xpdc3_9 c3 gpc d3 d3 pfet_03v3 w=12.0u l=1u m=1 par=1
+Xsw3a_10 c3 s3 na vss nfet_03v3 w=2.0u l=1u m=1 par=1
+Xsw3b_11 c3 sb3 nb vss nfet_03v3 w=2.0u l=1u m=1 par=1
+Xpdc4_12 c4 gpc d4 d4 pfet_03v3 w=24.0u l=1u m=1 par=1
+Xsw4a_13 c4 s4 na vss nfet_03v3 w=4.0u l=1u m=1 par=1
+Xsw4b_14 c4 sb4 nb vss nfet_03v3 w=4.0u l=1u m=1 par=1
+Xpdc5_15 c5 gpc d5 d5 pfet_03v3 w=24.0u l=1u m=2 par=2
+Xsw5a_16 c5 s5 na vss nfet_03v3 w=4.0u l=1u m=1 par=1
+Xsw5b_17 c5 sb5 nb vss nfet_03v3 w=4.0u l=1u m=1 par=1
+Xpdc6_18 c6 gpc d6 d6 pfet_03v3 w=32.0u l=1u m=3 par=3
+Xsw6a_19 c6 s6 na vss nfet_03v3 w=8.0u l=1u m=1 par=1
+Xsw6b_20 c6 sb6 nb vss nfet_03v3 w=8.0u l=1u m=1 par=1
+Xpdc7_21 c7 gpc d7 d7 pfet_03v3 w=38.4u l=1u m=5 par=5
+Xsw7a_22 c7 s7 na vss nfet_03v3 w=8.0u l=1u m=1 par=1
+Xsw7b_23 c7 sb7 nb vss nfet_03v3 w=8.0u l=1u m=1 par=1
+XDUM_d0_24 d0 d0 d0 d0 pfet_03v3 w=1.5u l=1u m=1 par=1
+Xpd0_25 d0 gpd vdd vdd pfet_03v3 w=1.5u l=4u m=1 par=1
+XDUM_d1_26 d1 d1 d1 d1 pfet_03v3 w=3.0u l=1u m=1 par=1
+Xpd1_27 d1 gpd vdd vdd pfet_03v3 w=3.0u l=4u m=1 par=1
+Xpd2_28 d2 gpd vdd vdd pfet_03v3 w=6.0u l=4u m=1 par=1
+Xpd3_29 d3 gpd vdd vdd pfet_03v3 w=12.0u l=4u m=1 par=1
+Xpd4_30 d4 gpd vdd vdd pfet_03v3 w=24.0u l=4u m=1 par=1
+Xpd5_31 d5 gpd vdd vdd pfet_03v3 w=24.0u l=4u m=2 par=2
+Xpd6_32 d6 gpd vdd vdd pfet_03v3 w=32.0u l=4u m=3 par=3
+Xpd7_33 d7 gpd vdd vdd pfet_03v3 w=38.4u l=4u m=5 par=5
+Xalp1_34 dl dl vdd vdd pfet_03v3 w=10.0u l=2u m=1 par=1
+Xa1_35 dl vr tail vss nfet_03v3 w=20.0u l=2u m=1 par=1
+Xna_d_36 gn gn vss vss nfet_03v3 w=36.0u l=6u m=2 par=2
+Xnb_d_37 gnb gnb vss vss nfet_03v3 w=36.0u l=6u m=2 par=2
+Xalp2_38 gp dl vdd vdd pfet_03v3 w=10.0u l=2u m=1 par=1
+Xa2_39 gp vref tail vss nfet_03v3 w=20.0u l=2u m=1 par=1
+Xpgpc2_40 gpc gpc gpcm gpcm pfet_03v3 w=3.0u l=2u m=1 par=1
+Xngpc_41 gpc nbias vss vss nfet_03v3 w=1.0u l=2u m=1 par=1
+XDUM_gpcm_42 gpcm gpcm gpcm gpcm pfet_03v3 w=6.0u l=2u m=1 par=1
+Xpgpc1_43 gpcm gpcm vdd vdd pfet_03v3 w=3.0u l=2u m=1 par=1
+Xna_c_44 na nbc gn vss nfet_03v3 w=36.0u l=3u m=2 par=2
+Xnb_c_45 nb nbc gnb vss nfet_03v3 w=36.0u l=3u m=2 par=2
+Xpbnbc_46 nbc gpc nbd nbd pfet_03v3 w=6.0u l=1u m=1 par=1
+Xnnbc_47 nbc nbc yb vss nfet_03v3 w=3.0u l=1u m=1 par=1
+Xpnb_48 nbd gp vdd vdd pfet_03v3 w=12.0u l=2u m=1 par=1
+XDUM_nbd_49 nbd nbd nbd nbd pfet_03v3 w=12.0u l=1u m=1 par=1
+Xabias_50 nbias nbias vss vss nfet_03v3 w=10.0u l=2u m=1 par=1
+Xpref_51 prd gp vdd vdd pfet_03v3 w=24.0u l=2u m=1 par=1
+XDUM_prd_52 prd prd prd prd pfet_03v3 w=12.0u l=1u m=1 par=1
+Xpstand_53 std gp vdd vdd pfet_03v3 w=29.41u l=6u m=3 par=3
+XDUM_std_54 std std std std pfet_03v3 w=18.0u l=3u m=1 par=1
+Xatail_55 tail nbias vss vss nfet_03v3 w=10.0u l=2u m=1 par=1
+XDUM_vdd_56 vdd vdd vdd vdd pfet_03v3 w=25.0u l=2u m=2 par=2
+XDUM_vdd_57 vdd vdd vdd vdd pfet_03v3 w=24.0u l=4u m=2 par=2
+XDUM_vdd_58 vdd vdd vdd vdd pfet_03v3 w=29.41u l=6u m=1 par=1
+Xprec_59 vr gpc prd prd pfet_03v3 w=12.0u l=1u m=1 par=1
+Xpstandc_60 vref gpc std std pfet_03v3 w=18.0u l=3u m=1 par=1
+Xnoutc_61 vref nbc yo vss nfet_03v3 w=18.0u l=3u m=1 par=1
+XDUM_vss_62 vss vss vss vss nfet_03v3 w=22.0u l=1u m=1 par=1
+XDUM_vss_63 vss vss vss vss nfet_03v3 w=28.0u l=2u m=1 par=1
+XDUM_vss_64 vss vss vss vss nfet_03v3 w=27.0u l=3u m=2 par=2
+XDUM_vss_65 vss vss vss vss nfet_03v3 w=27.0u l=6u m=2 par=2
+Xnnb_66 yb yb vss vss nfet_03v3 w=3.0u l=2u m=1 par=1
+Xnout_67 yo gn vss vss nfet_03v3 w=18.0u l=6u m=1 par=1
+XRref_dum0_0 vdd vdd vdd ppolyf_u r_length=56.425u r_width=1u
+XRref_dum0_41 vdd vdd vdd ppolyf_u r_length=56.425u r_width=1u
+XRref_dum1_0 vdd vdd vdd ppolyf_u r_length=56.425u r_width=1u
+XRref_dum1_41 vdd vdd vdd ppolyf_u r_length=56.425u r_width=1u
+XRref vr vss vdd ppolyf_u r_length=4514u r_width=1u
+XRbias_dum0_0 vss vss vss ppolyf_u_3k r_length=20u r_width=1u
+XRbias_dum0_37 vss vss vss ppolyf_u_3k r_length=20u r_width=1u
+XRbias vdd nbias vss ppolyf_u_3k r_length=720u r_width=1u
+XRgpd_dum0_0 vss vss vss ppolyf_u_3k r_length=1u r_width=1u
+XRgpd_dum0_2 vss vss vss ppolyf_u_3k r_length=1u r_width=1u
+XRgpd gp gpd vss ppolyf_u_3k r_length=1u r_width=1u
+XRz_dum0_0 vss vss vss ppolyf_u_3k r_length=33u r_width=1u
+XRz_dum0_2 vss vss vss ppolyf_u_3k r_length=33u r_width=1u
+XRz gp gpcap vss ppolyf_u_3k r_length=33u r_width=1u
+XXCgp gpcap vdd cap_mim_2f0_m3m4_noshield c_length=160u c_width=25u
+XXCmil gp vr cap_mim_2f0_m3m4_noshield c_length=12.5u c_width=2u
+.ends BG119_DAC_CONST

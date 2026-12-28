@@ -1,0 +1,126 @@
+Mission119 AUX pex
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.options temp=27
+Vdd vdd 0 PWL(0 0 10u 3.3 200u 3.3)
+Vss vss 0 0
+Vch ch 0 PULSE(0 3.3 20u 0.1u 0.1u 4.9u 10u)
+Vchb chb 0 PULSE(3.3 0 20u 0.1u 0.1u 4.9u 10u)
+Vg1 gsin1x 0 0.65
+Rg1 gsin1x gsin1 10k
+Vg2 gsin2x 0 0.75
+Rg2 gsin2x gsin2 10k
+Vsnd sndx 0 1.65
+Rsnd1 sndx snd1 10k
+Rsnd2 sndx snd2 10k
+Cssc1 ssc1 vss 1p
+Cssc2 ssc2 vss 1p
+Rpg pg vss 100k
+Ivbc vdd vbc 1u
+Cnbload nb vss 1p
+XDUMchb vss vss vss vss nfet_03v3 w=20.0u l=0.5u m=1 par=1
+Xchb1 snd1 ch ssc1 vss nfet_03v3 w=10.0u l=0.5u m=1 par=1
+Xchb2 snd2 chb ssc1 vss nfet_03v3 w=10.0u l=0.5u m=1 par=1
+Xchb4 snd1 chb ssc2 vss nfet_03v3 w=10.0u l=0.5u m=1 par=1
+Xchb3 snd2 ch ssc2 vss nfet_03v3 w=10.0u l=0.5u m=1 par=1
+XDUMchin vss vss vss vss nfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xchi1n nt2 ch gsin1 vss nfet_03v3 w=1.0u l=0.5u m=1 par=1
+Xchi2n nt1 chb gsin1 vss nfet_03v3 w=1.0u l=0.5u m=1 par=1
+Xchd1 gsin1 chb gsin1 vss nfet_03v3 w=0.5u l=0.5u m=1 par=1
+Xchd2 gsin2 chb gsin2 vss nfet_03v3 w=0.5u l=0.5u m=1 par=1
+Xchi4n nt2 chb gsin2 vss nfet_03v3 w=1.0u l=0.5u m=1 par=1
+Xchi3n nt1 ch gsin2 vss nfet_03v3 w=1.0u l=0.5u m=1 par=1
+XDUMchip vdd vdd vdd vdd pfet_03v3 w=8.0u l=0.5u m=1 par=1
+Xchi1p nt2 chb gsin1 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xchi2p nt1 ch gsin1 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xchi4p nt2 ch gsin2 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+Xchi3p nt1 chb gsin2 vdd pfet_03v3 w=2.0u l=0.5u m=1 par=1
+XDUMmvbn vss vss vss vss nfet_03v3 w=1.0u l=30.0u m=1 par=1
+Xmvbn vbc vdd vss vss nfet_03v3 w=0.5u l=30.0u m=1 par=1
+RRSEEDBdum0 vss vss 75000
+RRSEEDBdum6 vss vss 75000
+RRseedB vdd seedB 375000
+RRDDETdum0 vss vss 30000
+RRDDETdum2 vss vss 30000
+RRddet ddet vss 30000
+XDUMn1 vss vss vss vss nfet_03v3 w=10.0u l=1.0u m=1 par=1
+Xsdet st vref ddet vss nfet_03v3 w=20.0u l=1.0u m=1 par=1
+Xseedd seedp seedp seedm vss nfet_03v3 w=10.0u l=1.0u m=1 par=1
+Xinvn stb st vss vss nfet_03v3 w=1.0u l=1.0u m=1 par=1
+XDUMp1 vdd vdd vdd vdd pfet_03v3 w=2.0u l=1.0u m=1 par=1
+Xclamp1 clm clm vdd vdd pfet_03v3 w=0.5u l=1.0u m=1 par=1
+Xinvp stb st vdd vdd pfet_03v3 w=2.0u l=1.0u m=1 par=1
+XseedA nt1 stb seedA seedA pfet_03v3 w=4.0u l=1.0u m=1 par=1
+XseedB nt2 stb seedB seedB pfet_03v3 w=4.0u l=1.0u m=1 par=1
+XseedC vref stb seedC seedC pfet_03v3 w=4.0u l=1.0u m=1 par=1
+Xclamp2 pg pg clm clm pfet_03v3 w=0.5u l=1.0u m=1 par=1
+XDUMp1c clm clm clm clm pfet_03v3 w=2.0u l=1.0u m=1 par=1
+XDUMsup vdd vdd vdd vdd pfet_03v3 w=1.0u l=20.0u m=1 par=1
+Xsup st vss vdd vdd pfet_03v3 w=0.5u l=20.0u m=1 par=1
+XDUMsseed vss vss vss vss nfet_03v3 w=1.0u l=8.0u m=1 par=1
+Xsseed seedm st vss vss nfet_03v3 w=0.5u l=8.0u m=1 par=1
+RRSEEDAdum0 vss vss 75000
+RRSEEDAdum6 vss vss 75000
+RRseedA vdd seedA 375000
+RRSEEDPG_Adum0 vss vss 150000
+RRSEEDPG_Adum11 vss vss 150000
+RRSEEDPG_Bdum0 vss vss 150000
+RRSEEDPG_Bdum11 vss vss 150000
+RRseedpg pg seedp 3000000
+RRSEEDCdum0 vss vss 112500
+RRSEEDCdum11 vss vss 112500
+RRseedC vdd seedC 1125000
+RRSEED2dum0 vss vss 103500
+RRSEED2dum11 vss vss 103500
+RRseed2 vref nt1 1035000
+CCnb nb vss 1e-12
+CCst st vss 2.5e-13
+CCpg pg vdd 3e-12
+CCnt1 nt1 vss 2e-11
+CCnt2 nt2 vss 2e-11
+CCvref vref vss 7e-12
+* Mission119 AUX PEX lumped wire caps to vss (pex119_aux.py)
+Cpex_vdd vdd vss 95.370f
+Cpex_vref vref vss 65.645f
+Cpex_nt1 nt1 vss 49.837f
+Cpex_pg pg vss 47.263f
+Cpex_st st vss 42.211f
+Cpex_ddet ddet vss 36.713f
+Cpex_seedp seedp vss 33.854f
+Cpex_nt2 nt2 vss 33.705f
+Cpex_seedA seedA vss 28.054f
+Cpex_seedm seedm vss 24.140f
+Cpex_seedB seedB vss 23.977f
+Cpex_stb stb vss 23.283f
+Cpex_nb nb vss 23.149f
+Cpex_chb chb vss 21.630f
+Cpex_ssc1 ssc1 vss 21.217f
+Cpex_ch ch vss 20.034f
+Cpex_snd1 snd1 vss 19.858f
+Cpex_ssc2 ssc2 vss 19.842f
+Cpex_snd2 snd2 vss 19.796f
+Cpex_rpgm rpgm vss 18.650f
+Cpex_gsin1 gsin1 vss 17.524f
+Cpex_gsin2 gsin2 vss 17.308f
+Cpex_seedC seedC vss 17.170f
+Cpex_clm clm vss 16.371f
+Cpex_vbc vbc vss 6.635f
+
+.tran 0.05u 200u
+.control
+run
+meas tran st_15u find v(st) at=15u
+meas tran stb_15u find v(stb) at=15u
+meas tran vref_max max v(vref)
+meas tran nt1_max max v(nt1)
+meas tran nt2_max max v(nt2)
+meas tran st_final find v(st) at=199u
+meas tran stb_final find v(stb) at=199u
+meas tran vref_final find v(vref) at=199u
+meas tran nt1_final find v(nt1) at=199u
+meas tran pg_final find v(pg) at=199u
+meas tran vbc_final find v(vbc) at=199u
+meas tran idd_final find i(Vdd) at=199u
+meas tran ssc1_pp pp v(ssc1) from=150u to=200u
+.endc
+.end
