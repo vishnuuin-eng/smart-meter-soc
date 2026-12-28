@@ -1,0 +1,479 @@
+#!/usr/bin/env python3
+"""Mission120 part A: BG x2 integrated layout (GF180MCU variant D 5LM,
+MIM-B). Blocks: BG115_CORE x2, BG119_AUX x2, BG119_DAC_CONST x2,
+BG119_DAC_PTAT x2, BG119_NOTCHBUF x1 (shared centre).
+Placement: mirrored A(left)/B(right) groups, notch centre-bottom.
+  bottom: constA | notch | constB(mir)
+  mid:    coreA (centred under aux+ptat) | coreB(mir)
+  top:    auxA | ptatA | ptatB(mir) | auxB(mir)
+Routing: M4 pin stubs into channels, M3 horizontal channel buses,
+M5 verticals (incl. buried core snd/ssc escape taps, edge escapes),
+M4 power trunks in channels/margins + M5 power verticals in
+margins/centre, perimeter p+ guard ring tied vss, centre ptap strips.
+Production HOLD, no push. DAC gp/vr are internal servo nodes of the
+const DAC (not pins) and are deliberately NOT routed externally.
+"""
+import json, pathlib, re
+import klayout.db as db
+
+M = pathlib.Path(__file__).parent
+REC = M.parent
+SOURCES = {
+ "BG115_CORE": REC/"mission115_bg_layout/bg115_core.gds",
+ "BG119_AUX": REC/"mission119_bg_blocks/aux/bg119_aux.gds",
+ "BG119_DAC_CONST": REC/"mission119_bg_blocks/dac/bg119_dac.gds",
+ "BG119_DAC_PTAT": REC/"mission119_bg_blocks/dac/bg119_dac.gds",
+ "BG119_NOTCHBUF": REC/"mission119_bg_blocks/notchbuf/bg119_notchbuf.gds",
+}
+AUG = {
+ "BG115_CORE": REC/"mission115_bg_layout/bg115_schem_augmented.spice",
+ "BG119_AUX": REC/"mission119_bg_blocks/aux/bg119_aux_augmented.spice",
+ "BG119_DAC_CONST": REC/"mission119_bg_blocks/dac/bg119_dac_const_augmented.spice",
+ "BG119_DAC_PTAT": REC/"mission119_bg_blocks/dac/bg119_dac_ptat_augmented.spice",
+ "BG119_NOTCHBUF": REC/"mission119_bg_blocks/notchbuf/bg119_notchbuf_augmented.spice",
+}
+# pin escape direction per block (spine edge): +1 north, -1 south
+PINDIR = {"BG115_CORE":1,"BG119_AUX":-1,"BG119_DAC_CONST":1,
+          "BG119_DAC_PTAT":1,"BG119_NOTCHBUF":1}
+# buried core nets tapped on their M4 spine segment via via4/M5
+BURIED = {"snd1","snd2","ssc1","ssc2"}
+
+ly = db.Layout(); ly.dbu = 0.001
+L = {n: ly.layer(*v) for n, v in dict(
+    COMP=(22,0), NWELL=(21,0), PPLUS=(31,0), NPLUS=(32,0), CONT=(33,0), M1=(34,0),
+    VIA1=(35,0), M2=(36,0), VIA2=(38,0), M3=(42,0), VIA3=(40,0),
+    M4=(46,0), VIA4=(41,0), M5=(81,0), M5LBL=(81,10),
+    DIODEMK=(115,5), LVPWELL=(204,0)).items()}
+
+cells, pins, bboxes = {}, {}, {}
+for name, path in SOURCES.items():
+    src = db.Layout(); src.read(str(path)); sc = src.cell(name)
+    c = ly.create_cell(name); c.copy_tree(sc); cells[name] = c
+    bb = sc.bbox(); bboxes[name] = [bb.left/1000, bb.bottom/1000,
+                                    bb.right/1000, bb.top/1000]
+    # pin label positions + M4 track width at label
+    m4 = [s.box for s in sc.shapes(src.layer(46,0)) if s.is_box()]
+    p = {}
+    for s in sc.shapes(src.layer(46,10)):
+        if not s.is_text(): continue
+        x = s.text.trans.disp.x/1000; y = s.text.trans.disp.y/1000
+        hits = [b for b in m4 if b.left/1000-0.01 <= x <= b.right/1000+0.01
+                and b.bottom/1000-0.01 <= y <= b.top/1000+0.01]
+        assert hits, (name, s.text.string)
+        b = hits[0]
+        p[s.text.string.lower()] = dict(x=x, y=y, w=(b.right-b.left)/1000,
+            track=[b.left/1000, b.bottom/1000, b.right/1000, b.top/1000])
+    pins[name] = p
+
+W = {k: v[2]-v[0] for k, v in bboxes.items()}
+H = {k: v[3]-v[1] for k, v in bboxes.items()}
+
+# ---- placement (bbox bottom-left), mirrored B ----
+MX, MBOT, MTOP = 8.0, 12.0, 16.0      # margins
+CH1, CH2, GAP = 16.0, 20.0, 12.0      # routing channels / block gap
+top_w = W["BG119_AUX"]+GAP+W["BG119_DAC_PTAT"]   # one side group
+TOTW = 2*MX + 2*top_w + GAP
+y_bot = MBOT
+y_ch1 = y_bot + H["BG119_DAC_CONST"]; y_core = y_ch1 + CH1
+y_ch2 = y_core + H["BG115_CORE"];     y_top = y_ch2 + CH2
+TOTH = y_top + H["BG119_AUX"] + MTOP
+bot_w = 2*W["BG119_DAC_CONST"] + GAP + W["BG119_NOTCHBUF"]
+bx = (TOTW-bot_w)/2
+PL = {}  # label -> (cell, x, y, mirror)
+PL["CONST_A"] = ("BG119_DAC_CONST", bx, y_bot, False)
+PL["NOTCH"]   = ("BG119_NOTCHBUF", bx+W["BG119_DAC_CONST"]+GAP, y_bot, False)
+PL["CONST_B"] = ("BG119_DAC_CONST", TOTW-bx-W["BG119_DAC_CONST"], y_bot, True)
+for side, mir in (("A", False), ("B", True)):
+    gx = MX if not mir else TOTW-MX-top_w          # group left edge
+    aux_x = gx if not mir else gx+W["BG119_DAC_PTAT"]+GAP
+    ptat_x = gx+W["BG119_AUX"]+GAP if not mir else gx
+    core_x = gx + (top_w-W["BG115_CORE"])/2
+    PL[f"AUX_{side}"]  = ("BG119_AUX", aux_x, y_top, mir)
+    PL[f"PTAT_{side}"] = ("BG119_DAC_PTAT", ptat_x, y_top, mir)
+    PL[f"CORE_{side}"] = ("BG115_CORE", core_x, y_core, mir)
+
+top = ly.create_cell("BG120_X2")
+for label, (name, x, y, mir) in PL.items():
+    bb = bboxes[name]
+    if mir:
+        tr = db.Trans(2, True, db.Vector(round((x+bb[2])*1000),
+                                         round((y-bb[1])*1000)))
+    else:
+        tr = db.Trans(db.Vector(round((x-bb[0])*1000),
+                                round((y-bb[1])*1000)))
+    top.insert(db.CellInstArray(cells[name].cell_index(), tr))
+
+def pin_xy(label, pin):
+    name, x, y, mir = PL[label]; bb = bboxes[name]; p = pins[name][pin]
+    gx = x + (bb[2]-p["x"]) if mir else x + (p["x"]-bb[0])
+    gy = y + (p["y"]-bb[1])
+    # track end on escape edge
+    t = p["track"]
+    edge_y = y + ((t[3]-bb[1]) if PINDIR[name] > 0 else (t[1]-bb[1]))
+    return gx, gy, edge_y, p["w"]
+
+# ---- routing shape registry for self-check + length accounting ----
+shapes = []   # (net, layer, x0,y0,x1,y1)
+def box(net, layer, x0, y0, x1, y1):
+    if x1 < x0: x0, x1 = x1, x0
+    if y1 < y0: y0, y1 = y1, y0
+    assert x1-x0 > 0.1 and y1-y0 > 0.1, (net, layer, x0, y0, x1, y1)
+    top.shapes(L[layer]).insert(db.Box(round(x0*1000), round(y0*1000),
+                                       round(x1*1000), round(y1*1000)))
+    shapes.append((net, layer, x0, y0, x1, y1))
+def via(net, layer, cx, cy, s=0.26):
+    box(net, layer, cx-s/2, cy-s/2, cx+s/2, cy+s/2)
+def label(net, x, y):
+    top.shapes(L["M5LBL"]).insert(db.Text(net, db.Trans(
+        db.Vector(round(x*1000), round(y*1000)))))
+
+netlen = {}
+def addlen(net, layer, length):
+    netlen.setdefault(net, {})[layer] = \
+        netlen.setdefault(net, {}).get(layer, 0) + length
+
+STUB = 3.0
+def pin_access(net, label_, pin):
+    """M4 stub from pin track into channel + via4; returns (x, y_via)."""
+    name = PL[label_][0]; d = PINDIR[name]
+    x, gy, edge_y, w = pin_xy(label_, pin)
+    if pin in BURIED and name == "BG115_CORE":
+        # tap buried M4 spine segment via4/M5; spine column reused by
+        # pg/vbc above and cluster is dense, so jog east (west if mir)
+        # to free x east of cluster, staggered jog heights
+        box(net, "M5", x-0.3, gy-0.3, x+0.3, gy+0.3)
+        via(net, "VIA4", x, gy)
+        off, rise = {"snd1":(15,16),"snd2":(16,10),
+                     "ssc1":(5,16),"ssc2":(6,10)}[pin]
+        dx = -off if PL[label_][3] else off
+        jy = gy + rise
+        box(net, "M5", x-0.22, gy, x+0.22, jy)
+        box(net, "M5", x, jy-0.22, x+dx, jy+0.22)
+        box(net, "M5", x-0.32, jy-0.32, x+0.32, jy+0.32)
+        box(net, "M5", x+dx-0.32, jy-0.32, x+dx+0.32, jy+0.32)
+        addlen(net, "M5jog", abs(dx)+rise)
+        return x+dx, jy
+    y1 = edge_y + d*STUB
+    box(net, "M4", x-w/2, min(edge_y, y1)-0.0, x+w/2, max(edge_y, y1))
+    # overlap pin track end by construction (stub starts at track end);
+    # extend 0.5 back over track for solid merge
+    box(net, "M4", x-w/2, edge_y-d*0.5 if d > 0 else edge_y,
+        x+w/2, edge_y if d > 0 else edge_y-d*0.5)
+    yv = edge_y + d*(STUB-0.8)
+    via(net, "VIA4", x, yv)
+    addlen(net, "M4stub", STUB)
+    return x, yv
+
+def v_m5(net, x, y0, y1, w=0.44):
+    if abs(y1-y0) < 0.5: return
+    lo, hi = min(y0, y1)-0.35, max(y0, y1)+0.35  # via enclosure at ends
+    box(net, "M5", x-w/2, lo, x+w/2, hi); addlen(net, "M5", abs(y1-y0))
+def h_m3(net, y, x0, x1, w=0.5):
+    if abs(x1-x0) < 0.5: return
+    box(net, "M3", min(x0,x1)-0.35, y-w/2, max(x0,x1)+0.35, y+w/2)
+    addlen(net, "M3", abs(x1-x0))
+def transition(net, x, y):
+    """M5 vertical <-> M3 horizontal via M4 pad + via3 + via4."""
+    box(net, "M4", x-0.35, y-0.35, x+0.35, y+0.35)
+    via(net, "VIA3", x, y); via(net, "VIA4", x, y)
+    box(net, "M5", x-0.22, y-0.32, x+0.22, y+0.32)
+
+def route_net(net, accesses, y_h):
+    """accesses: list of (x,y_via). M5 verticals to y_h, M3 horizontal."""
+    xs = [a[0] for a in accesses]
+    for x, yv in accesses:
+        v_m5(net, x, yv, y_h); transition(net, x, y_h)
+    h_m3(net, y_h, min(xs), max(xs))
+
+# ---- channel track assignment ----
+# channel2: 11 core<->aux nets/side, M3 tracks pitch 1.05 from y_ch2+2
+CH2_NETS = ["nt1","nt2","pg","nb","vbc","gsin1","gsin2",
+            "snd1","snd2","ssc1","ssc2"]
+ch2_y = {n: y_ch2+2.0+i*1.05 for i, n in enumerate(CH2_NETS)}
+# power trunks (M4) in channels, above M3 tracks
+PWR = {  # (channel) -> {net: y centre}
+ "ch1": {"vdd": y_ch1+10.0, "vss": y_ch1+13.5},
+ "ch2": {"vdd": y_ch2+15.0, "vss": y_ch2+18.0},
+ "bot": {"vss": 5.0, "vdd": 9.0},
+ "top": {"vss": TOTH-7.5, "vdd": TOTH-4.5},
+}
+for ch, nets in PWR.items():
+    for net, y in nets.items():
+        box(net, "M4", 3.0, y-1.25, TOTW-3.0, y+1.25)
+        addlen(net, "M4trunk", TOTW-6.0)
+# M5 power verticals: side margins + centre, connecting trunks
+pwr_vx = {"vss": [3.5, TOTW/2-3.0, TOTW-3.5],
+          "vdd": [6.0, TOTW/2+3.0, TOTW-6.0]}
+for net, xs in pwr_vx.items():
+    for x in xs:
+        box(net, "M5", x-0.9, 3.0, x+0.9, TOTH-3.0)
+        addlen(net, "M5trunk", TOTH-6.0)
+        for ch in PWR:
+            y = PWR[ch][net]
+            box(net, "M4", x-0.9, y-1.25, x+0.9, y+1.25)
+            for dy in (-0.7, 0.7): via(net, "VIA4", x, y+dy)
+
+def power_tap(label_, pin, ch):
+    x, yv = pin_access(pin, label_, pin)
+    y = PWR[ch][pin]
+    v_m5(pin, x, yv, y, w=0.44)
+    box(pin, "M4", x-0.45, y-1.25, x+0.45, y+1.25)
+    via(pin, "VIA4", x, y)
+
+# ---- per-side nets ----
+for side in "AB":
+    S = side
+    # core<->aux (+ptat pg/vbc) in channel2
+    for n in CH2_NETS:
+        acc = [pin_access(f"{n}{S}", f"CORE_{S}", n),
+               pin_access(f"{n}{S}", f"AUX_{S}", n)]
+        if n in ("pg", "vbc"):
+            acc.append(pin_access(f"{n}{S}", f"PTAT_{S}", n))
+        route_net(f"{n}{S}", acc, ch2_y[n])
+    # vref: const+notch in ch1, core/aux/ptat verticals down to ch1
+    acc = [pin_access(f"vref{S}", f"CONST_{S}", "vref"),
+           pin_access(f"vref{S}", "NOTCH", f"vref{side.lower()}"),
+           pin_access(f"vref{S}", f"CORE_{S}", "vref"),
+           pin_access(f"vref{S}", f"AUX_{S}", "vref"),
+           pin_access(f"vref{S}", f"PTAT_{S}", "vref")]
+    route_net(f"vref{S}", acc, y_ch1 + (3.0 if S == "A" else 5.5))
+    # power taps
+    for pin in ("vdd", "vss"):
+        power_tap(f"CORE_{S}", pin, "ch2")
+        power_tap(f"AUX_{S}", pin, "ch2")
+        power_tap(f"CONST_{S}", pin, "ch1")
+        power_tap(f"PTAT_{S}", pin, "top")
+    # trim escapes: const south to bottom edge, ptat north to top edge
+    for i in range(8):
+        for pre in ("s", "sb"):
+            net = f"{pre}{S}{i}"
+            x, yv = pin_access(net, f"CONST_{S}", f"{pre}{i}")
+            v_m5(net, x, yv, 1.0); label(net, x, 2.0)
+    for i in range(6):
+        for pre in ("t", "tb"):
+            net = f"{pre}{S}{i}"
+            x, yv = pin_access(net, f"PTAT_{S}", f"{pre}{i}")
+            v_m5(net, x, yv, TOTH-1.0); label(net, x, TOTH-2.0)
+    # bias outputs + startup status north to top edge
+    for pin in ("ibp", "ibn", "icp1", "icn2"):
+        net = f"{pin}{S}"
+        x, yv = pin_access(net, f"CORE_{S}", pin)
+        v_m5(net, x, yv, TOTH-1.0); label(net, x, TOTH-2.0)
+    for pin in ("st", "stb"):
+        net = f"{pin}{S}"
+        x, yv = pin_access(net, f"AUX_{S}", pin)
+        v_m5(net, x, yv, TOTH-1.0); label(net, x, TOTH-2.0)
+
+for pin in ("vdd", "vss"):
+    power_tap("NOTCH", pin, "ch1")
+label("vdd", 6.0, TOTH-4.0); label("vss", 3.5, TOTH-4.0)
+
+# shared clocks ph1-3 (cores) + sch/schb (aux ch/chb): M3 in top margin
+top_tracks = {"ph1":0,"ph2":1,"ph3":2,"sch":3,"schb":4}
+for net, i in top_tracks.items():
+    y_h = y_top + H["BG119_AUX"] + 2.0 + i*1.05
+    if net.startswith("ph"):
+        acc = [pin_access(net, "CORE_A", net),
+               pin_access(net, "CORE_B", net)]
+    else:
+        pin = "ch" if net == "sch" else "chb"
+        acc = [pin_access(net, "AUX_A", pin),
+               pin_access(net, "AUX_B", pin)]
+    route_net(net, acc, y_h)
+    # escape north, staggered x in free top-margin window
+    ex = 400.0 + i*3.0
+    v_m5(net, ex, y_h, TOTH-1.0); transition(net, ex, y_h)
+    label(net, ex, TOTH-2.0)
+
+# notch clocks + outputs south to bottom edge
+for pin in ("cks1","cks2","cks3","cksb1","cksb2","cksb3","cksh","ckshb",
+            "bch","bchb","ckq1","ckq2","ckqb1","ckqb2","ckqh","ckqhb",
+            "vout","vbuf","vnotch"):
+    x, yv = pin_access(pin, "NOTCH", pin)
+    v_m5(pin, x, yv, 1.0); label(pin, x, 2.0)
+    if pin in ("ckqb1", "ckqb2"):  # north stub to antenna diode strap
+        v_m5(pin, x, yv, 316.0)
+
+# antenna diodes ckqb1/ckqb2 (ANT.16 in first DRC: ratio 583, gate
+# 1.25um2; ckq1/ckq2 already have diodes inside notchbuf)
+ANT = {}
+for k, pin in enumerate(("ckqb1", "ckqb2")):
+    x, _ = pin_xy("NOTCH", pin)[0], None
+    dx, dy, sy = 595.6 + k*8.0, 310.0, 313.0 + k*2.5
+    ANT[pin] = (dx, dy)
+    box(pin, "COMP", dx, dy, dx+2, dy+2)
+    box(pin, "NPLUS", dx-0.4, dy-0.4, dx+2.8, dy+2.8)
+    # NPLUS layer not in L dict routing set: add via COMP-adjacent box
+    box(pin, "DIODEMK", dx, dy, dx+2, dy+2)
+    box(pin, "CONT", dx+0.89, dy+0.89, dx+1.11, dy+1.11)
+    box(pin, "M1", dx+0.5, dy+0.5, dx+1.5, dy+1.5)
+    via(pin, "VIA1", dx+1, dy+1)
+    box(pin, "M2", dx+0.6, dy+0.6, dx+1.4, sy+0.4)
+    via(pin, "VIA2", dx+1, sy)
+    box(pin, "M3", x-0.35, sy-0.25, dx+1.4, sy+0.25)
+    via(pin, "VIA3", x, sy)
+    box(pin, "M4", x-0.35, sy-0.35, x+0.35, sy+0.35)
+    via(pin, "VIA4", x, sy)
+    addlen(pin, "ANTdiode", dx+1-x)
+box("vss", "LVPWELL", 593.0, 309.0, 617.0, 318.0)
+box("vss", "COMP", 594.0, 316.5, 614.0, 317.7)
+box("vss", "PPLUS", 593.6, 316.1, 614.4, 318.1)
+box("vss", "M1", 594.0, 316.5, 614.0, 317.7)
+for _x in range(597, 614, 4):
+    box("vss", "CONT", _x-0.11, 317.0, _x+0.11, 317.22)
+for lay in ("M2", "M3", "M4"):
+    box("vss", lay, 609.4, 316.5, 610.6, 317.7)
+via("vss", "VIA1", 610, 317.1); via("vss", "VIA2", 610, 317.1)
+via("vss", "VIA3", 610, 317.1); via("vss", "VIA4", 610, 317.1)
+v_m5("vss", 610, 317.1, PWR["ch1"]["vss"], w=1.2)
+box("vss", "M4", 609.4, PWR["ch1"]["vss"]-1.25, 610.6, PWR["ch1"]["vss"]+1.25)
+via("vss", "VIA4", 610, PWR["ch1"]["vss"])
+
+# ---- perimeter p+ guard ring tied vss + centre ptap strips ----
+def guard_seg(x0, y0, x1, y1):
+    box("vss", "COMP", x0, y0, x1, y1)
+    box("vss", "PPLUS", x0-0.4, y0-0.4, x1+0.4, y1+0.4)
+    box("vss", "M1", x0, y0, x1, y1)
+    horiz = (x1-x0) > (y1-y0)
+    t = (x0+3 if horiz else y0+3)
+    end = (x1-1 if horiz else y1-1)
+    while t < end:
+        cx, cy = (t, (y0+y1)/2) if horiz else ((x0+x1)/2, t)
+        box("vss", "CONT", cx-0.11, cy-0.11, cx+0.11, cy+0.11)
+        t += 6.0
+guard_seg(1.2, 1.2, TOTW-1.2, 2.4); guard_seg(1.2, TOTH-2.4, TOTW-1.2, TOTH-1.2)
+guard_seg(1.2, 1.2, 2.4, TOTH-1.2); guard_seg(TOTW-2.4, 1.2, TOTW-1.2, TOTH-1.2)
+# centre A/B separation ptap strips in gaps (not over blocks)
+for (ya, yb) in [(y_ch1, y_core), (y_core, y_ch2),
+                  (y_ch2, y_top), (y_top, y_top+H["BG119_AUX"])]:
+    if yb-ya > 4:
+        guard_seg(TOTW/2-0.6, ya+1.0, TOTW/2+0.6, yb-1.0)
+# guard via stacks to vss trunks/verticals
+def guard_tie(x, y, target_y=None):
+    for lay in ("M2", "M3", "M4"):
+        box("vss", lay, x-0.6, y-0.6, x+0.6, y+0.6)
+    via("vss", "VIA1", x, y); via("vss", "VIA2", x, y)
+    via("vss", "VIA3", x, y); via("vss", "VIA4", x, y)
+    box("vss", "M5", x-0.6, y-0.6, x+0.6, y+0.6)
+    if target_y is not None and abs(y-target_y) > 0.6:
+        box("vss", "M5", x-0.6, min(y, target_y)-0.35, x+0.6,
+            max(y, target_y)+0.35)
+        box("vss", "M4", x-0.6, target_y-1.25, x+0.6, target_y+1.25)
+        via("vss", "VIA4", x, target_y)
+for x in (60, 200, TOTW-200, TOTW-60):
+    guard_tie(x, 1.8, PWR["bot"]["vss"])
+    guard_tie(x, TOTH-1.8, PWR["top"]["vss"])
+guard_tie(TOTW/2, PWR["ch1"]["vss"], PWR["ch1"]["vss"])
+guard_tie(TOTW/2, PWR["ch2"]["vss"], PWR["ch2"]["vss"])
+
+# ---- self-check: same-layer different-net overlap / spacing ----
+viol = []
+by_layer = {}
+for s in shapes: by_layer.setdefault(s[1], []).append(s)
+for lay, ss in by_layer.items():
+    if lay in ("COMP", "PPLUS", "CONT"): continue
+    ss = sorted(ss, key=lambda s: s[2])
+    for i, a in enumerate(ss):
+        for b in ss[i+1:]:
+            if b[2] > a[4]+0.45: break
+            if a[0] == b[0]: continue
+            dx = max(b[2]-a[4], a[2]-b[4]); dy = max(b[3]-a[5], a[3]-b[5])
+            if dx < 0 and dy < 0:
+                viol.append((lay, a[0], b[0], "OVERLAP",
+                             [round(v,1) for v in a[2:]], [round(v,1) for v in b[2:]]))
+            elif (dx*dx+dy*dy)**0.5 < (0.46 if lay == "M5" else 0.28):
+                viol.append((lay, a[0], b[0], f"space {(dx*dx+dy*dy)**0.5:.2f}",
+                             [round(v,1) for v in a[2:]], [round(v,1) for v in b[2:]]))
+print(f"self-check routing violations: {len(viol)}")
+for v in viol[:40]: print(" ", v)
+
+ly.write(str(M/"bg120_x2.gds"))
+
+# ---- combined augmented netlist ----
+ports = {}
+for name, path in AUG.items():
+    txt = path.read_text()
+    m = re.search(r"\.subckt\s+(\S+)\s+([^\n]*(?:\n\+[^\n]*)*)", txt, re.I)
+    ports[name] = m.group(2).replace("\n+", " ").split()
+
+def inst_map(label_):
+    name = PL[label_][0]; side = label_[-1]
+    mp = {}
+    for p in ports[name]:
+        pl = p.lower()
+        if pl in ("vdd", "vss"): mp[p] = pl
+        elif label_ == "NOTCH": mp[p] = p if pl.startswith("vref") else pl
+        elif name == "BG115_CORE" and pl in (
+                "pg","vbc","nb","nt1","nt2","vref","gsin1","gsin2",
+                "snd1","snd2","ssc1","ssc2","ibp","ibn","icp1","icn2"):
+            mp[p] = f"{pl}{side}"
+        elif name == "BG115_CORE" and pl in ("ph1","ph2","ph3"):
+            mp[p] = pl
+        elif name == "BG119_AUX" and pl in (
+                "vref","nt1","nt2","pg","nb","vbc","gsin1","gsin2",
+                "snd1","snd2","ssc1","ssc2","st","stb"):
+            mp[p] = f"{pl}{side}"
+        elif name == "BG119_AUX" and pl == "ch": mp[p] = "sch"
+        elif name == "BG119_AUX" and pl == "chb": mp[p] = "schb"
+        elif name == "BG119_DAC_CONST" and (pl == "vref" or
+                re.fullmatch(r"sb?\d", pl)):
+            mp[p] = f"{pl}{side}" if pl != "vref" else f"vref{side}"
+            if re.fullmatch(r"sb?\d", pl):
+                mp[p] = f"{pl[:-1]}{side}{pl[-1]}"
+        elif name == "BG119_DAC_PTAT" and (pl in ("vref","pg","vbc") or
+                re.fullmatch(r"tb?\d", pl)):
+            if re.fullmatch(r"tb?\d", pl):
+                mp[p] = f"{pl[:-1]}{side}{pl[-1]}"
+            else:
+                mp[p] = f"{pl}{side}"
+        else:
+            mp[p] = f"{label_.lower()}_{pl}"
+    return mp
+
+top_ports = (["vdd","vss"] +
+    [f"{p}{s}" for s in "AB" for p in ("ibp","ibn","icp1","icn2","st","stb")] +
+    ["ph1","ph2","ph3","sch","schb"] +
+    [f"{pre}{s}{i}" for s in "AB" for pre in ("s","sb") for i in range(8)] +
+    [f"{pre}{s}{i}" for s in "AB" for pre in ("t","tb") for i in range(6)] +
+    ["cks1","cks2","cks3","cksb1","cksb2","cksb3","cksh","ckshb",
+     "bch","bchb","ckq1","ckq2","ckqb1","ckqb2","ckqh","ckqhb",
+     "vout","vbuf","vnotch"])
+out = ["* Mission120 BG x2 integrated augmented as-laid netlist",
+       "* hierarchy: block augmented subckts verbatim + top instances",
+       "* DAC gp/vr internal (const DAC servo), not top ports",
+       ".subckt BG120_X2 " + " ".join(top_ports)]
+for label_ in PL:
+    name = PL[label_][0]; mp = inst_map(label_)
+    out.append(f"X{label_} " + " ".join(mp[p] for p in ports[name]) +
+               f" {name}")
+out.append("Dant_ckqb1 vss ckqb1 diode_nd2ps_03v3 AREA=4p PJ=8u")
+out.append("Dant_ckqb2 vss ckqb2 diode_nd2ps_03v3 AREA=4p PJ=8u")
+out.append(".ends BG120_X2")
+for name, path in AUG.items():
+    out.append(f"* ---- {name} ----")
+    out.append(path.read_text().strip())
+(M/"bg120_x2_augmented.spice").write_text("\n".join(out)+"\n")
+
+bb = top.bbox()
+info = dict(
+  cell="BG120_X2", stack="variant D 5LM mim-B 11K (M5=81 VIA4=41)",
+  bbox_um=[bb.left/1000, bb.bottom/1000, bb.right/1000, bb.top/1000],
+  width_um=round(bb.width()/1000, 2), height_um=round(bb.height()/1000, 2),
+  area_um2=round(bb.width()/1000*bb.height()/1000),
+  aspect_ratio=round(bb.width()/bb.height(), 3),
+  placement={k: dict(cell=v[0], x=round(v[1],2), y=round(v[2],2),
+                     mirrored=v[3], w_um=round(W[v[0]],2),
+                     h_um=round(H[v[0]],2)) for k, v in PL.items()},
+  block_sum_um2=round(sum(W[v[0]]*H[v[0]] for v in PL.values())),
+  channels=dict(ch1_um=CH1, ch2_um=CH2, gap_um=GAP),
+  top_ports=top_ports,
+  net_lengths_um={k: {l: round(v,1) for l, v in d.items()}
+                  for k, d in sorted(netlen.items())},
+  selfcheck_violations=[list(map(str, v)) for v in viol],
+)
+info["fill_pct"] = round(100*info["block_sum_um2"]/info["area_um2"], 1)
+(M/"info120.json").write_text(json.dumps(info, indent=1))
+print(json.dumps({k: info[k] for k in
+      ("bbox_um","width_um","height_um","area_um2","aspect_ratio",
+       "block_sum_um2","fill_pct")}, indent=1))
+print("nets routed:", len(netlen), "top ports:", len(top_ports))
