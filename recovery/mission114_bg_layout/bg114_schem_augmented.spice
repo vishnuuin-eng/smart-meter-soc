@@ -1,0 +1,79 @@
+* Mission114 augmented as-laid subset of bg111_r2s15 + dummies
+.subckt BG114_CORE vdd vss pg vbc nb nn x1 x2 x3 x6 x7 x8 x9 cx1 cx2 cx3 nt1 nt2 vref e2 e3 e3a ibn icn2 ibp icp1 y1 y2 xb yb stt snd1 snd2 gsin1 gsin2 ssc1 ssc2 sna pgd snb sno ph1 ph2 ph3
+Mmp1 x1 pg vdd vdd pfet_03v3 w=72u l=6u
+Mmp2 x2 pg vdd vdd pfet_03v3 w=72u l=6u
+Mmp3 x3 pg vdd vdd pfet_03v3 w=72u l=6u
+Mmp6 x6 pg vdd vdd pfet_03v3 w=72u l=6u
+Mmp9 x9 pg vdd vdd pfet_03v3 w=36u l=6u
+Mmp7 x7 pg vdd vdd pfet_03v3 w=162u l=6u
+Mmp8 x8 pg vdd vdd pfet_03v3 w=234u l=6u
+Mmpdum vdd vdd vdd vdd pfet_03v3 w=72u l=6u
+Mmc1 nt1 vbc cx1 cx1 pfet_03v3 w=72u l=3u
+Mmcdum1 cx1 cx1 cx1 cx1 pfet_03v3 w=36u l=3u
+Mmc2 nt2 vbc cx2 cx2 pfet_03v3 w=72u l=3u
+Mmcdum2 cx2 cx2 cx2 cx2 pfet_03v3 w=36u l=3u
+Mmc3 vref vbc cx3 cx3 pfet_03v3 w=72u l=3u
+Mmcdum3 cx3 cx3 cx3 cx3 pfet_03v3 w=36u l=3u
+Mmc6 nn vbc x6 x6 pfet_03v3 w=72u l=3u
+Mmcdum6 x6 x6 x6 x6 pfet_03v3 w=36u l=3u
+Mmc9 nb vbc x9 x9 pfet_03v3 w=36u l=3u
+Mmcdum9 x9 x9 x9 x9 pfet_03v3 w=36u l=3u
+Mmc7 ibn vbc x7 x7 pfet_03v3 w=162u l=3u
+Mmcdum7 x7 x7 x7 x7 pfet_03v3 w=36u l=3u
+Mmc8 icn2 vbc x8 x8 pfet_03v3 w=234u l=3u
+Mmcdum8 x8 x8 x8 x8 pfet_03v3 w=36u l=3u
+Mdem11 cx1 ph1 x1 x1 pfet_03v3 w=4u l=0.5u
+Mdem21 cx2 ph2 x1 x1 pfet_03v3 w=4u l=0.5u
+Mdem31 cx3 ph3 x1 x1 pfet_03v3 w=4u l=0.5u
+Mdem12 cx2 ph1 x2 x2 pfet_03v3 w=4u l=0.5u
+Mdem22 cx3 ph2 x2 x2 pfet_03v3 w=4u l=0.5u
+Mdem32 cx1 ph3 x2 x2 pfet_03v3 w=4u l=0.5u
+Mdem13 cx3 ph1 x3 x3 pfet_03v3 w=4u l=0.5u
+Mdem23 cx1 ph2 x3 x3 pfet_03v3 w=4u l=0.5u
+Mdem33 cx2 ph3 x3 x3 pfet_03v3 w=4u l=0.5u
+Mdemdum1 x1 x1 x1 x1 pfet_03v3 w=4u l=0.5u
+Mdemdum2 x2 x2 x2 x2 pfet_03v3 w=4u l=0.5u
+Mdemdum3 x3 x3 x3 x3 pfet_03v3 w=4u l=0.5u
+Mmn0 nn nn vss vss nfet_03v3 w=12u l=2u
+Mmn1 y1 nn vss vss nfet_03v3 w=26.4u l=2u
+Mmn2 y2 nn vss vss nfet_03v3 w=52.8u l=2u
+Mmnc1 ibp nb y1 vss nfet_03v3 w=26.4u l=1u
+Mmnc2 icp1 nb y2 vss nfet_03v3 w=52.8u l=1u
+Msin1 snd1 gsin1 stt stt pfet_03v3 w=224u l=5.6u
+Msin2 snd2 gsin2 stt stt pfet_03v3 w=224u l=5.6u
+Msindum stt stt stt stt pfet_03v3 w=56u l=5.6u
+Msfd1 snd1 nn vss vss nfet_03v3 w=80u l=16u
+Msfd2 snd2 nn vss vss nfet_03v3 w=80u l=16u
+Msnc1 sna nb ssc1 vss nfet_03v3 w=56u l=16u
+Msnc2 pgd nb ssc2 vss nfet_03v3 w=56u l=16u
+Mspref snb snb vdd vdd pfet_03v3 w=40u l=2u
+Mspout sno snb vdd vdd pfet_03v3 w=40u l=2u
+Mspc1 sna sna snb snb pfet_03v3 w=160u l=2u
+MspdumB snb snb snb snb pfet_03v3 w=40u l=2u
+Mspc2 pg sna sno sno pfet_03v3 w=160u l=2u
+MspdumC sno sno sno sno pfet_03v3 w=20u l=2u
+Mmvb1 xb xb vdd vdd pfet_03v3 w=24u l=2u
+Mmvb2 vbc vbc xb xb pfet_03v3 w=24u l=1u
+Mmvb2dum xb xb xb xb pfet_03v3 w=12u l=1u
+Mmnb1 nb nb yb vss nfet_03v3 w=12u l=1u
+Mmnb2 yb yb vss vss nfet_03v3 w=12u l=2u
+Mstail stt pg vdd vdd pfet_03v3 w=39.2u l=2u
+MvdddumL2 vdd vdd vdd vdd pfet_03v3 w=51.6u l=2u
+Moutd pg pg pgd vss nfet_03v3 w=10u l=1u
+MvssdumL2 vss vss vss vss nfet_03v3 w=25.2u l=2u
+MvssdumL1 vss vss vss vss nfet_03v3 w=45.2u l=1u
+MvssdumL16 vss vss vss vss nfet_03v3 w=96u l=16u
+Qq1 vss vss nt1 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U AC=41.9904P PC=25.92U NE=1
+Qq2 vss vss e2 pnp_05p00x05p00 AE=200P PE=160U AB=41.9904P PB=25.92U AC=41.9904P PC=25.92U NE=8
+Qq3 vss vss e3 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U AC=41.9904P PC=25.92U NE=1
+Qqdum vss vss vss pnp_05p00x05p00 AE=500P PE=400U AB=41.9904P PB=25.92U AC=41.9904P PC=25.92U NE=20
+R1 nt2 e2 vdd 9975 ppolyf_u L=57U W=2U
+R2a vref e3a vdd 80661 ppolyf_u L=460.8U W=2U
+Rdum1 vdd vdd vdd 9975 ppolyf_u L=19U W=2U
+Rdum2 vdd vdd vdd 9975 ppolyf_u L=19U W=2U
+Rdum3 vdd vdd vdd 9975 ppolyf_u L=38.4U W=2U
+Rdum4 vdd vdd vdd 9975 ppolyf_u L=38.4U W=2U
+R2b e3a e3 vdd 14204.3 pplus_u L=153.6U W=2U
+R2bdum1 vdd vdd vdd 887.7 pplus_u L=38.4U W=2U
+R2bdum2 vdd vdd vdd 887.7 pplus_u L=38.4U W=2U
+.ends BG114_CORE
