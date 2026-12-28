@@ -1,0 +1,90 @@
+* Mission093 clock generator (schematic only, production HOLD, layout gated).
+* Single tapped current-starved delay line from master m (=cmdA waveform
+* from digital divider, period 2.441406us). Unit delay target 8.5ns tt27:
+*   tap3 25.5ns divA/divA_b   tap7 59.5ns cmdB/cmdB_b (B guard 60)
+*   tap9 76.5ns chbr (lag ~79.5 w/ output stages)  tap10 85ns divB/chbr_b
+* Symmetric both-edge delays; guard60/lag79.5 chosen from integrated ideal
+* sweep (sym2 g60l79: gain +1.18..+1.67%, asym 0.21..0.40% all corners).
+* cmdA = buffered m.
+* iref = calibration/DLL knob [U: bias/DLL loop not in deck; ideal current
+* sources set pb/nb]. v16 = 1.6V chbr rail fixture [U: source owed].
+* en=0 forces all cmd/div/chbr outputs low (startup safe state).
+.subckt inv093 a y vdd
+.param wp=4u wn=2u
+Xp y a vdd vdd pfet_03v3 w={wp} l=0.5u m=1 par=1
+Xn y a 0 0 nfet_03v3 w={wn} l=0.5u m=1 par=1
+.ends inv093
+* en-gated output buffer (non-inverting, 2 inv, final en-gated)
+.subckt buf093 a y vdd en enb
+.param wp=2u wn=1u ccomp=0
+X1 a x vdd inv093 wp=4u wn=2u
+Xp y x vp vp pfet_03v3 w={wp} l=0.5u m=1 par=1
+Xpen vp enb vdd vdd pfet_03v3 w={wp} l=0.5u m=1 par=1
+Xn y x 0 0 nfet_03v3 w={wn} l=0.5u m=1 par=1
+Xen y enb 0 0 nfet_03v3 w={wn} l=0.5u m=1 par=1
+Cc y 0 {ccomp}
+.ends buf093
+* en-gated complement inverter; ccomp slows it to match buf093 delay
+.subckt comp093 a y vdd en enb
+.param wp=2u wn=1u ccomp=150f
+Xp y a vp vp pfet_03v3 w={wp} l=0.5u m=1 par=1
+Xpen vp enb vdd vdd pfet_03v3 w={wp} l=0.5u m=1 par=1
+Xn y a 0 0 nfet_03v3 w={wn} l=0.5u m=1 par=1
+Xen y enb 0 0 nfet_03v3 w={wn} l=0.5u m=1 par=1
+Cc y 0 {ccomp}
+.ends comp093
+* current-starved inverter + sharpening inverter = 1 delay unit (inverting)
+.subckt unit093 a y vdd pb nb
+.param cunit=180f
+Xpb vdd pb xp vdd pfet_03v3 w=8u l=1u m=1 par=1
+Xp x a xp vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Xn x a xn 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xnb xn nb 0 0 nfet_03v3 w=4u l=1u m=1 par=1
+Cx x 0 {cunit}
+Xinv x y vdd inv093 wp=4u wn=2u
+.ends unit093
+* chbr level-down inverter: 3.3V logic in, v16 rail out, en-gated
+.subckt inv16_093 a y v16 enb
+Xp y a vp vp pfet_03v3 w=8u l=0.5u m=1 par=1
+Xpen vp enb v16 v16 pfet_03v3 w=8u l=0.5u m=1 par=1
+Xn y a 0 0 nfet_03v3 w=4u l=0.5u m=1 par=1
+Xen y enb 0 0 nfet_03v3 w=4u l=0.5u m=1 par=1
+.ends inv16_093
+.subckt clockgen093 m en vdd v16 cmdA cmdA_b cmdB cmdB_b divA divA_b divB divB_b chbr chbr_b
+.param iref=10u cunit=180f
+* bias diodes sized to balance rise/fall unit delay (093 meas: fall
+* lag 60.1 vs rise 71.3ns at w2/w1 diodes -> pfet diode up, nfet down)
+Xbp vdd pb pb vdd pfet_03v3 w=2.2u l=1u m=1 par=1
+Irefp pb 0 {iref}
+Xbn nb nb 0 0 nfet_03v3 w=0.92u l=1u m=1 par=1
+Irefn 0 nb {iref}
+Xenb en enb vdd inv093 wp=4u wn=2u
+* cmdA reference + complement
+XbufA m cmdA vdd en enb buf093
+XcompA m cmdA_b vdd en enb comp093
+* delay line starts at cmdA so taps are relative to cmdA output
+Xu1 cmdA n1 vdd pb nb unit093 cunit={cunit}
+Xu2 n1 n2 vdd pb nb unit093 cunit={cunit}
+Xu3 n2 n3 vdd pb nb unit093 cunit={cunit}
+Xu4 n3 n4 vdd pb nb unit093 cunit={cunit}
+Xu5 n4 n5 vdd pb nb unit093 cunit={cunit}
+Xu6 n5 n6 vdd pb nb unit093 cunit={cunit}
+Xu7 n6 n7 vdd pb nb unit093 cunit={cunit}
+Xu8 n7 n8 vdd pb nb unit093 cunit={cunit}
+Xu9 n8 n9 vdd pb nb unit093 cunit={cunit}
+Xu10 n9 n10 vdd pb nb unit093 cunit={cunit}
+* tap3 (n3 = cmdA pol, unit non-inverting): divA = buf, divA_b = comp
+XdivA n3 divA vdd en enb buf093 wp=2u wn=1u
+XdivAb n3 divA_b vdd en enb comp093 wp=2u wn=1u
+* tap7: cmdB = comp, cmdB_b = buf (guard ~60ns)
+XcmdB n7 cmdB vdd en enb comp093
+XcmdBb n7 cmdB_b vdd en enb buf093
+* tap10: divB = comp, divB_b = buf (cmdB+25)
+XdivB n10 divB vdd en enb comp093 wp=2u wn=1u
+XdivBb n10 divB_b vdd en enb buf093 wp=2u wn=1u
+* chbr from tap9: comp (3.3) -> inv16 ; chbr_b from tap10: buf -> inv16
+Xchbrpre n9 chbrpre vdd en enb comp093 wp=2u wn=1u ccomp=50f
+Xchbr chbrpre chbr v16 enb inv16_093
+Xchbrbpre n10 chbrbpre vdd en enb buf093 wp=2u wn=1u
+Xchbrb chbrbpre chbr_b v16 enb inv16_093
+.ends clockgen093
