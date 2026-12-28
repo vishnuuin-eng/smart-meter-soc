@@ -1,0 +1,45 @@
+Using SPARSE 1.3 as Direct Linear Solver
+
+Note: No compatibility mode selected!
+
+
+Circuit: m116_i3_pvt_ff105
+
+Doing analysis at TEMP = 105.000000 and TNOM = 27.000000
+
+Using transient initial conditions
+ Reference value :  5.13091e-09 Reference value :  6.63698e-09 Reference value :  6.86028e-09 Reference value :  6.87145e-09 Reference value :  6.89936e-09 Reference value :  6.93355e-09 Reference value :  6.93783e-09 Reference value :  6.93785e-09 Reference value :  6.93799e-09 Reference value :  6.93800e-09 Reference value :  6.93800e-09doAnalyses: TRAN:  Timestep too small; time = 6.938e-09, timestep = 6.25e-19: trouble with node "e3"
+
+
+tran simulation(s) aborted
+
+Error: measure  vref_end  find(AT) : out of interval
+
+Error: measure  idd_end  find(AT) : out of interval
+
+Error: measure  nt1_end  find(AT) : out of interval
+
+Error: measure  nt2_end  find(AT) : out of interval
+
+Error: measure  pg_end  find(AT) : out of interval
+
+Error: measure  vbc_end  find(AT) : out of interval
+
+Error: measure  nb_end  find(AT) : out of interval
+Note: No ".plot", ".print", or ".fourier" lines; no simulations run
+ meas tran vref_end find v(vref) at=2.9m failed!
+
+vref_avg            =  0.000000e+00 from=  2.500000e-03 to=  6.937996e-09
+vref_pp             =  0.000000e+00 from=  2.500000e-03 to=  3.000000e-03
+ meas tran idd_end find i(vdd) at=2.9m failed!
+
+ meas tran nt1_end find v(nt1) at=2.9m failed!
+
+ meas tran nt2_end find v(nt2) at=2.9m failed!
+
+ meas tran pg_end find v(pg) at=2.9m failed!
+
+ meas tran vbc_end find v(vbc) at=2.9m failed!
+
+ meas tran nb_end find v(nb) at=2.9m failed!
+

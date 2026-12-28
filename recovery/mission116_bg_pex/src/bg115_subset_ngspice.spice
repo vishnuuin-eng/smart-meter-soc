@@ -1,0 +1,105 @@
+* Mission115 augmented as-laid subset of bg111_r2s15 + dummies
+.subckt BG115_CORE vdd vss pg vbc nb nn x1 x2 x3 x6 x7 x8 x9 cx1 cx2 cx3 nt1 nt2 vref e2 e3 e3a ibn icn2 ibp icp1 y1 y2 xb yb stt snd1 snd2 gsin1 gsin2 ssc1 ssc2 sna pgd snb sno ph1 ph2 ph3
+Xmp1 x1 pg vdd vdd pfet_03v3 w=18.0u l=6u m=4 par=4
+Xmp2 x2 pg vdd vdd pfet_03v3 w=18.0u l=6u m=4 par=4
+Xmp3 x3 pg vdd vdd pfet_03v3 w=18.0u l=6u m=4 par=4
+Xmp6 x6 pg vdd vdd pfet_03v3 w=18.0u l=6u m=4 par=4
+Xmp9 x9 pg vdd vdd pfet_03v3 w=18.0u l=6u m=2 par=2
+Xmp7 x7 pg vdd vdd pfet_03v3 w=18.0u l=6u m=9 par=9
+Xmp8 x8 pg vdd vdd pfet_03v3 w=18.0u l=6u m=13 par=13
+Xmpdum vdd vdd vdd vdd pfet_03v3 w=18.0u l=6u m=4 par=4
+Xmc1 nt1 vbc cx1 cx1 pfet_03v3 w=18.0u l=3u m=4 par=4
+Xmcdum1 cx1 cx1 cx1 cx1 pfet_03v3 w=18.0u l=3u m=2 par=2
+Xmc2 nt2 vbc cx2 cx2 pfet_03v3 w=18.0u l=3u m=4 par=4
+Xmcdum2 cx2 cx2 cx2 cx2 pfet_03v3 w=18.0u l=3u m=2 par=2
+Xmc3 vref vbc cx3 cx3 pfet_03v3 w=18.0u l=3u m=4 par=4
+Xmcdum3 cx3 cx3 cx3 cx3 pfet_03v3 w=18.0u l=3u m=2 par=2
+Xmc6 nn vbc x6 x6 pfet_03v3 w=18.0u l=3u m=4 par=4
+Xmcdum6 x6 x6 x6 x6 pfet_03v3 w=18.0u l=3u m=2 par=2
+Xmc9 nb vbc x9 x9 pfet_03v3 w=18.0u l=3u m=2 par=2
+Xmcdum9 x9 x9 x9 x9 pfet_03v3 w=18.0u l=3u m=2 par=2
+Xmc7 ibn vbc x7 x7 pfet_03v3 w=18.0u l=3u m=9 par=9
+Xmcdum7 x7 x7 x7 x7 pfet_03v3 w=18.0u l=3u m=2 par=2
+Xmc8 icn2 vbc x8 x8 pfet_03v3 w=18.0u l=3u m=13 par=13
+Xmcdum8 x8 x8 x8 x8 pfet_03v3 w=18.0u l=3u m=2 par=2
+Xdem11 cx1 ph1 x1 x1 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdem21 cx2 ph2 x1 x1 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdem31 cx3 ph3 x1 x1 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdem12 cx2 ph1 x2 x2 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdem22 cx3 ph2 x2 x2 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdem32 cx1 ph3 x2 x2 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdem13 cx3 ph1 x3 x3 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdem23 cx1 ph2 x3 x3 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdem33 cx2 ph3 x3 x3 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdemdum1 x1 x1 x1 x1 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdemdum2 x2 x2 x2 x2 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xdemdum3 x3 x3 x3 x3 pfet_03v3 w=4.0u l=0.5u m=1 par=1
+Xmn0 nn nn vss vss nfet_03v3 w=12.0u l=2u m=1 par=1
+Xmn1 y1 nn vss vss nfet_03v3 w=13.2u l=2u m=2 par=2
+Xmn2 y2 nn vss vss nfet_03v3 w=17.599999999999998u l=2u m=3 par=3
+Xmnc1 ibp nb y1 vss nfet_03v3 w=13.2u l=1u m=2 par=2
+Xmnc2 icp1 nb y2 vss nfet_03v3 w=17.599999999999998u l=1u m=3 par=3
+Xsin1 snd1 gsin1 stt stt pfet_03v3 w=17.23076923076923u l=5.6u m=13 par=13
+Xsin2 snd2 gsin2 stt stt pfet_03v3 w=17.23076923076923u l=5.6u m=13 par=13
+Xsindum stt stt stt stt pfet_03v3 w=14.0u l=5.6u m=4 par=4
+Xsfd1 snd1 nn vss vss nfet_03v3 w=16.0u l=16u m=5 par=5
+Xsfd2 snd2 nn vss vss nfet_03v3 w=16.0u l=16u m=5 par=5
+Xsnc1 sna nb ssc1 vss nfet_03v3 w=14.0u l=16u m=4 par=4
+Xsnc2 pgd nb ssc2 vss nfet_03v3 w=14.0u l=16u m=4 par=4
+Xspref snb snb vdd vdd pfet_03v3 w=13.333333333333334u l=2u m=3 par=3
+Xspout sno snb vdd vdd pfet_03v3 w=13.333333333333334u l=2u m=3 par=3
+Xspc1 sna sna snb snb pfet_03v3 w=17.77777777777778u l=2u m=9 par=9
+XspdumB snb snb snb snb pfet_03v3 w=13.333333333333334u l=2u m=3 par=3
+Xspc2 pg sna sno sno pfet_03v3 w=17.77777777777778u l=2u m=9 par=9
+XspdumC sno sno sno sno pfet_03v3 w=10.0u l=2u m=2 par=2
+Xmvb1 xb xb vdd vdd pfet_03v3 w=12.0u l=2u m=2 par=2
+Xmvb2 vbc vbc xb xb pfet_03v3 w=12.0u l=1u m=2 par=2
+Xmvb2dum xb xb xb xb pfet_03v3 w=12.0u l=1u m=1 par=1
+Xmnb1 nb nb yb vss nfet_03v3 w=12.0u l=1u m=1 par=1
+Xmnb2 yb yb vss vss nfet_03v3 w=12.0u l=2u m=1 par=1
+Xstail stt pg vdd vdd pfet_03v3 w=13.066666666666668u l=2u m=3 par=3
+XvdddumL2 vdd vdd vdd vdd pfet_03v3 w=17.2u l=2u m=3 par=3
+Xoutd pg pg pgd vss nfet_03v3 w=10.0u l=1u m=1 par=1
+XvssdumL2 vss vss vss vss nfet_03v3 w=12.6u l=2u m=2 par=2
+XvssdumL1 vss vss vss vss nfet_03v3 w=15.066666666666668u l=1u m=3 par=3
+XvssdumL16 vss vss vss vss nfet_03v3 w=16.0u l=16u m=6 par=6
+Xq1_0 vss vss nt1 pnp_05p00x05p00
+Xq2_0 vss vss e2 pnp_05p00x05p00
+Xq2_1 vss vss e2 pnp_05p00x05p00
+Xq2_2 vss vss e2 pnp_05p00x05p00
+Xq2_3 vss vss e2 pnp_05p00x05p00
+Xq2_4 vss vss e2 pnp_05p00x05p00
+Xq2_5 vss vss e2 pnp_05p00x05p00
+Xq2_6 vss vss e2 pnp_05p00x05p00
+Xq2_7 vss vss e2 pnp_05p00x05p00
+Xq3_0 vss vss e3 pnp_05p00x05p00
+Xqdum_0 vss vss vss pnp_05p00x05p00
+Xqdum_1 vss vss vss pnp_05p00x05p00
+Xqdum_2 vss vss vss pnp_05p00x05p00
+Xqdum_3 vss vss vss pnp_05p00x05p00
+Xqdum_4 vss vss vss pnp_05p00x05p00
+Xqdum_5 vss vss vss pnp_05p00x05p00
+Xqdum_6 vss vss vss pnp_05p00x05p00
+Xqdum_7 vss vss vss pnp_05p00x05p00
+Xqdum_8 vss vss vss pnp_05p00x05p00
+Xqdum_9 vss vss vss pnp_05p00x05p00
+Xqdum_10 vss vss vss pnp_05p00x05p00
+Xqdum_11 vss vss vss pnp_05p00x05p00
+Xqdum_12 vss vss vss pnp_05p00x05p00
+Xqdum_13 vss vss vss pnp_05p00x05p00
+Xqdum_14 vss vss vss pnp_05p00x05p00
+Xqdum_15 vss vss vss pnp_05p00x05p00
+Xqdum_16 vss vss vss pnp_05p00x05p00
+Xqdum_17 vss vss vss pnp_05p00x05p00
+Xqdum_18 vss vss vss pnp_05p00x05p00
+Xqdum_19 vss vss vss pnp_05p00x05p00
+X1 nt2 e2 vdd ppolyf_u r_length=57u r_width=2u
+X2a vref e3a vdd ppolyf_u r_length=460.8u r_width=2u
+Xdum1 vdd vdd vdd ppolyf_u r_length=19u r_width=2u
+Xdum2 vdd vdd vdd ppolyf_u r_length=19u r_width=2u
+Xdum3 vdd vdd vdd ppolyf_u r_length=38.4u r_width=2u
+Xdum4 vdd vdd vdd ppolyf_u r_length=38.4u r_width=2u
+X2b e3a e3 vdd pplus_u r_length=153.6u r_width=2u
+X2bdum1 vdd vdd vdd pplus_u r_length=38.4u r_width=2u
+X2bdum2 vdd vdd vdd pplus_u r_length=38.4u r_width=2u
+.ends BG115_CORE

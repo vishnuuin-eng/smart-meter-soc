@@ -1,0 +1,59 @@
+m116_G3_pvt_ff27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ff
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission116_bg_pex/src/bg115_magic_pex.spice
+Vdd vdd 0 PWL(0 0 10u 3.3)
+Vph1 ph1 0 3.3
+Vph2 ph2 0 0
+Vph3 ph3 0 3.3
+Xbg vdd 0 pg vbc nb nn x1 x2 x3 x6 x7 x8 x9 cx1 cx2 cx3 nt1 nt2 vref
++ e2 e3 e3a ibn icn2 ibp icp1 y1 y2 xb yb stt snd1 snd2 nt2 nt1 snd1 snd2
++ sna pgd snb sno ph1 ph2 ph3 BG115_CORE
+Xldp1 ibp ibp vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1 icp1 vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibn ibn 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2 icn2 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Rref vref 0 100meg
+Xmvbn vbc vdd 0 0 nfet_03v3 w=0.5u l=30u m=1 par=1
+XCvref vref 0 cap_mim_2f0_m3m4_noshield c_length=70u c_width=50u
+XCpg pg vdd cap_mim_2f0_m3m4_noshield c_length=50u c_width=30u
+XCnb nb 0 cap_mim_2f0_m3m4_noshield c_length=100u c_width=5u
+XRseed2 vref nt1 0 ppolyf_u_3k r_length=345u r_width=1u
+Xclamp1 clm clm vdd vdd pfet_03v3 w=0.5u l=1u m=1 par=1
+Xclamp2 pg pg clm clm pfet_03v3 w=0.5u l=1u m=1 par=1
+Xsup st 0 vdd vdd pfet_03v3 w=0.5u l=20u m=1 par=1
+Xsdet st vref ddet 0 nfet_03v3 w=20u l=1u m=1 par=1
+XRddet ddet 0 0 ppolyf_u_3k r_length=10u r_width=1u
+Xseedd seedp seedp seedm seedm nfet_03v3 w=10u l=1u m=1 par=1
+XRseedpg pg seedp 0 ppolyf_u_3k r_length=1000u r_width=1u
+Xsseed seedm st 0 0 nfet_03v3 w=0.5u l=8u m=1 par=1
+Xinvp stb st vdd vdd pfet_03v3 w=2u l=1u m=1 par=1
+Xinvn stb st 0 0 nfet_03v3 w=1u l=1u m=1 par=1
+XRseedA vdd seedA 0 ppolyf_u_3k r_length=125u r_width=1u
+XseedA nt1 stb seedA seedA pfet_03v3 w=4u l=1u m=1 par=1
+XRseedB vdd seedB 0 ppolyf_u_3k r_length=125u r_width=1u
+XseedB nt2 stb seedB seedB pfet_03v3 w=4u l=1u m=1 par=1
+XRseedC vdd seedC 0 ppolyf_u_3k r_length=375u r_width=1u
+XseedC vref stb seedC seedC pfet_03v3 w=4u l=1u m=1 par=1
+XCst st 0 cap_mim_2f0_m3m4_noshield c_length=25u c_width=5u
+.ic v(vref)=1.19 v(nt1)=0.71 v(nt2)=0.71 v(pg)=2.36 v(nb)=0.9 v(vbc)=1.7 v(nn)=0.67
+.control
+tran 0.5u 3m uic
+meas tran vref_end FIND v(vref) AT=2.9m
+meas tran vref_avg AVG v(vref) FROM=2.5m TO=3m
+meas tran vref_pp PP v(vref) FROM=2.5m TO=3m
+meas tran idd_end FIND i(vdd) AT=2.9m
+meas tran nt1_end FIND v(nt1) AT=2.9m
+meas tran nt2_end FIND v(nt2) AT=2.9m
+meas tran pg_end FIND v(pg) AT=2.9m
+meas tran vbc_end FIND v(vbc) AT=2.9m
+meas tran nb_end FIND v(nb) AT=2.9m
+.endc
+.end

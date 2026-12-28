@@ -1,0 +1,117 @@
+m116_G3_dyn_notch_tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission116_bg_pex/src/bg115_magic_pex.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission116_bg_pex/src/ref_buf104.spice
+Vdd vdd 0 PWL(0 0 10u 3.3)
+Vph1 ph1 0 PULSE(0 3.3 13.2208u 5n 5n 25.6417u 39.0625u)
+Vph2 ph2 0 PULSE(3.3 0 13.0208u 5n 5n 13.2208u 39.0625u)
+Vph3 ph3 0 PULSE(3.3 0 26.0417u 5n 5n 13.2208u 39.0625u)
+Vch ch 0 PULSE(0 3.3 9.76563u 2n 2n 19.5313u 39.0625u)
+Vchb chb 0 PULSE(3.3 0 9.76563u 2n 2n 19.5313u 39.0625u)
+Xbg vdd 0 pg vbc nb nn x1 x2 x3 x6 x7 x8 x9 cx1 cx2 cx3 nt1 nt2 vref
++ e2 e3 e3a ibn icn2 ibp icp1 y1 y2 xb yb stt snd1 snd2 gsin1 gsin2 ssc1 ssc2
++ sna pgd snb sno ph1 ph2 ph3 BG115_CORE
+Xchi1n nt2 ch gsin1 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xchi1p nt2 chb gsin1 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xchi2n nt1 chb gsin1 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xchi2p nt1 ch gsin1 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xchi3n nt1 ch gsin2 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xchi3p nt1 chb gsin2 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xchi4n nt2 chb gsin2 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xchi4p nt2 ch gsin2 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xchb1n snd1 ch ssc1 0 nfet_03v3 w=10u l=0.5u m=1 par=1
+Xchb2n snd2 chb ssc1 0 nfet_03v3 w=10u l=0.5u m=1 par=1
+Xchb3n snd2 ch ssc2 0 nfet_03v3 w=10u l=0.5u m=1 par=1
+Xchb4n snd1 chb ssc2 0 nfet_03v3 w=10u l=0.5u m=1 par=1
+Xchd1 gsin1 chb gsin1 0 nfet_03v3 w=0.5u l=0.5u m=1 par=1
+Xchd2 gsin2 chb gsin2 0 nfet_03v3 w=0.5u l=0.5u m=1 par=1
+Cnt1 nt1 0 20p
+Cnt2 nt2 0 20p
+Xldp1 ibp ibp vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1 icp1 vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibn ibn 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2 icn2 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Rref vref 0 100meg
+Xmvbn vbc vdd 0 0 nfet_03v3 w=0.5u l=30u m=1 par=1
+XCvref vref 0 cap_mim_2f0_m3m4_noshield c_length=70u c_width=50u
+XCpg pg vdd cap_mim_2f0_m3m4_noshield c_length=50u c_width=30u
+XCnb nb 0 cap_mim_2f0_m3m4_noshield c_length=100u c_width=5u
+XRseed2 vref nt1 0 ppolyf_u_3k r_length=345u r_width=1u
+Xclamp1 clm clm vdd vdd pfet_03v3 w=0.5u l=1u m=1 par=1
+Xclamp2 pg pg clm clm pfet_03v3 w=0.5u l=1u m=1 par=1
+Xsup st 0 vdd vdd pfet_03v3 w=0.5u l=20u m=1 par=1
+Xsdet st vref ddet 0 nfet_03v3 w=20u l=1u m=1 par=1
+XRddet ddet 0 0 ppolyf_u_3k r_length=10u r_width=1u
+Xseedd seedp seedp seedm seedm nfet_03v3 w=10u l=1u m=1 par=1
+XRseedpg pg seedp 0 ppolyf_u_3k r_length=1000u r_width=1u
+Xsseed seedm st 0 0 nfet_03v3 w=0.5u l=8u m=1 par=1
+Xinvp stb st vdd vdd pfet_03v3 w=2u l=1u m=1 par=1
+Xinvn stb st 0 0 nfet_03v3 w=1u l=1u m=1 par=1
+XRseedA vdd seedA 0 ppolyf_u_3k r_length=125u r_width=1u
+XseedA nt1 stb seedA seedA pfet_03v3 w=4u l=1u m=1 par=1
+XRseedB vdd seedB 0 ppolyf_u_3k r_length=125u r_width=1u
+XseedB nt2 stb seedB seedB pfet_03v3 w=4u l=1u m=1 par=1
+XRseedC vdd seedC 0 ppolyf_u_3k r_length=375u r_width=1u
+XseedC vref stb seedC seedC pfet_03v3 w=4u l=1u m=1 par=1
+XCst st 0 cap_mim_2f0_m3m4_noshield c_length=25u c_width=5u
+.ic v(vref)=1.19 v(nt1)=0.71 v(nt2)=0.71 v(pg)=2.36 v(nb)=0.9 v(vbc)=1.7 v(nn)=0.67
+
+* SC notch (102) + chop2 buffer (104), schematic external
+Cs1 cs1 0 5p
+Xsmp1n vref cks1 cs1 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xsmp1p vref cksb1 cs1 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Xshr1n cs1 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xshr1p cs1 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Cs2 cs2 0 5p
+Xsmp2n vref cks2 cs2 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xsmp2p vref cksb2 cs2 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Xshr2n cs2 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xshr2p cs2 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Cs3 cs3 0 5p
+Xsmp3n vref cks3 cs3 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xsmp3p vref cksb3 cs3 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Xshr3n cs3 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+Xshr3p cs3 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+Vcks1 cks1 0 PULSE(0 3.3 3.51042u 2n 2n 6u 39.0625u)
+Vcksb1 cksb1 0 PULSE(3.3 0 3.51042u 2n 2n 6u 39.0625u)
+Vcks2 cks2 0 PULSE(0 3.3 16.5312u 2n 2n 6u 39.0625u)
+Vcksb2 cksb2 0 PULSE(3.3 0 16.5312u 2n 2n 6u 39.0625u)
+Vcks3 cks3 0 PULSE(0 3.3 29.5521u 2n 2n 6u 39.0625u)
+Vcksb3 cksb3 0 PULSE(3.3 0 29.5521u 2n 2n 6u 39.0625u)
+Chold vnotch 0 20p
+Vcksh cksh 0 PULSE(0 3.3 35.5625u 2n 2n 3u 39.0625u)
+Vckshb ckshb 0 PULSE(3.3 0 35.5625u 2n 2n 3u 39.0625u)
+Xbgen vdd 0 pb_tail pb_fold nb_cascn bias_gen_buf
+Rpb pb_tail 0 2.55meg
+Rnb2 vdd pb_fold 2.55meg
+Xbuf vnotch vbuf vbuf_b vdd 0 pb_tail pb_fold nb_cascn bch bchb buf104_chop2
+Riso vbuf_b vbuf 3k
+Cdec vbuf 0 20p
+Vbch bch 0 PULSE(0 3.3 14.6484u 2n 2n 19.5313u 39.0625u)
+Vbchb bchb 0 PULSE(3.3 0 14.6484u 2n 2n 19.5313u 39.0625u)
+.ic v(vnotch)=1.188 v(cs1)=1.188 v(cs2)=1.188 v(cs3)=1.188 v(vbuf)=1.188
+.control
+tran 0.5u 3m uic
+meas tran vref_end FIND v(vref) AT=2.9m
+meas tran vref_avg AVG v(vref) FROM=2.5m TO=3m
+meas tran vref_pp PP v(vref) FROM=2.5m TO=3m
+meas tran idd_end FIND i(vdd) AT=2.9m
+meas tran nt1_end FIND v(nt1) AT=2.9m
+meas tran nt2_end FIND v(nt2) AT=2.9m
+meas tran pg_end FIND v(pg) AT=2.9m
+meas tran vbc_end FIND v(vbc) AT=2.9m
+meas tran nb_end FIND v(nb) AT=2.9m
+meas tran vbuf_avg AVG v(vbuf) FROM=2.5m TO=3m
+meas tran vbuf_pp PP v(vbuf) FROM=2.5m TO=3m
+meas tran vnotch_avg AVG v(vnotch) FROM=2.5m TO=3m
+meas tran vnotch_pp PP v(vnotch) FROM=2.5m TO=3m
+.endc
+.end
