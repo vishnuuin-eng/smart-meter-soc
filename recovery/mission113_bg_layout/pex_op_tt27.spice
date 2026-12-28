@@ -1,0 +1,42 @@
+* Mission113 post-layout OP, Magic PEX core heart, ideal ties for
+* not-drawn chop switches; no startup/seed/clamp/caps/DAC (retained)
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include magic_pex/bg113_magic_pex.spice
+Vdd vdd 0 PWL(0 0 10u 3.3)
+Vph1 ph1 0 3.3
+Vph2 ph2 0 0
+Vph3 ph3 0 3.3
+* pins: VDD VSS PG VBC NB NN X1 X2 X3 X6 X7 X8 X9 CX1 CX2 CX3 NT1 NT2
+* VREF E2 E3 E3A IBN ICN2 IBP ICP1 Y1 Y2 XB YB STT SND1 SND2 GSIN1
+* GSIN2 SSC1 SSC2 SNA PGD SNB SNO PH1 PH2 PH3 ; ties GSIN1=NT2 GSIN2=NT1
+* SSC1=SND1 SSC2=SND2 via shared node names below
+Xbg vdd 0 pg vbc nb nn x1 x2 x3 x6 x7 x8 x9 cx1 cx2 cx3 nt1 nt2 vref
++ e2 e3 e3a ibn icn2 ibp icp1 y1 y2 xb yb stt snd1 snd2 nt2 nt1
++ snd1 snd2 sna pgd snb sno ph1 ph2 ph3 BG113_CORE
+Xldp1 ibp ibp vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2 icp1 icp1 vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1 ibn ibn 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2 icn2 icn2 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Rref vref 0 100meg
+Bseed1 vdd nt1 I={1.7u*(v(vref)<1.0)}
+Bseed2 vdd nt2 I={1.7u*(v(vref)<1.0)}
+Bseed3 vdd vref I={0.57u*(v(vref)<1.0)}
+Cvr vref 0 7p
+Cpg pg vdd 3p
+.ic v(vref)=1.19 v(nt1)=0.71 v(nt2)=0.71 v(pg)=2.36 v(nb)=0.9 v(vbc)=1.7 v(nn)=0.67
+.control
+tran 1u 3m uic
+meas tran vref_end FIND v(vref) AT=2.9m
+meas tran idd_end FIND i(vdd) AT=2.9m
+meas tran nt1_end FIND v(nt1) AT=2.9m
+meas tran pg_end FIND v(pg) AT=2.9m
+.endc
+.end

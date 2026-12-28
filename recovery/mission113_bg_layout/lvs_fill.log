@@ -1,0 +1,272 @@
+/home/hatch/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/lvs/run_lvs.py:413: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  now_str = datetime.utcnow().strftime("lvs_run_%Y_%m_%d_%H_%M_%S")
+28-Dec-2026 13:01:19 | INFO    | Your Klayout version is: KLayout 0.30.14
+28-Dec-2026 13:01:19 | INFO    | Running Global Foundries 180nm MCU /home/hatch/workspace/pdk/gf180mcuD/libs.tech/klayout/tech/lvs/gf180mcu.lvs checks on design /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission113_bg_layout/bg113_fill.gds on cell BG113_CORE
+2026-12-28 13:01:21 +0000: Memory Usage (427524K) : Starting running GF180MCU KLayout LVS runset on /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission113_bg_layout/bg113_fill.gds
+2026-12-28 13:01:21 +0000: Memory Usage (427712K) : Ruby version: 3.2.3
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Loading database to memory is complete.
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : GF180MCU KLayout LVS runset output at: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission113_bg_layout/bg113_fill.lvsdb
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Evaluate switches.
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : schematic translate: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Extracted netlist with net names: true
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Extracted netlist with comments in details: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : LVS extracted netlist at: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission113_bg_layout/bg113_fill.cir
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected SIMPLIFY option: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected NET_ONLY option: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected CHECK_PORTS option: true
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected TOP_LVL_PINS option: true
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected COMBINE option: true
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected PURGE option: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected PURGE_NETS option: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected IMPLICIT_CONNECT option: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Selected CONSIDER_DN_DW_FEATURES option: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Verbose mode: false
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : deep  mode is enabled.
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : METAL_TOP Selected is 11K
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : METAL_STACK Selected is 5LM
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : POLY_RES Selected is 1k
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : MIM Option selected: B
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : MIM CAP selected: 2
+2026-12-28 13:01:21 +0000: Memory Usage (429796K) : Input schematic file: /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission113_bg_layout/bg113_schem_augmented.spice
+2026-12-28 13:01:21 +0000: Memory Usage (430052K) : Read in polygons from layers.
+2026-12-28 13:01:21 +0000: Memory Usage (431616K) : comp has 440 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (431744K) : dnwell has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (431744K) : nwell has 33 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (431872K) : lvpwell has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (431872K) : dualgate has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (431872K) : poly2 has 317 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432000K) : nplus has 43 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432128K) : pplus has 129 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432128K) : sab has 40 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432128K) : esd has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432128K) : resistor has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432256K) : fhres has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432256K) : fusetop has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432384K) : fusewindow_d has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432384K) : polyfuse has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432512K) : mvsd has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432512K) : mvpsd has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432512K) : nat has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432640K) : comp_dummy has 4137 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432896K) : poly2_dummy has 985 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432896K) : schottky_diode has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432896K) : zener has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (432896K) : res_mk has 40 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433024K) : opc_drc has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433024K) : ndmy has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433152K) : pmndmy has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433152K) : v5_xtor has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433280K) : cap_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433280K) : mos_cap_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433408K) : ind_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433408K) : diode_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433408K) : drc_bjt has 12 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433536K) : lvs_bjt has 12 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433536K) : mim_l_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433664K) : latchup_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433664K) : guard_ring_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433792K) : otp_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433792K) : mtpmark has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433920K) : neo_ee_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433920K) : sramcore has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (433920K) : lvs_rf has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434048K) : lvs_drain has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434048K) : hvpolyrs has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434176K) : lvs_io has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434176K) : probe_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434176K) : esd_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434304K) : lvs_source has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434304K) : well_diode_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434304K) : ldmos_xtor has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434432K) : plfuse has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434432K) : efuse_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434560K) : mcell_feol_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434560K) : ymtp_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434560K) : dev_wf_mk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434816K) : comp_label has 0 polygons
+Warning: Comp labels are ignored, as comp is not defined as a valid conductive layer
+2026-12-28 13:01:21 +0000: Memory Usage (434816K) : poly2_label has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434944K) : mdiode has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (434944K) : contact has 5618 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (435200K) : metal1_drawn has 1248 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (435328K) : metal1_dummy has 8672 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436224K) : metal1_label has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436224K) : metal1_slot has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436224K) : metal1_blk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436224K) : metal1_res has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436224K) : via1 has 947 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436224K) : metal2_drawn has 947 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436352K) : metal2_dummy has 9420 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436864K) : metal2_label has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436864K) : metal2_slot has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436864K) : metal2_blk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436864K) : metal2_res has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436864K) : via2 has 947 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436992K) : metal3_drawn has 92 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (436992K) : metal3_dummy has 4919 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (437504K) : metal3_label has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (437504K) : metal3_slot has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (437504K) : metal3_blk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (437504K) : metal3_res has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (437504K) : via3 has 92 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (437632K) : metal4_drawn has 44 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (437632K) : metal4_dummy has 4679 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438144K) : metal4_label has 44 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438144K) : metal4_slot has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438144K) : metal4_blk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438272K) : metal4_res has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438272K) : via4 has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438400K) : metal5_drawn has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438400K) : metal5_dummy has 8066 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438784K) : metal5_label has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438784K) : metal5_slot has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438784K) : metal5_blk has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (438912K) : metal5_res has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (439040K) : pad has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (439040K) : ubmpperi has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (439168K) : ubmparray has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (439168K) : ubmeplate has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (439296K) : pr_bndry has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (439296K) : border has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (439424K) : isosub has 0 polygons
+2026-12-28 13:01:21 +0000: Memory Usage (439424K) : Total no. of polygons in the design is 51923
+2026-12-28 13:01:21 +0000: Memory Usage (439424K) : Starting GF180MCU LVS runset
+2026-12-28 13:01:21 +0000: Memory Usage (439424K) : Starting base layers derivations
+2026-12-28 13:01:21 +0000: Memory Usage (447384K) : Starting MOSFET DERIVATIONS
+2026-12-28 13:01:21 +0000: Memory Usage (448024K) : Starting PMOS layers DERIVATIONS
+2026-12-28 13:01:21 +0000: Memory Usage (450072K) : Starting NMOS layers DERIVATIONS
+2026-12-28 13:01:21 +0000: Memory Usage (452504K) : Starting BJT DERIVATIONS
+2026-12-28 13:01:21 +0000: Memory Usage (452504K) : Starting vnpn layers DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (457368K) : Starting vpnp layers DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459160K) : Starting RESISTOR DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459288K) : Starting MIMCAP DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459288K) : Starting MOSCAP DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459288K) : Starting MOS SAB DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459288K) : Starting PMOS SAB DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459288K) : Starting NMOS SAB DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459288K) : Starting NMOS EFUSE DERIVATIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459288K) : Starting GF180 LVS connectivity setup
+2026-12-28 13:01:22 +0000: Memory Usage (459288K) : Starting GF180 LVS connectivity setup (Inter-layer)
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting GF180 LVS connectivity setup (Global)
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting LVS MOSFET CONNECTIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting LVS BJT CONNECTIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting LVS MIMCAP CONNECTIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting LVS RESISTOR CONNECTIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting LVS EFUSE CONNECTIONS
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting GF180 LVS DEVICES EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting MOSFET EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Starting PMOS EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (459416K) : Extracting 3.3V PMOS transistor outside DNWEL
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting 5V PMOS transistor outside DNWELL
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting 6V PMOS transistor outside DNWELL
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting 3.3V PMOS transistor inside DNWELL as regular 3.3V PMOS transistor
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting 5V PMOS transistor inside DNWELL as regular 5V PMOS transistor
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting 6V PMOS transistor inside DNWELL as regular, no dw device
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting LDPMOS transistor
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Starting NMOS EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : 3.3V NMOS transistor outside DNWELL
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : 5V NMOS transistor outside DNWELL
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : 6V NMOS transistor outside DNWELL
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : 3.3V NMOS transistor inside DNWELL as regular, non dw device
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : 5V NMOS transistor inside DNWELL as regular, non dw device
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : 6V NMOS transistor inside DNWELL, as regular, non dw device
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Native Vt NMOS transistor
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting LDNMOS transistor
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Starting BJT EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Starting vnpn BJT EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting npn_10p00x10p00 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting npn_05p00x05p00 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting npn_00p54x16p00 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting npn_00p54x08p00 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting npn_00p54x04p00 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting npn_00p54x02p00 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Starting vpnp BJT EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting pnp_10p00x10p00 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting pnp_05p00x05p00 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting pnp_10p00x00p42 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting pnp_05p00x00p42 BJT
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Starting DIODE EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting diode_nd2ps_03v3 diode
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting diode_nd2ps_03v3_dn diode as diode_nd2ps_03v3
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting diode_nd2ps_06v0 diode
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting diode_nd2ps_06v0_dn diode as diode_nd2ps_06v0
+2026-12-28 13:01:22 +0000: Memory Usage (459800K) : Extracting diode_pd2nw_03v3 diode
+2026-12-28 13:01:22 +0000: Memory Usage (460056K) : Extracting diode_pd2nw_03v3_dn diode as diode_pd2nw_03v3
+2026-12-28 13:01:22 +0000: Memory Usage (460056K) : Extracting diode_pd2nw_06v0 diode
+2026-12-28 13:01:22 +0000: Memory Usage (460056K) : Extracting diode_pd2nw_06v0_dn diode as diode_pd2nw_06v0
+2026-12-28 13:01:22 +0000: Memory Usage (460056K) : Extracting diode_nw2ps_03v3 diode
+2026-12-28 13:01:22 +0000: Memory Usage (460056K) : Extracting diode_nw2ps_06v0 diode
+2026-12-28 13:01:22 +0000: Memory Usage (460056K) : Extracting diode_pw2dw_03v3 diode
+2026-12-28 13:01:22 +0000: Memory Usage (460056K) : Extracting diode_pw2dw_06v0 diode
+2026-12-28 13:01:22 +0000: Memory Usage (460184K) : Extracting diode_dw2ps_03v3 diode
+2026-12-28 13:01:22 +0000: Memory Usage (460440K) : Extracting diode_dw2ps_06v0 diode
+2026-12-28 13:01:22 +0000: Memory Usage (460696K) : Extracting sc_diode diode
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Starting RESISTOR EXTRACTION
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting NPLUS_U device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting NPLUS_U_DW device as NPLUS_U
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting PPLUS_U device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting PPLUS_U_DW device as PPLUS_U
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting NPLUS_S device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting NPLUS_S_DW device NPLUS_S
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting PPLUS_S device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting PPLUS_S_DW device as PPLUS_S
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting NWELL device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting PWELL device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting NPOLYF_U SUB device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting NPOLYF_U LVPWELL device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting NPOLYF_U_DW device NPOLYF_U
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting PPOLYF_U SUB device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting PPOLYF_U NWELL device
+2026-12-28 13:01:22 +0000: Memory Usage (461080K) : Extracting PPOLYF_U_DW device as PPOLYF_U
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting NPOLYF_S SUB device
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting NPOLYF_S NWELL device
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting NPOLYF_S_DW device as NPOLYF_S
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_S SUB device
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_S NWELL device
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_S_DW device as PPOLYF_S
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_U_1K SUB device
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_U_1K NWELL device
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_U_1K_DW device as PPOLYF_U_1K
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_U_1K_6p0 SUB device
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_U_1K_6p0 NWELL device
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting PPOLYF_U_DW_1K_6p0_dw device as PPOLYF_U_DW_1k_6p0
+2026-12-28 13:01:22 +0000: Memory Usage (459904K) : Extracting RM1 device
+2026-12-28 13:01:23 +0000: Memory Usage (461128K) : Extracting RM2 device
+2026-12-28 13:01:23 +0000: Memory Usage (459904K) : Extracting RM3 device
+2026-12-28 13:01:23 +0000: Memory Usage (461696K) : Extracting RM4 device
+2026-12-28 13:01:23 +0000: Memory Usage (461696K) : Extracting TM11K device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Starting MIMCAP EXTRACTION
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_mim_2f0fF device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Starting MOSCAP EXTRACTION
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_nmos_03v3 device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_nmos_03v3_dn device as cap_nmos_03v3
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_pmos_03v3 device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_pmos_03v3_dn device as cap_pmos_03v3
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_nmos_06v0 device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_nmos_06v0_dn device as cap_nmos_06v0
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_pmos_06v0 device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_pmos_06v0_dn device as cap_pmos_06v0
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_pmos_03v3_b device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_nmos_06v0_b device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting cap_pmos_06v0_b device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Starting MOS SAB EXTRACTION
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Starting PMOS SAB EXTRACTION
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 3.3V ESD PMOS transistor outside DNWELL device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 5V ESD PMOS transistor outside DNWELL device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 6V ESD PMOS transistor outside DNWELL device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 3.3V ESD PMOS transistor inside DNWELL device, as regular, non dw device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 5V ESD PMOS transistor inside DNWELL device as regular, non dw device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 6V ESD PMOS transistor inside DNWELL device as regular, non dw device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Starting NMOS SAB EXTRACTION
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 3.3V ESD NMOS transistor outside DNWELL device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 5V ESD NMOS transistor outside DNWELL device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 6V ESD NMOS transistor outside DNWELL device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 3.3V ESD NMOS transistor inside DNWELL device, as regular, non dw device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 5V ESD NMOS transistor inside DNWELL device as regular, non dw device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Extracting 6V ESD NMOS transistor inside DNWELL device as regular, non dw device
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Starting EFUSE EXTRACTION
+2026-12-28 13:01:23 +0000: Memory Usage (462336K) : Starting GF180 LVS comparison section
+2026-12-28 13:01:24 +0000: Memory Usage (474960K) : LVS Total Run time 2.371777 seconds
+2026-12-28 13:01:24 +0000: Memory Usage (474960K) : ==========================================
+2026-12-28 13:01:24 +0000: Memory Usage (474960K) : INFO : Congratulations! Netlists match.
+2026-12-28 13:01:24 +0000: Memory Usage (474960K) : ==========================================
