@@ -1,0 +1,128 @@
+{
+ "rows": {
+  "PMOS": [
+   {
+    "L": 1.0,
+    "fingers": 5,
+    "w_um": 17.0,
+    "x": 8.0,
+    "y": 8.0
+   },
+   {
+    "L": 2.0,
+    "fingers": 6,
+    "w_um": 26.0,
+    "x": 48.0,
+    "y": 8.0
+   }
+  ],
+  "NMOS": [
+   {
+    "L": 6.0,
+    "fingers": 4,
+    "w_um": 34.0,
+    "x": 8.0,
+    "y": 25.5
+   },
+   {
+    "L": 8.0,
+    "fingers": 3,
+    "w_um": 32.0,
+    "x": 58.0,
+    "y": 25.5
+   }
+  ]
+ },
+ "bands": {
+  "PMOS": {
+   "y": 8.0,
+   "h_um": 17.5,
+   "nets": 4,
+   "tracks_used": 4,
+   "dfs_nodes": 18
+  },
+  "NMOS": {
+   "y": 25.5,
+   "h_um": 16.7,
+   "nets": 3,
+   "tracks_used": 3,
+   "dfs_nodes": 10
+  },
+  "RES": {
+   "y": 46.2,
+   "h_um": 28.5,
+   "nets": 3,
+   "tracks_used": 3,
+   "dfs_nodes": 4
+  }
+ },
+ "caps": [
+  {
+   "name": "Cnb0",
+   "top": "nb_cascn",
+   "bot": "vss",
+   "w": 50,
+   "h": 50,
+   "x": 8.0,
+   "y": 79.70000000000002,
+   "pf": 5.0
+  },
+  {
+   "name": "Cnb1",
+   "top": "nb_cascn",
+   "bot": "vss",
+   "w": 50,
+   "h": 50,
+   "x": 62.0,
+   "y": 79.70000000000002,
+   "pf": 5.0
+  }
+ ],
+ "local_nets": [],
+ "trunk_cx": {
+  "vdd": 116.5,
+  "pb_tail": 117.3,
+  "nb_cascn": 118.1,
+  "pb_bias": 118.9,
+  "vss": 119.7,
+  "pb_fold": 120.5,
+  "nxb": 121.3
+ },
+ "spine_tracks": 7,
+ "nets": 7,
+ "bbox_um": [
+  -0.4,
+  1.6,
+  128.0,
+  136.1
+ ],
+ "area_um2": 17270,
+ "w_um": 128.4,
+ "h_um": 134.5,
+ "AR": 0.955,
+ "Rnb_drawn_ohm": 89999.0,
+ "Cnb_pF": 10.0,
+ "COMP_cov_pct": 9.65,
+ "COMP_maxwin100_pct": 12.83,
+ "POLY_cov_pct": 6.21,
+ "POLY_maxwin100_pct": 10.73,
+ "M1_cov_pct": 6.07,
+ "M1_maxwin100_pct": 6.65,
+ "M2_cov_pct": 0.6,
+ "M2_maxwin100_pct": 1.02,
+ "M3_cov_pct": 2.43,
+ "M3_maxwin100_pct": 3.72,
+ "M4_cov_pct": 32.22,
+ "M4_maxwin100_pct": 42.4,
+ "M5_cov_pct": 30.17,
+ "M5_maxwin100_pct": 41.57,
+ "devices": 9,
+ "ports": [
+  "vdd",
+  "vss",
+  "pb_tail",
+  "pb_fold",
+  "pb_bias",
+  "nb_cascn"
+ ]
+}

@@ -1,0 +1,16 @@
+* Mission132b BIAS augmented as-laid (dummies incl), 5LM
+.subckt BIAS132 vdd vss pb_tail pb_fold pb_bias nb_cascn
+Mdiodeb pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u
+Mdnb nxb nxb vss vss nfet_03v3 w=10u l=8u
+Mmbnr pb_fold pb_fold vss vss nfet_03v3 w=20u l=6u
+Mmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=30u l=1u
+Msrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u
+MDUM_nfet_03v3_6_vss vss vss vss vss nfet_03v3 w=20u l=6u
+MDUM_nfet_03v3_8_vss vss vss vss vss nfet_03v3 w=20u l=8u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=20u l=1u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=10u l=2u
+RRnb nb_cascn nxb vdd 89999 ppolyf_u L=257.14U W=1U
+RRdum vdd vdd vdd 11249.875 ppolyf_u L=64.285U W=2U
+CCnb0 vss nb_cascn cap_mim_2f0fF W=50u L=50u
+CCnb1 vss nb_cascn cap_mim_2f0fF W=50u L=50u
+.ends BIAS132

@@ -1,0 +1,21 @@
+op_tt27_anchor
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission091_bg_por/src/por091.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission093_bg/src/brownout093.spice
+Xpor vdd 0 vref nt1 por_out por091_cmp
+Xbo vdd 0 vref bo_valid brownout093
+Vdd vdd 0 3.3
+Vref vref 0 1.216
+Vnt1 nt1 0 0.71
+.control
+op
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission132_por_bias_clock/por/sim/op_tt27_anchor.csv v(por_out) v(bo_valid)
+.endc
+.end

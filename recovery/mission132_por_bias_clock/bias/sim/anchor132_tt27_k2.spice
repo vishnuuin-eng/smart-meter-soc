@@ -1,0 +1,26 @@
+anchor132_tt27_k2
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+Vdd vdd 0 DC 3.3
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1u m=3 par=3
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=6u m=2 par=2
+Xsrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Rnb nb_cascn nxb 90000
+Xdnb nxb nxb vss vss nfet_03v3 w=10u l=8u m=1 par=1
+Cnb nb_cascn vss 10p
+Xdiodeb pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Vss vss 0 DC 0
+Ipb pb_tail 0 18.0u
+Ipb2 pb_bias 0 12.0u
+Inb vdd pb_fold 23.0u
+
+.control
+op
+print v(pb_tail) v(pb_fold) v(pb_bias) v(nb_cascn) v(nxb) i(vdd)
+.endc
+.end
