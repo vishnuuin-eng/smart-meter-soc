@@ -1,0 +1,47 @@
+* Mission128a Int1 augmented as-laid (dummies incl), 5LM
+.subckt INT1_128 nb_cascn out pb_fold pb_tail phi1 phi1b phi2 phi2b rst rstb vcm vdac vdd vin vss
+Mmnc1 na nb_cascn nd1 vss nfet_03v3 w=40u l=4u
+Mmnc2 out nb_cascn nd2 vss nfet_03v3 w=40u l=4u
+Mmnf1 nd1 pb_fold vss vss nfet_03v3 w=50u l=2u
+Mmnf2 nd2 pb_fold vss vss nfet_03v3 w=50u l=2u
+Mmp1 nd1 vcm nt nt pfet_03v3 w=120u l=2u
+Mmp2 nd2 inn nt nt pfet_03v3 w=120u l=2u
+Mmpc1 na na nb nb pfet_03v3 w=120u l=4u
+Mmpc2 out na no nb pfet_03v3 w=120u l=4u
+Mmpout no nb vdd vdd pfet_03v3 w=30u l=2u
+Mmpref nb nb vdd vdd pfet_03v3 w=30u l=2u
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=80u l=2u
+Ms1n ns phi1 vin vss nfet_03v3 w=2u l=0.5u
+Ms1p ns phi1b vin vdd pfet_03v3 w=2u l=0.5u
+Ms2n ns phi2 vcm vss nfet_03v3 w=2u l=0.5u
+Ms2p ns phi2b vcm vdd pfet_03v3 w=2u l=0.5u
+Ms3n nbs phi1 vcm vss nfet_03v3 w=2u l=0.5u
+Ms3p nbs phi1b vcm vdd pfet_03v3 w=2u l=0.5u
+Ms4n nbs phi2 inn vss nfet_03v3 w=2u l=0.5u
+Ms4p nbs phi2b inn vdd pfet_03v3 w=2u l=0.5u
+Ms5n ndc phi1 vdac vss nfet_03v3 w=2u l=0.5u
+Ms5p ndc phi1b vdac vdd pfet_03v3 w=2u l=0.5u
+Ms6n ndc phi2 vcm vss nfet_03v3 w=2u l=0.5u
+Ms6p ndc phi2b vcm vdd pfet_03v3 w=2u l=0.5u
+Ms7n nbd phi1 vcm vss nfet_03v3 w=2u l=0.5u
+Ms7p nbd phi1b vcm vdd pfet_03v3 w=2u l=0.5u
+Ms8n nbd phi2 inn vss nfet_03v3 w=2u l=0.5u
+Ms8p nbd phi2b inn vdd pfet_03v3 w=2u l=0.5u
+Msrn inn rst out vss nfet_03v3 w=2u l=0.5u
+Msrp inn rstb out vdd pfet_03v3 w=2u l=0.5u
+MDUM_nfet_03v3_0.5_vss vss vss vss vss nfet_03v3 w=4u l=0.5u
+MDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=40u l=2u
+MDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=40u l=4u
+MDUM_pfet_03v3_0.5_vdd vdd vdd vdd vdd pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_2_nt nt nt nt nt pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_4_nb nb nb nb nb pfet_03v3 w=20u l=4u
+CCf0 out inn cap_mim_2f0fF W=50u L=10u
+CCs0 ns nbs cap_mim_2f0fF W=50u L=10u
+CCd0 ndc nbd cap_mim_2f0fF W=50u L=10u
+CCf1 out inn cap_mim_2f0fF W=50u L=10u
+CCf2 out inn cap_mim_2f0fF W=50u L=10u
+CCd1 ndc nbd cap_mim_2f0fF W=50u L=10u
+CCs1 ns nbs cap_mim_2f0fF W=50u L=10u
+CCf3 out inn cap_mim_2f0fF W=50u L=10u
+.ends INT1_128
