@@ -1,0 +1,227 @@
+* Extracted by KLayout with GF180MCU LVS runset on : 28/12/2026 17:24
+
+* cell PGA122
+* pin BCLA0
+* pin BCLB0
+* pin BG1
+* pin BG2
+* pin BNA
+* pin BNB
+* pin BNB_CASCN
+* pin BND1A
+* pin BND1C
+* pin BND2A
+* pin BND2C
+* pin BNO
+* pin BNT
+* pin BNXB
+* pin BPB_BIAS
+* pin BPB_FOLD
+* pin BPB_TAIL
+* pin CHBR
+* pin CHBR_B
+* pin CHN
+* pin CHN_B
+* pin CHP
+* pin CHP_B
+* pin CLA0
+* pin CLB0
+* pin G1
+* pin G2
+* pin INN
+* pin INP
+* pin MID
+* pin NA
+* pin NB
+* pin NB_CASCN
+* pin ND1A
+* pin ND1C
+* pin ND2A
+* pin ND2C
+* pin NO
+* pin NT
+* pin NXB
+* pin OUT
+* pin PB_BIAS
+* pin PB_FOLD
+* pin PB_TAIL
+* pin VDD
+* pin VIN
+* pin VSS
+.SUBCKT PGA122 BCLA0 BCLB0 BG1 BG2 BNA BNB BNB_CASCN BND1A BND1C BND2A BND2C
++ BNO BNT BNXB BPB_BIAS BPB_FOLD BPB_TAIL CHBR CHBR_B CHN CHN_B CHP CHP_B CLA0
++ CLB0 G1 G2 INN INP MID NA NB NB_CASCN ND1A ND1C ND2A ND2C NO NT NXB OUT
++ PB_BIAS PB_FOLD PB_TAIL VDD VIN VSS
+* device instance $1 r0 *1 208.2,133.15 pfet_03v3
+M$1 VDD VDD VDD VDD pfet_03v3 L=0.5U W=12U AS=12P AD=12P PS=40U PD=40U
+* device instance $2 r0 *1 211.05,133.15 pfet_03v3
+M$2 G1 CHP_B INP VDD pfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $3 r0 *1 213.9,133.15 pfet_03v3
+M$3 G1 CHP INN VDD pfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $6 r0 *1 268.1,133.15 pfet_03v3
+M$6 G2 CHP_B INN VDD pfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $7 r0 *1 270.95,133.15 pfet_03v3
+M$7 G2 CHP INP VDD pfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $9 r0 *1 2.85,190.3 pfet_03v3
+M$9 NT NT NT NT pfet_03v3 L=2U W=40U AS=40P AD=40P PS=88U PD=88U
+* device instance $10 r0 *1 7.2,190.3 pfet_03v3
+M$10 ND1A G1 NT NT pfet_03v3 L=2U W=480U AS=480P AD=480P PS=1056U PD=1056U
+* device instance $11 r0 *1 11.55,190.3 pfet_03v3
+M$11 ND2A G2 NT NT pfet_03v3 L=2U W=480U AS=480P AD=480P PS=1056U PD=1056U
+* device instance $109 r0 *1 107.25,227.9 pfet_03v3
+M$109 VDD VDD VDD VDD pfet_03v3 L=2U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $110 r0 *1 111.6,227.9 pfet_03v3
+M$110 NB NB VDD VDD pfet_03v3 L=2U W=120U AS=120P AD=120P PS=264U PD=264U
+* device instance $115 r0 *1 132.75,210.1 pfet_03v3
+M$115 VDD VDD VDD VDD pfet_03v3 L=1U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $117 r0 *1 136.1,210.1 pfet_03v3
+M$117 NT PB_TAIL VDD VDD pfet_03v3 L=1U W=480U AS=480P AD=480P PS=1056U PD=1056U
+* device instance $132 r0 *1 163.8,227.9 pfet_03v3
+M$132 NO NB VDD VDD pfet_03v3 L=2U W=120U AS=120P AD=120P PS=264U PD=264U
+* device instance $162 r0 *1 266,227.9 pfet_03v3
+M$162 NB NB NB NB pfet_03v3 L=2U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $164 r0 *1 270.35,227.9 pfet_03v3
+M$164 NA NA NB NB pfet_03v3 L=2U W=160U AS=160P AD=160P PS=352U PD=352U
+* device instance $204 r0 *1 349.5,227.9 pfet_03v3
+M$204 NO NO NO NO pfet_03v3 L=2U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $206 r0 *1 353.85,227.9 pfet_03v3
+M$206 MID NA NO NO pfet_03v3 L=2U W=160U AS=160P AD=160P PS=352U PD=352U
+* device instance $224 r0 *1 176.3,391.8 pfet_03v3
+M$224 BNT BPB_TAIL VDD VDD pfet_03v3 L=1U W=240U AS=240P AD=240P PS=528U PD=528U
+* device instance $225 r0 *1 176.85,372 pfet_03v3
+M$225 BNT BNT BNT BNT pfet_03v3 L=2U W=40U AS=40P AD=40P PS=88U PD=88U
+* device instance $228 r0 *1 181.2,247.7 pfet_03v3
+M$228 PB_TAIL PB_TAIL VDD VDD pfet_03v3 L=2U W=60U AS=60P AD=60P PS=132U PD=132U
+* device instance $229 r0 *1 181.2,372 pfet_03v3
+M$229 BND1A BG1 BNT BNT pfet_03v3 L=2U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $231 r0 *1 185.55,372 pfet_03v3
+M$231 BND2A BG2 BNT BNT pfet_03v3 L=2U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $249 r0 *1 207.3,247.7 pfet_03v3
+M$249 PB_BIAS PB_BIAS VDD VDD pfet_03v3 L=2U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $252 r0 *1 211.65,247.7 pfet_03v3
+M$252 NB_CASCN PB_BIAS VDD VDD pfet_03v3 L=2U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $254 r0 *1 211.05,314.85 pfet_03v3
+M$254 BG1 CHP_B MID VDD pfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $256 r0 *1 213.9,314.85 pfet_03v3
+M$256 BG1 CHP OUT VDD pfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $265 r0 *1 268.1,314.85 pfet_03v3
+M$265 BG2 CHP_B OUT VDD pfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $267 r0 *1 270.35,247.7 pfet_03v3
+M$267 BPB_TAIL BPB_TAIL VDD VDD pfet_03v3 L=2U W=30U AS=30P AD=30P PS=66U PD=66U
+* device instance $269 r0 *1 270.95,314.85 pfet_03v3
+M$269 BG2 CHP MID VDD pfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $279 r0 *1 283.4,247.7 pfet_03v3
+M$279 BPB_BIAS BPB_BIAS VDD VDD pfet_03v3 L=2U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $282 r0 *1 287.75,247.7 pfet_03v3
+M$282 BNB_CASCN BPB_BIAS VDD VDD pfet_03v3 L=2U W=10U AS=10P AD=10P PS=22U
++ PD=22U
+* device instance $297 r0 *1 163.8,409.6 pfet_03v3
+M$297 BNB BNB VDD VDD pfet_03v3 L=2U W=60U AS=60P AD=60P PS=132U PD=132U
+* device instance $303 r0 *1 189.9,409.6 pfet_03v3
+M$303 BNO BNB VDD VDD pfet_03v3 L=2U W=60U AS=60P AD=60P PS=132U PD=132U
+* device instance $310 r0 *1 266,409.6 pfet_03v3
+M$310 BNB BNB BNB BNB pfet_03v3 L=2U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $311 r0 *1 270.35,409.6 pfet_03v3
+M$311 BNA BNA BNB BNB pfet_03v3 L=2U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $320 r0 *1 314.7,409.6 pfet_03v3
+M$320 BNO BNO BNO BNO pfet_03v3 L=2U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $321 r0 *1 319.05,409.6 pfet_03v3
+M$321 OUT BNA BNO BNO pfet_03v3 L=2U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $330 r0 *1 196.8,107.6 nfet_03v3
+M$330 VSS VSS VSS VSS nfet_03v3 L=0.5U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $331 r0 *1 199.65,107.6 nfet_03v3
+M$331 CLA0 ND1A ND1A VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $332 r0 *1 202.5,107.6 nfet_03v3
+M$332 VSS CLA0 CLA0 VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $333 r0 *1 205.35,103.1 nfet_03v3
+M$333 ND1C CHBR ND1A VSS nfet_03v3 L=0.5U W=1U AS=1P AD=1P PS=4U PD=4U
+* device instance $334 r0 *1 208.2,103.1 nfet_03v3
+M$334 ND2C CHBR_B ND1A VSS nfet_03v3 L=0.5U W=1U AS=1P AD=1P PS=4U PD=4U
+* device instance $335 r0 *1 211.05,103.35 nfet_03v3
+M$335 G1 CHN INP VSS nfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $336 r0 *1 213.9,103.35 nfet_03v3
+M$336 G1 CHN_B INN VSS nfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $339 r0 *1 268.1,103.35 nfet_03v3
+M$339 G2 CHN INN VSS nfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $340 r0 *1 270.95,103.35 nfet_03v3
+M$340 G2 CHN_B INP VSS nfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $341 r0 *1 273.8,103.1 nfet_03v3
+M$341 ND2C CHBR ND2A VSS nfet_03v3 L=0.5U W=1U AS=1P AD=1P PS=4U PD=4U
+* device instance $342 r0 *1 276.65,103.1 nfet_03v3
+M$342 ND1C CHBR_B ND2A VSS nfet_03v3 L=0.5U W=1U AS=1P AD=1P PS=4U PD=4U
+* device instance $343 r0 *1 279.5,107.6 nfet_03v3
+M$343 CLB0 ND2A ND2A VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $344 r0 *1 282.35,107.6 nfet_03v3
+M$344 VSS CLB0 CLB0 VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $346 r0 *1 72.05,150.7 nfet_03v3
+M$346 VSS VSS VSS VSS nfet_03v3 L=6U W=120U AS=120P AD=120P PS=264U PD=264U
+* device instance $347 r0 *1 80.4,150.7 nfet_03v3
+M$347 VSS PB_FOLD ND1A VSS nfet_03v3 L=6U W=160U AS=160P AD=160P PS=352U PD=352U
+* device instance $348 r0 *1 88.75,150.7 nfet_03v3
+M$348 VSS PB_FOLD ND2A VSS nfet_03v3 L=6U W=160U AS=160P AD=160P PS=352U PD=352U
+* device instance $382 r0 *1 13,269.5 nfet_03v3
+M$382 VSS VSS VSS VSS nfet_03v3 L=8U W=40U AS=40P AD=40P PS=88U PD=88U
+* device instance $383 r0 *1 23.35,269.5 nfet_03v3
+M$383 VSS NXB NXB VSS nfet_03v3 L=8U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $385 r0 *1 145.95,169.5 nfet_03v3
+M$385 VSS VSS VSS VSS nfet_03v3 L=3U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $386 r0 *1 151.3,169.5 nfet_03v3
+M$386 NA NB_CASCN ND1C VSS nfet_03v3 L=3U W=120U AS=120P AD=120P PS=264U PD=264U
+* device instance $387 r0 *1 156.65,169.5 nfet_03v3
+M$387 MID NB_CASCN ND2C VSS nfet_03v3 L=3U W=120U AS=120P AD=120P PS=264U
++ PD=264U
+* device instance $396 r0 *1 197.3,269.5 nfet_03v3
+M$396 VSS PB_FOLD PB_FOLD VSS nfet_03v3 L=6U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $406 r0 *1 276.35,269.5 nfet_03v3
+M$406 VSS BPB_FOLD BPB_FOLD VSS nfet_03v3 L=6U W=20U AS=20P AD=20P PS=44U PD=44U
+* device instance $422 r0 *1 415.35,269.5 nfet_03v3
+M$422 VSS BNXB BNXB VSS nfet_03v3 L=8U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $425 r0 *1 199.65,289.3 nfet_03v3
+M$425 BCLA0 BND1A BND1A VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $426 r0 *1 202.5,289.3 nfet_03v3
+M$426 VSS BCLA0 BCLA0 VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $427 r0 *1 205.35,284.8 nfet_03v3
+M$427 BND1C CHBR BND1A VSS nfet_03v3 L=0.5U W=1U AS=1P AD=1P PS=4U PD=4U
+* device instance $428 r0 *1 208.2,284.8 nfet_03v3
+M$428 BND2C CHBR_B BND1A VSS nfet_03v3 L=0.5U W=1U AS=1P AD=1P PS=4U PD=4U
+* device instance $429 r0 *1 211.05,285.05 nfet_03v3
+M$429 BG1 CHN MID VSS nfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $430 r0 *1 213.9,285.05 nfet_03v3
+M$430 BG1 CHN_B OUT VSS nfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $433 r0 *1 268.1,285.05 nfet_03v3
+M$433 BG2 CHN OUT VSS nfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $434 r0 *1 270.95,285.05 nfet_03v3
+M$434 BG2 CHN_B MID VSS nfet_03v3 L=0.5U W=1.5U AS=1.5P AD=1.5P PS=5U PD=5U
+* device instance $435 r0 *1 273.8,284.8 nfet_03v3
+M$435 BND2C CHBR BND2A VSS nfet_03v3 L=0.5U W=1U AS=1P AD=1P PS=4U PD=4U
+* device instance $436 r0 *1 276.65,284.8 nfet_03v3
+M$436 BND1C CHBR_B BND2A VSS nfet_03v3 L=0.5U W=1U AS=1P AD=1P PS=4U PD=4U
+* device instance $437 r0 *1 279.5,289.3 nfet_03v3
+M$437 BCLB0 BND2A BND2A VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $438 r0 *1 282.35,289.3 nfet_03v3
+M$438 VSS BCLB0 BCLB0 VSS nfet_03v3 L=0.5U W=10U AS=10P AD=10P PS=22U PD=22U
+* device instance $441 r0 *1 147.2,332.4 nfet_03v3
+M$441 VSS BPB_FOLD BND1A VSS nfet_03v3 L=6U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $442 r0 *1 155.55,332.4 nfet_03v3
+M$442 VSS BPB_FOLD BND2A VSS nfet_03v3 L=6U W=80U AS=80P AD=80P PS=176U PD=176U
+* device instance $461 r0 *1 183.4,351.2 nfet_03v3
+M$461 BNA BNB_CASCN BND1C VSS nfet_03v3 L=3U W=60U AS=60P AD=60P PS=132U PD=132U
+* device instance $462 r0 *1 188.75,351.2 nfet_03v3
+M$462 OUT BNB_CASCN BND2C VSS nfet_03v3 L=3U W=60U AS=60P AD=60P PS=132U PD=132U
+* device instance $476 r0 *1 41.392,10 ppolyf_u
+R$476 VDD VDD VDD 679.555423622 ppolyf_u L=23.2990430956U W=12U
+* device instance $492 r0 *1 41.112,39.6 ppolyf_u
+R$492 VIN INN VDD 1944.6875 ppolyf_u L=22.225U W=4U
+* device instance $503 r0 *1 132.2,52.5 ppolyf_u
+R$503 NXB NB_CASCN VDD 85400 ppolyf_u L=244U W=1U
+* device instance $504 r0 *1 332.2,52.5 ppolyf_u
+R$504 BNXB BNB_CASCN VDD 85400 ppolyf_u L=244U W=1U
+* device instance $509 r0 *1 41.392,76.6 ppolyf_u
+R$509 INN OUT VDD 15949.5 ppolyf_u L=182.28U W=4U
+* device instance $511 r0 *1 48.1,489 cap_mim_2f0fF
+C$511 INN OUT 4.5e-11 cap_mim_2f0fF A=22500P P=1050U
+* device instance $513 r0 *1 305.6,464 cap_mim_2f0fF
+C$513 VSS NB_CASCN 1e-11 cap_mim_2f0fF A=5000P P=300U
+* device instance $515 r0 *1 415.6,464 cap_mim_2f0fF
+C$515 VSS BNB_CASCN 1e-11 cap_mim_2f0fF A=5000P P=300U
+.ENDS PGA122
