@@ -1,0 +1,127 @@
+* Mission108 (base Mission098) LDO brownout/latch only (base Mission097) (GF180 3.3V schematic only, production HOLD,
+* layout gated, <=105C, no push). Base = 095 lim candidate
+* (rg1k Rsense4k invm8 clampm8 Rgc20k Cgc0.01p, Rz100k bleed100uA
+* nominal, Cpre100n/Cout150n eff ESR0.05 Rpre5) + three fixes:
+* (1) divider: 41 unit ppolyf_u elements W1u L135.23u (~50k each),
+*     R1=21 units (1.05M) R2=20 units (1.00M), same W/orientation,
+*     common-centroid interdigitation + dummies owed at layout;
+*     per-unit mis_r params md1..md41 for Pelgrom scenario MC.
+* (2) compensation params cc/cfb/rz (peaking screen).
+* (3) precharge/reverse-block: back-to-back PMOS XpreA/XpreB
+*     (vsw<->vpre) body=max(vsw,vpre) via XbA/XbB, gate gpre held
+*     to vsw by Cgpre at fast ramp, pulled down by Rgpd (soft-start),
+*     Xrev pulls gpre to vpre when vpre>vsw+|Vtp| (prebias/brownout
+*     reverse blocking + re-arm). vdd_ea stays direct vdd.
+* Ports: vref out vdd vss pb_tail pb_fold nb_cascn vdd_ea vsw vpre fb fbx ns gc gpre
+.subckt ldo136 vref out vdd vss pb_tail pb_fold nb_cascn vdd_ea vsw vpre fb fbx ns gc gpre
+.param cc=3p rz=150k cff=10p cfb=6p ibuf=200u passm=200 bufm=32 rg=1k cfo=0.01p
++ sensem=2 rsense=4k invm=8 clampm=8 rgc=20k cgc=0.01p cns=0.01p invl=2u
++ prem=100 cgpre=5p rgpd=3.3meg revm=8 revl=0.5u cmpa=1 cmpb=2 pullm=8 divw=1u divl=135.229u
++ tailm=2 cmpw=2u cmpl=2u loadm=1 invpm=1 invpl=2u invnm=1 invnl=2u
++ pdm=0.0001 pdw=1u pdl=20u hysm=0.0001 hysw=1u hysl=20u alnm=0.0001 alnw=1u alnl=20u
++ pdnbm=0.0001 pdbm=0.0001 pdbw=2u pdbl=2u pddm=0.0001 pdgrm=0.0001 pdgrl=50u pdgcm=0.0001
++ md1=0 md2=0 md3=0 md4=0 md5=0 md6=0 md7=0 md8=0 md9=0 md10=0 md11=0 md12=0 md13=0 md14=0 md15=0 md16=0 md17=0 md18=0 md19=0 md20=0 md21=0 md22=0 md23=0 md24=0 md25=0 md26=0 md27=0 md28=0 md29=0 md30=0 md31=0 md32=0 md33=0 md34=0 md35=0 md36=0 md37=0 md38=0 md39=0 md40=0 md41=0
+Xerr fb vref ga vdd_ea vss pb_tail pb_fold nb_cascn ota_I
+Xbuf vss ga gp gp pfet_03v3 w=10u l=0.5u m={bufm} par={bufm}
+Ibuf vdd_ea gp {ibuf}
+Rg gp gpass {rg}
+Xpass out gpass vpre vpre pfet_03v3 w=10u l=0.5u m={passm} par={passm}
+Xsense ns gpass vpre vpre pfet_03v3 w=10u l=0.5u m={sensem} par={sensem}
+Rsense ns vss {rsense}
+Cns ns vss {cns}
+Xinv gc ns vss vss nfet_03v3 w=10u l={invl} m={invm} par={invm}
+Rgc vpre gc {rgc}
+Cgc gc vss {cgc}
+Xclamp gpass gc vpre vpre pfet_03v3 w=10u l=0.5u m={clampm} par={clampm}
+* precharge / reverse blocking
+XpreA mid gpre vsw body pfet_03v3 w=10u l=0.5u m={prem} par={prem}
+XpreB mid gpre vpre body pfet_03v3 w=10u l=0.5u m={prem} par={prem}
+XbA body vpre vsw body pfet_03v3 w=10u l=0.5u m=2 par=2
+XbB body vsw vpre body pfet_03v3 w=10u l=0.5u m=2 par=2
+Xrev gpre vsw vpre body pfet_03v3 w=10u l={revl} m={revm} par={revm}
+Cgpre gpre vsw {cgpre}
+Xrgpd gpre vss vss ppolyf_u_3k r_length=1100u r_width=1u
+* sense attenuators na=0.417*vpre nb=0.430*vsw (trip offset ~3%)
+XdivA1 vpre na vss ppolyf_u_3k r_length=233.31u r_width=1u
+XdivA2 na vss vss ppolyf_u_3k r_length=166.67u r_width=1u
+XdivB1 vsw nb vss ppolyf_u_3k r_length=227.99u r_width=1u
+XdivB2 nb vss vss ppolyf_u_3k r_length=171.99u r_width=1u
+* reverse comparator: trip vpre>vsw+delta (cmpb>cmpa offset, NMOS pair at rail),
+* cout2 low normal / high reverse, inverter gdrv drives pullup
+XcA cn1 na tail vss nfet_03v3 w={cmpw} l={cmpl} m={cmpa} par={cmpa}
+XcB cout2 nb tail vss nfet_03v3 w={cmpw} l={cmpl} m={cmpb} par={cmpb}
+XlA cn1 cn1 body body pfet_03v3 w=10u l=2u m={loadm} par={loadm}
+XlB cout2 cn1 body body pfet_03v3 w=10u l=2u m={loadm} par={loadm}
+Xtail tail pb_fold vss vss nfet_03v3 w=10u l=6u m={tailm} par={tailm}
+Xrcpu body cout2 vss ppolyf_u_3k r_length=1100u r_width=1u
+Xpu2 gdrv cout2 body body pfet_03v3 w=10u l={invpl} m={invpm} par={invpm}
+Xinv2 gdrv cout2 vss vss nfet_03v3 w=10u l={invnl} m={invnm} par={invnm}
+Xpull gpre gdrv body body pfet_03v3 w=10u l=0.5u m={pullm} par={pullm}
+* Mission108 (base Mission098) added transistors (m=1e-4 = absent, 097 baseline):
+* Xpd anti-latch: NMOS pulldown on gpre gated by vsw (on when input
+* present, weakens in brownout so Xpull/Xrev can still block reverse)
+Xpd gpre vsw vss vss nfet_03v3 w={pdw} l={pdl} m={pdm} par={pdm}
+* Xpdnb: anti-latch gated by attenuated vsw (nb~1.42V normal, weaker
+* during startup ramp, preserves soft-start better than gate=vsw)
+Xpdnb gpre nb vss vss nfet_03v3 w={pdw} l={pdl} m={pdnbm} par={pdnbm}
+* Xpdbias: anti-latch gated by pb_fold bias (~0.9V, few-uA pulldown)
+Xpdbias gpre pb_fold vss vss nfet_03v3 w={pdbw} l={pdbl} m={pdbm} par={pdbm}
+* Delayed anti-latch: pdg charges from vsw through weak long PMOS
+* Xpdgr into MOS cap Xpdgcap; Xpdd pulldown turns on only after
+* soft-start, so startup inrush is preserved. DC: pdg~vsw-|Vtp|.
+Xpdd gpre pdg vss vss nfet_03v3 w=1u l=5u m={pddm} par={pddm}
+Xpdgr pdg vss vsw body pfet_03v3 w=0.28u l={pdgrl} m={pdgrm} par={pdgrm}
+Xpdgcap pdg vss vss vss nfet_03v3 w=10u l=10u m={pdgcm} par={pdgcm}
+* Xhys hysteresis: weak PMOS cout2 pullup gated by gdrv (snap reverse)
+Xhys cout2 gdrv body body pfet_03v3 w={hysw} l={hysl} m={hysm} par={hysm}
+* Xaln normal-state reinforcement: weak NMOS cout2 pulldown gated gdrv
+Xaln cout2 gdrv vss vss nfet_03v3 w={alnw} l={alnl} m={alnm} par={alnm}
+* divider R1 21 units out->fbx, R2 20 units fbx->vss
+Xdiv1 out d1 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv2 d1 d2 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv3 d2 d3 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv4 d3 d4 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv5 d4 d5 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv6 d5 d6 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv7 d6 d7 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv8 d7 d8 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv9 d8 d9 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv10 d9 d10 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv11 d10 d11 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv12 d11 d12 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv13 d12 d13 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv14 d13 d14 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv15 d14 d15 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv16 d15 d16 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv17 d16 d17 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv18 d17 d18 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv19 d18 d19 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv20 d19 d20 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv21 d20 fbx vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv22 fbx d22 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv23 d22 d23 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv24 d23 d24 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv25 d24 d25 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv26 d25 d26 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv27 d26 d27 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv28 d27 d28 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv29 d28 d29 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv30 d29 d30 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv31 d30 d31 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv32 d31 d32 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv33 d32 d33 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv34 d33 d34 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv35 d34 d35 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv36 d35 d36 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv37 d36 d37 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv38 d37 d38 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv39 d38 d39 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv40 d39 d40 vss ppolyf_u_3k r_length={divl} r_width={divw}
+Xdiv41 d40 vss vss ppolyf_u_3k r_length={divl} r_width={divw}
+Ccm ga gcm {cc}
+Rzm gcm out {rz}
+Cff vpre gpass {cff}
+Cfb fb out {cfb}
+Cfo out gpass {cfo}
+.ends ldo136
+
