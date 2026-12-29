@@ -1,0 +1,267 @@
+{
+ "protocol": "see module docstring",
+ "specs_ngspice_ss105": {
+  "gain_db_min": 60,
+  "ugb_hz_min": 10000000.0,
+  "pm_deg_min": 45,
+  "CL_pF": 1.0
+ },
+ "baseline_anchor_shared": {
+  "tag": "base",
+  "minput": 12,
+  "ib_ua": 12.0,
+  "ccomp_pf": 0.0,
+  "corner": "ss",
+  "temp_c": 105,
+  "gain_db": 68.306,
+  "ugb_hz": 20609182.172962192,
+  "pm_deg": 33.291,
+  "idd_a": 6.116451571355934e-05,
+  "wall_s": 0.095,
+  "deck_sha256": "ee79bd96fb503d459d7889db06f4a3484360b764612086bb7de6a335784d34fb",
+  "pass": false
+ },
+ "arm_mosplot": {
+  "knobs": {
+   "gmid_in": 2.5684027602036306,
+   "ib_ua": 14.38319584886717,
+   "ccomp_pf": 3.0
+  },
+  "model_evals": 307,
+  "opt_wall_s": 0.18,
+  "analytic_specs": {
+   "gain_db": 39.01164793134134,
+   "ugb_hz": 5879476.429983312,
+   "pm_deg": 30.736432664156283,
+   "ib_ua": 14.38319584886717,
+   "w_in_um": 45.69427906404375,
+   "gm_us": 147.76735967511934,
+   "fp2_hz": 17133098.914775155,
+   "fp_mir_hz": 6927164.452148435
+  },
+  "ngspice_runs": [
+   {
+    "tag": "M0",
+    "minput": 5,
+    "ib_ua": 14.3832,
+    "ccomp_pf": 3.0,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 66.073,
+    "ugb_hz": 6710860.50690779,
+    "pm_deg": 57.979,
+    "idd_a": 5.959088607700728e-05,
+    "wall_s": 0.098,
+    "deck_sha256": "bf159c7c6dc9776d9775830d4618f05f5a110ca5a9e385139a8a636342f0a251",
+    "pass": false
+   },
+   {
+    "tag": "M1",
+    "minput": 5,
+    "ib_ua": 14.3832,
+    "ccomp_pf": 2.1,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 70.43,
+    "ugb_hz": 8026597.538087852,
+    "pm_deg": 53.238,
+    "idd_a": 5.978798149644887e-05,
+    "wall_s": 0.089,
+    "deck_sha256": "39ca0bb0de484417356cac14c444cdc9ede271c7ba92f30cfb28a64c3371f12d",
+    "pass": false
+   },
+   {
+    "tag": "M2",
+    "minput": 5,
+    "ib_ua": 14.3832,
+    "ccomp_pf": 1.47,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 72.311,
+    "ugb_hz": 9352364.575846177,
+    "pm_deg": 50.931,
+    "idd_a": 5.9925858795265777e-05,
+    "wall_s": 0.094,
+    "deck_sha256": "a35bbf94bbd1aea738cc1f3f3e88b27baf0b54fca0ae0e03cdd853924aef4cba",
+    "pass": false
+   },
+   {
+    "tag": "M3",
+    "minput": 5,
+    "ib_ua": 14.3832,
+    "ccomp_pf": 1.029,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 71.279,
+    "ugb_hz": 10637811.468168318,
+    "pm_deg": 48.728,
+    "idd_a": 6.0022328980134356e-05,
+    "wall_s": 0.095,
+    "deck_sha256": "2b458f5ea2440847aa1f85f73312b115690a1c7dd13921adfd8f8661c9720ecf",
+    "pass": true
+   }
+  ],
+  "sims_to_first_pass": 4,
+  "corner_spotcheck": [
+   {
+    "tag": "M_tt27",
+    "minput": 5,
+    "ib_ua": 14.3832,
+    "ccomp_pf": 1.029,
+    "corner": "typical",
+    "temp_c": 27,
+    "gain_db": 71.5,
+    "ugb_hz": 12481441.072458407,
+    "pm_deg": 48.777,
+    "idd_a": 6.072303900033743e-05,
+    "wall_s": 0.094,
+    "deck_sha256": "dbda130d330923975fabf86f69922bb5fc6c22173435a9924dbdc0935b611a64",
+    "pass": true
+   },
+   {
+    "tag": "M_ff105",
+    "minput": 5,
+    "ib_ua": 14.3832,
+    "ccomp_pf": 1.029,
+    "corner": "ff",
+    "temp_c": 105,
+    "gain_db": 71.384,
+    "ugb_hz": 11408656.729019314,
+    "pm_deg": 46.401,
+    "idd_a": 6.0459172551000626e-05,
+    "wall_s": 0.094,
+    "deck_sha256": "7b0e50e4177a00849a744e38ee1903ed11bdc9b06f440e91912cf807c7e7151d",
+    "pass": true
+   }
+  ]
+ },
+ "arm_ours": {
+  "knobs": {
+   "gmid_in": 2.5,
+   "ib_ua": 14.041648987792025,
+   "ccomp_pf": 2.583039977229158
+  },
+  "model_evals": 350,
+  "opt_wall_s": 2.71,
+  "analytic_specs": {
+   "gain_db": 99.87309262514918,
+   "ugb_hz": 6237155.766530483,
+   "pm_deg": 31.927408095167955,
+   "ib_ua": 14.041648987792025,
+   "w_in_um": 16.122111283515046,
+   "gm_us": 140.41648987792024,
+   "fp2_hz": 21335248.711456906,
+   "fp_mir_hz": 6981562.373194853
+  },
+  "ngspice_runs": [
+   {
+    "tag": "O0",
+    "minput": 3,
+    "ib_ua": 14.0416,
+    "ccomp_pf": 2.583,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 66.046,
+    "ugb_hz": 5816344.311796134,
+    "pm_deg": 63.083,
+    "idd_a": 5.7753380963485416e-05,
+    "wall_s": 0.092,
+    "deck_sha256": "cb3e17fe58dd64ad91161637f6eede53ed0ee802fba84fd2e6e129e3f9c2bc06",
+    "pass": false
+   },
+   {
+    "tag": "O1",
+    "minput": 3,
+    "ib_ua": 14.0416,
+    "ccomp_pf": 1.8081,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 71.301,
+    "ugb_hz": 6976604.858471533,
+    "pm_deg": 60.814,
+    "idd_a": 5.7907405840163294e-05,
+    "wall_s": 0.092,
+    "deck_sha256": "d83d399fd483720f9271e5c78b5264354335cbe81a9a590c9ab9ad2a4b8ec155",
+    "pass": false
+   },
+   {
+    "tag": "O2",
+    "minput": 3,
+    "ib_ua": 14.0416,
+    "ccomp_pf": 1.2657,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 72.059,
+    "ugb_hz": 8129447.708975439,
+    "pm_deg": 56.332,
+    "idd_a": 5.801510915107561e-05,
+    "wall_s": 0.098,
+    "deck_sha256": "196f47ba402e27dac9915db9f50d0ec6a82aa04df9f0ee9d12007892c1f35e14",
+    "pass": false
+   },
+   {
+    "tag": "O3",
+    "minput": 3,
+    "ib_ua": 14.0416,
+    "ccomp_pf": 0.886,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 69.667,
+    "ugb_hz": 9222827.051736096,
+    "pm_deg": 54.119,
+    "idd_a": 5.809045240864085e-05,
+    "wall_s": 0.102,
+    "deck_sha256": "067223d176052567b3612fddfbe586217b441ffa59c2473e96dbf77265006129",
+    "pass": false
+   },
+   {
+    "tag": "O4",
+    "minput": 3,
+    "ib_ua": 14.0416,
+    "ccomp_pf": 0.6202,
+    "corner": "ss",
+    "temp_c": 105,
+    "gain_db": 67.787,
+    "ugb_hz": 10212045.434016757,
+    "pm_deg": 51.981,
+    "idd_a": 5.8143168671758434e-05,
+    "wall_s": 0.094,
+    "deck_sha256": "4923ec468cb6541262b2b8d922e96690a798b8779856c06528f48df8bb505552",
+    "pass": true
+   }
+  ],
+  "sims_to_first_pass": 5,
+  "corner_spotcheck": [
+   {
+    "tag": "O_tt27",
+    "minput": 3,
+    "ib_ua": 14.0416,
+    "ccomp_pf": 0.6202,
+    "corner": "typical",
+    "temp_c": 27,
+    "gain_db": 68.848,
+    "ugb_hz": 11985872.18490734,
+    "pm_deg": 49.45,
+    "idd_a": 5.965272022898987e-05,
+    "wall_s": 0.09,
+    "deck_sha256": "d2587775000a824dd2c49cddd8d2e99f1bea93dd75886a9190718c93b47978d0",
+    "pass": true
+   },
+   {
+    "tag": "O_ff105",
+    "minput": 3,
+    "ib_ua": 14.0416,
+    "ccomp_pf": 0.6202,
+    "corner": "ff",
+    "temp_c": 105,
+    "gain_db": 68.449,
+    "ugb_hz": 10927593.750738198,
+    "pm_deg": 48.766,
+    "idd_a": 5.923401283531139e-05,
+    "wall_s": 0.095,
+    "deck_sha256": "e2685eb2ecb74445af4035d2aa72b93739e065a412296b3730d03f82287adbd8",
+    "pass": true
+   }
+  ]
+ }
+}
