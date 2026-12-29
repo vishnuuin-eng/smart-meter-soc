@@ -1,0 +1,157 @@
+* Mission134C CLK134 augmented as-laid (dummies incl), 5LM
+.subckt CLK134 m en vdd vss v16 cmdA cmdA_b cmdB cmdB_b divA divA_b divB divB_b chbr chbr_b pb nb
+Mbn nb nb vss vss nfet_03v3 w=0.92u l=1u
+Mbp vdd pb pb vdd pfet_03v3 w=2.2u l=1u
+MbufA_en cmdA enb vss vss nfet_03v3 w=1u l=0.5u
+MbufA_invn bufA_x m vss vss nfet_03v3 w=2u l=0.5u
+MbufA_invp bufA_x m vdd vdd pfet_03v3 w=4u l=0.5u
+MbufA_n cmdA bufA_x vss vss nfet_03v3 w=1u l=0.5u
+MbufA_p cmdA bufA_x bufA_vp bufA_vp pfet_03v3 w=2u l=0.5u
+MbufA_pen bufA_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+Mchbr_en chbr enb vss vss nfet_03v3 w=4u l=0.5u
+Mchbr_n chbr chbrpre vss vss nfet_03v3 w=4u l=0.5u
+Mchbr_p chbr chbrpre chbr_vp chbr_vp pfet_03v3 w=8u l=0.5u
+Mchbr_pen chbr_vp enb v16 v16 pfet_03v3 w=8u l=0.5u
+Mchbrb_en chbr_b enb vss vss nfet_03v3 w=4u l=0.5u
+Mchbrb_n chbr_b chbrbpre vss vss nfet_03v3 w=4u l=0.5u
+Mchbrb_p chbr_b chbrbpre chbrb_vp chbrb_vp pfet_03v3 w=8u l=0.5u
+Mchbrb_pen chbrb_vp enb v16 v16 pfet_03v3 w=8u l=0.5u
+Mchbrbpre_en chbrbpre enb vss vss nfet_03v3 w=1u l=0.5u
+Mchbrbpre_invn chbrbpre_x n10 vss vss nfet_03v3 w=2u l=0.5u
+Mchbrbpre_invp chbrbpre_x n10 vdd vdd pfet_03v3 w=4u l=0.5u
+Mchbrbpre_n chbrbpre chbrbpre_x vss vss nfet_03v3 w=1u l=0.5u
+Mchbrbpre_p chbrbpre chbrbpre_x chbrbpre_vp chbrbpre_vp pfet_03v3 w=2u l=0.5u
+Mchbrbpre_pen chbrbpre_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+Mchbrpre_en chbrpre enb vss vss nfet_03v3 w=1u l=0.5u
+Mchbrpre_n chbrpre n9 vss vss nfet_03v3 w=1u l=0.5u
+Mchbrpre_p chbrpre n9 chbrpre_vp chbrpre_vp pfet_03v3 w=2u l=0.5u
+Mchbrpre_pen chbrpre_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+McmdB_en cmdB enb vss vss nfet_03v3 w=1u l=0.5u
+McmdB_n cmdB n7 vss vss nfet_03v3 w=1u l=0.5u
+McmdB_p cmdB n7 cmdB_vp cmdB_vp pfet_03v3 w=2u l=0.5u
+McmdB_pen cmdB_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+McmdBb_en cmdB_b enb vss vss nfet_03v3 w=1u l=0.5u
+McmdBb_invn cmdBb_x n7 vss vss nfet_03v3 w=2u l=0.5u
+McmdBb_invp cmdBb_x n7 vdd vdd pfet_03v3 w=4u l=0.5u
+McmdBb_n cmdB_b cmdBb_x vss vss nfet_03v3 w=1u l=0.5u
+McmdBb_p cmdB_b cmdBb_x cmdBb_vp cmdBb_vp pfet_03v3 w=2u l=0.5u
+McmdBb_pen cmdBb_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+McompA_en cmdA_b enb vss vss nfet_03v3 w=1u l=0.5u
+McompA_n cmdA_b m vss vss nfet_03v3 w=1u l=0.5u
+McompA_p cmdA_b m compA_vp compA_vp pfet_03v3 w=2u l=0.5u
+McompA_pen compA_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+MdivA_en divA enb vss vss nfet_03v3 w=1u l=0.5u
+MdivA_invn divA_x n3 vss vss nfet_03v3 w=2u l=0.5u
+MdivA_invp divA_x n3 vdd vdd pfet_03v3 w=4u l=0.5u
+MdivA_n divA divA_x vss vss nfet_03v3 w=1u l=0.5u
+MdivA_p divA divA_x divA_vp divA_vp pfet_03v3 w=2u l=0.5u
+MdivA_pen divA_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+MdivAb_en divA_b enb vss vss nfet_03v3 w=1u l=0.5u
+MdivAb_n divA_b n3 vss vss nfet_03v3 w=1u l=0.5u
+MdivAb_p divA_b n3 divAb_vp divAb_vp pfet_03v3 w=2u l=0.5u
+MdivAb_pen divAb_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+MdivB_en divB enb vss vss nfet_03v3 w=1u l=0.5u
+MdivB_n divB n10 vss vss nfet_03v3 w=1u l=0.5u
+MdivB_p divB n10 divB_vp divB_vp pfet_03v3 w=2u l=0.5u
+MdivB_pen divB_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+MdivBb_en divB_b enb vss vss nfet_03v3 w=1u l=0.5u
+MdivBb_invn divBb_x n10 vss vss nfet_03v3 w=2u l=0.5u
+MdivBb_invp divBb_x n10 vdd vdd pfet_03v3 w=4u l=0.5u
+MdivBb_n divB_b divBb_x vss vss nfet_03v3 w=1u l=0.5u
+MdivBb_p divB_b divBb_x divBb_vp divBb_vp pfet_03v3 w=2u l=0.5u
+MdivBb_pen divBb_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+Menb_n enb en vss vss nfet_03v3 w=2u l=0.5u
+Menb_p enb en vdd vdd pfet_03v3 w=4u l=0.5u
+Mu10_invn n10 u10_x vss vss nfet_03v3 w=2u l=0.5u
+Mu10_invp n10 u10_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu10_n u10_x n9 u10_xn vss nfet_03v3 w=2u l=0.5u
+Mu10_nb u10_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu10_p u10_x n9 u10_xp vdd pfet_03v3 w=4u l=0.5u
+Mu10_pb u10_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu1_invn n1 u1_x vss vss nfet_03v3 w=2u l=0.5u
+Mu1_invp n1 u1_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu1_n u1_x cmdA u1_xn vss nfet_03v3 w=2u l=0.5u
+Mu1_nb u1_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu1_p u1_x cmdA u1_xp vdd pfet_03v3 w=4u l=0.5u
+Mu1_pb u1_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu2_invn n2 u2_x vss vss nfet_03v3 w=2u l=0.5u
+Mu2_invp n2 u2_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu2_n u2_x n1 u2_xn vss nfet_03v3 w=2u l=0.5u
+Mu2_nb u2_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu2_p u2_x n1 u2_xp vdd pfet_03v3 w=4u l=0.5u
+Mu2_pb u2_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu3_invn n3 u3_x vss vss nfet_03v3 w=2u l=0.5u
+Mu3_invp n3 u3_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu3_n u3_x n2 u3_xn vss nfet_03v3 w=2u l=0.5u
+Mu3_nb u3_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu3_p u3_x n2 u3_xp vdd pfet_03v3 w=4u l=0.5u
+Mu3_pb u3_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu4_invn n4 u4_x vss vss nfet_03v3 w=2u l=0.5u
+Mu4_invp n4 u4_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu4_n u4_x n3 u4_xn vss nfet_03v3 w=2u l=0.5u
+Mu4_nb u4_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu4_p u4_x n3 u4_xp vdd pfet_03v3 w=4u l=0.5u
+Mu4_pb u4_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu5_invn n5 u5_x vss vss nfet_03v3 w=2u l=0.5u
+Mu5_invp n5 u5_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu5_n u5_x n4 u5_xn vss nfet_03v3 w=2u l=0.5u
+Mu5_nb u5_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu5_p u5_x n4 u5_xp vdd pfet_03v3 w=4u l=0.5u
+Mu5_pb u5_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu6_invn n6 u6_x vss vss nfet_03v3 w=2u l=0.5u
+Mu6_invp n6 u6_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu6_n u6_x n5 u6_xn vss nfet_03v3 w=2u l=0.5u
+Mu6_nb u6_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu6_p u6_x n5 u6_xp vdd pfet_03v3 w=4u l=0.5u
+Mu6_pb u6_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu7_invn n7 u7_x vss vss nfet_03v3 w=2u l=0.5u
+Mu7_invp n7 u7_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu7_n u7_x n6 u7_xn vss nfet_03v3 w=2u l=0.5u
+Mu7_nb u7_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu7_p u7_x n6 u7_xp vdd pfet_03v3 w=4u l=0.5u
+Mu7_pb u7_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu8_invn n8 u8_x vss vss nfet_03v3 w=2u l=0.5u
+Mu8_invp n8 u8_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu8_n u8_x n7 u8_xn vss nfet_03v3 w=2u l=0.5u
+Mu8_nb u8_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu8_p u8_x n7 u8_xp vdd pfet_03v3 w=4u l=0.5u
+Mu8_pb u8_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu9_invn n9 u9_x vss vss nfet_03v3 w=2u l=0.5u
+Mu9_invp n9 u9_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu9_n u9_x n8 u9_xn vss nfet_03v3 w=2u l=0.5u
+Mu9_nb u9_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu9_p u9_x n8 u9_xp vdd pfet_03v3 w=4u l=0.5u
+Mu9_pb u9_xp pb vdd vdd pfet_03v3 w=8u l=1u
+MDUM_nfet_03v3_0.5_vss vss vss vss vss nfet_03v3 w=110u l=0.5u
+MDUM_nfet_03v3_1_vss vss vss vss vss nfet_03v3 w=41.84u l=1u
+MDUM_pfet_03v3_0.5_bufA_vp bufA_vp bufA_vp bufA_vp bufA_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_chbr_vp chbr_vp chbr_vp chbr_vp chbr_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_chbrb_vp chbrb_vp chbrb_vp chbrb_vp chbrb_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_chbrbpre_vp chbrbpre_vp chbrbpre_vp chbrbpre_vp chbrbpre_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_chbrpre_vp chbrpre_vp chbrpre_vp chbrpre_vp chbrpre_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_cmdB_vp cmdB_vp cmdB_vp cmdB_vp cmdB_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_cmdBb_vp cmdBb_vp cmdBb_vp cmdBb_vp cmdBb_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_compA_vp compA_vp compA_vp compA_vp compA_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_divA_vp divA_vp divA_vp divA_vp divA_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_divAb_vp divAb_vp divAb_vp divAb_vp divAb_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_divB_vp divB_vp divB_vp divB_vp divB_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_divBb_vp divBb_vp divBb_vp divBb_vp divBb_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_v16 v16 v16 v16 v16 pfet_03v3 w=8u l=0.5u
+MDUM_pfet_03v3_0.5_vdd vdd vdd vdd vdd pfet_03v3 w=106u l=0.5u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=44.4u l=1u
+CCcmdAb vss cmdA_b cap_mim_2f0fF W=7.5u L=10u
+CCx1 vss u1_x cap_mim_2f0fF W=9u L=10u
+CCx2 vss u2_x cap_mim_2f0fF W=9u L=10u
+CCx3 vss u3_x cap_mim_2f0fF W=9u L=10u
+CCx4 vss u4_x cap_mim_2f0fF W=9u L=10u
+CCdivAb vss divA_b cap_mim_2f0fF W=7.5u L=10u
+CCx5 vss u5_x cap_mim_2f0fF W=9u L=10u
+CCx6 vss u6_x cap_mim_2f0fF W=9u L=10u
+CCx7 vss u7_x cap_mim_2f0fF W=9u L=10u
+CCx8 vss u8_x cap_mim_2f0fF W=9u L=10u
+CCcmdB vss cmdB cap_mim_2f0fF W=7.5u L=10u
+CCx9 vss u9_x cap_mim_2f0fF W=9u L=10u
+CCx10 vss u10_x cap_mim_2f0fF W=9u L=10u
+CCchbrpre vss chbrpre cap_mim_2f0fF W=5u L=5u
+CCdivB vss divB cap_mim_2f0fF W=7.5u L=10u
+.ends CLK134

@@ -1,0 +1,148 @@
+{
+ "rows": {
+  "PMOS": [
+   {
+    "L": 1.0,
+    "fingers": 5,
+    "w_um": 17.0,
+    "x": 8.0,
+    "y": 8.0
+   },
+   {
+    "L": 2.0,
+    "fingers": 6,
+    "w_um": 26.0,
+    "x": 30.0,
+    "y": 8.0
+   }
+  ],
+  "NMOS": [
+   {
+    "L": 6.0,
+    "fingers": 4,
+    "w_um": 34.0,
+    "x": 8.0,
+    "y": 24.5
+   },
+   {
+    "L": 8.0,
+    "fingers": 3,
+    "w_um": 32.0,
+    "x": 48.0,
+    "y": 24.5
+   }
+  ]
+ },
+ "bands": {
+  "PMOS": {
+   "y": 8.0,
+   "h_um": 16.5,
+   "nets": 4,
+   "tracks_used": 4,
+   "dfs_nodes": 18
+  },
+  "NMOS": {
+   "y": 24.5,
+   "h_um": 15.7,
+   "nets": 3,
+   "tracks_used": 3,
+   "dfs_nodes": 10
+  },
+  "RES": {
+   "y": 41.2,
+   "h_um": 26.0,
+   "nets": 3,
+   "tracks_used": 3,
+   "dfs_nodes": 4
+  }
+ },
+ "caps": [
+  {
+   "name": "Cnb0",
+   "top": "nb_cascn",
+   "bot": "vss",
+   "w": 40,
+   "h": 31.25,
+   "x": 6.0,
+   "y": 70.7,
+   "pf": 2.5
+  },
+  {
+   "name": "Cnb1",
+   "top": "nb_cascn",
+   "bot": "vss",
+   "w": 40,
+   "h": 31.25,
+   "x": 50.0,
+   "y": 70.7,
+   "pf": 2.5
+  },
+  {
+   "name": "Cnb2",
+   "top": "nb_cascn",
+   "bot": "vss",
+   "w": 40,
+   "h": 31.25,
+   "x": 6.0,
+   "y": 108.7,
+   "pf": 2.5
+  },
+  {
+   "name": "Cnb3",
+   "top": "nb_cascn",
+   "bot": "vss",
+   "w": 40,
+   "h": 31.25,
+   "x": 50.0,
+   "y": 108.7,
+   "pf": 2.5
+  }
+ ],
+ "local_nets": [],
+ "trunk_cx": {
+  "vdd": 94.5,
+  "pb_tail": 95.3,
+  "nb_cascn": 96.1,
+  "pb_bias": 96.9,
+  "vss": 97.7,
+  "pb_fold": 98.5,
+  "nxb": 99.3
+ },
+ "spine_tracks": 7,
+ "nets": 7,
+ "bbox_um": [
+  -0.4,
+  1.6,
+  104.5,
+  144.6
+ ],
+ "area_um2": 15001,
+ "w_um": 104.9,
+ "h_um": 143.0,
+ "AR": 0.734,
+ "Rnb_drawn_ohm": 89999.0,
+ "Cnb_pF": 10.0,
+ "COMP_cov_pct": 10.87,
+ "COMP_maxwin100_pct": 12.83,
+ "POLY_cov_pct": 7.15,
+ "POLY_maxwin100_pct": 10.73,
+ "M1_cov_pct": 6.75,
+ "M1_maxwin100_pct": 6.65,
+ "M2_cov_pct": 0.67,
+ "M2_maxwin100_pct": 1.01,
+ "M3_cov_pct": 2.29,
+ "M3_maxwin100_pct": 3.44,
+ "M4_cov_pct": 37.98,
+ "M4_maxwin100_pct": 43.91,
+ "M5_cov_pct": 35.71,
+ "M5_maxwin100_pct": 41.93,
+ "devices": 9,
+ "ports": [
+  "vdd",
+  "vss",
+  "pb_tail",
+  "pb_fold",
+  "pb_bias",
+  "nb_cascn"
+ ]
+}

@@ -1,0 +1,42 @@
+* Mission128b Int2 augmented as-laid (dummies incl), 5LM
+* mnc1/mnc2 bulk=vss as-laid (schematic bulk=nd1/nd2, DNWELL owed)
+.subckt INT2_134 nb_cascn out pb_fold pb_tail phi1 phi1b phi2 phi2b rst rstb vcm vdac vdd vss vx1
+Mmnc1 na nb_cascn nd1 vss nfet_03v3 w=40u l=4u
+Mmnc2 out nb_cascn nd2 vss nfet_03v3 w=40u l=4u
+Mmnf1 vss pb_fold nd1 vss nfet_03v3 w=50u l=2u
+Mmnf2 vss pb_fold nd2 vss nfet_03v3 w=50u l=2u
+Mmp1 nd1 vcm nt nt pfet_03v3 w=120u l=2u
+Mmp2 nd2 n2 nt nt pfet_03v3 w=120u l=2u
+Mmpc1 na na nb nb pfet_03v3 w=120u l=4u
+Mmpc2 na na no no pfet_03v3 w=120u l=4u
+Mmpout no nb vdd vdd pfet_03v3 w=30u l=2u
+Mmpref nb nb vdd vdd pfet_03v3 w=30u l=2u
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=80u l=2u
+Ms1n vx1 phi1 ns2 vss nfet_03v3 w=2u l=0.5u
+Ms1p vx1 phi1b ns2 vdd pfet_03v3 w=2u l=0.5u
+Ms2n vcm phi2 ns2 vss nfet_03v3 w=2u l=0.5u
+Ms2p vcm phi2b ns2 vdd pfet_03v3 w=2u l=0.5u
+Ms3n vcm phi1 nb2 vss nfet_03v3 w=2u l=0.5u
+Ms3p vcm phi1b nb2 vdd pfet_03v3 w=2u l=0.5u
+Ms4n n2 phi2 nb2 vss nfet_03v3 w=2u l=0.5u
+Ms4p n2 phi2b nb2 vdd pfet_03v3 w=2u l=0.5u
+Ms5n vdac phi1 ncd vss nfet_03v3 w=2u l=0.5u
+Ms5p vdac phi1b ncd vdd pfet_03v3 w=2u l=0.5u
+Ms6n vcm phi2 ncd vss nfet_03v3 w=2u l=0.5u
+Ms6p vcm phi2b ncd vdd pfet_03v3 w=2u l=0.5u
+Msrstn n2 rst out vss nfet_03v3 w=2u l=0.5u
+Msrstp n2 rstb out vdd pfet_03v3 w=2u l=0.5u
+MDUM_nfet_03v3_0.5_vss vss vss vss vss nfet_03v3 w=4u l=0.5u
+MDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=20u l=2u
+MDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=40u l=4u
+MDUM_pfet_03v3_0.5_vdd vdd vdd vdd vdd pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_2_nt nt nt nt nt pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=60u l=2u
+MDUM_pfet_03v3_4_nb nb nb nb nb pfet_03v3 w=40u l=4u
+CCf2_0 out n2 cap_mim_2f0fF W=32u L=15.625u
+CCf2_1 out n2 cap_mim_2f0fF W=32u L=15.625u
+CCf2_2 out n2 cap_mim_2f0fF W=32u L=15.625u
+CCf2_3 out n2 cap_mim_2f0fF W=32u L=15.625u
+CCs2 nb2 ns2 cap_mim_2f0fF W=10u L=12.5u
+CCd2 nb2 ncd cap_mim_2f0fF W=10u L=12.5u
+.ends INT2_134

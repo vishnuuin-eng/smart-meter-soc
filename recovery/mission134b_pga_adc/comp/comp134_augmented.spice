@@ -1,0 +1,78 @@
+* Mission128c COMP augmented as-laid (dummies incl), 5LM
+.subckt COMP134 clk1n clk2 inn inp nb outb outp pb_t1 pb_t2 vdd vrefcm vss
+Mbn nb nb vss vss nfet_03v3 w=10u l=2u
+Mbp pb pb vdd vdd pfet_03v3 w=10u l=2u
+Mct1 nct1 pb vdd vdd pfet_03v3 w=10u l=2u
+Mct2 nct2 pb vdd vdd pfet_03v3 w=10u l=2u
+Mlinn vb cn nt1 vdd pfet_03v3 w=40u l=2u
+Mlinp va cp nt1 vdd pfet_03v3 w=40u l=2u
+Mlln vb vb vss vss nfet_03v3 w=10u l=4u
+Mllp va va vss vss nfet_03v3 w=10u l=4u
+Mlna outb vb nt2 vss nfet_03v3 w=40u l=1u
+Mlnb outp va nt2 vss nfet_03v3 w=40u l=1u
+Mlpa outb outp vdd vdd pfet_03v3 w=30u l=1u
+Mlpb outp outb vdd vdd pfet_03v3 w=30u l=1u
+Mlpren outb clk2 vdd vdd pfet_03v3 w=20u l=1u
+Mlprep outp clk2 vdd vdd pfet_03v3 w=20u l=1u
+Mls1 nsw1 clk1n vdd vdd pfet_03v3 w=20u l=1u
+Mls2 nsw2 clk2 vss vss nfet_03v3 w=20u l=1u
+Mlt1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u
+Mlt2 nt2 pb_t2 nsw2 vss nfet_03v3 w=20u l=2u
+Mm1 cn inp nt vss nfet_03v3 w=80u l=2u
+Mm2 cp inn nt vss nfet_03v3 w=80u l=2u
+Mmaux nt vgaux vss vss nfet_03v3 w=20u l=2u
+Mmn1 nd1 nd1 vss vss nfet_03v3 w=10u l=2u
+Mmn2 vo nd1 vss vss nfet_03v3 w=10u l=2u
+Mmtail nt nb vss vss nfet_03v3 w=60u l=2u
+Mq1 nd1 cp nct1 vdd pfet_03v3 w=10u l=2u
+Mq2 vo vrefcm nct1 vdd pfet_03v3 w=10u l=2u
+Mq3 nd1 cn nct2 vdd pfet_03v3 w=10u l=2u
+Mq4 vo vrefcm nct2 vdd pfet_03v3 w=10u l=2u
+MDUM_nfet_03v3_1_vss vss vss vss vss nfet_03v3 w=20u l=1u
+MDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=60u l=2u
+MDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=10u l=4u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=30u l=1u
+MDUM_pfet_03v3_2_nsw1 nsw1 nsw1 nsw1 nsw1 pfet_03v3 w=10u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=50u l=2u
+RRl1a vdd rla_mid vdd 82495 ppolyf_u L=235.7U W=1U
+RRl1b rla_mid cn vdd 82495 ppolyf_u L=235.7U W=1U
+RRl2a vdd rlb_mid vdd 82495 ppolyf_u L=235.7U W=1U
+RRl2b rlb_mid cp vdd 82495 ppolyf_u L=235.7U W=1U
+RRldum0 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum1 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum2 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum3 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum4 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum5 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum6 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum7 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRd1a vo rd1m1 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRd1b rd1m1 rd1m2 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRd1c rd1m2 rd1m3 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRd1d rd1m3 vgaux vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRd2 vgaux nb vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRba pb rbm1 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRbb rbm1 rbm2 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRbc rbm2 nb vss 200100 ppolyf_u_3k L=66.7U W=1U
+RDIVdum0 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum1 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum2 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum3 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum4 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum5 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum6 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum7 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum8 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum9 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum10 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum11 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum12 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum13 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum14 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum15 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+CCcomp0 vss vo cap_mim_2f0fF W=62.5u L=40u
+CCcomp1 vss vo cap_mim_2f0fF W=62.5u L=40u
+CCcomp2 vss vo cap_mim_2f0fF W=95u L=26.32u
+CCbp vss cp cap_mim_2f0fF W=20u L=25u
+CCbn vss cn cap_mim_2f0fF W=20u L=25u
+.ends COMP134

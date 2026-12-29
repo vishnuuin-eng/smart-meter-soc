@@ -1,0 +1,831 @@
+{
+ "gap_ch_um": 8.0,
+ "gap_zone_um": 10.0,
+ "core_w_um": 2540.0,
+ "mission133_reference": {
+  "envelope_um": [
+   2536.58,
+   994.7
+  ],
+  "envelope_um2": 2523136,
+  "drawn_um2": 1890993,
+  "fill_pct": 74.9
+ },
+ "TARGET_B": {
+  "placements": [
+   {
+    "name": "PGA_V",
+    "x": 15.6,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_V",
+    "x": 63.8,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_V",
+    "x": 0.0,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_V",
+    "x": 153.1,
+    "y": 526.3,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "PGA_I",
+    "x": 352.3,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_I",
+    "x": 400.5,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_I",
+    "x": 336.7,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_I",
+    "x": 489.8,
+    "y": 526.3,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "PGA_N",
+    "x": 689.0,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_N",
+    "x": 737.2,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_N",
+    "x": 673.4,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_N",
+    "x": 826.5,
+    "y": 526.3,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "BG_X2",
+    "x": 1012.1,
+    "y": 0,
+    "w": 1004.9,
+    "h": 796.5,
+    "rotated": false,
+    "note": "quiet centre"
+   },
+   {
+    "name": "LDO",
+    "x": 2027.0,
+    "y": 0,
+    "w": 448.4,
+    "h": 556.1,
+    "rotated": true,
+    "note": "rotated 90; SE heat/supply corner, pads south"
+   },
+   {
+    "name": "CLK",
+    "x": 2082.5,
+    "y": 564.1,
+    "w": 392.9,
+    "h": 92.5,
+    "rotated": true,
+    "note": "rotated 90, far-east shielded, spine north to digital; NOT between quiet blocks (M117)"
+   },
+   {
+    "name": "POR",
+    "x": 2027.0,
+    "y": 665.8,
+    "w": 225.1,
+    "h": 141.8,
+    "rotated": false,
+    "note": "west in top row, near BG vref/nt1"
+   },
+   {
+    "name": "BIAS",
+    "x": 2260.1,
+    "y": 664.6,
+    "w": 104.9,
+    "h": 143.0,
+    "rotated": false,
+    "note": "bias trunks west along north channel"
+   }
+  ],
+  "voids": [
+   {
+    "name": "CHV_PGA_SIDE",
+    "x": 0.0,
+    "y": 0,
+    "w": 15.6,
+    "h": 340.5,
+    "area_um2": 5312,
+    "use": "per-channel bootstrap/decap reserve [E]"
+   },
+   {
+    "name": "CHV_INT1_SIDE",
+    "x": 0.0,
+    "y": 348.5,
+    "w": 63.8,
+    "h": 169.8,
+    "area_um2": 10833,
+    "use": "per-channel Cmid/clock-driver reserve [E]"
+   },
+   {
+    "name": "CHI_PGA_SIDE",
+    "x": 336.7,
+    "y": 0,
+    "w": 15.6,
+    "h": 340.5,
+    "area_um2": 5312,
+    "use": "per-channel bootstrap/decap reserve [E]"
+   },
+   {
+    "name": "CHI_INT1_SIDE",
+    "x": 336.7,
+    "y": 348.5,
+    "w": 63.8,
+    "h": 169.8,
+    "area_um2": 10833,
+    "use": "per-channel Cmid/clock-driver reserve [E]"
+   },
+   {
+    "name": "CHN_PGA_SIDE",
+    "x": 673.4,
+    "y": 0,
+    "w": 15.6,
+    "h": 340.5,
+    "area_um2": 5312,
+    "use": "per-channel bootstrap/decap reserve [E]"
+   },
+   {
+    "name": "CHN_INT1_SIDE",
+    "x": 673.4,
+    "y": 348.5,
+    "w": 63.8,
+    "h": 169.8,
+    "area_um2": 10833,
+    "use": "per-channel Cmid/clock-driver reserve [E]"
+   },
+   {
+    "name": "EAST_CLK_WEST",
+    "x": 2027.0,
+    "y": 564.1,
+    "w": 55.5,
+    "h": 92.5,
+    "area_um2": 5134,
+    "use": "clock guard/decap shield space [E]"
+   },
+   {
+    "name": "EAST_TOP_EAST",
+    "x": 2365.0,
+    "y": 664.6,
+    "w": 110.4,
+    "h": 143.0,
+    "area_um2": 15787,
+    "use": "trim/Vcm/decap reserve [E]"
+   },
+   {
+    "name": "BG_TOP",
+    "x": 1012.1,
+    "y": 796.5,
+    "w": 1004.9,
+    "h": 11.1,
+    "area_um2": 11154,
+    "use": "north trunk channel + trim/decap reserve [E]"
+   },
+   {
+    "name": "CH_TOP",
+    "x": 0,
+    "y": 713.6,
+    "w": 1002.1,
+    "h": 94.0,
+    "area_um2": 94197,
+    "use": "north trunk channel above COMP [E]"
+   }
+  ],
+  "overlaps": [],
+  "void_block_overlaps": [],
+  "channel_macro_um": [
+   328.7,
+   713.6
+  ],
+  "envelope_um": [
+   2475.4,
+   807.6
+  ],
+  "envelope_um2": 1999133,
+  "drawn_um2": 1716773,
+  "fill_pct": 85.9,
+  "free_um2": 282360,
+  "fits_core_width": true,
+  "core_width_overhang_um": 0.0,
+  "north_region_um": [
+   2540.0,
+   1732.4
+  ],
+  "north_um2": 4400296,
+  "routing_estimates_um": {
+   "CLK_east_to_far_PGA": 2178.0,
+   "BIAS_to_far_channel": 2103.0,
+   "VREF_BG_west_to_far_COMP": 836.0,
+   "note": "Manhattan edge-to-edge [E]; shielded clock/bias in north channel, no clock over PGA input/BG core"
+  }
+ },
+ "FITS_A": {
+  "placements": [
+   {
+    "name": "PGA_V",
+    "x": 0.0,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_V",
+    "x": 48.2,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_V",
+    "x": 76.2,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_V",
+    "x": 60.95,
+    "y": 715.2,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "PGA_I",
+    "x": 305.5,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_I",
+    "x": 353.7,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_I",
+    "x": 381.7,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_I",
+    "x": 366.45,
+    "y": 715.2,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "PGA_N",
+    "x": 611.0,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_N",
+    "x": 659.2,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_N",
+    "x": 687.2,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_N",
+    "x": 671.95,
+    "y": 715.2,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "BG_X2",
+    "x": 918.5,
+    "y": 0,
+    "w": 1004.9,
+    "h": 796.5,
+    "rotated": false,
+    "note": "quiet centre"
+   },
+   {
+    "name": "LDO",
+    "x": 1933.4,
+    "y": 0,
+    "w": 448.4,
+    "h": 556.1,
+    "rotated": true,
+    "note": "rotated 90; SE heat/supply corner, pads south"
+   },
+   {
+    "name": "CLK",
+    "x": 1988.9,
+    "y": 564.1,
+    "w": 392.9,
+    "h": 92.5,
+    "rotated": true,
+    "note": "rotated 90, far-east shielded, spine north to digital; NOT between quiet blocks (M117)"
+   },
+   {
+    "name": "POR",
+    "x": 1933.4,
+    "y": 665.8,
+    "w": 225.1,
+    "h": 141.8,
+    "rotated": false,
+    "note": "west in top row, near BG vref/nt1"
+   },
+   {
+    "name": "BIAS",
+    "x": 2166.5,
+    "y": 664.6,
+    "w": 104.9,
+    "h": 143.0,
+    "rotated": false,
+    "note": "bias trunks west along north channel"
+   }
+  ],
+  "voids": [
+   {
+    "name": "CHV_ADC_SIDE",
+    "x": 0.0,
+    "y": 348.5,
+    "w": 48.2,
+    "h": 554.0,
+    "area_um2": 26703,
+    "use": "per-channel driver/decap reserve [E]"
+   },
+   {
+    "name": "CHI_ADC_SIDE",
+    "x": 305.5,
+    "y": 348.5,
+    "w": 48.2,
+    "h": 554.0,
+    "area_um2": 26703,
+    "use": "per-channel driver/decap reserve [E]"
+   },
+   {
+    "name": "CHN_ADC_SIDE",
+    "x": 611.0,
+    "y": 348.5,
+    "w": 48.2,
+    "h": 554.0,
+    "area_um2": 26703,
+    "use": "per-channel driver/decap reserve [E]"
+   },
+   {
+    "name": "EAST_CLK_WEST",
+    "x": 1933.4,
+    "y": 564.1,
+    "w": 55.5,
+    "h": 92.5,
+    "area_um2": 5134,
+    "use": "clock guard/decap shield space [E]"
+   },
+   {
+    "name": "EAST_TOP_EAST",
+    "x": 2271.4,
+    "y": 664.6,
+    "w": 110.4,
+    "h": 143.0,
+    "area_um2": 15787,
+    "use": "trim/Vcm/decap reserve [E]"
+   },
+   {
+    "name": "BG_TOP",
+    "x": 918.5,
+    "y": 796.5,
+    "w": 1004.9,
+    "h": 106.0,
+    "area_um2": 106519,
+    "use": "north trunk channel + trim/decap reserve [E]"
+   },
+   {
+    "name": "EAST_TOP",
+    "x": 1933.4,
+    "y": 807.6,
+    "w": 448.4,
+    "h": 94.9,
+    "area_um2": 42553,
+    "use": "north interface reserve [E]"
+   }
+  ],
+  "overlaps": [],
+  "void_block_overlaps": [],
+  "channel_macro_um": [
+   297.5,
+   902.5
+  ],
+  "envelope_um": [
+   2381.8,
+   902.5
+  ],
+  "envelope_um2": 2149574,
+  "drawn_um2": 1716773,
+  "fill_pct": 79.9,
+  "free_um2": 432801,
+  "fits_core_width": true,
+  "core_width_overhang_um": 0.0,
+  "north_region_um": [
+   2540.0,
+   1637.5
+  ],
+  "north_um2": 4159250,
+  "routing_estimates_um": {
+   "CLK_east_to_far_PGA": 2084.0,
+   "BIAS_to_far_channel": 2010.0,
+   "VREF_BG_west_to_far_COMP": 743.0,
+   "note": "Manhattan edge-to-edge [E]; shielded clock/bias in north channel, no clock over PGA input/BG core"
+  }
+ },
+ "TARGET_B_134C": {
+  "placements": [
+   {
+    "name": "PGA_V",
+    "x": 15.6,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_V",
+    "x": 63.8,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_V",
+    "x": 0.0,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_V",
+    "x": 153.1,
+    "y": 526.3,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "PGA_I",
+    "x": 352.3,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_I",
+    "x": 400.5,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_I",
+    "x": 336.7,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_I",
+    "x": 489.8,
+    "y": 526.3,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "PGA_N",
+    "x": 689.0,
+    "y": 0,
+    "w": 297.5,
+    "h": 340.5,
+    "rotated": false,
+    "note": "input pads south"
+   },
+   {
+    "name": "INT1_N",
+    "x": 737.2,
+    "y": 348.5,
+    "w": 201.1,
+    "h": 169.8,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "INT2_N",
+    "x": 673.4,
+    "y": 526.3,
+    "w": 145.1,
+    "h": 180.9,
+    "rotated": false,
+    "note": ""
+   },
+   {
+    "name": "COMP_N",
+    "x": 826.5,
+    "y": 526.3,
+    "w": 175.6,
+    "h": 187.3,
+    "rotated": false,
+    "note": "output north to digital"
+   },
+   {
+    "name": "BG_X2",
+    "x": 1012.1,
+    "y": 0,
+    "w": 1004.9,
+    "h": 796.5,
+    "rotated": false,
+    "note": "quiet centre"
+   },
+   {
+    "name": "LDO",
+    "x": 2027.0,
+    "y": 0,
+    "w": 448.4,
+    "h": 556.1,
+    "rotated": true,
+    "note": "rotated 90; SE heat/supply corner, pads south"
+   },
+   {
+    "name": "CLK",
+    "x": 2082.5,
+    "y": 564.1,
+    "w": 392.9,
+    "h": 92.5,
+    "rotated": true,
+    "note": "rotated 90, far-east shielded, spine north to digital; NOT between quiet blocks (M117)"
+   },
+   {
+    "name": "POR",
+    "x": 2027.0,
+    "y": 665.8,
+    "w": 225.1,
+    "h": 141.8,
+    "rotated": false,
+    "note": "west in top row, near BG vref/nt1"
+   },
+   {
+    "name": "BIAS",
+    "x": 2260.1,
+    "y": 664.6,
+    "w": 104.9,
+    "h": 143.0,
+    "rotated": false,
+    "note": "bias trunks west along north channel"
+   }
+  ],
+  "voids": [
+   {
+    "name": "CHV_PGA_SIDE",
+    "x": 0.0,
+    "y": 0,
+    "w": 15.6,
+    "h": 340.5,
+    "area_um2": 5312,
+    "use": "per-channel bootstrap/decap reserve [E]"
+   },
+   {
+    "name": "CHV_INT1_SIDE",
+    "x": 0.0,
+    "y": 348.5,
+    "w": 63.8,
+    "h": 169.8,
+    "area_um2": 10833,
+    "use": "per-channel Cmid/clock-driver reserve [E]"
+   },
+   {
+    "name": "CHI_PGA_SIDE",
+    "x": 336.7,
+    "y": 0,
+    "w": 15.6,
+    "h": 340.5,
+    "area_um2": 5312,
+    "use": "per-channel bootstrap/decap reserve [E]"
+   },
+   {
+    "name": "CHI_INT1_SIDE",
+    "x": 336.7,
+    "y": 348.5,
+    "w": 63.8,
+    "h": 169.8,
+    "area_um2": 10833,
+    "use": "per-channel Cmid/clock-driver reserve [E]"
+   },
+   {
+    "name": "CHN_PGA_SIDE",
+    "x": 673.4,
+    "y": 0,
+    "w": 15.6,
+    "h": 340.5,
+    "area_um2": 5312,
+    "use": "per-channel bootstrap/decap reserve [E]"
+   },
+   {
+    "name": "CHN_INT1_SIDE",
+    "x": 673.4,
+    "y": 348.5,
+    "w": 63.8,
+    "h": 169.8,
+    "area_um2": 10833,
+    "use": "per-channel Cmid/clock-driver reserve [E]"
+   },
+   {
+    "name": "EAST_CLK_WEST",
+    "x": 2027.0,
+    "y": 564.1,
+    "w": 55.5,
+    "h": 92.5,
+    "area_um2": 5134,
+    "use": "clock guard/decap shield space [E]"
+   },
+   {
+    "name": "EAST_TOP_EAST",
+    "x": 2365.0,
+    "y": 664.6,
+    "w": 110.4,
+    "h": 143.0,
+    "area_um2": 15787,
+    "use": "trim/Vcm/decap reserve [E]"
+   },
+   {
+    "name": "BG_TOP",
+    "x": 1012.1,
+    "y": 796.5,
+    "w": 1004.9,
+    "h": 11.1,
+    "area_um2": 11154,
+    "use": "north trunk channel + trim/decap reserve [E]"
+   },
+   {
+    "name": "CH_TOP",
+    "x": 0,
+    "y": 713.6,
+    "w": 1002.1,
+    "h": 94.0,
+    "area_um2": 94197,
+    "use": "north trunk channel above COMP [E]"
+   }
+  ],
+  "overlaps": [],
+  "void_block_overlaps": [],
+  "channel_macro_um": [
+   328.7,
+   713.6
+  ],
+  "envelope_um": [
+   2475.4,
+   807.6
+  ],
+  "envelope_um2": 1999133,
+  "drawn_um2": 1716773,
+  "fill_pct": 85.9,
+  "free_um2": 282360,
+  "fits_core_width": true,
+  "core_width_overhang_um": 0.0,
+  "north_region_um": [
+   2540.0,
+   1732.4
+  ],
+  "north_um2": 4400296,
+  "routing_estimates_um": {
+   "CLK_east_to_far_PGA": 2178.0,
+   "BIAS_to_far_channel": 2103.0,
+   "VREF_BG_west_to_far_COMP": 836.0,
+   "note": "Manhattan edge-to-edge [E]; shielded clock/bias in north channel, no clock over PGA input/BG core"
+  }
+ },
+ "sources": {
+  "BG_X2": "M134A",
+  "PGA": "M134B",
+  "INT1": "M134B",
+  "INT2": "M134B",
+  "COMP": "M134B",
+  "LDO": "M134A rotated",
+  "POR": "M134C",
+  "BIAS": "M134C",
+  "CLK": "M134C rotated"
+ },
+ "sources_134c": {
+  "POR": "M134C por/info134.json",
+  "BIAS": "M134C bias/info134.json",
+  "CLK": "M134C clock/info134.json (rotated in stack)"
+ }
+}
