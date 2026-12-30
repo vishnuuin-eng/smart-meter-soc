@@ -1,0 +1,15 @@
+block,cap,schematic_pF,drawn_pF,units_per_ch,unit_pF,unit_plate_um,plate_um2_per_ch,plate_um2_x3,metal_stack,bottom_plate_M4_net,top_plate_FUSETOP_M5_net,shield,best_type,min_plausible_pF,plate_saving_um2_x3_at_min,evidence_class
+PGA,Cfb,47,45,3,15,100x75,22500,67500,MIM-B M4/FUSETOP+M5,out,inn,noshield model; bottom=driven out shields inn,MIM,20,37500,M-sim149+prior
+PGA,Cnb,10,10,2,5,62.5x40,5000,15000,MIM-B M4/FUSETOP+M5,vss,nb_cascn,noshield; bottom vss shield,MIM or MOS-hybrid,2,12000,M-sim149
+PGA,Cbnb,10,10,2,5,62.5x40,5000,15000,MIM-B M4/FUSETOP+M5,vss,bnb_cascn,noshield; bottom vss shield,MIM or MOS-hybrid,2,12000,M-sim149
+PGA,Cmid (excluded from layout),10,0,0,-,-,0,0,not drawn,mid,vss,-,MIM/MOS_b; MUST DRAW,10,-15000,M-sim149 removal FAIL
+PGA,Cl (excluded/load),3,0,0,-,-,0,0,not drawn,out,vss,-,load model likely,0.1-3,0,M-sim149 removal ripple only
+Int1,Cf,4,4,4,1,50x10,2000,6000,MIM-B M4/FUSETOP+M5,out,inn,noshield; bottom driven out,MIM,4 (ratio-locked to Cs),0,M-sim149 ratio
+Int1,Cs,2,2,2,1,50x10,1000,3000,MIM-B M4/FUSETOP+M5,ns,nbs,noshield; bottom ns driven,MIM,2,0,E-kTC+SNDR margin
+Int1,Cd,2,2,2,1,50x10,1000,3000,MIM-B M4/FUSETOP+M5,ndc,nbd,noshield; bottom ndc driven,MIM,2,0,U-Cd packet not simmed in 128/139 deck
+Int2,Cf2,4,4,4,1,32x15.625,2000,6000,MIM-B M4/FUSETOP+M5,out,n2,noshield; bottom driven out,MIM,4,0,M-094+sim149
+Int2,Cs2,0.25,0.25,1,0.25,10x12.5,125,375,MIM-B M4/FUSETOP+M5,nb2,ns2,noshield; bottom nb2,MIM,0.25,0,E-ratio/parasitic
+Int2,Cd2,0.25,0.25,1,0.25,10x12.5,125,375,MIM-B M4/FUSETOP+M5,nb2,ncd,noshield; bottom nb2,MIM,0.25,0,E-ratio/parasitic
+COMP,Ccomp,15,15.003,3,5,62.5x40/62.5x40/95x26.32,7500,22500,MIM-B M4/FUSETOP+M5,vss,vo,noshield; bottom vss shield,MIM (MOS_b possible),10,7500,M-091/093 PM + sim149 kick
+COMP,Cbp bucket,1,1,1,1,20x25,500,1500,MIM-B M4/FUSETOP+M5,vss,cp,noshield; bottom vss shield,MIM,1,0,M-sim149 kick
+COMP,Cbn bucket,1,1,1,1,20x25,500,1500,MIM-B M4/FUSETOP+M5,vss,cn,noshield; bottom vss shield,MIM,1,0,M-sim149 kick
