@@ -1,0 +1,218 @@
+m140_bg140_dyn_tt27_schcout
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.param fnoicor=1
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_typical
+.options temp=27 itl1=500 reltol=0.001 abstol=1e-12 vntol=1e-6 gmin=1e-12
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission112_dynshift/src/bg099_hys.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission112_dynshift/src/bg099_chop.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission112_dynshift/src/bg109_dac_attstandwl3.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission112_dynshift/src/por091.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission112_dynshift/src/ref_buf104.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission112_dynshift/src/bg111_r2s15.spice
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission112_dynshift/src/bg109_ptat_att3stand2.spice
+Vdd vdd 0 3.3
+Vph1 ph1 0 PULSE(0 3.3 1.32208e-05 5n 5n 2.56417e-05 3.90625e-05)
+Vph2 ph2 0 PULSE(3.3 0 1.30208e-05 5n 5n 1.32208e-05 3.90625e-05)
+Vph3 ph3 0 PULSE(3.3 0 2.60417e-05 5n 5n 1.32208e-05 3.90625e-05)
+Vsch sch 0 PULSE(0 3.3 9.76563e-06 2n 2n 1.95313e-05 3.90625e-05)
+Vschb schb 0 PULSE(3.3 0 9.76563e-06 2n 2n 1.95313e-05 3.90625e-05)
+XbgA vdd 0 vrefA ibpA ibnA icp1A icn2A ph1 ph2 ph3 sch schb bg111_r2s15
+Cnt1A xbgA.nt1 0 20p
+Cnt2A xbgA.nt2 0 20p
+VsibpA ibpA ibpxA 0
+VsicpA icp1A icp1xA 0
+VsibnA ibnxA ibnA 0
+VsicnA icn2xA icn2A 0
+Xldp1A ibpxA ibpxA vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2A icp1xA icp1xA vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1A ibnxA ibnxA 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2A icn2xA icn2xA 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+RrefA vrefA 0 100meg
+XdacA vdd 0 vrefA sA0 sAb0 sA1 sAb1 sA2 sAb2 sA3 sAb3 sA4 sAb4 sA5 sAb5 sA6 sAb6 sA7 sAb7 bg109_dac_attstandwl3 standw=14.705143678584497u outw=6u rzlen=33u cgplen=160u
+VsA0 sA0 0 0.0
+VsAb0 sAb0 0 3.3
+VsA1 sA1 0 0.0
+VsAb1 sAb1 0 3.3
+VsA2 sA2 0 0.0
+VsAb2 sAb2 0 3.3
+VsA3 sA3 0 0.0
+VsAb3 sAb3 0 3.3
+VsA4 sA4 0 3.3
+VsAb4 sAb4 0 0.0
+VsA5 sA5 0 3.3
+VsAb5 sAb5 0 0.0
+VsA6 sA6 0 3.3
+VsAb6 sAb6 0 0.0
+VsA7 sA7 0 0.0
+VsAb7 sAb7 0 3.3
+XptatA vdd 0 vrefA xbgA.pg xbgA.vbc tA0 tAb0 tA1 tAb1 tA2 tAb2 tA3 tAb3 tA4 tAb4 tA5 tAb5 bg109_ptat_att3stand2 standk=6.405229194823418
+VtA0 tA0 0 3.3
+VtAb0 tAb0 0 0.0
+VtA1 tA1 0 0.0
+VtAb1 tAb1 0 3.3
+VtA2 tA2 0 0.0
+VtAb2 tAb2 0 3.3
+VtA3 tA3 0 3.3
+VtAb3 tAb3 0 0.0
+VtA4 tA4 0 3.3
+VtAb4 tAb4 0 0.0
+VtA5 tA5 0 0.0
+VtAb5 tAb5 0 3.3
+.nodeset v(vrefA)=1.216 v(xbgA.nt1)=0.71 v(xbgA.nt2)=0.71 v(xbgA.pg)=2.36 v(xdacA.vr)=1.216 v(xdacA.gp)=2.4 v(xdacA.na)=0.67 v(xdacA.nb)=0.67 v(xdacA.gn)=0.67 v(xdacA.gnb)=0.67 v(xdacA.nbc)=1.53 v(xdacA.gpc)=1.70 v(xdacA.tail)=0.35 v(xdacA.dl)=2.5 v(xptatA.na)=0.67 v(xptatA.nb)=0.67 v(xptatA.gn)=0.67 v(xptatA.gnb)=0.67 v(xptatA.nbc)=1.53
+CvrefA vrefA 0 0.001p
+XbgB vdd 0 vrefB ibpB ibnB icp1B icn2B ph2 ph3 ph1 schb sch bg111_r2s15
+Cnt1B xbgB.nt1 0 20p
+Cnt2B xbgB.nt2 0 20p
+VsibpB ibpB ibpxB 0
+VsicpB icp1B icp1xB 0
+VsibnB ibnxB ibnB 0
+VsicnB icn2xB icn2B 0
+Xldp1B ibpxB ibpxB vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldp2B icp1xB icp1xB vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xldn1B ibnxB ibnxB 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+Xldn2B icn2xB icn2xB 0 0 nfet_03v3 w=10u l=2u m=1 par=1
+RrefB vrefB 0 100meg
+XdacB vdd 0 vrefB sB0 sBb0 sB1 sBb1 sB2 sBb2 sB3 sBb3 sB4 sBb4 sB5 sBb5 sB6 sBb6 sB7 sBb7 bg109_dac_attstandwl3 standw=14.705143678584497u outw=6u rzlen=33u cgplen=160u
+VsB0 sB0 0 0.0
+VsBb0 sBb0 0 3.3
+VsB1 sB1 0 0.0
+VsBb1 sBb1 0 3.3
+VsB2 sB2 0 0.0
+VsBb2 sBb2 0 3.3
+VsB3 sB3 0 0.0
+VsBb3 sBb3 0 3.3
+VsB4 sB4 0 3.3
+VsBb4 sBb4 0 0.0
+VsB5 sB5 0 3.3
+VsBb5 sBb5 0 0.0
+VsB6 sB6 0 3.3
+VsBb6 sBb6 0 0.0
+VsB7 sB7 0 0.0
+VsBb7 sBb7 0 3.3
+XptatB vdd 0 vrefB xbgB.pg xbgB.vbc tB0 tBb0 tB1 tBb1 tB2 tBb2 tB3 tBb3 tB4 tBb4 tB5 tBb5 bg109_ptat_att3stand2 standk=6.405229194823418
+VtB0 tB0 0 3.3
+VtBb0 tBb0 0 0.0
+VtB1 tB1 0 0.0
+VtBb1 tBb1 0 3.3
+VtB2 tB2 0 0.0
+VtBb2 tBb2 0 3.3
+VtB3 tB3 0 3.3
+VtBb3 tBb3 0 0.0
+VtB4 tB4 0 3.3
+VtBb4 tBb4 0 0.0
+VtB5 tB5 0 0.0
+VtBb5 tBb5 0 3.3
+.nodeset v(vrefB)=1.216 v(xbgB.nt1)=0.71 v(xbgB.nt2)=0.71 v(xbgB.pg)=2.36 v(xdacB.vr)=1.216 v(xdacB.gp)=2.4 v(xdacB.na)=0.67 v(xdacB.nb)=0.67 v(xdacB.gn)=0.67 v(xdacB.gnb)=0.67 v(xdacB.nbc)=1.53 v(xdacB.gpc)=1.70 v(xdacB.tail)=0.35 v(xdacB.dl)=2.5 v(xptatB.na)=0.67 v(xptatB.nb)=0.67 v(xptatB.gn)=0.67 v(xptatB.gnb)=0.67 v(xptatB.nbc)=1.53
+CvrefB vrefB 0 0.001p
+CsA1 csA1 0 5p
+XsmpA1n vrefA cks1 csA1 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XsmpA1p vrefA cksb1 csA1 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XshrA1n csA1 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XshrA1p csA1 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XdsmpA1n csA1 cksb1 csA1 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdsmpA1p csA1 cks1 csA1 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+XdshrA1n vnotch ckshb vnotch 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdshrA1p vnotch cksh vnotch vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+CsA2 csA2 0 5p
+XsmpA2n vrefA cks2 csA2 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XsmpA2p vrefA cksb2 csA2 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XshrA2n csA2 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XshrA2p csA2 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XdsmpA2n csA2 cksb2 csA2 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdsmpA2p csA2 cks2 csA2 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+XdshrA2n vnotch ckshb vnotch 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdshrA2p vnotch cksh vnotch vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+CsA3 csA3 0 5p
+XsmpA3n vrefA cks3 csA3 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XsmpA3p vrefA cksb3 csA3 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XshrA3n csA3 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XshrA3p csA3 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XdsmpA3n csA3 cksb3 csA3 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdsmpA3p csA3 cks3 csA3 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+XdshrA3n vnotch ckshb vnotch 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdshrA3p vnotch cksh vnotch vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+CsB1 csB1 0 5p
+XsmpB1n vrefB cks1 csB1 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XsmpB1p vrefB cksb1 csB1 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XshrB1n csB1 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XshrB1p csB1 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XdsmpB1n csB1 cksb1 csB1 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdsmpB1p csB1 cks1 csB1 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+XdshrB1n vnotch ckshb vnotch 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdshrB1p vnotch cksh vnotch vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+CsB2 csB2 0 5p
+XsmpB2n vrefB cks2 csB2 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XsmpB2p vrefB cksb2 csB2 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XshrB2n csB2 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XshrB2p csB2 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XdsmpB2n csB2 cksb2 csB2 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdsmpB2p csB2 cks2 csB2 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+XdshrB2n vnotch ckshb vnotch 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdshrB2p vnotch cksh vnotch vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+CsB3 csB3 0 5p
+XsmpB3n vrefB cks3 csB3 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XsmpB3p vrefB cksb3 csB3 vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XshrB3n csB3 cksh vnotch 0 nfet_03v3 w=2u l=0.5u m=1 par=1
+XshrB3p csB3 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u m=1 par=1
+XdsmpB3n csB3 cksb3 csB3 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdsmpB3p csB3 cks3 csB3 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+XdshrB3n vnotch ckshb vnotch 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+XdshrB3p vnotch cksh vnotch vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Vcks1 cks1 0 PULSE(0 3.3 3.51042e-06 2n 2n 6e-06 3.90625e-05)
+Vcksb1 cksb1 0 PULSE(3.3 0 3.51042e-06 2n 2n 6e-06 3.90625e-05)
+Vcks2 cks2 0 PULSE(0 3.3 1.65312e-05 2n 2n 6e-06 3.90625e-05)
+Vcksb2 cksb2 0 PULSE(3.3 0 1.65312e-05 2n 2n 6e-06 3.90625e-05)
+Vcks3 cks3 0 PULSE(0 3.3 2.95521e-05 2n 2n 6e-06 3.90625e-05)
+Vcksb3 cksb3 0 PULSE(3.3 0 2.95521e-05 2n 2n 6e-06 3.90625e-05)
+Chold vnotch 0 20p
+Vcksh cksh 0 PULSE(0 3.3 3.55625e-05 2n 2n 3e-06 3.90625e-05)
+Vckshb ckshb 0 PULSE(3.3 0 3.55625e-05 2n 2n 3e-06 3.90625e-05)
+.ic v(vnotch)=1.2164 v(csA1)=1.2164 v(csA2)=1.2164 v(csA3)=1.2164 v(csB1)=1.2164 v(csB2)=1.2164 v(csB3)=1.2164
+Xbgen vdd 0 pb_tail pb_fold nb_cascn bias_gen_buf
+Rpb pb_tail 0 2.55meg
+Rnb2 vdd pb_fold 2.55meg
+Xbuf vnotch vbuf vbuf_b vdd 0 pb_tail pb_fold nb_cascn bch bchb buf104_chop2
+Riso vbuf_b vbuf 3k
+Cdec vbuf 0 20p
+Vbch bch 0 PULSE(0 3.3 1.46484e-05 2n 2n 1.95313e-05 3.90625e-05)
+Vbchb bchb 0 PULSE(3.3 0 1.46484e-05 2n 2n 1.95313e-05 3.90625e-05)
+Cq1 cq1 0 10p
+Xqsmp1n vbuf ckq1 cq1 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xqsmp1p vbuf ckqb1 cq1 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xqshr1n cq1 ckqh vout 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xqshr1p cq1 ckqhb vout vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xdqsmp1n cq1 ckqb1 cq1 0 nfet_03v3 w=0.5u l=0.5u m=1 par=1
+Xdqsmp1p cq1 ckq1 cq1 vdd pfet_03v3 w=1.0u l=0.5u m=1 par=1
+Xdqshr1n vout ckqhb vout 0 nfet_03v3 w=0.5u l=0.5u m=1 par=1
+Xdqshr1p vout ckqh vout vdd pfet_03v3 w=1.0u l=0.5u m=1 par=1
+Vckq1 ckq1 0 PULSE(0 3.3 1.88281e-06 2n 2n 6e-06 3.90625e-05)
+Vckqb1 ckqb1 0 PULSE(3.3 0 1.88281e-06 2n 2n 6e-06 3.90625e-05)
+Cq2 cq2 0 10p
+Xqsmp2n vbuf ckq2 cq2 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xqsmp2p vbuf ckqb2 cq2 vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xqshr2n cq2 ckqh vout 0 nfet_03v3 w=1u l=0.5u m=1 par=1
+Xqshr2p cq2 ckqhb vout vdd pfet_03v3 w=2u l=0.5u m=1 par=1
+Xdqsmp2n cq2 ckqb2 cq2 0 nfet_03v3 w=0.5u l=0.5u m=1 par=1
+Xdqsmp2p cq2 ckq2 cq2 vdd pfet_03v3 w=1.0u l=0.5u m=1 par=1
+Xdqshr2n vout ckqhb vout 0 nfet_03v3 w=0.5u l=0.5u m=1 par=1
+Xdqshr2p vout ckqh vout vdd pfet_03v3 w=1.0u l=0.5u m=1 par=1
+Vckq2 ckq2 0 PULSE(0 3.3 2.14141e-05 2n 2n 6e-06 3.90625e-05)
+Vckqb2 ckqb2 0 PULSE(3.3 0 2.14141e-05 2n 2n 6e-06 3.90625e-05)
+Chold2 vout 0 20p
+Vckqh ckqh 0 PULSE(0 3.3 8.5e-06 2n 2n 3e-06 3.90625e-05)
+Vckqhb ckqhb 0 PULSE(3.3 0 8.5e-06 2n 2n 3e-06 3.90625e-05)
+.ic v(vbuf)=1.2164 v(vout)=1.2164 v(cq1)=1.2164 v(cq2)=1.2164
+.nodeset v(xbgA.st)=0.05 v(xbgA.stb)=3.3 v(xbgB.st)=0.05 v(xbgB.stb)=3.3 v(xbgA.nb)=0.9 v(xbgB.nb)=0.9 v(xbgA.vbc)=1.52 v(xbgB.vbc)=1.52 v(xbgA.nn)=0.67 v(xbgB.nn)=0.67 v(vnotch)=1.216 v(vbuf)=1.216 v(vout)=1.216 v(xbgA.nt1)=0.71 v(xbgA.nt2)=0.71 v(xbgB.nt1)=0.71 v(xbgB.nt2)=0.71
+Ccout140 vout 0 2.032p
+.control
+op
+print v(vrefA) v(vrefB) i(vdd)
+tran 100n 0.00046875 0 100n
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission140_bg_shield/raw/bg140_dyn_tt27_schcout.csv v(vrefA) v(vrefB) v(vnotch) v(vbuf) v(vout) v(xbgA.nb) v(xbgB.nb) v(xbgA.pg) v(xbgA.st) v(xbgB.st) i(vdd)
+.endc
+.end
