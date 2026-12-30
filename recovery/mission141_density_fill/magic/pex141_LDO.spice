@@ -1,0 +1,1698 @@
+* NGSPICE file created from LDO140.ext - technology: gf180mcuD
+
+.subckt LDO140 VSS OUT FB VPRE NA VSW NB GPRE BODY COUT2 VDD GCM GC NS GP GPASS ND1A
++ ND2A VREF PB_TAIL PB_FOLD NA2 GA NB_CASCN MID GDRV
+X0 a_3072_7120# a_6356_7580# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X1 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X2 a_26200_26100# w_23200_25260# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X3 a_3072_9880# a_6356_9420# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X4 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X5 VSS a_11114_20680# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X6 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X7 VSS a_11114_30060# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X8 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X9 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X10 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X11 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X12 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X13 a_3072_53700# a_7600_54160# VSS ppolyf_u_1k r_width=1u r_length=22u
+X14 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X15 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X16 VSS a_7600_56000# VSS ppolyf_u_1k r_width=1u r_length=22u
+X17 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X18 a_3072_2520# a_6356_2520# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X19 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X20 a_3072_40820# a_7600_41280# VSS ppolyf_u_1k r_width=1u r_length=22u
+X21 a_3072_4360# a_6356_4820# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X22 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X23 a_3072_43580# a_7600_43120# VSS ppolyf_u_1k r_width=1u r_length=22u
+X24 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X25 VDD w_23200_25260# w_23200_25260# VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X26 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X27 a_3072_45420# a_7600_45880# VSS ppolyf_u_1k r_width=1u r_length=22u
+X28 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X29 a_10472_52780# a_15000_53240# VSS ppolyf_u_1k r_width=1u r_length=22u
+X30 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X31 a_10472_55540# a_15000_55080# VSS ppolyf_u_1k r_width=1u r_length=22u
+X32 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X33 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X34 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X35 a_3072_50940# a_7600_51400# VSS ppolyf_u_1k r_width=1u r_length=22u
+X36 a_10472_39900# a_15000_40360# VSS ppolyf_u_1k r_width=1u r_length=22u
+X37 a_3072_53700# a_7600_53240# VSS ppolyf_u_1k r_width=1u r_length=22u
+X38 a_10472_42660# a_15000_42200# VSS ppolyf_u_1k r_width=1u r_length=22u
+X39 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X40 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X41 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X42 a_10472_44500# a_15000_44960# VSS ppolyf_u_1k r_width=1u r_length=22u
+X43 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X44 a_8428_9880# a_11712_10340# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X45 a_3072_40820# a_7600_40360# VSS ppolyf_u_1k r_width=1u r_length=22u
+X46 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0.44n ps=0.608m w=10u l=2u
+X47 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X48 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0.567n ps=1.002m w=10u l=6u
+X49 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X50 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X51 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X52 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X53 w_23200_760# w_23200_760# w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=22u as=0.48n ps=0.676m w=10u l=2u
+X54 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X55 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X56 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X57 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X58 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X59 VSS VSS VSS VSS nfet_03v3 ad=2p pd=6u as=0 ps=0 w=2u l=2u
+X60 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X61 NA a_11114_15160# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X62 a_8605_17460# a_11114_17000# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X63 NB a_11114_24540# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X64 BODY VSW GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X65 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X66 a_3072_7120# a_6356_6660# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X67 a_8529_26840# a_11114_26380# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X68 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X69 a_3072_8960# a_6356_9420# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X70 a_8605_19300# a_11114_19760# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X71 a_3072_48180# a_7600_47720# VSS ppolyf_u_1k r_width=1u r_length=22u
+X72 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X73 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X74 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X75 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X76 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X77 a_26200_26100# NA2 GA w_23200_25260# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X78 GC NS VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X79 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=3.32n ps=4.184m w=10u l=0.5u
+X80 VDD w_23200_25260# w_23200_25260# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X81 a_3072_55540# a_7600_56000# VSS ppolyf_u_1k r_width=1u r_length=22u
+X82 COUT2 NB a_25200_67520# VSS nfet_03v3 ad=2p pd=6u as=2p ps=4u w=2u l=2u
+X83 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X84 a_10472_47260# a_15000_46800# VSS ppolyf_u_1k r_width=1u r_length=22u
+X85 BODY VSW GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X86 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X87 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X88 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X89 a_10472_49100# a_15000_49560# VSS ppolyf_u_1k r_width=1u r_length=22u
+X90 a_3072_42660# a_7600_43120# VSS ppolyf_u_1k r_width=1u r_length=22u
+X91 a_3072_10800# FB VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X92 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X93 a_3072_45420# a_7600_44960# VSS ppolyf_u_1k r_width=1u r_length=22u
+X94 a_10472_34380# a_15000_33920# VSS ppolyf_u_1k r_width=1u r_length=22u
+X95 a_3072_47260# a_7600_47720# VSS ppolyf_u_1k r_width=1u r_length=22u
+X96 a_10472_36220# a_15000_36680# VSS ppolyf_u_1k r_width=1u r_length=22u
+X97 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X98 VSS NS GC VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X99 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X100 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X101 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X102 NA2 NA2 w_23200_25260# w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X103 a_3072_29600# a_6457_30060# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X104 a_10472_38980# a_15000_38520# VSS ppolyf_u_1k r_width=1u r_length=22u
+X105 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X106 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X107 a_26200_26100# NA2 GA w_23200_25260# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X108 a_3072_34380# a_7600_34840# VSS ppolyf_u_1k r_width=1u r_length=22u
+X109 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X110 a_10472_41740# a_15000_42200# VSS ppolyf_u_1k r_width=1u r_length=22u
+X111 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X112 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0.71n ps=1.122m w=10u l=0.5u
+X113 a_10472_44500# a_15000_44040# VSS ppolyf_u_1k r_width=1u r_length=22u
+X114 FB a_11712_2060# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X115 BODY VSW GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X116 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X117 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X118 a_10472_46340# a_15000_46800# VSS ppolyf_u_1k r_width=1u r_length=22u
+X119 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X120 a_8428_4360# a_11712_3900# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X121 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X122 GPASS VPRE cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X123 a_3072_10800# a_6356_10340# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X124 a_8428_6200# a_11712_6660# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X125 BODY a_15000_33920# VSS ppolyf_u_1k r_width=1u r_length=22u
+X126 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X127 a_8428_8960# a_11712_8500# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X128 a_8529_28680# a_11114_29140# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X129 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X130 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X131 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X132 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X133 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X134 w_23200_25260# NA2 NA2 w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X135 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X136 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X137 BODY VSW GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X138 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X139 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X140 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X141 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X142 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X143 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X144 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X145 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X146 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X147 a_8428_3440# a_11712_3900# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X148 ND1A FB w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X149 a_8605_16540# a_11114_17000# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X150 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X151 ND1A FB w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X152 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X153 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X154 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X155 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X156 a_8605_19300# a_11114_18840# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X157 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X158 w_23200_25260# w_23200_25260# w_23200_25260# w_23200_25260# pfet_03v3 ad=10p pd=22u as=0.18n ps=0.296m w=10u l=2u
+X159 GA NB_CASCN ND2A VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X160 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X161 a_3072_37140# a_7600_36680# VSS ppolyf_u_1k r_width=1u r_length=22u
+X162 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X163 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X164 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X165 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X166 a_3072_38980# a_7600_39440# VSS ppolyf_u_1k r_width=1u r_length=22u
+X167 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X168 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X169 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X170 a_10472_49100# a_15000_48640# VSS ppolyf_u_1k r_width=1u r_length=22u
+X171 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X172 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X173 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X174 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X175 a_3072_25920# a_6457_26380# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X176 a_3072_28680# a_6457_28220# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X177 a_10472_36220# a_15000_35760# VSS ppolyf_u_1k r_width=1u r_length=22u
+X178 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X179 ND2A NB_CASCN GA VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X180 a_10472_38060# a_15000_38520# VSS ppolyf_u_1k r_width=1u r_length=22u
+X181 VSS VSW GPRE VSS nfet_03v3 ad=1p pd=4u as=1p ps=4u w=1u l=5u
+X182 w_23200_760# w_23200_760# w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X183 a_26200_26100# w_23200_25260# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X184 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X185 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X186 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X187 w_23200_760# w_23200_760# w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X188 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X189 VPRE VSW BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X190 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X191 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X192 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X193 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X194 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X195 VPRE GC VDD ppolyf_u r_width=1u r_length=57.145u
+X196 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X197 NA a_6533_20680# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X198 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X199 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X200 a_8428_6200# a_11712_5740# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X201 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X202 a_3072_25920# a_6457_25460# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X203 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X204 a_8428_8040# a_11712_8500# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X205 BODY a_24600_67520# a_24600_67520# BODY pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X206 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X207 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X208 VSW VPRE BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X209 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X210 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X211 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X212 GCM a_8915_60340# VDD ppolyf_u r_width=1u r_length=28.575u
+X213 w_23200_760# VREF ND2A w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X214 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X215 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X216 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X217 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X218 VDD VDD VDD ppolyf_u r_width=1u r_length=28.575u
+X219 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X220 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X221 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X222 GCM GA cap_mim_2f0_m4m5_noshield c_width=50u c_length=15u
+X223 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X224 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X225 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X226 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X227 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X228 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X229 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X230 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X231 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X232 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X233 GPRE VSW cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X234 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X235 w_23200_25260# NA2 NA2 w_23200_25260# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X236 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X237 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X238 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X239 a_3072_27760# a_6457_28220# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X240 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X241 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X242 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X243 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X244 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X245 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X246 VPRE a_6533_15160# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X247 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X248 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X249 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X250 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X251 GC NS VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X252 a_3072_17460# a_6533_17000# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X253 GA NA2 a_26200_26100# w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X254 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X255 a_3072_19300# a_6533_19760# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X256 a_8605_20220# a_11114_20680# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X257 VDD VDD VDD ppolyf_u r_width=1u r_length=57.145u
+X258 ND1A FB w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X259 VDD w_23200_25260# a_26200_26100# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X260 GPRE VSW cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X261 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X262 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X263 ND1A FB w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X264 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X265 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X266 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X267 NS VSS VDD ppolyf_u r_width=2u r_length=22.855u
+X268 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X269 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X270 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X271 a_10472_50020# a_15000_50480# VSS ppolyf_u_1k r_width=1u r_length=22u
+X272 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X273 VPRE GC GPASS VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X274 a_10472_52780# a_15000_52320# VSS ppolyf_u_1k r_width=1u r_length=22u
+X275 w_23200_760# FB ND1A w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X276 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X277 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X278 a_3072_50940# a_7600_50480# VSS ppolyf_u_1k r_width=1u r_length=22u
+X279 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X280 GP GPASS VDD ppolyf_u r_width=2u r_length=5.715u
+X281 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X282 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X283 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X284 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X285 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X286 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X287 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X288 NA2 NB_CASCN ND1A VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X289 VPRE GC GPASS VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X290 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X291 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X292 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X293 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X294 a_8529_29600# a_11114_30060# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X295 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X296 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X297 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X298 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X299 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X300 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X301 FB OUT cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X302 OUT a_6356_2060# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X303 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X304 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X305 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X306 w_23200_25260# NA2 NA2 w_23200_25260# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X307 a_3072_4360# a_6356_3900# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X308 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X309 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X310 VPRE GC GPASS VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X311 a_3072_6200# a_6356_6660# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X312 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X313 a_3072_8960# a_6356_8500# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X314 a_3072_16540# a_6533_17000# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X315 FB OUT cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X316 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X317 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X318 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X319 GPRE VSW cap_mim_2f0_m4m5_noshield c_width=50u c_length=10u
+X320 a_3072_19300# a_6533_18840# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X321 a_8605_20220# a_11114_19760# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X322 BODY COUT2 GDRV BODY pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X323 a_10472_54620# a_15000_55080# VSS ppolyf_u_1k r_width=1u r_length=22u
+X324 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X325 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X326 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X327 a_3072_52780# a_7600_53240# VSS ppolyf_u_1k r_width=1u r_length=22u
+X328 VDD VDD VDD ppolyf_u r_width=2u r_length=22.855u
+X329 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X330 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X331 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X332 a_3072_55540# a_7600_55080# VSS ppolyf_u_1k r_width=1u r_length=22u
+X333 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X334 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X335 GA NA2 a_26200_26100# w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X336 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X337 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X338 a_3072_39900# a_7600_40360# VSS ppolyf_u_1k r_width=1u r_length=22u
+X339 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X340 ND2A VREF w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X341 VPRE GC GPASS VPRE pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X342 a_3072_3440# a_6356_3900# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X343 a_26200_26100# w_23200_25260# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X344 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X345 a_3072_42660# a_7600_42200# VSS ppolyf_u_1k r_width=1u r_length=22u
+X346 a_10472_50020# a_15000_49560# VSS ppolyf_u_1k r_width=1u r_length=22u
+X347 a_3072_44500# a_7600_44960# VSS ppolyf_u_1k r_width=1u r_length=22u
+X348 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X349 COUT2 a_24600_67520# BODY BODY pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X350 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X351 a_10472_51860# a_15000_52320# VSS ppolyf_u_1k r_width=1u r_length=22u
+X352 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X353 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X354 VDD VDD VDD ppolyf_u r_width=2u r_length=5.715u
+X355 a_10472_54620# a_15000_54160# VSS ppolyf_u_1k r_width=1u r_length=22u
+X356 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X357 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=22u
+X358 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X359 a_10472_41740# a_15000_41280# VSS ppolyf_u_1k r_width=1u r_length=22u
+X360 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X361 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X362 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X363 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X364 a_26200_26100# NA2 GA w_23200_25260# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X365 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X366 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X367 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X368 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X369 w_23200_760# w_23200_760# w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X370 a_8529_25920# a_11114_26380# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X371 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X372 a_8529_28680# a_11114_28220# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X373 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X374 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X375 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X376 ND2A NB_CASCN GA VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X377 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X378 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X379 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X380 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X381 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X382 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X383 NA2 NA2 w_23200_25260# w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X384 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X385 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X386 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X387 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X388 a_3072_6200# a_6356_5740# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X389 a_8605_16540# a_11114_16080# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X390 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X391 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X392 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X393 a_8529_25920# a_11114_25460# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X394 a_3072_8040# a_6356_8500# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X395 a_8605_18380# a_11114_18840# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X396 a_3072_47260# a_7600_46800# VSS ppolyf_u_1k r_width=1u r_length=22u
+X397 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X398 GA NB_CASCN ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X399 a_3072_49100# a_7600_49560# VSS ppolyf_u_1k r_width=1u r_length=22u
+X400 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X401 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X402 VSS NS GC VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X403 GP GP GP GP pfet_03v3 ad=10p pd=22u as=0.36n ps=0.492m w=10u l=0.5u
+X404 a_3072_34380# a_7600_33920# VSS ppolyf_u_1k r_width=1u r_length=22u
+X405 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X406 a_3072_36220# a_7600_36680# VSS ppolyf_u_1k r_width=1u r_length=22u
+X407 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X408 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X409 a_10472_43580# a_15000_44040# VSS ppolyf_u_1k r_width=1u r_length=22u
+X410 w_23200_25260# w_23200_25260# VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X411 a_3072_38980# a_7600_38520# VSS ppolyf_u_1k r_width=1u r_length=22u
+X412 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X413 a_10472_46340# a_15000_45880# VSS ppolyf_u_1k r_width=1u r_length=22u
+X414 a_10472_48180# a_15000_48640# VSS ppolyf_u_1k r_width=1u r_length=22u
+X415 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X416 a_3072_41740# a_7600_42200# VSS ppolyf_u_1k r_width=1u r_length=22u
+X417 a_3072_9880# a_6356_10340# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X418 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X419 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X420 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X421 a_3072_44500# a_7600_44040# VSS ppolyf_u_1k r_width=1u r_length=22u
+X422 ND2A NB_CASCN GA VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X423 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=22u
+X424 a_3072_46340# a_7600_46800# VSS ppolyf_u_1k r_width=1u r_length=22u
+X425 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X426 a_10472_35300# a_15000_35760# VSS ppolyf_u_1k r_width=1u r_length=22u
+X427 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X428 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X429 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X430 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X431 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X432 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X433 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X434 GPRE a_7600_33920# VSS ppolyf_u_1k r_width=1u r_length=22u
+X435 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X436 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X437 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X438 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X439 a_8428_3440# a_11712_2980# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X440 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X441 a_3072_20220# a_6533_20680# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X442 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X443 a_8428_5280# a_11712_5740# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X444 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X445 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X446 a_8529_27760# a_11114_28220# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X447 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X448 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X449 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X450 a_26200_26100# NA2 GA w_23200_25260# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X451 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X452 GCM GA cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X453 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X454 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X455 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X456 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X457 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X458 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X459 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X460 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X461 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X462 NA2 NA2 w_23200_25260# w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X463 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X464 a_3072_49100# a_7600_48640# VSS ppolyf_u_1k r_width=1u r_length=22u
+X465 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X466 a_10472_38060# a_15000_37600# VSS ppolyf_u_1k r_width=1u r_length=22u
+X467 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X468 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X469 VSS VSS VSS VSS nfet_03v3 ad=2p pd=6u as=0 ps=0 w=2u l=5u
+X470 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X471 a_3072_36220# a_7600_35760# VSS ppolyf_u_1k r_width=1u r_length=22u
+X472 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X473 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X474 GPASS VPRE cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X475 a_3072_38060# a_7600_38520# VSS ppolyf_u_1k r_width=1u r_length=22u
+X476 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X477 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X478 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X479 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X480 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X481 a_3072_25000# a_6457_25460# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X482 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X483 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X484 a_8428_8040# a_11712_7580# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X485 a_3072_27760# a_6457_27300# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X486 a_10472_35300# a_15000_34840# VSS ppolyf_u_1k r_width=1u r_length=22u
+X487 VDD w_23200_25260# a_26200_26100# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X488 GPASS VPRE cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X489 a_10472_37140# a_15000_37600# VSS ppolyf_u_1k r_width=1u r_length=22u
+X490 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X491 a_10472_39900# a_15000_39440# VSS ppolyf_u_1k r_width=1u r_length=22u
+X492 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X493 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X494 GPRE VSW BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X495 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X496 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X497 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X498 a_2880_61720# OUT VDD ppolyf_u r_width=1u r_length=28.575u
+X499 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X500 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X501 a_3072_20220# a_6533_19760# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X502 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X503 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X504 w_23200_760# FB ND1A w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X505 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X506 w_23200_760# FB ND1A w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X507 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X508 GPRE VSW BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X509 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X510 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X511 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X512 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X513 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X514 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X515 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X516 a_2880_61720# a_8915_61260# VDD ppolyf_u r_width=1u r_length=28.575u
+X517 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X518 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X519 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X520 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X521 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X522 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X523 VPRE GPASS NS VPRE pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X524 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X525 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X526 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X527 GPRE VSW BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X528 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X529 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X530 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X531 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X532 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X533 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X534 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X535 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X536 GC NS VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X537 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X538 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X539 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X540 w_23200_25260# w_23200_25260# w_23200_25260# w_23200_25260# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X541 a_3072_25000# a_6457_24540# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X542 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X543 a_3072_26840# a_6457_27300# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X544 VSS PB_FOLD a_25200_67520# VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X545 GPRE VSW BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X546 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X547 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X548 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X549 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X550 a_3072_29600# a_6457_29140# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X551 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X552 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X553 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X554 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X555 ND2A VREF w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X556 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X557 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X558 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X559 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X560 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X561 a_3072_16540# a_6533_16080# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X562 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X563 w_23200_25260# NA2 NA2 w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X564 a_3072_18380# a_6533_18840# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X565 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X566 a_3072_50020# a_7600_50480# VSS ppolyf_u_1k r_width=1u r_length=22u
+X567 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X568 a_3072_52780# a_7600_52320# VSS ppolyf_u_1k r_width=1u r_length=22u
+X569 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X570 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X571 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X572 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X573 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X574 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X575 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X576 GA NA2 a_26200_26100# w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X577 a_10472_51860# a_15000_51400# VSS ppolyf_u_1k r_width=1u r_length=22u
+X578 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X579 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X580 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X581 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X582 FB OUT cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X583 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X584 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X585 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X586 NA2 NB_CASCN ND1A VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X587 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X588 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X589 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X590 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X591 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X592 VSS COUT2 GDRV VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X593 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X594 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X595 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X596 ND1A NB_CASCN NA2 VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X597 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X598 a_3072_54620# a_7600_55080# VSS ppolyf_u_1k r_width=1u r_length=22u
+X599 MID GPRE VSW BODY pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X600 VSS NS GC VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X601 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X602 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X603 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X604 a_3072_3440# a_6356_2980# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X605 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X606 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X607 a_3072_5280# a_6356_5740# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X608 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X609 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X610 w_23200_25260# w_23200_25260# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X611 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X612 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X613 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X614 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X615 a_10472_53700# a_15000_54160# VSS ppolyf_u_1k r_width=1u r_length=22u
+X616 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X617 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X618 COUT2 a_15000_56000# VSS ppolyf_u_1k r_width=1u r_length=22u
+X619 a_3072_50020# a_7600_49560# VSS ppolyf_u_1k r_width=1u r_length=22u
+X620 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X621 a_3072_51860# a_7600_52320# VSS ppolyf_u_1k r_width=1u r_length=22u
+X622 a_10472_40820# a_15000_41280# VSS ppolyf_u_1k r_width=1u r_length=22u
+X623 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X624 ND2A VREF w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X625 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X626 a_3072_54620# a_7600_54160# VSS ppolyf_u_1k r_width=1u r_length=22u
+X627 a_10472_43580# a_15000_43120# VSS ppolyf_u_1k r_width=1u r_length=22u
+X628 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X629 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X630 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X631 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=22u
+X632 a_10472_45420# a_15000_45880# VSS ppolyf_u_1k r_width=1u r_length=22u
+X633 a_3072_41740# a_7600_41280# VSS ppolyf_u_1k r_width=1u r_length=22u
+X634 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X635 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X636 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X637 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X638 a_10472_50940# a_15000_51400# VSS ppolyf_u_1k r_width=1u r_length=22u
+X639 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X640 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X641 a_10472_53700# a_15000_53240# VSS ppolyf_u_1k r_width=1u r_length=22u
+X642 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X643 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X644 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X645 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X646 a_10472_40820# a_15000_40360# VSS ppolyf_u_1k r_width=1u r_length=22u
+X647 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X648 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X649 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X650 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X651 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X652 GPASS VPRE cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X653 GPASS GC VPRE VPRE pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X654 a_8428_2520# a_11712_2980# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X655 VSS a_11712_10340# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X656 a_8605_15620# a_11114_16080# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X657 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X658 a_8529_25000# a_11114_25460# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X659 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X660 a_3072_8040# a_6356_7580# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X661 a_8605_18380# a_11114_17920# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X662 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X663 a_8529_27760# a_11114_27300# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X664 BODY VSW VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X665 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X666 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X667 GP GA VSS GP pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X668 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X669 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X670 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X671 GCM GA cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X672 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X673 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X674 GPASS GC VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X675 w_23200_760# VREF ND2A w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X676 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X677 a_10472_48180# a_15000_47720# VSS ppolyf_u_1k r_width=1u r_length=22u
+X678 a_8605_15620# a_11114_15160# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X679 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X680 a_3072_43580# a_7600_44040# VSS ppolyf_u_1k r_width=1u r_length=22u
+X681 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X682 w_23200_760# VREF ND2A w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X683 BODY VPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X684 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X685 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X686 a_8605_17460# a_11114_17920# VSS ppolyf_u_1k r_width=1u r_length=11.905u
+X687 a_3072_46340# a_7600_45880# VSS ppolyf_u_1k r_width=1u r_length=22u
+X688 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X689 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X690 a_3072_48180# a_7600_48640# VSS ppolyf_u_1k r_width=1u r_length=22u
+X691 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X692 a_10472_55540# a_15000_56000# VSS ppolyf_u_1k r_width=1u r_length=22u
+X693 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X694 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=22u
+X695 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X696 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X697 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X698 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X699 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=1u
+X700 GPASS GC VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X701 a_3072_35300# a_7600_35760# VSS ppolyf_u_1k r_width=1u r_length=22u
+X702 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X703 a_10472_42660# a_15000_43120# VSS ppolyf_u_1k r_width=1u r_length=22u
+X704 VDD w_23200_25260# a_26200_26100# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X705 a_10472_45420# a_15000_44960# VSS ppolyf_u_1k r_width=1u r_length=22u
+X706 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X707 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X708 a_10472_47260# a_15000_47720# VSS ppolyf_u_1k r_width=1u r_length=22u
+X709 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X710 a_8428_5280# a_11712_4820# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X711 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X712 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X713 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X714 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X715 a_8428_7120# a_11712_7580# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X716 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X717 a_10472_34380# a_15000_34840# VSS ppolyf_u_1k r_width=1u r_length=22u
+X718 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X719 a_8428_9880# a_11712_9420# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X720 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X721 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X722 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X723 NB a_6457_30060# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X724 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X725 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X726 GPASS GC VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X727 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X728 GPRE GDRV BODY BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X729 FB OUT cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X730 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X731 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X732 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X733 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X734 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X735 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X736 a_8428_2520# a_11712_2520# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X737 GA NB_CASCN ND2A VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X738 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X739 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X740 a_8428_4360# a_11712_4820# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X741 a_8529_25000# a_11114_24540# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X742 GP GA VSS GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X743 a_8529_26840# a_11114_27300# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X744 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X745 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X746 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X747 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X748 a_8529_29600# a_11114_29140# VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X749 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X750 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X751 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X752 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X753 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X754 a_3072_38060# a_7600_37600# VSS ppolyf_u_1k r_width=1u r_length=22u
+X755 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X756 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X757 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X758 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X759 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X760 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X761 a_10472_37140# a_15000_36680# VSS ppolyf_u_1k r_width=1u r_length=22u
+X762 VDD w_23200_25260# w_23200_25260# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X763 a_10472_38980# a_15000_39440# VSS ppolyf_u_1k r_width=1u r_length=22u
+X764 a_3072_35300# a_7600_34840# VSS ppolyf_u_1k r_width=1u r_length=22u
+X765 VPRE GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X766 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X767 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X768 a_3072_37140# a_7600_37600# VSS ppolyf_u_1k r_width=1u r_length=22u
+X769 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X770 a_3072_39900# a_7600_39440# VSS ppolyf_u_1k r_width=1u r_length=22u
+X771 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X772 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X773 VSW a_6457_24540# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X774 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X775 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X776 a_8428_7120# a_11712_6660# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X777 a_3072_26840# a_6457_26380# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X778 a_8428_8960# a_11712_9420# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X779 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X780 VSS VSS VSS VSS nfet_03v3 ad=2p pd=6u as=0 ps=0 w=2u l=5u
+X781 MID GPRE VSW BODY pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X782 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X783 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X784 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=1u
+X785 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X786 a_2880_60800# a_8915_61260# VDD ppolyf_u r_width=1u r_length=28.575u
+X787 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X788 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X789 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X790 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X791 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X792 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X793 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X794 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X795 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X796 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X797 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X798 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X799 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X800 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X801 a_2880_60800# a_8915_60340# VDD ppolyf_u r_width=1u r_length=28.575u
+X802 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X803 GPASS VPRE cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X804 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X805 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X806 ND1A NB_CASCN NA2 VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X807 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X808 a_25200_67520# PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X809 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X810 a_3072_28680# a_6457_29140# VSS ppolyf_u_1k r_width=1u r_length=16.285u
+X811 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X812 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X813 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X814 GCM GA cap_mim_2f0_m4m5_noshield c_width=50u c_length=20u
+X815 a_3072_15620# a_6533_16080# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X816 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X817 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X818 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X819 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X820 a_3072_18380# a_6533_17920# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X821 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X822 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X823 MID GPRE VSW BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X824 VSS NS GC VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X825 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X826 w_23200_25260# w_23200_25260# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X827 VDD VDD VDD ppolyf_u r_width=2u r_length=22.855u
+X828 VDD VDD VDD ppolyf_u r_width=1u r_length=57.145u
+X829 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X830 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X831 NA2 NB_CASCN ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X832 VSS VSS VSS ppolyf_u_1k r_width=1u r_length=12.285u
+X833 a_25200_67520# NA a_24600_67520# VSS nfet_03v3 ad=2p pd=4u as=2p ps=6u w=2u l=2u
+X834 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X835 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X836 ND2A VREF w_23200_760# w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X837 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X838 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X839 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X840 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X841 a_3072_2520# a_6356_2980# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X842 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X843 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X844 GC NS VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X845 VDD VDD VDD ppolyf_u r_width=2u r_length=5.715u
+X846 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X847 a_3072_15620# a_6533_15160# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X848 w_23200_25260# NA2 NA2 w_23200_25260# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X849 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X850 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X851 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X852 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X853 VDD VDD VDD ppolyf_u r_width=1u r_length=28.575u
+X854 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X855 w_23200_760# PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X856 a_3072_17460# a_6533_17920# VSS ppolyf_u_1k r_width=1u r_length=16.665u
+X857 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X858 ND1A NB_CASCN NA2 VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X859 VSS VSS VSS VSS nfet_03v3 ad=2p pd=6u as=0 ps=0 w=2u l=2u
+X860 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X861 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X862 a_3072_51860# a_7600_51400# VSS ppolyf_u_1k r_width=1u r_length=22u
+X863 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X864 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X865 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X866 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X867 BODY BODY BODY BODY pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X868 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X869 w_23200_760# FB ND1A w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X870 VPRE VPRE VPRE VPRE pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X871 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X872 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X873 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X874 GA NA2 a_26200_26100# w_23200_25260# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X875 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X876 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X877 a_10472_50940# a_15000_50480# VSS ppolyf_u_1k r_width=1u r_length=22u
+X878 VSW GPRE MID BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X879 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X880 BODY GDRV GPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X881 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X882 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X883 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X884 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X885 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X886 VDD PB_TAIL w_23200_760# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X887 OUT GPASS VPRE VPRE pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X888 GP GP GP GP pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X889 VSS GA GP GP pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X890 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X891 a_3072_5280# a_6356_4820# VSS ppolyf_u_1k r_width=1u r_length=15.78u
+X892 MID GPRE VPRE BODY pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X893 VPRE GPASS OUT VPRE pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=0.5u
+X894 w_23200_760# VREF ND2A w_23200_760# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X895 NS GPASS VPRE VPRE pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+C0 w_23200_25260# a_26200_26100# 7.28911f
+C1 w_23200_25260# VDD 20.9781f
+C2 w_23200_25260# VPRE 0.27174f
+C3 w_23200_25260# GP 0.22833f
+C4 w_23200_25260# NA 0.82394f
+C5 w_23200_25260# GA 4.66782f
+C6 w_23200_25260# NA2 32.8589f
+C7 w_23200_760# VDD 4.80365f
+C8 w_23200_760# ND2A 2.75369f
+C9 w_23200_760# ND1A 21.3571f
+C10 w_23200_760# FB 11.8676f
+C11 w_23200_760# VREF 11.6576f
+C12 w_23200_760# PB_TAIL 25.1166f
+C13 a_25200_67520# a_24600_67520# 0.17558f
+C14 a_25200_67520# PB_FOLD 0.95261f
+C15 a_25200_67520# GPASS 0.12876f
+C16 a_25200_67520# NA 1.38411f
+C17 a_25200_67520# NB 0.98705f
+C18 a_24600_67520# VDD 0.23805f
+C19 a_24600_67520# BODY 3.88076f
+C20 a_24600_67520# GP 0.16901f
+C21 a_24600_67520# PB_FOLD 0.1085f
+C22 a_24600_67520# NS 0.16901f
+C23 a_24600_67520# GPASS 0.21701f
+C24 a_24600_67520# COUT2 1.26404f
+C25 a_24600_67520# NA 5.97814f
+C26 a_24600_67520# GC 0.18373f
+C27 a_2880_61720# a_2880_60800# 0.13684f
+C28 a_2880_61720# VDD 1.4339f
+C29 a_2880_61720# GCM 0.22892f
+C30 a_8915_61260# a_8915_60340# 0.13684f
+C31 a_8915_61260# VDD 1.47f
+C32 a_8915_61260# OUT 0.10375f
+C33 a_2880_60800# VDD 1.32548f
+C34 a_2880_60800# GCM 0.3303f
+C35 a_8915_60340# VDD 1.57597f
+C36 a_7600_56000# a_7600_55080# 0.1351f
+C37 a_7600_56000# FB 0.21074f
+C38 a_15000_56000# a_15000_55080# 0.1351f
+C39 a_3072_55540# a_3072_54620# 0.1351f
+C40 a_3072_55540# GPRE 0.17655f
+C41 a_3072_55540# FB 0.12106f
+C42 a_10472_55540# a_10472_54620# 0.1351f
+C43 a_10472_55540# BODY 0.18483f
+C44 a_10472_55540# FB 0.2198f
+C45 a_7600_55080# a_7600_54160# 0.1351f
+C46 a_7600_55080# FB 0.27576f
+C47 a_15000_55080# a_15000_54160# 0.1351f
+C48 a_3072_54620# a_3072_53700# 0.1351f
+C49 a_3072_54620# GPRE 0.17655f
+C50 a_3072_54620# FB 0.12106f
+C51 a_10472_54620# a_10472_53700# 0.1351f
+C52 a_10472_54620# BODY 0.18483f
+C53 a_10472_54620# FB 0.21897f
+C54 a_7600_54160# a_7600_53240# 0.1351f
+C55 a_7600_54160# FB 0.27576f
+C56 a_15000_54160# a_15000_53240# 0.1351f
+C57 a_3072_53700# a_3072_52780# 0.1351f
+C58 a_3072_53700# GPRE 0.17655f
+C59 a_3072_53700# FB 0.12106f
+C60 a_10472_53700# a_10472_52780# 0.1351f
+C61 a_10472_53700# BODY 0.18483f
+C62 a_10472_53700# FB 0.21897f
+C63 a_7600_53240# a_7600_52320# 0.1351f
+C64 a_7600_53240# FB 0.27576f
+C65 a_15000_53240# a_15000_52320# 0.1351f
+C66 a_3072_52780# a_3072_51860# 0.1351f
+C67 a_3072_52780# GPRE 0.17655f
+C68 a_3072_52780# FB 0.12084f
+C69 a_10472_52780# a_10472_51860# 0.1351f
+C70 a_10472_52780# BODY 0.18483f
+C71 a_10472_52780# FB 0.21853f
+C72 a_7600_52320# a_7600_51400# 0.1351f
+C73 a_7600_52320# FB 0.19859f
+C74 a_15000_52320# a_15000_51400# 0.1351f
+C75 a_3072_51860# a_3072_50940# 0.1351f
+C76 a_3072_51860# GPRE 0.17835f
+C77 a_10472_51860# a_10472_50940# 0.1351f
+C78 a_10472_51860# BODY 0.18483f
+C79 a_10472_51860# OUT 0.26558f
+C80 a_7600_51400# a_7600_50480# 0.1351f
+C81 a_15000_51400# a_15000_50480# 0.1351f
+C82 a_3072_50940# a_3072_50020# 0.1351f
+C83 a_3072_50940# GPRE 0.1866f
+C84 a_10472_50940# a_10472_50020# 0.1351f
+C85 a_10472_50940# BODY 0.18483f
+C86 a_7600_50480# a_7600_49560# 0.1351f
+C87 a_15000_50480# a_15000_49560# 0.1351f
+C88 a_3072_50020# a_3072_49100# 0.1351f
+C89 a_3072_50020# GPRE 0.24668f
+C90 a_10472_50020# a_10472_49100# 0.1351f
+C91 a_10472_50020# BODY 0.18483f
+C92 a_10472_50020# GPRE 0.13237f
+C93 a_7600_49560# a_7600_48640# 0.1351f
+C94 a_7600_49560# GPRE 0.24874f
+C95 a_15000_49560# a_15000_48640# 0.1351f
+C96 a_3072_49100# a_3072_48180# 0.1351f
+C97 a_3072_49100# GPRE 0.29761f
+C98 a_10472_49100# a_10472_48180# 0.1351f
+C99 a_10472_49100# BODY 0.18483f
+C100 a_10472_49100# GPRE 0.22334f
+C101 a_7600_48640# a_7600_47720# 0.1351f
+C102 a_7600_48640# GPRE 0.25375f
+C103 a_15000_48640# a_15000_47720# 0.1351f
+C104 a_3072_48180# a_3072_47260# 0.1351f
+C105 a_3072_48180# GPRE 0.25175f
+C106 a_10472_48180# a_10472_47260# 0.1351f
+C107 a_10472_48180# BODY 0.18483f
+C108 a_10472_48180# GPRE 0.14629f
+C109 a_7600_47720# a_7600_46800# 0.1351f
+C110 a_7600_47720# GPRE 0.10443f
+C111 a_15000_47720# a_15000_46800# 0.1351f
+C112 a_3072_47260# a_3072_46340# 0.1351f
+C113 a_3072_47260# GPRE 0.1952f
+C114 a_10472_47260# a_10472_46340# 0.1351f
+C115 a_10472_47260# BODY 0.18483f
+C116 a_10472_47260# VSW 0.15694f
+C117 a_7600_46800# a_7600_45880# 0.1351f
+C118 a_15000_46800# a_15000_45880# 0.1351f
+C119 a_3072_46340# a_3072_45420# 0.1351f
+C120 a_3072_46340# GPRE 0.20137f
+C121 a_10472_46340# a_10472_45420# 0.1351f
+C122 a_10472_46340# BODY 0.18483f
+C123 a_10472_46340# VSW 0.11425f
+C124 a_7600_45880# a_7600_44960# 0.1351f
+C125 a_7600_45880# GPRE 0.18211f
+C126 a_15000_45880# a_15000_44960# 0.1351f
+C127 a_3072_45420# a_3072_44500# 0.1351f
+C128 a_3072_45420# GPRE 0.29761f
+C129 a_10472_45420# a_10472_44500# 0.1351f
+C130 a_10472_45420# BODY 0.18483f
+C131 a_10472_45420# GPRE 0.22334f
+C132 a_7600_44960# a_7600_44040# 0.1351f
+C133 a_7600_44960# GPRE 0.25422f
+C134 a_15000_44960# a_15000_44040# 0.1351f
+C135 a_3072_44500# a_3072_43580# 0.1351f
+C136 a_3072_44500# GPRE 0.29761f
+C137 a_10472_44500# a_10472_43580# 0.1351f
+C138 a_10472_44500# BODY 0.18483f
+C139 a_10472_44500# GPRE 0.22334f
+C140 a_7600_44040# a_7600_43120# 0.1351f
+C141 a_7600_44040# GPRE 0.25422f
+C142 a_15000_44040# a_15000_43120# 0.1351f
+C143 a_3072_43580# a_3072_42660# 0.1351f
+C144 a_3072_43580# GPRE 0.29761f
+C145 a_10472_43580# a_10472_42660# 0.1351f
+C146 a_10472_43580# BODY 0.18483f
+C147 a_10472_43580# GPRE 0.22334f
+C148 a_7600_43120# a_7600_42200# 0.1351f
+C149 a_7600_43120# GPRE 0.25422f
+C150 a_15000_43120# a_15000_42200# 0.1351f
+C151 a_3072_42660# a_3072_41740# 0.1351f
+C152 a_3072_42660# GPRE 0.29761f
+C153 a_10472_42660# a_10472_41740# 0.1351f
+C154 a_10472_42660# BODY 0.18483f
+C155 a_10472_42660# GPRE 0.22334f
+C156 a_7600_42200# a_7600_41280# 0.1351f
+C157 a_7600_42200# GPRE 0.17888f
+C158 a_15000_42200# a_15000_41280# 0.1351f
+C159 a_3072_41740# a_3072_40820# 0.1351f
+C160 a_3072_41740# GPRE 0.19767f
+C161 a_10472_41740# a_10472_40820# 0.1351f
+C162 a_10472_41740# BODY 0.18483f
+C163 a_10472_41740# VSW 0.16198f
+C164 a_7600_41280# a_7600_40360# 0.1351f
+C165 a_15000_41280# a_15000_40360# 0.1351f
+C166 a_3072_40820# a_3072_39900# 0.1351f
+C167 a_3072_40820# GPRE 0.19523f
+C168 a_10472_40820# a_10472_39900# 0.1351f
+C169 a_10472_40820# BODY 0.18483f
+C170 a_7600_40360# a_7600_39440# 0.1351f
+C171 a_15000_40360# a_15000_39440# 0.1351f
+C172 a_3072_39900# a_3072_38980# 0.1351f
+C173 a_3072_39900# GPRE 0.25434f
+C174 a_10472_39900# a_10472_38980# 0.1351f
+C175 a_10472_39900# BODY 0.18483f
+C176 a_10472_39900# GPRE 0.15024f
+C177 a_7600_39440# a_7600_38520# 0.1351f
+C178 a_7600_39440# GPRE 0.25422f
+C179 a_15000_39440# a_15000_38520# 0.1351f
+C180 a_3072_38980# a_3072_38060# 0.1351f
+C181 a_3072_38980# GPRE 0.29761f
+C182 a_10472_38980# a_10472_38060# 0.1351f
+C183 a_10472_38980# BODY 0.18483f
+C184 a_10472_38980# GPRE 0.22334f
+C185 a_7600_38520# a_7600_37600# 0.1351f
+C186 a_7600_38520# GPRE 0.25422f
+C187 a_15000_38520# a_15000_37600# 0.1351f
+C188 a_3072_38060# a_3072_37140# 0.1351f
+C189 a_3072_38060# GPRE 0.29761f
+C190 a_10472_38060# a_10472_37140# 0.1351f
+C191 a_10472_38060# BODY 0.18483f
+C192 a_10472_38060# GPRE 0.22334f
+C193 a_7600_37600# a_7600_36680# 0.1351f
+C194 a_7600_37600# GPRE 0.25422f
+C195 a_15000_37600# a_15000_36680# 0.1351f
+C196 a_3072_37140# a_3072_36220# 0.1351f
+C197 a_3072_37140# GPRE 0.29761f
+C198 a_10472_37140# a_10472_36220# 0.1351f
+C199 a_10472_37140# BODY 0.18483f
+C200 a_10472_37140# GPRE 0.22334f
+C201 a_7600_36680# a_7600_35760# 0.1351f
+C202 a_7600_36680# GPRE 0.25422f
+C203 a_15000_36680# a_15000_35760# 0.1351f
+C204 a_3072_36220# a_3072_35300# 0.1351f
+C205 a_3072_36220# GPRE 0.25802f
+C206 a_10472_36220# a_10472_35300# 0.1351f
+C207 a_10472_36220# BODY 0.18483f
+C208 a_10472_36220# GPRE 0.15637f
+C209 a_7600_35760# a_7600_34840# 0.1351f
+C210 a_7600_35760# GPRE 0.10705f
+C211 a_15000_35760# a_15000_34840# 0.1351f
+C212 a_3072_35300# a_3072_34380# 0.1351f
+C213 a_3072_35300# GPRE 0.18763f
+C214 a_10472_35300# a_10472_34380# 0.1351f
+C215 a_10472_35300# BODY 0.18483f
+C216 a_10472_35300# VSW 0.12618f
+C217 a_7600_34840# a_7600_33920# 0.1351f
+C218 a_15000_34840# a_15000_33920# 0.1351f
+C219 a_3072_34380# GPRE 0.27137f
+C220 a_10472_34380# BODY 0.27644f
+C221 a_6457_30060# a_6457_29140# 0.1351f
+C222 a_11114_30060# a_11114_29140# 0.1351f
+C223 a_3072_29600# a_3072_28680# 0.1351f
+C224 a_3072_29600# VSW 0.18712f
+C225 a_8529_29600# a_8529_28680# 0.1351f
+C226 a_8529_29600# NB 0.17237f
+C227 a_6457_29140# a_6457_28220# 0.1351f
+C228 a_11114_29140# a_11114_28220# 0.1351f
+C229 a_3072_28680# a_3072_27760# 0.1351f
+C230 a_3072_28680# VSW 0.18712f
+C231 a_8529_28680# a_8529_27760# 0.1351f
+C232 a_8529_28680# NB 0.17237f
+C233 a_6457_28220# a_6457_27300# 0.1351f
+C234 a_11114_28220# a_11114_27300# 0.1351f
+C235 a_3072_27760# a_3072_26840# 0.1351f
+C236 a_3072_27760# VSW 0.18712f
+C237 a_8529_27760# a_8529_26840# 0.1351f
+C238 a_8529_27760# NB 0.17237f
+C239 a_6457_27300# a_6457_26380# 0.1351f
+C240 a_11114_27300# a_11114_26380# 0.1351f
+C241 a_3072_26840# a_3072_25920# 0.1351f
+C242 a_3072_26840# VSW 0.18712f
+C243 a_8529_26840# a_8529_25920# 0.1351f
+C244 a_8529_26840# NB 0.17237f
+C245 a_6457_26380# a_6457_25460# 0.1351f
+C246 a_11114_26380# a_11114_25460# 0.1351f
+C247 a_3072_25920# a_3072_25000# 0.1351f
+C248 a_3072_25920# VSW 0.18712f
+C249 a_8529_25920# a_8529_25000# 0.1351f
+C250 a_8529_25920# NB 0.17237f
+C251 a_6457_25460# a_6457_24540# 0.1351f
+C252 a_11114_25460# a_11114_24540# 0.1351f
+C253 a_3072_25000# VSW 0.27873f
+C254 a_8529_25000# NB 0.26398f
+C255 a_26200_26100# VDD 7.9983f
+C256 a_26200_26100# GP 0.26393f
+C257 a_26200_26100# NA 0.19658f
+C258 a_26200_26100# GA 8.09735f
+C259 a_26200_26100# NA2 3.7689f
+C260 a_6533_20680# a_6533_19760# 0.1351f
+C261 a_11114_20680# a_11114_19760# 0.1351f
+C262 a_3072_20220# a_3072_19300# 0.1351f
+C263 a_3072_20220# VPRE 0.18712f
+C264 a_8605_20220# a_8605_19300# 0.1351f
+C265 a_8605_20220# NA 0.16894f
+C266 a_6533_19760# a_6533_18840# 0.1351f
+C267 a_11114_19760# a_11114_18840# 0.1351f
+C268 a_3072_19300# a_3072_18380# 0.1351f
+C269 a_3072_19300# VPRE 0.18712f
+C270 a_8605_19300# a_8605_18380# 0.1351f
+C271 a_8605_19300# NA 0.16894f
+C272 a_6533_18840# a_6533_17920# 0.1351f
+C273 a_11114_18840# a_11114_17920# 0.1351f
+C274 a_3072_18380# a_3072_17460# 0.1351f
+C275 a_3072_18380# VPRE 0.18712f
+C276 a_8605_18380# a_8605_17460# 0.1351f
+C277 a_8605_18380# NA 0.16894f
+C278 a_6533_17920# a_6533_17000# 0.1351f
+C279 a_11114_17920# a_11114_17000# 0.1351f
+C280 a_3072_17460# a_3072_16540# 0.1351f
+C281 a_3072_17460# VPRE 0.18712f
+C282 a_8605_17460# a_8605_16540# 0.1351f
+C283 a_8605_17460# NA 0.16894f
+C284 a_6533_17000# a_6533_16080# 0.1351f
+C285 a_11114_17000# a_11114_16080# 0.1351f
+C286 a_3072_16540# a_3072_15620# 0.1351f
+C287 a_3072_16540# VPRE 0.18712f
+C288 a_8605_16540# a_8605_15620# 0.1351f
+C289 a_8605_16540# NA 0.16894f
+C290 a_6533_16080# a_6533_15160# 0.1351f
+C291 a_11114_16080# a_11114_15160# 0.1351f
+C292 a_3072_15620# VPRE 0.27873f
+C293 a_8605_15620# NA 0.26055f
+C294 a_3072_10800# a_3072_9880# 0.1351f
+C295 a_3072_10800# OUT 0.18712f
+C296 a_6356_10340# a_6356_9420# 0.1351f
+C297 a_11712_10340# a_11712_9420# 0.1351f
+C298 a_3072_9880# a_3072_8960# 0.1351f
+C299 a_3072_9880# OUT 0.18712f
+C300 a_8428_9880# a_8428_8960# 0.1351f
+C301 a_8428_9880# FB 0.17237f
+C302 a_6356_9420# a_6356_8500# 0.1351f
+C303 a_11712_9420# a_11712_8500# 0.1351f
+C304 a_3072_8960# a_3072_8040# 0.1351f
+C305 a_3072_8960# OUT 0.18712f
+C306 a_8428_8960# a_8428_8040# 0.1351f
+C307 a_8428_8960# FB 0.17237f
+C308 a_6356_8500# a_6356_7580# 0.1351f
+C309 a_11712_8500# a_11712_7580# 0.1351f
+C310 a_3072_8040# a_3072_7120# 0.1351f
+C311 a_3072_8040# OUT 0.18712f
+C312 a_8428_8040# a_8428_7120# 0.1351f
+C313 a_8428_8040# FB 0.17237f
+C314 a_6356_7580# a_6356_6660# 0.1351f
+C315 a_11712_7580# a_11712_6660# 0.1351f
+C316 a_3072_7120# a_3072_6200# 0.1351f
+C317 a_3072_7120# OUT 0.18712f
+C318 a_8428_7120# a_8428_6200# 0.1351f
+C319 a_8428_7120# FB 0.17237f
+C320 a_6356_6660# a_6356_5740# 0.1351f
+C321 a_11712_6660# a_11712_5740# 0.1351f
+C322 a_3072_6200# a_3072_5280# 0.1351f
+C323 a_3072_6200# OUT 0.18712f
+C324 a_8428_6200# a_8428_5280# 0.1351f
+C325 a_8428_6200# FB 0.17237f
+C326 a_6356_5740# a_6356_4820# 0.1351f
+C327 a_11712_5740# a_11712_4820# 0.1351f
+C328 a_3072_5280# a_3072_4360# 0.1351f
+C329 a_3072_5280# OUT 0.18712f
+C330 a_8428_5280# a_8428_4360# 0.1351f
+C331 a_8428_5280# FB 0.17237f
+C332 a_6356_4820# a_6356_3900# 0.1351f
+C333 a_11712_4820# a_11712_3900# 0.1351f
+C334 a_3072_4360# a_3072_3440# 0.1351f
+C335 a_3072_4360# OUT 0.18712f
+C336 a_8428_4360# a_8428_3440# 0.1351f
+C337 a_8428_4360# FB 0.17237f
+C338 a_6356_3900# a_6356_2980# 0.1351f
+C339 a_11712_3900# a_11712_2980# 0.1351f
+C340 a_3072_3440# a_3072_2520# 0.1351f
+C341 a_3072_3440# OUT 0.18712f
+C342 a_8428_3440# a_8428_2520# 0.1351f
+C343 a_8428_3440# FB 0.17237f
+C344 a_3072_2520# OUT 0.12107f
+C345 a_8428_2520# FB 0.11253f
+C346 VDD BODY 3.07108f
+C347 VDD VPRE 36.4736f
+C348 VDD GP 3.01451f
+C349 VDD PB_FOLD 0.36566f
+C350 VDD NS 31.4567f
+C351 VDD GPASS 1.65608f
+C352 VDD COUT2 0.29078f
+C353 VDD VSW 0.44525f
+C354 VDD GPRE 0.76858f
+C355 VDD GDRV 5.74929f
+C356 VDD NA 1.1116f
+C357 VDD NB 0.19226f
+C358 VDD GC 1.37303f
+C359 VDD OUT 3.9324f
+C360 VDD GCM 34.6305f
+C361 VDD GA 8.07884f
+C362 VDD NA2 3.90387f
+C363 VDD NB_CASCN 0.39678f
+C364 VDD ND2A 13.0587f
+C365 VDD ND1A 0.69666f
+C366 VDD FB 5.144f
+C367 VDD VREF 0.77552f
+C368 VDD PB_TAIL 46.7828f
+C369 BODY VPRE 41.1026f
+C370 BODY GP 0.39659f
+C371 BODY PB_FOLD 0.2492f
+C372 BODY NS 0.35354f
+C373 BODY GPASS 14.7614f
+C374 BODY COUT2 49.7132f
+C375 BODY VSW 22.2077f
+C376 BODY GPRE 96.0797f
+C377 BODY GDRV 20.6359f
+C378 BODY NA 0.45348f
+C379 BODY NB 0.25319f
+C380 BODY GC 0.72871f
+C381 BODY OUT 30.6876f
+C382 BODY GCM 1.02436f
+C383 BODY MID 0.10844p
+C384 BODY GA 0.25702f
+C385 BODY NB_CASCN 0.2332f
+C386 BODY FB 13.0261f
+C387 BODY VREF 0.32091f
+C388 BODY PB_TAIL 0.2492f
+C389 VPRE GP 0.92203f
+C390 VPRE PB_FOLD 0.60795f
+C391 VPRE NS 12.2765f
+C392 VPRE GPASS 0.19967p
+C393 VPRE COUT2 1.01616f
+C394 VPRE VSW 26.5782f
+C395 VPRE GPRE 86.5753f
+C396 VPRE GDRV 1.44849f
+C397 VPRE NA 31.5491f
+C398 VPRE NB 1.54017f
+C399 VPRE GC 30.3655f
+C400 VPRE OUT 0.18987p
+C401 VPRE GCM 3.50624f
+C402 VPRE MID 42.4716f
+C403 VPRE GA 3.17102f
+C404 VPRE NA2 1.61742f
+C405 VPRE NB_CASCN 0.67892f
+C406 VPRE FB 11.9747f
+C407 VPRE VREF 0.79008f
+C408 VPRE PB_TAIL 0.62797f
+C409 GP PB_FOLD 0.15211f
+C410 GP NS 15.2822f
+C411 GP GPASS 24.7358f
+C412 GP COUT2 0.19562f
+C413 GP VSW 0.81132f
+C414 GP GPRE 0.21441f
+C415 GP GDRV 1.71158f
+C416 GP NB 0.95081f
+C417 GP GC 1.8827f
+C418 GP OUT 0.31724f
+C419 GP GCM 2.35996f
+C420 GP MID 0.16158f
+C421 GP GA 74.19479f
+C422 GP NA2 0.57645f
+C423 PB_FOLD NS 0.15321f
+C424 PB_FOLD GPASS 0.6603f
+C425 PB_FOLD COUT2 0.87382f
+C426 PB_FOLD VSW 0.20056f
+C427 PB_FOLD GPRE 0.1985f
+C428 PB_FOLD NA 0.10283f
+C429 PB_FOLD NB 0.21955f
+C430 PB_FOLD OUT 1.19894f
+C431 PB_FOLD GCM 2.37492f
+C432 PB_FOLD MID 0.12594f
+C433 PB_FOLD GA 0.12165f
+C434 PB_FOLD NB_CASCN 20.899f
+C435 PB_FOLD ND2A 23.687f
+C436 PB_FOLD ND1A 25.0324f
+C437 PB_FOLD FB 1.61649f
+C438 PB_FOLD PB_TAIL 24.297f
+C439 NS GPASS 2.60063f
+C440 NS COUT2 0.18786f
+C441 NS VSW 0.15551f
+C442 NS GPRE 0.18981f
+C443 NS NB 0.29519f
+C444 NS GC 36.3424f
+C445 NS OUT 0.42386f
+C446 NS GCM 2.35998f
+C447 NS MID 0.12594f
+C448 NS GA 5.12534f
+C449 GPASS COUT2 0.21887f
+C450 GPASS VSW 4.8167f
+C451 GPASS GPRE 3.148f
+C452 GPASS GDRV 0.13816f
+C453 GPASS NA 0.6032f
+C454 GPASS NB 0.4665f
+C455 GPASS GC 4.29982f
+C456 GPASS OUT 0.17075p
+C457 GPASS GCM 4.55608f
+C458 GPASS MID 3.09594f
+C459 GPASS GA 1.25463f
+C460 GPASS NA2 2.31695f
+C461 GPASS NB_CASCN 0.40913f
+C462 GPASS FB 2.6687f
+C463 GPASS VREF 0.44393f
+C464 GPASS PB_TAIL 0.39307f
+C465 COUT2 GPRE 2.43197f
+C466 COUT2 GDRV 2.29671f
+C467 COUT2 NA 0.20542f
+C468 COUT2 NB 1.4675f
+C469 COUT2 GC 0.17277f
+C470 COUT2 OUT 0.27159f
+C471 COUT2 GCM 0.1963f
+C472 COUT2 MID 0.99455f
+C473 COUT2 FB 2.63984f
+C474 VSW GPRE 0.12152p
+C475 VSW GDRV 1.42917f
+C476 VSW NA 0.27417f
+C477 VSW NB 30.8627f
+C478 VSW GC 0.1108f
+C479 VSW OUT 29.9737f
+C480 VSW GCM 0.28155f
+C481 VSW MID 41.8528f
+C482 VSW GA 1.36428f
+C483 VSW NB_CASCN 0.19446f
+C484 VSW FB 31.5566f
+C485 VSW VREF 0.24254f
+C486 VSW PB_TAIL 0.19069f
+C487 GPRE GDRV 34.0826f
+C488 GPRE NA 7.67407f
+C489 GPRE NB 0.20504f
+C490 GPRE GC 0.16228f
+C491 GPRE OUT 3.95315f
+C492 GPRE GCM 0.76556f
+C493 GPRE MID 0.1622p
+C494 GPRE GA 0.24554f
+C495 GPRE NB_CASCN 0.18824f
+C496 GPRE FB 34.1328f
+C497 GPRE VREF 0.26805f
+C498 GPRE PB_TAIL 0.19827f
+C499 GDRV NA 0.14271f
+C500 GDRV OUT 0.58525f
+C501 GDRV GCM 0.34514f
+C502 GDRV FB 3.29541f
+C503 NA NB 16.9817f
+C504 NA GC 0.10908f
+C505 NA OUT 0.50687f
+C506 NA GCM 2.58335f
+C507 NA MID 0.17374f
+C508 NA GA 0.68048f
+C509 NA NA2 2.90084f
+C510 NA VREF 3.5778f
+C511 NA PB_TAIL 1.70401f
+C512 NB GC 0.23355f
+C513 NB OUT 0.46792f
+C514 NB MID 0.12594f
+C515 NB GA 1.58074f
+C516 NB FB 3.70759f
+C517 NB PB_TAIL 16.8523f
+C518 GC OUT 0.59689f
+C519 GC GCM 0.10126f
+C520 GC MID 0.12594f
+C521 GC GA 24.4935f
+C522 GC NB_CASCN 13.8124f
+C523 GC FB 3.62063f
+C524 OUT GCM 28.576f
+C525 OUT MID 3.08354f
+C526 OUT GA 2.28232f
+C527 OUT NA2 0.15703f
+C528 OUT NB_CASCN 0.42814f
+C529 OUT ND2A 0.22132f
+C530 OUT ND1A 0.27128f
+C531 OUT FB 52.2464f
+C532 OUT VREF 0.56904f
+C533 OUT PB_TAIL 0.49363f
+C534 GCM MID 0.12884f
+C535 GCM GA 26.4032f
+C536 GCM NA2 2.44395f
+C537 GCM NB_CASCN 2.38665f
+C538 GCM ND2A 7.38655f
+C539 GCM ND1A 4.80419f
+C540 GCM FB 2.07859f
+C541 GCM VREF 26.2309f
+C542 GCM PB_TAIL 0.51199f
+C543 MID GA 0.12594f
+C544 MID NB_CASCN 0.12594f
+C545 MID FB 4.49223f
+C546 MID VREF 0.17374f
+C547 MID PB_TAIL 0.12594f
+C548 GA NA2 25.3047f
+C549 GA NB_CASCN 24.8406f
+C550 GA ND2A 1.32119f
+C551 GA ND1A 19.1314f
+C552 GA FB 1.67101f
+C553 GA VREF 0.10974f
+C554 GA PB_TAIL 0.54608f
+C555 NA2 NB_CASCN 23.7801f
+C556 NA2 ND2A 2.04015f
+C557 NA2 ND1A 0.77841f
+C558 NA2 FB 0.10473f
+C559 NA2 VREF 0.85388f
+C560 NA2 PB_TAIL 0.22515f
+C561 NB_CASCN ND2A 5.60785f
+C562 NB_CASCN ND1A 5.12527f
+C563 ND2A ND1A 25.7443f
+C564 ND2A FB 0.60412f
+C565 ND2A VREF 25.4219f
+C566 ND2A PB_TAIL 2.34041f
+C567 ND1A FB 25.505f
+C568 ND1A VREF 7.89818f
+C569 ND1A PB_TAIL 1.04924f
+C570 FB VREF 19.0583f
+C571 FB PB_TAIL 1.06329f
+C572 VREF PB_TAIL 1.05624f
+C573 PB_TAIL VSS 22.6568f
+C574 VREF VSS 7.50979f
+C575 FB VSS 96.1146f
+C576 ND1A VSS 31.2209f
+C577 ND2A VSS 18.2188f
+C578 NB_CASCN VSS 20.8421f
+C579 NA2 VSS 33.4081f
+C580 GA VSS 0.14251p
+C581 MID VSS 13.1951f
+C582 GCM VSS 86.61f
+C583 OUT VSS 76.2042f
+C584 GC VSS 17.3919f
+C585 NB VSS 18.7009f
+C586 NA VSS 21.9629f
+C587 GDRV VSS 12.0507f
+C588 GPRE VSS 0.11546p
+C589 VSW VSS 75.796f
+C590 COUT2 VSS 8.74526f
+C591 GPASS VSS 0.1121p
+C592 NS VSS 46.7632f
+C593 PB_FOLD VSS 64.1858f
+C594 GP VSS 0.23094p
+C595 VPRE VSS 1.07693p
+C596 BODY VSS 1.25072p
+C597 VDD VSS 0.63482p
+C598 m1_11444_2070# VSS 0.2598f ; **FLOATING
+C599 m1_6088_2070# VSS 0.2598f ; **FLOATING
+C600 a_11712_2060# VSS 0.17846f
+C601 a_6356_2060# VSS 0.17846f
+C602 a_11712_2520# VSS 0.1726f
+C603 a_6356_2520# VSS 0.1726f
+C604 a_8428_2520# VSS 1.03906f
+C605 a_3072_2520# VSS 1.04461f
+C606 a_11712_2980# VSS 1.35156f
+C607 a_6356_2980# VSS 1.32597f
+C608 a_8428_3440# VSS 1.35866f
+C609 a_3072_3440# VSS 1.36923f
+C610 a_11712_3900# VSS 1.35156f
+C611 a_6356_3900# VSS 1.32597f
+C612 a_8428_4360# VSS 1.35866f
+C613 a_3072_4360# VSS 1.36923f
+C614 a_11712_4820# VSS 1.35156f
+C615 a_6356_4820# VSS 1.32597f
+C616 a_8428_5280# VSS 1.35866f
+C617 a_3072_5280# VSS 1.36923f
+C618 a_11712_5740# VSS 1.35156f
+C619 a_6356_5740# VSS 1.32597f
+C620 a_8428_6200# VSS 1.35866f
+C621 a_3072_6200# VSS 1.36923f
+C622 a_11712_6660# VSS 1.35156f
+C623 a_6356_6660# VSS 1.32597f
+C624 a_8428_7120# VSS 1.35866f
+C625 a_3072_7120# VSS 1.36923f
+C626 a_11712_7580# VSS 1.35156f
+C627 a_6356_7580# VSS 1.32597f
+C628 a_8428_8040# VSS 1.35866f
+C629 a_3072_8040# VSS 1.36923f
+C630 a_11712_8500# VSS 1.35156f
+C631 a_6356_8500# VSS 1.32597f
+C632 a_8428_8960# VSS 1.3589f
+C633 a_3072_8960# VSS 1.36923f
+C634 a_11712_9420# VSS 1.35179f
+C635 a_6356_9420# VSS 1.32597f
+C636 a_8428_9880# VSS 1.49498f
+C637 a_3072_9880# VSS 1.36944f
+C638 a_11712_10340# VSS 1.48714f
+C639 a_6356_10340# VSS 1.37946f
+C640 a_3072_10800# VSS 1.50654f
+C641 a_11114_15160# VSS 1.48457f
+C642 a_6533_15160# VSS 1.46345f
+C643 a_8605_15620# VSS 1.4013f
+C644 a_3072_15620# VSS 1.41064f
+C645 a_11114_16080# VSS 1.35156f
+C646 a_6533_16080# VSS 1.32597f
+C647 a_8605_16540# VSS 1.35989f
+C648 a_3072_16540# VSS 1.36923f
+C649 a_11114_17000# VSS 1.35156f
+C650 a_6533_17000# VSS 1.32597f
+C651 a_8605_17460# VSS 1.35989f
+C652 a_3072_17460# VSS 1.36923f
+C653 a_11114_17920# VSS 1.35156f
+C654 a_6533_17920# VSS 1.32597f
+C655 a_8605_18380# VSS 1.35989f
+C656 a_3072_18380# VSS 1.36923f
+C657 a_11114_18840# VSS 1.35156f
+C658 a_6533_18840# VSS 1.32597f
+C659 a_8605_19300# VSS 1.36014f
+C660 a_3072_19300# VSS 1.36923f
+C661 a_11114_19760# VSS 1.35179f
+C662 a_6533_19760# VSS 1.32619f
+C663 a_8605_20220# VSS 1.49622f
+C664 a_3072_20220# VSS 1.41131f
+C665 a_11114_20680# VSS 1.49007f
+C666 a_6533_20680# VSS 1.47577f
+C667 a_26200_26100# VSS 1.27192f
+C668 a_11114_24540# VSS 1.48457f
+C669 a_6457_24540# VSS 1.46345f
+C670 a_8529_25000# VSS 1.40006f
+C671 a_3072_25000# VSS 1.41064f
+C672 a_11114_25460# VSS 1.35156f
+C673 a_6457_25460# VSS 1.32597f
+C674 a_8529_25920# VSS 1.35866f
+C675 a_3072_25920# VSS 1.36923f
+C676 a_11114_26380# VSS 1.35156f
+C677 a_6457_26380# VSS 1.32597f
+C678 a_8529_26840# VSS 1.35866f
+C679 a_3072_26840# VSS 1.36923f
+C680 a_11114_27300# VSS 1.35156f
+C681 a_6457_27300# VSS 1.32597f
+C682 a_8529_27760# VSS 1.35866f
+C683 a_3072_27760# VSS 1.36923f
+C684 a_11114_28220# VSS 1.35156f
+C685 a_6457_28220# VSS 1.32597f
+C686 a_8529_28680# VSS 1.3589f
+C687 a_3072_28680# VSS 1.36923f
+C688 a_11114_29140# VSS 1.35179f
+C689 a_6457_29140# VSS 1.32619f
+C690 a_8529_29600# VSS 1.49498f
+C691 a_3072_29600# VSS 1.41131f
+C692 a_11114_30060# VSS 1.49007f
+C693 a_6457_30060# VSS 1.47577f
+C694 a_15000_33920# VSS 1.48127f
+C695 a_7600_33920# VSS 1.47894f
+C696 a_10472_34380# VSS 1.39927f
+C697 a_3072_34380# VSS 1.42452f
+C698 a_15000_34840# VSS 1.35566f
+C699 a_7600_34840# VSS 1.34029f
+C700 a_10472_35300# VSS 1.3288f
+C701 a_3072_35300# VSS 1.38311f
+C702 a_15000_35760# VSS 1.34822f
+C703 a_7600_35760# VSS 1.32877f
+C704 a_10472_36220# VSS 1.35787f
+C705 a_3072_36220# VSS 1.38311f
+C706 a_15000_36680# VSS 1.32425f
+C707 a_7600_36680# VSS 1.34029f
+C708 a_10472_37140# VSS 1.35787f
+C709 a_3072_37140# VSS 1.38311f
+C710 a_15000_37600# VSS 1.32425f
+C711 a_7600_37600# VSS 1.34029f
+C712 a_10472_38060# VSS 1.35787f
+C713 a_3072_38060# VSS 1.38311f
+C714 a_15000_38520# VSS 1.32493f
+C715 a_7600_38520# VSS 1.34029f
+C716 a_10472_38980# VSS 1.35787f
+C717 a_3072_38980# VSS 1.38311f
+C718 a_15000_39440# VSS 1.33087f
+C719 a_7600_39440# VSS 1.34029f
+C720 a_10472_39900# VSS 1.35787f
+C721 a_3072_39900# VSS 1.38311f
+C722 a_15000_40360# VSS 1.32425f
+C723 a_7600_40360# VSS 1.34029f
+C724 a_10472_40820# VSS 1.35787f
+C725 a_3072_40820# VSS 1.38311f
+C726 a_15000_41280# VSS 1.32425f
+C727 a_7600_41280# VSS 1.32533f
+C728 a_10472_41740# VSS 1.34496f
+C729 a_3072_41740# VSS 1.38311f
+C730 a_15000_42200# VSS 1.34057f
+C731 a_7600_42200# VSS 1.34029f
+C732 a_10472_42660# VSS 1.35787f
+C733 a_3072_42660# VSS 1.38311f
+C734 a_15000_43120# VSS 1.32425f
+C735 a_7600_43120# VSS 1.34029f
+C736 a_10472_43580# VSS 1.35787f
+C737 a_3072_43580# VSS 1.38311f
+C738 a_15000_44040# VSS 1.32425f
+C739 a_7600_44040# VSS 1.34029f
+C740 a_10472_44500# VSS 1.35787f
+C741 a_3072_44500# VSS 1.38311f
+C742 a_15000_44960# VSS 1.32425f
+C743 a_7600_44960# VSS 1.34029f
+C744 a_10472_45420# VSS 1.35787f
+C745 a_3072_45420# VSS 1.38311f
+C746 a_15000_45880# VSS 1.33599f
+C747 a_7600_45880# VSS 1.34029f
+C748 a_10472_46340# VSS 1.35787f
+C749 a_3072_46340# VSS 1.38311f
+C750 a_15000_46800# VSS 1.32425f
+C751 a_7600_46800# VSS 1.34029f
+C752 a_10472_47260# VSS 1.33117f
+C753 a_3072_47260# VSS 1.38311f
+C754 a_15000_47720# VSS 1.32425f
+C755 a_7600_47720# VSS 1.32688f
+C756 a_10472_48180# VSS 1.35787f
+C757 a_3072_48180# VSS 1.38311f
+C758 a_15000_48640# VSS 1.33688f
+C759 a_7600_48640# VSS 1.34029f
+C760 a_10472_49100# VSS 1.35787f
+C761 a_3072_49100# VSS 1.38311f
+C762 a_15000_49560# VSS 1.32344f
+C763 a_7600_49560# VSS 1.34029f
+C764 a_10472_50020# VSS 1.35787f
+C765 a_3072_50020# VSS 1.38311f
+C766 a_15000_50480# VSS 1.32425f
+C767 a_7600_50480# VSS 1.34029f
+C768 a_10472_50940# VSS 1.35787f
+C769 a_3072_50940# VSS 1.38311f
+C770 a_15000_51400# VSS 1.32425f
+C771 a_7600_51400# VSS 1.32292f
+C772 a_10472_51860# VSS 1.33967f
+C773 a_3072_51860# VSS 1.38311f
+C774 a_15000_52320# VSS 1.34822f
+C775 a_7600_52320# VSS 1.34029f
+C776 a_10472_52780# VSS 1.35787f
+C777 a_3072_52780# VSS 1.38311f
+C778 a_15000_53240# VSS 1.32425f
+C779 a_7600_53240# VSS 1.34029f
+C780 a_10472_53700# VSS 1.35787f
+C781 a_3072_53700# VSS 1.38311f
+C782 a_15000_54160# VSS 1.32425f
+C783 a_7600_54160# VSS 1.34029f
+C784 a_10472_54620# VSS 1.35787f
+C785 a_3072_54620# VSS 1.38335f
+C786 a_15000_55080# VSS 1.32516f
+C787 a_7600_55080# VSS 1.34052f
+C788 a_10472_55540# VSS 1.39994f
+C789 a_3072_55540# VSS 1.51946f
+C790 a_15000_56000# VSS 1.47621f
+C791 a_7600_56000# VSS 1.48444f
+C792 a_24600_67520# VSS 9.86129f
+C793 a_25200_67520# VSS 2.65165f
+C794 w_23200_760# VSS 0.16888p
+C795 w_23200_25260# VSS 0.15138p
+.ends
+
