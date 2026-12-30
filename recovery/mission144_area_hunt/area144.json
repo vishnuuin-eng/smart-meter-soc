@@ -1,0 +1,104 @@
+{
+ "cell_um2": 1271580,
+ "free_um2": 2274085,
+ "density_now": 0.5592,
+ "need_free_for_0p50": 269075,
+ "need_free_for_0p45": 551648,
+ "levers": [
+  {
+   "name": "analog obstruction split (above-stack+above-channels voids)",
+   "free_add_um2": 157630,
+   "cell_cut_um2": 0,
+   "density_after": 0.5229,
+   "risk": "med: digital near CLK/stack, guard/substrate owed",
+   "effort": "low: config only"
+  },
+  {
+   "name": "A137 envelope (BG centre) vs B137",
+   "free_add_um2": 40500,
+   "cell_cut_um2": 0,
+   "density_after": 0.5494,
+   "risk": "med: LDO far from AFE +1.02mm trunk, CLK far-east",
+   "effort": "low: floorplan"
+  },
+  {
+   "name": "BG wide-short 1050x680 (env 2515x714)",
+   "free_add_um2": 105637,
+   "cell_cut_um2": 0,
+   "density_after": 0.5343,
+   "risk": "high: BG redraw, matching/PEX requal",
+   "effort": "high"
+  },
+  {
+   "name": "SRAM row gap 40->24",
+   "free_add_um2": 29885,
+   "cell_cut_um2": 0,
+   "density_after": 0.5519,
+   "risk": "med: pin escape + PDN M5 channel strap redo",
+   "effort": "med"
+  },
+  {
+   "name": "SRAM col gaps 12->4",
+   "free_add_um2": 42865,
+   "cell_cut_um2": 0,
+   "density_after": 0.5488,
+   "risk": "high: PDN channel straps centred in 12um, DRT ch=0 viol",
+   "effort": "med"
+  },
+  {
+   "name": "eFuse 128x8->32x8 reserve",
+   "free_add_um2": 88431,
+   "cell_cut_um2": 0,
+   "density_after": 0.5382,
+   "risk": "high: 256b only, 2 hash slots+rollback do not fit",
+   "effort": "low config, owner/security gate"
+  },
+  {
+   "name": "core inset reclaim E+N 30um",
+   "free_add_um2": 151500,
+   "cell_cut_um2": 0,
+   "density_after": 0.5242,
+   "risk": "high: DRT-0218 guide disconnects, manual PDN ring coords break",
+   "effort": "med-high"
+  },
+  {
+   "name": "core inset reclaim full perimeter 30um",
+   "free_add_um2": 308400,
+   "cell_cut_um2": 0,
+   "density_after": 0.4924,
+   "risk": "high: as above + analog/sense pad edge",
+   "effort": "high"
+  },
+  {
+   "name": "repair buffers fanout20->40 (est cell cut)",
+   "free_add_um2": 0,
+   "cell_cut_um2": 25000,
+   "density_after": 0.5482,
+   "risk": "low-med: ss slew/hold recheck owed",
+   "effort": "low: config"
+  },
+  {
+   "name": "logic synth cut 5% of 0.989mm2 synth",
+   "free_add_um2": 0,
+   "cell_cut_um2": 49450,
+   "density_after": 0.5374,
+   "risk": "med: RTL/synth rework, PPA trade",
+   "effort": "med-high"
+  },
+  {
+   "name": "logic synth cut 10%",
+   "free_add_um2": 0,
+   "cell_cut_um2": 98900,
+   "density_after": 0.5157,
+   "risk": "med-high",
+   "effort": "high"
+  }
+ ],
+ "combos": {
+  "split+fanout": 0.5126,
+  "split+fanout+A137": 0.5042,
+  "split+fanout+A137+SRAMrow": 0.4982,
+  "split+fanout+coreEN": 0.4826,
+  "split+fanout+BGwide": 0.4914
+ }
+}
