@@ -1,0 +1,142 @@
+BG BG140_X2 [0.8, 0.65, 881.94, 810.695] ports 94
+LDO LDO140 [-0.4, 1.6, 327.3, 379.3] ports 13
+PGA PGA134 [0.4, 0.8, 297.92, 341.26] ports 17
+INT1 INT1_134 [0.4, 0.8, 201.46, 170.6] ports 15
+INT2 INT2_134 [0.4, 0.8, 145.46, 181.72] ports 15
+COMP COMP134 [0.4, 0.8, 175.98, 188.06] ports 12
+POR POR134 [-0.4, 1.6, 224.7, 143.4] ports 6
+BIAS BIAS134 [-0.4, 1.6, 104.5, 144.6] ports 6
+CLK CLK134 [-0.4, 1.6, 92.1, 394.5] ports 17
+grid 6475 2250
+    CHV_PGA_INT1 term (267.86, 502.4) astar 1.4s ok=True
+CHV_PGA_INT1: len=216um vias=2 fails=0
+    CHV_INT1_INT2 term (129.76, 736.8199999999999) astar 1.1s ok=True
+CHV_INT1_INT2: len=368um vias=4 fails=0
+    CHV_INT2_COMP term (318.0, 727.76) astar 0.1s ok=True
+CHV_INT2_COMP: len=196um vias=3 fails=0
+    CHI_PGA_INT1 term (604.56, 502.4) astar 0.1s ok=True
+CHI_PGA_INT1: len=216um vias=4 fails=0
+    CHI_INT1_INT2 term (466.46000000000004, 736.8199999999999) astar 1.1s ok=True
+CHI_INT1_INT2: len=366um vias=4 fails=0
+    CHI_INT2_COMP term (654.6999999999999, 727.76) astar 0.1s ok=True
+CHI_INT2_COMP: len=196um vias=3 fails=0
+    CHN_PGA_INT1 term (941.26, 502.4) astar 0.0s ok=True
+CHN_PGA_INT1: len=215um vias=4 fails=0
+    CHN_INT1_INT2 term (803.16, 736.8199999999999) astar 1.2s ok=True
+CHN_INT1_INT2: len=366um vias=4 fails=0
+    CHN_INT2_COMP term (991.4, 727.76) astar 0.1s ok=True
+CHN_INT2_COMP: len=196um vias=3 fails=0
+    PHI1 term (471.74, 722.8199999999999) astar 0.1s ok=True
+    PHI1 term (135.04, 722.8199999999999) astar 0.0s ok=True
+    PHI1 term (808.4399999999999, 722.8199999999999) astar 0.0s ok=True
+    PHI1 term (267.86, 511.6000000000001) astar 0.0s ok=True
+    PHI1 term (604.56, 511.6000000000001) astar 0.0s ok=True
+    PHI1 term (941.26, 511.6000000000001) astar 0.0s ok=True
+PHI1: len=259um vias=16 fails=0
+    PHI1B term (811.08, 724.2199999999999) astar 0.0s ok=True
+    PHI1B term (137.68, 724.2199999999999) astar 0.0s ok=True
+    PHI1B term (474.38, 724.2199999999999) astar 0.0s ok=True
+    PHI1B term (267.86, 504.4) astar 0.0s ok=True
+    PHI1B term (604.56, 504.4) astar 0.0s ok=True
+    PHI1B term (941.26, 504.4) astar 0.0s ok=True
+PHI1B: len=269um vias=16 fails=0
+    PHI2 term (135.7, 725.6199999999999) astar 0.0s ok=True
+    PHI2 term (809.1, 725.6199999999999) astar 0.0s ok=True
+    PHI2 term (472.4, 725.6199999999999) astar 0.0s ok=True
+    PHI2 term (604.56, 510.4) astar 0.0s ok=True
+    PHI2 term (267.86, 510.4) astar 0.0s ok=True
+    PHI2 term (941.26, 510.4) astar 0.0s ok=True
+PHI2: len=301um vias=28 fails=0
+    PHI2B term (138.34, 727.0199999999999) astar 0.0s ok=True
+    PHI2B term (811.74, 727.0199999999999) astar 0.1s ok=True
+    PHI2B term (475.04, 727.0199999999999) astar 0.0s ok=True
+    PHI2B term (604.56, 509.2000000000001) astar 0.0s ok=True
+    PHI2B term (941.26, 509.2000000000001) astar 0.0s ok=True
+    PHI2B term (267.86, 509.2000000000001) astar 0.0s ok=True
+PHI2B: len=313um vias=22 fails=0
+    RST term (473.06, 728.42) astar 0.0s ok=True
+    RST term (136.35999999999999, 728.42) astar 0.0s ok=True
+    RST term (809.76, 728.42) astar 0.0s ok=True
+    RST term (941.26, 505.2) astar 0.0s ok=True
+    RST term (267.86, 505.2) astar 0.0s ok=True
+    RST term (604.56, 505.2) astar 0.0s ok=True
+RST: len=274um vias=24 fails=0
+    RSTB term (139.0, 729.8199999999999) astar 0.0s ok=True
+    RSTB term (475.70000000000005, 729.8199999999999) astar 0.0s ok=True
+    RSTB term (812.4, 729.8199999999999) astar 0.0s ok=True
+    RSTB term (604.56, 503.2) astar 0.1s ok=True
+    RSTB term (941.26, 503.2) astar 0.1s ok=True
+    RSTB term (267.86, 503.2) astar 0.1s ok=True
+RSTB: len=280um vias=24 fails=0
+    COMP_CLK2 term (998.66, 724.9599999999999) astar 0.1s ok=True
+    COMP_CLK2 term (1015.0, 768.0) astar 0.0s ok=True
+    COMP_CLK2 term (661.9599999999999, 724.9599999999999) astar 0.1s ok=True
+    COMP_CLK2 term (325.26, 724.9599999999999) astar 0.1s ok=True
+COMP_CLK2: len=1559um vias=16 fails=0
+    COMP_CLK1N term (998.0, 723.56) astar 0.1s ok=True
+    COMP_CLK1N term (1020.0, 773.0) astar 0.0s ok=True
+    COMP_CLK1N term (661.3, 723.56) astar 0.1s ok=True
+    COMP_CLK1N term (324.6, 723.56) astar 0.1s ok=True
+COMP_CLK1N: len=1575um vias=16 fails=0
+    CHBR term (316.12000000000006, 330.56) astar 0.0s ok=True
+    CHBR term (652.82, 330.56) astar 0.0s ok=True
+    CHBR term (989.52, 330.56) astar 0.0s ok=True
+CHBR: len=78um vias=9 fails=0
+    CHBR_B term (1450.0, 762.5) astar 0.0s ok=True
+    CHBR_B term (652.82, 328.56) astar 0.0s ok=True
+    CHBR_B term (316.12000000000006, 328.56) astar 0.0s ok=True
+    CHBR_B term (989.52, 328.56) astar 0.0s ok=True
+CHBR_B: len=87um vias=9 fails=0
+    PB_TAIL term (1210.0, 755.0) astar 0.0s ok=True
+    PB_TAIL term (1015.0, 755.0) astar 0.0s ok=True
+    PB_TAIL term (999.32, 733.3599999999999) astar 0.0s ok=True
+    PB_TAIL term (662.62, 733.3599999999999) astar 0.0s ok=True
+    PB_TAIL term (994.0400000000001, 731.9599999999999) astar 0.0s ok=True
+    PB_TAIL term (325.92, 733.3599999999999) astar 0.0s ok=True
+    PB_TAIL term (657.34, 731.9599999999999) astar 0.0s ok=True
+    PB_TAIL term (320.64, 731.9599999999999) astar 0.0s ok=True
+    PB_TAIL term (316.12000000000006, 334.16) astar 0.0s ok=True
+    PB_TAIL term (316.12000000000006, 331.65999999999997) astar 0.0s ok=True
+    PB_TAIL term (652.82, 331.65999999999997) astar 0.0s ok=True
+    PB_TAIL term (652.82, 334.16) astar 0.0s ok=True
+    PB_TAIL term (989.52, 331.65999999999997) astar 0.0s ok=True
+    PB_TAIL term (814.38, 721.42) astar 0.0s ok=True
+    PB_TAIL term (989.52, 334.16) astar 0.0s ok=True
+    PB_TAIL term (477.68, 721.42) astar 0.1s ok=True
+    PB_TAIL term (140.98, 721.42) astar 0.1s ok=True
+    PB_TAIL term (941.26, 506.4) astar 0.1s ok=True
+    PB_TAIL term (267.86, 506.4) astar 0.0s ok=True
+    PB_TAIL term (604.56, 506.4) astar 0.1s ok=True
+    PB_TAIL term (1438.0, 17.0) astar 3.7s ok=True
+PB_TAIL: len=1108um vias=32 fails=0
+    PB_FOLD term (1210.0, 755.0) astar 0.0s ok=True
+    PB_FOLD term (1015.0, 755.0) astar 0.0s ok=True
+    PB_FOLD term (652.82, 327.76) astar 0.0s ok=True
+    PB_FOLD term (652.82, 337.65999999999997) astar 0.0s ok=True
+    PB_FOLD term (316.12000000000006, 327.76) astar 0.0s ok=True
+    PB_FOLD term (316.12000000000006, 337.65999999999997) astar 0.0s ok=True
+    PB_FOLD term (989.52, 327.76) astar 0.0s ok=True
+    PB_FOLD term (989.52, 337.65999999999997) astar 0.0s ok=True
+    PB_FOLD term (476.36, 720.0199999999999) astar 0.1s ok=True
+    PB_FOLD term (139.66, 720.0199999999999) astar 0.0s ok=True
+    PB_FOLD term (813.0600000000001, 720.0199999999999) astar 0.0s ok=True
+    PB_FOLD term (604.56, 512.4000000000001) astar 0.0s ok=True
+    PB_FOLD term (267.86, 512.4000000000001) astar 0.0s ok=True
+    PB_FOLD term (941.26, 512.4000000000001) astar 0.0s ok=True
+    PB_FOLD term (1438.0, 16.19999999999999) astar 0.0s ok=True
+PB_FOLD: len=1081um vias=30 fails=0
+    PB_BIAS term (1015.0, 755.0) astar 0.0s ok=True
+    PB_BIAS term (1210.0, 755.0) astar 0.0s ok=True
+    PB_BIAS term (989.52, 329.76) astar 0.0s ok=True
+    PB_BIAS term (989.52, 326.56) astar 0.0s ok=True
+    PB_BIAS term (652.82, 329.76) astar 0.0s ok=True
+    PB_BIAS term (316.12000000000006, 326.56) astar 0.0s ok=True
+    PB_BIAS term (316.12000000000006, 329.76) astar 0.0s ok=True
+    PB_BIAS term (1438.0, 348.90000000000003) astar 4.7s ok=True
+PB_BIAS: len=515um vias=23 fails=0
+    NB_CASCN term (1210.0, 755.0) astar 0.0s ok=True
+    NB_CASCN term (1015.0, 755.0) astar 0.0s ok=True
+    NB_CASCN term (316.12000000000006, 143.88) astar 0.0s ok=True
+    NB_CASCN term (652.82, 143.88) astar 0.0s ok=True
+    NB_CASCN term (477.02, 717.2199999999999) astar 0.1s ok=True
+    NB_CASCN term (989.52, 143.88) astar 0.0s ok=True
