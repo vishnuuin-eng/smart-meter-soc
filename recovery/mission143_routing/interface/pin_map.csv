@@ -1,0 +1,95 @@
+pad,side,kind,net,x_um,y_um,status,note
+brk_s0,S,brk5,-,412,26,keep,ring break W of analog segment
+avss,S,avss,AVSS,512,26,keep,analog ground
+v_sense_p,S,asig,SENSE_V_P,612,26,keep,to PGA_V
+v_sense_n,S,asig,SENSE_V_N,712,26,keep,to PGA_V
+avdd,S,avdd,AVDD,812,26,keep,analog supply 3.3V
+i_sense_p,S,asig,SENSE_I_P,912,26,keep,to PGA_I
+i_sense_n,S,asig,SENSE_I_N,1012,26,keep,to PGA_I
+in_sense_p,S,asig,SENSE_N_P,1112,26,keep,to PGA_N
+in_sense_n,S,asig,SENSE_N_N,1212,26,keep,to PGA_N
+brk_s1,S,brk5,-,1312,26,keep,sense|LDO-power segment break
+ldo_vin,S,asig*,LDO_VSW,1412,26,NEW,NEW: ext Rpre 5ohm from AVDD board net; inrush 58.9mA
+ldo_cpre,S,asig*,LDO_VPRE,1512,26,NEW,NEW: ext Cpre 100nF to AVSS
+ldo_vout,S,asig*,LDO_OUT,1612,26,NEW,NEW: ext Cout 150nF to AVSS; 2.493V
+ldo_avss,S,avss,AVSS,1712,26,NEW,NEW: dedicated cap/inrush return
+brk_s2,S,brk5,-,1812,26,NEW,NEW: LDO-power|digital segment break
+dvss_s,S,dvss,DVSS,1912,26,keep,IO ground
+rtc_clk,S,in_s,rtc_clk,2012,26,keep,digital
+clk,S,in_c,clk,2112,26,keep,digital
+mclk,S,in_c,mclk,2212,26,keep,digital
+rst_n,S,in_s,rst_n,2312,26,keep,digital PU
+dvdd_s,S,dvdd,DVDD,2412,26,keep,IO supply
+vdd_s,S,vdd,VDD_CORE,2512,26,keep,core supply
+vss_s,S,vss,VSS_CORE,2612,26,keep,core ground
+dvdd_w,W,dvdd,DVDD,26.0,448.0,keep,
+uart_rxd,W,in_s,uart_rxd,26.0,585.0,keep,
+uart_txd,W,out,uart_txd,26.0,722.0,keep,
+spi_sck,W,out,spi_sck,26.0,859.0,keep,
+spi_mosi,W,out,spi_mosi,26.0,996.0,keep,
+spi_miso,W,in_c,spi_miso,26.0,1133.0,keep,
+spi_cs_n0,W,out,spi_cs_n[0],26.0,1270.0,keep,
+spi_cs_n1,W,out,spi_cs_n[1],26.0,1407.0,keep,
+spi_cs_n2,W,out,spi_cs_n[2],26.0,1544.0,keep,
+spi_cs_n3,W,out,spi_cs_n[3],26.0,1681.0,keep,
+dvss_w,W,dvss,DVSS,26.0,1818.0,keep,
+vdd_w,W,vdd,VDD_CORE,26.0,1955.0,keep,
+vss_w,W,vss,VSS_CORE,26.0,2092.0,keep,
+relay_zc,W,in_s,relay_zc,26.0,2229.0,keep,
+relay_fb,W,in_s,relay_fb,26.0,2366.0,keep,
+relay_coil_set,W,out,relay_coil_set,26.0,2503.0,keep,
+relay_coil_reset,W,out,relay_coil_reset,26.0,2640.0,keep,
+cpu_fault,W,out,cpu_fault,26.0,2777.0,keep,
+dvdd_n,N,dvdd,DVDD,412,2924,keep,
+lcd_seg0,N,out,lcd_seg[0],512,2924,keep,
+lcd_seg1,N,out,lcd_seg[1],612,2924,keep,
+lcd_seg2,N,out,lcd_seg[2],712,2924,keep,
+lcd_seg3,N,out,lcd_seg[3],812,2924,keep,
+lcd_seg4,N,out,lcd_seg[4],912,2924,keep,
+lcd_seg5,N,out,lcd_seg[5],1012,2924,keep,
+lcd_seg6,N,out,lcd_seg[6],1112,2924,keep,
+lcd_seg7,N,out,lcd_seg[7],1212,2924,keep,
+lcd_seg8,N,out,lcd_seg[8],1312,2924,keep,
+lcd_seg9,N,out,lcd_seg[9],1412,2924,keep,
+lcd_seg10,N,out,lcd_seg[10],1512,2924,keep,
+lcd_seg11,N,out,lcd_seg[11],1612,2924,keep,
+lcd_seg12,N,out,lcd_seg[12],1712,2924,keep,
+lcd_seg13,N,out,lcd_seg[13],1812,2924,keep,
+lcd_seg14,N,out,lcd_seg[14],1912,2924,keep,
+lcd_seg15,N,out,lcd_seg[15],2012,2924,keep,
+lcd_com0,N,out,lcd_com[0],2112,2924,keep,
+lcd_com1,N,out,lcd_com[1],2212,2924,keep,
+lcd_com2,N,out,lcd_com[2],2312,2924,keep,
+lcd_com3,N,out,lcd_com[3],2412,2924,keep,
+lcd_pol,N,out,lcd_pol,2512,2924,keep,
+dvss_n,N,dvss,DVSS,2612,2924,keep,
+vdd_n,N,vdd,VDD_CORE,2712,2924,keep,
+vss_n,N,vss,VSS_CORE,2812,2924,keep,
+dvdd_e,E,dvdd,DVDD,2924,397,keep,
+lcd_seg16,E,out,lcd_seg[16],2924,487,keep,
+lcd_seg17,E,out,lcd_seg[17],2924,577,keep,
+lcd_seg18,E,out,lcd_seg[18],2924,667,keep,
+lcd_seg19,E,out,lcd_seg[19],2924,757,keep,
+lcd_seg20,E,out,lcd_seg[20],2924,847,keep,
+lcd_seg21,E,out,lcd_seg[21],2924,937,keep,
+lcd_seg22,E,out,lcd_seg[22],2924,1027,keep,
+lcd_seg23,E,out,lcd_seg[23],2924,1117,keep,
+lcd_seg24,E,out,lcd_seg[24],2924,1207,keep,
+lcd_seg25,E,out,lcd_seg[25],2924,1297,keep,
+lcd_seg26,E,out,lcd_seg[26],2924,1387,keep,
+lcd_seg27,E,out,lcd_seg[27],2924,1477,keep,
+lcd_seg28,E,out,lcd_seg[28],2924,1567,keep,
+lcd_seg29,E,out,lcd_seg[29],2924,1657,keep,
+lcd_seg30,E,out,lcd_seg[30],2924,1747,keep,
+lcd_seg31,E,out,lcd_seg[31],2924,1837,keep,
+test_phi,E,out,TEST_PHI,2924,1927,repurposed-test,"was adc_phi1: mux phi1/phi2, ch sel"
+test_comp_clk,E,out,TEST_COMP_CLK,2924,2017,repurposed-test,was adc_comp_clk1n: mux clk1n/clk2/latch_en
+test_bit,E,in_c,TEST_BIT,2924,2107,repurposed-test,was v_bit: mux V/I/N bitstream (in test mode also inject)
+dvss_e,E,dvss,DVSS,2924,2197,keep,
+vdd_e,E,vdd,VDD_CORE,2924,2287,keep,
+vss_e,E,vss,VSS_CORE,2924,2377,keep,
+adc_phi2,E,out/in_c,-,,,REMOVED->south LDO segment,funds ldo pads+brk_s2; function via test mux
+adc_comp_clk2,E,out/in_c,-,,,REMOVED->south LDO segment,funds ldo pads+brk_s2; function via test mux
+adc_latch_en,E,out/in_c,-,,,REMOVED->south LDO segment,funds ldo pads+brk_s2; function via test mux
+i_bit,E,out/in_c,-,,,REMOVED->south LDO segment,funds ldo pads+brk_s2; function via test mux
+in_bit,E,out/in_c,-,,,REMOVED->south LDO segment,funds ldo pads+brk_s2; function via test mux

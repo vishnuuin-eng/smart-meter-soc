@@ -1,0 +1,1982 @@
+{
+ "mission": "143C",
+ "die_um": 3300,
+ "core_um": [
+  380,
+  380,
+  2920,
+  2920
+ ],
+ "pads": [
+  {
+   "pad": "brk_s0",
+   "side": "S",
+   "kind": "brk5",
+   "net": "-",
+   "x_um": 412,
+   "y_um": 26,
+   "status": "keep",
+   "note": "ring break W of analog segment"
+  },
+  {
+   "pad": "avss",
+   "side": "S",
+   "kind": "avss",
+   "net": "AVSS",
+   "x_um": 512,
+   "y_um": 26,
+   "status": "keep",
+   "note": "analog ground"
+  },
+  {
+   "pad": "v_sense_p",
+   "side": "S",
+   "kind": "asig",
+   "net": "SENSE_V_P",
+   "x_um": 612,
+   "y_um": 26,
+   "status": "keep",
+   "note": "to PGA_V"
+  },
+  {
+   "pad": "v_sense_n",
+   "side": "S",
+   "kind": "asig",
+   "net": "SENSE_V_N",
+   "x_um": 712,
+   "y_um": 26,
+   "status": "keep",
+   "note": "to PGA_V"
+  },
+  {
+   "pad": "avdd",
+   "side": "S",
+   "kind": "avdd",
+   "net": "AVDD",
+   "x_um": 812,
+   "y_um": 26,
+   "status": "keep",
+   "note": "analog supply 3.3V"
+  },
+  {
+   "pad": "i_sense_p",
+   "side": "S",
+   "kind": "asig",
+   "net": "SENSE_I_P",
+   "x_um": 912,
+   "y_um": 26,
+   "status": "keep",
+   "note": "to PGA_I"
+  },
+  {
+   "pad": "i_sense_n",
+   "side": "S",
+   "kind": "asig",
+   "net": "SENSE_I_N",
+   "x_um": 1012,
+   "y_um": 26,
+   "status": "keep",
+   "note": "to PGA_I"
+  },
+  {
+   "pad": "in_sense_p",
+   "side": "S",
+   "kind": "asig",
+   "net": "SENSE_N_P",
+   "x_um": 1112,
+   "y_um": 26,
+   "status": "keep",
+   "note": "to PGA_N"
+  },
+  {
+   "pad": "in_sense_n",
+   "side": "S",
+   "kind": "asig",
+   "net": "SENSE_N_N",
+   "x_um": 1212,
+   "y_um": 26,
+   "status": "keep",
+   "note": "to PGA_N"
+  },
+  {
+   "pad": "brk_s1",
+   "side": "S",
+   "kind": "brk5",
+   "net": "-",
+   "x_um": 1312,
+   "y_um": 26,
+   "status": "keep",
+   "note": "sense|LDO-power segment break"
+  },
+  {
+   "pad": "ldo_vin",
+   "side": "S",
+   "kind": "asig*",
+   "net": "LDO_VSW",
+   "x_um": 1412,
+   "y_um": 26,
+   "status": "NEW",
+   "note": "NEW: ext Rpre 5ohm from AVDD board net; inrush 58.9mA"
+  },
+  {
+   "pad": "ldo_cpre",
+   "side": "S",
+   "kind": "asig*",
+   "net": "LDO_VPRE",
+   "x_um": 1512,
+   "y_um": 26,
+   "status": "NEW",
+   "note": "NEW: ext Cpre 100nF to AVSS"
+  },
+  {
+   "pad": "ldo_vout",
+   "side": "S",
+   "kind": "asig*",
+   "net": "LDO_OUT",
+   "x_um": 1612,
+   "y_um": 26,
+   "status": "NEW",
+   "note": "NEW: ext Cout 150nF to AVSS; 2.493V"
+  },
+  {
+   "pad": "ldo_avss",
+   "side": "S",
+   "kind": "avss",
+   "net": "AVSS",
+   "x_um": 1712,
+   "y_um": 26,
+   "status": "NEW",
+   "note": "NEW: dedicated cap/inrush return"
+  },
+  {
+   "pad": "brk_s2",
+   "side": "S",
+   "kind": "brk5",
+   "net": "-",
+   "x_um": 1812,
+   "y_um": 26,
+   "status": "NEW",
+   "note": "NEW: LDO-power|digital segment break"
+  },
+  {
+   "pad": "dvss_s",
+   "side": "S",
+   "kind": "dvss",
+   "net": "DVSS",
+   "x_um": 1912,
+   "y_um": 26,
+   "status": "keep",
+   "note": "IO ground"
+  },
+  {
+   "pad": "rtc_clk",
+   "side": "S",
+   "kind": "in_s",
+   "net": "rtc_clk",
+   "x_um": 2012,
+   "y_um": 26,
+   "status": "keep",
+   "note": "digital"
+  },
+  {
+   "pad": "clk",
+   "side": "S",
+   "kind": "in_c",
+   "net": "clk",
+   "x_um": 2112,
+   "y_um": 26,
+   "status": "keep",
+   "note": "digital"
+  },
+  {
+   "pad": "mclk",
+   "side": "S",
+   "kind": "in_c",
+   "net": "mclk",
+   "x_um": 2212,
+   "y_um": 26,
+   "status": "keep",
+   "note": "digital"
+  },
+  {
+   "pad": "rst_n",
+   "side": "S",
+   "kind": "in_s",
+   "net": "rst_n",
+   "x_um": 2312,
+   "y_um": 26,
+   "status": "keep",
+   "note": "digital PU"
+  },
+  {
+   "pad": "dvdd_s",
+   "side": "S",
+   "kind": "dvdd",
+   "net": "DVDD",
+   "x_um": 2412,
+   "y_um": 26,
+   "status": "keep",
+   "note": "IO supply"
+  },
+  {
+   "pad": "vdd_s",
+   "side": "S",
+   "kind": "vdd",
+   "net": "VDD_CORE",
+   "x_um": 2512,
+   "y_um": 26,
+   "status": "keep",
+   "note": "core supply"
+  },
+  {
+   "pad": "vss_s",
+   "side": "S",
+   "kind": "vss",
+   "net": "VSS_CORE",
+   "x_um": 2612,
+   "y_um": 26,
+   "status": "keep",
+   "note": "core ground"
+  },
+  {
+   "pad": "dvdd_w",
+   "side": "W",
+   "kind": "dvdd",
+   "net": "DVDD",
+   "x_um": 26.0,
+   "y_um": 448.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "uart_rxd",
+   "side": "W",
+   "kind": "in_s",
+   "net": "uart_rxd",
+   "x_um": 26.0,
+   "y_um": 585.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "uart_txd",
+   "side": "W",
+   "kind": "out",
+   "net": "uart_txd",
+   "x_um": 26.0,
+   "y_um": 722.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "spi_sck",
+   "side": "W",
+   "kind": "out",
+   "net": "spi_sck",
+   "x_um": 26.0,
+   "y_um": 859.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "spi_mosi",
+   "side": "W",
+   "kind": "out",
+   "net": "spi_mosi",
+   "x_um": 26.0,
+   "y_um": 996.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "spi_miso",
+   "side": "W",
+   "kind": "in_c",
+   "net": "spi_miso",
+   "x_um": 26.0,
+   "y_um": 1133.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "spi_cs_n0",
+   "side": "W",
+   "kind": "out",
+   "net": "spi_cs_n[0]",
+   "x_um": 26.0,
+   "y_um": 1270.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "spi_cs_n1",
+   "side": "W",
+   "kind": "out",
+   "net": "spi_cs_n[1]",
+   "x_um": 26.0,
+   "y_um": 1407.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "spi_cs_n2",
+   "side": "W",
+   "kind": "out",
+   "net": "spi_cs_n[2]",
+   "x_um": 26.0,
+   "y_um": 1544.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "spi_cs_n3",
+   "side": "W",
+   "kind": "out",
+   "net": "spi_cs_n[3]",
+   "x_um": 26.0,
+   "y_um": 1681.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "dvss_w",
+   "side": "W",
+   "kind": "dvss",
+   "net": "DVSS",
+   "x_um": 26.0,
+   "y_um": 1818.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "vdd_w",
+   "side": "W",
+   "kind": "vdd",
+   "net": "VDD_CORE",
+   "x_um": 26.0,
+   "y_um": 1955.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "vss_w",
+   "side": "W",
+   "kind": "vss",
+   "net": "VSS_CORE",
+   "x_um": 26.0,
+   "y_um": 2092.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "relay_zc",
+   "side": "W",
+   "kind": "in_s",
+   "net": "relay_zc",
+   "x_um": 26.0,
+   "y_um": 2229.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "relay_fb",
+   "side": "W",
+   "kind": "in_s",
+   "net": "relay_fb",
+   "x_um": 26.0,
+   "y_um": 2366.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "relay_coil_set",
+   "side": "W",
+   "kind": "out",
+   "net": "relay_coil_set",
+   "x_um": 26.0,
+   "y_um": 2503.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "relay_coil_reset",
+   "side": "W",
+   "kind": "out",
+   "net": "relay_coil_reset",
+   "x_um": 26.0,
+   "y_um": 2640.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "cpu_fault",
+   "side": "W",
+   "kind": "out",
+   "net": "cpu_fault",
+   "x_um": 26.0,
+   "y_um": 2777.0,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "dvdd_n",
+   "side": "N",
+   "kind": "dvdd",
+   "net": "DVDD",
+   "x_um": 412,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg0",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[0]",
+   "x_um": 512,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg1",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[1]",
+   "x_um": 612,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg2",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[2]",
+   "x_um": 712,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg3",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[3]",
+   "x_um": 812,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg4",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[4]",
+   "x_um": 912,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg5",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[5]",
+   "x_um": 1012,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg6",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[6]",
+   "x_um": 1112,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg7",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[7]",
+   "x_um": 1212,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg8",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[8]",
+   "x_um": 1312,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg9",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[9]",
+   "x_um": 1412,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg10",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[10]",
+   "x_um": 1512,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg11",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[11]",
+   "x_um": 1612,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg12",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[12]",
+   "x_um": 1712,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg13",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[13]",
+   "x_um": 1812,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg14",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[14]",
+   "x_um": 1912,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg15",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_seg[15]",
+   "x_um": 2012,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_com0",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_com[0]",
+   "x_um": 2112,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_com1",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_com[1]",
+   "x_um": 2212,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_com2",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_com[2]",
+   "x_um": 2312,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_com3",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_com[3]",
+   "x_um": 2412,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_pol",
+   "side": "N",
+   "kind": "out",
+   "net": "lcd_pol",
+   "x_um": 2512,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "dvss_n",
+   "side": "N",
+   "kind": "dvss",
+   "net": "DVSS",
+   "x_um": 2612,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "vdd_n",
+   "side": "N",
+   "kind": "vdd",
+   "net": "VDD_CORE",
+   "x_um": 2712,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "vss_n",
+   "side": "N",
+   "kind": "vss",
+   "net": "VSS_CORE",
+   "x_um": 2812,
+   "y_um": 2924,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "dvdd_e",
+   "side": "E",
+   "kind": "dvdd",
+   "net": "DVDD",
+   "x_um": 2924,
+   "y_um": 397,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg16",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[16]",
+   "x_um": 2924,
+   "y_um": 487,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg17",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[17]",
+   "x_um": 2924,
+   "y_um": 577,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg18",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[18]",
+   "x_um": 2924,
+   "y_um": 667,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg19",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[19]",
+   "x_um": 2924,
+   "y_um": 757,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg20",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[20]",
+   "x_um": 2924,
+   "y_um": 847,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg21",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[21]",
+   "x_um": 2924,
+   "y_um": 937,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg22",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[22]",
+   "x_um": 2924,
+   "y_um": 1027,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg23",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[23]",
+   "x_um": 2924,
+   "y_um": 1117,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg24",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[24]",
+   "x_um": 2924,
+   "y_um": 1207,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg25",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[25]",
+   "x_um": 2924,
+   "y_um": 1297,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg26",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[26]",
+   "x_um": 2924,
+   "y_um": 1387,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg27",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[27]",
+   "x_um": 2924,
+   "y_um": 1477,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg28",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[28]",
+   "x_um": 2924,
+   "y_um": 1567,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg29",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[29]",
+   "x_um": 2924,
+   "y_um": 1657,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg30",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[30]",
+   "x_um": 2924,
+   "y_um": 1747,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "lcd_seg31",
+   "side": "E",
+   "kind": "out",
+   "net": "lcd_seg[31]",
+   "x_um": 2924,
+   "y_um": 1837,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "test_phi",
+   "side": "E",
+   "kind": "out",
+   "net": "TEST_PHI",
+   "x_um": 2924,
+   "y_um": 1927,
+   "status": "repurposed-test",
+   "note": "was adc_phi1: mux phi1/phi2, ch sel"
+  },
+  {
+   "pad": "test_comp_clk",
+   "side": "E",
+   "kind": "out",
+   "net": "TEST_COMP_CLK",
+   "x_um": 2924,
+   "y_um": 2017,
+   "status": "repurposed-test",
+   "note": "was adc_comp_clk1n: mux clk1n/clk2/latch_en"
+  },
+  {
+   "pad": "test_bit",
+   "side": "E",
+   "kind": "in_c",
+   "net": "TEST_BIT",
+   "x_um": 2924,
+   "y_um": 2107,
+   "status": "repurposed-test",
+   "note": "was v_bit: mux V/I/N bitstream (in test mode also inject)"
+  },
+  {
+   "pad": "dvss_e",
+   "side": "E",
+   "kind": "dvss",
+   "net": "DVSS",
+   "x_um": 2924,
+   "y_um": 2197,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "vdd_e",
+   "side": "E",
+   "kind": "vdd",
+   "net": "VDD_CORE",
+   "x_um": 2924,
+   "y_um": 2287,
+   "status": "keep",
+   "note": ""
+  },
+  {
+   "pad": "vss_e",
+   "side": "E",
+   "kind": "vss",
+   "net": "VSS_CORE",
+   "x_um": 2924,
+   "y_um": 2377,
+   "status": "keep",
+   "note": ""
+  }
+ ],
+ "removed_pads": [
+  {
+   "pad": "adc_phi2",
+   "side": "E",
+   "kind": "out/in_c",
+   "net": "-",
+   "x_um": "",
+   "y_um": "",
+   "status": "REMOVED->south LDO segment",
+   "note": "funds ldo pads+brk_s2; function via test mux"
+  },
+  {
+   "pad": "adc_comp_clk2",
+   "side": "E",
+   "kind": "out/in_c",
+   "net": "-",
+   "x_um": "",
+   "y_um": "",
+   "status": "REMOVED->south LDO segment",
+   "note": "funds ldo pads+brk_s2; function via test mux"
+  },
+  {
+   "pad": "adc_latch_en",
+   "side": "E",
+   "kind": "out/in_c",
+   "net": "-",
+   "x_um": "",
+   "y_um": "",
+   "status": "REMOVED->south LDO segment",
+   "note": "funds ldo pads+brk_s2; function via test mux"
+  },
+  {
+   "pad": "i_bit",
+   "side": "E",
+   "kind": "out/in_c",
+   "net": "-",
+   "x_um": "",
+   "y_um": "",
+   "status": "REMOVED->south LDO segment",
+   "note": "funds ldo pads+brk_s2; function via test mux"
+  },
+  {
+   "pad": "in_bit",
+   "side": "E",
+   "kind": "out/in_c",
+   "net": "-",
+   "x_um": "",
+   "y_um": "",
+   "status": "REMOVED->south LDO segment",
+   "note": "funds ldo pads+brk_s2; function via test mux"
+  }
+ ],
+ "interface_nets": [
+  {
+   "net": "SENSE_V_P/N",
+   "source": "pad v_sense_p/n",
+   "destination": "PGA_V.inp/vin (exact p/n pin assign TBD)",
+   "class": "analog-in",
+   "status": "PLAN",
+   "route": "south escape straight N, pair together, AVSS guard both sides",
+   "note": "PGA124 ports inp+vin: which is p/n/common-mode not documented in port list - confirm"
+  },
+  {
+   "net": "PGA_V_OUT",
+   "source": "PGA_V.out",
+   "destination": "INT1_V.vin",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "N in channel column, short",
+   "note": ""
+  },
+  {
+   "net": "INT1_V_OUT",
+   "source": "INT1_V.out",
+   "destination": "INT2_V.vx1",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "N in channel column",
+   "note": ""
+  },
+  {
+   "net": "INT2_V_OUT/COMP_IN",
+   "source": "INT2_V.out",
+   "destination": "COMP_V.inp/inn",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "E-W short at y~906-1093 die",
+   "note": "diff/single-ended assign TBD"
+  },
+  {
+   "net": "BITSTREAM_V",
+   "source": "COMP_V.outp/outb",
+   "destination": "digital metrology (east logic) + test mux",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "N stub to interface ch y=1200, E to x=2320, N into logic; M4/M5 over SRAM edge only",
+   "note": "outp vs outb: pick one, other terminate/test - TBD"
+  },
+  {
+   "net": "VDAC_V/VCM_V",
+   "source": "??? no DAC/ref-buffer block drawn",
+   "destination": "INT1/2_V.vdac/vcm, COMP_V.vrefcm",
+   "class": "reference",
+   "status": "MISSING-BLOCK",
+   "route": "VREF trunk (below) to channel top, local DAC/buffer TBD",
+   "note": "BG vout 1.216V alone does not define vdac/vcm levels"
+  },
+  {
+   "net": "CLK_CH_V",
+   "source": "CLK132 cmdA/B divA/B chbr (+_b)",
+   "destination": "PGA_V.chp/chn/chbr(+_b), INT1/2 phi1/2(+b), COMP clk1n/clk2",
+   "class": "clock",
+   "status": "PLAN",
+   "route": "interface ch W then S stub in inter-channel gap (see routes)",
+   "note": "phase assign per block TBD; matched-length ch-to-ch"
+  },
+  {
+   "net": "RST_V",
+   "source": "digital rst (bias_valid gated)",
+   "destination": "INT1/2_V.rst/rstb",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "with clock bundle, shielded",
+   "note": ""
+  },
+  {
+   "net": "BIAS_CH_V",
+   "source": "BIAS132 pb_tail/pb_fold (+PGA pb_bias/bpb_*)",
+   "destination": "PGA_V,INT1/2,COMP pb_t1/t2",
+   "class": "bias",
+   "status": "PLAN",
+   "route": "S trunk y=1150 shielded, stubs S in gaps",
+   "note": "PGA bpb_* vs pb_* two bias domains - source mapping TBD; COMP nb"
+  },
+  {
+   "net": "SENSE_I_P/N",
+   "source": "pad i_sense_p/n",
+   "destination": "PGA_I.inp/vin (exact p/n pin assign TBD)",
+   "class": "analog-in",
+   "status": "PLAN",
+   "route": "south escape straight N, pair together, AVSS guard both sides",
+   "note": "PGA124 ports inp+vin: which is p/n/common-mode not documented in port list - confirm"
+  },
+  {
+   "net": "PGA_I_OUT",
+   "source": "PGA_I.out",
+   "destination": "INT1_I.vin",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "N in channel column, short",
+   "note": ""
+  },
+  {
+   "net": "INT1_I_OUT",
+   "source": "INT1_I.out",
+   "destination": "INT2_I.vx1",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "N in channel column",
+   "note": ""
+  },
+  {
+   "net": "INT2_I_OUT/COMP_IN",
+   "source": "INT2_I.out",
+   "destination": "COMP_I.inp/inn",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "E-W short at y~906-1093 die",
+   "note": "diff/single-ended assign TBD"
+  },
+  {
+   "net": "BITSTREAM_I",
+   "source": "COMP_I.outp/outb",
+   "destination": "digital metrology (east logic) + test mux",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "N stub to interface ch y=1200, E to x=2320, N into logic; M4/M5 over SRAM edge only",
+   "note": "outp vs outb: pick one, other terminate/test - TBD"
+  },
+  {
+   "net": "VDAC_I/VCM_I",
+   "source": "??? no DAC/ref-buffer block drawn",
+   "destination": "INT1/2_I.vdac/vcm, COMP_I.vrefcm",
+   "class": "reference",
+   "status": "MISSING-BLOCK",
+   "route": "VREF trunk (below) to channel top, local DAC/buffer TBD",
+   "note": "BG vout 1.216V alone does not define vdac/vcm levels"
+  },
+  {
+   "net": "CLK_CH_I",
+   "source": "CLK132 cmdA/B divA/B chbr (+_b)",
+   "destination": "PGA_I.chp/chn/chbr(+_b), INT1/2 phi1/2(+b), COMP clk1n/clk2",
+   "class": "clock",
+   "status": "PLAN",
+   "route": "interface ch W then S stub in inter-channel gap (see routes)",
+   "note": "phase assign per block TBD; matched-length ch-to-ch"
+  },
+  {
+   "net": "RST_I",
+   "source": "digital rst (bias_valid gated)",
+   "destination": "INT1/2_I.rst/rstb",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "with clock bundle, shielded",
+   "note": ""
+  },
+  {
+   "net": "BIAS_CH_I",
+   "source": "BIAS132 pb_tail/pb_fold (+PGA pb_bias/bpb_*)",
+   "destination": "PGA_I,INT1/2,COMP pb_t1/t2",
+   "class": "bias",
+   "status": "PLAN",
+   "route": "S trunk y=1150 shielded, stubs S in gaps",
+   "note": "PGA bpb_* vs pb_* two bias domains - source mapping TBD; COMP nb"
+  },
+  {
+   "net": "SENSE_N_P/N",
+   "source": "pad n_sense_p/n",
+   "destination": "PGA_N.inp/vin (exact p/n pin assign TBD)",
+   "class": "analog-in",
+   "status": "PLAN",
+   "route": "south escape straight N, pair together, AVSS guard both sides",
+   "note": "PGA124 ports inp+vin: which is p/n/common-mode not documented in port list - confirm"
+  },
+  {
+   "net": "PGA_N_OUT",
+   "source": "PGA_N.out",
+   "destination": "INT1_N.vin",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "N in channel column, short",
+   "note": ""
+  },
+  {
+   "net": "INT1_N_OUT",
+   "source": "INT1_N.out",
+   "destination": "INT2_N.vx1",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "N in channel column",
+   "note": ""
+  },
+  {
+   "net": "INT2_N_OUT/COMP_IN",
+   "source": "INT2_N.out",
+   "destination": "COMP_N.inp/inn",
+   "class": "analog",
+   "status": "PLAN",
+   "route": "E-W short at y~906-1093 die",
+   "note": "diff/single-ended assign TBD"
+  },
+  {
+   "net": "BITSTREAM_N",
+   "source": "COMP_N.outp/outb",
+   "destination": "digital metrology (east logic) + test mux",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "N stub to interface ch y=1200, E to x=2320, N into logic; M4/M5 over SRAM edge only",
+   "note": "outp vs outb: pick one, other terminate/test - TBD"
+  },
+  {
+   "net": "VDAC_N/VCM_N",
+   "source": "??? no DAC/ref-buffer block drawn",
+   "destination": "INT1/2_N.vdac/vcm, COMP_N.vrefcm",
+   "class": "reference",
+   "status": "MISSING-BLOCK",
+   "route": "VREF trunk (below) to channel top, local DAC/buffer TBD",
+   "note": "BG vout 1.216V alone does not define vdac/vcm levels"
+  },
+  {
+   "net": "CLK_CH_N",
+   "source": "CLK132 cmdA/B divA/B chbr (+_b)",
+   "destination": "PGA_N.chp/chn/chbr(+_b), INT1/2 phi1/2(+b), COMP clk1n/clk2",
+   "class": "clock",
+   "status": "PLAN",
+   "route": "interface ch W then S stub in inter-channel gap (see routes)",
+   "note": "phase assign per block TBD; matched-length ch-to-ch"
+  },
+  {
+   "net": "RST_N",
+   "source": "digital rst (bias_valid gated)",
+   "destination": "INT1/2_N.rst/rstb",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "with clock bundle, shielded",
+   "note": ""
+  },
+  {
+   "net": "BIAS_CH_N",
+   "source": "BIAS132 pb_tail/pb_fold (+PGA pb_bias/bpb_*)",
+   "destination": "PGA_N,INT1/2,COMP pb_t1/t2",
+   "class": "bias",
+   "status": "PLAN",
+   "route": "S trunk y=1150 shielded, stubs S in gaps",
+   "note": "PGA bpb_* vs pb_* two bias domains - source mapping TBD; COMP nb"
+  },
+  {
+   "net": "VREF_BG",
+   "source": "BG_X2.vout/vbuf/vnotch",
+   "destination": "LDO.vref, POR.vref, VDAC/VCM gen (TBD), COMP vrefcm?",
+   "class": "reference",
+   "status": "PLAN",
+   "route": "W in interface ch y=1225, AVSS shield both sides, S stubs",
+   "note": "crosses middle stack in channel ABOVE blocks, not over BG/PGA; vbuf vs vout choice TBD"
+  },
+  {
+   "net": "BG_TRIM[55:0]",
+   "source": "digital trim shadow reg (spill above stack)",
+   "destination": "BG_X2 sA/sbA[7:0] tA/tbA[5:0] sB/sbB tB/tbB",
+   "class": "digital->analog",
+   "status": "PLAN",
+   "route": "S from spill logic x1850-2700 into BG N edge, M4/M5",
+   "note": "56 lines; load from eFuse at boot; level/isolation AVDD-off TBD"
+  },
+  {
+   "net": "BG_CTRL",
+   "source": "digital + CLK132",
+   "destination": "BG_X2 stA/stbA stB/stbB sch/schb ph1-3 cks1-3/cksb cksh/b bch/b ckq1-3/ckqb ckqh/b",
+   "class": "clock/ctrl",
+   "status": "PLAN",
+   "route": "E guard ch x=1827 N-S, stubs E into BG W edge",
+   "note": "bch/bchb pin x481/484.2 in BG local (M140) - assembly must honour"
+  },
+  {
+   "net": "BG_BIAS_FEED",
+   "source": "BIAS132? / BG internal",
+   "destination": "BG_X2 ibpA/ibnA icp1A/icn2A ibpB/ibnB icp1B/icn2B",
+   "class": "bias",
+   "status": "UNDECIDED",
+   "route": "TBD",
+   "note": "startup feed root-cause net (nb overshoot history); source/termination not in port docs"
+  },
+  {
+   "net": "LDO_VSW",
+   "source": "pad ldo_vin (ext Rpre 5ohm)",
+   "destination": "LDO.vsw",
+   "class": "power",
+   "status": "PLAN",
+   "route": "S escape straight N x=1412 die, wide M5",
+   "note": "pad cell current/ESD for 58.9mA inrush UNVERIFIED"
+  },
+  {
+   "net": "LDO_VPRE",
+   "source": "pad ldo_cpre (ext Cpre 100nF)",
+   "destination": "LDO.vpre",
+   "class": "power",
+   "status": "PLAN",
+   "route": "S escape x=1512, wide M5",
+   "note": ""
+  },
+  {
+   "net": "LDO_OUT",
+   "source": "LDO.out",
+   "destination": "pad ldo_vout (ext Cout 150nF) + AFE rail?",
+   "class": "power",
+   "status": "UNDECIDED",
+   "route": "S escape x=1612; OPTION B west trunk y=400 to PGA/INT/COMP vdd",
+   "note": "RAIL FREEZE: 2.493V feeds AFE? AFE decks 3.3V - if yes AFE requal at 2.493V"
+  },
+  {
+   "net": "AVDD",
+   "source": "pad avdd",
+   "destination": "BG/PGA/INT/COMP/LDO.vdd/CLK/BIAS/POR vdd (OPTION A)",
+   "class": "power",
+   "status": "PLAN",
+   "route": "E-W trunk y=405 die M5 wide, N stubs in gaps",
+   "note": "if OPTION B, AFE vdd=LDO_OUT and AVDD feeds BG/LDO-EA/CLK/BIAS/POR only"
+  },
+  {
+   "net": "AVSS",
+   "source": "pad avss + ldo_avss",
+   "destination": "all analog vss + guards/shields",
+   "class": "power",
+   "status": "PLAN",
+   "route": "E-W trunk y=430 + shield rails",
+   "note": "star to DVSS/VSS off-chip only; on-chip domain ESD clamp TBD"
+  },
+  {
+   "net": "DVDD/DVSS",
+   "source": "pads dvdd_*/dvss_* (4 sides)",
+   "destination": "IO ring only",
+   "class": "power",
+   "status": "PLAN",
+   "route": "pad ring",
+   "note": "separate from AVDD/AVSS and core (owner-confirmed separate supplies)"
+  },
+  {
+   "net": "VDD_CORE/VSS_CORE",
+   "source": "pads vdd_*/vss_* (4 sides)",
+   "destination": "digital logic + SRAM12",
+   "class": "power",
+   "status": "PLAN",
+   "route": "PDN grid (M138 PDN broken, redo obstruction-aware)",
+   "note": "SRAM on core supply assumed - confirm macro supply pins"
+  },
+  {
+   "net": "POR_OUT",
+   "source": "POR132.por_out",
+   "destination": "digital bias_valid FSM",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "N from POR to spill/interface logic x=1700",
+   "note": "async kill path, no clock gating"
+  },
+  {
+   "net": "BO_VALID",
+   "source": "POR132.bo_valid",
+   "destination": "digital bias_valid FSM",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "with POR_OUT",
+   "note": "bias_valid=por AND bo AND dwell (M094); gates conversion/relay/DLMS/cal"
+  },
+  {
+   "net": "POR_NT1",
+   "source": "BG_X2? nt1",
+   "destination": "POR132.nt1",
+   "class": "analog",
+   "status": "UNDECIDED",
+   "route": "TBD",
+   "note": "nt1 export flagged M132; source pin on BG140_X2 port list absent"
+  },
+  {
+   "net": "CLK_EN/M",
+   "source": "digital clk ctrl",
+   "destination": "CLK132.en/m, CLK132.v16 ???",
+   "class": "digital",
+   "status": "UNDECIDED",
+   "route": "S from spill logic into CLK N edge",
+   "note": "v16 source flagged M132 (1.6V?); en=0 safe state verified"
+  },
+  {
+   "net": "CLK_BIAS",
+   "source": "BIAS132 pb/nb?",
+   "destination": "CLK132.pb/nb",
+   "class": "bias",
+   "status": "PLAN",
+   "route": "short S-N in middle stack",
+   "note": "iref centring 10-12.5uA DLL decision owed; iref18 incompatible (M139)"
+  },
+  {
+   "net": "BIAS_NB_CASCN",
+   "source": "BIAS132.nb_cascn",
+   "destination": "INT1/2 nb_cascn, LDO.nb_cascn",
+   "class": "bias",
+   "status": "PLAN",
+   "route": "with BIAS_CH trunk",
+   "note": "k2 nb_cascn 1.82-2.52V acceptance owed (M139)"
+  },
+  {
+   "net": "LDO_BIAS",
+   "source": "BIAS132 pb_tail/pb_fold",
+   "destination": "LDO.pb_tail/pb_fold",
+   "class": "bias",
+   "status": "PLAN",
+   "route": "short in middle stack",
+   "note": "LDO gc/gp/gpre/ns are internal nodes exposed as ports - tie-off/no-connect at assembly TBD"
+  },
+  {
+   "net": "EFUSE_IF",
+   "source": "digital north logic",
+   "destination": "EFUSE_RESERVE addr/data/ctrl (SPI 256x8 candidate)",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "short N-E in north logic",
+   "note": "macro unqualified, 5V domain; VPP/prog pad MISSING - test-pad reuse or new pad TBD"
+  },
+  {
+   "net": "TRIM_LOAD",
+   "source": "EFUSE_IF read data",
+   "destination": "BG_TRIM shadow reg + cal regs",
+   "class": "digital",
+   "status": "PLAN",
+   "route": "north logic -> E logic -> spill reg",
+   "note": "boot sequence vs bias_valid TBD"
+  },
+  {
+   "net": "TEST_MUX",
+   "source": "digital test ctrl",
+   "destination": "test_phi/test_comp_clk/test_bit pads",
+   "class": "test",
+   "status": "PLAN",
+   "route": "E logic to E pads",
+   "note": "production depopulate option; mux must not load bitstream in normal mode"
+  }
+ ],
+ "routes": [
+  {
+   "route": "sense_V_escape",
+   "class": "analog-in",
+   "points_um": [
+    [
+     612,
+     376
+    ],
+    [
+     612,
+     430
+    ],
+    [
+     544,
+     430
+    ]
+   ],
+   "width_um": 4,
+   "layer": "M4/M5 pair+guard",
+   "note": "pad centres 612/712 to PGA_V centre 544"
+  },
+  {
+   "route": "sense_I_escape",
+   "class": "analog-in",
+   "points_um": [
+    [
+     912,
+     376
+    ],
+    [
+     912,
+     430
+    ],
+    [
+     881,
+     430
+    ]
+   ],
+   "width_um": 4,
+   "layer": "M4/M5 pair+guard",
+   "note": ""
+  },
+  {
+   "route": "sense_N_escape",
+   "class": "analog-in",
+   "points_um": [
+    [
+     1112,
+     376
+    ],
+    [
+     1112,
+     430
+    ],
+    [
+     1218,
+     430
+    ]
+   ],
+   "width_um": 4,
+   "layer": "M4/M5 pair+guard",
+   "note": "in_n pad 1212, 150um from ldo_vin 1412, brk_s1 between"
+  },
+  {
+   "route": "ldo_vin_escape",
+   "class": "power",
+   "points_um": [
+    [
+     1412,
+     376
+    ],
+    [
+     1412,
+     430
+    ],
+    [
+     1560,
+     430
+    ]
+   ],
+   "width_um": 20,
+   "layer": "M5",
+   "note": "into LDO S edge (1417-1795,380-702)"
+  },
+  {
+   "route": "ldo_cpre_escape",
+   "class": "power",
+   "points_um": [
+    [
+     1512,
+     376
+    ],
+    [
+     1512,
+     450
+    ]
+   ],
+   "width_um": 20,
+   "layer": "M5",
+   "note": ""
+  },
+  {
+   "route": "ldo_vout_escape",
+   "class": "power",
+   "points_um": [
+    [
+     1612,
+     376
+    ],
+    [
+     1612,
+     450
+    ]
+   ],
+   "width_um": 20,
+   "layer": "M5",
+   "note": "OPTION B west trunk branch y=400 UNDECIDED"
+  },
+  {
+   "route": "avdd_trunk",
+   "class": "power",
+   "points_um": [
+    [
+     812,
+     376
+    ],
+    [
+     812,
+     405
+    ],
+    [
+     400,
+     405
+    ],
+    [
+     2700,
+     405
+    ]
+   ],
+   "width_um": 15,
+   "layer": "M5",
+   "note": "stubs N in inter-block gaps"
+  },
+  {
+   "route": "avss_trunk_shield",
+   "class": "power",
+   "points_um": [
+    [
+     512,
+     376
+    ],
+    [
+     512,
+     430
+    ],
+    [
+     400,
+     430
+    ],
+    [
+     2700,
+     430
+    ]
+   ],
+   "width_um": 15,
+   "layer": "M5",
+   "note": "also VREF/clock shield rails"
+  },
+  {
+   "route": "clk_trunk_north",
+   "class": "clock",
+   "points_um": [
+    [
+     1550,
+     802
+    ],
+    [
+     1550,
+     1210
+    ],
+    [
+     712,
+     1210
+    ]
+   ],
+   "width_um": 6,
+   "layer": "M4/M5 shielded",
+   "note": "up BIAS|POR gap x1522-1585, W in interface ch; NO crossing over PGA/INT/BG interiors"
+  },
+  {
+   "route": "clk_stub_V",
+   "class": "clock",
+   "points_um": [
+    [
+     712,
+     1210
+    ],
+    [
+     712,
+     720
+    ]
+   ],
+   "width_um": 4,
+   "layer": "M4/M5 shielded",
+   "note": "V|I inter-channel gap x693-732"
+  },
+  {
+   "route": "clk_stub_I",
+   "class": "clock",
+   "points_um": [
+    [
+     1050,
+     1210
+    ],
+    [
+     1050,
+     720
+    ]
+   ],
+   "width_um": 4,
+   "layer": "M4/M5 shielded",
+   "note": "I|N gap x1030-1069"
+  },
+  {
+   "route": "clk_stub_N",
+   "class": "clock",
+   "points_um": [
+    [
+     1390,
+     1210
+    ],
+    [
+     1390,
+     720
+    ]
+   ],
+   "width_um": 4,
+   "layer": "M4/M5 shielded",
+   "note": "N|middle guard x1366-1417"
+  },
+  {
+   "route": "clk_bg_guard",
+   "class": "clock",
+   "points_um": [
+    [
+     1810,
+     756
+    ],
+    [
+     1827,
+     756
+    ],
+    [
+     1827,
+     1150
+    ],
+    [
+     1845,
+     1150
+    ]
+   ],
+   "width_um": 4,
+   "layer": "M4/M5 shielded",
+   "note": "middle|BG guard x1810-1845"
+  },
+  {
+   "route": "vref_trunk",
+   "class": "reference",
+   "points_um": [
+    [
+     1900,
+     1190
+    ],
+    [
+     1900,
+     1225
+    ],
+    [
+     600,
+     1225
+    ]
+   ],
+   "width_um": 6,
+   "layer": "M5 AVSS-shielded",
+   "note": "above middle stack/channels in interface ch, stubs S at COMP x centres 528/865/1201"
+  },
+  {
+   "route": "bitstream_V",
+   "class": "digital",
+   "points_um": [
+    [
+     528,
+     1093
+    ],
+    [
+     528,
+     1200
+    ],
+    [
+     2320,
+     1200
+    ],
+    [
+     2320,
+     1400
+    ]
+   ],
+   "width_um": 3,
+   "layer": "M4",
+   "note": "E in interface ch to east logic"
+  },
+  {
+   "route": "bitstream_I",
+   "class": "digital",
+   "points_um": [
+    [
+     865,
+     1093
+    ],
+    [
+     865,
+     1200
+    ]
+   ],
+   "width_um": 3,
+   "layer": "M4",
+   "note": "joins E trunk, separate track y=1195"
+  },
+  {
+   "route": "bitstream_N",
+   "class": "digital",
+   "points_um": [
+    [
+     1201,
+     1093
+    ],
+    [
+     1201,
+     1190
+    ]
+   ],
+   "width_um": 3,
+   "layer": "M4",
+   "note": "separate track y=1190"
+  },
+  {
+   "route": "bias_trunk",
+   "class": "bias",
+   "points_um": [
+    [
+     1470,
+     965
+    ],
+    [
+     1470,
+     1150
+    ],
+    [
+     500,
+     1150
+    ]
+   ],
+   "width_um": 4,
+   "layer": "M5 shielded",
+   "note": "stubs S in gaps with clock bundle, shield between"
+  },
+  {
+   "route": "por_bo_north",
+   "class": "digital",
+   "points_um": [
+    [
+     1700,
+     965
+    ],
+    [
+     1700,
+     1210
+    ],
+    [
+     2100,
+     1210
+    ]
+   ],
+   "width_um": 3,
+   "layer": "M4",
+   "note": "to bias_valid FSM in spill/east logic"
+  },
+  {
+   "route": "trim_south",
+   "class": "digital",
+   "points_um": [
+    [
+     2300,
+     1230
+    ],
+    [
+     2300,
+     1190
+    ]
+   ],
+   "width_um": 2,
+   "layer": "M4/M5 x56",
+   "note": "spill reg (y965-1190 above stack/BG-NW) S into BG N edge; bus, not single wire"
+  },
+  {
+   "route": "efuse_if",
+   "class": "digital",
+   "points_um": [
+    [
+     2100,
+     2530
+    ],
+    [
+     2100,
+     2400
+    ],
+    [
+     2400,
+     2400
+    ]
+   ],
+   "width_um": 3,
+   "layer": "M3/M4",
+   "note": "reserve S edge to north/east logic"
+  }
+ ],
+ "checks": [
+  {
+   "route": "clk_trunk_north",
+   "crosses_sensitive": [],
+   "result": "PASS"
+  },
+  {
+   "route": "clk_stub_V",
+   "crosses_sensitive": [],
+   "result": "PASS"
+  },
+  {
+   "route": "clk_stub_I",
+   "crosses_sensitive": [],
+   "result": "PASS"
+  },
+  {
+   "route": "clk_stub_N",
+   "crosses_sensitive": [],
+   "result": "PASS"
+  },
+  {
+   "route": "clk_bg_guard",
+   "crosses_sensitive": [],
+   "result": "PASS"
+  },
+  {
+   "route": "south_pitch",
+   "crosses_sensitive": [],
+   "result": "min pitch 100um >=75 pad width: PASS"
+  },
+  {
+   "route": "ldo_vs_sense_gap",
+   "crosses_sensitive": [],
+   "result": "in_sense_n x1212 to ldo_vin x1412 =200um with brk_s1 between: PASS (plan)"
+  },
+  {
+   "route": "pad_count",
+   "crosses_sensitive": [],
+   "result": "S23+W18+N25+E23=89 PASS"
+  }
+ ],
+ "blocks": {
+  "PGA_V": [
+   395.6,
+   380,
+   693.1,
+   720.5
+  ],
+  "INT1_V": [
+   443.8,
+   728.5,
+   644.9,
+   898.3
+  ],
+  "INT2_V": [
+   380,
+   906.3,
+   525.1,
+   1087.1999999999998
+  ],
+  "COMP_V": [
+   533.1,
+   906.3,
+   708.7,
+   1093.6
+  ],
+  "PGA_I": [
+   732.3,
+   380,
+   1029.8,
+   720.5
+  ],
+  "INT1_I": [
+   780.5,
+   728.5,
+   981.6,
+   898.3
+  ],
+  "INT2_I": [
+   716.7,
+   906.3,
+   861.8,
+   1087.1999999999998
+  ],
+  "COMP_I": [
+   869.8,
+   906.3,
+   1045.4,
+   1093.6
+  ],
+  "PGA_N": [
+   1069,
+   380,
+   1366.5,
+   720.5
+  ],
+  "INT1_N": [
+   1117.2,
+   728.5,
+   1318.3000000000002,
+   898.3
+  ],
+  "INT2_N": [
+   1053.4,
+   906.3,
+   1198.5,
+   1087.1999999999998
+  ],
+  "COMP_N": [
+   1206.5,
+   906.3,
+   1382.1,
+   1093.6
+  ],
+  "LDO": [
+   1417.1,
+   380,
+   1794.8,
+   702.1
+  ],
+  "CLK": [
+   1417.1,
+   710.1,
+   1810.0,
+   802.6
+  ],
+  "BIAS": [
+   1417.1,
+   822.6,
+   1522.0,
+   965.6
+  ],
+  "POR": [
+   1584.9,
+   822.6,
+   1810.0,
+   964.4000000000001
+  ],
+  "BG_X2": [
+   1845,
+   380,
+   2726.1,
+   1190
+  ],
+  "EFUSE_RESERVE": [
+   1780,
+   2530,
+   2244.46,
+   2895.82
+  ],
+  "SRAM12": [
+   380,
+   1230,
+   2247.8,
+   2301.6
+  ]
+ },
+ "undecided": [
+  "VDAC_V/VCM_V",
+  "VDAC_I/VCM_I",
+  "VDAC_N/VCM_N",
+  "BG_BIAS_FEED",
+  "LDO_OUT",
+  "POR_NT1",
+  "CLK_EN/M"
+ ]
+}

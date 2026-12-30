@@ -1,0 +1,49 @@
+net,source,destination,class,status,route,note
+SENSE_V_P/N,pad v_sense_p/n,PGA_V.inp/vin (exact p/n pin assign TBD),analog-in,PLAN,"south escape straight N, pair together, AVSS guard both sides",PGA124 ports inp+vin: which is p/n/common-mode not documented in port list - confirm
+PGA_V_OUT,PGA_V.out,INT1_V.vin,analog,PLAN,"N in channel column, short",
+INT1_V_OUT,INT1_V.out,INT2_V.vx1,analog,PLAN,N in channel column,
+INT2_V_OUT/COMP_IN,INT2_V.out,COMP_V.inp/inn,analog,PLAN,E-W short at y~906-1093 die,diff/single-ended assign TBD
+BITSTREAM_V,COMP_V.outp/outb,digital metrology (east logic) + test mux,digital,PLAN,"N stub to interface ch y=1200, E to x=2320, N into logic; M4/M5 over SRAM edge only","outp vs outb: pick one, other terminate/test - TBD"
+VDAC_V/VCM_V,??? no DAC/ref-buffer block drawn,"INT1/2_V.vdac/vcm, COMP_V.vrefcm",reference,MISSING-BLOCK,"VREF trunk (below) to channel top, local DAC/buffer TBD",BG vout 1.216V alone does not define vdac/vcm levels
+CLK_CH_V,CLK132 cmdA/B divA/B chbr (+_b),"PGA_V.chp/chn/chbr(+_b), INT1/2 phi1/2(+b), COMP clk1n/clk2",clock,PLAN,interface ch W then S stub in inter-channel gap (see routes),phase assign per block TBD; matched-length ch-to-ch
+RST_V,digital rst (bias_valid gated),INT1/2_V.rst/rstb,digital,PLAN,"with clock bundle, shielded",
+BIAS_CH_V,BIAS132 pb_tail/pb_fold (+PGA pb_bias/bpb_*),"PGA_V,INT1/2,COMP pb_t1/t2",bias,PLAN,"S trunk y=1150 shielded, stubs S in gaps",PGA bpb_* vs pb_* two bias domains - source mapping TBD; COMP nb
+SENSE_I_P/N,pad i_sense_p/n,PGA_I.inp/vin (exact p/n pin assign TBD),analog-in,PLAN,"south escape straight N, pair together, AVSS guard both sides",PGA124 ports inp+vin: which is p/n/common-mode not documented in port list - confirm
+PGA_I_OUT,PGA_I.out,INT1_I.vin,analog,PLAN,"N in channel column, short",
+INT1_I_OUT,INT1_I.out,INT2_I.vx1,analog,PLAN,N in channel column,
+INT2_I_OUT/COMP_IN,INT2_I.out,COMP_I.inp/inn,analog,PLAN,E-W short at y~906-1093 die,diff/single-ended assign TBD
+BITSTREAM_I,COMP_I.outp/outb,digital metrology (east logic) + test mux,digital,PLAN,"N stub to interface ch y=1200, E to x=2320, N into logic; M4/M5 over SRAM edge only","outp vs outb: pick one, other terminate/test - TBD"
+VDAC_I/VCM_I,??? no DAC/ref-buffer block drawn,"INT1/2_I.vdac/vcm, COMP_I.vrefcm",reference,MISSING-BLOCK,"VREF trunk (below) to channel top, local DAC/buffer TBD",BG vout 1.216V alone does not define vdac/vcm levels
+CLK_CH_I,CLK132 cmdA/B divA/B chbr (+_b),"PGA_I.chp/chn/chbr(+_b), INT1/2 phi1/2(+b), COMP clk1n/clk2",clock,PLAN,interface ch W then S stub in inter-channel gap (see routes),phase assign per block TBD; matched-length ch-to-ch
+RST_I,digital rst (bias_valid gated),INT1/2_I.rst/rstb,digital,PLAN,"with clock bundle, shielded",
+BIAS_CH_I,BIAS132 pb_tail/pb_fold (+PGA pb_bias/bpb_*),"PGA_I,INT1/2,COMP pb_t1/t2",bias,PLAN,"S trunk y=1150 shielded, stubs S in gaps",PGA bpb_* vs pb_* two bias domains - source mapping TBD; COMP nb
+SENSE_N_P/N,pad n_sense_p/n,PGA_N.inp/vin (exact p/n pin assign TBD),analog-in,PLAN,"south escape straight N, pair together, AVSS guard both sides",PGA124 ports inp+vin: which is p/n/common-mode not documented in port list - confirm
+PGA_N_OUT,PGA_N.out,INT1_N.vin,analog,PLAN,"N in channel column, short",
+INT1_N_OUT,INT1_N.out,INT2_N.vx1,analog,PLAN,N in channel column,
+INT2_N_OUT/COMP_IN,INT2_N.out,COMP_N.inp/inn,analog,PLAN,E-W short at y~906-1093 die,diff/single-ended assign TBD
+BITSTREAM_N,COMP_N.outp/outb,digital metrology (east logic) + test mux,digital,PLAN,"N stub to interface ch y=1200, E to x=2320, N into logic; M4/M5 over SRAM edge only","outp vs outb: pick one, other terminate/test - TBD"
+VDAC_N/VCM_N,??? no DAC/ref-buffer block drawn,"INT1/2_N.vdac/vcm, COMP_N.vrefcm",reference,MISSING-BLOCK,"VREF trunk (below) to channel top, local DAC/buffer TBD",BG vout 1.216V alone does not define vdac/vcm levels
+CLK_CH_N,CLK132 cmdA/B divA/B chbr (+_b),"PGA_N.chp/chn/chbr(+_b), INT1/2 phi1/2(+b), COMP clk1n/clk2",clock,PLAN,interface ch W then S stub in inter-channel gap (see routes),phase assign per block TBD; matched-length ch-to-ch
+RST_N,digital rst (bias_valid gated),INT1/2_N.rst/rstb,digital,PLAN,"with clock bundle, shielded",
+BIAS_CH_N,BIAS132 pb_tail/pb_fold (+PGA pb_bias/bpb_*),"PGA_N,INT1/2,COMP pb_t1/t2",bias,PLAN,"S trunk y=1150 shielded, stubs S in gaps",PGA bpb_* vs pb_* two bias domains - source mapping TBD; COMP nb
+VREF_BG,BG_X2.vout/vbuf/vnotch,"LDO.vref, POR.vref, VDAC/VCM gen (TBD), COMP vrefcm?",reference,PLAN,"W in interface ch y=1225, AVSS shield both sides, S stubs","crosses middle stack in channel ABOVE blocks, not over BG/PGA; vbuf vs vout choice TBD"
+BG_TRIM[55:0],digital trim shadow reg (spill above stack),BG_X2 sA/sbA[7:0] tA/tbA[5:0] sB/sbB tB/tbB,digital->analog,PLAN,"S from spill logic x1850-2700 into BG N edge, M4/M5",56 lines; load from eFuse at boot; level/isolation AVDD-off TBD
+BG_CTRL,digital + CLK132,BG_X2 stA/stbA stB/stbB sch/schb ph1-3 cks1-3/cksb cksh/b bch/b ckq1-3/ckqb ckqh/b,clock/ctrl,PLAN,"E guard ch x=1827 N-S, stubs E into BG W edge",bch/bchb pin x481/484.2 in BG local (M140) - assembly must honour
+BG_BIAS_FEED,BIAS132? / BG internal,BG_X2 ibpA/ibnA icp1A/icn2A ibpB/ibnB icp1B/icn2B,bias,UNDECIDED,TBD,startup feed root-cause net (nb overshoot history); source/termination not in port docs
+LDO_VSW,pad ldo_vin (ext Rpre 5ohm),LDO.vsw,power,PLAN,"S escape straight N x=1412 die, wide M5",pad cell current/ESD for 58.9mA inrush UNVERIFIED
+LDO_VPRE,pad ldo_cpre (ext Cpre 100nF),LDO.vpre,power,PLAN,"S escape x=1512, wide M5",
+LDO_OUT,LDO.out,pad ldo_vout (ext Cout 150nF) + AFE rail?,power,UNDECIDED,S escape x=1612; OPTION B west trunk y=400 to PGA/INT/COMP vdd,RAIL FREEZE: 2.493V feeds AFE? AFE decks 3.3V - if yes AFE requal at 2.493V
+AVDD,pad avdd,BG/PGA/INT/COMP/LDO.vdd/CLK/BIAS/POR vdd (OPTION A),power,PLAN,"E-W trunk y=405 die M5 wide, N stubs in gaps","if OPTION B, AFE vdd=LDO_OUT and AVDD feeds BG/LDO-EA/CLK/BIAS/POR only"
+AVSS,pad avss + ldo_avss,all analog vss + guards/shields,power,PLAN,E-W trunk y=430 + shield rails,star to DVSS/VSS off-chip only; on-chip domain ESD clamp TBD
+DVDD/DVSS,pads dvdd_*/dvss_* (4 sides),IO ring only,power,PLAN,pad ring,separate from AVDD/AVSS and core (owner-confirmed separate supplies)
+VDD_CORE/VSS_CORE,pads vdd_*/vss_* (4 sides),digital logic + SRAM12,power,PLAN,"PDN grid (M138 PDN broken, redo obstruction-aware)",SRAM on core supply assumed - confirm macro supply pins
+POR_OUT,POR132.por_out,digital bias_valid FSM,digital,PLAN,N from POR to spill/interface logic x=1700,"async kill path, no clock gating"
+BO_VALID,POR132.bo_valid,digital bias_valid FSM,digital,PLAN,with POR_OUT,bias_valid=por AND bo AND dwell (M094); gates conversion/relay/DLMS/cal
+POR_NT1,BG_X2? nt1,POR132.nt1,analog,UNDECIDED,TBD,nt1 export flagged M132; source pin on BG140_X2 port list absent
+CLK_EN/M,digital clk ctrl,"CLK132.en/m, CLK132.v16 ???",digital,UNDECIDED,S from spill logic into CLK N edge,v16 source flagged M132 (1.6V?); en=0 safe state verified
+CLK_BIAS,BIAS132 pb/nb?,CLK132.pb/nb,bias,PLAN,short S-N in middle stack,iref centring 10-12.5uA DLL decision owed; iref18 incompatible (M139)
+BIAS_NB_CASCN,BIAS132.nb_cascn,"INT1/2 nb_cascn, LDO.nb_cascn",bias,PLAN,with BIAS_CH trunk,k2 nb_cascn 1.82-2.52V acceptance owed (M139)
+LDO_BIAS,BIAS132 pb_tail/pb_fold,LDO.pb_tail/pb_fold,bias,PLAN,short in middle stack,LDO gc/gp/gpre/ns are internal nodes exposed as ports - tie-off/no-connect at assembly TBD
+EFUSE_IF,digital north logic,EFUSE_RESERVE addr/data/ctrl (SPI 256x8 candidate),digital,PLAN,short N-E in north logic,"macro unqualified, 5V domain; VPP/prog pad MISSING - test-pad reuse or new pad TBD"
+TRIM_LOAD,EFUSE_IF read data,BG_TRIM shadow reg + cal regs,digital,PLAN,north logic -> E logic -> spill reg,boot sequence vs bias_valid TBD
+TEST_MUX,digital test ctrl,test_phi/test_comp_clk/test_bit pads,test,PLAN,E logic to E pads,production depopulate option; mux must not load bitstream in normal mode

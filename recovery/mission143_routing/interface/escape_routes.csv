@@ -1,0 +1,22 @@
+route,class,points_um,width_um,layer,note
+sense_V_escape,analog-in,"[[612, 376], [612, 430], [544, 430]]",4,M4/M5 pair+guard,pad centres 612/712 to PGA_V centre 544
+sense_I_escape,analog-in,"[[912, 376], [912, 430], [881, 430]]",4,M4/M5 pair+guard,
+sense_N_escape,analog-in,"[[1112, 376], [1112, 430], [1218, 430]]",4,M4/M5 pair+guard,"in_n pad 1212, 150um from ldo_vin 1412, brk_s1 between"
+ldo_vin_escape,power,"[[1412, 376], [1412, 430], [1560, 430]]",20,M5,"into LDO S edge (1417-1795,380-702)"
+ldo_cpre_escape,power,"[[1512, 376], [1512, 450]]",20,M5,
+ldo_vout_escape,power,"[[1612, 376], [1612, 450]]",20,M5,OPTION B west trunk branch y=400 UNDECIDED
+avdd_trunk,power,"[[812, 376], [812, 405], [400, 405], [2700, 405]]",15,M5,stubs N in inter-block gaps
+avss_trunk_shield,power,"[[512, 376], [512, 430], [400, 430], [2700, 430]]",15,M5,also VREF/clock shield rails
+clk_trunk_north,clock,"[[1550, 802], [1550, 1210], [712, 1210]]",6,M4/M5 shielded,"up BIAS|POR gap x1522-1585, W in interface ch; NO crossing over PGA/INT/BG interiors"
+clk_stub_V,clock,"[[712, 1210], [712, 720]]",4,M4/M5 shielded,V|I inter-channel gap x693-732
+clk_stub_I,clock,"[[1050, 1210], [1050, 720]]",4,M4/M5 shielded,I|N gap x1030-1069
+clk_stub_N,clock,"[[1390, 1210], [1390, 720]]",4,M4/M5 shielded,N|middle guard x1366-1417
+clk_bg_guard,clock,"[[1810, 756], [1827, 756], [1827, 1150], [1845, 1150]]",4,M4/M5 shielded,middle|BG guard x1810-1845
+vref_trunk,reference,"[[1900, 1190], [1900, 1225], [600, 1225]]",6,M5 AVSS-shielded,"above middle stack/channels in interface ch, stubs S at COMP x centres 528/865/1201"
+bitstream_V,digital,"[[528, 1093], [528, 1200], [2320, 1200], [2320, 1400]]",3,M4,E in interface ch to east logic
+bitstream_I,digital,"[[865, 1093], [865, 1200]]",3,M4,"joins E trunk, separate track y=1195"
+bitstream_N,digital,"[[1201, 1093], [1201, 1190]]",3,M4,separate track y=1190
+bias_trunk,bias,"[[1470, 965], [1470, 1150], [500, 1150]]",4,M5 shielded,"stubs S in gaps with clock bundle, shield between"
+por_bo_north,digital,"[[1700, 965], [1700, 1210], [2100, 1210]]",3,M4,to bias_valid FSM in spill/east logic
+trim_south,digital,"[[2300, 1230], [2300, 1190]]",2,M4/M5 x56,"spill reg (y965-1190 above stack/BG-NW) S into BG N edge; bus, not single wire"
+efuse_if,digital,"[[2100, 2530], [2100, 2400], [2400, 2400]]",3,M3/M4,reserve S edge to north/east logic
