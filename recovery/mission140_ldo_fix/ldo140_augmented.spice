@@ -1,0 +1,97 @@
+* Mission140A LDO augmented as-laid (dummies incl), 5LM, na2 fix, Cc7.5p Cfb8p Rz50k
+.subckt LDO140 gc gp gpre nb_cascn ns out pb_fold pb_tail vdd vpre vref vss vsw
+Mmnc1 na2 nb_cascn nd1a vss nfet_03v3 w=60u l=3u
+Mmnc2 ga nb_cascn nd2a vss nfet_03v3 w=60u l=3u
+Mmnf1 vss pb_fold nd1a vss nfet_03v3 w=80u l=6u
+Mmnf2 vss pb_fold nd2a vss nfet_03v3 w=80u l=6u
+Mmp1 nd1a fb nt nt pfet_03v3 w=80u l=2u
+Mmp2 nd2a vref nt nt pfet_03v3 w=80u l=2u
+Mmpc1 na2 na2 nb2 nb2 pfet_03v3 w=80u l=2u
+Mmpc2 ga na2 no nb2 pfet_03v3 w=80u l=2u
+Mmpout no nb2 vdd vdd pfet_03v3 w=60u l=2u
+Mmpref nb2 nb2 vdd vdd pfet_03v3 w=60u l=2u
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=240u l=1u
+Mxba body vpre vsw body pfet_03v3 w=20u l=0.5u
+Mxbb body vsw vpre body pfet_03v3 w=20u l=0.5u
+Mxbuf gp ga vss gp pfet_03v3 w=320u l=0.5u
+Mxca cn1 na tail vss nfet_03v3 w=2u l=2u
+Mxcb cout2 nb tail vss nfet_03v3 w=2u l=2u
+Mxclamp gpass gc vpre vpre pfet_03v3 w=80u l=0.5u
+Mxinv gc ns vss vss nfet_03v3 w=80u l=2u
+Mxinv2 gdrv cout2 vss vss nfet_03v3 w=10u l=2u
+Mxla cn1 cn1 body body pfet_03v3 w=10u l=2u
+Mxlb cout2 cn1 body body pfet_03v3 w=10u l=2u
+Mxpass out gpass vpre vpre pfet_03v3 w=2000u l=0.5u
+Mxpd gpre vsw vss vss nfet_03v3 w=1u l=5u
+Mxprea mid gpre vsw body pfet_03v3 w=1000u l=0.5u
+Mxpreb mid gpre vpre body pfet_03v3 w=1000u l=0.5u
+Mxpu2 gdrv cout2 body body pfet_03v3 w=10u l=2u
+Mxpull gpre gdrv body body pfet_03v3 w=320u l=0.5u
+Mxrev gpre vsw body body pfet_03v3 w=80u l=0.5u
+Mxsense ns gpass vpre vpre pfet_03v3 w=20u l=0.5u
+Mxtail tail pb_fold vss vss nfet_03v3 w=20u l=6u
+MDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=44u l=2u
+MDUM_nfet_03v3_3_vss vss vss vss vss nfet_03v3 w=40u l=3u
+MDUM_nfet_03v3_5_vss vss vss vss vss nfet_03v3 w=4u l=5u
+MDUM_nfet_03v3_6_vss vss vss vss vss nfet_03v3 w=60u l=6u
+MDUM_pfet_03v3_0.5_body body body body body pfet_03v3 w=100u l=0.5u
+MDUM_pfet_03v3_0.5_gp gp gp gp gp pfet_03v3 w=20u l=0.5u
+MDUM_pfet_03v3_0.5_vpre vpre vpre vpre vpre pfet_03v3 w=100u l=0.5u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=20u l=1u
+MDUM_pfet_03v3_2_body body body body body pfet_03v3 w=20u l=2u
+MDUM_pfet_03v3_2_nb2 nb2 nb2 nb2 nb2 pfet_03v3 w=20u l=2u
+MDUM_pfet_03v3_2_nt nt nt nt nt pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=20u l=2u
+RR1 out fb vss 994140 ppolyf_u_3k L=331.38U W=1U
+RR2 fb vss vss 946800 ppolyf_u_3k L=315.6U W=1U
+RRA1 vpre na vss 699930 ppolyf_u_3k L=233.31U W=1U
+RRA2 na vss vss 500010 ppolyf_u_3k L=166.67U W=1U
+RRB1 vsw nb vss 683970 ppolyf_u_3k L=227.99U W=1U
+RRB2 nb vss vss 515970 ppolyf_u_3k L=171.99U W=1U
+RRgpd gpre vss vss 3.3e+06 ppolyf_u_3k L=1100U W=1U
+RRcpu body cout2 vss 3.3e+06 ppolyf_u_3k L=1100U W=1U
+RRg gp gpass vdd 1000 ppolyf_u L=5.715U W=2U
+RRsense ns vss vdd 4000 ppolyf_u L=22.855U W=2U
+RRz gcm out vdd 50006.2 ppolyf_u L=142.875U W=1U
+RRgc vpre gc vdd 20000.8 ppolyf_u L=57.145U W=1U
+RR1dum0 vss vss vss 47340 ppolyf_u_3k L=15.78U W=1U
+RR1dum22 vss vss vss 47340 ppolyf_u_3k L=15.78U W=1U
+RR2dum0 vss vss vss 47340 ppolyf_u_3k L=15.78U W=1U
+RR2dum21 vss vss vss 47340 ppolyf_u_3k L=15.78U W=1U
+RRA1dum0 vss vss vss 49995 ppolyf_u_3k L=16.665U W=1U
+RRA1dum15 vss vss vss 49995 ppolyf_u_3k L=16.665U W=1U
+RRA2dum0 vss vss vss 35715 ppolyf_u_3k L=11.905U W=1U
+RRA2dum15 vss vss vss 35715 ppolyf_u_3k L=11.905U W=1U
+RRB1dum0 vss vss vss 48855 ppolyf_u_3k L=16.285U W=1U
+RRB1dum15 vss vss vss 48855 ppolyf_u_3k L=16.285U W=1U
+RRB2dum0 vss vss vss 36855 ppolyf_u_3k L=12.285U W=1U
+RRB2dum15 vss vss vss 36855 ppolyf_u_3k L=12.285U W=1U
+RRgpddum0 vss vss vss 66000 ppolyf_u_3k L=22U W=1U
+RRgpddum51 vss vss vss 66000 ppolyf_u_3k L=22U W=1U
+RRcpudum0 vss vss vss 66000 ppolyf_u_3k L=22U W=1U
+RRcpudum51 vss vss vss 66000 ppolyf_u_3k L=22U W=1U
+RRzdum0 vdd vdd vdd 10001.2 ppolyf_u L=28.575U W=1U
+RRzdum1 vdd vdd vdd 10001.2 ppolyf_u L=28.575U W=1U
+RRgcdum2 vdd vdd vdd 20000.8 ppolyf_u L=57.145U W=1U
+RRgcdum3 vdd vdd vdd 20000.8 ppolyf_u L=57.145U W=1U
+RRsensedum4 vdd vdd vdd 3999.62 ppolyf_u L=22.855U W=2U
+RRsensedum5 vdd vdd vdd 3999.62 ppolyf_u L=22.855U W=2U
+RRgdum6 vdd vdd vdd 1000.12 ppolyf_u L=5.715U W=2U
+RRgdum7 vdd vdd vdd 1000.12 ppolyf_u L=5.715U W=2U
+CCc0 ga gcm cap_mim_2f0fF W=50u L=20u
+CCc1 ga gcm cap_mim_2f0fF W=50u L=20u
+CCc2 ga gcm cap_mim_2f0fF W=50u L=20u
+CCff0 vpre gpass cap_mim_2f0fF W=50u L=20u
+CCff1 vpre gpass cap_mim_2f0fF W=50u L=20u
+CCff2 vpre gpass cap_mim_2f0fF W=50u L=20u
+CCff3 vpre gpass cap_mim_2f0fF W=50u L=20u
+CCff4 vpre gpass cap_mim_2f0fF W=50u L=20u
+CCfb0 out fb cap_mim_2f0fF W=50u L=20u
+CCfb1 out fb cap_mim_2f0fF W=50u L=20u
+CCfb2 out fb cap_mim_2f0fF W=50u L=20u
+CCfb3 out fb cap_mim_2f0fF W=50u L=20u
+CCgpre0 vsw gpre cap_mim_2f0fF W=50u L=20u
+CCgpre1 vsw gpre cap_mim_2f0fF W=50u L=20u
+CCgpre2 vsw gpre cap_mim_2f0fF W=50u L=10u
+CCc3 ga gcm cap_mim_2f0fF W=50u L=15u
+.ends LDO140
