@@ -1,0 +1,30 @@
+biasrep_mc11_k2
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6 seed=2011
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission139_postlayout/por_bias_clk/sim/bias134_sim.spice
+Xbias vdd 0 pb_tail pb_fold pb_bias nb_cascn BIAS134
+Vrep vrepl 0 1.65
+Vst vrepl rt 0
+Vsf vrepl rf 0
+Vsb vrepl rb 0
+Xrep_tail rt pb_tail vdd vdd pfet_03v3 w=10u l=1u
+Xrep_fold rf pb_fold 0 0 nfet_03v3 w=10u l=6u
+Xrep_bias rb pb_bias vdd vdd pfet_03v3 w=10u l=2u
+Cpt pb_tail 0 0.14p
+Cpf pb_fold 0 0.56p
+Cpb pb_bias 0 0.19p
+Vdd vdd 0 DC 3.3
+Ipb pb_tail 0 18.0u
+Ipb2 pb_bias 0 12.0u
+Inb vdd pb_fold 23.0u
+.control
+dc Vdd 3.3 3.3 0.1
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission139_postlayout/por_bias_clk/sim/biasrep_mc11_k2.csv i(Vst) i(Vsf) i(Vsb)
+.endc
+.end

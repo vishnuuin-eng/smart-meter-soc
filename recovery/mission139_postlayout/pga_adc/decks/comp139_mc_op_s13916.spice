@@ -1,0 +1,122 @@
+m139 comp
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice bjt_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice cap_mim
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice mimcap_ss
+.options temp=105 reltol=1e-4 abstol=1e-12 vntol=1e-6 seed=13916
+Vdd vdd 0 3.3
+Vinp inp 0 1.65
+Vinn inn 0 1.65
+Vrefcm vrefcm 0 1.65
+Vclk1 clk1n 0 3.3
+Vclk2 clk2 0 0
+Vpb1 pb_t1 0 2.15
+Vpb2 pb_t2 0 0.95
+* Mission128c COMP augmented as-laid (dummies incl), 5LM
+.subckt COMP134 clk1n clk2 inn inp nb outb outp pb_t1 pb_t2 vdd vrefcm vss
+Xbn nb nb vss vss nfet_03v3 w=10u l=2u par=1
+Xbp pb pb vdd vdd pfet_03v3 w=10u l=2u par=1
+Xct1 nct1 pb vdd vdd pfet_03v3 w=10u l=2u par=1
+Xct2 nct2 pb vdd vdd pfet_03v3 w=10u l=2u par=1
+Xlinn vb cn nt1 vdd pfet_03v3 w=40u l=2u par=1
+Xlinp va cp nt1 vdd pfet_03v3 w=40u l=2u par=1
+Xlln vb vb vss vss nfet_03v3 w=10u l=4u par=1
+Xllp va va vss vss nfet_03v3 w=10u l=4u par=1
+Xlna outb vb nt2 vss nfet_03v3 w=40u l=1u par=1
+Xlnb outp va nt2 vss nfet_03v3 w=40u l=1u par=1
+Xlpa outb outp vdd vdd pfet_03v3 w=30u l=1u par=1
+Xlpb outp outb vdd vdd pfet_03v3 w=30u l=1u par=1
+Xlpren outb clk2 vdd vdd pfet_03v3 w=20u l=1u par=1
+Xlprep outp clk2 vdd vdd pfet_03v3 w=20u l=1u par=1
+Xls1 nsw1 clk1n vdd vdd pfet_03v3 w=20u l=1u par=1
+Xls2 nsw2 clk2 vss vss nfet_03v3 w=20u l=1u par=1
+Xlt1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u par=1
+Xlt2 nt2 pb_t2 nsw2 vss nfet_03v3 w=20u l=2u par=1
+Xm1 cn inp nt vss nfet_03v3 w=80u l=2u par=1
+Xm2 cp inn nt vss nfet_03v3 w=80u l=2u par=1
+Xmaux nt vgaux vss vss nfet_03v3 w=20u l=2u par=1
+Xmn1 nd1 nd1 vss vss nfet_03v3 w=10u l=2u par=1
+Xmn2 vo nd1 vss vss nfet_03v3 w=10u l=2u par=1
+Xmtail nt nb vss vss nfet_03v3 w=60u l=2u par=1
+Xq1 nd1 cp nct1 vdd pfet_03v3 w=10u l=2u par=1
+Xq2 vo vrefcm nct1 vdd pfet_03v3 w=10u l=2u par=1
+Xq3 nd1 cn nct2 vdd pfet_03v3 w=10u l=2u par=1
+Xq4 vo vrefcm nct2 vdd pfet_03v3 w=10u l=2u par=1
+XDUM_nfet_03v3_1_vss vss vss vss vss nfet_03v3 w=20u l=1u par=1
+XDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=60u l=2u par=1
+XDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=10u l=4u par=1
+XDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=30u l=1u par=1
+XDUM_pfet_03v3_2_nsw1 nsw1 nsw1 nsw1 nsw1 pfet_03v3 w=10u l=2u par=1
+XDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=50u l=2u par=1
+XRl1a vdd rla_mid vdd ppolyf_u r_length=235.7u r_width=1u
+XRl1b rla_mid cn vdd ppolyf_u r_length=235.7u r_width=1u
+XRl2a vdd rlb_mid vdd ppolyf_u r_length=235.7u r_width=1u
+XRl2b rlb_mid cp vdd ppolyf_u r_length=235.7u r_width=1u
+XRldum0 vdd vdd vdd ppolyf_u r_length=23.57u r_width=1u
+XRldum1 vdd vdd vdd ppolyf_u r_length=23.57u r_width=1u
+XRldum2 vdd vdd vdd ppolyf_u r_length=23.57u r_width=1u
+XRldum3 vdd vdd vdd ppolyf_u r_length=23.57u r_width=1u
+XRldum4 vdd vdd vdd ppolyf_u r_length=23.57u r_width=1u
+XRldum5 vdd vdd vdd ppolyf_u r_length=23.57u r_width=1u
+XRldum6 vdd vdd vdd ppolyf_u r_length=23.57u r_width=1u
+XRldum7 vdd vdd vdd ppolyf_u r_length=23.57u r_width=1u
+XRd1a vo rd1m1 vss ppolyf_u_3k r_length=66.7u r_width=1u
+XRd1b rd1m1 rd1m2 vss ppolyf_u_3k r_length=66.7u r_width=1u
+XRd1c rd1m2 rd1m3 vss ppolyf_u_3k r_length=66.7u r_width=1u
+XRd1d rd1m3 vgaux vss ppolyf_u_3k r_length=66.7u r_width=1u
+XRd2 vgaux nb vss ppolyf_u_3k r_length=66.7u r_width=1u
+XRba pb rbm1 vss ppolyf_u_3k r_length=66.7u r_width=1u
+XRbb rbm1 rbm2 vss ppolyf_u_3k r_length=66.7u r_width=1u
+XRbc rbm2 nb vss ppolyf_u_3k r_length=66.7u r_width=1u
+XDIVdum0 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum1 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum2 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum3 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum4 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum5 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum6 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum7 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum8 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum9 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum10 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum11 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum12 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum13 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum14 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XDIVdum15 vss vss vss ppolyf_u_3k r_length=6.67u r_width=1u
+XCcomp0 vss vo cap_mim_2f0ff c_width=62.5u c_length=40u
+XCcomp1 vss vo cap_mim_2f0ff c_width=62.5u c_length=40u
+XCcomp2 vss vo cap_mim_2f0ff c_width=95u c_length=26.32u
+XCbp vss cp cap_mim_2f0ff c_width=20u c_length=25u
+XCbn vss cn cap_mim_2f0ff c_width=20u c_length=25u
+.ends COMP134
+Xdut clk1n clk2 inn inp nb outb outp pb_t1 pb_t2 vdd vrefcm 0 COMP134
+Cpex139_CLK1N clk1n 0 31.58f
+Cpex139_CLK2 clk2 0 65.94f
+Cpex139_CN xdut.cn 0 188.86f
+Cpex139_CP xdut.cp 0 198.23f
+Cpex139_INN inn 0 105.29f
+Cpex139_INP inp 0 103.32f
+Cpex139_NB nb 0 124.43f
+Cpex139_NCT1 xdut.nct1 0 60.87f
+Cpex139_NCT2 xdut.nct2 0 46.37f
+Cpex139_ND1 xdut.nd1 0 75.12f
+Cpex139_NT2 xdut.nt2 0 91.41f
+Cpex139_OUTB outb 0 115.44f
+Cpex139_OUTP outp 0 115.06f
+Cpex139_PB xdut.pb 0 86.87f
+Cpex139_PB_T1 pb_t1 0 26.97f
+Cpex139_PB_T2 pb_t2 0 37.86f
+Cpex139_VGAUX xdut.vgaux 0 91.28f
+Cpex139_VO xdut.vo 0 268.47f
+Cpex139_VREFCM vrefcm 0 61.97f
+.op
+.control
+run
+print v(xdut.cp) v(xdut.cn) v(xdut.vo) v(xdut.vgaux) i(vdd)
+.endc
+.end

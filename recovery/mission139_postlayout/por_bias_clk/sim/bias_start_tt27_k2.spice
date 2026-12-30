@@ -1,0 +1,28 @@
+bias_start_tt27_k2
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission139_postlayout/por_bias_clk/sim/bias134_sim.spice
+Xbias vdd 0 pb_tail pb_fold pb_bias nb_cascn BIAS134
+Vrep vrepl 0 1.65
+Xrep_tail vrepl pb_tail vdd vdd pfet_03v3 w=10u l=1u
+Xrep_fold vrepl pb_fold 0 0 nfet_03v3 w=10u l=6u
+Xrep_bias vrepl pb_bias vdd vdd pfet_03v3 w=10u l=2u
+Cpt pb_tail 0 0.14p
+Cpf pb_fold 0 0.56p
+Cpb pb_bias 0 0.19p
+Cnbpar nb_cascn 0 0.02p
+Vdd vdd 0 PWL(0 0 10u 3.3 60u 3.3)
+Ipb pb_tail 0 PWL(0 0 10u 18.0u 60u 18.0u)
+Ipb2 pb_bias 0 PWL(0 0 10u 12.0u 60u 12.0u)
+Inb vdd pb_fold PWL(0 0 10u 23.0u 60u 23.0u)
+.control
+tran 0.1u 60u
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission139_postlayout/por_bias_clk/sim/bias_start_tt27_k2.csv v(nb_cascn) v(pb_bias) v(pb_tail)
+.endc
+.end

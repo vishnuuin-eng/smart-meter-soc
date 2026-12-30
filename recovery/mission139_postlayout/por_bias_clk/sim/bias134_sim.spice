@@ -1,0 +1,18 @@
+* Mission134C BIAS augmented as-laid (dummies incl), 5LM
+.subckt BIAS134 vdd vss pb_tail pb_fold pb_bias nb_cascn
+Xdiodeb pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1
+Xdnb nxb nxb vss vss nfet_03v3 w=10u l=8u m=1
+Xmbnr pb_fold pb_fold vss vss nfet_03v3 w=10u l=6u m=2
+Xmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=10u l=1u m=3
+Xsrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1
+XDUM_nfet_03v3_6_vss vss vss vss vss nfet_03v3 w=10u l=6u m=2
+XDUM_nfet_03v3_8_vss vss vss vss vss nfet_03v3 w=10u l=8u m=2
+XDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=10u l=1u m=2
+XDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=10u l=2u m=1
+XRRnb nb_cascn nxb vdd ppolyf_u r_length=257.14u r_width=1u
+XRRdum vdd vdd vdd ppolyf_u r_length=64.285u r_width=2u
+CCnb0 vss nb_cascn 2500f
+CCnb1 vss nb_cascn 2500f
+CCnb2 vss nb_cascn 2500f
+CCnb3 vss nb_cascn 2500f
+.ends BIAS134

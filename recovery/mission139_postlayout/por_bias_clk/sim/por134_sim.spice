@@ -1,0 +1,53 @@
+* Mission134C POR134 augmented as-laid (dummies incl), 5LM
+* por091_cmp + brownout093 unmasked; bias_valid FSM094 RTL excluded
+.subckt POR134 vdd vss vref nt1 por_out bo_valid
+Xba b_da vref b_tail b_tail pfet_03v3 w=8u l=4u m=1
+Xbb b_db b_vdiv b_tail b_tail pfet_03v3 w=8u l=4u m=1
+Xbhys b_db bo_valid b_hysn vss nfet_03v3 w=2u l=1u m=1
+Xbinvn bo_valid b_db vss vss nfet_03v3 w=6u l=1u m=2
+Xbinvp bo_valid b_db vdd vdd pfet_03v3 w=0.5u l=10u m=1
+Xbla b_da b_da vss vss nfet_03v3 w=5u l=4u m=1
+Xblb b_db b_da vss vss nfet_03v3 w=5u l=4u m=1
+Xpa p_da nt1 p_tail p_tail pfet_03v3 w=2u l=8u m=1
+Xpb p_db vref p_tail p_tail pfet_03v3 w=8u l=8u m=2
+Xphys p_db por_out p_hysn vss nfet_03v3 w=2u l=1u m=1
+Xpinvn por_out p_db vss vss nfet_03v3 w=6u l=1u m=2
+Xpinvp por_out p_db vdd vdd pfet_03v3 w=0.5u l=10u m=1
+Xpla p_da p_da vss vss nfet_03v3 w=5u l=4u m=1
+Xplb p_db p_da vss vss nfet_03v3 w=5u l=4u m=1
+XDUM_nfet_03v3_1_vss vss vss vss vss nfet_03v3 w=10u l=1u m=2
+XDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=10u l=4u m=1
+XDUM_pfet_03v3_4_b_tail b_tail b_tail b_tail b_tail pfet_03v3 w=4u l=4u m=1
+XDUM_pfet_03v3_8_p_tail p_tail p_tail p_tail p_tail pfet_03v3 w=4u l=8u m=1
+XDUM_pfet_03v3_10_vdd vdd vdd vdd vdd pfet_03v3 w=2u l=10u m=1
+XRRp_hys0 p_hysn p_hysm1 vss ppolyf_u_3k r_length=500u r_width=1u
+XRRp_hys1 p_hysm1 p_hysm2 vss ppolyf_u_3k r_length=500u r_width=1u
+XRRp_hys2 p_hysm2 p_hysm3 vss ppolyf_u_3k r_length=500u r_width=1u
+XRRp_hys3 p_hysm3 vss vss ppolyf_u_3k r_length=500u r_width=1u
+XRRb_hys0 b_hysn b_hysm1 vss ppolyf_u_3k r_length=500u r_width=1u
+XRRb_hys1 b_hysm1 vss vss ppolyf_u_3k r_length=500u r_width=1u
+XRRb_div1 vdd b_vdiv vss ppolyf_u_3k r_length=595u r_width=1u
+XRRb_div2 b_vdiv vss vss ppolyf_u_3k r_length=405u r_width=1u
+XRRp_tail vdd p_tail vss ppolyf_u_3k r_length=300u r_width=1u
+XRRb_tail vdd b_tail vss ppolyf_u_3k r_length=300u r_width=1u
+XRRHYSdum0 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum1 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum2 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum3 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum4 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum5 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum6 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum7 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum8 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum9 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum10 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRHYSdum11 vss vss vss ppolyf_u_3k r_length=25u r_width=1u
+XRRDIVdum0 vss vss vss ppolyf_u_3k r_length=59.5u r_width=1u
+XRRDIVdum1 vss vss vss ppolyf_u_3k r_length=59.5u r_width=1u
+XRRDIVdum2 vss vss vss ppolyf_u_3k r_length=40.5u r_width=1u
+XRRDIVdum3 vss vss vss ppolyf_u_3k r_length=40.5u r_width=1u
+XRRDIVdum4 vss vss vss ppolyf_u_3k r_length=30u r_width=1u
+XRRDIVdum5 vss vss vss ppolyf_u_3k r_length=30u r_width=1u
+XRRDIVdum6 vss vss vss ppolyf_u_3k r_length=30u r_width=1u
+XRRDIVdum7 vss vss vss ppolyf_u_3k r_length=30u r_width=1u
+.ends POR134

@@ -1,0 +1,32 @@
+clk_anchor_tt27
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=0
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission139_postlayout/por_bias_clk/sim/clk134_sim.spice
+Xclk m en vdd 0 v16 cmdA cmdA_b cmdB cmdB_b divA divA_b divB divB_b chbr chbr_b pb nb CLK134
+Irefp pb 0 12.5u
+Irefn 0 nb 12.5u
+Vdd vdd 0 DC 3.3
+V16 v16 0 DC 1.6
+Ven en 0 DC 3.3
+Vm m 0 PULSE(0 3.3 100n 0.5n 0.5n 1.220703u 2.441406u)
+Cload_cmdA cmdA 0 50f
+Cload_cmdA_b cmdA_b 0 50f
+Cload_cmdB cmdB 0 50f
+Cload_cmdB_b cmdB_b 0 50f
+Cload_divA divA 0 50f
+Cload_divA_b divA_b 0 50f
+Cload_divB divB 0 50f
+Cload_divB_b divB_b 0 50f
+Cload_chbr chbr 0 50f
+Cload_chbr_b chbr_b 0 50f
+.control
+tran 0.1n 1.7u 0 0.5n
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission139_postlayout/por_bias_clk/sim/clk_anchor_tt27.csv v(cmdA) v(cmdA_b) v(cmdB) v(cmdB_b) v(divA) v(divA_b) v(divB) v(divB_b) v(chbr) v(chbr_b) i(Vdd)
+.endc
+.end

@@ -1,0 +1,87 @@
+clk_mc9
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice typical
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_typical
+.options temp=27 reltol=1e-4 abstol=1e-12 vntol=1e-6 seed=3009
+.include /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission139_postlayout/por_bias_clk/sim/clk134_sim.spice
+Xclk m en vdd 0 v16 cmdA cmdA_b cmdB cmdB_b divA divA_b divB divB_b chbr chbr_b pb nb CLK134
+Irefp pb 0 12.5u
+Irefn 0 nb 12.5u
+Vdd vdd 0 DC 3.3
+V16 v16 0 DC 1.6
+Ven en 0 DC 3.3
+Vm m 0 PULSE(0 3.3 100n 0.5n 0.5n 1.220703u 2.441406u)
+Cpex_cmdA cmdA 0 86f
+Cpex_cmdA_b cmdA_b 0 67f
+Cpex_cmdB cmdB 0 67f
+Cpex_cmdB_b cmdB_b 0 67f
+Cpex_divA divA 0 58f
+Cpex_divA_b divA_b 0 58f
+Cpex_divB divB 0 67f
+Cpex_divB_b divB_b 0 77f
+Cpex_chbr chbr 0 58f
+Cpex_chbr_b chbr_b 0 67f
+Cpex_pb pb 0 115f
+Cpex_nb nb 0 115f
+Cpex_enb xclk.enb 0 144f
+Cpex_chbrpre xclk.chbrpre 0 38f
+Cpex_chbrbpre xclk.chbrbpre 0 38f
+Cpex_n1 xclk.n1 0 48f
+Cpex_u1_x xclk.u1_x 0 24f
+Cpex_u1_xp xclk.u1_xp 0 19f
+Cpex_u1_xn xclk.u1_xn 0 19f
+Cpex_n2 xclk.n2 0 48f
+Cpex_u2_x xclk.u2_x 0 24f
+Cpex_u2_xp xclk.u2_xp 0 19f
+Cpex_u2_xn xclk.u2_xn 0 19f
+Cpex_n3 xclk.n3 0 48f
+Cpex_u3_x xclk.u3_x 0 24f
+Cpex_u3_xp xclk.u3_xp 0 19f
+Cpex_u3_xn xclk.u3_xn 0 19f
+Cpex_n4 xclk.n4 0 48f
+Cpex_u4_x xclk.u4_x 0 24f
+Cpex_u4_xp xclk.u4_xp 0 19f
+Cpex_u4_xn xclk.u4_xn 0 19f
+Cpex_n5 xclk.n5 0 48f
+Cpex_u5_x xclk.u5_x 0 24f
+Cpex_u5_xp xclk.u5_xp 0 19f
+Cpex_u5_xn xclk.u5_xn 0 19f
+Cpex_n6 xclk.n6 0 48f
+Cpex_u6_x xclk.u6_x 0 24f
+Cpex_u6_xp xclk.u6_xp 0 19f
+Cpex_u6_xn xclk.u6_xn 0 19f
+Cpex_n7 xclk.n7 0 48f
+Cpex_u7_x xclk.u7_x 0 24f
+Cpex_u7_xp xclk.u7_xp 0 19f
+Cpex_u7_xn xclk.u7_xn 0 19f
+Cpex_n8 xclk.n8 0 48f
+Cpex_u8_x xclk.u8_x 0 24f
+Cpex_u8_xp xclk.u8_xp 0 19f
+Cpex_u8_xn xclk.u8_xn 0 19f
+Cpex_n9 xclk.n9 0 48f
+Cpex_u9_x xclk.u9_x 0 24f
+Cpex_u9_xp xclk.u9_xp 0 19f
+Cpex_u9_xn xclk.u9_xn 0 19f
+Cpex_n10 xclk.n10 0 48f
+Cpex_u10_x xclk.u10_x 0 24f
+Cpex_u10_xp xclk.u10_xp 0 19f
+Cpex_u10_xn xclk.u10_xn 0 19f
+Cload_cmdA cmdA 0 50f
+Cload_cmdA_b cmdA_b 0 50f
+Cload_cmdB cmdB 0 50f
+Cload_cmdB_b cmdB_b 0 50f
+Cload_divA divA 0 50f
+Cload_divA_b divA_b 0 50f
+Cload_divB divB 0 50f
+Cload_divB_b divB_b 0 50f
+Cload_chbr chbr 0 50f
+Cload_chbr_b chbr_b 0 50f
+.control
+tran 0.1n 0.7u 0 0.5n
+set filetype=ascii
+wrdata /home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/recovery/mission139_postlayout/por_bias_clk/sim/clk_mc9.csv v(cmdA) v(cmdA_b) v(cmdB) v(cmdB_b) v(divA) v(divA_b) v(divB) v(divB_b) v(chbr) v(chbr_b) i(Vdd)
+.endc
+.end

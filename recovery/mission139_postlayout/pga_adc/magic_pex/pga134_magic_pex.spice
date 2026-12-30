@@ -1,0 +1,1101 @@
+* NGSPICE file created from PGA134.ext - technology: gf180mcuD
+
+.subckt PGA134 VDD OUT INN VIN NB_CASCN NXB BNB_CASCN BNXB VSS NT ND1A ND2A G1 G2
++ ND1C ND2C INP CHBR CHBR_B CHN CHN_B CHP_B CHP PB_FOLD NA MID PB_TAIL PB_BIAS BPB_TAIL
++ BPB_BIAS BPB_FOLD BND1A BND1C BND2C BG1 BG2 BND2A
+X0 w_18800_59904# w_18800_59904# w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=22u as=0.48n ps=0.696m w=10u l=2u
+X1 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=1.22n ps=2.204m w=10u l=0.5u
+X2 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X3 NB_CASCN PB_BIAS VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X4 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X5 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=1u
+X6 a_18560_4080# INN VDD ppolyf_u r_width=4u r_length=22.785u
+X7 INN OUT cap_mim_2f0_m4m5_noshield c_width=100u c_length=75u
+X8 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=1.554n ps=2.246m w=10u l=1u
+X9 BND1A BG1 w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X10 VDD w_12000_55916# w_12000_55916# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X11 VSS a_5000_18680# a_5000_18680# VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X12 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X13 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X14 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X15 a_41880_6720# a_44640_7360# VDD ppolyf_u r_width=1u r_length=12.2u
+X16 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X17 G1 CHP_B INP VDD pfet_03v3 ad=1.5p pd=3.5u as=1.5p ps=5u w=1.5u l=0.5u
+X18 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X19 a_31480_5440# a_34240_6080# VDD ppolyf_u r_width=1u r_length=12.2u
+X20 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X21 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X22 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X23 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X24 ND2A CHBR ND2C VSS nfet_03v3 ad=1p pd=3u as=1p ps=4u w=1u l=0.5u
+X25 a_6000_40892# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X26 w_3000_40052# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X27 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X28 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X29 a_41880_2880# a_44640_2240# VDD ppolyf_u r_width=1u r_length=12.2u
+X30 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X31 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X32 INP CHP G2 VDD pfet_03v3 ad=1.5p pd=5u as=1.5p ps=3.5u w=1.5u l=0.5u
+X33 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X34 G1 CHN INP VSS nfet_03v3 ad=1.5p pd=3.5u as=1.5p ps=5u w=1.5u l=0.5u
+X35 w_18800_59904# w_18800_59904# w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X36 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X37 a_41880_6720# a_44640_6080# VDD ppolyf_u r_width=1u r_length=12.2u
+X38 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X39 a_31480_5440# a_34240_4800# VDD ppolyf_u r_width=1u r_length=12.2u
+X40 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X41 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X42 MID NA a_6000_40892# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X43 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X44 VDD w_12000_55916# w_12000_55916# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X45 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X46 VSS BPB_FOLD BND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X47 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X48 a_36680_6720# a_39440_7360# VDD ppolyf_u r_width=1u r_length=12.2u
+X49 MID NA a_6000_40892# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X50 a_26280_5440# a_29040_6080# VDD ppolyf_u r_width=1u r_length=12.2u
+X51 a_31480_4160# a_34240_4800# VDD ppolyf_u r_width=1u r_length=12.2u
+X52 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X53 BND1A BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X54 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=8u
+X55 w_18800_59904# BG2 BND2A w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X56 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X57 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X58 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X59 w_18800_59904# BG1 BND1A w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X60 a_2800_53516# BNB_CASCN BND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X61 PB_TAIL PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X62 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X63 a_36680_2880# a_39440_2240# VDD ppolyf_u r_width=1u r_length=12.2u
+X64 a_36680_6720# a_39440_6080# VDD ppolyf_u r_width=1u r_length=12.2u
+X65 a_26280_5440# a_29040_4800# VDD ppolyf_u r_width=1u r_length=12.2u
+X66 a_6000_40892# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X67 VDD VDD VDD ppolyf_u r_width=4u r_length=22.785u
+X68 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X69 a_18560_4080# a_23437_2840# VDD ppolyf_u r_width=4u r_length=22.785u
+X70 w_12000_55916# a_2800_53516# a_2800_53516# w_12000_55916# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X71 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X72 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X73 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X74 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X75 ND1C NB_CASCN NA VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X76 BND1C BNB_CASCN a_2800_53516# VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X77 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X78 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X79 a_26280_8000# a_44640_2240# VDD ppolyf_u r_width=1u r_length=12.2u
+X80 INN OUT cap_mim_2f0_m4m5_noshield c_width=100u c_length=75u
+X81 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X82 VDD w_3000_40052# w_3000_40052# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X83 a_26280_4160# a_29040_4800# VDD ppolyf_u r_width=1u r_length=12.2u
+X84 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X85 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X86 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X87 VSS a_5000_48472# a_5000_48472# VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X88 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X89 a_2800_53516# BNB_CASCN BND1C VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X90 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X91 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X92 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X93 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X94 VDD VDD VDD ppolyf_u r_width=1u r_length=12.2u
+X95 BPB_FOLD BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X96 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X97 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X98 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X99 a_14800_53516# w_12000_55916# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X100 BG1 CHP_B MID VDD pfet_03v3 ad=1.5p pd=3.5u as=1.5p ps=5u w=1.5u l=0.5u
+X101 BND1C BNB_CASCN a_2800_53516# VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X102 MID NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X103 BND2A CHBR BND2C VSS nfet_03v3 ad=1p pd=3u as=1p ps=4u w=1u l=0.5u
+X104 a_31480_8000# a_39440_2240# VDD ppolyf_u r_width=1u r_length=12.2u
+X105 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X106 MID CHP BG2 VDD pfet_03v3 ad=1.5p pd=5u as=1.5p ps=3.5u w=1.5u l=0.5u
+X107 NT NT NT NT pfet_03v3 ad=10p pd=22u as=1.52n ps=1.944m w=10u l=2u
+X108 BG1 CHN MID VSS nfet_03v3 ad=1.5p pd=3.5u as=1.5p ps=5u w=1.5u l=0.5u
+X109 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X110 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X111 ND2C NB_CASCN MID VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X112 VDD w_3000_40052# a_6000_40892# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X113 VDD w_3000_40052# w_3000_40052# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X114 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X115 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=1u
+X116 VDD VDD VDD ppolyf_u r_width=1u r_length=12.2u
+X117 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X118 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X119 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X120 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X121 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X122 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=1u
+X123 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X124 MID NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X125 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X126 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X127 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X128 VSS BPB_FOLD BND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X129 VDD VDD VDD ppolyf_u r_width=4u r_length=22.785u
+X130 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X131 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X132 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X133 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X134 ND2C NB_CASCN MID VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X135 NT NT NT NT pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X136 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X137 VDD w_12000_55916# w_12000_55916# VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X138 VDD VDD VDD VDD pfet_03v3 ad=1.5p pd=5u as=0 ps=0 w=1.5u l=0.5u
+X139 ND1A CHBR ND1C VSS nfet_03v3 ad=1p pd=3u as=1p ps=4u w=1u l=0.5u
+X140 VDD PB_TAIL PB_TAIL VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X141 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X142 a_6000_40892# NA MID w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X143 VSS a_32200_18680# a_32200_18680# VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X144 VDD w_3000_40052# a_6000_40892# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X145 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X146 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X147 VDD BPB_TAIL BPB_TAIL VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X148 MID NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X149 a_14800_53516# a_2800_53516# OUT w_12000_55916# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X150 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X151 VSS BPB_FOLD BND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X152 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X153 a_6000_40892# NA MID w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X154 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X155 a_6000_40892# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X156 w_3000_40052# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X157 BND1A BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X158 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X159 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X160 ND2C NB_CASCN MID VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X161 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=1u
+X162 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X163 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X164 VDD VDD VDD VDD pfet_03v3 ad=1.5p pd=5u as=0 ps=0 w=1.5u l=0.5u
+X165 w_12000_55916# a_2800_53516# a_2800_53516# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X166 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X167 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X168 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X169 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X170 NA NA w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X171 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X172 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X173 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X174 VSS NXB NXB VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=8u
+X175 VSS BPB_FOLD BND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X176 VDD w_12000_55916# a_14800_53516# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X177 w_12000_55916# w_12000_55916# w_12000_55916# w_12000_55916# pfet_03v3 ad=10p pd=22u as=0.18n ps=0.296m w=10u l=2u
+X178 INN OUT cap_mim_2f0_m4m5_noshield c_width=100u c_length=75u
+X179 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X180 NA NA w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X181 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X182 VDD VDD VDD ppolyf_u r_width=1u r_length=12.2u
+X183 BND2A BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X184 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X185 a_14800_53516# w_12000_55916# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X186 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X187 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X188 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X189 OUT a_7757_2840# VDD ppolyf_u r_width=4u r_length=22.785u
+X190 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X191 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X192 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X193 w_3000_40052# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X194 a_6000_40892# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X195 BND1A BG1 w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X196 a_14800_53516# a_2800_53516# OUT w_12000_55916# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X197 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X198 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X199 BND2A BG2 w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X200 w_18800_59904# w_18800_59904# w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X201 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X202 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X203 OUT BNB_CASCN BND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X204 a_41880_5440# a_44640_6080# VDD ppolyf_u r_width=1u r_length=12.2u
+X205 ND1C NB_CASCN NA VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X206 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X207 VDD VDD VDD ppolyf_u r_width=1u r_length=12.2u
+X208 NB_CASCN VSS cap_mim_2f0_m4m5_noshield c_width=62.5u c_length=40u
+X209 a_2800_53516# a_2800_53516# w_12000_55916# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X210 VDD VDD VDD VDD pfet_03v3 ad=1.5p pd=5u as=0 ps=0 w=1.5u l=0.5u
+X211 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X212 BND1A BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X213 BND2C BNB_CASCN OUT VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X214 BND1A CHBR BND1C VSS nfet_03v3 ad=1p pd=3u as=1p ps=4u w=1u l=0.5u
+X215 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X216 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X217 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X218 a_2880_4080# a_7757_5320# VDD ppolyf_u r_width=4u r_length=22.785u
+X219 a_41880_5440# a_44640_4800# VDD ppolyf_u r_width=1u r_length=12.2u
+X220 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X221 a_31480_4160# a_34240_3520# VDD ppolyf_u r_width=1u r_length=12.2u
+X222 VSS a_32200_48472# a_32200_48472# VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=0.5u
+X223 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X224 a_14800_53516# w_12000_55916# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X225 a_31480_8000# a_34240_7360# VDD ppolyf_u r_width=1u r_length=12.2u
+X226 w_12000_55916# a_2800_53516# a_2800_53516# w_12000_55916# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X227 PB_TAIL PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X228 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X229 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X230 a_36680_5440# a_39440_6080# VDD ppolyf_u r_width=1u r_length=12.2u
+X231 a_6000_40892# NA MID w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X232 a_41880_4160# a_44640_4800# VDD ppolyf_u r_width=1u r_length=12.2u
+X233 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X234 BPB_TAIL BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X235 a_31480_2880# a_34240_3520# VDD ppolyf_u r_width=1u r_length=12.2u
+X236 VDD VDD VDD VDD pfet_03v3 ad=1.5p pd=5u as=0 ps=0 w=1.5u l=0.5u
+X237 OUT a_2800_53516# a_14800_53516# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X238 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X239 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X240 MID NA a_6000_40892# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X241 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X242 VDD w_3000_40052# a_6000_40892# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X243 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X244 VDD w_3000_40052# w_3000_40052# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X245 a_36680_5440# a_39440_4800# VDD ppolyf_u r_width=1u r_length=12.2u
+X246 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X247 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X248 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X249 w_18800_59904# BG1 BND1A w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X250 a_26280_4160# a_29040_3520# VDD ppolyf_u r_width=1u r_length=12.2u
+X251 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X252 INN CHP G1 VDD pfet_03v3 ad=1.5p pd=5u as=1.5p ps=3.5u w=1.5u l=0.5u
+X253 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X254 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X255 a_26280_8000# a_29040_7360# VDD ppolyf_u r_width=1u r_length=12.2u
+X256 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X257 ND1C NB_CASCN NA VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X258 w_3000_40052# w_3000_40052# w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=0.32n ps=0.464m w=10u l=2u
+X259 ND1C CHBR_B ND2A VSS nfet_03v3 ad=1p pd=4u as=1p ps=3u w=1u l=0.5u
+X260 VSS BPB_FOLD BPB_FOLD VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X261 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X262 w_12000_55916# w_12000_55916# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X263 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X264 a_36680_4160# a_39440_4800# VDD ppolyf_u r_width=1u r_length=12.2u
+X265 a_26280_2880# a_29040_3520# VDD ppolyf_u r_width=1u r_length=12.2u
+X266 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X267 PB_FOLD PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X268 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X269 VDD w_12000_55916# a_14800_53516# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X270 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X271 G2 CHP_B INN VDD pfet_03v3 ad=1.5p pd=3.5u as=1.5p ps=5u w=1.5u l=0.5u
+X272 w_12000_55916# a_2800_53516# a_2800_53516# w_12000_55916# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X273 OUT BNB_CASCN BND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X274 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X275 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X276 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X277 VDD VDD VDD ppolyf_u r_width=4u r_length=22.785u
+X278 a_2880_4080# a_7757_2840# VDD ppolyf_u r_width=4u r_length=22.785u
+X279 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X280 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X281 w_18800_59904# BG1 BND1A w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X282 ND1C NB_CASCN NA VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X283 OUT a_2800_53516# a_14800_53516# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X284 BND2C BNB_CASCN OUT VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X285 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X286 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X287 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X288 VSS BPB_FOLD BND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X289 w_18800_59904# BG2 BND2A w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X290 MID NA a_6000_40892# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X291 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X292 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X293 w_3000_40052# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X294 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X295 BND2A BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X296 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X297 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X298 OUT BNB_CASCN BND2C VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X299 a_14800_53516# a_2800_53516# OUT w_12000_55916# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X300 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X301 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X302 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X303 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X304 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X305 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X306 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X307 a_6000_40892# NA MID w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X308 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X309 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X310 BND2C BNB_CASCN OUT VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X311 VDD w_12000_55916# a_14800_53516# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X312 a_5000_18680# ND1A ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X313 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X314 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X315 a_2800_53516# a_2800_53516# w_12000_55916# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X316 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X317 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X318 VDD PB_TAIL PB_TAIL VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X319 MID NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X320 VDD VDD VDD VDD pfet_03v3 ad=1.5p pd=5u as=0 ps=0 w=1.5u l=0.5u
+X321 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X322 NA NA w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X323 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X324 MID NA a_6000_40892# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X325 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X326 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X327 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X328 VDD BPB_TAIL BPB_TAIL VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X329 OUT CHP BG1 VDD pfet_03v3 ad=1.5p pd=5u as=1.5p ps=3.5u w=1.5u l=0.5u
+X330 INN CHN_B G1 VSS nfet_03v3 ad=1.5p pd=5u as=1.5p ps=3.5u w=1.5u l=0.5u
+X331 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X332 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X333 BND1A BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X334 ND2C NB_CASCN MID VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X335 VDD VDD VDD ppolyf_u r_width=4u r_length=22.785u
+X336 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X337 w_3000_40052# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X338 BND1C CHBR_B BND2A VSS nfet_03v3 ad=1p pd=4u as=1p ps=3u w=1u l=0.5u
+X339 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X340 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X341 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X342 VDD w_3000_40052# w_3000_40052# VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X343 BND2A BG2 w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X344 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=1u
+X345 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X346 NT NT NT NT pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X347 MID NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=3u
+X348 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X349 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X350 VDD w_3000_40052# a_6000_40892# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X351 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X352 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X353 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X354 BND2A BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X355 a_14800_53516# a_2800_53516# OUT w_12000_55916# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X356 BG2 CHP_B OUT VDD pfet_03v3 ad=1.5p pd=3.5u as=1.5p ps=5u w=1.5u l=0.5u
+X357 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X358 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X359 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X360 ND2C NB_CASCN MID VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X361 a_6000_40892# NA MID w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X362 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X363 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X364 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=8u
+X365 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X366 VSS BPB_FOLD BND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X367 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X368 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=8u
+X369 w_12000_55916# w_12000_55916# VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X370 a_2800_53516# a_2800_53516# w_12000_55916# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X371 w_18800_59904# w_18800_59904# w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X372 NA NA w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X373 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X374 VDD VDD VDD ppolyf_u r_width=1u r_length=12.2u
+X375 INP CHN_B G2 VSS nfet_03v3 ad=1.5p pd=5u as=1.5p ps=3.5u w=1.5u l=0.5u
+X376 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=8u
+X377 a_31480_6720# a_34240_7360# VDD ppolyf_u r_width=1u r_length=12.2u
+X378 NT NT NT NT pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X379 BND2A BG2 w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X380 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X381 NB_CASCN VSS cap_mim_2f0_m4m5_noshield c_width=62.5u c_length=40u
+X382 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X383 BND1A BG1 w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X384 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X385 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X386 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X387 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X388 a_6000_40892# NA MID w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X389 a_31480_2880# a_34240_2240# VDD ppolyf_u r_width=1u r_length=12.2u
+X390 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X391 ND1A G1 NT NT pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X392 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X393 a_31480_6720# a_34240_6080# VDD ppolyf_u r_width=1u r_length=12.2u
+X394 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X395 a_5000_48472# BND1A BND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X396 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X397 OUT a_2800_53516# a_14800_53516# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X398 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X399 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X400 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=1u
+X401 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X402 VDD VDD VDD VDD pfet_03v3 ad=1.5p pd=5u as=0 ps=0 w=1.5u l=0.5u
+X403 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X404 MID NA a_6000_40892# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X405 a_7757_5320# a_15597_2840# VDD ppolyf_u r_width=4u r_length=22.785u
+X406 a_6000_40892# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X407 NA NA w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X408 a_32200_18680# ND2A ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X409 w_12000_55916# w_12000_55916# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X410 VDD VDD VDD ppolyf_u r_width=1u r_length=12.2u
+X411 OUT CHN_B BG1 VSS nfet_03v3 ad=1.5p pd=5u as=1.5p ps=3.5u w=1.5u l=0.5u
+X412 a_26280_6720# a_29040_7360# VDD ppolyf_u r_width=1u r_length=12.2u
+X413 a_6000_40892# NA MID w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X414 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X415 a_41880_4160# a_44640_3520# VDD ppolyf_u r_width=1u r_length=12.2u
+X416 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X417 w_12000_55916# w_12000_55916# w_12000_55916# w_12000_55916# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X418 a_26280_2880# a_29040_2240# VDD ppolyf_u r_width=1u r_length=12.2u
+X419 NXB a_44640_7360# VDD ppolyf_u r_width=1u r_length=12.2u
+X420 MID NB_CASCN ND2C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X421 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X422 a_26280_6720# a_29040_6080# VDD ppolyf_u r_width=1u r_length=12.2u
+X423 a_10720_5320# a_15597_2840# VDD ppolyf_u r_width=4u r_length=22.785u
+X424 w_18800_59904# BG1 BND1A w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X425 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X426 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X427 a_6000_40892# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X428 w_18800_59904# BG2 BND2A w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X429 a_2800_53516# BNB_CASCN BND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X430 a_41880_2880# a_44640_3520# VDD ppolyf_u r_width=1u r_length=12.2u
+X431 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X432 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X433 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X434 w_12000_55916# a_2800_53516# a_2800_53516# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X435 ND2C NB_CASCN MID VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X436 BNB_CASCN a_34240_2240# VDD ppolyf_u r_width=1u r_length=12.2u
+X437 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X438 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X439 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X440 w_3000_40052# w_3000_40052# VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X441 BND1C BNB_CASCN a_2800_53516# VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X442 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X443 OUT a_2800_53516# a_14800_53516# w_12000_55916# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X444 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X445 ND2C CHBR_B ND1A VSS nfet_03v3 ad=1p pd=4u as=1p ps=3u w=1u l=0.5u
+X446 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X447 a_36680_4160# a_39440_3520# VDD ppolyf_u r_width=1u r_length=12.2u
+X448 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X449 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X450 MID NA a_6000_40892# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X451 VDD VDD VDD ppolyf_u r_width=1u r_length=12.2u
+X452 BNXB a_39440_7360# VDD ppolyf_u r_width=1u r_length=12.2u
+X453 VSS PB_FOLD PB_FOLD VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X454 MID CHN_B BG2 VSS nfet_03v3 ad=1.5p pd=5u as=1.5p ps=3.5u w=1.5u l=0.5u
+X455 G2 CHN INN VSS nfet_03v3 ad=1.5p pd=3.5u as=1.5p ps=5u w=1.5u l=0.5u
+X456 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X457 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X458 VDD VDD VDD VDD pfet_03v3 ad=1.5p pd=5u as=0 ps=0 w=1.5u l=0.5u
+X459 VDD VDD VDD ppolyf_u r_width=4u r_length=22.785u
+X460 VDD PB_BIAS PB_BIAS VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X461 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X462 a_36680_2880# a_39440_3520# VDD ppolyf_u r_width=1u r_length=12.2u
+X463 NB_CASCN a_29040_2240# VDD ppolyf_u r_width=1u r_length=12.2u
+X464 BNB_CASCN VSS cap_mim_2f0_m4m5_noshield c_width=62.5u c_length=40u
+X465 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X466 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X467 w_18800_59904# BG2 BND2A w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X468 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=1u
+X469 VDD BPB_BIAS BNB_CASCN VDD pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X470 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=0.5u
+X471 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X472 BND2A BPB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X473 PB_TAIL PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X474 NA NB_CASCN ND1C VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=3u
+X475 w_3000_40052# w_3000_40052# w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X476 NA NA w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X477 a_32200_48472# BND2A BND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=0.5u
+X478 VDD VDD VDD ppolyf_u r_width=1u r_length=12.2u
+X479 VSS BPB_FOLD BND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X480 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X481 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X482 BPB_BIAS BPB_BIAS VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X483 ND1C NB_CASCN NA VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X484 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X485 NT G2 ND2A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X486 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X487 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X488 w_3000_40052# NA NA w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=2u
+X489 BNB_CASCN VSS cap_mim_2f0_m4m5_noshield c_width=62.5u c_length=40u
+X490 VSS BNXB BNXB VSS nfet_03v3 ad=10p pd=22u as=10p ps=22u w=10u l=8u
+X491 VDD w_3000_40052# w_3000_40052# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X492 VDD w_3000_40052# a_6000_40892# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X493 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=6u
+X494 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X495 VDD VDD VDD ppolyf_u r_width=4u r_length=22.785u
+X496 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X497 VIN INN VDD ppolyf_u r_width=4u r_length=22.225u
+X498 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X499 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=3u
+X500 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X501 MID NA a_6000_40892# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X502 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X503 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X504 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X505 ND2A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X506 VSS BPB_FOLD BND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X507 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X508 VSS PB_FOLD ND2A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X509 VDD BPB_TAIL w_18800_59904# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X510 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X511 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X512 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X513 a_6000_40892# NA MID w_3000_40052# pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X514 VSS VSS VSS VSS nfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=6u
+X515 BND2A BG2 w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X516 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=1u
+X517 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X518 VDD w_3000_40052# a_6000_40892# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X519 BND1A BG1 w_18800_59904# w_18800_59904# pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X520 NT PB_TAIL VDD VDD pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=1u
+X521 BND2C CHBR_B BND1A VSS nfet_03v3 ad=1p pd=4u as=1p ps=3u w=1u l=0.5u
+X522 VDD PB_TAIL PB_TAIL VDD pfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=2u
+X523 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X524 NA NA w_3000_40052# w_3000_40052# pfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=2u
+X525 a_10720_5320# a_23437_2840# VDD ppolyf_u r_width=4u r_length=22.785u
+X526 VDD w_3000_40052# w_3000_40052# VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X527 BG2 CHN OUT VSS nfet_03v3 ad=1.5p pd=3.5u as=1.5p ps=5u w=1.5u l=0.5u
+X528 VDD VDD VDD VDD pfet_03v3 ad=1.5p pd=5u as=0 ps=0 w=1.5u l=0.5u
+X529 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X530 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X531 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X532 ND1A G1 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X533 ND2A G2 NT NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X534 VDD VDD VDD VDD pfet_03v3 ad=10p pd=22u as=0 ps=0 w=10u l=2u
+X535 VDD PB_TAIL NT VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+X536 ND1C NB_CASCN NA VSS nfet_03v3 ad=10p pd=12u as=10p ps=22u w=10u l=3u
+X537 ND1A PB_FOLD VSS VSS nfet_03v3 ad=10p pd=22u as=10p ps=12u w=10u l=6u
+X538 NT G1 ND1A NT pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=2u
+X539 VSS PB_FOLD ND1A VSS nfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=6u
+X540 w_18800_59904# BPB_TAIL VDD VDD pfet_03v3 ad=10p pd=12u as=10p ps=12u w=10u l=1u
+C0 w_18800_59904# w_12000_55916# 0.57676f
+C1 w_18800_59904# a_2800_53516# 0.28017f
+C2 w_18800_59904# a_14800_53516# 1.15577f
+C3 w_18800_59904# VDD 14.7663f
+C4 w_18800_59904# BPB_FOLD 0.65904f
+C5 w_18800_59904# BG1 24.014f
+C6 w_18800_59904# BG2 13.6422f
+C7 w_18800_59904# BPB_TAIL 30.6651f
+C8 w_18800_59904# BND1A 6.94942f
+C9 w_18800_59904# BND2A 14.5615f
+C10 w_18800_59904# OUT 0.34607f
+C11 w_18800_59904# INN 2.73279f
+C12 w_12000_55916# a_2800_53516# 23.7641f
+C13 w_12000_55916# a_14800_53516# 15.0297f
+C14 w_12000_55916# VDD 37.168f
+C15 w_12000_55916# BPB_FOLD 0.12365f
+C16 w_12000_55916# BNB_CASCN 0.72082f
+C17 w_12000_55916# OUT 6.67921f
+C18 w_12000_55916# BND2C 0.75438f
+C19 w_12000_55916# BND1C 0.75576f
+C20 w_12000_55916# CHP 0.14499f
+C21 w_3000_40052# a_6000_40892# 15.4929f
+C22 w_3000_40052# VDD 40.6603f
+C23 w_3000_40052# OUT 0.35205f
+C24 w_3000_40052# MID 8.64412f
+C25 w_3000_40052# PB_TAIL 0.39035f
+C26 w_3000_40052# NA 63.3835f
+C27 w_3000_40052# ND2C 0.14344f
+C28 w_3000_40052# INN 0.60031f
+C29 a_2800_53516# a_14800_53516# 4.13337f
+C30 a_2800_53516# VDD 2.30364f
+C31 a_2800_53516# BNB_CASCN 19.9457f
+C32 a_2800_53516# OUT 6.74056f
+C33 a_2800_53516# BND2C 1.03062f
+C34 a_2800_53516# BND1C 0.76751f
+C35 a_14800_53516# VDD 3.20994f
+C36 a_14800_53516# BNB_CASCN 0.20858f
+C37 a_14800_53516# OUT 2.49555f
+C38 a_14800_53516# BND2C 0.21973f
+C39 a_14800_53516# BND1C 0.21987f
+C40 a_5000_48472# BND1A 1.68092f
+C41 a_5000_48472# BND1C 0.42892f
+C42 a_32200_48472# BND2A 2.11026f
+C43 a_32200_48472# BND1C 0.10534f
+C44 a_6000_40892# VDD 21.4941f
+C45 a_6000_40892# MID 19.6685f
+C46 a_6000_40892# NA 8.61954f
+C47 a_5000_18680# ND1C 0.42892f
+C48 a_5000_18680# ND1A 1.68099f
+C49 a_32200_18680# ND1C 0.10534f
+C50 a_32200_18680# ND2A 2.16335f
+C51 a_2880_4080# VDD 3.22952f
+C52 a_2880_4080# OUT 0.40361f
+C53 a_2880_4080# NB_CASCN 0.10846f
+C54 a_7757_5320# a_10720_5320# 3.24752f
+C55 a_7757_5320# VDD 4.49293f
+C56 a_7757_5320# NT 0.12996f
+C57 a_7757_5320# NB_CASCN 4.79208f
+C58 a_7757_5320# VIN 0.44043f
+C59 a_7757_2840# VDD 3.38045f
+C60 a_7757_2840# NB_CASCN 0.5608f
+C61 a_10720_5320# a_18560_4080# 0.39956f
+C62 a_10720_5320# VDD 4.20776f
+C63 a_10720_5320# NB_CASCN 2.85449f
+C64 a_10720_5320# INN 2.41985f
+C65 a_10720_5320# VIN 7.98129f
+C66 a_15597_2840# VDD 4.11698f
+C67 a_15597_2840# NB_CASCN 0.3263f
+C68 a_15597_2840# INN 0.23139f
+C69 a_18560_4080# VDD 3.23221f
+C70 a_18560_4080# NB_CASCN 0.49712f
+C71 a_23437_2840# VDD 3.38257f
+C72 a_23437_2840# NB_CASCN 0.502f
+C73 a_26280_8000# a_41880_6720# 0.24573f
+C74 a_26280_8000# a_41880_5440# 0.24573f
+C75 a_26280_8000# a_41880_4160# 0.24573f
+C76 a_26280_8000# a_41880_2880# 0.30719f
+C77 a_26280_8000# VDD 3.53154f
+C78 a_26280_8000# BNB_CASCN 1.29348f
+C79 a_26280_8000# NB_CASCN 1.44984f
+C80 a_26280_8000# NXB 1.21732f
+C81 a_26280_8000# INN 9.74248f
+C82 a_26280_8000# VIN 9.67497f
+C83 a_29040_7360# VDD 1.78558f
+C84 a_29040_7360# BNB_CASCN 0.11838f
+C85 a_26280_6720# VDD 1.62552f
+C86 a_26280_6720# NB_CASCN 0.51367f
+C87 a_29040_6080# VDD 1.70233f
+C88 a_29040_6080# BNB_CASCN 0.11838f
+C89 a_26280_5440# VDD 1.60344f
+C90 a_26280_5440# NB_CASCN 0.50837f
+C91 a_29040_4800# VDD 1.70233f
+C92 a_29040_4800# BNB_CASCN 0.11838f
+C93 a_26280_4160# VDD 1.60344f
+C94 a_26280_4160# NB_CASCN 0.50837f
+C95 a_29040_3520# VDD 1.70233f
+C96 a_29040_3520# BNB_CASCN 0.11838f
+C97 a_26280_2880# VDD 1.62552f
+C98 a_26280_2880# NB_CASCN 0.57513f
+C99 a_29040_2240# VDD 1.78558f
+C100 a_29040_2240# BNB_CASCN 0.11838f
+C101 a_31480_8000# a_36680_6720# 0.24573f
+C102 a_31480_8000# a_36680_5440# 0.24573f
+C103 a_31480_8000# a_36680_4160# 0.24573f
+C104 a_31480_8000# a_36680_2880# 0.30719f
+C105 a_31480_8000# VDD 3.44206f
+C106 a_31480_8000# NT 0.60053f
+C107 a_31480_8000# BNB_CASCN 6.76492f
+C108 a_31480_8000# BNXB 2.0288f
+C109 a_34240_7360# VDD 1.78558f
+C110 a_34240_7360# BNB_CASCN 0.28298f
+C111 a_31480_6720# VDD 1.63659f
+C112 a_31480_6720# BNB_CASCN 0.5152f
+C113 a_34240_6080# VDD 1.70233f
+C114 a_34240_6080# BNB_CASCN 0.28298f
+C115 a_31480_5440# VDD 1.61451f
+C116 a_31480_5440# BNB_CASCN 0.5099f
+C117 a_34240_4800# VDD 1.70233f
+C118 a_34240_4800# BNB_CASCN 0.28298f
+C119 a_31480_4160# VDD 1.61451f
+C120 a_31480_4160# BNB_CASCN 0.5099f
+C121 a_34240_3520# VDD 1.70233f
+C122 a_34240_3520# BNB_CASCN 0.28298f
+C123 a_31480_2880# VDD 1.63659f
+C124 a_31480_2880# BNB_CASCN 0.57667f
+C125 a_34240_2240# VDD 1.78558f
+C126 a_34240_2240# BNB_CASCN 0.28298f
+C127 a_39440_7360# VDD 1.78558f
+C128 a_39440_7360# BNB_CASCN 0.27546f
+C129 a_36680_6720# VDD 1.63659f
+C130 a_36680_6720# BNB_CASCN 0.26603f
+C131 a_39440_6080# VDD 1.70233f
+C132 a_39440_6080# BNB_CASCN 0.27546f
+C133 a_36680_5440# VDD 1.61451f
+C134 a_36680_5440# BNB_CASCN 0.26073f
+C135 a_39440_4800# VDD 1.70233f
+C136 a_39440_4800# BNB_CASCN 0.27546f
+C137 a_36680_4160# VDD 1.61451f
+C138 a_36680_4160# BNB_CASCN 0.26073f
+C139 a_39440_3520# VDD 1.70233f
+C140 a_39440_3520# BNB_CASCN 0.27546f
+C141 a_36680_2880# VDD 1.63659f
+C142 a_36680_2880# BNB_CASCN 0.26603f
+C143 a_39440_2240# VDD 1.78558f
+C144 a_39440_2240# BNB_CASCN 0.27546f
+C145 a_44640_7360# VDD 1.7837f
+C146 a_44640_7360# BNB_CASCN 0.27626f
+C147 a_41880_6720# VDD 1.63659f
+C148 a_41880_6720# BNB_CASCN 0.18624f
+C149 a_44640_6080# VDD 1.70045f
+C150 a_44640_6080# BNB_CASCN 0.27626f
+C151 a_41880_5440# VDD 1.61451f
+C152 a_41880_5440# BNB_CASCN 0.18094f
+C153 a_44640_4800# VDD 1.70045f
+C154 a_44640_4800# BNB_CASCN 0.27626f
+C155 a_41880_4160# VDD 1.61451f
+C156 a_41880_4160# BNB_CASCN 0.18094f
+C157 a_44640_3520# VDD 1.70045f
+C158 a_44640_3520# BNB_CASCN 0.27626f
+C159 a_41880_2880# VDD 1.63659f
+C160 a_41880_2880# BNB_CASCN 0.18624f
+C161 a_44640_2240# VDD 1.7837f
+C162 a_44640_2240# BNB_CASCN 0.27626f
+C163 VDD NT 45.5608f
+C164 VDD BPB_FOLD 1.06893f
+C165 VDD BG1 0.59863f
+C166 VDD BG2 16.7276f
+C167 VDD BPB_TAIL 64.3824f
+C168 VDD BND1A 0.62915f
+C169 VDD BND2A 0.55262f
+C170 VDD BNB_CASCN 39.5522f
+C171 VDD OUT 0.10024p
+C172 VDD BND2C 26.0648f
+C173 VDD BND1C 0.39699f
+C174 VDD BNXB 1.11503f
+C175 VDD CHN 0.25464f
+C176 VDD CHBR 0.24008f
+C177 VDD CHBR_B 0.24984f
+C178 VDD CHN_B 0.26712f
+C179 VDD MID 9.97532f
+C180 VDD CHP_B 54.7111f
+C181 VDD CHP 2.36353f
+C182 VDD PB_TAIL 0.12808p
+C183 VDD PB_BIAS 2.60189f
+C184 VDD BPB_BIAS 2.49875f
+C185 VDD PB_FOLD 3.11143f
+C186 VDD NB_CASCN 40.876f
+C187 VDD NA 8.36095f
+C188 VDD ND1C 0.86954f
+C189 VDD ND2C 24.2594f
+C190 VDD ND1A 0.44565f
+C191 VDD ND2A 3.60351f
+C192 VDD NXB 1.21583f
+C193 VDD INP 0.57849f
+C194 VDD G1 0.47647f
+C195 VDD INN 72.2534f
+C196 VDD G2 0.6265f
+C197 VDD VIN 1.69797f
+C198 NT BNB_CASCN 0.18447f
+C199 NT OUT 0.48461f
+C200 NT BNXB 0.96851f
+C201 NT MID 0.65854f
+C202 NT PB_TAIL 92.1931f
+C203 NT NB_CASCN 0.7875f
+C204 NT NA 1.89516f
+C205 NT ND1C 1.18534f
+C206 NT ND2C 0.97108f
+C207 NT ND1A 61.1781f
+C208 NT ND2A 18.6713f
+C209 NT NXB 0.10328f
+C210 NT G1 74.4532f
+C211 NT INN 4.19329f
+C212 NT G2 74.1894f
+C213 NT VIN 0.21763f
+C214 BPB_FOLD BG1 0.35562f
+C215 BPB_FOLD BG2 0.29444f
+C216 BPB_FOLD BPB_TAIL 0.86817f
+C217 BPB_FOLD BND1A 38.0589f
+C218 BPB_FOLD BND2A 37.2867f
+C219 BPB_FOLD BNB_CASCN 0.17445f
+C220 BPB_FOLD OUT 3.16709f
+C221 BPB_FOLD BND2C 0.22792f
+C222 BPB_FOLD BND1C 6.105f
+C223 BPB_FOLD PB_TAIL 0.22454f
+C224 BPB_FOLD PB_BIAS 0.21305f
+C225 BPB_FOLD BPB_BIAS 12.5615f
+C226 BPB_FOLD PB_FOLD 16.8647f
+C227 BPB_FOLD NB_CASCN 0.16506f
+C228 BPB_FOLD INP 2.7855f
+C229 BPB_FOLD INN 7.22184f
+C230 BG1 BG2 33.9401f
+C231 BG1 BPB_TAIL 0.75417f
+C232 BG1 BND1A 7.40311f
+C233 BG1 BND2A 5.66282f
+C234 BG1 OUT 0.77465f
+C235 BG1 BND2C 6.18999f
+C236 BG1 CHN 30.7835f
+C237 BG1 CHBR 0.11191f
+C238 BG1 CHBR_B 0.11409f
+C239 BG1 CHN_B 30.4618f
+C240 BG1 MID 0.33322f
+C241 BG1 CHP_B 1.04564f
+C242 BG1 CHP 2.52746f
+C243 BG1 INN 4.12175f
+C244 BG2 BPB_TAIL 1.07191f
+C245 BG2 BND1A 0.39348f
+C246 BG2 BND2A 34.5724f
+C247 BG2 OUT 0.66781f
+C248 BG2 BND2C 0.10006f
+C249 BG2 CHN 0.94104f
+C250 BG2 CHBR 0.11183f
+C251 BG2 CHBR_B 0.10954f
+C252 BG2 CHN_B 0.87104f
+C253 BG2 MID 0.29697f
+C254 BG2 CHP_B 1.19936f
+C255 BG2 CHP 21.1849f
+C256 BG2 INN 4.0669f
+C257 BPB_TAIL BND1A 0.6385f
+C258 BPB_TAIL BND2A 0.64292f
+C259 BPB_TAIL OUT 0.64264f
+C260 BPB_TAIL MID 4.26013f
+C261 BPB_TAIL PB_TAIL 3.84491f
+C262 BPB_TAIL PB_BIAS 12.6755f
+C263 BPB_TAIL BPB_BIAS 24.9478f
+C264 BPB_TAIL PB_FOLD 0.16814f
+C265 BPB_TAIL NB_CASCN 26.0648f
+C266 BPB_TAIL INN 6.81146f
+C267 BND1A BND2A 0.40508f
+C268 BND1A OUT 1.27633f
+C269 BND1A BND2C 29.2552f
+C270 BND1A BND1C 0.32632f
+C271 BND1A CHBR 0.7787f
+C272 BND1A CHBR_B 0.55601f
+C273 BND1A MID 0.14835f
+C274 BND1A PB_FOLD 9.89128f
+C275 BND1A INN 3.90012f
+C276 BND1A VIN 9.93178f
+C277 BND2A OUT 1.6406f
+C278 BND2A BND2C 0.2323f
+C279 BND2A BND1C 0.39043f
+C280 BND2A CHN 0.17247f
+C281 BND2A CHBR 0.95664f
+C282 BND2A CHBR_B 0.86371f
+C283 BND2A CHN_B 0.19312f
+C284 BND2A MID 0.15048f
+C285 BND2A CHP_B 0.17252f
+C286 BND2A CHP 0.17884f
+C287 BND2A INN 7.13413f
+C288 BNB_CASCN OUT 38.2653f
+C289 BNB_CASCN BND2C 5.33541f
+C290 BNB_CASCN BND1C 4.98136f
+C291 BNB_CASCN BNXB 46.6273f
+C292 BNB_CASCN PB_TAIL 0.10265f
+C293 BNB_CASCN BPB_BIAS 24.9787f
+C294 BNB_CASCN PB_FOLD 18.662f
+C295 BNB_CASCN NB_CASCN 2.94535f
+C296 BNB_CASCN ND2A 0.10524f
+C297 BNB_CASCN NXB 17.0532f
+C298 BNB_CASCN INN 8.08498f
+C299 BNB_CASCN VIN 0.28394f
+C300 OUT BND2C 1.66977f
+C301 OUT BND1C 32.7832f
+C302 OUT BNXB 0.18449f
+C303 OUT CHN 1.78907f
+C304 OUT CHBR 2.09541f
+C305 OUT CHBR_B 3.23756f
+C306 OUT CHN_B 30.3228f
+C307 OUT MID 0.60955f
+C308 OUT CHP_B 1.953f
+C309 OUT CHP 2.19441f
+C310 OUT PB_TAIL 0.29195f
+C311 OUT PB_BIAS 0.10431f
+C312 OUT BPB_BIAS 0.10381f
+C313 OUT PB_FOLD 0.21899f
+C314 OUT NB_CASCN 29.4349f
+C315 OUT NA 0.2992f
+C316 OUT ND1C 0.20662f
+C317 OUT ND2C 0.21148f
+C318 OUT ND1A 0.36617f
+C319 OUT ND2A 0.97563f
+C320 OUT NXB 0.163f
+C321 OUT INP 0.10323f
+C322 OUT G1 0.31239f
+C323 OUT INN 69.0963f
+C324 OUT G2 0.34965f
+C325 OUT VIN 4.15439f
+C326 BND2C BND1C 61.7223f
+C327 BND2C CHN 0.15452f
+C328 BND2C CHBR 1.38834f
+C329 BND2C CHBR_B 1.62365f
+C330 BND2C CHN_B 0.15264f
+C331 BND2C MID 0.92513f
+C332 BND2C CHP_B 0.14261f
+C333 BND2C CHP 6.18344f
+C334 BND2C INN 4.52947f
+C335 BND1C CHBR 31.6477f
+C336 BND1C CHBR_B 1.50305f
+C337 BND1C MID 0.15098f
+C338 BND1C INP 6.04593f
+C339 BND1C INN 4.82903f
+C340 BNXB ND2A 0.13782f
+C341 BNXB NXB 8.64804f
+C342 BNXB G1 0.11157f
+C343 BNXB INN 3.9671f
+C344 BNXB G2 0.14354f
+C345 CHN CHBR 0.1727f
+C346 CHN CHBR_B 27.7059f
+C347 CHN CHN_B 27.8342f
+C348 CHN MID 30.8907f
+C349 CHN CHP_B 0.18881f
+C350 CHN CHP 0.18651f
+C351 CHN ND2A 0.1324f
+C352 CHN NXB 0.11022f
+C353 CHN INP 31.3079f
+C354 CHN G1 30.2204f
+C355 CHN INN 9.40844f
+C356 CHN G2 0.92058f
+C357 CHBR CHBR_B 87.98f
+C358 CHBR CHN_B 0.19954f
+C359 CHBR MID 0.18251f
+C360 CHBR CHP_B 0.1665f
+C361 CHBR CHP 0.16598f
+C362 CHBR ND1C 31.569f
+C363 CHBR ND2C 1.30416f
+C364 CHBR ND1A 0.77934f
+C365 CHBR ND2A 0.91825f
+C366 CHBR NXB 0.11385f
+C367 CHBR INP 27.4425f
+C368 CHBR INN 4.86037f
+C369 CHBR_B CHN_B 0.17839f
+C370 CHBR_B MID 29.5588f
+C371 CHBR_B CHP_B 0.16733f
+C372 CHBR_B CHP 0.1664f
+C373 CHBR_B ND1C 1.49725f
+C374 CHBR_B ND2C 1.54192f
+C375 CHBR_B ND1A 0.55716f
+C376 CHBR_B ND2A 0.82421f
+C377 CHBR_B NXB 0.11225f
+C378 CHBR_B INP 29.9717f
+C379 CHBR_B INN 4.75997f
+C380 CHN_B MID 1.57608f
+C381 CHN_B CHP_B 28.1665f
+C382 CHN_B CHP 0.19512f
+C383 CHN_B ND2A 0.16624f
+C384 CHN_B NXB 0.11656f
+C385 CHN_B INP 1.61103f
+C386 CHN_B G1 29.8168f
+C387 CHN_B INN 38.0096f
+C388 CHN_B G2 0.86285f
+C389 MID CHP_B 1.61219f
+C390 MID CHP 1.56314f
+C391 MID PB_TAIL 11.7076f
+C392 MID PB_FOLD 0.1047f
+C393 MID NB_CASCN 12.4535f
+C394 MID NA 52.4756f
+C395 MID ND1C 31.0469f
+C396 MID ND2C 33.7456f
+C397 MID INN 12.9637f
+C398 CHP_B CHP 83.5007f
+C399 CHP_B ND2A 0.14071f
+C400 CHP_B NXB 0.11502f
+C401 CHP_B INP 1.64199f
+C402 CHP_B G1 0.99309f
+C403 CHP_B INN 9.5836f
+C404 CHP_B G2 1.18133f
+C405 CHP PB_FOLD 0.10249f
+C406 CHP ND2A 0.14509f
+C407 CHP NXB 23.9394f
+C408 CHP INP 1.59657f
+C409 CHP G1 0.75395f
+C410 CHP INN 9.79702f
+C411 CHP G2 1.17086f
+C412 PB_TAIL PB_BIAS 29.4571f
+C413 PB_TAIL BPB_BIAS 12.4691f
+C414 PB_TAIL PB_FOLD 0.26454f
+C415 PB_TAIL NB_CASCN 1.25925f
+C416 PB_TAIL NA 1.23326f
+C417 PB_TAIL ND1C 1.73685f
+C418 PB_TAIL ND2C 1.24547f
+C419 PB_TAIL ND2A 0.2817f
+C420 PB_TAIL INP 1.05775f
+C421 PB_TAIL INN 10.7953f
+C422 PB_BIAS BPB_BIAS 0.14636f
+C423 PB_BIAS PB_FOLD 0.16507f
+C424 PB_BIAS NB_CASCN 28.3258f
+C425 PB_BIAS INN 3.91714f
+C426 BPB_BIAS PB_FOLD 0.15128f
+C427 BPB_BIAS NB_CASCN 0.13601f
+C428 BPB_BIAS INN 3.91647f
+C429 PB_FOLD NB_CASCN 11.659f
+C430 PB_FOLD ND1A 44.4003f
+C431 PB_FOLD ND2A 42.6075f
+C432 PB_FOLD NXB 0.16804f
+C433 PB_FOLD INN 7.85324f
+C434 PB_FOLD G2 0.16889f
+C435 PB_FOLD VIN 0.537f
+C436 NB_CASCN NA 43.1706f
+C437 NB_CASCN ND1C 41.1703f
+C438 NB_CASCN ND2C 10.0825f
+C439 NB_CASCN ND2A 0.35188f
+C440 NB_CASCN NXB 8.28609f
+C441 NB_CASCN INN 33.815f
+C442 NB_CASCN VIN 23.462f
+C443 NA ND1C 3.46468f
+C444 NA ND2C 0.21176f
+C445 NA INN 10.8141f
+C446 ND1C ND2C 40.2014f
+C447 ND1C ND1A 0.29705f
+C448 ND1C ND2A 1.519f
+C449 ND1C NXB 0.11595f
+C450 ND1C INP 0.15406f
+C451 ND1C INN 7.96755f
+C452 ND1C G2 1.99621f
+C453 ND2C ND1A 29.6768f
+C454 ND2C ND2A 0.2714f
+C455 ND2C NXB 0.11854f
+C456 ND2C INP 10.8588f
+C457 ND2C INN 7.96953f
+C458 ND1A ND2A 9.07853f
+C459 ND1A NXB 0.1546f
+C460 ND1A INP 0.14909f
+C461 ND1A G1 73.3527f
+C462 ND1A INN 8.08265f
+C463 ND1A G2 2.10473f
+C464 ND2A NXB 0.2727f
+C465 ND2A INP 0.16514f
+C466 ND2A G1 5.23164f
+C467 ND2A INN 14.6124f
+C468 ND2A G2 91.50211f
+C469 ND2A VIN 0.10022f
+C470 NXB INP 0.11126f
+C471 NXB G1 0.14783f
+C472 NXB INN 4.06614f
+C473 NXB G2 19.0726f
+C474 INP G1 0.33564f
+C475 INP INN 4.04836f
+C476 INP G2 0.30029f
+C477 G1 INN 4.44666f
+C478 G1 G2 44.24f
+C479 INN G2 4.4781f
+C480 INN VIN 29.3892f
+C481 VIN VSS 30.7392f
+C482 G2 VSS 20.242f
+C483 INN VSS 0.21834p
+C484 G1 VSS 18.1558f
+C485 INP VSS 4.92346f
+C486 NXB VSS 9.45334f
+C487 ND2A VSS 29.9158f
+C488 ND1A VSS 77.5378f
+C489 ND2C VSS 7.22623f
+C490 ND1C VSS 7.11597f
+C491 NA VSS 55.2724f
+C492 NB_CASCN VSS 58.9194f
+C493 PB_FOLD VSS 0.13505p
+C494 BPB_BIAS VSS 3.26568f
+C495 PB_BIAS VSS 15.5565f
+C496 PB_TAIL VSS 23.9665f
+C497 CHP VSS 12.6072f
+C498 CHP_B VSS 6.36276f
+C499 MID VSS 14.1874f
+C500 CHN_B VSS 7.39984f
+C501 CHBR_B VSS 7.20806f
+C502 CHBR VSS 7.13327f
+C503 CHN VSS 7.10132f
+C504 BNXB VSS 56.914f
+C505 BND1C VSS 5.85173f
+C506 BND2C VSS 7.65846f
+C507 OUT VSS 41.685f
+C508 BNB_CASCN VSS 95.0871f
+C509 BND2A VSS 16.7978f
+C510 BND1A VSS 73.2194f
+C511 BPB_TAIL VSS 16.1982f
+C512 BG2 VSS 9.38198f
+C513 BG1 VSS 7.74815f
+C514 BPB_FOLD VSS 67.2122f
+C515 NT VSS 0.72098p
+C516 VDD VSS 2.07703p
+C517 a_41880_2880# VSS 0.15151f
+C518 a_41880_4160# VSS 0.15151f
+C519 a_41880_5440# VSS 0.15151f
+C520 a_41880_6720# VSS 0.15151f
+C521 a_36680_2880# VSS 0.10787f
+C522 a_36680_4160# VSS 0.10787f
+C523 a_36680_5440# VSS 0.10787f
+C524 a_36680_6720# VSS 0.10787f
+C525 a_31480_8000# VSS 1.56348f
+C526 a_29040_2240# VSS 0.17502f
+C527 a_26280_2880# VSS 0.11486f
+C528 a_29040_3520# VSS 0.17502f
+C529 a_26280_4160# VSS 0.11486f
+C530 a_29040_4800# VSS 0.17502f
+C531 a_26280_5440# VSS 0.11486f
+C532 a_29040_6080# VSS 0.17502f
+C533 a_26280_6720# VSS 0.11486f
+C534 a_29040_7360# VSS 0.17502f
+C535 a_26280_8000# VSS 1.66816f
+C536 a_23437_2840# VSS 0.23374f
+C537 a_18560_4080# VSS 0.23521f
+C538 a_15597_2840# VSS 0.51528f
+C539 a_10720_5320# VSS 1.91858f
+C540 a_7757_2840# VSS 0.23521f
+C541 a_7757_5320# VSS 1.67822f
+C542 a_2880_4080# VSS 0.34275f
+C543 a_32200_18680# VSS 2.43332f
+C544 a_5000_18680# VSS 1.67222f
+C545 a_6000_40892# VSS 2.2687f
+C546 a_32200_48472# VSS 2.40987f
+C547 a_5000_48472# VSS 1.67248f
+C548 a_14800_53516# VSS 2.79186f
+C549 a_2800_53516# VSS 26.273f
+C550 w_3000_40052# VSS 0.27616p
+C551 w_12000_55916# VSS 0.15548p
+C552 w_18800_59904# VSS 0.16263p
+.ends
+
