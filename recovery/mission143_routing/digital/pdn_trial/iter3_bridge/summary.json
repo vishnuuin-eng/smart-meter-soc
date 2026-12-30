@@ -1,0 +1,105 @@
+{
+ "VDD": {
+  "entries_capped": 504,
+  "by_type_region_layer": {
+   "('Shorts', 'digital_open', 'Metal4')": 40,
+   "('Shorts', 'pad_ring', 'Metal2')": 24,
+   "('Shorts', 'pad_ring', 'Metal3')": 24,
+   "('Shorts', 'pad_ring', 'Metal4')": 104,
+   "('Shorts', 'pad_ring', 'Metal5')": 176,
+   "('Unconnected instance', 'pad_ring', '-')": 99,
+   "('Unconnected shape', 'pad_ring', 'Metal4')": 9,
+   "('Unconnected shape', 'pad_ring', 'Metal5')": 28
+  }
+ },
+ "VSS": {
+  "entries_capped": 1342,
+  "by_type_region_layer": {
+   "('Shorts', 'digital_open', 'Metal4')": 80,
+   "('Shorts', 'pad_ring', 'Metal1')": 3,
+   "('Shorts', 'pad_ring', 'Metal2')": 24,
+   "('Shorts', 'pad_ring', 'Metal3')": 24,
+   "('Shorts', 'pad_ring', 'Metal4')": 24,
+   "('Shorts', 'pad_ring', 'Metal5')": 192,
+   "('Shorts', 'sram_macro', 'Metal1')": 96,
+   "('Unconnected instance', 'digital_open', '-')": 1,
+   "('Unconnected instance', 'pad_ring', '-')": 99,
+   "('Unconnected instance', 'sram_macro', '-')": 2,
+   "('Unconnected shape', 'pad_ring', 'Metal1')": 3,
+   "('Unconnected shape', 'pad_ring', 'Metal5')": 16,
+   "('Unconnected shape', 'sram_macro', 'Metal1')": 16,
+   "('Unconnected shape', 'sram_macro', 'Metal2')": 348,
+   "('Unconnected shape', 'sram_macro', 'Metal3')": 388,
+   "('Unconnected shape', 'sram_macro', 'Metal4')": 14,
+   "('Unconnected shape', 'sram_macro', 'Metal5')": 12
+  }
+ },
+ "VDD_net": {
+  "iterms": 91957,
+  "sboxes_by_layer": {
+   "Metal5": 81,
+   "Metal4": 130,
+   "Metal1": 371,
+   "Metal3": 24,
+   "Metal2": 24
+  },
+  "sbox_centres_in_analog": {},
+  "sbox_centres_in_efuse": 0
+ },
+ "VSS_net": {
+  "iterms": 91969,
+  "sboxes_by_layer": {
+   "Metal4": 128,
+   "Metal5": 82,
+   "Metal1": 370,
+   "Metal3": 24,
+   "Metal2": 24
+  },
+  "sbox_centres_in_analog": {},
+  "sbox_centres_in_efuse": 0
+ },
+ "AVDD_net": {
+  "iterms": 8,
+  "sboxes_by_layer": {
+   "Metal5": 6,
+   "Metal4": 6,
+   "Metal3": 6,
+   "Metal2": 6
+  },
+  "sbox_centres_in_analog": {
+   "Metal5": 6,
+   "Metal4": 6,
+   "Metal3": 6,
+   "Metal2": 6
+  },
+  "sbox_centres_in_efuse": 0
+ },
+ "AVSS_net": {
+  "iterms": 8,
+  "sboxes_by_layer": {
+   "Metal5": 6,
+   "Metal4": 6,
+   "Metal3": 6,
+   "Metal2": 6
+  },
+  "sbox_centres_in_analog": {
+   "Metal5": 6,
+   "Metal4": 6,
+   "Metal3": 6,
+   "Metal2": 6
+  },
+  "sbox_centres_in_efuse": 0
+ },
+ "u_pad_avdd": {
+  "DVDD": "u_pad_avdd.DVDD_RING",
+  "DVSS": "u_pad_avdd.DVSS_RING",
+  "VDD": "AVDD",
+  "VSS": "AVSS"
+ },
+ "u_pad_avss": {
+  "DVDD": "u_pad_avdd.DVDD_RING",
+  "DVSS": "u_pad_avdd.DVSS_RING",
+  "VDD": "AVDD",
+  "VSS": "AVSS"
+ }
+}
