@@ -1,0 +1,76 @@
+{
+ "VDD": {
+  "entries_capped": 20177,
+  "by_type_region_layer": {
+   "('Shorts', 'analog_env', 'Metal4')": 6,
+   "('Shorts', 'analog_env', 'Metal5')": 6,
+   "('Shorts', 'pad_ring', 'Metal2')": 24,
+   "('Shorts', 'pad_ring', 'Metal3')": 24,
+   "('Shorts', 'pad_ring', 'Metal4')": 24,
+   "('Shorts', 'pad_ring', 'Metal5')": 32,
+   "('Shorts', 'sram_macro', 'Metal3')": 61,
+   "('Unconnected instance', 'digital_open', '-')": 9539,
+   "('Unconnected instance', 'pad_ring', '-')": 107,
+   "('Unconnected instance', 'sram_channel', '-')": 344,
+   "('Unconnected instance', 'sram_macro', '-')": 10,
+   "('Unconnected shape', 'digital_open', 'Metal1')": 9595,
+   "('Unconnected shape', 'sram_channel', 'Metal1')": 405
+  }
+ },
+ "VSS": {
+  "entries_capped": 20262,
+  "by_type_region_layer": {
+   "('Shorts', 'pad_ring', 'Metal1')": 3,
+   "('Shorts', 'pad_ring', 'Metal2')": 24,
+   "('Shorts', 'pad_ring', 'Metal3')": 24,
+   "('Shorts', 'pad_ring', 'Metal4')": 24,
+   "('Shorts', 'pad_ring', 'Metal5')": 32,
+   "('Shorts', 'sram_macro', 'Metal1')": 96,
+   "('Shorts', 'sram_macro', 'Metal3')": 59,
+   "('Unconnected instance', 'digital_open', '-')": 9646,
+   "('Unconnected instance', 'sram_channel', '-')": 344,
+   "('Unconnected instance', 'sram_macro', '-')": 10,
+   "('Unconnected shape', 'digital_open', 'Metal1')": 9549,
+   "('Unconnected shape', 'sram_channel', 'Metal1')": 405,
+   "('Unconnected shape', 'sram_macro', 'Metal1')": 46
+  }
+ },
+ "VDD_net": {
+  "iterms": 91965,
+  "sboxes_by_layer": {
+   "Metal5": 61,
+   "Metal4": 107,
+   "Metal1": 371,
+   "Metal3": 24,
+   "Metal2": 24
+  },
+  "sbox_centres_in_analog": {},
+  "sbox_centres_in_efuse": 0
+ },
+ "VSS_net": {
+  "iterms": 91977,
+  "sboxes_by_layer": {
+   "Metal5": 61,
+   "Metal4": 104,
+   "Metal1": 370,
+   "Metal3": 24,
+   "Metal2": 24
+  },
+  "sbox_centres_in_analog": {},
+  "sbox_centres_in_efuse": 0
+ },
+ "AVDD_net": null,
+ "AVSS_net": null,
+ "u_pad_avdd": {
+  "DVDD": "u_pad_avdd.DVDD_RING",
+  "DVSS": "u_pad_avdd.DVSS_RING",
+  "VDD": "VDD",
+  "VSS": "VSS"
+ },
+ "u_pad_avss": {
+  "DVDD": "u_pad_avdd.DVDD_RING",
+  "DVSS": "u_pad_avdd.DVSS_RING",
+  "VDD": "VDD",
+  "VSS": "VSS"
+ }
+}
