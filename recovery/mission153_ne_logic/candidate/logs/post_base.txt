@@ -1,0 +1,16 @@
+p=10000000 gain=18022 ct=1000000 tt=1000000 -> p_cal=10999755 creep=0 tamper=0
+p=909090 gain=18022 ct=1000000 tt=0 -> p_cal=0 creep=1 tamper=0
+p=-10000000 gain=16384 ct=10000000 tt=1000000 -> p_cal=-10000000 creep=0 tamper=0
+p=-10000000 gain=16384 ct=10000001 tt=1000000 -> p_cal=0 creep=1 tamper=1
+p=281474976710655 gain=65535 ct=1125899906842623 tt=281474976710655 -> p_cal=0 creep=1 tamper=0
+p=-281474976710656 gain=65535 ct=0 tt=281474976710654 -> p_cal=-1125882726973440 creep=0 tamper=1
+p=-281474976710656 gain=1 ct=17179869184 tt=0 -> p_cal=-17179869184 creep=0 tamper=0
+p=281474976710655 gain=0 ct=1 tt=0 -> p_cal=0 creep=1 tamper=0
+p=1 gain=16383 ct=0 tt=0 -> p_cal=0 creep=0 tamper=1
+p=-1 gain=16385 ct=0 tt=1 -> p_cal=-2 creep=0 tamper=0
+p=0 gain=16384 ct=0 tt=0 -> p_cal=0 creep=0 tamper=0
+p=0 gain=16384 ct=1 tt=0 -> p_cal=0 creep=1 tamper=0
+p=140737488355328 gain=16384 ct=0 tt=0 -> p_cal=140737488355328 creep=0 tamper=0
+p=-140737488355328 gain=24576 ct=0 tt=0 -> p_cal=-211106232532992 creep=0 tamper=0
+DONE
+tb/tb_post_golden.v:34: $finish called at 2975000 (1ps)

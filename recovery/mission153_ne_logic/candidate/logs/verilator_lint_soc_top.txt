@@ -1,0 +1,33 @@
+%Warning-PINCONNECTEMPTY: rtl/soc_top.v:81:55: Cell pin connected by name with empty reference: 'sample_valid'
+   81 |                                  .sample_out(i_dec), .sample_valid());
+      |                                                       ^~~~~~~~~~~~
+                          ... For warning description see https://verilator.org/warn/PINCONNECTEMPTY?v=5.020
+                          ... Use "/* verilator lint_off PINCONNECTEMPTY */" and lint_on around source to disable this message.
+%Warning-PINCONNECTEMPTY: rtl/soc_top.v:83:56: Cell pin connected by name with empty reference: 'sample_valid'
+   83 |                                  .sample_out(in_dec), .sample_valid());
+      |                                                        ^~~~~~~~~~~~
+%Warning-WIDTHEXPAND: rtl/metrology_v4.v:65:19: Operator SUB expects 28 bits on the LHS, but LHS's VARREF 'x' generates 26 bits.
+                                              : ... note: In instance 'soc_top.u_met'
+   65 |             t = x - xp + y - leak;
+      |                   ^
+%Warning-WIDTHEXPAND: rtl/metrology_v4.v:65:19: Operator SUB expects 28 bits on the RHS, but RHS's VARREF 'xp' generates 26 bits.
+                                              : ... note: In instance 'soc_top.u_met'
+   65 |             t = x - xp + y - leak;
+      |                   ^
+%Warning-WIDTHEXPAND: rtl/metrology_v4.v:65:24: Operator ADD expects 28 bits on the RHS, but RHS's VARREF 'y' generates 26 bits.
+                                              : ... note: In instance 'soc_top.u_met'
+   65 |             t = x - xp + y - leak;
+      |                        ^
+%Warning-WIDTHEXPAND: rtl/metrology_v4.v:65:28: Operator SUB expects 28 bits on the RHS, but RHS's VARREF 'leak' generates 26 bits.
+                                              : ... note: In instance 'soc_top.u_met'
+   65 |             t = x - xp + y - leak;
+      |                            ^
+%Warning-WIDTHEXPAND: rtl/metrology_v4.v:144:37: Operator EQ expects 32 or 6 bits on the LHS, but LHS's VARREF 'dptr' generates 5 bits.
+                                               : ... note: In instance 'soc_top.u_met'
+  144 |                             if (dptr==QDELAY-1) filled <= 1;
+      |                                     ^~
+%Warning-WIDTHEXPAND: rtl/metrology_v4.v:145:42: Operator EQ expects 32 or 6 bits on the LHS, but LHS's VARREF 'dptr' generates 5 bits.
+                                               : ... note: In instance 'soc_top.u_met'
+  145 |                             dptr <= (dptr==QDELAY-1)? 0 : dptr+1;
+      |                                          ^~
+%Error: Exiting due to 8 warning(s)

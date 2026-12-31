@@ -1,0 +1,823 @@
+[04:07:05] INFO     Using existing run at 'RUN153' with the 'Chip'   flow.py:604
+                    flow.                                                       
+[04:07:05] VERBOSE  Using state at                                   flow.py:643
+                    '/home/hatch/workspace/goals/edge-ai-sensor-chip            
+                    -on-ihp-sg13g2/project/meter/recovery/mission153            
+                    _ne_logic/candidate/runs/RUN153/24-odb-addroutin            
+                    gobstructions/state_out.json'.                              
+[04:07:05] INFO     Starting…                                  sequential.py:339
+[04:07:05] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[04:07:05] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[04:07:05] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[04:07:05] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+[04:07:05] INFO     Skipping step 'Generate JSON Header'…      sequential.py:370
+[04:07:05] INFO     Skipping step 'Synthesis'…                 sequential.py:370
+[04:07:05] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:370
+[04:07:05] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:370
+[04:07:05] INFO     Skipping step 'Netlist Assign Statement    sequential.py:370
+                    Checker'…                                                   
+[04:07:05] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[04:07:05] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[04:07:05] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[04:07:05] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[04:07:05] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[04:07:05] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[04:07:05] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[04:07:05] INFO     Skipping step 'Pad Ring Generation'…       sequential.py:370
+[04:07:05] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[04:07:05] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[04:07:05] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[04:07:05] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[04:07:05] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[04:07:05] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[04:07:05] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[04:07:05] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[04:07:05] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+─────────────────────────────── Global Placement ───────────────────────────────
+[04:07:05] VERBOSE  Running 'OpenROAD.GlobalPlacement' at           step.py:1138
+                    'runs/RUN153/25-openroad-globalplacement'…                  
+[04:07:05] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN153/25-openroad-globalplacement/openro             
+                    ad-globalplacement.log'…                                    
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/runs/RUN153/24-odb-addroutingobstructions/ch
+ip_pads.odb'…                                                                   
+[04:07:06] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/chip_pads.sdc'…                             
+[04:07:06] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[04:07:06] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+[INFO] Setting signal min routing layer to: Metal2 and clock min routing layer  
+to Metal2.                                                                      
+[INFO] Setting signal max routing layer to: Metal5 and clock max routing layer  
+to Metal5.                                                                      
++ global_placement -density 0.35 -routability_driven -pad_right 0 -pad_left 0   
+-init_wirelength_coef 0.25                                                      
+[INFO GPL-0001] ---- Initialize GPL Main Data Structures                        
+[INFO GPL-0002] DBU: 2000                                                       
+[INFO GPL-0003] SiteSize: (  0.560  3.920 ) um                                  
+[INFO GPL-0004] CoreBBox: ( 380.240 380.240 ) ( 2919.840 2916.480 ) um          
+[INFO GPL-0016] Core area:                  6441035.104 um^2                    
+[INFO GPL-0036] Movable instances area:     964922.112 um^2                     
+[INFO GPL-0037] Total instances area:       2974322.579 um^2                    
+[INFO GPL-0035] Pin density area adjust:    143460.181 um^2                     
+[INFO GPL-0032] ---- Initialize Region: Top-level                               
+[INFO GPL-0006] Number of instances:             53842                          
+[INFO GPL-0007] Movable instances:               33103                          
+[INFO GPL-0008] Fixed instances:                 18946                          
+[INFO GPL-0009] Dummy instances:                  1793                          
+[INFO GPL-0010] Number of nets:                  33942                          
+[INFO GPL-0011] Number of pins:                 128715                          
+[INFO GPL-0012] Die BBox:       (  0.000  0.000 ) ( 3300.000 3300.000 ) um      
+[INFO GPL-0013] Placement BBox: ( 380.240 380.240 ) ( 2919.840 2916.480 ) um    
+[INFO GPL-0014] Region name: top-level.                                         
+[INFO GPL-0015] Region area:                6441035.104 um^2                    
+[INFO GPL-0017] Fixed instances area:       4166136.173 um^2                    
+[INFO GPL-0018] Movable instances area:     1108382.293 um^2                    
+[INFO GPL-0019] Utilization:                    48.722 %                        
+[INFO GPL-0020] Standard cells area:        1108382.293 um^2                    
+[INFO GPL-0021] Large instances area:            0.000 um^2                     
+[INFO GPL-0005] ---- Execute Conjugate Gradient Initial Placement.              
+[INFO GPL-0051] Source of initial instance position counters:                   
+        Odb location = 0        Core center = 33103     Region center = 0       
+[InitialPlace]  Iter: 1 conjugate gradient residual: 0.02355725 HPWL:           
+13265390820                                                                     
+[InitialPlace]  Iter: 2 conjugate gradient residual: 0.00037879 HPWL: 4834076788
+[InitialPlace]  Iter: 3 conjugate gradient residual: 0.00007013 HPWL: 4236049438
+[InitialPlace]  Iter: 4 conjugate gradient residual: 0.00002889 HPWL: 3791200461
+[InitialPlace]  Iter: 5 conjugate gradient residual: 0.00001962 HPWL: 3632354579
+[InitialPlace]  Iter: 6 conjugate gradient residual: 0.00001680 HPWL: 3548206333
+[InitialPlace]  Iter: 7 conjugate gradient residual: 0.00001529 HPWL: 3501305065
+[InitialPlace]  Iter: 8 conjugate gradient residual: 0.00002032 HPWL: 3468364983
+[InitialPlace]  Iter: 9 conjugate gradient residual: 0.00002370 HPWL: 3442283375
+[InitialPlace]  Iter: 10 conjugate gradient residual: 0.00001844 HPWL:          
+3418648246                                                                      
+[InitialPlace]  Iter: 11 conjugate gradient residual: 0.00022494 HPWL:          
+3398870249                                                                      
+[InitialPlace]  Iter: 12 conjugate gradient residual: 0.00001894 HPWL:          
+3433921384                                                                      
+[InitialPlace]  Iter: 13 conjugate gradient residual: 0.00001684 HPWL:          
+3399871378                                                                      
+[InitialPlace]  Iter: 14 conjugate gradient residual: 0.00001450 HPWL:          
+3385800280                                                                      
+[InitialPlace]  Iter: 15 conjugate gradient residual: 0.00001372 HPWL:          
+3378562526                                                                      
+[InitialPlace]  Iter: 16 conjugate gradient residual: 0.00002182 HPWL:          
+3372263256                                                                      
+[InitialPlace]  Iter: 17 conjugate gradient residual: 0.00001136 HPWL:          
+3367956565                                                                      
+[InitialPlace]  Iter: 18 conjugate gradient residual: 0.00002105 HPWL:          
+3363272662                                                                      
+[InitialPlace]  Iter: 19 conjugate gradient residual: 0.00001165 HPWL:          
+3359042867                                                                      
+[InitialPlace]  Iter: 20 conjugate gradient residual: 0.00002476 HPWL:          
+3355796590                                                                      
+[INFO GPL-0033] ---- Initialize Nesterov Region: Top-level                      
+[04:07:11] WARNING  [GPL-0302] Target density 0.3500 is too low  openroad.py:314
+                    for the available free area.                                
+Automatically adjusting to uniform density 0.4900.                              
+[INFO GPL-0023] Placement target density:       0.4900                          
+[INFO GPL-0024] Movable insts average area:     33.483 um^2                     
+[INFO GPL-0025] Ideal bin area:                 68.332 um^2                     
+[INFO GPL-0026] Ideal bin count:                 94260                          
+[INFO GPL-0027] Total bin area:             6441035.104 um^2                    
+[INFO GPL-0028] Bin count (X, Y):         256 ,    256                          
+[INFO GPL-0029] Bin size (W * H):       9.920 *  9.907 um                       
+[INFO GPL-0030] Number of bins:                  65536                          
+[INFO GPL-0084] ---- Execute Nesterov Global Placement.                         
+[INFO GPL-0031] HPWL: Half-Perimeter Wirelength                                 
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group             
+---------------------------------------------------------------                 
+        0 |   0.9954 |  9.851463e+05 |   +0.00% |  2.31e-17 |                   
+       10 |   0.9940 |  1.119132e+06 |  +13.60% |  3.72e-17 |                   
+       20 |   0.9940 |  1.148150e+06 |   +2.59% |  6.05e-17 |                   
+       30 |   0.9940 |  1.154638e+06 |   +0.57% |  9.85e-17 |                   
+       40 |   0.9939 |  1.157041e+06 |   +0.21% |  1.60e-16 |                   
+       50 |   0.9939 |  1.157830e+06 |   +0.07% |  2.61e-16 |                   
+       60 |   0.9940 |  1.157743e+06 |   -0.01% |  4.25e-16 |                   
+       70 |   0.9940 |  1.158262e+06 |   +0.04% |  6.93e-16 |                   
+       80 |   0.9941 |  1.159570e+06 |   +0.11% |  1.13e-15 |                   
+       90 |   0.9942 |  1.161186e+06 |   +0.14% |  1.84e-15 |                   
+      100 |   0.9942 |  1.162795e+06 |   +0.14% |  2.99e-15 |                   
+      110 |   0.9942 |  1.164316e+06 |   +0.13% |  4.88e-15 |                   
+      120 |   0.9943 |  1.165955e+06 |   +0.14% |  7.94e-15 |                   
+      130 |   0.9943 |  1.168389e+06 |   +0.21% |  1.29e-14 |                   
+      140 |   0.9943 |  1.172343e+06 |   +0.34% |  2.11e-14 |                   
+      150 |   0.9941 |  1.178976e+06 |   +0.57% |  3.43e-14 |                   
+      160 |   0.9939 |  1.190173e+06 |   +0.95% |  5.59e-14 |                   
+      170 |   0.9937 |  1.207805e+06 |   +1.48% |  9.09e-14 |                   
+      180 |   0.9933 |  1.234079e+06 |   +2.18% |  1.48e-13 |                   
+      190 |   0.9923 |  1.270744e+06 |   +2.97% |  2.40e-13 |                   
+      200 |   0.9915 |  1.322855e+06 |   +4.10% |  3.90e-13 |                   
+      210 |   0.9907 |  1.395737e+06 |   +5.51% |  6.33e-13 |                   
+      220 |   0.9895 |  1.501547e+06 |   +7.58% |  1.03e-12 |                   
+      230 |   0.9744 |  1.650516e+06 |   +9.92% |  1.66e-12 |                   
+      240 |   0.9543 |  1.849661e+06 |  +12.07% |  2.67e-12 |                   
+      250 |   0.9137 |  2.129617e+06 |  +15.14% |  4.28e-12 |                   
+      260 |   0.8806 |  2.295281e+06 |   +7.78% |  6.91e-12 |                   
+      270 |   0.8192 |  2.417345e+06 |   +5.32% |  1.12e-11 |                   
+      280 |   0.7577 |  2.487139e+06 |   +2.89% |  1.81e-11 |                   
+      290 |   0.7199 |  2.453673e+06 |   -1.35% |  2.95e-11 |                   
+      300 |   0.6942 |  2.444075e+06 |   -0.39% |  4.81e-11 |                   
+      310 |   0.6311 |  2.532956e+06 |   +3.64% |  7.80e-11 |                   
+      320 |   0.6067 |  2.529665e+06 |   -0.13% |  1.27e-10 |                   
+[INFO GPL-0038] Routability snapshot saved at iter = 323                        
+      322 |   0.5962 |  2.526662e+06 |          |           |                   
+      330 |   0.5501 |  2.575645e+06 |   +1.82% |  2.06e-10 |                   
+      340 |   0.4986 |  2.580710e+06 |   +0.20% |  3.35e-10 |                   
+      350 |   0.4609 |  2.579377e+06 |   -0.05% |  5.46e-10 |                   
+      360 |   0.4156 |  2.578089e+06 |   -0.05% |  8.88e-10 |                   
+      370 |   0.3817 |  2.602791e+06 |   +0.96% |  1.45e-09 |                   
+      380 |   0.3397 |  2.689407e+06 |   +3.33% |  2.32e-09 |                   
+      390 |   0.3072 |  2.816000e+06 |   +4.71% |  3.40e-09 |                   
+[INFO GPL-0040] Routability iteration: 1                                        
+[04:07:24] WARNING  [GRT-0281] Net clk has a large fanout of     openroad.py:314
+                    3658 terminals.                                             
+[04:07:24] WARNING  [GRT-0281] Net mclk has a large fanout of    openroad.py:314
+                    1077 terminals.                                             
+[04:07:24] WARNING  [GRT-0281] Net u_core.rst_n_c has a large    openroad.py:314
+                    fanout of 1638 terminals.                                   
+[04:07:24] WARNING  [GRT-0281] Net u_core.u_soc.u_meter.dsp_clk  openroad.py:314
+                    has a large fanout of 1620 terminals.                       
+[INFO GPL-0088] Tiles the placer can act on: 17981 of 153664 (11.70%)           
+[INFO GPL-0041] Total routing overflow: 206.6238                                
+[INFO GPL-0042] Number of overflowed tiles: 802 (4.46%)                         
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.7730                     
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.6427                     
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.4684                     
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.2280                     
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.7078       
+[INFO GPL-0048] Routing congestion (1.7078) lower than previous minimum (1e+30).
+Updating minimum.                                                               
+[INFO GPL-0086] Inflated area:               34668.723 um^2 (+3.13%)            
+[INFO GPL-0052] Placement target density:       0.4900                          
+[INFO GPL-0076] Removing fillers, count: Before: 185, After: 0 (-100.00%)       
+[INFO GPL-0077] Filler area (um^2)     : Before: 6318.220, After: 0.000         
+(-100.00%)                                                                      
+[INFO GPL-0078] Removed fillers count: 185, area removed: 6313.967 um^2.        
+Remaining area to be compensated by modifying density: 28354.754 um^2           
+[INFO GPL-0079] New target density: 0.5024623                                   
+[INFO GPL-0058] White space area:           2274898.931 um^2 (+0.00%)           
+[INFO GPL-0059] Movable instances area:     1143050.994 um^2 (+2.54%)           
+[INFO GPL-0060] Total filler area:               0.000 um^2 (-100.00%)          
+[INFO GPL-0061] Total non-inflated area:    1143051.014 um^2 (+2.54%)           
+[INFO GPL-0062] Total inflated area:        1177719.735 um^2 (+2.47%)           
+[INFO GPL-0063] New Target Density:             0.5025                          
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to
+snapshot.                                                                       
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group             
+---------------------------------------------------------------                 
+      400 |   0.5631 |  2.565280e+06 |   +0.00% |  1.85e-10 |                   
+      410 |   0.5228 |  2.576264e+06 |   +0.43% |  2.72e-10 |                   
+      420 |   0.4877 |  2.577727e+06 |   +0.06% |  4.01e-10 |                   
+      430 |   0.4545 |  2.570468e+06 |   -0.28% |  5.90e-10 |                   
+      440 |   0.4185 |  2.613301e+06 |   +1.67% |  8.68e-10 |                   
+      450 |   0.3883 |  2.704833e+06 |   +3.50% |  1.27e-09 |                   
+      460 |   0.3562 |  2.861794e+06 |   +5.80% |  1.86e-09 |                   
+      470 |   0.3217 |  3.051651e+06 |   +6.63% |  2.72e-09 |                   
+[INFO GPL-0040] Routability iteration: 2                                        
+[INFO GPL-0088] Tiles the placer can act on: 17877 of 153664 (11.63%)           
+[INFO GPL-0041] Total routing overflow: 156.6825                                
+[INFO GPL-0042] Number of overflowed tiles: 682 (3.81%)                         
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.6433                     
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.5176                     
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.3775                     
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.1674                     
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.5804       
+[INFO GPL-0048] Routing congestion (1.5804) lower than previous minimum (1.708).
+Updating minimum.                                                               
+[INFO GPL-0086] Inflated area:               33117.512 um^2 (+2.90%)            
+[INFO GPL-0052] Placement target density:       0.5025                          
+[INFO GPL-0076] Removing fillers, count: Before: 0, After: 0 (+0.00%)           
+[INFO GPL-0077] Filler area (um^2)     : Before: 0.000, After: 0.000 (+0.00%)   
+[INFO GPL-0078] Removed fillers count: 0, area removed: 0.000 um^2. Remaining   
+area to be compensated by modifying density: 33117.512 um^2                     
+[INFO GPL-0079] New target density: 0.5170201                                   
+[INFO GPL-0058] White space area:           2274898.931 um^2 (+0.00%)           
+[INFO GPL-0059] Movable instances area:     1176168.563 um^2 (+2.90%)           
+[INFO GPL-0060] Total filler area:               0.000 um^2 (+0.00%)            
+[INFO GPL-0061] Total non-inflated area:    1176168.526 um^2 (+2.90%)           
+[INFO GPL-0062] Total inflated area:        1209286.038 um^2 (+2.82%)           
+[INFO GPL-0063] New Target Density:             0.5170                          
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to
+snapshot.                                                                       
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group             
+---------------------------------------------------------------                 
+      480 |   0.5898 |  2.536660e+06 |   +0.00% |  1.59e-10 |                   
+      490 |   0.5444 |  2.608716e+06 |   +2.84% |  2.33e-10 |                   
+      500 |   0.4989 |  2.635207e+06 |   +1.02% |  3.43e-10 |                   
+      510 |   0.4698 |  2.652359e+06 |   +0.65% |  5.04e-10 |                   
+      520 |   0.4335 |  2.763462e+06 |   +4.19% |  7.40e-10 |                   
+      530 |   0.4047 |  2.939768e+06 |   +6.38% |  1.08e-09 |                   
+      540 |   0.3665 |  3.160172e+06 |   +7.50% |  1.58e-09 |                   
+      550 |   0.3352 |  3.306576e+06 |   +4.63% |  2.31e-09 |                   
+      560 |   0.3030 |  3.406911e+06 |   +3.03% |  3.39e-09 |                   
+[INFO GPL-0040] Routability iteration: 3                                        
+[INFO GPL-0088] Tiles the placer can act on: 17659 of 153664 (11.49%)           
+[INFO GPL-0041] Total routing overflow: 180.8148                                
+[INFO GPL-0042] Number of overflowed tiles: 681 (3.86%)                         
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.7380                     
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.6004                     
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.4400                     
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.1971                     
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.6692       
+[INFO GPL-0049] Routing congestion (1.6692) higher than minimum (1.5804).       
+Consecutive non-improvement count: 1.                                           
+[INFO GPL-0086] Inflated area:               34966.301 um^2 (+2.97%)            
+[INFO GPL-0052] Placement target density:       0.5170                          
+[INFO GPL-0076] Removing fillers, count: Before: 0, After: 0 (+0.00%)           
+[INFO GPL-0077] Filler area (um^2)     : Before: 0.000, After: 0.000 (+0.00%)   
+[INFO GPL-0078] Removed fillers count: 0, area removed: 0.000 um^2. Remaining   
+area to be compensated by modifying density: 34966.299 um^2                     
+[INFO GPL-0079] New target density: 0.5323906                                   
+[INFO GPL-0058] White space area:           2274898.931 um^2 (+0.00%)           
+[INFO GPL-0059] Movable instances area:     1211134.771 um^2 (+2.97%)           
+[INFO GPL-0060] Total filler area:               0.000 um^2 (+0.00%)            
+[INFO GPL-0061] Total non-inflated area:    1211134.825 um^2 (+2.97%)           
+[INFO GPL-0062] Total inflated area:        1246101.124 um^2 (+2.89%)           
+[INFO GPL-0063] New Target Density:             0.5324                          
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to
+snapshot.                                                                       
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group             
+---------------------------------------------------------------                 
+      570 |   0.5602 |  2.656065e+06 |   +0.00% |  1.99e-10 |                   
+      580 |   0.5211 |  2.726715e+06 |   +2.66% |  2.92e-10 |                   
+      590 |   0.4880 |  2.787788e+06 |   +2.24% |  4.30e-10 |                   
+      600 |   0.4461 |  2.933192e+06 |   +5.22% |  6.29e-10 |                   
+      610 |   0.4139 |  3.143834e+06 |   +7.18% |  9.18e-10 |                   
+      620 |   0.3815 |  3.337674e+06 |   +6.17% |  1.34e-09 |                   
+      630 |   0.3475 |  3.461567e+06 |   +3.71% |  1.96e-09 |                   
+      640 |   0.3154 |  3.541080e+06 |   +2.30% |  2.88e-09 |                   
+[INFO GPL-0040] Routability iteration: 4                                        
+[INFO GPL-0088] Tiles the placer can act on: 17492 of 153664 (11.38%)           
+[INFO GPL-0041] Total routing overflow: 116.1297                                
+[INFO GPL-0042] Number of overflowed tiles: 511 (2.92%)                         
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.6701                     
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.4937                     
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.3154                     
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.1097                     
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.5819       
+[INFO GPL-0049] Routing congestion (1.5819) higher than minimum (1.5804).       
+Consecutive non-improvement count: 2.                                           
+[INFO GPL-0086] Inflated area:               29444.973 um^2 (+2.43%)            
+[INFO GPL-0052] Placement target density:       0.5324                          
+[INFO GPL-0076] Removing fillers, count: Before: 0, After: 0 (+0.00%)           
+[INFO GPL-0077] Filler area (um^2)     : Before: 0.000, After: 0.000 (+0.00%)   
+[INFO GPL-0078] Removed fillers count: 0, area removed: 0.000 um^2. Remaining   
+area to be compensated by modifying density: 29444.972 um^2                     
+[INFO GPL-0079] New target density: 0.54533404                                  
+[INFO GPL-0058] White space area:           2274898.931 um^2 (+0.00%)           
+[INFO GPL-0059] Movable instances area:     1240579.834 um^2 (+2.43%)           
+[INFO GPL-0060] Total filler area:               0.000 um^2 (+0.00%)            
+[INFO GPL-0061] Total non-inflated area:    1240579.797 um^2 (+2.43%)           
+[INFO GPL-0062] Total inflated area:        1270024.769 um^2 (+2.37%)           
+[INFO GPL-0063] New Target Density:             0.5453                          
+[INFO GPL-0087] Routability end iteration: increase inflation and revert back to
+snapshot.                                                                       
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group             
+---------------------------------------------------------------                 
+      650 |   0.5790 |  2.666147e+06 |   +0.00% |  1.71e-10 |                   
+      660 |   0.5438 |  2.799205e+06 |   +4.99% |  2.50e-10 |                   
+      670 |   0.5010 |  2.917001e+06 |   +4.21% |  3.66e-10 |                   
+      680 |   0.4606 |  3.062480e+06 |   +4.99% |  5.36e-10 |                   
+      690 |   0.4264 |  3.267114e+06 |   +6.68% |  7.82e-10 |                   
+      700 |   0.3946 |  3.407468e+06 |   +4.30% |  1.14e-09 |                   
+      710 |   0.3572 |  3.525320e+06 |   +3.46% |  1.68e-09 |                   
+      720 |   0.3217 |  3.606311e+06 |   +2.30% |  2.46e-09 |                   
+[INFO GPL-0040] Routability iteration: 5                                        
+[INFO GPL-0088] Tiles the placer can act on: 17275 of 153664 (11.24%)           
+[INFO GPL-0041] Total routing overflow: 142.0451                                
+[INFO GPL-0042] Number of overflowed tiles: 517 (2.99%)                         
+[INFO GPL-0043] Average top 0.5% routing congestion: 1.7297                     
+[INFO GPL-0044] Average top 1.0% routing congestion: 1.5718                     
+[INFO GPL-0045] Average top 2.0% routing congestion: 1.3862                     
+[INFO GPL-0046] Average top 5.0% routing congestion: 1.1423                     
+[INFO GPL-0047] Routability iteration weighted routing congestion: 1.6508       
+[INFO GPL-0049] Routing congestion (1.6508) higher than minimum (1.5804).       
+Consecutive non-improvement count: 3.                                           
+[INFO GPL-0086] Inflated area:               34652.805 um^2 (+2.79%)            
+[INFO GPL-0052] Placement target density:       0.5453                          
+[INFO GPL-0076] Removing fillers, count: Before: 0, After: 0 (+0.00%)           
+[INFO GPL-0077] Filler area (um^2)     : Before: 0.000, After: 0.000 (+0.00%)   
+[INFO GPL-0078] Removed fillers count: 0, area removed: 0.000 um^2. Remaining   
+area to be compensated by modifying density: 34652.806 um^2                     
+[INFO GPL-0079] New target density: 0.5605667                                   
+[INFO GPL-0054] No improvement in routing congestion for 3 consecutive          
+iterations (limit is 3).                                                        
+[INFO GPL-0055] Reverting inflation values and target density from the iteration
+with minimum observed routing congestion.                                       
+[INFO GPL-0056] Minimum observed routing congestion: 1.5804                     
+[INFO GPL-0057] Target density at minimum routing congestion: 0.5025            
+[INFO GPL-0080] Restoring 0 previously removed fillers.                         
+[INFO GPL-0089] Routability finished. Reverting to minimal observed routing     
+congestion, could not reach target.                                             
+Iteration | Overflow |     HPWL (um) |  HPWL(%) |   Penalty | Group             
+---------------------------------------------------------------                 
+      730 |   0.5464 |  2.461977e+06 |   +0.00% |  1.53e-10 |                   
+      740 |   0.5177 |  2.537500e+06 |   +3.07% |  2.24e-10 |                   
+      750 |   0.4749 |  2.562222e+06 |   +0.97% |  3.29e-10 |                   
+      760 |   0.4491 |  2.553532e+06 |   -0.34% |  4.85e-10 |                   
+      770 |   0.4137 |  2.581640e+06 |   +1.10% |  7.14e-10 |                   
+      780 |   0.3848 |  2.644781e+06 |   +2.45% |  1.05e-09 |                   
+      790 |   0.3554 |  2.777569e+06 |   +5.02% |  1.54e-09 |                   
+      800 |   0.3194 |  2.955524e+06 |   +6.41% |  2.25e-09 |                   
+      810 |   0.2908 |  3.141750e+06 |   +6.30% |  3.28e-09 |                   
+      820 |   0.2582 |  3.317737e+06 |   +5.60% |  4.80e-09 |                   
+      830 |   0.2302 |  3.443223e+06 |   +3.78% |  7.02e-09 |                   
+      840 |   0.2046 |  3.492413e+06 |   +1.43% |  1.03e-08 |                   
+      850 |   0.1797 |  3.527714e+06 |   +1.01% |  1.52e-08 |                   
+      860 |   0.1581 |  3.544768e+06 |   +0.48% |  2.23e-08 |                   
+      870 |   0.1379 |  3.553473e+06 |   +0.25% |  3.29e-08 |                   
+      880 |   0.1181 |  3.560462e+06 |   +0.20% |  4.85e-08 |                   
+      890 |   0.1022 |  3.570277e+06 |   +0.28% |  7.13e-08 |                   
+      893 |   0.0987 |  3.569507e+06 |          |  8.33e-08 |                   
+---------------------------------------------------------------                 
+[INFO GPL-1001] Global placement finished at iteration 893                      
+[INFO GPL-1017] Routability mode iteration count: 479                           
+[INFO GPL-1005] Routability final weighted congestion: 2.7910                   
+[INFO GPL-1002] Placed Cell Area            1240579.7971                        
+[INFO GPL-1003] Available Free Area         2274898.9312                        
+[INFO GPL-1004] Minimum Feasible Density        0.4900 (cell_area / free_area)  
+[INFO GPL-1006]   Suggested Target Densities:                                   
+[INFO GPL-1007]     - For 90% usage of free space: 0.6059                       
+[INFO GPL-1008]     - For 80% usage of free space: 0.6817                       
+[INFO GPL-1011] Original area (um^2): 1108382.29                                
+[INFO GPL-1012] Total routability artificial inflation: 34668.72 (+3.13%)       
+[INFO GPL-1014] Final placement area: 1240579.80 (+11.93%)                      
+[INFO GPL-1018] Final HPWL (um): 3607266.24                                     
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[0\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[1\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[2\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[3\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b1             
+[INFO ODB-0403] 0 connections made, 26 conflicts skipped, use -force to connect.
+Updating metrics…                                                               
+Cell type report:                       Count         Area                      
+  Macro                                    12   1864962.64                      
+  Input pad                                11    288750.00                      
+  Input/output pad                         58   1522500.00                      
+  Power pad                                18    472500.00                      
+  Pad spacer                              509   1647525.00                      
+  Tap cell                              18271     80217.00                      
+  Tie cell                                626      5496.78                      
+  Inverter                                926      8131.02                      
+  Sequential cell                        6339    379517.15                      
+  Multi-Input combinational cell        25875    613136.92                      
+  Total                                 52645   6882736.51                      
+Writing OpenROAD database to                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/runs/RUN153/25-openroad-globalplacement/chip
+_pads.odb'…                                                                     
+Writing netlist to                                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/runs/RUN153/25-openroad-globalplacement/chip
+_pads.nl.v'…                                                                    
+Writing powered netlist to                                                      
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/runs/RUN153/25-openroad-globalplacement/chip
+_pads.pnl.v'…                                                                   
+Writing layout to                                                               
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/runs/RUN153/25-openroad-globalplacement/chip
+_pads.def'…                                                                     
+Writing timing constraints to                                                   
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/runs/RUN153/25-openroad-globalplacement/chip
+_pads.sdc'…                                                                     
+───────────────────────────── Write Verilog Header ─────────────────────────────
+[04:07:45] VERBOSE  Running 'Odb.WriteVerilogHeader' at             step.py:1138
+                    'runs/RUN153/26-odb-writeverilogheader'…                    
+[04:07:45] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN153/26-odb-writeverilogheader/odb-writ             
+                    everilogheader.log'…                                        
+───────────────────────── Power Grid Violation Checker ─────────────────────────
+[04:07:46] VERBOSE  Running 'Checker.PowerGridViolations' at        step.py:1138
+                    'runs/RUN153/27-checker-powergridviolations'…               
+[04:07:46] WARNING  49347 power grid violations (as reported by   checker.py:122
+                    OpenROAD PSM- you may ignore these if LVS                   
+                    passes) found.                                              
+─────────────────────── Static Timing Analysis (Mid-PnR) ───────────────────────
+[04:07:46] VERBOSE  Running 'OpenROAD.STAMidPNR' at                 step.py:1138
+                    'runs/RUN153/28-openroad-stamidpnr'…                        
+[04:07:46] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN153/28-openroad-stamidpnr/openroad-sta             
+                    midpnr.log'…                                                
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/runs/RUN153/25-openroad-globalplacement/chip
+_pads.odb'…                                                                     
+[04:07:47] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/chip_pads.sdc'…                             
+[04:07:47] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[04:07:47] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+──────────────────── Repair Design (Post-Global Placement) ─────────────────────
+[04:08:18] VERBOSE  Running 'OpenROAD.RepairDesignPostGPL' at       step.py:1138
+                    'runs/RUN153/29-openroad-repairdesignpostgpl'…              
+[04:08:18] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN153/29-openroad-repairdesignpostgpl/op             
+                    enroad-repairdesignpostgpl.log'…                            
+Reading timing models for corner max_ss_125C_3v00…                              
+Reading timing library for the 'max_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__ss_125C_3v00.lib'…                                           
+Reading timing library for the 'max_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__ss_125C_2v97.lib'…                                                           
+Reading timing library for the 'max_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__ss_125C_3v00.lib'…                                
+Reading timing models for corner nom_ss_125C_3v00…                              
+Reading timing library for the 'nom_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__ss_125C_3v00.lib'…                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_                
+                    mcu7t3v3__ss_125C_3v00.lib line 1, library                  
+                    gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00                       
+                    already exists.                                             
+Reading timing library for the 'nom_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__ss_125C_2v97.lib'…                                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_io/lib/gf180mcu_ocd_io__ss_125                
+                    C_2v97.lib line 17, library                                 
+                    gf180mcu_ocd_io__ss_125C_2v97 already                       
+                    exists.                                                     
+Reading timing library for the 'nom_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__ss_125C_3v00.lib'…                                
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sr                
+                    am__sram1024x8m8wm1__ss_125C_3v00.lib line                  
+                    34, library                                                 
+                    gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ss_12                
+                    5C_3v00 already exists.                                     
+Reading timing models for corner min_ff_n40C_3v60…                              
+Reading timing library for the 'min_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__ff_n40C_3v60.lib'…                                           
+Reading timing library for the 'min_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__ff_n40C_3v63.lib'…                                                           
+Reading timing library for the 'min_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__ff_n40C_3v60.lib'…                                
+Reading timing models for corner max_tt_025C_3v30…                              
+Reading timing library for the 'max_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'max_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'max_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_                
+                    mcu7t3v3__tt_025C_3v30.lib line 1, library                  
+                    gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30                       
+                    already exists.                                             
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_io/lib/gf180mcu_ocd_io__tt_025                
+                    C_3v30.lib line 17, library                                 
+                    gf180mcu_ocd_io__tt_025C_3v30 already                       
+                    exists.                                                     
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sr                
+                    am__sram1024x8m8wm1__tt_025C_3v30.lib line                  
+                    34, library                                                 
+                    gf180mcu_ocd_ip_sram__sram1024x8m8wm1__tt_02                
+                    5C_3v30 already exists.                                     
+Reading timing models for corner min_ss_125C_3v00…                              
+Reading timing library for the 'min_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__ss_125C_3v00.lib'…                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_                
+                    mcu7t3v3__ss_125C_3v00.lib line 1, library                  
+                    gf180mcu_as_sc_mcu7t3v3__ss_125C_3v00                       
+                    already exists.                                             
+Reading timing library for the 'min_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__ss_125C_2v97.lib'…                                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_io/lib/gf180mcu_ocd_io__ss_125                
+                    C_2v97.lib line 17, library                                 
+                    gf180mcu_ocd_io__ss_125C_2v97 already                       
+                    exists.                                                     
+Reading timing library for the 'min_ss_125C_3v00' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__ss_125C_3v00.lib'…                                
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sr                
+                    am__sram1024x8m8wm1__ss_125C_3v00.lib line                  
+                    34, library                                                 
+                    gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ss_12                
+                    5C_3v00 already exists.                                     
+Reading timing models for corner max_ff_n40C_3v60…                              
+Reading timing library for the 'max_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__ff_n40C_3v60.lib'…                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_                
+                    mcu7t3v3__ff_n40C_3v60.lib line 1, library                  
+                    gf180mcu_as_sc_mcu7t3v3__ff_n40C_3v60                       
+                    already exists.                                             
+Reading timing library for the 'max_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__ff_n40C_3v63.lib'…                                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_io/lib/gf180mcu_ocd_io__ff_n40                
+                    C_3v63.lib line 17, library                                 
+                    gf180mcu_ocd_io__ff_n40C_3v63 already                       
+                    exists.                                                     
+Reading timing library for the 'max_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__ff_n40C_3v60.lib'…                                
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sr                
+                    am__sram1024x8m8wm1__ff_n40C_3v60.lib line                  
+                    34, library                                                 
+                    gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ff_n4                
+                    0C_3v60 already exists.                                     
+Reading timing models for corner nom_ff_n40C_3v60…                              
+Reading timing library for the 'nom_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__ff_n40C_3v60.lib'…                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_                
+                    mcu7t3v3__ff_n40C_3v60.lib line 1, library                  
+                    gf180mcu_as_sc_mcu7t3v3__ff_n40C_3v60                       
+                    already exists.                                             
+Reading timing library for the 'nom_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__ff_n40C_3v63.lib'…                                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_io/lib/gf180mcu_ocd_io__ff_n40                
+                    C_3v63.lib line 17, library                                 
+                    gf180mcu_ocd_io__ff_n40C_3v63 already                       
+                    exists.                                                     
+Reading timing library for the 'nom_ff_n40C_3v60' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__ff_n40C_3v60.lib'…                                
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sr                
+                    am__sram1024x8m8wm1__ff_n40C_3v60.lib line                  
+                    34, library                                                 
+                    gf180mcu_ocd_ip_sram__sram1024x8m8wm1__ff_n4                
+                    0C_3v60 already exists.                                     
+Reading timing models for corner min_tt_025C_3v30…                              
+Reading timing library for the 'min_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_as_sc_mcu7t3v3/lib/gf180mcu_as_sc_                
+                    mcu7t3v3__tt_025C_3v30.lib line 1, library                  
+                    gf180mcu_as_sc_mcu7t3v3__tt_025C_3v30                       
+                    already exists.                                             
+Reading timing library for the 'min_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_io/lib/gf180mcu_ocd_io__tt_025                
+                    C_3v30.lib line 17, library                                 
+                    gf180mcu_ocd_io__tt_025C_3v30 already                       
+                    exists.                                                     
+Reading timing library for the 'min_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+[04:08:18] WARNING  [STA-1140]                                   openroad.py:314
+                    /home/hatch/workspace/pdk/gf180mcuD/libs.ref                
+                    /gf180mcu_ocd_ip_sram/lib/gf180mcu_ocd_ip_sr                
+                    am__sram1024x8m8wm1__tt_025C_3v30.lib line                  
+                    34, library                                                 
+                    gf180mcu_ocd_ip_sram__sram1024x8m8wm1__tt_02                
+                    5C_3v30 already exists.                                     
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/runs/RUN153/25-openroad-globalplacement/chip
+_pads.odb'…                                                                     
+[04:08:19] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission153_ne_logic/candidate/chip_pads.sdc'…                             
+[04:08:19] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[04:08:19] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+[INFO RSZ-0027] Inserted 0 gf180mcu_as_sc_mcu7t3v3__buff_2 input buffers.       
+[INFO RSZ-0028] Inserted 0 gf180mcu_as_sc_mcu7t3v3__buff_2 output buffers.      
++ repair_design -verbose -max_wire_length 0.0 -slew_margin 0.0 -cap_margin 0.0  
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining           
+---------------------------------------------------------------------           
+        0 |     +0.0% |       0 |       0 |             0 |     34052           
+     1000 |     +0.0% |       0 |      35 |            17 |     33052           
+     2000 |     +0.0% |       0 |      58 |            29 |     32052           
+     3000 |     +0.1% |       0 |     111 |            55 |     31052           
+     4000 |     +0.1% |       0 |     121 |            64 |     30052           
+     5000 |     +0.1% |       2 |     238 |           127 |     29052           
+     6000 |     +0.2% |       6 |     279 |           157 |     28052           
+     7000 |     +0.2% |       7 |     310 |           179 |     27052           
+     8000 |     +0.3% |      13 |     361 |           210 |     26052           
+     9000 |     +0.3% |      16 |     385 |           227 |     25052           
+    10000 |     +0.3% |      16 |     397 |           234 |     24052           
+    11000 |     +0.3% |      16 |     424 |           249 |     23052           
+    12000 |     +0.4% |      17 |     477 |           266 |     22052           
+    13000 |     +0.4% |      19 |     486 |           274 |     21052           
+    14000 |     +0.5% |      43 |     555 |           313 |     20052           
+    15000 |     +0.5% |      52 |     626 |           335 |     19052           
+    16000 |     +0.6% |      52 |     638 |           343 |     18052           
+    17000 |     +0.6% |      53 |     693 |           371 |     17052           
+    18000 |     +0.6% |      57 |     756 |           406 |     16052           
+    19000 |     +0.7% |      66 |     835 |           443 |     15052           
+    20000 |     +0.8% |      73 |     902 |           485 |     14052           
+    21000 |     +0.8% |      77 |     985 |           525 |     13052           
+    22000 |     +0.8% |      81 |    1007 |           539 |     12052           
+    23000 |     +0.9% |      84 |    1077 |           567 |     11052           
+    24000 |     +0.9% |      89 |    1127 |           590 |     10052           
+    25000 |     +0.9% |      89 |    1162 |           598 |      9052           
+    26000 |     +0.9% |      89 |    1170 |           600 |      8052           
+    27000 |     +1.0% |      90 |    1209 |           611 |      7052           
+    28000 |     +1.0% |      90 |    1273 |           621 |      6052           
+    29000 |     +1.0% |      91 |    1309 |           633 |      5052           
+    30000 |     +1.0% |      91 |    1309 |           633 |      4052           
+    31000 |     +1.1% |      96 |    1458 |           657 |      3052           
+    32000 |     +1.2% |      96 |    1488 |           667 |      2052           
+    33000 |     +1.3% |      97 |    1573 |           717 |      1052           
+    34000 |     +2.3% |      98 |    3707 |           764 |        52           
+    final |     +2.3% |      98 |    3707 |           764 |         0           
+---------------------------------------------------------------------           
+[INFO RSZ-0034] Found 622 slew violations.                                      
+[INFO RSZ-0035] Found 474 fanout violations.                                    
+[INFO RSZ-0036] Found 22 capacitance violations.                                
+[INFO RSZ-0039] Resized 98 instances.                                           
+[INFO RSZ-0038] Inserted 3707 buffers in 764 nets.                              
+[INFO RSZ-0504] Runtime: 58.86s                                                 
+[INFO RSZ-0042] Inserted 331 tie gf180mcu_as_sc_mcu7t3v3__tiel_4 instances.     
+[INFO RSZ-0042] Inserted 295 tie gf180mcu_as_sc_mcu7t3v3__tieh_4 instances.     
++ detailed_placement -max_displacement  500 100                                 
+[INFO DPL-0006] Core area: 6441035.10 um^2                                      
+[INFO DPL-0007] Movable instances area: 1033036.97 um^2                         
+[INFO DPL-0008] Fixed instances area within core: 1986292.45 um^2               
+[INFO DPL-0009] Utilization: 46.9%                                              
+[INFO DPL-0005] Diamond search max displacement: +/- 892 sites horizontally, +/-
+25 rows vertically.                                                             
+[INFO DPL-1102] Legalizing using negotiation legalizer.                         
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5  
+rows vertically                                                                 
+        Automatic search window extension enabled.                              
+        Search window extendable up to the max displacement cap of +/-892 sites,
++/-25 rows near walls.                                                          
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.                            
+[INFO DPL-0392] Negotiation cell height distribution (2 unique row-count(s)):   
+[INFO DPL-0393]   height 1 row(s): 55744 cells                                  
+[INFO DPL-0393]   height 133 row(s): 12 cells                                   
+          |      Total |  Illegal |  Illegal                                    
+Iteration | Violations |    Cells |    Sites                                    
+---------------------------------------------                                   
+        0 |      20215 |      2951 |     13384                                  
+        1 |      10493 |       933 |      4793                                  
+        2 |       6405 |       833 |      3998                                  
+        3 |       4826 |       768 |      3677                                  
+        4 |       4537 |       751 |      3516                                  
+        5 |       4031 |       691 |      3274                                  
+        6 |       3824 |       668 |      3132                                  
+        7 |       3674 |       638 |      2991                                  
+        8 |       3496 |       618 |      2857                                  
+        9 |       3351 |       601 |      2741                                  
+       10 |       3185 |       575 |      2590                                  
+       20 |       2262 |       432 |      1830                                  
+       30 |       1531 |       321 |      1192                                  
+       40 |        938 |       232 |       691                                  
+       50 |        620 |       168 |       452                                  
+       60 |        437 |       129 |       308                                  
+       70 |        298 |        98 |       200                                  
+       80 |        283 |        87 |       196                                  
+       90 |        201 |        75 |       126                                  
+      100 |        150 |        52 |        98                                  
+      110 |        105 |        37 |        68                                  
+      120 |         80 |        32 |        48                                  
+      130 |         77 |        27 |        50                                  
+      140 |         56 |        20 |        36                                  
+      150 |         52 |        20 |        32                                  
+      160 |         44 |        20 |        24                                  

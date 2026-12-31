@@ -1,0 +1,31 @@
+wrote repair_overhead_by_stage.csv 7 rows
+DPL30 NE reproduced: 15159 445215.1
+wrote instance_prefix_ne_vs_total.csv 8 rows
+wrote master_class_ne_vs_total.csv 10 rows
+wrote master_detail_ne_vs_total.csv 65 rows
+wrote excluded_from_headline_ne_vs_total.csv 7 rows
+wrote drive_strength_premium_vs_x2.csv 18 rows
+attribution fixpoint iterations: 38
+wrote hierarchy_cone_attribution_ne_vs_total.csv 22 rows
+wrote hierarchy_direct_driver_ne_vs_total.csv 21 rows
+wrote ne_module_x_master_class.csv 83 rows
+wrote ne_module_x_origin.csv 41 rows
+wrote flop_register_banks_ne_vs_total.csv 147 rows
+wrote meter_boot_subhierarchy_direct_driver.csv 3 rows
+{
+ "ne_area_dpl30": 445215.1,
+ "ne_n_dpl30": 15159,
+ "ne_region_area": 763855,
+ "ne_occ_pct": 58.29,
+ "target_remove_um2": 63400,
+ "ne_after_target": 381815.1,
+ "occ_after_target_pct": 49.99,
+ "logic_total_area": 1194803.5
+}
+{'stage': 'packed151_preplace', 'insts': 56029, 'logic_all_n': 37150, 'logic_all_area': 1121606.7, 'logic_placed_area': 41359.8, 'ne_n': 0, 'ne_area': 0, 'ne_occ_pct': 0.0, 'synth_flat_ne_area': 0.0, 'repair_buf_ne_n': 0, 'repair_buf_ne_area': 0, 'repair_buf_tot_area': 0, 'cts_ne_n': 0, 'cts_ne_area': 0, 'cts_tot_n': 0, 'hold_tot_n': 0, 'antenna_tot_n': 0, 'cts_tot_area': 0, 'hold_ne_area': 0, 'antenna_ne_n': 0, 'antenna_ne_area': 0, 'tie_ne_area': 0, 'tie_tot_area': 0, 'tap_ne_n': 5342, 'tap_ne_area': 23453.5, 'delta_vs_prev_resize_common': None, 'delta_vs_prev_new_names': None, 'delta_vs_prev_removed_names': None}
+{'stage': '24_GPL', 'insts': 56029, 'logic_all_n': 37150, 'logic_all_area': 1121606.7, 'logic_placed_area': 1121606.7, 'ne_n': 14088, 'ne_area': 428446.0, 'ne_occ_pct': 56.09, 'synth_flat_ne_area': 428446.0, 'repair_buf_ne_n': 0, 'repair_buf_ne_area': 0, 'repair_buf_tot_area': 0, 'cts_ne_n': 0, 'cts_ne_area': 0, 'cts_tot_n': 0, 'hold_tot_n': 0, 'antenna_tot_n': 0, 'cts_tot_area': 0, 'hold_ne_area': 0, 'antenna_ne_n': 0, 'antenna_ne_area': 0, 'tie_ne_area': 4768.0, 'tie_tot_area': 9799.4, 'tap_ne_n': 5342, 'tap_ne_area': 23453.5, 'delta_vs_prev_resize_common': 0.0, 'delta_vs_prev_new_names': 0, 'delta_vs_prev_removed_names': 0}
+{'stage': '28_repair_postGPL', 'insts': 59969, 'logic_all_n': 41090, 'logic_all_area': 1194803.5, 'logic_placed_area': 1194803.5, 'ne_n': 15159, 'ne_area': 445215.1, 'ne_occ_pct': 58.29, 'synth_flat_ne_area': 424617.5, 'repair_buf_ne_n': 1059, 'repair_buf_ne_area': 15952.5, 'repair_buf_tot_area': 71916.9, 'cts_ne_n': 0, 'cts_ne_area': 0, 'cts_tot_n': 0, 'hold_tot_n': 0, 'antenna_tot_n': 0, 'cts_tot_area': 0, 'hold_ne_area': 0, 'antenna_ne_n': 0, 'antenna_ne_area': 0, 'tie_ne_area': 4645.0, 'tie_tot_area': 9799.4, 'tap_ne_n': 5342, 'tap_ne_area': 23453.5, 'delta_vs_prev_resize_common': 1279.8, 'delta_vs_prev_new_names': 81716.3, 'delta_vs_prev_removed_names': 9799.4}
+{'stage': '30_DPL', 'insts': 59969, 'logic_all_n': 41090, 'logic_all_area': 1194803.5, 'logic_placed_area': 1194803.5, 'ne_n': 15159, 'ne_area': 445215.1, 'ne_occ_pct': 58.29, 'synth_flat_ne_area': 424617.5, 'repair_buf_ne_n': 1059, 'repair_buf_ne_area': 15952.5, 'repair_buf_tot_area': 71916.9, 'cts_ne_n': 0, 'cts_ne_area': 0, 'cts_tot_n': 0, 'hold_tot_n': 0, 'antenna_tot_n': 0, 'cts_tot_area': 0, 'hold_ne_area': 0, 'antenna_ne_n': 0, 'antenna_ne_area': 0, 'tie_ne_area': 4645.0, 'tie_tot_area': 9799.4, 'tap_ne_n': 5342, 'tap_ne_area': 23453.5, 'delta_vs_prev_resize_common': 0.0, 'delta_vs_prev_new_names': 0, 'delta_vs_prev_removed_names': 0}
+{'stage': '31_CTS', 'insts': 60910, 'logic_all_n': 42031, 'logic_all_area': 1235952.5, 'logic_placed_area': 1235952.5, 'ne_n': 15529, 'ne_area': 461635.2, 'ne_occ_pct': 60.43, 'synth_flat_ne_area': 424617.5, 'repair_buf_ne_n': 1059, 'repair_buf_ne_area': 15952.5, 'repair_buf_tot_area': 71916.9, 'cts_ne_n': 370, 'cts_ne_area': 16420.1, 'cts_tot_n': 941, 'hold_tot_n': 0, 'antenna_tot_n': 0, 'cts_tot_area': 41149.0, 'hold_ne_area': 0, 'antenna_ne_n': 0, 'antenna_ne_area': 0, 'tie_ne_area': 4645.0, 'tie_tot_area': 9799.4, 'tap_ne_n': 5342, 'tap_ne_area': 23453.5, 'delta_vs_prev_resize_common': 0.0, 'delta_vs_prev_new_names': 41149.0, 'delta_vs_prev_removed_names': 0}
+{'stage': '33_resize_hold_postCTS', 'insts': 60955, 'logic_all_n': 42076, 'logic_all_area': 1237039.1, 'logic_placed_area': 1237039.1, 'ne_n': 15529, 'ne_area': 461635.2, 'ne_occ_pct': 60.43, 'synth_flat_ne_area': 424617.5, 'repair_buf_ne_n': 1059, 'repair_buf_ne_area': 15952.5, 'repair_buf_tot_area': 71916.9, 'cts_ne_n': 370, 'cts_ne_area': 16420.1, 'cts_tot_n': 941, 'hold_tot_n': 45, 'antenna_tot_n': 0, 'cts_tot_area': 41149.0, 'hold_ne_area': 0.0, 'antenna_ne_n': 0, 'antenna_ne_area': 0, 'tie_ne_area': 4645.0, 'tie_tot_area': 9799.4, 'tap_ne_n': 5342, 'tap_ne_area': 23453.5, 'delta_vs_prev_resize_common': 0.0, 'delta_vs_prev_new_names': 1086.6, 'delta_vs_prev_removed_names': 0}
+{'stage': '38_antenna_diode', 'insts': 64771, 'logic_all_n': 45892, 'logic_all_area': 1253792.9, 'logic_placed_area': 1253792.9, 'ne_n': 15609, 'ne_area': 461986.4, 'ne_occ_pct': 60.48, 'synth_flat_ne_area': 424617.5, 'repair_buf_ne_n': 1059, 'repair_buf_ne_area': 15952.5, 'repair_buf_tot_area': 71916.9, 'cts_ne_n': 370, 'cts_ne_area': 16420.1, 'cts_tot_n': 941, 'hold_tot_n': 45, 'antenna_tot_n': 3816, 'cts_tot_area': 41149.0, 'hold_ne_area': 0.0, 'antenna_ne_n': 80, 'antenna_ne_area': 351.2, 'tie_ne_area': 4645.0, 'tie_tot_area': 9799.4, 'tap_ne_n': 5342, 'tap_ne_area': 23453.5, 'delta_vs_prev_resize_common': 0.0, 'delta_vs_prev_new_names': 16753.8, 'delta_vs_prev_removed_names': 0}

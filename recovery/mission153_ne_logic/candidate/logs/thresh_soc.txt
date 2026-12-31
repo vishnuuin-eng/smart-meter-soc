@@ -1,0 +1,18 @@
+ok p_cal_lo reset = 00000000
+ok p_cal_hi reset = 00000000
+ok creep lo normal = deadbeef
+ok creep hi normal = 00012345
+ok creep lo saturated at 2^50 = ffffffff
+ok creep hi saturated at 2^50 = 0003ffff
+ok creep still saturated after low write = ffffffff
+ok creep low revealed = 00000007
+ok creep hi max legal = 0003ffff
+ok creep hi saturated huge = 0003ffff
+ok creep low only = 00000007
+ok creep hi zero = 00000000
+ok tamper lo saturated = ffffffff
+ok tamper hi saturated = 0003ffff
+ok tamper low revealed = 12345678
+ok tamper hi legal = 00000001
+THRESH_SOC PASS
+tb/tb_thresh_soc.v:47: $finish called at 570000 (1ps)
