@@ -1,0 +1,986 @@
+* Mission159 analog assembly augmented (assumptions in REPORT)
+.subckt ANALOG159 PGA_V_chn PGA_V_chn_b PGA_V_chp PGA_V_chp_b COMP_V_nb PGA_I_chn PGA_I_chn_b PGA_I_chp PGA_I_chp_b COMP_I_nb PGA_N_chn PGA_N_chn_b PGA_N_chp PGA_N_chp_b COMP_N_nb LDO_gc LDO_gp LDO_gpre LDO_ns LDO_vpre LDO_vsw BG_ibpA BG_ibnA BG_icp1A BG_icn2A BG_stA BG_stbA BG_ibpB BG_ibnB BG_icp1B BG_icn2B BG_stB BG_stbB BG_ph1 BG_ph2 BG_ph3 BG_sch BG_schb BG_sA0 BG_sA1 BG_sA2 BG_sA3 BG_sA4 BG_sA5 BG_sA6 BG_sA7 BG_sbA0 BG_sbA1 BG_sbA2 BG_sbA3 BG_sbA4 BG_sbA5 BG_sbA6 BG_sbA7 BG_sB0 BG_sB1 BG_sB2 BG_sB3 BG_sB4 BG_sB5 BG_sB6 BG_sB7 BG_sbB0 BG_sbB1 BG_sbB2 BG_sbB3 BG_sbB4 BG_sbB5 BG_sbB6 BG_sbB7 BG_tA0 BG_tA1 BG_tA2 BG_tA3 BG_tA4 BG_tA5 BG_tbA0 BG_tbA1 BG_tbA2 BG_tbA3 BG_tbA4 BG_tbA5 BG_tB0 BG_tB1 BG_tB2 BG_tB3 BG_tB4 BG_tB5 BG_tbB0 BG_tbB1 BG_tbB2 BG_tbB3 BG_tbB4 BG_tbB5 BG_cks1 BG_cks2 BG_cks3 BG_cksb1 BG_cksb2 BG_cksb3 BG_cksh BG_ckshb BG_bch BG_bchb BG_ckq1 BG_ckq2 BG_ckqb1 BG_ckqb2 BG_ckqh BG_ckqhb AVSS AVDD COMP_V_OUTP COMP_V_OUTB PGA_V_INP_PAD PGA_V_VIN_PAD COMP_I_OUTP COMP_I_OUTB PGA_I_INP_PAD PGA_I_VIN_PAD COMP_N_OUTP COMP_N_OUTB PGA_N_INP_PAD PGA_N_VIN_PAD POR_OUT BO_VALID POR_NT1 CLK_EN CLK_M CLK_V16 BG_VNOTCH_TP
+XPGA_V PB_BIAS PB_FOLD PB_TAIL CHBR CHBR_B PGA_V_chn PGA_V_chn_b PGA_V_chp PGA_V_chp_b PGA_V_INP_PAD CHV_PGA_INT1 PB_BIAS PB_FOLD PB_TAIL AVDD_AFE PGA_V_VIN_PAD AVSS PGA150
+XINT1_V NB_CASCN CHV_INT1_INT2 PB_FOLD PB_TAIL PHI1 PHI1B PHI2 PHI2B RST RSTB VCM VREF AVDD_AFE CHV_PGA_INT1 AVSS INT1_134
+XINT2_V NB_CASCN CHV_INT2_COMP PB_FOLD PB_TAIL PHI1 PHI1B PHI2 PHI2B RST RSTB VCM VREF AVDD_AFE AVSS CHV_INT1_INT2 INT2_134
+XCOMP_V COMP_CLK1N COMP_CLK2 VCM CHV_INT2_COMP COMP_V_nb COMP_V_OUTB COMP_V_OUTP PB_TAIL PB_TAIL AVDD_AFE VREF AVSS COMP134
+XPGA_I PB_BIAS PB_FOLD PB_TAIL CHBR CHBR_B PGA_I_chn PGA_I_chn_b PGA_I_chp PGA_I_chp_b PGA_I_INP_PAD CHI_PGA_INT1 PB_BIAS PB_FOLD PB_TAIL AVDD_AFE PGA_I_VIN_PAD AVSS PGA150
+XINT1_I NB_CASCN CHI_INT1_INT2 PB_FOLD PB_TAIL PHI1 PHI1B PHI2 PHI2B RST RSTB VCM VREF AVDD_AFE CHI_PGA_INT1 AVSS INT1_134
+XINT2_I NB_CASCN CHI_INT2_COMP PB_FOLD PB_TAIL PHI1 PHI1B PHI2 PHI2B RST RSTB VCM VREF AVDD_AFE AVSS CHI_INT1_INT2 INT2_134
+XCOMP_I COMP_CLK1N COMP_CLK2 VCM CHI_INT2_COMP COMP_I_nb COMP_I_OUTB COMP_I_OUTP PB_TAIL PB_TAIL AVDD_AFE VREF AVSS COMP134
+XPGA_N PB_BIAS PB_FOLD PB_TAIL CHBR CHBR_B PGA_N_chn PGA_N_chn_b PGA_N_chp PGA_N_chp_b PGA_N_INP_PAD CHN_PGA_INT1 PB_BIAS PB_FOLD PB_TAIL AVDD_AFE PGA_N_VIN_PAD AVSS PGA150
+XINT1_N NB_CASCN CHN_INT1_INT2 PB_FOLD PB_TAIL PHI1 PHI1B PHI2 PHI2B RST RSTB VCM VREF AVDD_AFE CHN_PGA_INT1 AVSS INT1_134
+XINT2_N NB_CASCN CHN_INT2_COMP PB_FOLD PB_TAIL PHI1 PHI1B PHI2 PHI2B RST RSTB VCM VREF AVDD_AFE AVSS CHN_INT1_INT2 INT2_134
+XCOMP_N COMP_CLK1N COMP_CLK2 VCM CHN_INT2_COMP COMP_N_nb COMP_N_OUTB COMP_N_OUTP PB_TAIL PB_TAIL AVDD_AFE VREF AVSS COMP134
+XLDO LDO_gc LDO_gp LDO_gpre NB_CASCN LDO_ns AVDD_AFE PB_FOLD PB_TAIL AVDD LDO_vpre VREF AVSS LDO_vsw LDO150
+XCLK CLK_M CLK_EN AVDD AVSS CLK_V16 PHI1 PHI1B PHI2 PHI2B RST RSTB COMP_CLK2 COMP_CLK1N CHBR CHBR_B PB_BIAS NB_CASCN CLK134
+XBIAS AVDD AVSS PB_TAIL PB_FOLD PB_BIAS NB_CASCN BIAS150
+XPOR AVDD AVSS VREF POR_NT1 POR_OUT BO_VALID POR134
+XBG AVDD AVSS BG_ibpA BG_ibnA BG_icp1A BG_icn2A BG_stA BG_stbA BG_ibpB BG_ibnB BG_icp1B BG_icn2B BG_stB BG_stbB BG_ph1 BG_ph2 BG_ph3 BG_sch BG_schb BG_sA0 BG_sA1 BG_sA2 BG_sA3 BG_sA4 BG_sA5 BG_sA6 BG_sA7 BG_sbA0 BG_sbA1 BG_sbA2 BG_sbA3 BG_sbA4 BG_sbA5 BG_sbA6 BG_sbA7 BG_sB0 BG_sB1 BG_sB2 BG_sB3 BG_sB4 BG_sB5 BG_sB6 BG_sB7 BG_sbB0 BG_sbB1 BG_sbB2 BG_sbB3 BG_sbB4 BG_sbB5 BG_sbB6 BG_sbB7 BG_tA0 BG_tA1 BG_tA2 BG_tA3 BG_tA4 BG_tA5 BG_tbA0 BG_tbA1 BG_tbA2 BG_tbA3 BG_tbA4 BG_tbA5 BG_tB0 BG_tB1 BG_tB2 BG_tB3 BG_tB4 BG_tB5 BG_tbB0 BG_tbB1 BG_tbB2 BG_tbB3 BG_tbB4 BG_tbB5 BG_cks1 BG_cks2 BG_cks3 BG_cksb1 BG_cksb2 BG_cksb3 BG_cksh BG_ckshb BG_bch BG_bchb BG_ckq1 BG_ckq2 BG_ckqb1 BG_ckqb2 BG_ckqh BG_ckqhb VREF VCM BG_VNOTCH_TP BG140_X2
+.ends ANALOG159
+.subckt BG140_X2 vdd vss ibpA ibnA icp1A icn2A stA stbA ibpB ibnB icp1B icn2B stB stbB ph1 ph2 ph3 sch schb sA0 sA1 sA2 sA3 sA4 sA5 sA6 sA7 sbA0 sbA1 sbA2 sbA3 sbA4 sbA5 sbA6 sbA7 sB0 sB1 sB2 sB3 sB4 sB5 sB6 sB7 sbB0 sbB1 sbB2 sbB3 sbB4 sbB5 sbB6 sbB7 tA0 tA1 tA2 tA3 tA4 tA5 tbA0 tbA1 tbA2 tbA3 tbA4 tbA5 tB0 tB1 tB2 tB3 tB4 tB5 tbB0 tbB1 tbB2 tbB3 tbB4 tbB5 cks1 cks2 cks3 cksb1 cksb2 cksb3 cksh ckshb bch bchb ckq1 ckq2 ckqb1 ckqb2 ckqh ckqhb vout vbuf vnotch
+XCONST_A vdd vss vrefA sA0 sA1 sA2 sA3 sA4 sA5 sA6 sA7 sbA0 sbA1 sbA2 sbA3 sbA4 sbA5 sbA6 sbA7 const_a_dl const_a_vr const_a_tail const_a_nbias const_a_gp const_a_gpcap const_a_gpd const_a_prd const_a_gpcm const_a_gpc const_a_std const_a_d0 const_a_d1 const_a_d2 const_a_d3 const_a_d4 const_a_d5 const_a_d6 const_a_d7 const_a_c0 const_a_c1 const_a_c2 const_a_c3 const_a_c4 const_a_c5 const_a_c6 const_a_c7 const_a_na const_a_nb const_a_gn const_a_gnb const_a_nbc const_a_nbd const_a_yb const_a_yo BG119_DAC_CONST
+XNOTCH vdd vss vrefA vrefB vout vnotch vbuf cks1 cks2 cks3 cksb1 cksb2 cksb3 cksh ckshb bch bchb ckq1 ckq2 ckqb1 ckqb2 ckqh ckqhb BG119_NOTCHBUF
+XCONST_B vdd vss vrefB sB0 sB1 sB2 sB3 sB4 sB5 sB6 sB7 sbB0 sbB1 sbB2 sbB3 sbB4 sbB5 sbB6 sbB7 const_b_dl const_b_vr const_b_tail const_b_nbias const_b_gp const_b_gpcap const_b_gpd const_b_prd const_b_gpcm const_b_gpc const_b_std const_b_d0 const_b_d1 const_b_d2 const_b_d3 const_b_d4 const_b_d5 const_b_d6 const_b_d7 const_b_c0 const_b_c1 const_b_c2 const_b_c3 const_b_c4 const_b_c5 const_b_c6 const_b_c7 const_b_na const_b_nb const_b_gn const_b_gnb const_b_nbc const_b_nbd const_b_yb const_b_yo BG119_DAC_CONST
+XAUX_A vdd vss vrefA nt1A nt2A pgA nbA vbcA gsin1A gsin2A snd1A snd2A ssc1A ssc2A sch schb stA stbA BG119_AUX
+XPTAT_A vdd vss vrefA pgA vbcA tA0 tA1 tA2 tA3 tA4 tA5 tbA0 tbA1 tbA2 tbA3 tbA4 tbA5 ptat_a_std ptat_a_d0 ptat_a_d1 ptat_a_d2 ptat_a_d3 ptat_a_d4 ptat_a_d5 ptat_a_c0 ptat_a_c1 ptat_a_c2 ptat_a_c3 ptat_a_c4 ptat_a_c5 ptat_a_na ptat_a_nb ptat_a_gn ptat_a_gnb ptat_a_nbc ptat_a_nbd ptat_a_yb ptat_a_yo BG119_DAC_PTAT
+XCORE_A vdd vss pgA vbcA nbA core_a_nn core_a_x1 core_a_x2 core_a_x3 core_a_x6 core_a_x7 core_a_x8 core_a_x9 core_a_cx1 core_a_cx2 core_a_cx3 nt1A nt2A vrefA core_a_e2 core_a_e3 core_a_e3a ibnA icn2A ibpA icp1A core_a_y1 core_a_y2 core_a_xb core_a_yb core_a_stt snd1A snd2A gsin1A gsin2A ssc1A ssc2A core_a_sna core_a_pgd core_a_snb core_a_sno ph1 ph2 ph3 BG115_CORE
+XAUX_B vdd vss vrefB nt1B nt2B pgB nbB vbcB gsin1B gsin2B snd1B snd2B ssc1B ssc2B sch schb stB stbB BG119_AUX
+XPTAT_B vdd vss vrefB pgB vbcB tB0 tB1 tB2 tB3 tB4 tB5 tbB0 tbB1 tbB2 tbB3 tbB4 tbB5 ptat_b_std ptat_b_d0 ptat_b_d1 ptat_b_d2 ptat_b_d3 ptat_b_d4 ptat_b_d5 ptat_b_c0 ptat_b_c1 ptat_b_c2 ptat_b_c3 ptat_b_c4 ptat_b_c5 ptat_b_na ptat_b_nb ptat_b_gn ptat_b_gnb ptat_b_nbc ptat_b_nbd ptat_b_yb ptat_b_yo BG119_DAC_PTAT
+XCORE_B vdd vss pgB vbcB nbB core_b_nn core_b_x1 core_b_x2 core_b_x3 core_b_x6 core_b_x7 core_b_x8 core_b_x9 core_b_cx1 core_b_cx2 core_b_cx3 nt1B nt2B vrefB core_b_e2 core_b_e3 core_b_e3a ibnB icn2B ibpB icp1B core_b_y1 core_b_y2 core_b_xb core_b_yb core_b_stt snd1B snd2B gsin1B gsin2B ssc1B ssc2B core_b_sna core_b_pgd core_b_snb core_b_sno ph1 ph2 ph3 BG115_CORE
+Dant_ckqb1 vss ckqb1 diode_nd2ps_03v3 AREA=4p PJ=8u
+Dant_ckqb2 vss ckqb2 diode_nd2ps_03v3 AREA=4p PJ=8u
+Ccout140 vout vss cap_mim_2f0fF l=84.67u w=12u
+.ends BG140_X2
+.subckt BG115_CORE vdd vss pg vbc nb nn x1 x2 x3 x6 x7 x8 x9 cx1 cx2 cx3 nt1 nt2 vref e2 e3 e3a ibn icn2 ibp icp1 y1 y2 xb yb stt snd1 snd2 gsin1 gsin2 ssc1 ssc2 sna pgd snb sno ph1 ph2 ph3
+Mmp1 x1 pg vdd vdd pfet_03v3 w=72u l=6u
+Mmp2 x2 pg vdd vdd pfet_03v3 w=72u l=6u
+Mmp3 x3 pg vdd vdd pfet_03v3 w=72u l=6u
+Mmp6 x6 pg vdd vdd pfet_03v3 w=72u l=6u
+Mmp9 x9 pg vdd vdd pfet_03v3 w=36u l=6u
+Mmp7 x7 pg vdd vdd pfet_03v3 w=162u l=6u
+Mmp8 x8 pg vdd vdd pfet_03v3 w=234u l=6u
+Mmpdum vdd vdd vdd vdd pfet_03v3 w=72u l=6u
+Mmc1 nt1 vbc cx1 cx1 pfet_03v3 w=72u l=3u
+Mmcdum1 cx1 cx1 cx1 cx1 pfet_03v3 w=36u l=3u
+Mmc2 nt2 vbc cx2 cx2 pfet_03v3 w=72u l=3u
+Mmcdum2 cx2 cx2 cx2 cx2 pfet_03v3 w=36u l=3u
+Mmc3 vref vbc cx3 cx3 pfet_03v3 w=72u l=3u
+Mmcdum3 cx3 cx3 cx3 cx3 pfet_03v3 w=36u l=3u
+Mmc6 nn vbc x6 x6 pfet_03v3 w=72u l=3u
+Mmcdum6 x6 x6 x6 x6 pfet_03v3 w=36u l=3u
+Mmc9 nb vbc x9 x9 pfet_03v3 w=36u l=3u
+Mmcdum9 x9 x9 x9 x9 pfet_03v3 w=36u l=3u
+Mmc7 ibn vbc x7 x7 pfet_03v3 w=162u l=3u
+Mmcdum7 x7 x7 x7 x7 pfet_03v3 w=36u l=3u
+Mmc8 icn2 vbc x8 x8 pfet_03v3 w=234u l=3u
+Mmcdum8 x8 x8 x8 x8 pfet_03v3 w=36u l=3u
+Mdem11 cx1 ph1 x1 x1 pfet_03v3 w=4u l=0.5u
+Mdem21 cx2 ph2 x1 x1 pfet_03v3 w=4u l=0.5u
+Mdem31 cx3 ph3 x1 x1 pfet_03v3 w=4u l=0.5u
+Mdem12 cx2 ph1 x2 x2 pfet_03v3 w=4u l=0.5u
+Mdem22 cx3 ph2 x2 x2 pfet_03v3 w=4u l=0.5u
+Mdem32 cx1 ph3 x2 x2 pfet_03v3 w=4u l=0.5u
+Mdem13 cx3 ph1 x3 x3 pfet_03v3 w=4u l=0.5u
+Mdem23 cx1 ph2 x3 x3 pfet_03v3 w=4u l=0.5u
+Mdem33 cx2 ph3 x3 x3 pfet_03v3 w=4u l=0.5u
+Mdemdum1 x1 x1 x1 x1 pfet_03v3 w=4u l=0.5u
+Mdemdum2 x2 x2 x2 x2 pfet_03v3 w=4u l=0.5u
+Mdemdum3 x3 x3 x3 x3 pfet_03v3 w=4u l=0.5u
+Mmn0 nn nn vss vss nfet_03v3 w=12u l=2u
+Mmn1 y1 nn vss vss nfet_03v3 w=26.4u l=2u
+Mmn2 y2 nn vss vss nfet_03v3 w=52.8u l=2u
+Mmnc1 ibp nb y1 vss nfet_03v3 w=26.4u l=1u
+Mmnc2 icp1 nb y2 vss nfet_03v3 w=52.8u l=1u
+Msin1 snd1 gsin1 stt stt pfet_03v3 w=224u l=5.6u
+Msin2 snd2 gsin2 stt stt pfet_03v3 w=224u l=5.6u
+Msindum stt stt stt stt pfet_03v3 w=56u l=5.6u
+Msfd1 snd1 nn vss vss nfet_03v3 w=80u l=16u
+Msfd2 snd2 nn vss vss nfet_03v3 w=80u l=16u
+Msnc1 sna nb ssc1 vss nfet_03v3 w=56u l=16u
+Msnc2 pgd nb ssc2 vss nfet_03v3 w=56u l=16u
+Mspref snb snb vdd vdd pfet_03v3 w=40u l=2u
+Mspout sno snb vdd vdd pfet_03v3 w=40u l=2u
+Mspc1 sna sna snb snb pfet_03v3 w=160u l=2u
+MspdumB snb snb snb snb pfet_03v3 w=40u l=2u
+Mspc2 pg sna sno sno pfet_03v3 w=160u l=2u
+MspdumC sno sno sno sno pfet_03v3 w=20u l=2u
+Mmvb1 xb xb vdd vdd pfet_03v3 w=24u l=2u
+Mmvb2 vbc vbc xb xb pfet_03v3 w=24u l=1u
+Mmvb2dum xb xb xb xb pfet_03v3 w=12u l=1u
+Mmnb1 nb nb yb vss nfet_03v3 w=12u l=1u
+Mmnb2 yb yb vss vss nfet_03v3 w=12u l=2u
+Mstail stt pg vdd vdd pfet_03v3 w=39.2u l=2u
+MvdddumL2 vdd vdd vdd vdd pfet_03v3 w=51.6u l=2u
+Moutd pg pg pgd vss nfet_03v3 w=10u l=1u
+MvssdumL2 vss vss vss vss nfet_03v3 w=25.2u l=2u
+MvssdumL1 vss vss vss vss nfet_03v3 w=45.2u l=1u
+MvssdumL16 vss vss vss vss nfet_03v3 w=96u l=16u
+Qq1 vss vss nt1 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U AC=41.9904P PC=25.92U NE=1
+Qq2 vss vss e2 pnp_05p00x05p00 AE=200P PE=160U AB=41.9904P PB=25.92U AC=41.9904P PC=25.92U NE=8
+Qq3 vss vss e3 pnp_05p00x05p00 AE=25P PE=20U AB=41.9904P PB=25.92U AC=41.9904P PC=25.92U NE=1
+Qqdum vss vss vss pnp_05p00x05p00 AE=500P PE=400U AB=41.9904P PB=25.92U AC=41.9904P PC=25.92U NE=20
+R1 nt2 e2 vdd 9975 ppolyf_u L=57U W=2U
+R2a vref e3a vdd 80661 ppolyf_u L=460.8U W=2U
+Rdum1 vdd vdd vdd 9975 ppolyf_u L=19U W=2U
+Rdum2 vdd vdd vdd 9975 ppolyf_u L=19U W=2U
+Rdum3 vdd vdd vdd 9975 ppolyf_u L=38.4U W=2U
+Rdum4 vdd vdd vdd 9975 ppolyf_u L=38.4U W=2U
+R2b e3a e3 vdd 14204.3 pplus_u L=153.6U W=2U
+R2bdum1 vdd vdd vdd 887.7 pplus_u L=38.4U W=2U
+R2bdum2 vdd vdd vdd 887.7 pplus_u L=38.4U W=2U
+.ends BG115_CORE
+.subckt BG119_AUX vdd vss vref nt1 nt2 pg nb vbc gsin1 gsin2 snd1 snd2 ssc1 ssc2 ch chb st stb
+MDUMchb vss vss vss vss nfet_03v3 w=20.0u l=0.5u
+Mchb1 snd1 ch ssc1 vss nfet_03v3 w=10.0u l=0.5u
+Mchb2 snd2 chb ssc1 vss nfet_03v3 w=10.0u l=0.5u
+Mchb4 snd1 chb ssc2 vss nfet_03v3 w=10.0u l=0.5u
+Mchb3 snd2 ch ssc2 vss nfet_03v3 w=10.0u l=0.5u
+MDUMchin vss vss vss vss nfet_03v3 w=2.0u l=0.5u
+Mchi1n nt2 ch gsin1 vss nfet_03v3 w=1.0u l=0.5u
+Mchi2n nt1 chb gsin1 vss nfet_03v3 w=1.0u l=0.5u
+Mchd1 gsin1 chb gsin1 vss nfet_03v3 w=0.5u l=0.5u
+Mchd2 gsin2 chb gsin2 vss nfet_03v3 w=0.5u l=0.5u
+Mchi4n nt2 chb gsin2 vss nfet_03v3 w=1.0u l=0.5u
+Mchi3n nt1 ch gsin2 vss nfet_03v3 w=1.0u l=0.5u
+MDUMchip vdd vdd vdd vdd pfet_03v3 w=8.0u l=0.5u
+Mchi1p nt2 chb gsin1 vdd pfet_03v3 w=2.0u l=0.5u
+Mchi2p nt1 ch gsin1 vdd pfet_03v3 w=2.0u l=0.5u
+Mchi4p nt2 ch gsin2 vdd pfet_03v3 w=2.0u l=0.5u
+Mchi3p nt1 chb gsin2 vdd pfet_03v3 w=2.0u l=0.5u
+MDUMmvbn vss vss vss vss nfet_03v3 w=1.0u l=30.0u
+Mmvbn vbc vdd vss vss nfet_03v3 w=0.5u l=30.0u
+RRSEEDBdum0 vss vss vss 75000 ppolyf_u_3k L=25.0U W=1.0U
+RRSEEDBdum6 vss vss vss 75000 ppolyf_u_3k L=25.0U W=1.0U
+RRseedB vdd seedB vss 375000 ppolyf_u_3k L=125.0U W=1.0U
+RRDDETdum0 vss vss vss 30000 ppolyf_u_3k L=10.0U W=1.0U
+RRDDETdum2 vss vss vss 30000 ppolyf_u_3k L=10.0U W=1.0U
+RRddet ddet vss vss 30000 ppolyf_u_3k L=10.0U W=1.0U
+MDUMn1 vss vss vss vss nfet_03v3 w=10.0u l=1.0u
+Msdet st vref ddet vss nfet_03v3 w=20.0u l=1.0u
+Mseedd seedp seedp seedm vss nfet_03v3 w=10.0u l=1.0u
+Minvn stb st vss vss nfet_03v3 w=1.0u l=1.0u
+MDUMp1 vdd vdd vdd vdd pfet_03v3 w=2.0u l=1.0u
+Mclamp1 clm clm vdd vdd pfet_03v3 w=0.5u l=1.0u
+Minvp stb st vdd vdd pfet_03v3 w=2.0u l=1.0u
+MseedA nt1 stb seedA seedA pfet_03v3 w=4.0u l=1.0u
+MseedB nt2 stb seedB seedB pfet_03v3 w=4.0u l=1.0u
+MseedC vref stb seedC seedC pfet_03v3 w=4.0u l=1.0u
+Mclamp2 pg pg clm clm pfet_03v3 w=0.5u l=1.0u
+MDUMp1c clm clm clm clm pfet_03v3 w=2.0u l=1.0u
+MDUMsup vdd vdd vdd vdd pfet_03v3 w=1.0u l=20.0u
+Msup st vss vdd vdd pfet_03v3 w=0.5u l=20.0u
+MDUMsseed vss vss vss vss nfet_03v3 w=1.0u l=8.0u
+Msseed seedm st vss vss nfet_03v3 w=0.5u l=8.0u
+RRSEEDAdum0 vss vss vss 75000 ppolyf_u_3k L=25.0U W=1.0U
+RRSEEDAdum6 vss vss vss 75000 ppolyf_u_3k L=25.0U W=1.0U
+RRseedA vdd seedA vss 375000 ppolyf_u_3k L=125.0U W=1.0U
+RRSEEDPG_Adum0 vss vss vss 150000 ppolyf_u_3k L=50.0U W=1.0U
+RRSEEDPG_Adum11 vss vss vss 150000 ppolyf_u_3k L=50.0U W=1.0U
+RRSEEDPG_Bdum0 vss vss vss 150000 ppolyf_u_3k L=50.0U W=1.0U
+RRSEEDPG_Bdum11 vss vss vss 150000 ppolyf_u_3k L=50.0U W=1.0U
+RRseedpg pg seedp vss 3000000 ppolyf_u_3k L=1000.0U W=1.0U
+RRSEEDCdum0 vss vss vss 112500 ppolyf_u_3k L=37.5U W=1.0U
+RRSEEDCdum11 vss vss vss 112500 ppolyf_u_3k L=37.5U W=1.0U
+RRseedC vdd seedC vss 1125000 ppolyf_u_3k L=375.0U W=1.0U
+RRSEED2dum0 vss vss vss 103500 ppolyf_u_3k L=34.5U W=1.0U
+RRSEED2dum11 vss vss vss 103500 ppolyf_u_3k L=34.5U W=1.0U
+RRseed2 vref nt1 vss 1035000 ppolyf_u_3k L=345.0U W=1.0U
+CCnb vss nb cap_mim_2f0fF W=100u L=5u
+CCst vss st cap_mim_2f0fF W=25u L=5u
+CCpg vdd pg cap_mim_2f0fF W=50u L=30u
+CCnt1 vss nt1 cap_mim_2f0fF W=100u L=100u
+CCnt2 vss nt2 cap_mim_2f0fF W=100u L=100u
+CCvref vss vref cap_mim_2f0fF W=50u L=70u
+.ends BG119_AUX
+.subckt BG119_DAC_CONST vdd vss vref s0 s1 s2 s3 s4 s5 s6 s7 sb0 sb1 sb2 sb3 sb4 sb5 sb6 sb7 dl vr tail nbias gp gpcap gpd prd gpcm gpc std d0 d1 d2 d3 d4 d5 d6 d7 c0 c1 c2 c3 c4 c5 c6 c7 na nb gn gnb nbc nbd yb yo
+Mpdc0_0 c0 gpc d0 d0 pfet_03v3 w=1.5u l=1u
+Msw0a_1 c0 s0 na vss nfet_03v3 w=2u l=1u
+Msw0b_2 c0 sb0 nb vss nfet_03v3 w=2u l=1u
+Mpdc1_3 c1 gpc d1 d1 pfet_03v3 w=3u l=1u
+Msw1a_4 c1 s1 na vss nfet_03v3 w=2u l=1u
+Msw1b_5 c1 sb1 nb vss nfet_03v3 w=2u l=1u
+Mpdc2_6 c2 gpc d2 d2 pfet_03v3 w=6u l=1u
+Msw2a_7 c2 s2 na vss nfet_03v3 w=2u l=1u
+Msw2b_8 c2 sb2 nb vss nfet_03v3 w=2u l=1u
+Mpdc3_9 c3 gpc d3 d3 pfet_03v3 w=12u l=1u
+Msw3a_10 c3 s3 na vss nfet_03v3 w=2u l=1u
+Msw3b_11 c3 sb3 nb vss nfet_03v3 w=2u l=1u
+Mpdc4_12 c4 gpc d4 d4 pfet_03v3 w=24u l=1u
+Msw4a_13 c4 s4 na vss nfet_03v3 w=4u l=1u
+Msw4b_14 c4 sb4 nb vss nfet_03v3 w=4u l=1u
+Mpdc5_15 c5 gpc d5 d5 pfet_03v3 w=48u l=1u
+Msw5a_16 c5 s5 na vss nfet_03v3 w=4u l=1u
+Msw5b_17 c5 sb5 nb vss nfet_03v3 w=4u l=1u
+Mpdc6_18 c6 gpc d6 d6 pfet_03v3 w=96u l=1u
+Msw6a_19 c6 s6 na vss nfet_03v3 w=8u l=1u
+Msw6b_20 c6 sb6 nb vss nfet_03v3 w=8u l=1u
+Mpdc7_21 c7 gpc d7 d7 pfet_03v3 w=192u l=1u
+Msw7a_22 c7 s7 na vss nfet_03v3 w=8u l=1u
+Msw7b_23 c7 sb7 nb vss nfet_03v3 w=8u l=1u
+MDUM_d0_24 d0 d0 d0 d0 pfet_03v3 w=1.5u l=1u
+Mpd0_25 d0 gpd vdd vdd pfet_03v3 w=1.5u l=4u
+MDUM_d1_26 d1 d1 d1 d1 pfet_03v3 w=3u l=1u
+Mpd1_27 d1 gpd vdd vdd pfet_03v3 w=3u l=4u
+Mpd2_28 d2 gpd vdd vdd pfet_03v3 w=6u l=4u
+Mpd3_29 d3 gpd vdd vdd pfet_03v3 w=12u l=4u
+Mpd4_30 d4 gpd vdd vdd pfet_03v3 w=24u l=4u
+Mpd5_31 d5 gpd vdd vdd pfet_03v3 w=48u l=4u
+Mpd6_32 d6 gpd vdd vdd pfet_03v3 w=96u l=4u
+Mpd7_33 d7 gpd vdd vdd pfet_03v3 w=192u l=4u
+Malp1_34 dl dl vdd vdd pfet_03v3 w=10u l=2u
+Ma1_35 dl vr tail vss nfet_03v3 w=20u l=2u
+Mna_d_36 gn gn vss vss nfet_03v3 w=72u l=6u
+Mnb_d_37 gnb gnb vss vss nfet_03v3 w=72u l=6u
+Malp2_38 gp dl vdd vdd pfet_03v3 w=10u l=2u
+Ma2_39 gp vref tail vss nfet_03v3 w=20u l=2u
+Mpgpc2_40 gpc gpc gpcm gpcm pfet_03v3 w=3u l=2u
+Mngpc_41 gpc nbias vss vss nfet_03v3 w=1u l=2u
+MDUM_gpcm_42 gpcm gpcm gpcm gpcm pfet_03v3 w=6u l=2u
+Mpgpc1_43 gpcm gpcm vdd vdd pfet_03v3 w=3u l=2u
+Mna_c_44 na nbc gn vss nfet_03v3 w=72u l=3u
+Mnb_c_45 nb nbc gnb vss nfet_03v3 w=72u l=3u
+Mpbnbc_46 nbc gpc nbd nbd pfet_03v3 w=6u l=1u
+Mnnbc_47 nbc nbc yb vss nfet_03v3 w=3u l=1u
+Mpnb_48 nbd gp vdd vdd pfet_03v3 w=12u l=2u
+MDUM_nbd_49 nbd nbd nbd nbd pfet_03v3 w=12u l=1u
+Mabias_50 nbias nbias vss vss nfet_03v3 w=10u l=2u
+Mpref_51 prd gp vdd vdd pfet_03v3 w=24u l=2u
+MDUM_prd_52 prd prd prd prd pfet_03v3 w=12u l=1u
+Mpstand_53 std gp vdd vdd pfet_03v3 w=88.23u l=6u
+MDUM_std_54 std std std std pfet_03v3 w=18u l=3u
+Matail_55 tail nbias vss vss nfet_03v3 w=10u l=2u
+MDUM_vdd_56 vdd vdd vdd vdd pfet_03v3 w=50u l=2u
+MDUM_vdd_57 vdd vdd vdd vdd pfet_03v3 w=48u l=4u
+MDUM_vdd_58 vdd vdd vdd vdd pfet_03v3 w=29.41u l=6u
+Mprec_59 vr gpc prd prd pfet_03v3 w=12u l=1u
+Mpstandc_60 vref gpc std std pfet_03v3 w=18u l=3u
+Mnoutc_61 vref nbc yo vss nfet_03v3 w=18u l=3u
+MDUM_vss_62 vss vss vss vss nfet_03v3 w=22u l=1u
+MDUM_vss_63 vss vss vss vss nfet_03v3 w=28u l=2u
+MDUM_vss_64 vss vss vss vss nfet_03v3 w=54u l=3u
+MDUM_vss_65 vss vss vss vss nfet_03v3 w=54u l=6u
+Mnnb_66 yb yb vss vss nfet_03v3 w=3u l=2u
+Mnout_67 yo gn vss vss nfet_03v3 w=18u l=6u
+RRref_dum0_0 vdd vdd vdd 19748.8 ppolyf_u L=56.425U W=1U
+RRref_dum0_41 vdd vdd vdd 19748.8 ppolyf_u L=56.425U W=1U
+RRref_dum1_0 vdd vdd vdd 19748.8 ppolyf_u L=56.425U W=1U
+RRref_dum1_41 vdd vdd vdd 19748.8 ppolyf_u L=56.425U W=1U
+RRref vr vss vdd 1.5799e+06 ppolyf_u L=4514U W=1U
+RRbias_dum0_0 vss vss vss 60000 ppolyf_u_3k L=20U W=1U
+RRbias_dum0_37 vss vss vss 60000 ppolyf_u_3k L=20U W=1U
+RRbias vdd nbias vss 2.16e+06 ppolyf_u_3k L=720U W=1U
+RRgpd_dum0_0 vss vss vss 3000 ppolyf_u_3k L=1U W=1U
+RRgpd_dum0_2 vss vss vss 3000 ppolyf_u_3k L=1U W=1U
+RRgpd gp gpd vss 3000 ppolyf_u_3k L=1U W=1U
+RRz_dum0_0 vss vss vss 99000 ppolyf_u_3k L=33U W=1U
+RRz_dum0_2 vss vss vss 99000 ppolyf_u_3k L=33U W=1U
+RRz gp gpcap vss 99000 ppolyf_u_3k L=33U W=1U
+CXCgp vdd gpcap cap_mim_2f0fF l=160u w=25u
+CXCmil vr gp cap_mim_2f0fF l=12.5u w=2u
+.ends BG119_DAC_CONST
+.subckt BG119_DAC_PTAT vdd vss vref pg vbc t0 t1 t2 t3 t4 t5 tb0 tb1 tb2 tb3 tb4 tb5 std d0 d1 d2 d3 d4 d5 c0 c1 c2 c3 c4 c5 na nb gn gnb nbc nbd yb yo
+Msw0a_0 c0 t0 na vss nfet_03v3 w=2u l=1u
+Msw0b_1 c0 tb0 nb vss nfet_03v3 w=2u l=1u
+Mpdc0_2 c0 vbc d0 d0 pfet_03v3 w=2.05u l=1u
+Msw1a_3 c1 t1 na vss nfet_03v3 w=2u l=1u
+Msw1b_4 c1 tb1 nb vss nfet_03v3 w=2u l=1u
+Mpdc1_5 c1 vbc d1 d1 pfet_03v3 w=4.1u l=1u
+Msw2a_6 c2 t2 na vss nfet_03v3 w=2u l=1u
+Msw2b_7 c2 tb2 nb vss nfet_03v3 w=2u l=1u
+Mpdc2_8 c2 vbc d2 d2 pfet_03v3 w=8.2u l=1u
+Msw3a_9 c3 t3 na vss nfet_03v3 w=4u l=1u
+Msw3b_10 c3 tb3 nb vss nfet_03v3 w=4u l=1u
+Mpdc3_11 c3 vbc d3 d3 pfet_03v3 w=16.4u l=1u
+Msw4a_12 c4 t4 na vss nfet_03v3 w=4u l=1u
+Msw4b_13 c4 tb4 nb vss nfet_03v3 w=4u l=1u
+Mpdc4_14 c4 vbc d4 d4 pfet_03v3 w=32.8u l=1u
+Msw5a_15 c5 t5 na vss nfet_03v3 w=8u l=1u
+Msw5b_16 c5 tb5 nb vss nfet_03v3 w=8u l=1u
+Mpdc5_17 c5 vbc d5 d5 pfet_03v3 w=65.6u l=1u
+MDUM_d0_18 d0 d0 d0 d0 pfet_03v3 w=2.05u l=1u
+Mpd0_19 d0 pg vdd vdd pfet_03v3 w=2.05u l=20u
+MDUM_d1_20 d1 d1 d1 d1 pfet_03v3 w=4.1u l=1u
+Mpd1_21 d1 pg vdd vdd pfet_03v3 w=4.1u l=20u
+Mpd2_22 d2 pg vdd vdd pfet_03v3 w=8.2u l=20u
+Mpd3_23 d3 pg vdd vdd pfet_03v3 w=16.4u l=20u
+Mpd4_24 d4 pg vdd vdd pfet_03v3 w=32.8u l=20u
+Mpd5_25 d5 pg vdd vdd pfet_03v3 w=65.6u l=20u
+Mna_d_26 gn gn vss vss nfet_03v3 w=72u l=6u
+Mnb_d_27 gnb gnb vss vss nfet_03v3 w=72u l=6u
+Mna_c_28 na nbc gn vss nfet_03v3 w=72u l=3u
+Mnb_c_29 nb nbc gnb vss nfet_03v3 w=72u l=3u
+Mnnbc_30 nbc nbc yb vss nfet_03v3 w=3u l=1u
+Mpbnbc_31 nbc vbc nbd nbd pfet_03v3 w=1.7u l=1u
+MDUM_nbd_32 nbd nbd nbd nbd pfet_03v3 w=3.4u l=1u
+Mpnb_33 nbd pg vdd vdd pfet_03v3 w=1.7u l=2u
+Mpstand_34 std pg vdd vdd pfet_03v3 w=13.13u l=40u
+MDUM_std_35 std std std std pfet_03v3 w=26.26u l=2u
+MDUM_vdd_36 vdd vdd vdd vdd pfet_03v3 w=3.4u l=2u
+MDUM_vdd_37 vdd vdd vdd vdd pfet_03v3 w=65.6u l=20u
+MDUM_vdd_38 vdd vdd vdd vdd pfet_03v3 w=26.26u l=40u
+Mnoutc_39 vref nbc yo vss nfet_03v3 w=9u l=3u
+Mpstandc_40 vref vbc std std pfet_03v3 w=13.13u l=2u
+MDUM_vss_41 vss vss vss vss nfet_03v3 w=22u l=1u
+MDUM_vss_42 vss vss vss vss nfet_03v3 w=6u l=2u
+MDUM_vss_43 vss vss vss vss nfet_03v3 w=54u l=3u
+MDUM_vss_44 vss vss vss vss nfet_03v3 w=54u l=6u
+Mnnb_45 yb yb vss vss nfet_03v3 w=3u l=2u
+Mnout_46 yo gn vss vss nfet_03v3 w=9u l=6u
+.ends BG119_DAC_PTAT
+.subckt BG119_NOTCHBUF vdd vss vrefA vrefB vout vnotch vbuf cks1 cks2 cks3 cksb1 cksb2 cksb3 cksh ckshb bch bchb ckq1 ckq2 ckqb1 ckqb2 ckqh ckqhb
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=160u l=4u
+Mmp1 d1 vnotch nt nt pfet_03v3 w=240u l=4u
+Mmp2 d2 vbuf nt nt pfet_03v3 w=240u l=4u
+Mmnf1 d1 pb_fold vss vss nfet_03v3 w=100u l=4u
+Mmnf2 d2 pb_fold vss vss nfet_03v3 w=100u l=4u
+Mmnc1 e1 nb_cascn nd1 vss nfet_03v3 w=20u l=8u
+Mmnc2 e2 nb_cascn nd2 vss nfet_03v3 w=20u l=8u
+Mmpref nb nb vdd vdd pfet_03v3 w=20u l=4u
+Mmpout no nb vdd vdd pfet_03v3 w=20u l=4u
+Mmpc1 na na nb nb pfet_03v3 w=60u l=8u
+Mmpc2 vbuf_b na no no pfet_03v3 w=60u l=8u
+Mcb1 d1 bch nd1 vss nfet_03v3 w=10u l=0.5u
+Mcb2 d2 bchb nd1 vss nfet_03v3 w=10u l=0.5u
+Mcb3 d2 bch nd2 vss nfet_03v3 w=10u l=0.5u
+Mcb4 d1 bchb nd2 vss nfet_03v3 w=10u l=0.5u
+Mco1 e1 bch na vss nfet_03v3 w=10u l=0.5u
+Mco2 e2 bchb na vss nfet_03v3 w=10u l=0.5u
+Mco3 e2 bch vbuf_b vss nfet_03v3 w=10u l=0.5u
+Mco4 e1 bchb vbuf_b vss nfet_03v3 w=10u l=0.5u
+Mcbd1 d1 bchb d1 vss nfet_03v3 w=5u l=0.5u
+Mcbd2 d2 bchb d2 vss nfet_03v3 w=5u l=0.5u
+Mmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=20u l=4u
+Mmbnr pb_fold pb_fold vss vss nfet_03v3 w=20u l=4u
+Mmbncs nb_cascn nb_cascn nx vss nfet_03v3 w=80u l=8u
+Mmbnref nx pb_fold vss vss nfet_03v3 w=20u l=4u
+MsmpA1n vrefA cks1 csA1 vss nfet_03v3 w=2u l=0.5u
+MsmpA1p vrefA cksb1 csA1 vdd pfet_03v3 w=4u l=0.5u
+MshrA1n csA1 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrA1p csA1 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpA1n csA1 cksb1 csA1 vss nfet_03v3 w=1u l=0.5u
+MdsmpA1p csA1 cks1 csA1 vdd pfet_03v3 w=2u l=0.5u
+MsmpA2n vrefA cks2 csA2 vss nfet_03v3 w=2u l=0.5u
+MsmpA2p vrefA cksb2 csA2 vdd pfet_03v3 w=4u l=0.5u
+MshrA2n csA2 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrA2p csA2 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpA2n csA2 cksb2 csA2 vss nfet_03v3 w=1u l=0.5u
+MdsmpA2p csA2 cks2 csA2 vdd pfet_03v3 w=2u l=0.5u
+MsmpA3n vrefA cks3 csA3 vss nfet_03v3 w=2u l=0.5u
+MsmpA3p vrefA cksb3 csA3 vdd pfet_03v3 w=4u l=0.5u
+MshrA3n csA3 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrA3p csA3 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpA3n csA3 cksb3 csA3 vss nfet_03v3 w=1u l=0.5u
+MdsmpA3p csA3 cks3 csA3 vdd pfet_03v3 w=2u l=0.5u
+MsmpB1n vrefB cks1 csB1 vss nfet_03v3 w=2u l=0.5u
+MsmpB1p vrefB cksb1 csB1 vdd pfet_03v3 w=4u l=0.5u
+MshrB1n csB1 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrB1p csB1 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpB1n csB1 cksb1 csB1 vss nfet_03v3 w=1u l=0.5u
+MdsmpB1p csB1 cks1 csB1 vdd pfet_03v3 w=2u l=0.5u
+MsmpB2n vrefB cks2 csB2 vss nfet_03v3 w=2u l=0.5u
+MsmpB2p vrefB cksb2 csB2 vdd pfet_03v3 w=4u l=0.5u
+MshrB2n csB2 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrB2p csB2 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpB2n csB2 cksb2 csB2 vss nfet_03v3 w=1u l=0.5u
+MdsmpB2p csB2 cks2 csB2 vdd pfet_03v3 w=2u l=0.5u
+MsmpB3n vrefB cks3 csB3 vss nfet_03v3 w=2u l=0.5u
+MsmpB3p vrefB cksb3 csB3 vdd pfet_03v3 w=4u l=0.5u
+MshrB3n csB3 cksh vnotch vss nfet_03v3 w=2u l=0.5u
+MshrB3p csB3 ckshb vnotch vdd pfet_03v3 w=4u l=0.5u
+MdsmpB3n csB3 cksb3 csB3 vss nfet_03v3 w=1u l=0.5u
+MdsmpB3p csB3 cks3 csB3 vdd pfet_03v3 w=2u l=0.5u
+Mdshr_n_agg vnotch ckshb vnotch vss nfet_03v3 w=6u l=0.5u
+Mdshr_p_agg vnotch cksh vnotch vdd pfet_03v3 w=12u l=0.5u
+Mqsmp1n vbuf ckq1 cq1 vss nfet_03v3 w=1u l=0.5u
+Mqsmp1p vbuf ckqb1 cq1 vdd pfet_03v3 w=2u l=0.5u
+Mqshr1n cq1 ckqh vout vss nfet_03v3 w=1u l=0.5u
+Mqshr1p cq1 ckqhb vout vdd pfet_03v3 w=2u l=0.5u
+Mdqsmp1n cq1 ckqb1 cq1 vss nfet_03v3 w=0.5u l=0.5u
+Mdqsmp1p cq1 ckq1 cq1 vdd pfet_03v3 w=1u l=0.5u
+Mqsmp2n vbuf ckq2 cq2 vss nfet_03v3 w=1u l=0.5u
+Mqsmp2p vbuf ckqb2 cq2 vdd pfet_03v3 w=2u l=0.5u
+Mqshr2n cq2 ckqh vout vss nfet_03v3 w=1u l=0.5u
+Mqshr2p cq2 ckqhb vout vdd pfet_03v3 w=2u l=0.5u
+Mdqsmp2n cq2 ckqb2 cq2 vss nfet_03v3 w=0.5u l=0.5u
+Mdqsmp2p cq2 ckq2 cq2 vdd pfet_03v3 w=1u l=0.5u
+Mdqshr_n_agg vout ckqhb vout vss nfet_03v3 w=1u l=0.5u
+Mdqshr_p_agg vout ckqh vout vdd pfet_03v3 w=2u l=0.5u
+Mdum_fold vss vss vss vss nfet_03v3 w=40u l=4u
+Mdum_casc_vss vss vss vss vss nfet_03v3 w=160u l=8u
+Mdum_l05_n vss vss vss vss nfet_03v3 w=20u l=0.5u
+Mdum_l05_p vdd vdd vdd vdd pfet_03v3 w=20u l=0.5u
+Mdum_pair nt nt nt nt pfet_03v3 w=80u l=4u
+Mdum_tail vdd vdd vdd vdd pfet_03v3 w=40u l=4u
+Mdum_mpc_nb nb nb nb nb pfet_03v3 w=40u l=8u
+Mdum_mpc_no no no no no pfet_03v3 w=40u l=8u
+CcsA1 csA1 vss cap_mim_2f0fF l=50u w=50u
+CcsA2 csA2 vss cap_mim_2f0fF l=50u w=50u
+CcsA3 csA3 vss cap_mim_2f0fF l=50u w=50u
+CcsB1 csB1 vss cap_mim_2f0fF l=50u w=50u
+CcsB2 csB2 vss cap_mim_2f0fF l=50u w=50u
+CcsB3 csB3 vss cap_mim_2f0fF l=50u w=50u
+CChold vnotch vss cap_mim_2f0fF l=100u w=100u
+CCdec vbuf vss cap_mim_2f0fF l=685.42765u w=14.59235u
+CCq1 cq1 vss cap_mim_2f0fF l=100u w=50u
+CCq2 cq2 vss cap_mim_2f0fF l=100u w=50u
+CChold2 vout vss cap_mim_2f0fF l=100u w=100u
+Rnb nb_cascn vdd vss 1329000 ppolyf_u_3k L=443U W=1U
+Rpb pb_tail vss vss 2550000 ppolyf_u_3k L=850U W=1U
+Rnb2 vdd pb_fold vss 2550000 ppolyf_u_3k L=850U W=1U
+Riso vbuf_b vbuf vdd 2992.5 ppolyf_u L=17.1U W=2U
+Rresdum vss vss vss 48081.25 ppolyf_u_3k L=80.13541U W=5U
+Rrisodum vdd vdd vdd 2992.5 ppolyf_u L=17.1U W=2U
+Dant_ckq1 vss ckq1 diode_nd2ps_03v3 AREA=4p PJ=8u
+Dant_ckq2 vss ckq2 diode_nd2ps_03v3 AREA=4p PJ=8u
+.ends BG119_NOTCHBUF
+.subckt LDO150 gc gp gpre nb_cascn ns out pb_fold pb_tail vdd vpre vref vss vsw
+Mmnc1 na2 nb_cascn nd1a vss nfet_03v3 w=60u l=3u
+Mmnc2 ga nb_cascn nd2a vss nfet_03v3 w=60u l=3u
+Mmnf1 vss pb_fold nd1a vss nfet_03v3 w=80u l=6u
+Mmnf2 vss pb_fold nd2a vss nfet_03v3 w=80u l=6u
+Mmp1 nd1a fb nt nt pfet_03v3 w=80u l=2u
+Mmp2 nd2a vref nt nt pfet_03v3 w=80u l=2u
+Mmpc1 na2 na2 nb2 nb2 pfet_03v3 w=80u l=2u
+Mmpc2 ga na2 no nb2 pfet_03v3 w=80u l=2u
+Mmpout no nb2 vdd vdd pfet_03v3 w=60u l=2u
+Mmpref nb2 nb2 vdd vdd pfet_03v3 w=60u l=2u
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=240u l=1u
+Mxba body vpre vsw body pfet_03v3 w=20u l=0.5u
+Mxbb body vsw vpre body pfet_03v3 w=20u l=0.5u
+Mxbuf gp ga vss gp pfet_03v3 w=320u l=0.5u
+Mxca cn1 na tail vss nfet_03v3 w=2u l=2u
+Mxcb cout2 nb tail vss nfet_03v3 w=2u l=2u
+Mxclamp gpass gc vpre vpre pfet_03v3 w=80u l=0.5u
+Mxinv gc ns vss vss nfet_03v3 w=80u l=2u
+Mxinv2 gdrv cout2 vss vss nfet_03v3 w=10u l=2u
+Mxla cn1 cn1 body body pfet_03v3 w=10u l=2u
+Mxlb cout2 cn1 body body pfet_03v3 w=10u l=2u
+Mxpass out gpass vpre vpre pfet_03v3 w=2000u l=0.5u
+Mxpd gpre vsw vss vss nfet_03v3 w=1u l=5u
+Mxprea mid gpre vsw body pfet_03v3 w=1000u l=0.5u
+Mxpreb mid gpre vpre body pfet_03v3 w=1000u l=0.5u
+Mxpu2 gdrv cout2 body body pfet_03v3 w=10u l=2u
+Mxpull gpre gdrv body body pfet_03v3 w=320u l=0.5u
+Mxrev gpre vsw body body pfet_03v3 w=80u l=0.5u
+Mxsense ns gpass vpre vpre pfet_03v3 w=20u l=0.5u
+Mxtail tail pb_fold vss vss nfet_03v3 w=20u l=6u
+MDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=44u l=2u
+MDUM_nfet_03v3_3_vss vss vss vss vss nfet_03v3 w=40u l=3u
+MDUM_nfet_03v3_5_vss vss vss vss vss nfet_03v3 w=4u l=5u
+MDUM_nfet_03v3_6_vss vss vss vss vss nfet_03v3 w=60u l=6u
+MDUM_pfet_03v3_0.5_body body body body body pfet_03v3 w=100u l=0.5u
+MDUM_pfet_03v3_0.5_gp gp gp gp gp pfet_03v3 w=20u l=0.5u
+MDUM_pfet_03v3_0.5_vpre vpre vpre vpre vpre pfet_03v3 w=100u l=0.5u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=20u l=1u
+MDUM_pfet_03v3_2_body body body body body pfet_03v3 w=20u l=2u
+MDUM_pfet_03v3_2_nb2 nb2 nb2 nb2 nb2 pfet_03v3 w=20u l=2u
+MDUM_pfet_03v3_2_nt nt nt nt nt pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=20u l=2u
+RR1 out fb vss 994140 ppolyf_u_3k L=331.38U W=1U
+RR2 fb vss vss 946800 ppolyf_u_3k L=315.6U W=1U
+RRA1 vpre na vss 699930 ppolyf_u_3k L=233.31U W=1U
+RRA2 na vss vss 500010 ppolyf_u_3k L=166.67U W=1U
+RRB1 vsw nb vss 683970 ppolyf_u_3k L=227.99U W=1U
+RRB2 nb vss vss 515970 ppolyf_u_3k L=171.99U W=1U
+RRgpd gpre vss vss 3.3e+06 ppolyf_u_3k L=1100U W=1U
+RRcpu body cout2 vss 3.3e+06 ppolyf_u_3k L=1100U W=1U
+RRg gp gpass vdd 1000 ppolyf_u L=5.715U W=2U
+RRsense ns vss vdd 4000 ppolyf_u L=22.855U W=2U
+RRz gcm out vdd 50006.2 ppolyf_u L=142.875U W=1U
+RRgc vpre gc vdd 20000.8 ppolyf_u L=57.145U W=1U
+RR1dum0 vss vss vss 47340 ppolyf_u_3k L=15.78U W=1U
+RR1dum22 vss vss vss 47340 ppolyf_u_3k L=15.78U W=1U
+RR2dum0 vss vss vss 47340 ppolyf_u_3k L=15.78U W=1U
+RR2dum21 vss vss vss 47340 ppolyf_u_3k L=15.78U W=1U
+RRA1dum0 vss vss vss 49995 ppolyf_u_3k L=16.665U W=1U
+RRA1dum15 vss vss vss 49995 ppolyf_u_3k L=16.665U W=1U
+RRA2dum0 vss vss vss 35715 ppolyf_u_3k L=11.905U W=1U
+RRA2dum15 vss vss vss 35715 ppolyf_u_3k L=11.905U W=1U
+RRB1dum0 vss vss vss 48855 ppolyf_u_3k L=16.285U W=1U
+RRB1dum15 vss vss vss 48855 ppolyf_u_3k L=16.285U W=1U
+RRB2dum0 vss vss vss 36855 ppolyf_u_3k L=12.285U W=1U
+RRB2dum15 vss vss vss 36855 ppolyf_u_3k L=12.285U W=1U
+RRgpddum0 vss vss vss 66000 ppolyf_u_3k L=22U W=1U
+RRgpddum51 vss vss vss 66000 ppolyf_u_3k L=22U W=1U
+RRcpudum0 vss vss vss 66000 ppolyf_u_3k L=22U W=1U
+RRcpudum51 vss vss vss 66000 ppolyf_u_3k L=22U W=1U
+RRzdum0 vdd vdd vdd 10001.2 ppolyf_u L=28.575U W=1U
+RRzdum1 vdd vdd vdd 10001.2 ppolyf_u L=28.575U W=1U
+RRgcdum2 vdd vdd vdd 20000.8 ppolyf_u L=57.145U W=1U
+RRgcdum3 vdd vdd vdd 20000.8 ppolyf_u L=57.145U W=1U
+RRsensedum4 vdd vdd vdd 3999.62 ppolyf_u L=22.855U W=2U
+RRsensedum5 vdd vdd vdd 3999.62 ppolyf_u L=22.855U W=2U
+RRgdum6 vdd vdd vdd 1000.12 ppolyf_u L=5.715U W=2U
+RRgdum7 vdd vdd vdd 1000.12 ppolyf_u L=5.715U W=2U
+CCc0 ga gcm cap_mim_2f0fF W=38u L=26.315u
+CCc1 ga gcm cap_mim_2f0fF W=38u L=26.315u
+CCc2 ga gcm cap_mim_2f0fF W=38u L=26.315u
+CCff0 vpre gpass cap_mim_2f0fF W=38u L=26.315u
+CCff1 vpre gpass cap_mim_2f0fF W=38u L=26.315u
+CCfb0 out fb cap_mim_2f0fF W=38u L=26.315u
+CCfb1 out fb cap_mim_2f0fF W=38u L=26.315u
+CCfb2 out fb cap_mim_2f0fF W=38u L=26.315u
+CCc3 ga gcm cap_mim_2f0fF W=38u L=19.735u
+CCff2 vpre gpass cap_mim_2f0fF W=41.05u L=12.16u
+CCgpre0 vsw gpre cap_mim_2f0fF W=50u L=20u
+CCgpre1 vsw gpre cap_mim_2f0fF W=50u L=5u
+CCfb3 out fb cap_mim_2f0fF W=50u L=20u
+.ends LDO150
+.subckt PGA150 bpb_bias bpb_fold bpb_tail chbr chbr_b chn chn_b chp chp_b inp out pb_bias pb_fold pb_tail vdd vin vss
+Mbcla0 bcla0 bnd1a bnd1a vss nfet_03v3 w=10u l=0.5u
+Mbcla1 vss bcla0 bcla0 vss nfet_03v3 w=10u l=0.5u
+Mbclb0 bclb0 bnd2a bnd2a vss nfet_03v3 w=10u l=0.5u
+Mbclb1 vss bclb0 bclb0 vss nfet_03v3 w=10u l=0.5u
+Mbdnb vss bnxb bnxb vss nfet_03v3 w=10u l=8u
+Mbmbbias bpb_bias bpb_bias vdd vdd pfet_03v3 w=10u l=2u
+Mbmbnr vss bpb_fold bpb_fold vss nfet_03v3 w=20u l=6u
+Mbmbpr bpb_tail bpb_tail vdd vdd pfet_03v3 w=30u l=2u
+Mbmnc1 bna bnb_cascn bnd1c vss nfet_03v3 w=60u l=3u
+Mbmnc2 out bnb_cascn bnd2c vss nfet_03v3 w=60u l=3u
+Mbmnf1 vss bpb_fold bnd1a vss nfet_03v3 w=80u l=6u
+Mbmnf2 vss bpb_fold bnd2a vss nfet_03v3 w=80u l=6u
+Mbmp1 bnd1a bg1 bnt bnt pfet_03v3 w=80u l=2u
+Mbmp2 bnd2a bg2 bnt bnt pfet_03v3 w=80u l=2u
+Mbmpc1 bna bna bnb bnb pfet_03v3 w=80u l=2u
+Mbmpc2 out bna bno bnb pfet_03v3 w=80u l=2u
+Mbmpout bno bnb vdd vdd pfet_03v3 w=60u l=2u
+Mbmpref bnb bnb vdd vdd pfet_03v3 w=60u l=2u
+Mbmtail bnt bpb_tail vdd vdd pfet_03v3 w=240u l=1u
+Mbsrcnb bnb_cascn bpb_bias vdd vdd pfet_03v3 w=10u l=2u
+Mbswi1n bg1 chn mid vss nfet_03v3 w=1.5u l=0.5u
+Mbswi1p bg1 chp_b mid vdd pfet_03v3 w=1.5u l=0.5u
+Mbswi2n bg1 chn_b out vss nfet_03v3 w=1.5u l=0.5u
+Mbswi2p bg1 chp out vdd pfet_03v3 w=1.5u l=0.5u
+Mbswi3n bg2 chn out vss nfet_03v3 w=1.5u l=0.5u
+Mbswi3p bg2 chp_b out vdd pfet_03v3 w=1.5u l=0.5u
+Mbswi4n bg2 chn_b mid vss nfet_03v3 w=1.5u l=0.5u
+Mbswi4p bg2 chp mid vdd pfet_03v3 w=1.5u l=0.5u
+Mbswm1n bnd1c chbr bnd1a vss nfet_03v3 w=1u l=0.5u
+Mbswm2n bnd2c chbr_b bnd1a vss nfet_03v3 w=1u l=0.5u
+Mbswm3n bnd2c chbr bnd2a vss nfet_03v3 w=1u l=0.5u
+Mbswm4n bnd1c chbr_b bnd2a vss nfet_03v3 w=1u l=0.5u
+Mcla0 cla0 nd1a nd1a vss nfet_03v3 w=10u l=0.5u
+Mcla1 vss cla0 cla0 vss nfet_03v3 w=10u l=0.5u
+Mclb0 clb0 nd2a nd2a vss nfet_03v3 w=10u l=0.5u
+Mclb1 vss clb0 clb0 vss nfet_03v3 w=10u l=0.5u
+Mdnb vss nxb nxb vss nfet_03v3 w=10u l=8u
+Mmbbias pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u
+Mmbnr vss pb_fold pb_fold vss nfet_03v3 w=20u l=6u
+Mmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=60u l=2u
+Mmnc1 na nb_cascn nd1c vss nfet_03v3 w=120u l=3u
+Mmnc2 mid nb_cascn nd2c vss nfet_03v3 w=120u l=3u
+Mmnf1 vss pb_fold nd1a vss nfet_03v3 w=160u l=6u
+Mmnf2 vss pb_fold nd2a vss nfet_03v3 w=160u l=6u
+Mmp1 nd1a g1 nt nt pfet_03v3 w=480u l=2u
+Mmp2 nd2a g2 nt nt pfet_03v3 w=480u l=2u
+Mmpc1 na na nb nb pfet_03v3 w=160u l=2u
+Mmpc2 mid na no nb pfet_03v3 w=160u l=2u
+Mmpout no nb vdd vdd pfet_03v3 w=120u l=2u
+Mmpref nb nb vdd vdd pfet_03v3 w=120u l=2u
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=480u l=1u
+Msrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u
+Mswi1n g1 chn inp vss nfet_03v3 w=1.5u l=0.5u
+Mswi1p g1 chp_b inp vdd pfet_03v3 w=1.5u l=0.5u
+Mswi2n g1 chn_b inn vss nfet_03v3 w=1.5u l=0.5u
+Mswi2p g1 chp inn vdd pfet_03v3 w=1.5u l=0.5u
+Mswi3n g2 chn inn vss nfet_03v3 w=1.5u l=0.5u
+Mswi3p g2 chp_b inn vdd pfet_03v3 w=1.5u l=0.5u
+Mswi4n g2 chn_b inp vss nfet_03v3 w=1.5u l=0.5u
+Mswi4p g2 chp inp vdd pfet_03v3 w=1.5u l=0.5u
+Mswm1n nd1c chbr nd1a vss nfet_03v3 w=1u l=0.5u
+Mswm2n nd2c chbr_b nd1a vss nfet_03v3 w=1u l=0.5u
+Mswm3n nd2c chbr nd2a vss nfet_03v3 w=1u l=0.5u
+Mswm4n nd1c chbr_b nd2a vss nfet_03v3 w=1u l=0.5u
+MDUM_nfet_03v3_0.5_vss vss vss vss vss nfet_03v3 w=80u l=0.5u
+MDUM_nfet_03v3_3_vss vss vss vss vss nfet_03v3 w=80u l=3u
+MDUM_nfet_03v3_6_vss vss vss vss vss nfet_03v3 w=120u l=6u
+MDUM_nfet_03v3_8_vss vss vss vss vss nfet_03v3 w=40u l=8u
+MDUM_pfet_03v3_0.5_vdd vdd vdd vdd vdd pfet_03v3 w=12u l=0.5u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=80u l=1u
+MDUM_pfet_03v3_2_bnb bnb bnb bnb bnb pfet_03v3 w=20u l=2u
+MDUM_pfet_03v3_2_bnt bnt bnt bnt bnt pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_2_nb nb nb nb nb pfet_03v3 w=20u l=2u
+MDUM_pfet_03v3_2_nt nt nt nt nt pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=80u l=2u
+RRfA out rf_m1 vdd 5977.5 ppolyf_u L=68.355U W=4U
+RRfB rf_m1 rf_m2 vdd 3985 ppolyf_u L=45.57U W=4U
+RRfC rf_m2 inn vdd 5977.5 ppolyf_u L=68.355U W=4U
+RR1 vin inn vdd 1944.6875 ppolyf_u L=22.225U W=4U
+RRnbA nb_cascn rnb_mid vdd 42700 ppolyf_u L=122U W=1U
+RRnbB rnb_mid nxb vdd 42700 ppolyf_u L=122U W=1U
+RRbnbA bnb_cascn rbnb_mid vdd 42700 ppolyf_u L=122U W=1U
+RRbnbB rbnb_mid bnxb vdd 42700 ppolyf_u L=122U W=1U
+RRdum vdd vdd vdd 204.790666835 ppolyf_u L=18.7237181106U W=32U
+CCfb0 out inn cap_mim_2f0fF W=50u L=100u
+CCfb1 out inn cap_mim_2f0fF W=50u L=100u
+CCnb0 vss nb_cascn cap_mim_2f0fF W=25u L=40u
+CCbnb0 vss bnb_cascn cap_mim_2f0fF W=25u L=40u
+CCmid0 vss mid cap_mim_2f0fF W=62.5u L=40u
+CCmid1 vss mid cap_mim_2f0fF W=62.5u L=40u
+.ends PGA150
+.subckt INT1_134 nb_cascn out pb_fold pb_tail phi1 phi1b phi2 phi2b rst rstb vcm vdac vdd vin vss
+Mmnc1 na nb_cascn nd1 vss nfet_03v3 w=40u l=4u
+Mmnc2 out nb_cascn nd2 vss nfet_03v3 w=40u l=4u
+Mmnf1 nd1 pb_fold vss vss nfet_03v3 w=50u l=2u
+Mmnf2 nd2 pb_fold vss vss nfet_03v3 w=50u l=2u
+Mmp1 nd1 vcm nt nt pfet_03v3 w=120u l=2u
+Mmp2 nd2 inn nt nt pfet_03v3 w=120u l=2u
+Mmpc1 na na nb nb pfet_03v3 w=120u l=4u
+Mmpc2 out na no nb pfet_03v3 w=120u l=4u
+Mmpout no nb vdd vdd pfet_03v3 w=30u l=2u
+Mmpref nb nb vdd vdd pfet_03v3 w=30u l=2u
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=80u l=2u
+Ms1n ns phi1 vin vss nfet_03v3 w=2u l=0.5u
+Ms1p ns phi1b vin vdd pfet_03v3 w=2u l=0.5u
+Ms2n ns phi2 vcm vss nfet_03v3 w=2u l=0.5u
+Ms2p ns phi2b vcm vdd pfet_03v3 w=2u l=0.5u
+Ms3n nbs phi1 vcm vss nfet_03v3 w=2u l=0.5u
+Ms3p nbs phi1b vcm vdd pfet_03v3 w=2u l=0.5u
+Ms4n nbs phi2 inn vss nfet_03v3 w=2u l=0.5u
+Ms4p nbs phi2b inn vdd pfet_03v3 w=2u l=0.5u
+Ms5n ndc phi1 vdac vss nfet_03v3 w=2u l=0.5u
+Ms5p ndc phi1b vdac vdd pfet_03v3 w=2u l=0.5u
+Ms6n ndc phi2 vcm vss nfet_03v3 w=2u l=0.5u
+Ms6p ndc phi2b vcm vdd pfet_03v3 w=2u l=0.5u
+Ms7n nbd phi1 vcm vss nfet_03v3 w=2u l=0.5u
+Ms7p nbd phi1b vcm vdd pfet_03v3 w=2u l=0.5u
+Ms8n nbd phi2 inn vss nfet_03v3 w=2u l=0.5u
+Ms8p nbd phi2b inn vdd pfet_03v3 w=2u l=0.5u
+Msrn inn rst out vss nfet_03v3 w=2u l=0.5u
+Msrp inn rstb out vdd pfet_03v3 w=2u l=0.5u
+MDUM_nfet_03v3_0.5_vss vss vss vss vss nfet_03v3 w=4u l=0.5u
+MDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=40u l=2u
+MDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=40u l=4u
+MDUM_pfet_03v3_0.5_vdd vdd vdd vdd vdd pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_2_nt nt nt nt nt pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_4_nb nb nb nb nb pfet_03v3 w=20u l=4u
+CCf0 out inn cap_mim_2f0fF W=50u L=10u
+CCs0 ns nbs cap_mim_2f0fF W=50u L=10u
+CCd0 ndc nbd cap_mim_2f0fF W=50u L=10u
+CCf1 out inn cap_mim_2f0fF W=50u L=10u
+CCf2 out inn cap_mim_2f0fF W=50u L=10u
+CCd1 ndc nbd cap_mim_2f0fF W=50u L=10u
+CCs1 ns nbs cap_mim_2f0fF W=50u L=10u
+CCf3 out inn cap_mim_2f0fF W=50u L=10u
+.ends INT1_134
+.subckt INT2_134 nb_cascn out pb_fold pb_tail phi1 phi1b phi2 phi2b rst rstb vcm vdac vdd vss vx1
+Mmnc1 na nb_cascn nd1 vss nfet_03v3 w=40u l=4u
+Mmnc2 out nb_cascn nd2 vss nfet_03v3 w=40u l=4u
+Mmnf1 vss pb_fold nd1 vss nfet_03v3 w=50u l=2u
+Mmnf2 vss pb_fold nd2 vss nfet_03v3 w=50u l=2u
+Mmp1 nd1 vcm nt nt pfet_03v3 w=120u l=2u
+Mmp2 nd2 n2 nt nt pfet_03v3 w=120u l=2u
+Mmpc1 na na nb nb pfet_03v3 w=120u l=4u
+Mmpc2 na na no no pfet_03v3 w=120u l=4u
+Mmpout no nb vdd vdd pfet_03v3 w=30u l=2u
+Mmpref nb nb vdd vdd pfet_03v3 w=30u l=2u
+Mmtail nt pb_tail vdd vdd pfet_03v3 w=80u l=2u
+Ms1n vx1 phi1 ns2 vss nfet_03v3 w=2u l=0.5u
+Ms1p vx1 phi1b ns2 vdd pfet_03v3 w=2u l=0.5u
+Ms2n vcm phi2 ns2 vss nfet_03v3 w=2u l=0.5u
+Ms2p vcm phi2b ns2 vdd pfet_03v3 w=2u l=0.5u
+Ms3n vcm phi1 nb2 vss nfet_03v3 w=2u l=0.5u
+Ms3p vcm phi1b nb2 vdd pfet_03v3 w=2u l=0.5u
+Ms4n n2 phi2 nb2 vss nfet_03v3 w=2u l=0.5u
+Ms4p n2 phi2b nb2 vdd pfet_03v3 w=2u l=0.5u
+Ms5n vdac phi1 ncd vss nfet_03v3 w=2u l=0.5u
+Ms5p vdac phi1b ncd vdd pfet_03v3 w=2u l=0.5u
+Ms6n vcm phi2 ncd vss nfet_03v3 w=2u l=0.5u
+Ms6p vcm phi2b ncd vdd pfet_03v3 w=2u l=0.5u
+Msrstn n2 rst out vss nfet_03v3 w=2u l=0.5u
+Msrstp n2 rstb out vdd pfet_03v3 w=2u l=0.5u
+MDUM_nfet_03v3_0.5_vss vss vss vss vss nfet_03v3 w=4u l=0.5u
+MDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=20u l=2u
+MDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=40u l=4u
+MDUM_pfet_03v3_0.5_vdd vdd vdd vdd vdd pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_2_nt nt nt nt nt pfet_03v3 w=40u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=60u l=2u
+MDUM_pfet_03v3_4_nb nb nb nb nb pfet_03v3 w=40u l=4u
+CCf2_0 out n2 cap_mim_2f0fF W=32u L=15.625u
+CCf2_1 out n2 cap_mim_2f0fF W=32u L=15.625u
+CCf2_2 out n2 cap_mim_2f0fF W=32u L=15.625u
+CCf2_3 out n2 cap_mim_2f0fF W=32u L=15.625u
+CCs2 nb2 ns2 cap_mim_2f0fF W=10u L=12.5u
+CCd2 nb2 ncd cap_mim_2f0fF W=10u L=12.5u
+.ends INT2_134
+.subckt COMP134 clk1n clk2 inn inp nb outb outp pb_t1 pb_t2 vdd vrefcm vss
+Mbn nb nb vss vss nfet_03v3 w=10u l=2u
+Mbp pb pb vdd vdd pfet_03v3 w=10u l=2u
+Mct1 nct1 pb vdd vdd pfet_03v3 w=10u l=2u
+Mct2 nct2 pb vdd vdd pfet_03v3 w=10u l=2u
+Mlinn vb cn nt1 vdd pfet_03v3 w=40u l=2u
+Mlinp va cp nt1 vdd pfet_03v3 w=40u l=2u
+Mlln vb vb vss vss nfet_03v3 w=10u l=4u
+Mllp va va vss vss nfet_03v3 w=10u l=4u
+Mlna outb vb nt2 vss nfet_03v3 w=40u l=1u
+Mlnb outp va nt2 vss nfet_03v3 w=40u l=1u
+Mlpa outb outp vdd vdd pfet_03v3 w=30u l=1u
+Mlpb outp outb vdd vdd pfet_03v3 w=30u l=1u
+Mlpren outb clk2 vdd vdd pfet_03v3 w=20u l=1u
+Mlprep outp clk2 vdd vdd pfet_03v3 w=20u l=1u
+Mls1 nsw1 clk1n vdd vdd pfet_03v3 w=20u l=1u
+Mls2 nsw2 clk2 vss vss nfet_03v3 w=20u l=1u
+Mlt1 nt1 pb_t1 nsw1 nsw1 pfet_03v3 w=10u l=2u
+Mlt2 nt2 pb_t2 nsw2 vss nfet_03v3 w=20u l=2u
+Mm1 cn inp nt vss nfet_03v3 w=80u l=2u
+Mm2 cp inn nt vss nfet_03v3 w=80u l=2u
+Mmaux nt vgaux vss vss nfet_03v3 w=20u l=2u
+Mmn1 nd1 nd1 vss vss nfet_03v3 w=10u l=2u
+Mmn2 vo nd1 vss vss nfet_03v3 w=10u l=2u
+Mmtail nt nb vss vss nfet_03v3 w=60u l=2u
+Mq1 nd1 cp nct1 vdd pfet_03v3 w=10u l=2u
+Mq2 vo vrefcm nct1 vdd pfet_03v3 w=10u l=2u
+Mq3 nd1 cn nct2 vdd pfet_03v3 w=10u l=2u
+Mq4 vo vrefcm nct2 vdd pfet_03v3 w=10u l=2u
+MDUM_nfet_03v3_1_vss vss vss vss vss nfet_03v3 w=20u l=1u
+MDUM_nfet_03v3_2_vss vss vss vss vss nfet_03v3 w=60u l=2u
+MDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=10u l=4u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=30u l=1u
+MDUM_pfet_03v3_2_nsw1 nsw1 nsw1 nsw1 nsw1 pfet_03v3 w=10u l=2u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=50u l=2u
+RRl1a vdd rla_mid vdd 82495 ppolyf_u L=235.7U W=1U
+RRl1b rla_mid cn vdd 82495 ppolyf_u L=235.7U W=1U
+RRl2a vdd rlb_mid vdd 82495 ppolyf_u L=235.7U W=1U
+RRl2b rlb_mid cp vdd 82495 ppolyf_u L=235.7U W=1U
+RRldum0 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum1 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum2 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum3 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum4 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum5 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum6 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRldum7 vdd vdd vdd 8249.5 ppolyf_u L=23.57U W=1U
+RRd1a vo rd1m1 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRd1b rd1m1 rd1m2 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRd1c rd1m2 rd1m3 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRd1d rd1m3 vgaux vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRd2 vgaux nb vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRba pb rbm1 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRbb rbm1 rbm2 vss 200100 ppolyf_u_3k L=66.7U W=1U
+RRbc rbm2 nb vss 200100 ppolyf_u_3k L=66.7U W=1U
+RDIVdum0 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum1 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum2 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum3 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum4 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum5 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum6 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum7 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum8 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum9 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum10 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum11 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum12 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum13 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum14 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+RDIVdum15 vss vss vss 20010 ppolyf_u_3k L=6.67U W=1U
+CCcomp0 vss vo cap_mim_2f0fF W=62.5u L=40u
+CCcomp1 vss vo cap_mim_2f0fF W=62.5u L=40u
+CCcomp2 vss vo cap_mim_2f0fF W=95u L=26.32u
+CCbp vss cp cap_mim_2f0fF W=20u L=25u
+CCbn vss cn cap_mim_2f0fF W=20u L=25u
+.ends COMP134
+.subckt POR134 vdd vss vref nt1 por_out bo_valid
+Mba b_da vref b_tail b_tail pfet_03v3 w=8u l=4u
+Mbb b_db b_vdiv b_tail b_tail pfet_03v3 w=8u l=4u
+Mbhys b_db bo_valid b_hysn vss nfet_03v3 w=2u l=1u
+Mbinvn bo_valid b_db vss vss nfet_03v3 w=12u l=1u
+Mbinvp bo_valid b_db vdd vdd pfet_03v3 w=0.5u l=10u
+Mbla b_da b_da vss vss nfet_03v3 w=5u l=4u
+Mblb b_db b_da vss vss nfet_03v3 w=5u l=4u
+Mpa p_da nt1 p_tail p_tail pfet_03v3 w=2u l=8u
+Mpb p_db vref p_tail p_tail pfet_03v3 w=16u l=8u
+Mphys p_db por_out p_hysn vss nfet_03v3 w=2u l=1u
+Mpinvn por_out p_db vss vss nfet_03v3 w=12u l=1u
+Mpinvp por_out p_db vdd vdd pfet_03v3 w=0.5u l=10u
+Mpla p_da p_da vss vss nfet_03v3 w=5u l=4u
+Mplb p_db p_da vss vss nfet_03v3 w=5u l=4u
+MDUM_nfet_03v3_1_vss vss vss vss vss nfet_03v3 w=20u l=1u
+MDUM_nfet_03v3_4_vss vss vss vss vss nfet_03v3 w=10u l=4u
+MDUM_pfet_03v3_4_b_tail b_tail b_tail b_tail b_tail pfet_03v3 w=4u l=4u
+MDUM_pfet_03v3_8_p_tail p_tail p_tail p_tail p_tail pfet_03v3 w=4u l=8u
+MDUM_pfet_03v3_10_vdd vdd vdd vdd vdd pfet_03v3 w=2u l=10u
+RRp_hys0 p_hysn p_hysm1 vss 1.5e+06 ppolyf_u_3k L=500U W=1U
+RRp_hys1 p_hysm1 p_hysm2 vss 1.5e+06 ppolyf_u_3k L=500U W=1U
+RRp_hys2 p_hysm2 p_hysm3 vss 1.5e+06 ppolyf_u_3k L=500U W=1U
+RRp_hys3 p_hysm3 vss vss 1.5e+06 ppolyf_u_3k L=500U W=1U
+RRb_hys0 b_hysn b_hysm1 vss 1.5e+06 ppolyf_u_3k L=500U W=1U
+RRb_hys1 b_hysm1 vss vss 1.5e+06 ppolyf_u_3k L=500U W=1U
+RRb_div1 vdd b_vdiv vss 1.785e+06 ppolyf_u_3k L=595U W=1U
+RRb_div2 b_vdiv vss vss 1.215e+06 ppolyf_u_3k L=405U W=1U
+RRp_tail vdd p_tail vss 900000 ppolyf_u_3k L=300U W=1U
+RRb_tail vdd b_tail vss 900000 ppolyf_u_3k L=300U W=1U
+RRHYSdum0 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum1 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum2 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum3 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum4 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum5 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum6 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum7 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum8 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum9 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum10 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRHYSdum11 vss vss vss 75000 ppolyf_u_3k L=25U W=1U
+RRDIVdum0 vss vss vss 178500 ppolyf_u_3k L=59.5U W=1U
+RRDIVdum1 vss vss vss 178500 ppolyf_u_3k L=59.5U W=1U
+RRDIVdum2 vss vss vss 121500 ppolyf_u_3k L=40.5U W=1U
+RRDIVdum3 vss vss vss 121500 ppolyf_u_3k L=40.5U W=1U
+RRDIVdum4 vss vss vss 90000 ppolyf_u_3k L=30U W=1U
+RRDIVdum5 vss vss vss 90000 ppolyf_u_3k L=30U W=1U
+RRDIVdum6 vss vss vss 90000 ppolyf_u_3k L=30U W=1U
+RRDIVdum7 vss vss vss 90000 ppolyf_u_3k L=30U W=1U
+.ends POR134
+.subckt BIAS150 vdd vss pb_tail pb_fold pb_bias nb_cascn
+Mdiodeb pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u
+Mdnb nxb nxb vss vss nfet_03v3 w=10u l=8u
+Mmbnr pb_fold pb_fold vss vss nfet_03v3 w=20u l=6u
+Mmbpr pb_tail pb_tail vdd vdd pfet_03v3 w=30u l=1u
+Msrcnb nb_cascn pb_bias vdd vdd pfet_03v3 w=10u l=2u
+MDUM_nfet_03v3_6_vss vss vss vss vss nfet_03v3 w=20u l=6u
+MDUM_nfet_03v3_8_vss vss vss vss vss nfet_03v3 w=20u l=8u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=20u l=1u
+MDUM_pfet_03v3_2_vdd vdd vdd vdd vdd pfet_03v3 w=10u l=2u
+RRnb nb_cascn nxb vdd 89999 ppolyf_u L=257.14U W=1U
+RRdum vdd vdd vdd 11249.875 ppolyf_u L=64.285U W=2U
+CCnb0 vss nb_cascn cap_mim_2f0fF W=40u L=31.25u
+CCnb1 vss nb_cascn cap_mim_2f0fF W=40u L=31.25u
+.ends BIAS150
+.subckt CLK134 m en vdd vss v16 cmdA cmdA_b cmdB cmdB_b divA divA_b divB divB_b chbr chbr_b pb nb
+Mbn nb nb vss vss nfet_03v3 w=0.92u l=1u
+Mbp vdd pb pb vdd pfet_03v3 w=2.2u l=1u
+MbufA_en cmdA enb vss vss nfet_03v3 w=1u l=0.5u
+MbufA_invn bufA_x m vss vss nfet_03v3 w=2u l=0.5u
+MbufA_invp bufA_x m vdd vdd pfet_03v3 w=4u l=0.5u
+MbufA_n cmdA bufA_x vss vss nfet_03v3 w=1u l=0.5u
+MbufA_p cmdA bufA_x bufA_vp bufA_vp pfet_03v3 w=2u l=0.5u
+MbufA_pen bufA_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+Mchbr_en chbr enb vss vss nfet_03v3 w=4u l=0.5u
+Mchbr_n chbr chbrpre vss vss nfet_03v3 w=4u l=0.5u
+Mchbr_p chbr chbrpre chbr_vp chbr_vp pfet_03v3 w=8u l=0.5u
+Mchbr_pen chbr_vp enb v16 v16 pfet_03v3 w=8u l=0.5u
+Mchbrb_en chbr_b enb vss vss nfet_03v3 w=4u l=0.5u
+Mchbrb_n chbr_b chbrbpre vss vss nfet_03v3 w=4u l=0.5u
+Mchbrb_p chbr_b chbrbpre chbrb_vp chbrb_vp pfet_03v3 w=8u l=0.5u
+Mchbrb_pen chbrb_vp enb v16 v16 pfet_03v3 w=8u l=0.5u
+Mchbrbpre_en chbrbpre enb vss vss nfet_03v3 w=1u l=0.5u
+Mchbrbpre_invn chbrbpre_x n10 vss vss nfet_03v3 w=2u l=0.5u
+Mchbrbpre_invp chbrbpre_x n10 vdd vdd pfet_03v3 w=4u l=0.5u
+Mchbrbpre_n chbrbpre chbrbpre_x vss vss nfet_03v3 w=1u l=0.5u
+Mchbrbpre_p chbrbpre chbrbpre_x chbrbpre_vp chbrbpre_vp pfet_03v3 w=2u l=0.5u
+Mchbrbpre_pen chbrbpre_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+Mchbrpre_en chbrpre enb vss vss nfet_03v3 w=1u l=0.5u
+Mchbrpre_n chbrpre n9 vss vss nfet_03v3 w=1u l=0.5u
+Mchbrpre_p chbrpre n9 chbrpre_vp chbrpre_vp pfet_03v3 w=2u l=0.5u
+Mchbrpre_pen chbrpre_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+McmdB_en cmdB enb vss vss nfet_03v3 w=1u l=0.5u
+McmdB_n cmdB n7 vss vss nfet_03v3 w=1u l=0.5u
+McmdB_p cmdB n7 cmdB_vp cmdB_vp pfet_03v3 w=2u l=0.5u
+McmdB_pen cmdB_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+McmdBb_en cmdB_b enb vss vss nfet_03v3 w=1u l=0.5u
+McmdBb_invn cmdBb_x n7 vss vss nfet_03v3 w=2u l=0.5u
+McmdBb_invp cmdBb_x n7 vdd vdd pfet_03v3 w=4u l=0.5u
+McmdBb_n cmdB_b cmdBb_x vss vss nfet_03v3 w=1u l=0.5u
+McmdBb_p cmdB_b cmdBb_x cmdBb_vp cmdBb_vp pfet_03v3 w=2u l=0.5u
+McmdBb_pen cmdBb_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+McompA_en cmdA_b enb vss vss nfet_03v3 w=1u l=0.5u
+McompA_n cmdA_b m vss vss nfet_03v3 w=1u l=0.5u
+McompA_p cmdA_b m compA_vp compA_vp pfet_03v3 w=2u l=0.5u
+McompA_pen compA_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+MdivA_en divA enb vss vss nfet_03v3 w=1u l=0.5u
+MdivA_invn divA_x n3 vss vss nfet_03v3 w=2u l=0.5u
+MdivA_invp divA_x n3 vdd vdd pfet_03v3 w=4u l=0.5u
+MdivA_n divA divA_x vss vss nfet_03v3 w=1u l=0.5u
+MdivA_p divA divA_x divA_vp divA_vp pfet_03v3 w=2u l=0.5u
+MdivA_pen divA_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+MdivAb_en divA_b enb vss vss nfet_03v3 w=1u l=0.5u
+MdivAb_n divA_b n3 vss vss nfet_03v3 w=1u l=0.5u
+MdivAb_p divA_b n3 divAb_vp divAb_vp pfet_03v3 w=2u l=0.5u
+MdivAb_pen divAb_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+MdivB_en divB enb vss vss nfet_03v3 w=1u l=0.5u
+MdivB_n divB n10 vss vss nfet_03v3 w=1u l=0.5u
+MdivB_p divB n10 divB_vp divB_vp pfet_03v3 w=2u l=0.5u
+MdivB_pen divB_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+MdivBb_en divB_b enb vss vss nfet_03v3 w=1u l=0.5u
+MdivBb_invn divBb_x n10 vss vss nfet_03v3 w=2u l=0.5u
+MdivBb_invp divBb_x n10 vdd vdd pfet_03v3 w=4u l=0.5u
+MdivBb_n divB_b divBb_x vss vss nfet_03v3 w=1u l=0.5u
+MdivBb_p divB_b divBb_x divBb_vp divBb_vp pfet_03v3 w=2u l=0.5u
+MdivBb_pen divBb_vp enb vdd vdd pfet_03v3 w=2u l=0.5u
+Menb_n enb en vss vss nfet_03v3 w=2u l=0.5u
+Menb_p enb en vdd vdd pfet_03v3 w=4u l=0.5u
+Mu10_invn n10 u10_x vss vss nfet_03v3 w=2u l=0.5u
+Mu10_invp n10 u10_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu10_n u10_x n9 u10_xn vss nfet_03v3 w=2u l=0.5u
+Mu10_nb u10_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu10_p u10_x n9 u10_xp vdd pfet_03v3 w=4u l=0.5u
+Mu10_pb u10_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu1_invn n1 u1_x vss vss nfet_03v3 w=2u l=0.5u
+Mu1_invp n1 u1_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu1_n u1_x cmdA u1_xn vss nfet_03v3 w=2u l=0.5u
+Mu1_nb u1_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu1_p u1_x cmdA u1_xp vdd pfet_03v3 w=4u l=0.5u
+Mu1_pb u1_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu2_invn n2 u2_x vss vss nfet_03v3 w=2u l=0.5u
+Mu2_invp n2 u2_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu2_n u2_x n1 u2_xn vss nfet_03v3 w=2u l=0.5u
+Mu2_nb u2_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu2_p u2_x n1 u2_xp vdd pfet_03v3 w=4u l=0.5u
+Mu2_pb u2_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu3_invn n3 u3_x vss vss nfet_03v3 w=2u l=0.5u
+Mu3_invp n3 u3_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu3_n u3_x n2 u3_xn vss nfet_03v3 w=2u l=0.5u
+Mu3_nb u3_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu3_p u3_x n2 u3_xp vdd pfet_03v3 w=4u l=0.5u
+Mu3_pb u3_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu4_invn n4 u4_x vss vss nfet_03v3 w=2u l=0.5u
+Mu4_invp n4 u4_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu4_n u4_x n3 u4_xn vss nfet_03v3 w=2u l=0.5u
+Mu4_nb u4_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu4_p u4_x n3 u4_xp vdd pfet_03v3 w=4u l=0.5u
+Mu4_pb u4_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu5_invn n5 u5_x vss vss nfet_03v3 w=2u l=0.5u
+Mu5_invp n5 u5_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu5_n u5_x n4 u5_xn vss nfet_03v3 w=2u l=0.5u
+Mu5_nb u5_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu5_p u5_x n4 u5_xp vdd pfet_03v3 w=4u l=0.5u
+Mu5_pb u5_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu6_invn n6 u6_x vss vss nfet_03v3 w=2u l=0.5u
+Mu6_invp n6 u6_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu6_n u6_x n5 u6_xn vss nfet_03v3 w=2u l=0.5u
+Mu6_nb u6_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu6_p u6_x n5 u6_xp vdd pfet_03v3 w=4u l=0.5u
+Mu6_pb u6_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu7_invn n7 u7_x vss vss nfet_03v3 w=2u l=0.5u
+Mu7_invp n7 u7_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu7_n u7_x n6 u7_xn vss nfet_03v3 w=2u l=0.5u
+Mu7_nb u7_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu7_p u7_x n6 u7_xp vdd pfet_03v3 w=4u l=0.5u
+Mu7_pb u7_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu8_invn n8 u8_x vss vss nfet_03v3 w=2u l=0.5u
+Mu8_invp n8 u8_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu8_n u8_x n7 u8_xn vss nfet_03v3 w=2u l=0.5u
+Mu8_nb u8_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu8_p u8_x n7 u8_xp vdd pfet_03v3 w=4u l=0.5u
+Mu8_pb u8_xp pb vdd vdd pfet_03v3 w=8u l=1u
+Mu9_invn n9 u9_x vss vss nfet_03v3 w=2u l=0.5u
+Mu9_invp n9 u9_x vdd vdd pfet_03v3 w=4u l=0.5u
+Mu9_n u9_x n8 u9_xn vss nfet_03v3 w=2u l=0.5u
+Mu9_nb u9_xn nb vss vss nfet_03v3 w=4u l=1u
+Mu9_p u9_x n8 u9_xp vdd pfet_03v3 w=4u l=0.5u
+Mu9_pb u9_xp pb vdd vdd pfet_03v3 w=8u l=1u
+MDUM_nfet_03v3_0.5_vss vss vss vss vss nfet_03v3 w=110u l=0.5u
+MDUM_nfet_03v3_1_vss vss vss vss vss nfet_03v3 w=41.84u l=1u
+MDUM_pfet_03v3_0.5_bufA_vp bufA_vp bufA_vp bufA_vp bufA_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_chbr_vp chbr_vp chbr_vp chbr_vp chbr_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_chbrb_vp chbrb_vp chbrb_vp chbrb_vp chbrb_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_chbrbpre_vp chbrbpre_vp chbrbpre_vp chbrbpre_vp chbrbpre_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_chbrpre_vp chbrpre_vp chbrpre_vp chbrpre_vp chbrpre_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_cmdB_vp cmdB_vp cmdB_vp cmdB_vp cmdB_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_cmdBb_vp cmdBb_vp cmdBb_vp cmdBb_vp cmdBb_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_compA_vp compA_vp compA_vp compA_vp compA_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_divA_vp divA_vp divA_vp divA_vp divA_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_divAb_vp divAb_vp divAb_vp divAb_vp divAb_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_divB_vp divB_vp divB_vp divB_vp divB_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_divBb_vp divBb_vp divBb_vp divBb_vp divBb_vp pfet_03v3 w=4u l=0.5u
+MDUM_pfet_03v3_0.5_v16 v16 v16 v16 v16 pfet_03v3 w=8u l=0.5u
+MDUM_pfet_03v3_0.5_vdd vdd vdd vdd vdd pfet_03v3 w=106u l=0.5u
+MDUM_pfet_03v3_1_vdd vdd vdd vdd vdd pfet_03v3 w=44.4u l=1u
+CCcmdAb vss cmdA_b cap_mim_2f0fF W=7.5u L=10u
+CCx1 vss u1_x cap_mim_2f0fF W=9u L=10u
+CCx2 vss u2_x cap_mim_2f0fF W=9u L=10u
+CCx3 vss u3_x cap_mim_2f0fF W=9u L=10u
+CCx4 vss u4_x cap_mim_2f0fF W=9u L=10u
+CCdivAb vss divA_b cap_mim_2f0fF W=7.5u L=10u
+CCx5 vss u5_x cap_mim_2f0fF W=9u L=10u
+CCx6 vss u6_x cap_mim_2f0fF W=9u L=10u
+CCx7 vss u7_x cap_mim_2f0fF W=9u L=10u
+CCx8 vss u8_x cap_mim_2f0fF W=9u L=10u
+CCcmdB vss cmdB cap_mim_2f0fF W=7.5u L=10u
+CCx9 vss u9_x cap_mim_2f0fF W=9u L=10u
+CCx10 vss u10_x cap_mim_2f0fF W=9u L=10u
+CCchbrpre vss chbrpre cap_mim_2f0fF W=5u L=5u
+CCdivB vss divB cap_mim_2f0fF W=7.5u L=10u
+.ends CLK134

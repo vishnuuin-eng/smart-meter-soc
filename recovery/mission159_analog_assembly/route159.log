@@ -1,0 +1,465 @@
+pitch 0.6 hist_alpha 0.0 passes 3 hw 2.0
+BG BG140_X2 [0.8, 0.7, 881.9, 810.7] ports 94
+LDO LDO150 [-0.4, 1.6, 311.3, 379.3] ports 13
+PGA PGA150 [0.4, 0.8, 243.3, 341.9] ports 17
+INT1 INT1_134 [0.4, 0.8, 201.5, 170.6] ports 15
+INT2 INT2_134 [0.4, 0.8, 145.5, 181.7] ports 15
+COMP COMP134 [0.4, 0.8, 176.0, 188.1] ports 12
+POR POR134 [-0.4, 1.6, 224.7, 143.4] ports 6
+BIAS BIAS150 [-0.4, 1.6, 104.5, 106.6] ports 6
+CLK CLK134 [-0.4, 1.6, 92.1, 394.5] ports 17
+stubs 728 vias 225 bg iface 89
+=== pass 1: ['VREF', 'VCM', 'PHI2', 'CHN_INT1_INT2', 'PB_TAIL', 'CHBR_B', 'BG_VNOTCH_TP', 'CHV_PGA_INT1', 'RST', 'COMP_I_OUTB', 'PB_FOLD', 'AVDD_AFE', 'COMP_N_OUTB', 'CHV_INT1_INT2', 'CHN_INT2_COMP', 'PB_BIAS', 'CHI_PGA_INT1', 'CLK_EN', 'PGA_V_INP_PAD', 'POR_NT1', 'PHI1', 'CLK_V16', 'PGA_V_VIN_PAD', 'AVDD', 'PGA_I_VIN_PAD', 'CHI_INT2_COMP', 'CHI_INT1_INT2', 'PGA_N_INP_PAD', 'NB_CASCN', 'CHBR', 'COMP_V_OUTP', 'POR_OUT', 'COMP_CLK1N', 'COMP_N_OUTP', 'CLK_M', 'PGA_I_INP_PAD', 'BO_VALID', 'COMP_CLK2', 'COMP_V_OUTB', 'PHI2B', 'RSTB', 'COMP_I_OUTP', 'PGA_N_VIN_PAD', 'CHV_INT2_COMP', 'CHN_PGA_INT1', 'PHI1B', 'AVSS']
+VREF: len=3337um vias=33 fails=0 []
+  ASTAR CAP 1200001
+  VCM retry 1: ['INT1_I.vcm']
+VCM: len=3169um vias=29 fails=0 []
+shields: 31 segments
+PHI2: len=2199um vias=13 fails=0 []
+CHN_INT1_INT2: len=402um vias=4 fails=0 []
+PB_TAIL: len=3541um vias=46 fails=0 []
+CHBR_B: len=1718um vias=8 fails=0 []
+BG_VNOTCH_TP: len=568um vias=8 fails=0 []
+CHV_PGA_INT1: len=315um vias=2 fails=0 []
+  ASTAR expansions 1191661
+RST: len=2470um vias=17 fails=0 []
+COMP_I_OUTB: len=146um vias=2 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR expansions 899480
+  PB_FOLD retry 1: ['INT1_I.pb_fold']
+PB_FOLD: len=3355um vias=41 fails=0 []
+  ASTAR expansions 327466
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  AVDD_AFE retry 1: ['INT1_I.vdd', 'INT1_V.vdd']
+AVDD_AFE: len=3252um vias=39 fails=0 []
+COMP_N_OUTB: len=146um vias=2 fails=0 []
+  ASTAR CAP 1200001
+  CHV_INT1_INT2 retry 1: ['INT2_V.vx1']
+  ASTAR CAP 1200001
+CHV_INT1_INT2: len=0um vias=0 fails=1 ['INT2_V.vx1']
+CHN_INT2_COMP: len=1um vias=1 fails=0 []
+PB_BIAS: len=1872um vias=26 fails=0 []
+CHI_PGA_INT1: len=317um vias=2 fails=0 []
+CLK_EN: len=776um vias=2 fails=0 []
+PGA_V_INP_PAD: len=331um vias=4 fails=0 []
+POR_NT1: len=370um vias=2 fails=0 []
+  ASTAR expansions 345878
+PHI1: len=2453um vias=20 fails=0 []
+  ASTAR expansions 1134838
+CLK_V16: len=814um vias=12 fails=0 []
+PGA_V_VIN_PAD: len=499um vias=2 fails=0 []
+  AVDD retry 1: ['pt140,-15']
+AVDD: len=2301um vias=19 fails=1 ['pt140,-15']
+PGA_I_VIN_PAD: len=465um vias=6 fails=0 []
+CHI_INT2_COMP: len=32um vias=2 fails=0 []
+  ASTAR CAP 1200001
+  CHI_INT1_INT2 retry 1: ['INT2_I.vx1']
+  ASTAR CAP 1200001
+CHI_INT1_INT2: len=0um vias=0 fails=1 ['INT2_I.vx1']
+PGA_N_INP_PAD: len=332um vias=6 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR expansions 242763
+  ASTAR CAP 1200001
+  NB_CASCN retry 1: ['BIAS.nb_cascn', 'INT2_I.nb_cascn', 'INT2_V.nb_cascn']
+NB_CASCN: len=3672um vias=43 fails=0 []
+CHBR: len=1719um vias=15 fails=0 []
+COMP_V_OUTP: len=165um vias=2 fails=0 []
+  ASTAR expansions 209913
+POR_OUT: len=429um vias=4 fails=0 []
+COMP_CLK1N: len=1465um vias=6 fails=0 []
+COMP_N_OUTP: len=166um vias=3 fails=0 []
+  ASTAR expansions 395436
+CLK_M: len=751um vias=6 fails=0 []
+PGA_I_INP_PAD: len=338um vias=8 fails=0 []
+  ASTAR expansions 455323
+BO_VALID: len=410um vias=6 fails=0 []
+COMP_CLK2: len=1452um vias=6 fails=0 []
+COMP_V_OUTB: len=154um vias=2 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI2B retry 1: ['INT2_V.phi2b', 'INT2_I.phi2b']
+  ASTAR CAP 1200001
+PHI2B: len=2137um vias=20 fails=1 ['INT2_V.phi2b']
+  ASTAR CAP 1200001
+  RSTB retry 1: ['INT2_V.rstb']
+RSTB: len=2122um vias=27 fails=0 []
+COMP_I_OUTP: len=165um vias=3 fails=0 []
+PGA_N_VIN_PAD: len=504um vias=4 fails=0 []
+CHV_INT2_COMP: len=32um vias=2 fails=0 []
+CHN_PGA_INT1: len=317um vias=4 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI1B retry 1: ['INT2_V.phi1b', 'INT2_I.phi1b']
+PHI1B: len=2488um vias=36 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR expansions 200250
+  AVSS retry 1: ['LDO.vss', 'INT1_V.vss', 'pt2380,-15']
+  ASTAR CAP 1200001
+AVSS: len=4002um vias=84 fails=2 ['LDO.vss', 'pt2380,-15'] shields_unconn=[]
+pass 1 initial score (6, 5, 57665.4)
+CHV_INT1_INT2: len=406um vias=10 fails=0 [] conflicts=[]
+negotiate it0: CHV_INT1_INT2 soft-routed, rip conflicts []
+negotiate it0: score (5, 4, 58071.0) best (6, 5, 57665.4)
+AVDD: len=3572um vias=22 fails=0 [] conflicts=['PGA_V_INP_PAD']
+negotiate it1: AVDD soft-routed, rip conflicts ['PGA_V_INP_PAD']
+  ASTAR expansions 285806
+PGA_V_INP_PAD: len=342um vias=4 fails=0 []
+negotiate it1: score (4, 3, 59352.6) best (5, 4, 58071.0)
+CHI_INT1_INT2: len=397um vias=4 fails=0 [] conflicts=['AVSS']
+negotiate it2: CHI_INT1_INT2 soft failed/protected conflicts=['AVSS'], restore
+  ASTAR CAP 1200001
+  PHI2B retry 1: ['INT2_V.phi2b']
+PHI2B: len=2194um vias=27 fails=0 [] conflicts=['PHI2']
+negotiate it3: PHI2B soft-routed, rip conflicts ['PHI2']
+  ASTAR expansions 1417031
+PHI2: len=2533um vias=24 fails=0 []
+negotiate it3: score (3, 2, 59743.2) best (4, 3, 59352.6)
+AVSS: len=5091um vias=97 fails=0 [] conflicts=['AVDD', 'CHN_INT1_INT2', 'CHV_INT1_INT2', 'CLK_V16', 'NB_CASCN', 'VCM', 'VREF'] shields_unconn=[]
+negotiate it4: AVSS soft failed/protected conflicts=['AVDD', 'CHN_INT1_INT2', 'CHV_INT1_INT2', 'CLK_V16', 'NB_CASCN', 'VCM', 'VREF'], restore
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=True conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+pass 1: fail_terms=3 fail_nets=2 totlen=59743
+pass 1 score (3, 2, 59743.2) best (3, 2, 59743.2)
+=== pass 2: ['VREF', 'VCM', 'CHI_INT1_INT2', 'PHI2', 'CHN_INT1_INT2', 'PB_TAIL', 'CHBR_B', 'BG_VNOTCH_TP', 'CHV_PGA_INT1', 'RST', 'COMP_I_OUTB', 'PB_FOLD', 'AVDD_AFE', 'COMP_N_OUTB', 'CHV_INT1_INT2', 'CHN_INT2_COMP', 'PB_BIAS', 'CHI_PGA_INT1', 'CLK_EN', 'PGA_V_INP_PAD', 'POR_NT1', 'PHI1', 'CLK_V16', 'PGA_V_VIN_PAD', 'AVDD', 'PGA_I_VIN_PAD', 'CHI_INT2_COMP', 'PGA_N_INP_PAD', 'NB_CASCN', 'CHBR', 'COMP_V_OUTP', 'POR_OUT', 'COMP_CLK1N', 'COMP_N_OUTP', 'CLK_M', 'PGA_I_INP_PAD', 'BO_VALID', 'COMP_CLK2', 'COMP_V_OUTB', 'PHI2B', 'RSTB', 'COMP_I_OUTP', 'PGA_N_VIN_PAD', 'CHV_INT2_COMP', 'CHN_PGA_INT1', 'PHI1B', 'AVSS']
+VREF: len=3337um vias=33 fails=0 []
+  ASTAR CAP 1200001
+  VCM retry 1: ['INT1_I.vcm']
+VCM: len=3169um vias=29 fails=0 []
+shields: 31 segments
+CHI_INT1_INT2: len=399um vias=4 fails=0 []
+PHI2: len=2199um vias=13 fails=0 []
+CHN_INT1_INT2: len=402um vias=4 fails=0 []
+  ASTAR CAP 1200001
+  PB_TAIL retry 1: ['INT1_I.pb_tail']
+PB_TAIL: len=3588um vias=43 fails=0 []
+CHBR_B: len=1718um vias=8 fails=0 []
+BG_VNOTCH_TP: len=568um vias=8 fails=0 []
+CHV_PGA_INT1: len=315um vias=2 fails=0 []
+  ASTAR expansions 1191661
+RST: len=2470um vias=17 fails=0 []
+COMP_I_OUTB: len=146um vias=2 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR expansions 899480
+  PB_FOLD retry 1: ['INT1_I.pb_fold']
+PB_FOLD: len=3357um vias=40 fails=0 []
+  ASTAR expansions 327466
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  AVDD_AFE retry 1: ['INT1_I.vdd', 'INT1_V.vdd']
+AVDD_AFE: len=3251um vias=39 fails=0 []
+COMP_N_OUTB: len=146um vias=2 fails=0 []
+  ASTAR CAP 1200001
+  CHV_INT1_INT2 retry 1: ['INT2_V.vx1']
+  ASTAR CAP 1200001
+CHV_INT1_INT2: len=0um vias=0 fails=1 ['INT2_V.vx1']
+CHN_INT2_COMP: len=1um vias=1 fails=0 []
+PB_BIAS: len=1826um vias=26 fails=0 []
+CHI_PGA_INT1: len=317um vias=2 fails=0 []
+CLK_EN: len=776um vias=2 fails=0 []
+PGA_V_INP_PAD: len=331um vias=4 fails=0 []
+POR_NT1: len=370um vias=2 fails=0 []
+  ASTAR expansions 345878
+PHI1: len=2453um vias=20 fails=0 []
+  ASTAR expansions 1134838
+CLK_V16: len=814um vias=12 fails=0 []
+PGA_V_VIN_PAD: len=499um vias=2 fails=0 []
+  AVDD retry 1: ['pt140,-15']
+AVDD: len=2301um vias=19 fails=1 ['pt140,-15']
+PGA_I_VIN_PAD: len=465um vias=6 fails=0 []
+CHI_INT2_COMP: len=32um vias=2 fails=0 []
+PGA_N_INP_PAD: len=332um vias=6 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR expansions 249395
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  NB_CASCN retry 1: ['BIAS.nb_cascn', 'INT2_I.nb_cascn', 'INT2_V.nb_cascn']
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+NB_CASCN: len=3326um vias=46 fails=2 ['INT2_I.nb_cascn', 'INT2_V.nb_cascn']
+CHBR: len=1719um vias=15 fails=0 []
+COMP_V_OUTP: len=165um vias=2 fails=0 []
+  ASTAR expansions 209913
+POR_OUT: len=429um vias=4 fails=0 []
+COMP_CLK1N: len=1465um vias=6 fails=0 []
+COMP_N_OUTP: len=166um vias=3 fails=0 []
+  ASTAR expansions 395436
+CLK_M: len=751um vias=6 fails=0 []
+PGA_I_INP_PAD: len=338um vias=8 fails=0 []
+  ASTAR expansions 455323
+BO_VALID: len=410um vias=6 fails=0 []
+COMP_CLK2: len=1452um vias=6 fails=0 []
+COMP_V_OUTB: len=154um vias=2 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI2B retry 1: ['INT2_V.phi2b', 'INT2_I.phi2b']
+  ASTAR CAP 1200001
+PHI2B: len=2137um vias=20 fails=1 ['INT2_V.phi2b']
+  ASTAR CAP 1200001
+  RSTB retry 1: ['INT2_V.rstb']
+RSTB: len=2120um vias=26 fails=0 []
+COMP_I_OUTP: len=165um vias=3 fails=0 []
+PGA_N_VIN_PAD: len=504um vias=4 fails=0 []
+CHV_INT2_COMP: len=32um vias=2 fails=0 []
+CHN_PGA_INT1: len=317um vias=4 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI1B retry 1: ['INT2_V.phi1b', 'INT2_I.phi1b']
+PHI1B: len=2480um vias=35 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  AVSS retry 1: ['LDO.vss', 'INT1_V.vss', 'PGA_V.vss', 'pt2380,-15']
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+AVSS: len=3943um vias=73 fails=4 ['INT1_V.vss', 'LDO.vss', 'PGA_V.vss', 'pt2380,-15'] shields_unconn=[]
+pass 2 initial score (9, 5, 57654.0)
+CHV_INT1_INT2: len=469um vias=6 fails=0 [] conflicts=['CHV_PGA_INT1']
+negotiate it0: CHV_INT1_INT2 soft-routed, rip conflicts ['CHV_PGA_INT1']
+CHV_PGA_INT1: len=315um vias=2 fails=0 []
+negotiate it0: score (8, 4, 58123.2) best (9, 5, 57654.0)
+AVDD: len=3572um vias=22 fails=0 [] conflicts=['PGA_V_INP_PAD']
+negotiate it1: AVDD soft-routed, rip conflicts ['PGA_V_INP_PAD']
+  ASTAR expansions 300726
+PGA_V_INP_PAD: len=342um vias=4 fails=0 []
+negotiate it1: score (7, 3, 59404.8) best (8, 4, 58123.2)
+  ASTAR expansions 806299
+  ASTAR expansions 232719
+  ASTAR CAP 1200001
+  NB_CASCN retry 1: ['INT1_V.nb_cascn']
+NB_CASCN: len=3679um vias=58 fails=0 [] conflicts=['CLK_V16', 'PB_BIAS']
+negotiate it2: NB_CASCN soft-routed, rip conflicts ['CLK_V16', 'PB_BIAS']
+  ASTAR CAP 4000001
+  CLK_V16 retry 1: ['pt1164,845']
+  ASTAR CAP 4000001
+CLK_V16: len=0um vias=0 fails=1 ['pt1164,845']
+PB_BIAS: len=1832um vias=28 fails=0 []
+negotiate it2: score (6, 3, 58949.4) best (7, 3, 59404.8)
+  ASTAR expansions 248028
+CLK_V16: len=813um vias=12 fails=0 [] conflicts=['NB_CASCN']
+negotiate it3: CLK_V16 soft-routed, rip conflicts ['NB_CASCN']
+  ASTAR CAP 4000001
+  ASTAR expansions 210963
+  ASTAR CAP 4000001
+  ASTAR CAP 4000001
+  NB_CASCN retry 1: ['BIAS.nb_cascn', 'INT2_I.nb_cascn', 'INT2_V.nb_cascn']
+  ASTAR CAP 4000001
+  ASTAR CAP 4000001
+NB_CASCN: len=3325um vias=44 fails=2 ['INT2_I.nb_cascn', 'INT2_V.nb_cascn']
+negotiate it3: score (7, 3, 59408.4) best (6, 3, 58949.4)
+  ASTAR CAP 1200001
+  PHI2B retry 1: ['INT2_V.phi2b']
+PHI2B: len=2182um vias=23 fails=0 [] conflicts=['PHI2']
+negotiate it4: PHI2B soft-routed, rip conflicts ['PHI2']
+PHI2: len=2094um vias=19 fails=0 []
+negotiate it4: score (6, 2, 59348.4) best (6, 3, 58949.4)
+AVSS: len=5108um vias=93 fails=0 [] conflicts=['AVDD', 'CHN_INT1_INT2', 'CLK_V16', 'NB_CASCN', 'PHI2', 'VCM', 'VREF'] shields_unconn=[]
+negotiate it5: AVSS soft failed/protected conflicts=['AVDD', 'CHN_INT1_INT2', 'CLK_V16', 'NB_CASCN', 'PHI2', 'VCM', 'VREF'], restore
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+pass 2: fail_terms=6 fail_nets=2 totlen=59348
+pass 2 score (6, 2, 59348.4) best (3, 2, 59743.2)
+=== pass 3: ['VREF', 'VCM', 'NB_CASCN', 'PB_BIAS', 'COMP_N_OUTB', 'PB_TAIL', 'CHBR', 'COMP_V_OUTB', 'COMP_CLK1N', 'BG_VNOTCH_TP', 'PGA_I_VIN_PAD', 'CHN_INT1_INT2', 'CHN_INT2_COMP', 'AVDD', 'CHV_INT2_COMP', 'PHI1', 'COMP_I_OUTP', 'POR_NT1', 'PGA_I_INP_PAD', 'PHI2B', 'PHI2', 'AVDD_AFE', 'COMP_N_OUTP', 'CHN_PGA_INT1', 'CHBR_B', 'COMP_V_OUTP', 'POR_OUT', 'CHV_PGA_INT1', 'COMP_I_OUTB', 'PHI1B', 'CHI_INT1_INT2', 'CLK_EN', 'PB_FOLD', 'CHI_PGA_INT1', 'RST', 'CHV_INT1_INT2', 'PGA_V_INP_PAD', 'COMP_CLK2', 'PGA_N_VIN_PAD', 'PGA_N_INP_PAD', 'RSTB', 'CLK_M', 'BO_VALID', 'CHI_INT2_COMP', 'PGA_V_VIN_PAD', 'CLK_V16', 'AVSS']
+VREF: len=3337um vias=33 fails=0 []
+  ASTAR CAP 1200001
+  VCM retry 1: ['INT1_I.vcm']
+VCM: len=3169um vias=29 fails=0 []
+shields: 31 segments
+NB_CASCN: len=3596um vias=40 fails=0 []
+PB_BIAS: len=1861um vias=17 fails=0 []
+COMP_N_OUTB: len=146um vias=2 fails=0 []
+  ASTAR CAP 1200001
+  PB_TAIL retry 1: ['INT1_I.pb_tail']
+PB_TAIL: len=3527um vias=45 fails=0 []
+CHBR: len=1706um vias=8 fails=0 []
+COMP_V_OUTB: len=146um vias=2 fails=0 []
+COMP_CLK1N: len=1460um vias=6 fails=0 []
+BG_VNOTCH_TP: len=568um vias=8 fails=0 []
+PGA_I_VIN_PAD: len=464um vias=4 fails=0 []
+CHN_INT1_INT2: len=401um vias=4 fails=0 []
+CHN_INT2_COMP: len=1um vias=1 fails=0 []
+AVDD: len=3571um vias=22 fails=0 []
+CHV_INT2_COMP: len=32um vias=2 fails=0 []
+  ASTAR expansions 528310
+PHI1: len=2448um vias=18 fails=0 []
+COMP_I_OUTP: len=165um vias=2 fails=0 []
+POR_NT1: len=369um vias=6 fails=0 []
+  PGA_I_INP_PAD retry 1: ['pt393,-15']
+PGA_I_INP_PAD: len=0um vias=0 fails=1 ['pt393,-15']
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI2B retry 1: ['INT2_V.phi2b', 'INT2_I.phi2b']
+  ASTAR CAP 1200001
+PHI2B: len=2135um vias=19 fails=1 ['INT2_V.phi2b']
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI2 retry 1: ['INT2_V.phi2', 'INT2_I.phi2']
+  ASTAR CAP 1200001
+PHI2: len=2078um vias=16 fails=1 ['INT2_V.phi2']
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  AVDD_AFE retry 1: ['INT1_I.vdd', 'INT1_V.vdd']
+AVDD_AFE: len=3241um vias=45 fails=0 []
+COMP_N_OUTP: len=166um vias=3 fails=0 []
+CHN_PGA_INT1: len=318um vias=4 fails=0 []
+CHBR_B: len=1724um vias=13 fails=0 []
+COMP_V_OUTP: len=165um vias=3 fails=0 []
+  ASTAR CAP 1200001
+  POR_OUT retry 1: ['pt1250,845']
+  ASTAR CAP 1200001
+POR_OUT: len=0um vias=0 fails=1 ['pt1250,845']
+CHV_PGA_INT1: len=315um vias=2 fails=0 []
+COMP_I_OUTB: len=139um vias=3 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI1B retry 1: ['INT2_V.phi1b', 'INT2_I.phi1b']
+PHI1B: len=2461um vias=32 fails=0 []
+  ASTAR CAP 1200001
+  CHI_INT1_INT2 retry 1: ['INT2_I.vx1']
+  ASTAR CAP 1200001
+CHI_INT1_INT2: len=0um vias=0 fails=1 ['INT2_I.vx1']
+CLK_EN: len=776um vias=4 fails=0 []
+  ASTAR CAP 1200001
+  ASTAR expansions 210752
+  PB_FOLD retry 1: ['INT1_I.pb_fold']
+PB_FOLD: len=3401um vias=59 fails=0 []
+CHI_PGA_INT1: len=322um vias=8 fails=0 []
+  ASTAR CAP 1200001
+  RST retry 1: ['INT2_V.rst']
+RST: len=2135um vias=18 fails=0 []
+  ASTAR CAP 1200001
+  CHV_INT1_INT2 retry 1: ['INT2_V.vx1']
+  ASTAR CAP 1200001
+CHV_INT1_INT2: len=0um vias=0 fails=1 ['INT2_V.vx1']
+PGA_V_INP_PAD: len=331um vias=4 fails=0 []
+COMP_CLK2: len=1470um vias=10 fails=0 []
+PGA_N_VIN_PAD: len=465um vias=4 fails=0 []
+PGA_N_INP_PAD: len=334um vias=4 fails=0 []
+  ASTAR CAP 1200001
+  RSTB retry 1: ['INT2_V.rstb']
+RSTB: len=2116um vias=20 fails=0 []
+CLK_M: len=753um vias=4 fails=0 []
+BO_VALID: len=404um vias=4 fails=0 []
+CHI_INT2_COMP: len=32um vias=2 fails=0 []
+PGA_V_VIN_PAD: len=499um vias=4 fails=0 []
+  ASTAR CAP 1200001
+  CLK_V16 retry 1: ['pt1164,845']
+  ASTAR CAP 1200001
+CLK_V16: len=0um vias=0 fails=1 ['pt1164,845']
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  AVSS retry 1: ['LDO.vss', 'PGA_V.vss', 'INT1_V.vss', 'pt2380,-15']
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+AVSS: len=3709um vias=70 fails=4 ['LDO.vss', 'INT1_V.vss', 'PGA_V.vss', 'pt2380,-15'] shields_unconn=[15, 16, 24, 25, 26]
+shield15 REMOVED (unconnected, not left floating)
+shield16 REMOVED (unconnected, not left floating)
+shield24 REMOVED (unconnected, not left floating)
+shield25 REMOVED (unconnected, not left floating)
+shield26 REMOVED (unconnected, not left floating)
+pass 3 initial score (11, 8, 56455.2)
+PGA_I_INP_PAD: len=336um vias=6 fails=0 [] conflicts=['AVDD']
+negotiate it0: PGA_I_INP_PAD soft failed/protected conflicts=['AVDD'], restore
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI2B retry 1: ['INT2_V.phi2b', 'INT2_I.phi2b']
+  ASTAR CAP 1200001
+PHI2B: len=2135um vias=19 fails=1 ['INT2_V.phi2b'] conflicts=[]
+negotiate it1: PHI2B soft failed/protected conflicts=[], restore
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  PHI2 retry 1: ['INT2_V.phi2', 'INT2_I.phi2']
+  ASTAR CAP 1200001
+PHI2: len=2078um vias=20 fails=1 ['INT2_V.phi2'] conflicts=['RST']
+negotiate it2: PHI2 soft failed/protected conflicts=['RST'], restore
+POR_OUT: len=433um vias=12 fails=0 [] conflicts=[]
+negotiate it3: POR_OUT soft-routed, rip conflicts []
+negotiate it3: score (10, 7, 56888.4) best (11, 8, 56455.2)
+CHI_INT1_INT2: len=397um vias=4 fails=0 [] conflicts=['AVSS']
+negotiate it4: CHI_INT1_INT2 soft failed/protected conflicts=['AVSS'], restore
+CHV_INT1_INT2: len=403um vias=6 fails=0 [] conflicts=['PB_FOLD']
+negotiate it5: CHV_INT1_INT2 soft-routed, rip conflicts ['PB_FOLD']
+  ASTAR CAP 4000001
+  ASTAR CAP 4000001
+  PB_FOLD retry 1: ['INT1_I.pb_fold', 'INT2_V.pb_fold']
+  ASTAR CAP 4000001
+PB_FOLD: len=3085um vias=51 fails=1 ['INT2_V.pb_fold']
+negotiate it5: score (10, 7, 56974.2) best (10, 7, 56888.4)
+PB_FOLD: len=3392um vias=68 fails=0 [] conflicts=['AVDD_AFE', 'AVSS', 'CHV_INT1_INT2', 'NB_CASCN', 'VCM', 'VREF']
+negotiate it6: PB_FOLD soft failed/protected conflicts=['AVDD_AFE', 'AVSS', 'CHV_INT1_INT2', 'NB_CASCN', 'VCM', 'VREF'], restore
+  ASTAR CAP 1200001
+  CLK_V16 retry 1: ['pt1164,845']
+  ASTAR CAP 1200001
+CLK_V16: len=0um vias=0 fails=1 ['pt1164,845'] conflicts=[]
+negotiate it7: CLK_V16 soft failed/protected conflicts=[], restore
+  ASTAR CAP 1200001
+  ASTAR CAP 1200001
+  AVSS retry 1: ['INT1_V.vss', 'PGA_V.vss']
+  ASTAR CAP 1200001
+AVSS: len=5334um vias=97 fails=1 ['INT1_V.vss'] conflicts=['AVDD', 'NB_CASCN', 'PGA_V_INP_PAD', 'VCM'] shields_unconn=[]
+negotiate it8: AVSS soft failed/protected conflicts=['AVDD', 'NB_CASCN', 'PGA_V_INP_PAD', 'VCM'], restore
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+shield cleanup REMOVED shorted=False conn=False
+pass 3: fail_terms=10 fail_nets=7 totlen=56888
+pass 3 score (10, 7, 56888.4) best (3, 2, 59743.2)
+BEST score (3, 2, 59743.2)
+SHORT pairs 0 overlap area um2 0
+SPACING<0.5 pairs 65
+  SPACE ('AVDD_AFE', 'PHI1B') 6
+  SPACE ('PHI2', 'RST') 5
+  SPACE ('NB_CASCN', 'PB_TAIL') 5
+  SPACE ('VCM', 'VREF') 5
+  SPACE ('COMP_CLK1N', 'COMP_CLK2') 3
+  SPACE ('COMP_CLK2', 'PB_TAIL') 3
+  SPACE ('AVSS', 'VCM') 3
+  SPACE ('NB_CASCN', 'PB_FOLD') 3
+  SPACE ('PHI1B', 'PHI2B') 3
+  SPACE ('AVDD_AFE', 'RST') 3
+  SPACE ('PB_FOLD', 'RSTB') 3
+  SPACE ('PHI1', 'PHI2') 3
+  SPACE ('PHI2B', 'RSTB') 3
+  SPACE ('PB_FOLD', 'PB_TAIL') 3
+  SPACE ('AVDD_AFE', 'NB_CASCN') 3
+  SPACE ('NB_CASCN', 'PHI1B') 2
+  SPACE ('CHV_INT2_COMP', 'VCM') 2
+  SPACE ('CHN_INT1_INT2', 'PB_TAIL') 2
+  SPACE ('AVSS', 'VREF') 2
+  SPACE ('AVDD_AFE', 'PB_BIAS') 2
+coupling clock->sensitive {'VREF': {'cc_fF': 24.6959, 'min_gap_um': 1.15}, 'VCM': {'cc_fF': 4.2577, 'min_gap_um': 2.24}}
+wrote GDS
+top ports 131
+DONE {'fail_terms': 3, 'fail_nets': 2, 'total_length_um': 59743.2} clean 45 /47

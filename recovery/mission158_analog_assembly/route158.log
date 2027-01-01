@@ -1,0 +1,220 @@
+BG BG140_X2 [0.8, 0.7, 881.9, 810.7] ports 94
+LDO LDO150 [-0.4, 1.6, 311.3, 379.3] ports 13
+PGA PGA150 [0.4, 0.8, 243.3, 341.9] ports 17
+INT1 INT1_134 [0.4, 0.8, 201.5, 170.6] ports 15
+INT2 INT2_134 [0.4, 0.8, 145.5, 181.7] ports 15
+COMP COMP134 [0.4, 0.8, 176.0, 188.1] ports 12
+POR POR134 [-0.4, 1.6, 224.7, 143.4] ports 6
+BIAS BIAS150 [-0.4, 1.6, 104.5, 106.6] ports 6
+CLK CLK134 [-0.4, 1.6, 92.1, 394.5] ports 17
+stubs 728 vias 225 bg iface 89
+=== pass 1: ['VREF', 'VCM', 'CHV_PGA_INT1', 'CHV_INT1_INT2', 'CHV_INT2_COMP', 'CHI_PGA_INT1', 'CHI_INT1_INT2', 'CHI_INT2_COMP', 'CHN_PGA_INT1', 'CHN_INT1_INT2', 'CHN_INT2_COMP', 'NB_CASCN', 'RSTB', 'PHI2B', 'CHBR', 'CHBR_B', 'PHI1', 'PHI1B', 'PHI2', 'RST', 'COMP_CLK2', 'COMP_CLK1N', 'PB_TAIL', 'PB_FOLD', 'PB_BIAS', 'AVDD', 'AVDD_AFE', 'COMP_V_OUTP', 'COMP_V_OUTB', 'PGA_V_INP_PAD', 'PGA_V_VIN_PAD', 'COMP_I_OUTP', 'COMP_I_OUTB', 'PGA_I_INP_PAD', 'PGA_I_VIN_PAD', 'COMP_N_OUTP', 'COMP_N_OUTB', 'PGA_N_INP_PAD', 'PGA_N_VIN_PAD', 'POR_OUT', 'BO_VALID', 'POR_NT1', 'CLK_EN', 'CLK_M', 'CLK_V16', 'BG_VNOTCH_TP', 'AVSS']
+VREF: len=3442um vias=33 fails=0
+VCM: len=3244um vias=30 fails=0
+shields: 27 segments
+CHV_PGA_INT1: len=321um vias=2 fails=0
+CHV_INT1_INT2: len=406um vias=4 fails=0
+CHV_INT2_COMP: len=62um vias=4 fails=0
+CHI_PGA_INT1: len=321um vias=2 fails=0
+CHI_INT1_INT2: len=406um vias=5 fails=0
+CHI_INT2_COMP: len=62um vias=5 fails=0
+CHN_PGA_INT1: len=321um vias=2 fails=0
+CHN_INT1_INT2: len=406um vias=4 fails=0
+CHN_INT2_COMP: len=67um vias=5 fails=0
+  NB_CASCN retry 1: 2 terms left [(284.6, 473.40000000000003), (1429.4, 37.400000000000006)]
+NB_CASCN: len=3162um vias=34 fails=1
+  RSTB retry 1: 2 terms left [(621.4000000000001, 454.20000000000005), (284.6, 454.20000000000005)]
+RSTB: len=1526um vias=8 fails=2
+PHI2B: len=2610um vias=27 fails=0
+CHBR: len=1764um vias=11 fails=0
+CHBR_B: len=1722um vias=9 fails=0
+  PHI1 retry 1: 3 terms left [(958.2, 402.20000000000005), (621.4000000000001, 402.20000000000005), (284.6, 402.20000000000005)]
+PHI1: len=1907um vias=12 fails=2
+PHI1B: len=2411um vias=20 fails=0
+  PHI2 retry 1: 2 terms left [(621.4000000000001, 423.0), (284.6, 423.0)]
+PHI2: len=1519um vias=10 fails=2
+  RST retry 1: 2 terms left [(621.4000000000001, 443.8), (284.6, 443.8)]
+RST: len=1547um vias=12 fails=2
+COMP_CLK2: len=1457um vias=5 fails=0
+COMP_CLK1N: len=1475um vias=8 fails=0
+  PB_TAIL retry 1: 2 terms left [(621.4000000000001, 476.6), (1434.2, 59.0)]
+PB_TAIL: len=3702um vias=42 fails=0
+PB_FOLD: len=3486um vias=32 fails=0
+PB_BIAS: len=1838um vias=15 fails=0
+AVDD: len=3722um vias=18 fails=0
+  AVDD_AFE retry 1: 2 terms left [(621.4000000000001, 486.20000000000005), (284.6, 486.20000000000005)]
+AVDD_AFE: len=3346um vias=47 fails=0
+COMP_V_OUTP: len=256um vias=2 fails=0
+COMP_V_OUTB: len=232um vias=2 fails=0
+PGA_V_INP_PAD: len=373um vias=2 fails=0
+PGA_V_VIN_PAD: len=517um vias=8 fails=0
+COMP_I_OUTP: len=279um vias=3 fails=0
+COMP_I_OUTB: len=233um vias=2 fails=0
+PGA_I_INP_PAD: len=378um vias=3 fails=0
+PGA_I_VIN_PAD: len=517um vias=3 fails=0
+COMP_N_OUTP: len=257um vias=2 fails=0
+COMP_N_OUTB: len=233um vias=2 fails=0
+PGA_N_INP_PAD: len=374um vias=4 fails=0
+PGA_N_VIN_PAD: len=514um vias=8 fails=0
+POR_OUT: len=458um vias=3 fails=0
+BO_VALID: len=434um vias=3 fails=0
+POR_NT1: len=401um vias=5 fails=0
+CLK_EN: len=801um vias=5 fails=0
+CLK_M: len=772um vias=8 fails=0
+  CLK_V16 retry 1: 1 terms left [(1163.8, 845.4000000000001)]
+CLK_V16: len=0um vias=0 fails=1
+BG_VNOTCH_TP: len=597um vias=4 fails=0
+  AVSS retry 1: 2 terms left [(669.4000000000001, 554.2), (1439.8000000000002, 80.60000000000001)]
+AVSS: len=5831um vias=72 fails=1
+pass 1: fail_terms=11 fail_nets=7 totlen=59707
+=== pass 2: ['VREF', 'VCM', 'NB_CASCN', 'RSTB', 'PHI1', 'PHI2', 'RST', 'CLK_V16', 'CHV_PGA_INT1', 'CHV_INT1_INT2', 'CHV_INT2_COMP', 'CHI_PGA_INT1', 'CHI_INT1_INT2', 'CHI_INT2_COMP', 'CHN_PGA_INT1', 'CHN_INT1_INT2', 'CHN_INT2_COMP', 'PHI2B', 'CHBR', 'CHBR_B', 'PHI1B', 'COMP_CLK2', 'COMP_CLK1N', 'PB_TAIL', 'PB_FOLD', 'PB_BIAS', 'AVDD', 'AVDD_AFE', 'COMP_V_OUTP', 'COMP_V_OUTB', 'PGA_V_INP_PAD', 'PGA_V_VIN_PAD', 'COMP_I_OUTP', 'COMP_I_OUTB', 'PGA_I_INP_PAD', 'PGA_I_VIN_PAD', 'COMP_N_OUTP', 'COMP_N_OUTB', 'PGA_N_INP_PAD', 'PGA_N_VIN_PAD', 'POR_OUT', 'BO_VALID', 'POR_NT1', 'CLK_EN', 'CLK_M', 'BG_VNOTCH_TP', 'AVSS']
+VREF: len=3442um vias=33 fails=0
+VCM: len=3244um vias=30 fails=0
+shields: 27 segments
+  NB_CASCN retry 1: 1 terms left [(1429.4, 37.400000000000006)]
+NB_CASCN: len=3194um vias=36 fails=1
+RSTB: len=2268um vias=22 fails=0
+  PHI1 retry 1: 2 terms left [(621.4000000000001, 402.20000000000005), (284.6, 402.20000000000005)]
+PHI1: len=1678um vias=13 fails=2
+PHI2: len=2426um vias=17 fails=0
+  RST retry 1: 1 terms left [(693.4000000000001, 732.6)]
+RST: len=2342um vias=22 fails=0
+  CLK_V16 retry 1: 1 terms left [(1163.8, 845.4000000000001)]
+CLK_V16: len=0um vias=0 fails=1
+CHV_PGA_INT1: len=321um vias=2 fails=0
+  CHV_INT1_INT2 retry 1: 1 terms left [(342.20000000000005, 718.2)]
+CHV_INT1_INT2: len=0um vias=0 fails=1
+CHV_INT2_COMP: len=62um vias=2 fails=0
+CHI_PGA_INT1: len=321um vias=2 fails=0
+  CHI_INT1_INT2 retry 1: 1 terms left [(679.0, 718.2)]
+CHI_INT1_INT2: len=0um vias=0 fails=1
+CHI_INT2_COMP: len=62um vias=3 fails=0
+CHN_PGA_INT1: len=321um vias=2 fails=0
+CHN_INT1_INT2: len=406um vias=3 fails=0
+CHN_INT2_COMP: len=67um vias=5 fails=0
+  PHI2B retry 1: 3 terms left [(700.6, 739.8000000000001), (700.0, 790.0), (363.8, 739.8000000000001)]
+PHI2B: len=2498um vias=29 fails=0
+CHBR: len=1764um vias=11 fails=0
+CHBR_B: len=1722um vias=9 fails=0
+PHI1B: len=2470um vias=23 fails=0
+COMP_CLK2: len=1457um vias=5 fails=0
+  COMP_CLK1N retry 1: 1 terms left [(1068.6000000000001, 771.0)]
+COMP_CLK1N: len=1777um vias=21 fails=0
+  PB_TAIL retry 1: 2 terms left [(621.4000000000001, 476.6), (1434.2, 59.0)]
+PB_TAIL: len=3716um vias=38 fails=0
+PB_FOLD: len=3521um vias=38 fails=0
+PB_BIAS: len=1833um vias=20 fails=0
+AVDD: len=3722um vias=18 fails=0
+  AVDD_AFE retry 1: 3 terms left [(1032.6000000000001, 735.0), (695.8000000000001, 735.0), (284.6, 486.20000000000005)]
+AVDD_AFE: len=3292um vias=50 fails=0
+COMP_V_OUTP: len=256um vias=2 fails=0
+COMP_V_OUTB: len=232um vias=2 fails=0
+PGA_V_INP_PAD: len=373um vias=2 fails=0
+PGA_V_VIN_PAD: len=517um vias=8 fails=0
+COMP_I_OUTP: len=279um vias=3 fails=0
+COMP_I_OUTB: len=233um vias=2 fails=0
+PGA_I_INP_PAD: len=378um vias=3 fails=0
+PGA_I_VIN_PAD: len=517um vias=3 fails=0
+COMP_N_OUTP: len=257um vias=2 fails=0
+COMP_N_OUTB: len=233um vias=2 fails=0
+PGA_N_INP_PAD: len=374um vias=4 fails=0
+PGA_N_VIN_PAD: len=514um vias=8 fails=0
+POR_OUT: len=458um vias=3 fails=0
+BO_VALID: len=434um vias=3 fails=0
+POR_NT1: len=401um vias=5 fails=0
+CLK_EN: len=801um vias=5 fails=0
+CLK_M: len=775um vias=9 fails=0
+BG_VNOTCH_TP: len=597um vias=4 fails=0
+  AVSS retry 1: 9 terms left [(669.4000000000001, 554.2), (311.8, 523.8000000000001), (309.40000000000003, 523.8000000000001), (284.6, 507.0), (290.20000000000005, 499.80000000000007), (286.20000000000005, 503.0), (287.0, 499.80000000000007), (283.0, 503.0), (1439.8000000000002, 80.60000000000001)]
+AVSS: len=6027um vias=65 fails=4
+pass 2: fail_terms=10 fail_nets=6 totlen=61580
+=== pass 3: ['VREF', 'VCM', 'NB_CASCN', 'PHI1', 'CLK_V16', 'CHV_INT1_INT2', 'CHI_INT1_INT2', 'RSTB', 'PHI2', 'RST', 'CHV_PGA_INT1', 'CHV_INT2_COMP', 'CHI_PGA_INT1', 'CHI_INT2_COMP', 'CHN_PGA_INT1', 'CHN_INT1_INT2', 'CHN_INT2_COMP', 'PHI2B', 'CHBR', 'CHBR_B', 'PHI1B', 'COMP_CLK2', 'COMP_CLK1N', 'PB_TAIL', 'PB_FOLD', 'PB_BIAS', 'AVDD', 'AVDD_AFE', 'COMP_V_OUTP', 'COMP_V_OUTB', 'PGA_V_INP_PAD', 'PGA_V_VIN_PAD', 'COMP_I_OUTP', 'COMP_I_OUTB', 'PGA_I_INP_PAD', 'PGA_I_VIN_PAD', 'COMP_N_OUTP', 'COMP_N_OUTB', 'PGA_N_INP_PAD', 'PGA_N_VIN_PAD', 'POR_OUT', 'BO_VALID', 'POR_NT1', 'CLK_EN', 'CLK_M', 'BG_VNOTCH_TP', 'AVSS']
+VREF: len=3442um vias=33 fails=0
+VCM: len=3244um vias=30 fails=0
+shields: 27 segments
+  NB_CASCN retry 1: 1 terms left [(1429.4, 37.400000000000006)]
+NB_CASCN: len=3194um vias=36 fails=1
+PHI1: len=2450um vias=22 fails=0
+  CLK_V16 retry 1: 1 terms left [(1163.8, 845.4000000000001)]
+CLK_V16: len=0um vias=0 fails=1
+  CHV_INT1_INT2 retry 1: 1 terms left [(342.20000000000005, 718.2)]
+CHV_INT1_INT2: len=0um vias=0 fails=1
+  CHI_INT1_INT2 retry 1: 1 terms left [(679.0, 718.2)]
+CHI_INT1_INT2: len=0um vias=0 fails=1
+  RSTB retry 1: 2 terms left [(621.4000000000001, 454.20000000000005), (284.6, 454.20000000000005)]
+RSTB: len=1526um vias=10 fails=2
+  PHI2 retry 1: 1 terms left [(284.6, 423.0)]
+PHI2: len=2011um vias=16 fails=1
+  RST retry 1: 1 terms left [(284.6, 443.8)]
+RST: len=2022um vias=15 fails=1
+CHV_PGA_INT1: len=321um vias=2 fails=0
+CHV_INT2_COMP: len=62um vias=2 fails=0
+CHI_PGA_INT1: len=321um vias=2 fails=0
+CHI_INT2_COMP: len=62um vias=3 fails=0
+CHN_PGA_INT1: len=321um vias=2 fails=0
+CHN_INT1_INT2: len=406um vias=3 fails=0
+CHN_INT2_COMP: len=67um vias=5 fails=0
+  PHI2B retry 1: 2 terms left [(621.4000000000001, 433.40000000000003), (284.6, 433.40000000000003)]
+PHI2B: len=1647um vias=8 fails=2
+CHBR: len=1764um vias=11 fails=0
+CHBR_B: len=1722um vias=9 fails=0
+PHI1B: len=2472um vias=26 fails=0
+COMP_CLK2: len=1457um vias=5 fails=0
+  COMP_CLK1N retry 1: 1 terms left [(1068.6000000000001, 771.0)]
+COMP_CLK1N: len=1772um vias=21 fails=0
+  PB_TAIL retry 1: 2 terms left [(621.4000000000001, 476.6), (1434.2, 59.0)]
+PB_TAIL: len=3732um vias=38 fails=0
+  PB_FOLD retry 1: 1 terms left [(621.4000000000001, 440.6)]
+PB_FOLD: len=3461um vias=37 fails=0
+PB_BIAS: len=1831um vias=16 fails=0
+AVDD: len=3722um vias=18 fails=0
+  AVDD_AFE retry 1: 3 terms left [(1032.6000000000001, 735.0), (695.8000000000001, 735.0), (284.6, 486.20000000000005)]
+AVDD_AFE: len=3292um vias=48 fails=0
+COMP_V_OUTP: len=256um vias=2 fails=0
+COMP_V_OUTB: len=232um vias=2 fails=0
+PGA_V_INP_PAD: len=373um vias=2 fails=0
+PGA_V_VIN_PAD: len=517um vias=8 fails=0
+COMP_I_OUTP: len=279um vias=3 fails=0
+COMP_I_OUTB: len=233um vias=2 fails=0
+PGA_I_INP_PAD: len=378um vias=3 fails=0
+PGA_I_VIN_PAD: len=517um vias=3 fails=0
+COMP_N_OUTP: len=257um vias=2 fails=0
+COMP_N_OUTB: len=233um vias=2 fails=0
+PGA_N_INP_PAD: len=374um vias=4 fails=0
+PGA_N_VIN_PAD: len=514um vias=8 fails=0
+POR_OUT: len=458um vias=3 fails=0
+BO_VALID: len=434um vias=3 fails=0
+POR_NT1: len=401um vias=5 fails=0
+CLK_EN: len=801um vias=5 fails=0
+CLK_M: len=775um vias=9 fails=0
+BG_VNOTCH_TP: len=597um vias=4 fails=0
+  AVSS retry 1: 9 terms left [(669.4000000000001, 554.2), (311.8, 523.8000000000001), (309.40000000000003, 523.8000000000001), (284.6, 507.0), (290.20000000000005, 499.80000000000007), (286.20000000000005, 503.0), (287.0, 499.80000000000007), (283.0, 503.0), (1439.8000000000002, 80.60000000000001)]
+AVSS: len=6027um vias=65 fails=4
+pass 3: fail_terms=14 fail_nets=9 totlen=59977
+BEST score (10, 6, 61580.0)
+SHORT pairs 0 overlap area um2 0
+SPACING<0.5 pairs 95
+  SPACE ('PHI2', 'RST') 10
+  SPACE ('PB_FOLD', 'PB_TAIL') 10
+  SPACE ('PB_BIAS', 'PB_FOLD') 10
+  SPACE ('PHI1B', 'PHI2B') 9
+  SPACE ('PHI2B', 'RST') 8
+  SPACE ('PHI1B', 'PHI2') 8
+  SPACE ('NB_CASCN', 'PB_TAIL') 7
+  SPACE ('CLK_M', 'COMP_CLK1N') 7
+  SPACE ('NB_CASCN', 'PB_FOLD') 6
+  SPACE ('CLK_M', 'PHI2') 6
+  SPACE ('PB_FOLD', 'RSTB') 5
+  SPACE ('PHI2B', 'RSTB') 5
+  SPACE ('RST', 'RSTB') 5
+  SPACE ('CHBR', 'CHBR_B') 5
+  SPACE ('NB_CASCN', 'RSTB') 4
+  SPACE ('PHI1', 'PHI2') 4
+  SPACE ('BO_VALID', 'POR_NT1') 4
+  SPACE ('COMP_CLK1N', 'RST') 4
+  SPACE ('COMP_CLK1N', 'COMP_CLK2') 3
+  SPACE ('COMP_CLK2', 'PB_TAIL') 3
+coupling clock->sensitive {'VREF': {'cc_fF': 25.0548, 'min_gap_um': 1.6}, 'VCM': {'cc_fF': 9.6977, 'min_gap_um': 2.52}}
+wrote GDS
+top ports 131
+DONE {'fail_terms': 10, 'fail_nets': 6, 'total_length_um': 61580.0} clean 41 /47
