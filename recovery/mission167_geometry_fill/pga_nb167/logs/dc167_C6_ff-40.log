@@ -1,0 +1,1561 @@
+
+Note: No compatibility mode selected!
+
+
+Circuit: dc167_c6_ff-40
+
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+OPRES
+Doing analysis at TEMP = -40.000000 and TNOM = 27.000000
+
+
+No. of Data Rows : 1
+	Node                                  Voltage
+	----                                  -------
+	----	-------
+	clkd                             7.029848e-01
+	biasnxb                          6.499462e-01
+	xbiasr.21                        6.499943e-01
+	xbiasr.11                        7.029367e-01
+	biassrcd                         7.029848e-01
+	p2nxb                            6.513591e-01
+	xp2r.21                          6.514084e-01
+	xp2r.11                          7.029355e-01
+	p2srcd                           7.029848e-01
+	p1nxb                            6.513591e-01
+	xp1r.21                          6.514084e-01
+	xp1r.11                          7.029355e-01
+	p1srcd                           7.029848e-01
+	p0nxb                            6.513591e-01
+	xp0r.21                          6.514084e-01
+	xp0r.11                          7.029355e-01
+	nb                               7.029848e-01
+	p0srcd                           7.029848e-01
+	pb_bias                          2.510449e+00
+	vafe                             2.493000e+00
+	vdd                              3.300000e+00
+
+	Source	Current
+	------	-------
+
+	vdd#branch                       -9.49543e-06
+	vafe#branch                      0.000000e+00
+	vsp0#branch                      8.738571e-07
+	vsp1#branch                      8.738571e-07
+	vsp2#branch                      8.738571e-07
+	vsbias#branch                    8.738571e-07
+	vsclk#branch                     6.752359e-07
+
+ BSIM4v5 models (Berkeley Short Channel IGFET Model-4)
+      model           nfet_03v3.5          nfet_03v3.14          pfet_03v3.14
+
+     capmod                     2                     2                     2
+     diomod                     1                     1                     1
+     rdsmod                     0                     0                     0
+   trnqsmod                     0                     0                     0
+   acnqsmod                     0                     0                     0
+     mobmod                     0                     0                     0
+   rbodymod                     0                     0                     0
+   rgatemod                     0                     0                     0
+     permod                     1                     1                     1
+     geomod                     0                     0                     0
+    rgeomod                     0                     0                     0
+    fnoimod                     1                     1                     1
+    tnoimod                     0                     0                     0
+     igcmod                     0                     0                     0
+     igbmod                     0                     0                     0
+    tempmod                     0                     0                     0
+   paramchk                     1                     1                     1
+    binunit                     2                     2                     2
+    version                   4.5                   4.5                   4.5
+       toxe               7.6e-09               7.6e-09               7.5e-09
+       toxp               7.6e-09               7.6e-09               7.5e-09
+       toxm                 8e-09                 8e-09               7.9e-09
+     toxref                 8e-09                 8e-09               7.9e-09
+       dtox                     0                     0                     0
+     epsrox                   3.9                   3.9                   3.9
+       cdsc                     0                     0               0.00024
+      cdscb                     0                     0                     0
+      cdscd                     0                     0                     0
+        cit                     0                     0                     0
+    nfactor                     1                     1                   0.8
+         xj                 1e-07                 1e-07                 1e-07
+       vsat                 95895                 92500                 94000
+         at                 23000                 23000                 12000
+         a0              0.964412               1.18104               1.18224
+        ags              0.438633              0.268076              0.166459
+         a1                     0                     0                     0
+         a2                     1                     1                  0.99
+       keta             -0.044145             -0.021073           -0.00684571
+       nsub                 6e+16                 6e+16                 6e+16
+       ndep                 3e+17                 3e+17               5.6e+17
+        nsd                 1e+20                 1e+20                 1e+20
+       phin                  0.07                  0.07                     0
+      ngate                 6e+19                 6e+19                 6e+19
+     gamma1                     0                     0                     0
+     gamma2                     0                     0                     0
+        vbx                     0                     0                     0
+        vbm                    -3                    -3                    -3
+         xt              1.55e-07              1.55e-07              1.55e-07
+         k1              0.768404              0.797115                1.0137
+        kt1             -0.407728             -0.318153             -0.299152
+       kt1l                     0                     0                     0
+        kt2            -0.0311955            -0.0173604             -0.013066
+         k2            0.00760018           -0.00742612            -0.0356241
+         k3                     0                     0                     0
+        k3b                     0                     0                     0
+         w0                 5e-07                 5e-07               2.5e-06
+      dvtp0                     0                     0                     0
+      dvtp1                     0                     0                     0
+       lpe0               1.1e-07               1.1e-07            3.2493e-08
+       lpeb                     0                     0                     0
+       dvt0                     0                     0                2.8985
+       dvt1                  0.53                  0.53               0.23999
+       dvt2                     0                     0                -0.016
+      dvt0w                     0                     0                     0
+      dvt1w                     0                     0               5.3e+06
+      dvt2w                     0                     0                -0.032
+      drout                  0.56                  0.56                  0.56
+       dsub                   0.5                   0.5                0.3659
+       vth0              0.604793              0.577887             -0.692795
+         ua          -1.14173e-09          -8.08457e-10           6.30161e-10
+        ua1             1.675e-09           1.65594e-09           1.40875e-09
+         ub           2.81339e-18           3.15746e-18            9.7125e-19
+        ub1          -2.81526e-18          -2.26379e-18           -2.6523e-18
+         uc           8.20404e-11           1.02749e-10          -1.65467e-11
+        uc1          -1.18628e-10          -4.58238e-11          -6.45204e-11
+         ud                 1e+14                 1e+14                 1e+14
+        ud1                     0                     0                     0
+         up                     0                     0                     0
+         lp                 1e-08                 1e-08                 1e-08
+         u0             0.0313025             0.0398956             0.0108457
+         eu                  1.67                  1.67                  1.67
+        ute                -1.435                 -1.55                    -1
+       voff             -0.120301             -0.121959             -0.097861
+       minv                 -0.25                 -0.25                  -0.1
+      voffl                     0                     0                     0
+       tnom                298.15                298.15                298.15
+       cgso               7.7e-11               7.7e-11             1.116e-10
+       cgdo               7.7e-11               7.7e-11             1.116e-10
+       cgbo                 1e-13                 1e-13                 1e-13
+      xpart                     0                     0                     0
+      delta            0.00153571            0.00273068                  0.01
+        rsh                     7                     7                     7
+       rdsw                   530                   530                   466
+    rdswmin                    50                    50                    20
+        rsw                   100                   100                   100
+        rdw                   100                   100                   100
+     rdwmin                     0                     0                     0
+     rswmin                     0                     0                     0
+       prwg                     0                     0                     0
+       prwb                     0                     0                     0
+        prt                     0                     0                     0
+       eta0                  0.75                  0.75                0.2541
+       etab                 -0.32                 -0.32              -0.15284
+       pclm              0.218574              0.230922              0.341589
+    pdiblc1                  0.39                  0.39                0.1484
+    pdiblc2            0.00138165           0.000642347           7.88813e-05
+    pdiblcb                   0.2                   0.2                     0
+     fprout                     0                     0                     0
+      pdits                     0                     0                     0
+     pditsl                     0                     0                     0
+     pditsd                     0                     0                     0
+     pscbe1            6.6469e+08            6.6469e+08            6.7448e+08
+     pscbe2             1.638e-05             1.638e-05                 1e-05
+       pvag                     0                     0                     0
+        jss            2.2959e-07            2.2959e-07             1.653e-07
+       jsws            2.1207e-13            2.1207e-13            2.1207e-13
+      jswgs                     0                     0                     0
+        pbs               0.70172               0.70172               0.69939
+        njs                  1.01                  1.01                     1
+       xtis                     3                     3                     3
+        mjs               0.32071               0.32071               0.32084
+      pbsws                0.8062                0.8062                0.8022
+      mjsws                   0.1                   0.1                  0.05
+     pbswgs               0.74743               0.74743                  0.65
+     mjswgs               0.32059               0.32059               0.21964
+        cjs            0.00096797            0.00096797            0.00094344
+      cjsws            1.5663e-10            1.5663e-10            1.5078e-10
+     cjswgs            5.9903e-10            5.9903e-10             4.794e-10
+        jsd            2.2959e-07            2.2959e-07             1.653e-07
+       jswd            2.1207e-13            2.1207e-13            2.1207e-13
+      jswgd                     0                     0                     0
+        pbd               0.70172               0.70172               0.69939
+        njd                  1.01                  1.01                     1
+       xtid                     3                     3                     3
+        mjd               0.32071               0.32071               0.32084
+      pbswd                0.8062                0.8062                0.8022
+      mjswd                   0.1                   0.1                  0.05
+     pbswgd               0.74743               0.74743                  0.65
+     mjswgd               0.32059               0.32059               0.21964
+        cjd            0.00096797            0.00096797            0.00094344
+      cjswd            1.5663e-10            1.5663e-10            1.5078e-10
+     cjswgd            5.9903e-10            5.9903e-10             4.794e-10
+      vfbcv                    -1                    -1                    -1
+        vfb                     0                     0                     0
+        tpb             0.0018129             0.0018129             0.0016906
+        tcj             0.0009438             0.0009438            0.00099187
+      tpbsw                 5e-05                 5e-05                0.0052
+      tcjsw            0.00060474            0.00060474            0.00063483
+     tpbswg             0.0016872             0.0016872              0.000744
+     tcjswg                 0.001                 0.001              0.000932
+       acde                   0.6                   0.6                     1
+       moin                    15                    15                    15
+       noff                     2               2.11347                 1.946
+     voffcv                 0.005            -0.0574062                0.0216
+       dmcg               1.5e-07               1.5e-07               1.5e-07
+       dmci               1.5e-07               1.5e-07               1.5e-07
+       dmdg                     0                     0                     0
+      dmcgt                     0                     0                     0
+        xgw                     0                     0                     0
+        xgl                     0                     0                     0
+       rshg                   0.1                   0.1                   0.1
+      ngcon                     1                     1                     1
+     xrcrg1                    12                    12                    12
+     xrcrg2                     1                     1                     1
+     lambda                     0                     0                     0
+        vtl                200000                200000                200000
+         lc                 5e-09                 5e-09                 5e-09
+         xn                     3                     3                     3
+   vfbsdoff                     0                     0                     0
+  tvfbsdoff                     0                     0                     0
+      tvoff                 0.001                 0.001                0.0032
+    lintnoi <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+       lint                     0                     0                     0
+         ll                     0                     0                     0
+        llc                     0                     0                     0
+        lln                     1                     1                     1
+         lw                     0                     0                     0
+        lwc                     0                     0                     0
+        lwn                     1                     1                     1
+        lwl                     0                     0                     0
+       lwlc                     0                     0                     0
+       lmin                 5e-07               1.2e-06               1.2e-06
+       lmax               1.2e-06                 1e-05                 1e-05
+         wr                     1                     1                     1
+       wint                 1e-08                 1e-08                -1e-08
+        dwg                     0                     0                     0
+        dwb                     0                     0                     0
+         wl                     0                     0                     0
+        wlc                     0                     0                     0
+        wln                     1                     1                     1
+         ww                     0                     0                     0
+        wwc                     0                     0                     0
+        wwn                     1                     1                     1
+        wwl                     0                     0                     0
+       wwlc                     0                     0                     0
+       wmin                 5e-07                 1e-05                 1e-05
+       wmax               1.2e-06           0.000100001           0.000100001
+         b0                     0                     0                     0
+         b1                     0                     0                     0
+       cgsl                 9e-11                 9e-11               3.6e-11
+       cgdl                 9e-11                 9e-11               3.6e-11
+    ckappas                   0.6                   0.6                   0.6
+    ckappad                   0.6                   0.6                   0.6
+         cf                     0                     0                     0
+        clc                 1e-07                 1e-07                 1e-07
+        cle                   0.6                   0.6                   0.6
+        dwc                     0                     0                     0
+        dlc                     0                     0                -8e-09
+         xw                 1e-08                 1e-08                 1e-08
+         xl              -1.5e-08              -1.5e-08              -1.2e-08
+      dlcig               1.5e-07               1.5e-07               1.5e-07
+        dwj                     0                     0                     0
+     alpha0            6.7596e-06           9.08008e-05            0.00214024
+     alpha1                     0                     0                     0
+      beta0                21.026                24.471               44.2243
+      agidl            1.3268e-10            1.3268e-10            1.5908e-11
+      bgidl            1.8961e+09            1.8961e+09            1.3902e+09
+      cgidl                   0.5                   0.5                   7.5
+      egidl                   0.8                   0.8                0.1009
+       aigc                0.0136                0.0136                0.0098
+       bigc               0.00171               0.00171              0.000759
+       cigc                 0.075                 0.075                  0.03
+      aigsd                0.0136                0.0136                0.0098
+      bigsd               0.00171               0.00171              0.000759
+      cigsd                 0.075                 0.075                  0.03
+    aigbacc                0.0136                0.0136                0.0136
+    bigbacc               0.00171               0.00171               0.00171
+    cigbacc                 0.075                 0.075                 0.075
+    aigbinv                0.0111                0.0111                0.0111
+    bigbinv              0.000949              0.000949              0.000949
+    cigbinv                 0.006                 0.006                 0.006
+       nigc                     1                     1                     1
+    nigbinv                     3                     3                     3
+    nigbacc                     1                     1                     1
+       ntox                     1                     1                     1
+    eigbinv                   1.1                   1.1                   1.1
+      pigcd                     1                     1                     1
+    poxedge                     1                     1                     1
+   ijthdfwd                   0.1                   0.1                   0.1
+   ijthsfwd                   0.1                   0.1                   0.1
+   ijthdrev                   0.1                   0.1                   0.1
+   ijthsrev                   0.1                   0.1                   0.1
+      xjbvd                     1                     1                     1
+      xjbvs                     1                     1                     1
+        bvd                    10                    10                    10
+        bvs                    10                    10                    10
+       jtss                     0                     0                 1e-11
+       jtsd                     0                     0                 1e-11
+     jtssws                     0                     0                 1e-11
+     jtsswd                     0                     0                 1e-11
+    jtsswgs                     0                     0                 1e-11
+    jtsswgd                     0                     0                 1e-11
+       njts                    20                    20                    20
+     njtssw                    20                    20                    20
+    njtsswg                    20                    20                    20
+       xtss                  0.02                  0.02                  0.02
+       xtsd                  0.02                  0.02                  0.02
+     xtssws                  0.02                  0.02                  0.02
+     xtsswd                  0.02                  0.02                  0.02
+    xtsswgs                  0.02                  0.02                  0.02
+    xtsswgd                  0.02                  0.02                  0.02
+      tnjts                     0                     0                     0
+    tnjtssw                     0                     0                     0
+   tnjtsswg                     0                     0                     0
+       vtss                    10                    10                    10
+       vtsd                    10                    10                    10
+     vtssws                    10                    10                    10
+     vtsswd                    10                    10                    10
+    vtsswgs                    10                    10                    10
+    vtsswgd                    10                    10                    10
+      gbmin                 1e-12                 1e-12                 1e-12
+       rbdb                    50                    50                    50
+       rbpb                    50                    50                    50
+       rbsb                    50                    50                    50
+       rbps                    50                    50                    50
+       rbpd                    50                    50                    50
+      rbps0                    50                    50                    50
+      rbpsl                     0                     0                     0
+      rbpsw                     0                     0                     0
+     rbpsnf                     0                     0                     0
+      rbpd0                    50                    50                    50
+      rbpdl                     0                     0                     0
+      rbpdw                     0                     0                     0
+     rbpdnf                     0                     0                     0
+     rbpbx0                   100                   100                   100
+     rbpbxl                     0                     0                     0
+     rbpbxw                     0                     0                     0
+    rbpbxnf                     0                     0                     0
+     rbpby0                   100                   100                   100
+     rbpbyl                     0                     0                     0
+     rbpbyw                     0                     0                     0
+    rbpbynf                     0                     0                     0
+     rbsbx0                   100                   100                   100
+     rbsby0                   100                   100                   100
+     rbdbx0                   100                   100                   100
+     rbdby0                   100                   100                   100
+    rbsdbxl                     0                     0                     0
+    rbsdbxw                     0                     0                     0
+   rbsdbxnf                     0                     0                     0
+    rbsdbyl                     0                     0                     0
+    rbsdbyw                     0                     0                     0
+   rbsdbynf                     0                     0                     0
+      lcdsc                     0                     0                     0
+     lcdscb                     0                     0                     0
+     lcdscd                     0                     0                     0
+       lcit                     0                     0                     0
+   lnfactor                     0                     0                     0
+        lxj                     0                     0                     0
+      lvsat           -0.00402308                     0                     0
+        lat                     0                     0                     0
+        la0          -4.17572e-07          -9.16029e-07          -2.88027e-07
+       lags           -5.2034e-08           2.74629e-07           1.08882e-07
+        la1                     0                     0                     0
+        la2                     0                     0                     0
+      lketa          -9.82369e-09          -3.71639e-08          -2.30202e-08
+      lnsub                     0                     0                     0
+      lndep                     0                     0                     0
+       lnsd                     0                     0                     0
+      lphin                     0                     0                     0
+     lngate                     0                     0                     0
+    lgamma1                     0                     0                     0
+    lgamma2                     0                     0                     0
+       lvbx                     0                     0                     0
+       lvbm                     0                     0                     0
+        lxt                     0                     0                     0
+        lk1          -4.36216e-09          -4.46801e-08          -6.78909e-08
+       lkt1           3.07626e-08           9.81537e-09          -7.76667e-09
+      lkt1l                     0                     0                     0
+       lkt2           4.82358e-09          -6.38671e-09                     0
+        lk2          -2.03717e-08          -2.31038e-09           3.72692e-09
+        lk3                     0                     0                     0
+       lk3b                     0                     0                     0
+        lw0                     0                     0                     0
+     ldvtp0                     0                     0                     0
+     ldvtp1                     0                     0                     0
+      llpe0                     0                     0                     0
+      llpeb                     0                     0                     0
+      ldvt0                     0                     0                     0
+      ldvt1                     0                     0                     0
+      ldvt2                     0                     0                     0
+     ldvt0w                     0                     0                     0
+     ldvt1w                     0                     0                     0
+     ldvt2w                     0                     0                     0
+     ldrout                     0                     0                     0
+      ldsub                     0                     0                     0
+      lvth0          -1.69142e-08           6.81698e-09          -4.04514e-09
+        lua            6.3534e-16           2.40409e-16           2.56084e-16
+       lua1                     0           2.25888e-17            1.0841e-16
+        lub          -3.41272e-25           8.02709e-26                     0
+       lub1          -1.67877e-25          -1.49785e-24                     0
+        luc           4.02513e-18           5.44282e-17           5.92653e-17
+       luc1           3.03745e-17          -1.01609e-16           6.79584e-18
+        lud                     0                     0                     0
+       lud1                     0                     0                     0
+        lup                     0                     0                     0
+        llp                     0                     0                     0
+        lu0           4.73828e-09           1.66189e-09           1.34164e-09
+       lute                     0                     0                     0
+      lvoff           1.10093e-08           1.29751e-08                     0
+      lminv                     0                     0                     0
+     ldelta           4.10518e-09           2.68914e-09                     0
+      lrdsw                     0                     0                     0
+       lrsw                     0                     0                     0
+       lrdw                     0                     0                     0
+      lprwg                     0                     0                     0
+      lprwb                     0                     0                     0
+       lprt                     0                     0                     0
+      leta0                     0                     0                     0
+      letab                    -0                    -0                    -0
+      lpclm           3.87808e-08          -1.28729e-07           8.10107e-08
+   lpdiblc1                     0                     0                     0
+   lpdiblc2           8.67835e-10           1.74391e-09           4.41756e-10
+   lpdiblcb                     0                     0                     0
+    lfprout                     0                     0                     0
+     lpdits                     0                     0                     0
+    lpditsd                     0                     0                     0
+    lpscbe1                     0                     0                     0
+    lpscbe2                     0                     0                     0
+      lpvag                     0                     0                     0
+        lwr                     0                     0                     0
+       ldwg                     0                     0                     0
+       ldwb                     0                     0                     0
+        lb0                     0                     0                     0
+        lb1                     0                     0                     0
+      lcgsl                     0                     0                     0
+      lcgdl                     0                     0                     0
+   lckappas                     0                     0                     0
+   lckappad                     0                     0                     0
+        lcf                     0                     0                     0
+       lclc                     0                     0                     0
+       lcle                     0                     0                     0
+    lalpha0           -2.2664e-12          -1.01934e-10           -2.4634e-09
+    lalpha1                     0                     0                     0
+     lbeta0          -1.06242e-07          -4.01354e-06           -6.2457e-06
+     lagidl                     0                     0                     0
+     lbgidl                     0                     0                     0
+     lcgidl                     0                     0                     0
+     legidl                     0                     0                     0
+      laigc                     0                     0                     0
+      lbigc                     0                     0                     0
+      lcigc                     0                     0                     0
+     laigsd                     0                     0                     0
+     lbigsd                     0                     0                     0
+     lcigsd                     0                     0                     0
+   laigbacc                     0                     0                     0
+   lbigbacc                     0                     0                     0
+   lcigbacc                     0                     0                     0
+   laigbinv                     0                     0                     0
+   lbigbinv                     0                     0                     0
+   lcigbinv                     0                     0                     0
+      lnigc                     0                     0                     0
+   lnigbinv                     0                     0                     0
+   lnigbacc                     0                     0                     0
+      lntox                     0                     0                     0
+   leigbinv                     0                     0                     0
+     lpigcd                     0                     0                     0
+   lpoxedge                     0                     0                     0
+     lvfbcv                     0                     0                     0
+       lvfb                     0                     0                     0
+      lacde                     0                     0                     0
+      lmoin                     0                     0                     0
+      lnoff                     0          -1.34457e-07           5.39352e-07
+    lvoffcv                     0           7.39514e-08          -2.15741e-07
+    lxrcrg1                     0                     0                     0
+    lxrcrg2                     0                     0                     0
+    llambda <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+       lvtl <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+        lxn <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+        leu                     0                     0                     0
+  lvfbsdoff                     0                     0                     0
+ ltvfbsdoff                     0                     0                     0
+     ltvoff                     0                     0                     0
+      wcdsc                     0                     0                     0
+     wcdscb                     0                     0                     0
+     wcdscd                     0                     0                     0
+       wcit                     0                     0                     0
+   wnfactor                     0                     0                     0
+        wxj                     0                     0                     0
+      wvsat           -0.00404005                     0                     0
+        wat                     0                     0                     0
+        wa0           1.17739e-09                     0                     0
+       wags            6.2455e-08                     0                     0
+        wa1                     0                     0                     0
+        wa2                     0                     0                     0
+      wketa                     0                     0                     0
+      wnsub                     0                     0                     0
+      wndep                     0                     0                     0
+       wnsd                     0                     0                     0
+      wphin                     0                     0                     0
+     wngate                     0                     0                     0
+    wgamma1                     0                     0                     0
+    wgamma2                     0                     0                     0
+       wvbx                     0                     0                     0
+       wvbm                     0                     0                     0
+        wxt                     0                     0                     0
+        wk1           -1.0703e-08                     0                     0
+       wkt1           3.10797e-08                     0                     0
+      wkt1l                     0                     0                     0
+       wkt2           5.28806e-09                     0                     0
+        wk2           4.44553e-09                     0                     0
+        wk3                     0                     0                     0
+       wk3b                     0                     0                     0
+        ww0                     0                     0                     0
+     wdvtp0                     0                     0                     0
+     wdvtp1                     0                     0                     0
+      wlpe0                     0                     0                     0
+      wlpeb                     0                     0                     0
+      wdvt0                     0                     0                     0
+      wdvt1                     0                     0                     0
+      wdvt2                     0                     0                     0
+     wdvt0w                     0                     0                     0
+     wdvt1w                     0                     0                     0
+     wdvt2w                     0                     0                     0
+     wdrout                     0                     0                     0
+      wdsub                     0                     0                     0
+      wvth0           -1.1383e-08                     0                     0
+        wua          -1.87343e-17                     0                     0
+       wua1                     0                     0                     0
+        wub           9.43991e-26                     0                     0
+       wub1           6.04954e-26                     0                     0
+        wuc           3.36029e-18                     0                     0
+       wuc1           3.06877e-17                     0                     0
+        wud                     0                     0                     0
+       wud1                     0                     0                     0
+        wup                     0                     0                     0
+        wlp                     0                     0                     0
+        wu0           1.29478e-10                     0                     0
+       wute             4.165e-08                     0                     0
+      wvoff            5.4079e-09                     0                     0
+      wminv                     0                     0                     0
+     wdelta                     0                     0                     0
+      wrdsw                     0                     0                     0
+       wrsw                     0                     0                     0
+       wrdw                     0                     0                     0
+      wprwg                     0                     0                     0
+      wprwb                     0                     0                     0
+       wprt                     0                     0                     0
+      weta0                     0                     0                     0
+      wetab                     0                     0                     0
+      wpclm           -2.0535e-08                     0                     0
+   wpdiblc1                     0                     0                     0
+   wpdiblc2                     0                     0                     0
+   wpdiblcb                     0                     0                     0
+    wfprout                     0                     0                     0
+     wpdits                     0                     0                     0
+    wpditsd                     0                     0                     0
+    wpscbe1                     0                     0                     0
+    wpscbe2                     0                     0                     0
+      wpvag                     0                     0                     0
+        wwr                     0                     0                     0
+       wdwg                     0                     0                     0
+       wdwb                     0                     0                     0
+        wb0                     0                     0                     0
+        wb1                     0                     0                     0
+      wcgsl                     0                     0                     0
+      wcgdl                     0                     0                     0
+   wckappas                     0                     0                     0
+   wckappad                     0                     0                     0
+        wcf                     0                     0                     0
+       wclc                     0                     0                     0
+       wcle                     0                     0                     0
+    walpha0           -1.3481e-13                     0                     0
+    walpha1                     0                     0                     0
+     wbeta0           4.17012e-07                     0                     0
+     wagidl                     0                     0                     0
+     wbgidl                     0                     0                     0
+     wcgidl                     0                     0                     0
+     wegidl                     0                     0                     0
+      waigc                     0                     0                     0
+      wbigc                     0                     0                     0
+      wcigc                     0                     0                     0
+     waigsd                     0                     0                     0
+     wbigsd                     0                     0                     0
+     wcigsd                     0                     0                     0
+   waigbacc                     0                     0                     0
+   wbigbacc                     0                     0                     0
+   wcigbacc                     0                     0                     0
+   waigbinv                     0                     0                     0
+   wbigbinv                     0                     0                     0
+   wcigbinv                     0                     0                     0
+      wnigc                     0                     0                     0
+   wnigbinv                     0                     0                     0
+   wnigbacc                     0                     0                     0
+      wntox                     0                     0                     0
+   weigbinv                     0                     0                     0
+     wpigcd                     0                     0                     0
+   wpoxedge                     0                     0                     0
+     wvfbcv                     0                     0                     0
+       wvfb                     0                     0                     0
+      wacde                     0                     0                     0
+      wmoin                     0                     0                     0
+      wnoff                     0                     0                     0
+    wvoffcv                     0                     0                     0
+    wxrcrg1                     0                     0                     0
+    wxrcrg2                     0                     0                     0
+    wlambda <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+       wvtl <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+        wxn <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+        weu                     0                     0                     0
+  wvfbsdoff                     0                     0                     0
+ wtvfbsdoff                     0                     0                     0
+     wtvoff                     0                     0                     0
+      pcdsc                     0                     0                     0
+     pcdscb                     0                     0                     0
+     pcdscd                     0                     0                     0
+       pcit                     0                     0                     0
+   pnfactor                     0                     0                     0
+        pxj                     0                     0                     0
+      pvsat           4.78746e-09                     0                     0
+        pat                     0                     0                     0
+        pa0           -1.3952e-15                     0                     0
+       pags          -2.75758e-14                     0                     0
+        pa1                     0                     0                     0
+        pa2                     0                     0                     0
+      pketa                     0                     0                     0
+      pnsub                     0                     0                     0
+      pndep                     0                     0                     0
+       pnsd                     0                     0                     0
+      pphin                     0                     0                     0
+     pngate                     0                     0                     0
+    pgamma1                     0                     0                     0
+    pgamma2                     0                     0                     0
+       pvbx                     0                     0                     0
+       pvbm                     0                     0                     0
+        pxt                     0                     0                     0
+        pk1           5.19097e-15                     0                     0
+       pkt1          -1.50737e-14                     0                     0
+      pkt1l                     0                     0                     0
+       pkt2          -2.56471e-15                     0                     0
+        pk2          -4.96432e-15                     0                     0
+        pk3                     0                     0                     0
+       pk3b                     0                     0                     0
+        pw0                     0                     0                     0
+     pdvtp0                     0                     0                     0
+     pdvtp1                     0                     0                     0
+      plpe0                     0                     0                     0
+      plpeb                     0                     0                     0
+      pdvt0                     0                     0                     0
+      pdvt1                     0                     0                     0
+      pdvt2                     0                     0                     0
+     pdvt0w                     0                     0                     0
+     pdvt1w                     0                     0                     0
+     pdvt2w                     0                     0                     0
+     pdrout                     0                     0                     0
+      pdsub                     0                     0                     0
+      pvth0          -3.26231e-15                     0                     0
+        pua           2.22001e-23                     0                     0
+       pua1                     0                     0                     0
+        pub          -2.31303e-31                     0                     0
+       pub1          -2.93403e-32                     0                     0
+        puc          -9.14747e-24                     0                     0
+       puc1          -1.48835e-23                     0                     0
+        pud                     0                     0                     0
+       pud1                     0                     0                     0
+        pup                     0                     0                     0
+        plp                     0                     0                     0
+        pu0          -3.50852e-16                     0                     0
+       pute                     0                     0                     0
+      pvoff          -6.40836e-15                     0                     0
+      pminv                     0                     0                     0
+     pdelta                     0                     0                     0
+      prdsw                     0                     0                     0
+       prsw                     0                     0                     0
+       prdw                     0                     0                     0
+      pprwg                     0                     0                     0
+      pprwb                     0                     0                     0
+       pprt                     0                     0                     0
+      peta0                     0                     0                     0
+      petab                     0                     0                     0
+      ppclm            2.4334e-14                     0                     0
+   ppdiblc1                     0                     0                     0
+   ppdiblc2                     0                     0                     0
+   ppdiblcb                     0                     0                     0
+    pfprout                     0                     0                     0
+     ppdits                     0                     0                     0
+    ppditsd                     0                     0                     0
+    ppscbe1                     0                     0                     0
+    ppscbe2                     0                     0                     0
+      ppvag                     0                     0                     0
+        pwr                     0                     0                     0
+       pdwg                     0                     0                     0
+       pdwb                     0                     0                     0
+        pb0                     0                     0                     0
+        pb1                     0                     0                     0
+      pcgsl                     0                     0                     0
+      pcgdl                     0                     0                     0
+   pckappas                     0                     0                     0
+   pckappad                     0                     0                     0
+        pcf                     0                     0                     0
+       pclc                     0                     0                     0
+       pcle                     0                     0                     0
+    palpha0            6.5383e-20                     0                     0
+    palpha1                     0                     0                     0
+     pbeta0           -2.8588e-13                     0                     0
+     pagidl                     0                     0                     0
+     pbgidl                     0                     0                     0
+     pcgidl                     0                     0                     0
+     pegidl                     0                     0                     0
+      paigc                     0                     0                     0
+      pbigc                     0                     0                     0
+      pcigc                     0                     0                     0
+     paigsd                     0                     0                     0
+     pbigsd                     0                     0                     0
+     pcigsd                     0                     0                     0
+   paigbacc                     0                     0                     0
+   pbigbacc                     0                     0                     0
+   pcigbacc                     0                     0                     0
+   paigbinv                     0                     0                     0
+   pbigbinv                     0                     0                     0
+   pcigbinv                     0                     0                     0
+      pnigc                     0                     0                     0
+   pnigbinv                     0                     0                     0
+   pnigbacc                     0                     0                     0
+      pntox                     0                     0                     0
+   peigbinv                     0                     0                     0
+     ppigcd                     0                     0                     0
+   ppoxedge                     0                     0                     0
+     pvfbcv                     0                     0                     0
+       pvfb                     0                     0                     0
+      pacde                     0                     0                     0
+      pmoin                     0                     0                     0
+      pnoff                     0                     0                     0
+    pvoffcv                     0                     0                     0
+    pxrcrg1                     0                     0                     0
+    pxrcrg2                     0                     0                     0
+    plambda <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+       pvtl <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+        pxn <<NAN, error = 7>> <<NAN, error = 7>> <<NAN, error = 7>>
+        peu                     0                     0                     0
+  pvfbsdoff                     0                     0                     0
+ ptvfbsdoff                     0                     0                     0
+     ptvoff                     0                     0                     0
+      saref               4.4e-07               4.4e-07               4.4e-07
+      sbref               4.4e-07               4.4e-07               4.4e-07
+       wlod                     0                     0                     0
+        ku0                     0                     0                     0
+      kvsat                     0                     0                     0
+      kvth0                     0                     0                     0
+       tku0                     0                     0                     0
+    llodku0                     0                     0                     0
+    wlodku0                     0                     0                     0
+    llodvth                     0                     0                     0
+    wlodvth                     0                     0                     0
+       lku0                     0                     0                     0
+       wku0                     0                     0                     0
+       pku0                     0                     0                     0
+     lkvth0                     0                     0                     0
+     wkvth0                     0                     0                     0
+     pkvth0                     0                     0                     0
+       stk2                     0                     0                     0
+      lodk2                     1                     1                     1
+     steta0                     0                     0                     0
+    lodeta0                     1                     1                     1
+        web                     0                     0                     0
+        wec                     0                     0                     0
+    kvth0we                     0                     0                     0
+       k2we                     0                     0                     0
+      ku0we                     0                     0                     0
+      scref                 1e-06                 1e-06                 1e-06
+     wpemod                     0                     0                     0
+   lkvth0we                     0                     0                     0
+      lk2we                     0                     0                     0
+     lku0we                     0                     0                     0
+   wkvth0we                     0                     0                     0
+      wk2we                     0                     0                     0
+     wku0we                     0                     0                     0
+   pkvth0we                     0                     0                     0
+      pk2we                     0                     0                     0
+     pku0we                     0                     0                     0
+       noia               3.2e+41               3.2e+41               3.2e+41
+       noib               1.2e+20               1.2e+20               1.8e+20
+       noic                 6e+08                 6e+08                 3e+09
+      tnoia                   1.5                   1.5                   1.5
+      tnoib                   3.5                   3.5                   3.5
+      rnoia                 0.577                 0.577                 0.577
+      rnoib                0.5164                0.5164                0.5164
+      ntnoi                     1                     1                     1
+         em               4.1e+07               4.1e+07               4.1e+07
+         ef                  0.95                  0.95                  1.12
+         af                     1                     1                     1
+         kf                     0                     0                     0
+    vgs_max                 1e+99                 1e+99                 1e+99
+    vgd_max                 1e+99                 1e+99                 1e+99
+    vgb_max                 1e+99                 1e+99                 1e+99
+    vds_max                 1e+99                 1e+99                 1e+99
+    vbs_max                 1e+99                 1e+99                 1e+99
+    vbd_max                 1e+99                 1e+99                 1e+99
+   vgsr_max                 1e+99                 1e+99                 1e+99
+   vgdr_max                 1e+99                 1e+99                 1e+99
+   vgbr_max                 1e+99                 1e+99                 1e+99
+   vbsr_max                 1e+99                 1e+99                 1e+99
+   vbdr_max                 1e+99                 1e+99                 1e+99
+
+ Capacitor models (Fixed capacitor)
+      model                     C        xbiasr:fox_sub          xp2r:fox_sub
+
+        cap                     0                     0                     0
+         cj                     0              8.85e-05              8.85e-05
+       cjsw                     0                     0                     0
+       defw                 1e-05                 1e-05                 1e-05
+       defl                     0                     0                     0
+     narrow                     0                     0                     0
+      short                     0                     0                     0
+        del                     0                     0                     0
+        tc1                     0                     0                     0
+        tc2                     0                     0                     0
+         di                     0                     0                     0
+      thick                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+
+ Capacitor models (Fixed capacitor)
+      model          xp1r:fox_sub          xp0r:fox_sub
+
+        cap                     0                     0
+         cj              8.85e-05              8.85e-05
+       cjsw                     0                     0
+       defw                 1e-05                 1e-05
+       defl                     0                     0
+     narrow                     0                     0
+      short                     0                     0
+        del                     0                     0
+        tc1                     0                     0
+        tc2                     0                     0
+         di                     0                     0
+      thick                     0                     0
+     bv_max                 1e+99                 1e+99
+
+ Resistor models (Simple linear resistor)
+      model     xbiasr:ppolyf_u_t       xp2r:ppolyf_u_t       xp1r:ppolyf_u_t
+
+        rsh                    60                    60                    60
+     narrow                     0                     0                     0
+      short                     0                     0                     0
+        tc1              -0.00147              -0.00147              -0.00147
+        tc2               8.2e-07               8.2e-07               8.2e-07
+        tce                     0                     0                     0
+       defw                 1e-05                 1e-05                 1e-05
+          l                 1e-05                 1e-05                 1e-05
+         kf               2.4e-23               2.4e-23               2.4e-23
+         af                  1.79                  1.79                  1.79
+          r                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+         lf                     1                     1                     1
+         wf                     1                     1                     1
+         ef                     1                     1                     1
+
+ Resistor models (Simple linear resistor)
+      model       xp0r:ppolyf_u_t
+
+        rsh                    60
+     narrow                     0
+      short                     0
+        tc1              -0.00147
+        tc2               8.2e-07
+        tce                     0
+       defw                 1e-05
+          l                 1e-05
+         kf               2.4e-23
+         af                  1.79
+          r                     0
+     bv_max                 1e+99
+         lf                     1
+         wf                     1
+         ef                     1
+
+ ASRC: Arbitrary Source 
+     device          b.xbiasr.brb            b.xp2r.brb            b.xp1r.brb
+      dtemp                     0                     0                     0
+          i           6.91726e-07           7.09489e-07           7.09489e-07
+          v             0.0529424             0.0515271             0.0515271
+   pos_node                    18                    14                    10
+   neg_node                    19                    15                    11
+
+ ASRC: Arbitrary Source 
+     device            b.xp0r.brb
+      dtemp                     0
+          i           7.09489e-07
+          v             0.0515271
+   pos_node                     6
+   neg_node                     7
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device           m.xclkbn.m0         m.xbiasdnb.m0           m.xp2dnb.m0
+      model           nfet_03v3.5          nfet_03v3.14          nfet_03v3.14
+          l                 1e-06                 8e-06                 8e-06
+          w               9.2e-07                 1e-05                 1e-05
+          m                     1                     1                     1
+         nf                     1                     1                     1
+         sa                     0                     0                     0
+         sb                     0                     0                     0
+         sd                     0                     0                     0
+        sca                     0                     0                     0
+        scb                     0                     0                     0
+        scc                     0                     0                     0
+         sc                     0                     0                     0
+        min                     0                     0                     0
+         ad                     0                     0                     0
+         as                     0                     0                     0
+         pd                     0                     0                     0
+         ps                     0                     0                     0
+        nrd                     0                     0                     0
+        nrs                     0                     0                     0
+        off                     0                     0                     0
+       rbdb                    50                    50                    50
+       rbsb                    50                    50                    50
+       rbpb                    50                    50                    50
+       rbps                    50                    50                    50
+       rbpd                    50                    50                    50
+     delvto                    -0                     0                     0
+      mulu0                     1                     1                     1
+        xgw                     0                     0                     0
+      ngcon                     1                     1                     1
+   trnqsmod                     0                     0                     0
+   acnqsmod                     0                     0                     0
+   rbodymod                     0                     0                     0
+   rgatemod                     0                     0                     0
+     geomod                     0                     0                     0
+    rgeomod                     0                     0                     0
+       gmbs            4.1284e-06           4.75211e-06           4.84438e-06
+         gm           1.14664e-05           1.24367e-05             1.268e-05
+        gds           4.05171e-08           1.37536e-08           1.39887e-08
+      vdsat             0.0888281             0.0686848             0.0693352
+        vth              0.650958              0.615058              0.615058
+         id           6.75235e-07           6.91725e-07           7.09488e-07
+        ibd          -7.12985e-13          -6.59946e-13          -6.61359e-13
+        ibs                     0                     0                     0
+        gbd                 1e-12                 1e-12                 1e-12
+        gbs           1.49281e-12           1.49281e-12           1.49281e-12
+       isub           3.16724e-21           6.73871e-21           6.92085e-21
+      igidl                     0                     0                     0
+      igisl                     0                     0                     0
+        igs                     0                     0                     0
+        igd                     0                     0                     0
+        igb                     0                     0                     0
+       igcs                     0                     0                     0
+       igcd                     0                     0                     0
+        vbs                     0                     0                     0
+        vgs              0.702985              0.649946              0.651359
+        vds              0.702985              0.649946              0.651359
+        cgg           2.16106e-15           2.11912e-13           2.12596e-13
+        cgs          -1.54095e-15          -1.63982e-13          -1.64956e-13
+        cgd          -2.25098e-19          -3.89482e-17          -3.92925e-17
+        cbg          -5.95962e-16          -4.83454e-14          -4.81245e-14
+        cbd          -1.05146e-19          -1.97306e-17          -1.99051e-17
+        cbs          -6.07929e-16            -6.411e-14          -6.43849e-14
+        cdg          -6.26595e-16          -6.55017e-14          -6.58639e-14
+        cdd           2.62421e-19           4.63957e-17           4.68064e-17
+        cds           8.60196e-16           9.13212e-14           9.18211e-14
+        csg          -9.38501e-16          -9.80646e-14          -9.86071e-14
+        csd           6.78236e-20           1.22832e-17           1.23911e-17
+        css           1.28868e-15           1.36771e-13            1.3752e-13
+        cgb          -6.19886e-16          -4.78908e-14             -4.76e-14
+        cdb          -2.33864e-16          -2.58659e-14           -2.6004e-14
+        csb          -3.50246e-16          -3.87185e-14          -3.89253e-14
+        cbb             1.204e-15           1.12475e-13           1.12529e-13
+      capbd           4.29885e-16           4.67863e-15           4.67723e-15
+      capbs           3.80946e-16           4.10029e-15           4.10029e-15
+         qg           2.69166e-15           2.47525e-13           2.47825e-13
+         qb          -2.54985e-15          -2.29151e-13          -2.29219e-13
+         qd          -5.67684e-17          -7.35709e-15          -7.44983e-15
+         qs          -8.50379e-17          -1.10174e-14          -1.11563e-14
+       qinv           1.77658e-16             1.319e-14           1.34031e-14
+       qdef                     0                     0                     0
+       gcrg                     0                     0                     0
+       gtau                     0                     0                     0
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device           m.xp1dnb.m0           m.xp0dnb.m0         m.xbiassrc.m0
+      model          nfet_03v3.14          nfet_03v3.14          pfet_03v3.14
+          l                 8e-06                 8e-06                 2e-06
+          w                 1e-05                 1e-05                 1e-05
+          m                     1                     1                     1
+         nf                     1                     1                     1
+         sa                     0                     0                     0
+         sb                     0                     0                     0
+         sd                     0                     0                     0
+        sca                     0                     0                     0
+        scb                     0                     0                     0
+        scc                     0                     0                     0
+         sc                     0                     0                     0
+        min                     0                     0                     0
+         ad                     0                     0                     0
+         as                     0                     0                     0
+         pd                     0                     0                     0
+         ps                     0                     0                     0
+        nrd                     0                     0                     0
+        nrs                     0                     0                     0
+        off                     0                     0                     0
+       rbdb                    50                    50                    50
+       rbsb                    50                    50                    50
+       rbpb                    50                    50                    50
+       rbps                    50                    50                    50
+       rbpd                    50                    50                    50
+     delvto                    -0                     0                    -0
+      mulu0                     1                     1                     1
+        xgw                     0                     0                     0
+      ngcon                     1                     1                     1
+   trnqsmod                     0                     0                     0
+   acnqsmod                     0                     0                     0
+   rbodymod                     0                     0                     0
+   rgatemod                     0                     0                     0
+     geomod                     0                     0                     0
+    rgeomod                     0                     0                     0
+       gmbs           4.84438e-06           4.84438e-06           7.10553e-06
+         gm             1.268e-05             1.268e-05           1.54291e-05
+        gds           1.39887e-08           1.39887e-08           7.49865e-09
+      vdsat             0.0693352             0.0693352             0.0800745
+        vth              0.615058              0.615058              0.722082
+         id           7.09488e-07           7.09488e-07           8.73773e-07
+        ibd          -6.61359e-13          -6.61359e-13          -2.60702e-12
+        ibs                     0                     0                     0
+        gbd                 1e-12                 1e-12                 1e-12
+        gbs           1.49281e-12           1.49281e-12           1.49774e-12
+       isub           6.92085e-21           6.92085e-21           8.14353e-11
+      igidl                     0                     0           9.26935e-17
+      igisl                     0                     0                     0
+        igs                     0                     0                     0
+        igd                     0                     0                     0
+        igb                     0                     0                     0
+       igcs                     0                     0                     0
+       igcd                     0                     0                     0
+        vbs                     0                     0                    -0
+        vgs              0.651359              0.651359              0.789551
+        vds              0.651359              0.651359               2.59702
+        cgg           2.12596e-13           2.12596e-13            6.2353e-14
+        cgs          -1.64956e-13          -1.64956e-13          -4.88011e-14
+        cgd          -3.92925e-17          -3.92925e-17           -2.3757e-19
+        cbg          -4.81245e-14          -4.81245e-14          -1.28114e-14
+        cbd          -1.99051e-17          -1.99051e-17          -1.66219e-19
+        cbs          -6.43849e-14          -6.43849e-14          -2.40793e-14
+        cdg          -6.58639e-14          -6.58639e-14          -1.98179e-14
+        cdd           4.68064e-17           4.68064e-17           3.22084e-19
+        cds           9.18211e-14           9.18211e-14            2.9154e-14
+        csg          -9.86071e-14          -9.86071e-14          -2.97237e-14
+        csd           1.23911e-17           1.23911e-17           8.17052e-20
+        css            1.3752e-13            1.3752e-13           4.37264e-14
+        cgb             -4.76e-14             -4.76e-14          -1.35517e-14
+        cdb           -2.6004e-14           -2.6004e-14          -9.33638e-15
+        csb          -3.89253e-14          -3.89253e-14          -1.40028e-14
+        cbb           1.12529e-13           1.12529e-13           3.68909e-14
+      capbd           4.67723e-15           4.67723e-15           3.20622e-15
+      capbs           4.10029e-15           4.10029e-15           3.06106e-15
+         qg           2.47825e-13           2.47825e-13           8.01473e-14
+         qb          -2.29219e-13          -2.29219e-13          -7.18461e-14
+         qd          -7.44983e-15          -7.44983e-15          -3.32071e-15
+         qs          -1.11563e-14          -1.11563e-14          -4.98056e-15
+       qinv           1.34031e-14           1.34031e-14           4.37345e-15
+       qdef                     0                     0                    -0
+       gcrg                     0                     0                     0
+       gtau                     0                     0                     0
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device           m.xp2src.m0           m.xp1src.m0           m.xp0src.m0
+      model          pfet_03v3.14          pfet_03v3.14          pfet_03v3.14
+          l                 2e-06                 2e-06                 2e-06
+          w                 1e-05                 1e-05                 1e-05
+          m                     1                     1                     1
+         nf                     1                     1                     1
+         sa                     0                     0                     0
+         sb                     0                     0                     0
+         sd                     0                     0                     0
+        sca                     0                     0                     0
+        scb                     0                     0                     0
+        scc                     0                     0                     0
+         sc                     0                     0                     0
+        min                     0                     0                     0
+         ad                     0                     0                     0
+         as                     0                     0                     0
+         pd                     0                     0                     0
+         ps                     0                     0                     0
+        nrd                     0                     0                     0
+        nrs                     0                     0                     0
+        off                     0                     0                     0
+       rbdb                    50                    50                    50
+       rbsb                    50                    50                    50
+       rbpb                    50                    50                    50
+       rbps                    50                    50                    50
+       rbpd                    50                    50                    50
+     delvto                     0                    -0                    -0
+      mulu0                     1                     1                     1
+        xgw                     0                     0                     0
+      ngcon                     1                     1                     1
+   trnqsmod                     0                     0                     0
+   acnqsmod                     0                     0                     0
+   rbodymod                     0                     0                     0
+   rgatemod                     0                     0                     0
+     geomod                     0                     0                     0
+    rgeomod                     0                     0                     0
+       gmbs           7.10553e-06           7.10553e-06           7.10553e-06
+         gm           1.54291e-05           1.54291e-05           1.54291e-05
+        gds           7.49865e-09           7.49865e-09           7.49865e-09
+      vdsat             0.0800745             0.0800745             0.0800745
+        vth              0.722082              0.722082              0.722082
+         id           8.73773e-07           8.73773e-07           8.73773e-07
+        ibd          -2.60702e-12          -2.60702e-12          -2.60702e-12
+        ibs                     0                     0                     0
+        gbd                 1e-12                 1e-12                 1e-12
+        gbs           1.49774e-12           1.49774e-12           1.49774e-12
+       isub           8.14353e-11           8.14353e-11           8.14353e-11
+      igidl           9.26935e-17           9.26935e-17           9.26935e-17
+      igisl                     0                     0                     0
+        igs                     0                     0                     0
+        igd                     0                     0                     0
+        igb                     0                     0                     0
+       igcs                     0                     0                     0
+       igcd                     0                     0                     0
+        vbs                    -0                    -0                    -0
+        vgs              0.789551              0.789551              0.789551
+        vds               2.59702               2.59702               2.59702
+        cgg            6.2353e-14            6.2353e-14            6.2353e-14
+        cgs          -4.88011e-14          -4.88011e-14          -4.88011e-14
+        cgd           -2.3757e-19           -2.3757e-19           -2.3757e-19
+        cbg          -1.28114e-14          -1.28114e-14          -1.28114e-14
+        cbd          -1.66219e-19          -1.66219e-19          -1.66219e-19
+        cbs          -2.40793e-14          -2.40793e-14          -2.40793e-14
+        cdg          -1.98179e-14          -1.98179e-14          -1.98179e-14
+        cdd           3.22084e-19           3.22084e-19           3.22084e-19
+        cds            2.9154e-14            2.9154e-14            2.9154e-14
+        csg          -2.97237e-14          -2.97237e-14          -2.97237e-14
+        csd           8.17052e-20           8.17052e-20           8.17052e-20
+        css           4.37264e-14           4.37264e-14           4.37264e-14
+        cgb          -1.35517e-14          -1.35517e-14          -1.35517e-14
+        cdb          -9.33638e-15          -9.33638e-15          -9.33638e-15
+        csb          -1.40028e-14          -1.40028e-14          -1.40028e-14
+        cbb           3.68909e-14           3.68909e-14           3.68909e-14
+      capbd           3.20622e-15           3.20622e-15           3.20622e-15
+      capbs           3.06106e-15           3.06106e-15           3.06106e-15
+         qg           8.01473e-14           8.01473e-14           8.01473e-14
+         qb          -7.18461e-14          -7.18461e-14          -7.18461e-14
+         qd          -3.32071e-15          -3.32071e-15          -3.32071e-15
+         qs          -4.98056e-15          -4.98056e-15          -4.98056e-15
+       qinv           4.37345e-15           4.37345e-15           4.37345e-15
+       qdef                    -0                    -0                    -0
+       gcrg                     0                     0                     0
+       gtau                     0                     0                     0
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device              m.xd6.m0              m.xd5.m0              m.xd4.m0
+      model          pfet_03v3.14          pfet_03v3.14          pfet_03v3.14
+          l                 2e-06                 2e-06                 2e-06
+          w                 1e-05                 1e-05                 1e-05
+          m                     1                     1                     1
+         nf                     1                     1                     1
+         sa                     0                     0                     0
+         sb                     0                     0                     0
+         sd                     0                     0                     0
+        sca                     0                     0                     0
+        scb                     0                     0                     0
+        scc                     0                     0                     0
+         sc                     0                     0                     0
+        min                     0                     0                     0
+         ad                     0                     0                     0
+         as                     0                     0                     0
+         pd                     0                     0                     0
+         ps                     0                     0                     0
+        nrd                     0                     0                     0
+        nrs                     0                     0                     0
+        off                     0                     0                     0
+       rbdb                    50                    50                    50
+       rbsb                    50                    50                    50
+       rbpb                    50                    50                    50
+       rbps                    50                    50                    50
+       rbpd                    50                    50                    50
+     delvto                     0                    -0                    -0
+      mulu0                     1                     1                     1
+        xgw                     0                     0                     0
+      ngcon                     1                     1                     1
+   trnqsmod                     0                     0                     0
+   acnqsmod                     0                     0                     0
+   rbodymod                     0                     0                     0
+   rgatemod                     0                     0                     0
+     geomod                     0                     0                     0
+    rgeomod                     0                     0                     0
+       gmbs           6.99457e-06           6.99457e-06           6.99457e-06
+         gm           1.51877e-05           1.51877e-05           1.51877e-05
+        gds            1.3289e-08            1.3289e-08            1.3289e-08
+      vdsat             0.0800745             0.0800745             0.0800745
+        vth              0.722082              0.722082              0.722082
+         id           8.57142e-07           8.57142e-07           8.57142e-07
+        ibd          -7.99551e-13          -7.99551e-13          -7.99551e-13
+        ibs                     0                     0                     0
+        gbd                 1e-12                 1e-12                 1e-12
+        gbs           1.49774e-12           1.49774e-12           1.49774e-12
+       isub           4.73169e-19           4.73169e-19           4.73169e-19
+      igidl                     0                     0                     0
+      igisl                     0                     0                     0
+        igs                     0                     0                     0
+        igd                     0                     0                     0
+        igb                     0                     0                     0
+       igcs                     0                     0                     0
+       igcd                     0                     0                     0
+        vbs                    -0                    -0                    -0
+        vgs              0.789551              0.789551              0.789551
+        vds              0.789551              0.789551              0.789551
+        cgg           6.23773e-14           6.23773e-14           6.23773e-14
+        cgs          -4.88279e-14          -4.88279e-14          -4.88279e-14
+        cgd          -9.73114e-18          -9.73114e-18          -9.73114e-18
+        cbg          -1.27944e-14          -1.27944e-14          -1.27944e-14
+        cbd          -6.80853e-18          -6.80853e-18          -6.80853e-18
+        cbs          -2.40993e-14          -2.40993e-14          -2.40993e-14
+        cdg          -1.98507e-14          -1.98507e-14          -1.98507e-14
+        cdd           1.30995e-17           1.30995e-17           1.30995e-17
+        cds           2.91912e-14           2.91912e-14           2.91912e-14
+        csg          -2.97322e-14          -2.97322e-14          -2.97322e-14
+        csd           3.44018e-18           3.44018e-18           3.44018e-18
+        css            4.3736e-14            4.3736e-14            4.3736e-14
+        cgb          -1.35397e-14          -1.35397e-14          -1.35397e-14
+        cdb          -9.35353e-15          -9.35353e-15          -9.35353e-15
+        csb          -1.40073e-14          -1.40073e-14          -1.40073e-14
+        cbb           3.69005e-14           3.69005e-14           3.69005e-14
+      capbd           3.81804e-15           3.81804e-15           3.81804e-15
+      capbs           3.06106e-15           3.06106e-15           3.06106e-15
+         qg           8.01506e-14           8.01506e-14           8.01506e-14
+         qb          -7.18438e-14          -7.18438e-14          -7.18438e-14
+         qd          -3.32516e-15          -3.32516e-15          -3.32516e-15
+         qs          -4.98171e-15          -4.98171e-15          -4.98171e-15
+       qinv            4.3761e-15            4.3761e-15            4.3761e-15
+       qdef                    -0                    -0                    -0
+       gcrg                     0                     0                     0
+       gtau                     0                     0                     0
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device              m.xd3.m0              m.xd2.m0              m.xd1.m0
+      model          pfet_03v3.14          pfet_03v3.14          pfet_03v3.14
+          l                 2e-06                 2e-06                 2e-06
+          w                 1e-05                 1e-05                 1e-05
+          m                     1                     1                     1
+         nf                     1                     1                     1
+         sa                     0                     0                     0
+         sb                     0                     0                     0
+         sd                     0                     0                     0
+        sca                     0                     0                     0
+        scb                     0                     0                     0
+        scc                     0                     0                     0
+         sc                     0                     0                     0
+        min                     0                     0                     0
+         ad                     0                     0                     0
+         as                     0                     0                     0
+         pd                     0                     0                     0
+         ps                     0                     0                     0
+        nrd                     0                     0                     0
+        nrs                     0                     0                     0
+        off                     0                     0                     0
+       rbdb                    50                    50                    50
+       rbsb                    50                    50                    50
+       rbpb                    50                    50                    50
+       rbps                    50                    50                    50
+       rbpd                    50                    50                    50
+     delvto                    -0                    -0                     0
+      mulu0                     1                     1                     1
+        xgw                     0                     0                     0
+      ngcon                     1                     1                     1
+   trnqsmod                     0                     0                     0
+   acnqsmod                     0                     0                     0
+   rbodymod                     0                     0                     0
+   rgatemod                     0                     0                     0
+     geomod                     0                     0                     0
+    rgeomod                     0                     0                     0
+       gmbs           6.99457e-06           6.99457e-06           6.99457e-06
+         gm           1.51877e-05           1.51877e-05           1.51877e-05
+        gds            1.3289e-08            1.3289e-08            1.3289e-08
+      vdsat             0.0800745             0.0800745             0.0800745
+        vth              0.722082              0.722082              0.722082
+         id           8.57142e-07           8.57142e-07           8.57142e-07
+        ibd          -7.99551e-13          -7.99551e-13          -7.99551e-13
+        ibs                     0                     0                     0
+        gbd                 1e-12                 1e-12                 1e-12
+        gbs           1.49774e-12           1.49774e-12           1.49774e-12
+       isub           4.73169e-19           4.73169e-19           4.73169e-19
+      igidl                     0                     0                     0
+      igisl                     0                     0                     0
+        igs                     0                     0                     0
+        igd                     0                     0                     0
+        igb                     0                     0                     0
+       igcs                     0                     0                     0
+       igcd                     0                     0                     0
+        vbs                    -0                    -0                    -0
+        vgs              0.789551              0.789551              0.789551
+        vds              0.789551              0.789551              0.789551
+        cgg           6.23773e-14           6.23773e-14           6.23773e-14
+        cgs          -4.88279e-14          -4.88279e-14          -4.88279e-14
+        cgd          -9.73114e-18          -9.73114e-18          -9.73114e-18
+        cbg          -1.27944e-14          -1.27944e-14          -1.27944e-14
+        cbd          -6.80853e-18          -6.80853e-18          -6.80853e-18
+        cbs          -2.40993e-14          -2.40993e-14          -2.40993e-14
+        cdg          -1.98507e-14          -1.98507e-14          -1.98507e-14
+        cdd           1.30995e-17           1.30995e-17           1.30995e-17
+        cds           2.91912e-14           2.91912e-14           2.91912e-14
+        csg          -2.97322e-14          -2.97322e-14          -2.97322e-14
+        csd           3.44018e-18           3.44018e-18           3.44018e-18
+        css            4.3736e-14            4.3736e-14            4.3736e-14
+        cgb          -1.35397e-14          -1.35397e-14          -1.35397e-14
+        cdb          -9.35353e-15          -9.35353e-15          -9.35353e-15
+        csb          -1.40073e-14          -1.40073e-14          -1.40073e-14
+        cbb           3.69005e-14           3.69005e-14           3.69005e-14
+      capbd           3.81804e-15           3.81804e-15           3.81804e-15
+      capbs           3.06106e-15           3.06106e-15           3.06106e-15
+         qg           8.01506e-14           8.01506e-14           8.01506e-14
+         qb          -7.18438e-14          -7.18438e-14          -7.18438e-14
+         qd          -3.32516e-15          -3.32516e-15          -3.32516e-15
+         qs          -4.98171e-15          -4.98171e-15          -4.98171e-15
+       qinv            4.3761e-15            4.3761e-15            4.3761e-15
+       qdef                    -0                    -0                    -0
+       gcrg                     0                     0                     0
+       gtau                     0                     0                     0
+
+ BSIM4v5: Berkeley Short Channel IGFET Model-4
+     device              m.xd0.m0
+      model          pfet_03v3.14
+          l                 2e-06
+          w                 1e-05
+          m                     1
+         nf                     1
+         sa                     0
+         sb                     0
+         sd                     0
+        sca                     0
+        scb                     0
+        scc                     0
+         sc                     0
+        min                     0
+         ad                     0
+         as                     0
+         pd                     0
+         ps                     0
+        nrd                     0
+        nrs                     0
+        off                     0
+       rbdb                    50
+       rbsb                    50
+       rbpb                    50
+       rbps                    50
+       rbpd                    50
+     delvto                     0
+      mulu0                     1
+        xgw                     0
+      ngcon                     1
+   trnqsmod                     0
+   acnqsmod                     0
+   rbodymod                     0
+   rgatemod                     0
+     geomod                     0
+    rgeomod                     0
+       gmbs           6.99457e-06
+         gm           1.51877e-05
+        gds            1.3289e-08
+      vdsat             0.0800745
+        vth              0.722082
+         id           8.57142e-07
+        ibd          -7.99551e-13
+        ibs                     0
+        gbd                 1e-12
+        gbs           1.49774e-12
+       isub           4.73169e-19
+      igidl                     0
+      igisl                     0
+        igs                     0
+        igd                     0
+        igb                     0
+       igcs                     0
+       igcd                     0
+        vbs                    -0
+        vgs              0.789551
+        vds              0.789551
+        cgg           6.23773e-14
+        cgs          -4.88279e-14
+        cgd          -9.73114e-18
+        cbg          -1.27944e-14
+        cbd          -6.80853e-18
+        cbs          -2.40993e-14
+        cdg          -1.98507e-14
+        cdd           1.30995e-17
+        cds           2.91912e-14
+        csg          -2.97322e-14
+        csd           3.44018e-18
+        css            4.3736e-14
+        cgb          -1.35397e-14
+        cdb          -9.35353e-15
+        csb          -1.40073e-14
+        cbb           3.69005e-14
+      capbd           3.81804e-15
+      capbs           3.06106e-15
+         qg           8.01506e-14
+         qb          -7.18438e-14
+         qd          -3.32516e-15
+         qs          -4.98171e-15
+       qinv            4.3761e-15
+       qdef                    -0
+       gcrg                     0
+       gtau                     0
+
+ Capacitor: Fixed capacitor
+     device                   cnb           c.xbiasr.c2           c.xbiasr.c1
+      model                     C        xbiasr:fox_sub        xbiasr:fox_sub
+capacitance               1.1e-11           1.07981e-14           1.07981e-14
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+          i                     0                     0                     0
+          p                     0                     0                     0
+
+ Capacitor: Fixed capacitor
+     device             c.xp2r.c2             c.xp2r.c1             c.xp1r.c2
+      model          xp2r:fox_sub          xp2r:fox_sub          xp1r:fox_sub
+capacitance           1.02464e-14           1.02464e-14           1.02464e-14
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+          i                     0                     0                     0
+          p                     0                     0                     0
+
+ Capacitor: Fixed capacitor
+     device             c.xp1r.c1             c.xp0r.c2             c.xp0r.c1
+      model          xp1r:fox_sub          xp0r:fox_sub          xp0r:fox_sub
+capacitance           1.02464e-14           1.02464e-14           1.02464e-14
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+          i                     0                     0                     0
+          p                     0                     0                     0
+
+ Isource: Independent current source
+     device                  ipb2
+         dc                 6e-06
+          m                     1
+      acmag                     0
+      pulse         -
+        sin         -
+        exp         -
+        pwl         -
+       sffm         -
+         am         -
+    trnoise         -
+   trrandom         -
+          v              -2.51045
+          p           1.50627e-05
+    current                 6e-06
+
+ Resistor: Simple linear resistor
+     device          r.xbiasr.rt2          r.xbiasr.rt1            r.xp2r.rt2
+      model     xbiasr:ppolyf_u_t     xbiasr:ppolyf_u_t       xp2r:ppolyf_u_t
+ resistance               63.2244               63.2244               63.2244
+         ac               63.2244               63.2244               63.2244
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+      noisy                     1                     1                     1
+          i           6.91726e-07           6.91726e-07           7.09489e-07
+          p           3.32473e-11           3.32473e-11           3.49768e-11
+
+ Resistor: Simple linear resistor
+     device            r.xp2r.rt1            r.xp1r.rt2            r.xp1r.rt1
+      model       xp2r:ppolyf_u_t       xp1r:ppolyf_u_t       xp1r:ppolyf_u_t
+ resistance               63.2244               63.2244               63.2244
+         ac               63.2244               63.2244               63.2244
+      dtemp                     0                     0                     0
+     bv_max                 1e+99                 1e+99                 1e+99
+      noisy                     1                     1                     1
+          i           7.09489e-07           7.09489e-07           7.09489e-07
+          p           3.49768e-11           3.49768e-11           3.49768e-11
+
+ Resistor: Simple linear resistor
+     device            r.xp0r.rt2            r.xp0r.rt1
+      model       xp0r:ppolyf_u_t       xp0r:ppolyf_u_t
+ resistance               63.2244               63.2244
+         ac               63.2244               63.2244
+      dtemp                     0                     0
+     bv_max                 1e+99                 1e+99
+      noisy                     1                     1
+          i           7.09489e-07           7.09489e-07
+          p           3.49768e-11           3.49768e-11
+
+ Vsource: Independent voltage source
+     device                 vsclk                vsbias                  vsp2
+         dc                     0                     0                     0
+      acmag                     0                     0                     0
+      pulse         -         -         -
+        sin         -         -         -
+        exp         -         -         -
+        pwl         -         -         -
+       sffm         -         -         -
+         am         -         -         -
+    trnoise         -         -         -
+   trrandom         -         -         -
+    portnum                     0                     0                     0
+         z0                     0                     0                     0
+        pwr                     0                     0                     0
+       freq                     0                     0                     0
+      phase                     0                     0                     0
+          i           6.75236e-07           8.73857e-07           8.73857e-07
+          p                     0                     0                     0
+
+ Vsource: Independent voltage source
+     device                  vsp1                  vsp0                  vafe
+         dc                     0                     0                 2.493
+      acmag                     0                     0                     0
+      pulse         -         -         -
+        sin         -         -         -
+        exp         -         -         -
+        pwl         -         -         -
+       sffm         -         -         -
+         am         -         -         -
+    trnoise         -         -         -
+   trrandom         -         -         -
+    portnum                     0                     0                     0
+         z0                     0                     0                     0
+        pwr                     0                     0                     0
+       freq                     0                     0                     0
+      phase                     0                     0                     0
+          i           8.73857e-07           8.73857e-07                     0
+          p                     0                     0                     0
+
+ Vsource: Independent voltage source
+     device                   vdd
+         dc                   3.3
+      acmag                     0
+      pulse         -
+        sin         -
+        exp         -
+        pwl         -
+       sffm         -
+         am         -
+    trnoise         -
+   trrandom         -
+    portnum                     0
+         z0                     0
+        pwr                     0
+       freq                     0
+      phase                     0
+          i          -9.49543e-06
+          p          -3.13349e-05
+
+
+Total analysis time (seconds) = 0.003
+
+Total elapsed time (seconds) = 0.176 
+
+Total DRAM available = 7998.809 MB.
+DRAM currently available =  124.496 MB.
+Maximum ngspice program size =   35.496 MB.
+Current ngspice program size =   19.441 MB.
+
+Shared ngspice pages =   11.363 MB.
+Text (code) pages =    6.156 MB.
+Stack = 0 bytes.
+Library pages =   16.234 MB.
+
+Using SPARSE 1.3 as Direct Linear Solver
+Warning from checkvalid: vector anxb is not available or has zero length.
+Warning from checkvalid: vector i(vsa) is not available or has zero length.
+Using SPARSE 1.3 as Direct Linear Solver
