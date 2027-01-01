@@ -1,0 +1,414 @@
+{
+ "cells": {
+  "ANALOG166": {
+   "sch_pins": 136,
+   "ext_pins": 136,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "X:PGA150": 3,
+    "X:INT1_134": 3,
+    "X:INT2_134": 3,
+    "X:COMP134": 3,
+    "X:LDO150": 1,
+    "X:CLK134": 1,
+    "X:BIAS150": 1,
+    "X:POR134": 1,
+    "X:BG140_X2": 1,
+    "D:diode_nd2ps_03v3": 2
+   },
+   "ext_models": {
+    "X:PGA150": 3,
+    "X:CLK134": 1,
+    "X:BG140_X2": 1,
+    "X:LDO150": 1,
+    "X:INT1_134": 3,
+    "X:COMP134": 3,
+    "X:INT2_134": 3,
+    "X:POR134": 1,
+    "X:BIAS150": 1,
+    "D:diode_nd2ps_03v3": 2
+   }
+  },
+  "BG115_CORE": {
+   "sch_pins": 21,
+   "ext_pins": 21,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:pfet_03v3": 48,
+    "M:nfet_03v3": 15,
+    "Q:pnp_05p00x05p00": 4,
+    "R:ppolyf_u": 6,
+    "R:pplus_u": 3
+   },
+   "ext_models": {
+    "M:pfet_03v3": 48,
+    "M:nfet_03v3": 15,
+    "Q:pnp_05p00x05p00": 4,
+    "R:pplus_u": 2,
+    "R:ppolyf_u": 3
+   }
+  },
+  "BG119_AUX": {
+   "sch_pins": 18,
+   "ext_pins": 18,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:nfet_03v3": 20,
+    "M:pfet_03v3": 15,
+    "R:ppolyf_u_3k": 20,
+    "C:cap_mim_2f0fF": 6
+   },
+   "ext_models": {
+    "M:pfet_03v3": 15,
+    "M:nfet_03v3": 19,
+    "R:ppolyf_u_3k": 7,
+    "C:cap_mim_2f0fF": 6
+   }
+  },
+  "BG119_DAC_CONST": {
+   "sch_pins": 19,
+   "ext_pins": 19,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:pfet_03v3": 35,
+    "M:nfet_03v3": 33,
+    "R:ppolyf_u": 5,
+    "R:ppolyf_u_3k": 9,
+    "C:cap_mim_2f0fF": 2
+   },
+   "ext_models": {
+    "M:pfet_03v3": 35,
+    "M:nfet_03v3": 33,
+    "R:ppolyf_u": 2,
+    "R:ppolyf_u_3k": 4,
+    "C:cap_mim_2f0fF": 2
+   }
+  },
+  "BG119_DAC_PTAT": {
+   "sch_pins": 17,
+   "ext_pins": 17,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:nfet_03v3": 24,
+    "M:pfet_03v3": 23
+   },
+   "ext_models": {
+    "M:pfet_03v3": 23,
+    "M:nfet_03v3": 24
+   }
+  },
+  "BG119_NOTCHBUF": {
+   "sch_pins": 23,
+   "ext_pins": 23,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:pfet_03v3": 39,
+    "M:nfet_03v3": 46,
+    "C:cap_mim_2f0fF": 11,
+    "R:ppolyf_u_3k": 4,
+    "R:ppolyf_u": 2,
+    "D:diode_nd2ps_03v3": 2
+   },
+   "ext_models": {
+    "M:pfet_03v3": 39,
+    "M:nfet_03v3": 46,
+    "D:diode_nd2ps_03v3": 2,
+    "R:ppolyf_u": 2,
+    "R:ppolyf_u_3k": 4,
+    "C:cap_mim_2f0fF": 11
+   }
+  },
+  "BG140_X2": {
+   "sch_pins": 94,
+   "ext_pins": 94,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "X:BG119_DAC_CONST": 2,
+    "X:BG119_NOTCHBUF": 1,
+    "X:BG119_AUX": 2,
+    "X:BG119_DAC_PTAT": 2,
+    "X:BG115_CORE": 2,
+    "D:diode_nd2ps_03v3": 2,
+    "C:cap_mim_2f0fF": 1
+   },
+   "ext_models": {
+    "X:BG119_DAC_CONST": 2,
+    "X:BG119_NOTCHBUF": 1,
+    "X:BG115_CORE": 2,
+    "X:BG119_AUX": 2,
+    "X:BG119_DAC_PTAT": 2,
+    "D:diode_nd2ps_03v3": 2,
+    "C:cap_mim_2f0fF": 1
+   }
+  },
+  "BIAS150": {
+   "sch_pins": 6,
+   "ext_pins": 6,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:pfet_03v3": 5,
+    "M:nfet_03v3": 4,
+    "R:ppolyf_u": 2,
+    "C:cap_mim_2f0fF": 2
+   },
+   "ext_models": {
+    "M:pfet_03v3": 5,
+    "M:nfet_03v3": 4,
+    "R:ppolyf_u": 2,
+    "C:cap_mim_2f0fF": 1
+   }
+  },
+  "CLK134": {
+   "sch_pins": 17,
+   "ext_pins": 17,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:nfet_03v3": 63,
+    "M:pfet_03v3": 76,
+    "C:cap_mim_2f0fF": 15
+   },
+   "ext_models": {
+    "M:pfet_03v3": 76,
+    "M:nfet_03v3": 63,
+    "C:cap_mim_2f0fF": 15
+   }
+  },
+  "COMP134": {
+   "sch_pins": 11,
+   "ext_pins": 11,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:nfet_03v3": 16,
+    "M:pfet_03v3": 18,
+    "R:ppolyf_u": 12,
+    "R:ppolyf_u_3k": 24,
+    "C:cap_mim_2f0fF": 5
+   },
+   "ext_models": {
+    "M:pfet_03v3": 18,
+    "M:nfet_03v3": 16,
+    "R:ppolyf_u": 3,
+    "R:ppolyf_u_3k": 4,
+    "C:cap_mim_2f0fF": 3
+   }
+  },
+  "INT1_134": {
+   "sch_pins": 15,
+   "ext_pins": 15,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:nfet_03v3": 16,
+    "M:pfet_03v3": 20,
+    "C:cap_mim_2f0fF": 8
+   },
+   "ext_models": {
+    "M:pfet_03v3": 20,
+    "M:nfet_03v3": 16,
+    "C:cap_mim_2f0fF": 3
+   }
+  },
+  "INT2_134": {
+   "sch_pins": 15,
+   "ext_pins": 15,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:nfet_03v3": 14,
+    "M:pfet_03v3": 18,
+    "C:cap_mim_2f0fF": 6
+   },
+   "ext_models": {
+    "M:pfet_03v3": 18,
+    "M:nfet_03v3": 14,
+    "C:cap_mim_2f0fF": 3
+   }
+  },
+  "LDO150": {
+   "sch_pins": 7,
+   "ext_pins": 7,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:nfet_03v3": 14,
+    "M:pfet_03v3": 28,
+    "R:ppolyf_u_3k": 24,
+    "R:ppolyf_u": 12,
+    "C:cap_mim_2f0fF": 13
+   },
+   "ext_models": {
+    "M:pfet_03v3": 28,
+    "M:nfet_03v3": 14,
+    "R:ppolyf_u": 5,
+    "R:ppolyf_u_3k": 9,
+    "C:cap_mim_2f0fF": 4
+   }
+  },
+  "PGA150": {
+   "sch_pins": 14,
+   "ext_pins": 14,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:nfet_03v3": 40,
+    "M:pfet_03v3": 35,
+    "R:ppolyf_u": 9,
+    "C:cap_mim_2f0fF": 6
+   },
+   "ext_models": {
+    "M:pfet_03v3": 35,
+    "M:nfet_03v3": 40,
+    "R:ppolyf_u": 5,
+    "C:cap_mim_2f0fF": 4
+   }
+  },
+  "POR134": {
+   "sch_pins": 6,
+   "ext_pins": 6,
+   "sch_only_pins": [],
+   "ext_only_pins": [],
+   "sch_models": {
+    "M:pfet_03v3": 9,
+    "M:nfet_03v3": 10,
+    "R:ppolyf_u_3k": 30
+   },
+   "ext_models": {
+    "M:pfet_03v3": 9,
+    "M:nfet_03v3": 10,
+    "R:ppolyf_u_3k": 7
+   }
+  }
+ },
+ "top_diffs": [
+  {
+   "ext": "X$1",
+   "cell": "PGA150",
+   "sch": "XPGA_V",
+   "agree": 14,
+   "diffs": {}
+  },
+  {
+   "ext": "X$2",
+   "cell": "PGA150",
+   "sch": "XPGA_I",
+   "agree": 14,
+   "diffs": {}
+  },
+  {
+   "ext": "X$3",
+   "cell": "PGA150",
+   "sch": "XPGA_N",
+   "agree": 14,
+   "diffs": {}
+  },
+  {
+   "ext": "X$4",
+   "cell": "CLK134",
+   "sch": "XCLK",
+   "agree": 17,
+   "diffs": {}
+  },
+  {
+   "ext": "X$5",
+   "cell": "BG140_X2",
+   "sch": "XBG",
+   "agree": 94,
+   "diffs": {}
+  },
+  {
+   "ext": "X$6",
+   "cell": "LDO150",
+   "sch": "XLDO",
+   "agree": 7,
+   "diffs": {}
+  },
+  {
+   "ext": "X$7",
+   "cell": "INT1_134",
+   "sch": "XINT1_N",
+   "agree": 15,
+   "diffs": {}
+  },
+  {
+   "ext": "X$8",
+   "cell": "COMP134",
+   "sch": "XCOMP_I",
+   "agree": 11,
+   "diffs": {}
+  },
+  {
+   "ext": "X$9",
+   "cell": "INT2_134",
+   "sch": "XINT2_N",
+   "agree": 15,
+   "diffs": {}
+  },
+  {
+   "ext": "X$10",
+   "cell": "POR134",
+   "sch": "XPOR",
+   "agree": 6,
+   "diffs": {}
+  },
+  {
+   "ext": "X$11",
+   "cell": "INT2_134",
+   "sch": "XINT2_V",
+   "agree": 15,
+   "diffs": {}
+  },
+  {
+   "ext": "X$12",
+   "cell": "INT2_134",
+   "sch": "XINT2_I",
+   "agree": 15,
+   "diffs": {}
+  },
+  {
+   "ext": "X$13",
+   "cell": "COMP134",
+   "sch": "XCOMP_N",
+   "agree": 11,
+   "diffs": {}
+  },
+  {
+   "ext": "X$14",
+   "cell": "COMP134",
+   "sch": "XCOMP_V",
+   "agree": 11,
+   "diffs": {}
+  },
+  {
+   "ext": "X$15",
+   "cell": "INT1_134",
+   "sch": "XINT1_I",
+   "agree": 15,
+   "diffs": {}
+  },
+  {
+   "ext": "X$16",
+   "cell": "INT1_134",
+   "sch": "XINT1_V",
+   "agree": 15,
+   "diffs": {}
+  },
+  {
+   "ext": "X$17",
+   "cell": "BIAS150",
+   "sch": "XBIAS",
+   "agree": 6,
+   "diffs": {}
+  }
+ ],
+ "dollar_nets": {}
+}
