@@ -1,0 +1,31 @@
+mcmir169_ss105_s16917
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.param fnoicor=0
+.param sw_stat_mismatch=1
+.param sw_stat_global=0
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.options temp=105 reltol=1e-4 abstol=1e-12 vntol=1e-6 seed=16917
+Vdd vdd 0 3.3
+Xd0 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd1 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd2 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd3 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd4 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd5 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd6 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Ipb pb_bias 0 42u
+Vsnb vdd mn1 0
+Xmnb nb pb_bias mn1 mn1 pfet_03v3 w=30u l=2u m=1 par=1
+Xbn nb nb 0 0 nfet_03v3 w=0.92u l=1u m=1 par=1
+Xdfold pb_fold pb_fold 0 0 nfet_03v3 w=20u l=6u m=1 par=1
+Inbf vdd pb_fold 11.5u
+Xbp vdd pb pb vdd pfet_03v3 w=2.2u l=1u m=1 par=1
+Xmpb pb pb_fold mp1 0 nfet_03v3 w=31.3u l=6u m=1 par=1
+Vspb mp1 0 0
+.control
+op
+echo OPRES
+print v(nb) v(pb) v(pb_bias) v(pb_fold) i(vsnb) i(vspb)
+.endc
+.end
