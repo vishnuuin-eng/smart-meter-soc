@@ -1,0 +1,43 @@
+ac167_C_ss-40
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ss
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ss
+.options temp=-40
+Vdd vdd 0 3.3
+Vafe vafe 0 2.493
+Xd0 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd1 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd2 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd3 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd4 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd5 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xd6 pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Ipb2 pb_bias 0 42.0u
+Vsp0 p0srcd nb 0
+Xp0src p0srcd pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xp0r nb p0nxb 0 ppolyf_u r_length=244.0u r_width=1.0u mis_r=0
+Xp0dnb p0nxb p0nxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Vsp1 p1srcd nb 0
+Xp1src p1srcd pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xp1r nb p1nxb 0 ppolyf_u r_length=244.0u r_width=1.0u mis_r=0
+Xp1dnb p1nxb p1nxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Vsp2 p2srcd nb 0
+Xp2src p2srcd pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xp2r nb p2nxb 0 ppolyf_u r_length=244.0u r_width=1.0u mis_r=0
+Xp2dnb p2nxb p2nxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Vsbias biassrcd nb 0
+Xbiassrc biassrcd pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xbiasr nb biasnxb 0 ppolyf_u r_length=257.14u r_width=1.0u mis_r=0
+Xbiasdnb biasnxb biasnxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Cnb nb 0 11p
+Vsclk nb clkd 0
+Xclkbn clkd nb 0 0 nfet_03v3 w=0.92u l=1u m=1 par=1
+Iac 0 nb ac 1u
+
+.ac dec 10 100 10meg
+.control
+run
+echo ACRES
+print vm(nb)
+.endc
+.end

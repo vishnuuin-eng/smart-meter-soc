@@ -1,0 +1,23 @@
+dc167_A_ff-40
+.include /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/design.ngspice
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice ff
+.lib /home/hatch/workspace/pdk/gf180mcuD/libs.tech/ngspice/sm141064.ngspice res_ff
+.options temp=-40
+Vdd vdd 0 3.3
+Vafe vafe 0 2.493
+Xmbbias pb_bias pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Ipb2 pb_bias 0 6.0u
+Vsa asrcd nb 0
+Xasrc asrcd pb_bias vdd vdd pfet_03v3 w=10u l=2u m=1 par=1
+Xar nb anxb 0 ppolyf_u r_length=244.0u r_width=1.0u mis_r=0
+Xadnb anxb anxb 0 0 nfet_03v3 w=10u l=8u m=1 par=1
+Cnb nb 0 2p
+
+.op
+.control
+run
+echo OPRES
+print v(nb) v(pb_bias) v(anxb) v(p0nxb) v(p1nxb) v(p2nxb) v(biasnxb) v(nxb)
+print i(vsa) i(vsa90) i(vsp0) i(vsp1) i(vsp2) i(vsbias) i(vsclk) i(vdd) i(vafe)
+.endc
+.end
