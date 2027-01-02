@@ -1,0 +1,23 @@
+read_verilog -DGF180_SRAM_MACRO rtl/adc_dither.v
+read_verilog -DGF180_SRAM_MACRO rtl/adc_timing.v
+read_verilog -DGF180_SRAM_MACRO rtl/aes128.v
+read_verilog -DGF180_SRAM_MACRO rtl/analog_if.v
+read_verilog -DGF180_SRAM_MACRO rtl/boot_loader.v
+read_verilog -DGF180_SRAM_MACRO rtl/chip_top_iface.v
+read_verilog -DGF180_SRAM_MACRO rtl/cic_decimator.v
+read_verilog -DGF180_SRAM_MACRO rtl/cpu_rv32imc.v
+read_verilog -DGF180_SRAM_MACRO rtl/droop_comp.v
+read_verilog -DGF180_SRAM_MACRO rtl/lcd.v
+read_verilog -DGF180_SRAM_MACRO rtl/meter_post_serial.v
+read_verilog -DGF180_SRAM_MACRO rtl/metrology_v4.v
+read_verilog -DGF180_SRAM_MACRO rtl/relay.v
+read_verilog -DGF180_SRAM_MACRO rtl/ro_entropy.v
+read_verilog -DGF180_SRAM_MACRO rtl/rtc.v
+read_verilog -DGF180_SRAM_MACRO rtl/soc_full_iface.v
+read_verilog -DGF180_SRAM_MACRO rtl/soc_mem.v
+read_verilog -DGF180_SRAM_MACRO rtl/soc_top.v
+read_verilog -DGF180_SRAM_MACRO rtl/spi.v
+read_verilog -DGF180_SRAM_MACRO rtl/trng.v
+read_verilog -DGF180_SRAM_MACRO rtl/uart.v
+read_verilog /home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/verilog/gf180mcu_ocd_ip_sram__sram1024x8m8wm1.blackbox.v
+hierarchy -top chip_top_iface -check

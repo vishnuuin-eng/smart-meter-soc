@@ -1,0 +1,2796 @@
+{
+ "mission": "174 child A corridor audit",
+ "label_key": "[M] measured, [E] estimate, [U] unmeasured/owed",
+ "inputs": {
+  "def_grt": "mission173_placement_reroute/candidate/runs/RUN173B/40-openroad-globalrouting/chip_pads.def",
+  "guide": "mission173_placement_reroute/candidate/runs/RUN173B/40-openroad-globalrouting/after_grt.guide",
+  "config": "mission173_placement_reroute/candidate/config173c.yaml",
+  "drc_best_356": "mission173_placement_reroute/candidate/runs/RUN173B/46-openroad-detailedrouting/drt-run-0/chip_pads.drc",
+  "drc_second_pass_636": "mission173_placement_reroute/candidate/runs/RUN173B/46-openroad-detailedrouting/drt-run-1/chip_pads.drc"
+ },
+ "geometry_um": {
+  "die": [
+   0,
+   0,
+   3300,
+   3300
+  ],
+  "core": [
+   380,
+   380,
+   2920,
+   2920
+  ],
+  "analog_envelope": [
+   380,
+   380,
+   2726.1,
+   1190
+  ],
+  "bg": [
+   1810,
+   380,
+   2726.1,
+   1190
+  ],
+  "east_channel": [
+   2726.1,
+   380,
+   2920,
+   1190
+  ]
+ },
+ "def_nets": {
+  "nets_in_def": 37839,
+  "routed_lines_in_nets_section": 0,
+  "note_M": "GRT DEF signal NETS are unrouted; traffic measured from after_grt.guide rects. PDN/special routed shapes are in SPECIALNETS."
+ },
+ "specialnets_points_inside_analog": {
+  "AVDD|Metal2": 6,
+  "AVDD|Metal3": 6,
+  "AVDD|Metal4": 6,
+  "AVDD|Metal5": 6,
+  "AVSS|Metal2": 6,
+  "AVSS|Metal3": 6,
+  "AVSS|Metal4": 6,
+  "AVSS|Metal5": 6,
+  "VDD|Metal1": 251,
+  "VDD|Metal2": 189,
+  "VDD|Metal3": 189,
+  "VDD|Metal4": 39,
+  "VDD|Metal5": 4,
+  "VSS|Metal1": 254,
+  "VSS|Metal2": 190,
+  "VSS|Metal3": 190,
+  "VSS|Metal4": 37,
+  "VSS|Metal5": 4
+ },
+ "south_pads": [
+  {
+   "pad": "u_pad_brk_s0",
+   "master": "gf180mcu_ocd_io__brk5",
+   "kind": "break",
+   "origin_x_um": 458.0,
+   "origin_y_um": 26.0,
+   "pin_net": null,
+   "pin_x_um": null,
+   "pin_y_um": null,
+   "under_analog_x": false,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_avss",
+   "master": "gf180mcu_ocd_io__vss",
+   "kind": "analog_supply",
+   "origin_x_um": 532.0,
+   "origin_y_um": 26.0,
+   "pin_net": "AVSS",
+   "pin_x_um": 569.5,
+   "pin_y_um": 373.5,
+   "under_analog_x": true,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_v_sense_p",
+   "master": "gf180mcu_ocd_io__asig_3p3",
+   "kind": "sense_analog",
+   "origin_x_um": 676.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_v_sense_p",
+   "pin_x_um": 713.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_v_sense_n",
+   "master": "gf180mcu_ocd_io__asig_3p3",
+   "kind": "sense_analog",
+   "origin_x_um": 820.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_v_sense_n",
+   "pin_x_um": 857.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_avdd",
+   "master": "gf180mcu_ocd_io__vdd",
+   "kind": "analog_supply",
+   "origin_x_um": 964.0,
+   "origin_y_um": 26.0,
+   "pin_net": "AVDD",
+   "pin_x_um": 1001.5,
+   "pin_y_um": 373.5,
+   "under_analog_x": true,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_i_sense_p",
+   "master": "gf180mcu_ocd_io__asig_3p3",
+   "kind": "sense_analog",
+   "origin_x_um": 1108.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_i_sense_p",
+   "pin_x_um": 1145.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_i_sense_n",
+   "master": "gf180mcu_ocd_io__asig_3p3",
+   "kind": "sense_analog",
+   "origin_x_um": 1252.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_i_sense_n",
+   "pin_x_um": 1289.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_in_sense_p",
+   "master": "gf180mcu_ocd_io__asig_3p3",
+   "kind": "sense_analog",
+   "origin_x_um": 1396.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_in_sense_p",
+   "pin_x_um": 1433.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_in_sense_n",
+   "master": "gf180mcu_ocd_io__asig_3p3",
+   "kind": "sense_analog",
+   "origin_x_um": 1540.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_in_sense_n",
+   "pin_x_um": 1577.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_brk_s1",
+   "master": "gf180mcu_ocd_io__brk5",
+   "kind": "break",
+   "origin_x_um": 1684.0,
+   "origin_y_um": 26.0,
+   "pin_net": null,
+   "pin_x_um": null,
+   "pin_y_um": null,
+   "under_analog_x": false,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_dvss_s",
+   "master": "gf180mcu_ocd_io__dvss",
+   "kind": "digital_supply",
+   "origin_x_um": 1758.0,
+   "origin_y_um": 26.0,
+   "pin_net": null,
+   "pin_x_um": null,
+   "pin_y_um": null,
+   "under_analog_x": false,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_rtc_clk",
+   "master": "gf180mcu_ocd_io__in_s",
+   "kind": "digital_signal",
+   "origin_x_um": 1902.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_rtc_clk",
+   "pin_x_um": 1939.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": true,
+   "must_cross_or_detour": true
+  },
+  {
+   "pad": "u_pad_clk",
+   "master": "gf180mcu_ocd_io__in_c",
+   "kind": "digital_signal",
+   "origin_x_um": 2046.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_clk",
+   "pin_x_um": 2083.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": true,
+   "must_cross_or_detour": true
+  },
+  {
+   "pad": "u_pad_mclk",
+   "master": "gf180mcu_ocd_io__in_c",
+   "kind": "digital_signal",
+   "origin_x_um": 2190.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_mclk",
+   "pin_x_um": 2227.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": true,
+   "must_cross_or_detour": true
+  },
+  {
+   "pad": "u_pad_rst_n",
+   "master": "gf180mcu_ocd_io__in_s",
+   "kind": "digital_signal",
+   "origin_x_um": 2334.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_rst_n",
+   "pin_x_um": 2371.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": true,
+   "must_cross_or_detour": true
+  },
+  {
+   "pad": "u_pad_dvdd_s",
+   "master": "gf180mcu_ocd_io__dvdd",
+   "kind": "digital_supply",
+   "origin_x_um": 2478.0,
+   "origin_y_um": 26.0,
+   "pin_net": null,
+   "pin_x_um": null,
+   "pin_y_um": null,
+   "under_analog_x": false,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_vdd_s",
+   "master": "gf180mcu_ocd_io__vdd",
+   "kind": "digital_supply",
+   "origin_x_um": 2622.0,
+   "origin_y_um": 26.0,
+   "pin_net": null,
+   "pin_x_um": null,
+   "pin_y_um": null,
+   "under_analog_x": false,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  },
+  {
+   "pad": "u_pad_vss_s",
+   "master": "gf180mcu_ocd_io__vss",
+   "kind": "digital_supply",
+   "origin_x_um": 2766.0,
+   "origin_y_um": 26.0,
+   "pin_net": null,
+   "pin_x_um": null,
+   "pin_y_um": null,
+   "under_analog_x": false,
+   "under_bg_x": false,
+   "must_cross_or_detour": false
+  }
+ ],
+ "south_digital_signal_pads": [
+  {
+   "pad": "u_pad_rtc_clk",
+   "master": "gf180mcu_ocd_io__in_s",
+   "kind": "digital_signal",
+   "origin_x_um": 1902.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_rtc_clk",
+   "pin_x_um": 1939.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": true,
+   "must_cross_or_detour": true
+  },
+  {
+   "pad": "u_pad_clk",
+   "master": "gf180mcu_ocd_io__in_c",
+   "kind": "digital_signal",
+   "origin_x_um": 2046.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_clk",
+   "pin_x_um": 2083.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": true,
+   "must_cross_or_detour": true
+  },
+  {
+   "pad": "u_pad_mclk",
+   "master": "gf180mcu_ocd_io__in_c",
+   "kind": "digital_signal",
+   "origin_x_um": 2190.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_mclk",
+   "pin_x_um": 2227.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": true,
+   "must_cross_or_detour": true
+  },
+  {
+   "pad": "u_pad_rst_n",
+   "master": "gf180mcu_ocd_io__in_s",
+   "kind": "digital_signal",
+   "origin_x_um": 2334.0,
+   "origin_y_um": 26.0,
+   "pin_net": "pad_rst_n",
+   "pin_x_um": 2371.5,
+   "pin_y_um": 58.0,
+   "under_analog_x": true,
+   "under_bg_x": true,
+   "must_cross_or_detour": true
+  }
+ ],
+ "guide_traffic_M": {
+  "total_guide_nets": 37839,
+  "total_guide_rects": 426982,
+  "inside_analog_envelope": {
+   "distinct_nets_total": 2569,
+   "distinct_nets_by_layer": {
+    "Metal1": 2489,
+    "Metal2": 2532,
+    "Metal3": 1767,
+    "Metal4": 828,
+    "Metal5": 250
+   },
+   "guide_rects_by_layer": {
+    "Metal1": 7193,
+    "Metal2": 8552,
+    "Metal3": 6480,
+    "Metal4": 2909,
+    "Metal5": 453
+   },
+   "guide_rect_overlap_area_um2_by_layer": {
+    "Metal1": 491493.48,
+    "Metal2": 734250.12,
+    "Metal3": 882438.96,
+    "Metal4": 711122.16,
+    "Metal5": 381099.6
+   }
+  },
+  "inside_bg_rect": {
+   "distinct_nets_total": 173,
+   "distinct_nets_by_layer": {
+    "Metal1": 71,
+    "Metal2": 133,
+    "Metal3": 152,
+    "Metal4": 129,
+    "Metal5": 100
+   }
+  },
+  "inside_east_channel": {
+   "distinct_nets_total": 2098,
+   "distinct_nets_by_layer": {
+    "Metal1": 2089,
+    "Metal2": 2090,
+    "Metal3": 1394,
+    "Metal4": 733,
+    "Metal5": 131
+   }
+  },
+  "inside_south_fence_band_y364_380": {
+   "distinct_nets_total": 13,
+   "distinct_nets_by_layer": {
+    "Metal1": 4,
+    "Metal2": 13,
+    "Metal3": 13,
+    "Metal4": 12,
+    "Metal5": 4
+   }
+  },
+  "cutlines_horizontal": {
+   "y1190_analog_x380_2726": {
+    "distinct_nets_total": 594,
+    "distinct_nets_by_layer": {
+     "Metal1": 398,
+     "Metal2": 482,
+     "Metal3": 316,
+     "Metal4": 348,
+     "Metal5": 49
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 559,
+     "Metal2": 947,
+     "Metal3": 590,
+     "Metal4": 635,
+     "Metal5": 58
+    }
+   },
+   "y800_analog_x380_2726": {
+    "distinct_nets_total": 42,
+    "distinct_nets_by_layer": {
+     "Metal1": 0,
+     "Metal2": 2,
+     "Metal3": 3,
+     "Metal4": 40,
+     "Metal5": 2
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 0,
+     "Metal2": 3,
+     "Metal3": 5,
+     "Metal4": 46,
+     "Metal5": 2
+    }
+   },
+   "y380_analog_x380_2726": {
+    "distinct_nets_total": 12,
+    "distinct_nets_by_layer": {
+     "Metal1": 1,
+     "Metal2": 5,
+     "Metal3": 5,
+     "Metal4": 12,
+     "Metal5": 4
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 1,
+     "Metal2": 11,
+     "Metal3": 13,
+     "Metal4": 30,
+     "Metal5": 6
+    }
+   },
+   "y800_eastch_x2726_2920": {
+    "distinct_nets_total": 156,
+    "distinct_nets_by_layer": {
+     "Metal1": 45,
+     "Metal2": 55,
+     "Metal3": 35,
+     "Metal4": 126,
+     "Metal5": 1
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 50,
+     "Metal2": 83,
+     "Metal3": 51,
+     "Metal4": 145,
+     "Metal5": 1
+    }
+   },
+   "y1190_eastch_x2726_2920": {
+    "distinct_nets_total": 227,
+    "distinct_nets_by_layer": {
+     "Metal1": 50,
+     "Metal2": 66,
+     "Metal3": 47,
+     "Metal4": 193,
+     "Metal5": 6
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 62,
+     "Metal2": 115,
+     "Metal3": 78,
+     "Metal4": 219,
+     "Metal5": 6
+    }
+   },
+   "y1190_full_x380_2920": {
+    "distinct_nets_total": 807,
+    "distinct_nets_by_layer": {
+     "Metal1": 448,
+     "Metal2": 545,
+     "Metal3": 360,
+     "Metal4": 530,
+     "Metal5": 51
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 621,
+     "Metal2": 1057,
+     "Metal3": 665,
+     "Metal4": 849,
+     "Metal5": 60
+    }
+   },
+   "y800_bg_x1810_2726": {
+    "distinct_nets_total": 28,
+    "distinct_nets_by_layer": {
+     "Metal1": 0,
+     "Metal2": 1,
+     "Metal3": 3,
+     "Metal4": 27,
+     "Metal5": 1
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 0,
+     "Metal2": 2,
+     "Metal3": 5,
+     "Metal4": 30,
+     "Metal5": 1
+    }
+   }
+  },
+  "cutlines_vertical": {
+   "x2726_y380_1190": {
+    "distinct_nets_total": 129,
+    "distinct_nets_by_layer": {
+     "Metal1": 56,
+     "Metal2": 63,
+     "Metal3": 93,
+     "Metal4": 45,
+     "Metal5": 61
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 82,
+     "Metal2": 121,
+     "Metal3": 205,
+     "Metal4": 75,
+     "Metal5": 66
+    }
+   },
+   "x1810_y380_1190": {
+    "distinct_nets_total": 47,
+    "distinct_nets_by_layer": {
+     "Metal1": 15,
+     "Metal2": 16,
+     "Metal3": 18,
+     "Metal4": 3,
+     "Metal5": 32
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 17,
+     "Metal2": 20,
+     "Metal3": 20,
+     "Metal4": 4,
+     "Metal5": 32
+    }
+   },
+   "x2200_fence_y344_380": {
+    "distinct_nets_total": 3,
+    "distinct_nets_by_layer": {
+     "Metal1": 0,
+     "Metal2": 2,
+     "Metal3": 2,
+     "Metal4": 1,
+     "Metal5": 2
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 0,
+     "Metal2": 3,
+     "Metal3": 2,
+     "Metal4": 2,
+     "Metal5": 2
+    }
+   },
+   "x2600_fence_y344_380": {
+    "distinct_nets_total": 1,
+    "distinct_nets_by_layer": {
+     "Metal1": 0,
+     "Metal2": 0,
+     "Metal3": 1,
+     "Metal4": 0,
+     "Metal5": 0
+    },
+    "guide_rects_by_layer": {
+     "Metal1": 0,
+     "Metal2": 0,
+     "Metal3": 1,
+     "Metal4": 0,
+     "Metal5": 0
+    }
+   }
+  },
+  "south_pad_net_guide_bbox_um": {
+   "clk": [
+    1386.0,
+    369.6,
+    2730.0,
+    1764.0
+   ],
+   "mclk": [
+    2217.6,
+    369.6,
+    2545.2,
+    2469.6
+   ],
+   "rst_n": [
+    2402.4,
+    369.6,
+    2797.2,
+    537.6
+   ],
+   "rtc_clk": [
+    1780.8,
+    369.6,
+    1974.0,
+    1024.8
+   ]
+  }
+ },
+ "cells_M": {
+  "inside_analog_envelope": {
+   "total_by_origin": 3460,
+   "by_class": {
+    "antenna_diode": 3,
+    "filler_tap_endcap": 1202,
+    "logic": 2225,
+    "tie": 30
+   },
+   "by_status": {
+    "PLACED": 2258,
+    "FIXED": 1202
+   },
+   "logic_excl_pad_sram": 3460
+  },
+  "inside_bg_rect": {
+   "total_by_origin": 0,
+   "by_class": {},
+   "by_status": {},
+   "logic_excl_pad_sram": 0
+  },
+  "inside_east_channel": {
+   "total_by_origin": 3203,
+   "by_class": {
+    "antenna_diode": 4,
+    "filler_tap_endcap": 1247,
+    "logic": 1879,
+    "tie": 73
+   },
+   "by_status": {
+    "PLACED": 1956,
+    "FIXED": 1247
+   },
+   "logic_excl_pad_sram": 3203
+  },
+  "inside_analog_in_fp_obstruction": {
+   "total_by_origin": 0,
+   "by_class": {},
+   "by_status": {},
+   "logic_excl_pad_sram": 0
+  },
+  "inside_analog_in_voids_not_fp_obstructed": {
+   "total_by_origin": 3460,
+   "by_class": {
+    "antenna_diode": 3,
+    "filler_tap_endcap": 1202,
+    "logic": 2225,
+    "tie": 30
+   },
+   "by_status": {
+    "PLACED": 2258,
+    "FIXED": 1202
+   },
+   "logic_excl_pad_sram": 3460
+  },
+  "void_logic_x_bin_200um_from_380": {
+   "380-580": 197,
+   "580-780": 232,
+   "780-980": 231,
+   "980-1180": 229,
+   "1180-1380": 196,
+   "1380-1580": 549,
+   "1580-1780": 530,
+   "1780-1980": 61
+  },
+  "void_logic_y_band": {
+   "1110_1190": 1595,
+   "1000_1110": 562,
+   "944_1000": 68
+  },
+  "fp_obstructions": [
+   [
+    380.0,
+    380.0,
+    654.5,
+    721.1
+   ],
+   [
+    716.3,
+    380.0,
+    991.2,
+    721.1
+   ],
+   [
+    1053.0,
+    380.0,
+    1327.9,
+    721.1
+   ],
+   [
+    1401.1,
+    380.0,
+    1810.0,
+    721.1
+   ],
+   [
+    380.0,
+    721.1,
+    1810.0,
+    943.6
+   ],
+   [
+    380.0,
+    943.6,
+    1417.1,
+    1000.0
+   ],
+   [
+    1522.0,
+    943.6,
+    1810.0,
+    1000.0
+   ],
+   [
+    380.0,
+    1000.0,
+    1417.0,
+    1110.0
+   ],
+   [
+    1810.0,
+    380.0,
+    2726.1,
+    1190.0
+   ],
+   [
+    654.5,
+    380.0,
+    716.3,
+    721.1
+   ],
+   [
+    991.2,
+    380.0,
+    1053.0,
+    721.1
+   ],
+   [
+    1327.9,
+    380.0,
+    1401.1,
+    721.1
+   ],
+   [
+    1780.0,
+    2530.0,
+    2244.46,
+    2895.82
+   ],
+   [
+    2900.0,
+    380.0,
+    2920.0,
+    2920.0
+   ]
+  ],
+  "analog_area_um2": 1900341.0,
+  "fp_obstruction_union_area_in_analog_um2": 1736794.64
+ },
+ "drc_M": {
+  "best_356_drt_run0": {
+   "file": "mission173_placement_reroute/candidate/runs/RUN173B/46-openroad-detailedrouting/drt-run-0/chip_pads.drc",
+   "total": 356,
+   "by_type": {
+    "Metal Spacing": 30,
+    "Short": 326
+   },
+   "by_layer": {
+    "Metal2": 34,
+    "Metal3": 44,
+    "Metal4": 242,
+    "Metal5": 36
+   },
+   "by_type_layer": {
+    "Metal Spacing|Metal4": 14,
+    "Metal Spacing|Metal5": 16,
+    "Short|Metal2": 34,
+    "Short|Metal3": 44,
+    "Short|Metal4": 228,
+    "Short|Metal5": 20
+   },
+   "x_bin_200um_from_0": {
+    "1000-1200": 8,
+    "1200-1400": 1,
+    "1400-1600": 1,
+    "1600-1800": 2,
+    "1800-2000": 51,
+    "2000-2200": 15,
+    "2200-2400": 9,
+    "2400-2600": 155,
+    "2600-2800": 104,
+    "400-600": 2,
+    "600-800": 5,
+    "800-1000": 3
+   },
+   "y_band": {
+    "1190-1230": 2,
+    "380-800": 32,
+    "800-1190": 300,
+    ">1230": 22
+   },
+   "inside_analog_envelope_center": 332,
+   "inside_bg_center": 318,
+   "inside_east_channel_center": 0,
+   "south_fence_y_lt_380": 0,
+   "bg_ne_quadrant_x_ge_2400_y_ge_800": 251,
+   "x_ge_2400": 259,
+   "with_obstruction_src": 305,
+   "inside_analog_by_layer": {
+    "Metal2": 10,
+    "Metal3": 44,
+    "Metal4": 242,
+    "Metal5": 36
+   }
+  },
+  "second_pass_636_drt_run1": {
+   "file": "mission173_placement_reroute/candidate/runs/RUN173B/46-openroad-detailedrouting/drt-run-1/chip_pads.drc",
+   "total": 636,
+   "by_type": {
+    "Metal Spacing": 55,
+    "Short": 581
+   },
+   "by_layer": {
+    "Metal2": 64,
+    "Metal3": 88,
+    "Metal4": 414,
+    "Metal5": 70
+   },
+   "by_type_layer": {
+    "Metal Spacing|Metal4": 24,
+    "Metal Spacing|Metal5": 31,
+    "Short|Metal2": 64,
+    "Short|Metal3": 88,
+    "Short|Metal4": 390,
+    "Short|Metal5": 39
+   },
+   "x_bin_200um_from_0": {
+    "1000-1200": 16,
+    "1200-1400": 2,
+    "1400-1600": 2,
+    "1600-1800": 4,
+    "1800-2000": 102,
+    "2000-2200": 29,
+    "2200-2400": 16,
+    "2400-2600": 264,
+    "2600-2800": 187,
+    "400-600": 3,
+    "600-800": 7,
+    "800-1000": 4
+   },
+   "y_band": {
+    "1190-1230": 4,
+    "380-800": 63,
+    "800-1190": 534,
+    ">1230": 35
+   },
+   "inside_analog_envelope_center": 597,
+   "inside_bg_center": 569,
+   "inside_east_channel_center": 0,
+   "south_fence_y_lt_380": 0,
+   "bg_ne_quadrant_x_ge_2400_y_ge_800": 435,
+   "x_ge_2400": 451,
+   "with_obstruction_src": 548,
+   "inside_analog_by_layer": {
+    "Metal2": 25,
+    "Metal3": 88,
+    "Metal4": 414,
+    "Metal5": 70
+   }
+  }
+ },
+ "routing_obstructions_M": {
+  "inventory_by_layer": {
+   "Metal2": {
+    "rects": 22,
+    "by_class": {
+     "analog_envelope": 9,
+     "sram": 12,
+     "efuse_reserve": 1
+    },
+    "union_area_in_analog_envelope_um2": 1669666.16,
+    "analog_envelope_area_um2": 1900341.0
+   },
+   "Metal3": {
+    "rects": 22,
+    "by_class": {
+     "analog_envelope": 9,
+     "sram": 12,
+     "efuse_reserve": 1
+    },
+    "union_area_in_analog_envelope_um2": 1669666.16,
+    "analog_envelope_area_um2": 1900341.0
+   },
+   "Metal4": {
+    "rects": 4001,
+    "by_class": {
+     "other": 157,
+     "analog_envelope": 3842,
+     "efuse_reserve": 2
+    },
+    "union_area_in_analog_envelope_um2": 503183.4,
+    "analog_envelope_area_um2": 1900341.0
+   },
+   "Metal5": {
+    "rects": 2705,
+    "by_class": {
+     "other": 55,
+     "analog_envelope": 2650
+    },
+    "union_area_in_analog_envelope_um2": 503093.0,
+    "analog_envelope_area_um2": 1900341.0
+   }
+  },
+  "metal2_analog_bands": [
+   [
+    380.0,
+    380.0,
+    654.5,
+    721.1
+   ],
+   [
+    716.3,
+    380.0,
+    991.2,
+    721.1
+   ],
+   [
+    1053.0,
+    380.0,
+    1327.9,
+    721.1
+   ],
+   [
+    1401.1,
+    380.0,
+    1810.0,
+    721.1
+   ],
+   [
+    380.0,
+    721.1,
+    1810.0,
+    943.6
+   ],
+   [
+    380.0,
+    943.6,
+    1417.1,
+    1000.0
+   ],
+   [
+    1522.0,
+    943.6,
+    1810.0,
+    1000.0
+   ],
+   [
+    380.0,
+    1000.0,
+    1417.0,
+    1110.0
+   ],
+   [
+    1810.0,
+    380.0,
+    2726.1,
+    1190.0
+   ]
+  ],
+  "note": "Metal2/Metal3 22 rects each = 9 analog stepped bands + 12 SRAM + 1 eFuse. Gaps between PGA channels and north notch are NOT M2/M3-blocked (void channels). Metal4/Metal5 = tile blockage over analog170 metal."
+ },
+ "track_capacity_M_blockage_E_pitch": {
+  "y1190_just_inside_1189p9_x380_2726": {
+   "Metal2": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 916.1,
+    "free_um": 1430.0,
+    "free_tracks": 2553.57,
+    "free_tracks_derated_grt": 2170.54,
+    "largest_free_gap_um": 1430.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 1430.0,
+    "free_gaps": [
+     [
+      380.0,
+      1810.0
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 916.1,
+    "free_um": 1430.0,
+    "free_tracks": 2553.57,
+    "free_tracks_derated_grt": 1659.82,
+    "largest_free_gap_um": 1430.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 1430.0,
+    "free_gaps": [
+     [
+      380.0,
+      1810.0
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 950.1,
+    "free_um": 1396.0,
+    "free_tracks": 2492.86,
+    "free_tracks_derated_grt": 2492.86,
+    "largest_free_gap_um": 320.0,
+    "free_gaps_ge_2p8um": 13,
+    "free_len_in_gaps_ge_2p8um": 1396.0,
+    "free_gaps": [
+     [
+      380.0,
+      700.0
+     ],
+     [
+      704.0,
+      712.0
+     ],
+     [
+      720.0,
+      1004.0
+     ],
+     [
+      1012.0,
+      1044.0
+     ],
+     [
+      1048.0,
+      1340.0
+     ],
+     [
+      1348.0,
+      1380.0
+     ],
+     [
+      1384.0,
+      1560.0
+     ],
+     [
+      1564.0,
+      1592.0
+     ],
+     [
+      1596.0,
+      1672.0
+     ],
+     [
+      1680.0,
+      1708.0
+     ],
+     [
+      1712.0,
+      1808.0
+     ],
+     [
+      1812.0,
+      1828.0
+     ],
+     [
+      1832.0,
+      1840.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 162.1,
+    "free_um": 2184.0,
+    "free_tracks": 2426.67,
+    "free_tracks_derated_grt": 2426.67,
+    "largest_free_gap_um": 1464.0,
+    "free_gaps_ge_2p8um": 13,
+    "free_len_in_gaps_ge_2p8um": 2184.0,
+    "free_gaps": [
+     [
+      380.0,
+      1844.0
+     ],
+     [
+      1852.0,
+      1900.0
+     ],
+     [
+      1908.0,
+      1992.0
+     ],
+     [
+      2000.0,
+      2040.0
+     ],
+     [
+      2048.0,
+      2056.0
+     ],
+     [
+      2068.0,
+      2140.0
+     ],
+     [
+      2160.0,
+      2260.0
+     ],
+     [
+      2292.0,
+      2412.0
+     ],
+     [
+      2432.0,
+      2500.0
+     ],
+     [
+      2516.0,
+      2524.0
+     ],
+     [
+      2532.0,
+      2572.0
+     ],
+     [
+      2580.0,
+      2664.0
+     ],
+     [
+      2672.0,
+      2720.0
+     ]
+    ]
+   }
+  },
+  "y1190_just_north_1190p1_x380_2726": {
+   "Metal2": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 0.0,
+    "free_um": 2346.1,
+    "free_tracks": 4189.46,
+    "free_tracks_derated_grt": 3561.04,
+    "largest_free_gap_um": 2346.1,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 2346.1,
+    "free_gaps": [
+     [
+      380.0,
+      2726.1
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 0.0,
+    "free_um": 2346.1,
+    "free_tracks": 4189.46,
+    "free_tracks_derated_grt": 2723.15,
+    "largest_free_gap_um": 2346.1,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 2346.1,
+    "free_gaps": [
+     [
+      380.0,
+      2726.1
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 950.1,
+    "free_um": 1396.0,
+    "free_tracks": 2492.86,
+    "free_tracks_derated_grt": 2492.86,
+    "largest_free_gap_um": 320.0,
+    "free_gaps_ge_2p8um": 13,
+    "free_len_in_gaps_ge_2p8um": 1396.0,
+    "free_gaps": [
+     [
+      380.0,
+      700.0
+     ],
+     [
+      704.0,
+      712.0
+     ],
+     [
+      720.0,
+      1004.0
+     ],
+     [
+      1012.0,
+      1044.0
+     ],
+     [
+      1048.0,
+      1340.0
+     ],
+     [
+      1348.0,
+      1380.0
+     ],
+     [
+      1384.0,
+      1560.0
+     ],
+     [
+      1564.0,
+      1592.0
+     ],
+     [
+      1596.0,
+      1672.0
+     ],
+     [
+      1680.0,
+      1708.0
+     ],
+     [
+      1712.0,
+      1808.0
+     ],
+     [
+      1812.0,
+      1828.0
+     ],
+     [
+      1832.0,
+      1840.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 162.1,
+    "free_um": 2184.0,
+    "free_tracks": 2426.67,
+    "free_tracks_derated_grt": 2426.67,
+    "largest_free_gap_um": 1464.0,
+    "free_gaps_ge_2p8um": 13,
+    "free_len_in_gaps_ge_2p8um": 2184.0,
+    "free_gaps": [
+     [
+      380.0,
+      1844.0
+     ],
+     [
+      1852.0,
+      1900.0
+     ],
+     [
+      1908.0,
+      1992.0
+     ],
+     [
+      2000.0,
+      2040.0
+     ],
+     [
+      2048.0,
+      2056.0
+     ],
+     [
+      2068.0,
+      2140.0
+     ],
+     [
+      2160.0,
+      2260.0
+     ],
+     [
+      2292.0,
+      2412.0
+     ],
+     [
+      2432.0,
+      2500.0
+     ],
+     [
+      2516.0,
+      2524.0
+     ],
+     [
+      2532.0,
+      2572.0
+     ],
+     [
+      2580.0,
+      2664.0
+     ],
+     [
+      2672.0,
+      2720.0
+     ]
+    ]
+   }
+  },
+  "y800_x380_2726": {
+   "Metal2": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 2346.1,
+    "free_um": 0.0,
+    "free_tracks": 0.0,
+    "free_tracks_derated_grt": 0.0,
+    "largest_free_gap_um": 0.0,
+    "free_gaps_ge_2p8um": 0,
+    "free_len_in_gaps_ge_2p8um": 0.0,
+    "free_gaps": []
+   },
+   "Metal3": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 2346.1,
+    "free_um": 0.0,
+    "free_tracks": 0.0,
+    "free_tracks_derated_grt": 0.0,
+    "largest_free_gap_um": 0.0,
+    "free_gaps_ge_2p8um": 0,
+    "free_len_in_gaps_ge_2p8um": 0.0,
+    "free_gaps": []
+   },
+   "Metal4": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 0.0,
+    "free_um": 2346.1,
+    "free_tracks": 4189.46,
+    "free_tracks_derated_grt": 4189.46,
+    "largest_free_gap_um": 2346.1,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 2346.1,
+    "free_gaps": [
+     [
+      380.0,
+      2726.1
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 0.0,
+    "free_um": 2346.1,
+    "free_tracks": 2606.78,
+    "free_tracks_derated_grt": 2606.78,
+    "largest_free_gap_um": 2346.1,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 2346.1,
+    "free_gaps": [
+     [
+      380.0,
+      2726.1
+     ]
+    ]
+   }
+  },
+  "y380_just_south_379p9_x380_2726": {
+   "Metal2": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 0.0,
+    "free_um": 2346.1,
+    "free_tracks": 4189.46,
+    "free_tracks_derated_grt": 3561.04,
+    "largest_free_gap_um": 2346.1,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 2346.1,
+    "free_gaps": [
+     [
+      380.0,
+      2726.1
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 0.0,
+    "free_um": 2346.1,
+    "free_tracks": 4189.46,
+    "free_tracks_derated_grt": 2723.15,
+    "largest_free_gap_um": 2346.1,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 2346.1,
+    "free_gaps": [
+     [
+      380.0,
+      2726.1
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 120.0,
+    "free_um": 2226.1,
+    "free_tracks": 3975.18,
+    "free_tracks_derated_grt": 3975.18,
+    "largest_free_gap_um": 372.0,
+    "free_gaps_ge_2p8um": 14,
+    "free_len_in_gaps_ge_2p8um": 2226.1,
+    "free_gaps": [
+     [
+      380.0,
+      452.0
+     ],
+     [
+      460.0,
+      640.0
+     ],
+     [
+      644.0,
+      656.0
+     ],
+     [
+      664.0,
+      824.0
+     ],
+     [
+      828.0,
+      972.0
+     ],
+     [
+      984.0,
+      1308.0
+     ],
+     [
+      1320.0,
+      1404.0
+     ],
+     [
+      1420.0,
+      1792.0
+     ],
+     [
+      1800.0,
+      1804.0
+     ],
+     [
+      1824.0,
+      1840.0
+     ],
+     [
+      1844.0,
+      2068.0
+     ],
+     [
+      2072.0,
+      2332.0
+     ],
+     [
+      2348.0,
+      2500.0
+     ],
+     [
+      2504.0,
+      2726.1
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 1818.1,
+    "free_um": 528.0,
+    "free_tracks": 586.67,
+    "free_tracks_derated_grt": 586.67,
+    "largest_free_gap_um": 236.0,
+    "free_gaps_ge_2p8um": 5,
+    "free_len_in_gaps_ge_2p8um": 528.0,
+    "free_gaps": [
+     [
+      380.0,
+      452.0
+     ],
+     [
+      644.0,
+      660.0
+     ],
+     [
+      1316.0,
+      1404.0
+     ],
+     [
+      2088.0,
+      2324.0
+     ],
+     [
+      2364.0,
+      2480.0
+     ]
+    ]
+   }
+  },
+  "y380_just_inside_380p1_x380_2726": {
+   "Metal2": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 2149.3,
+    "free_um": 196.8,
+    "free_tracks": 351.43,
+    "free_tracks_derated_grt": 298.71,
+    "largest_free_gap_um": 73.2,
+    "free_gaps_ge_2p8um": 3,
+    "free_len_in_gaps_ge_2p8um": 196.8,
+    "free_gaps": [
+     [
+      654.5,
+      716.3
+     ],
+     [
+      991.2,
+      1053.0
+     ],
+     [
+      1327.9,
+      1401.1
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 2149.3,
+    "free_um": 196.8,
+    "free_tracks": 351.43,
+    "free_tracks_derated_grt": 228.43,
+    "largest_free_gap_um": 73.2,
+    "free_gaps_ge_2p8um": 3,
+    "free_len_in_gaps_ge_2p8um": 196.8,
+    "free_gaps": [
+     [
+      654.5,
+      716.3
+     ],
+     [
+      991.2,
+      1053.0
+     ],
+     [
+      1327.9,
+      1401.1
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 1474.1,
+    "free_um": 872.0,
+    "free_tracks": 1557.14,
+    "free_tracks_derated_grt": 1557.14,
+    "largest_free_gap_um": 116.0,
+    "free_gaps_ge_2p8um": 28,
+    "free_len_in_gaps_ge_2p8um": 872.0,
+    "free_gaps": [
+     [
+      380.0,
+      428.0
+     ],
+     [
+      440.0,
+      456.0
+     ],
+     [
+      468.0,
+      488.0
+     ],
+     [
+      492.0,
+      508.0
+     ],
+     [
+      516.0,
+      552.0
+     ],
+     [
+      560.0,
+      576.0
+     ],
+     [
+      584.0,
+      620.0
+     ],
+     [
+      628.0,
+      640.0
+     ],
+     [
+      644.0,
+      656.0
+     ],
+     [
+      664.0,
+      764.0
+     ],
+     [
+      776.0,
+      796.0
+     ],
+     [
+      804.0,
+      824.0
+     ],
+     [
+      828.0,
+      844.0
+     ],
+     [
+      852.0,
+      888.0
+     ],
+     [
+      896.0,
+      912.0
+     ],
+     [
+      920.0,
+      960.0
+     ],
+     [
+      964.0,
+      972.0
+     ],
+     [
+      984.0,
+      1100.0
+     ],
+     [
+      1112.0,
+      1132.0
+     ],
+     [
+      1140.0,
+      1160.0
+     ],
+     [
+      1164.0,
+      1180.0
+     ],
+     [
+      1192.0,
+      1228.0
+     ],
+     [
+      1232.0,
+      1248.0
+     ],
+     [
+      1256.0,
+      1296.0
+     ],
+     [
+      1300.0,
+      1312.0
+     ],
+     [
+      1320.0,
+      1404.0
+     ],
+     [
+      1420.0,
+      1448.0
+     ],
+     [
+      1824.0,
+      1840.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 2346.1,
+    "blocked_union_um": 314.1,
+    "free_um": 2032.0,
+    "free_tracks": 2257.78,
+    "free_tracks_derated_grt": 2257.78,
+    "largest_free_gap_um": 344.0,
+    "free_gaps_ge_2p8um": 32,
+    "free_len_in_gaps_ge_2p8um": 2032.0,
+    "free_gaps": [
+     [
+      380.0,
+      428.0
+     ],
+     [
+      440.0,
+      456.0
+     ],
+     [
+      468.0,
+      488.0
+     ],
+     [
+      492.0,
+      508.0
+     ],
+     [
+      516.0,
+      552.0
+     ],
+     [
+      560.0,
+      576.0
+     ],
+     [
+      584.0,
+      764.0
+     ],
+     [
+      776.0,
+      792.0
+     ],
+     [
+      804.0,
+      824.0
+     ],
+     [
+      828.0,
+      844.0
+     ],
+     [
+      852.0,
+      888.0
+     ],
+     [
+      896.0,
+      912.0
+     ],
+     [
+      920.0,
+      1100.0
+     ],
+     [
+      1112.0,
+      1132.0
+     ],
+     [
+      1140.0,
+      1160.0
+     ],
+     [
+      1164.0,
+      1180.0
+     ],
+     [
+      1192.0,
+      1224.0
+     ],
+     [
+      1232.0,
+      1248.0
+     ],
+     [
+      1256.0,
+      1600.0
+     ],
+     [
+      1604.0,
+      1632.0
+     ],
+     [
+      1640.0,
+      1664.0
+     ],
+     [
+      1672.0,
+      1804.0
+     ],
+     [
+      1808.0,
+      1844.0
+     ],
+     [
+      1852.0,
+      1900.0
+     ],
+     [
+      1908.0,
+      2040.0
+     ],
+     [
+      2048.0,
+      2068.0
+     ],
+     [
+      2096.0,
+      2324.0
+     ],
+     [
+      2336.0,
+      2340.0
+     ],
+     [
+      2364.0,
+      2480.0
+     ],
+     [
+      2504.0,
+      2524.0
+     ],
+     [
+      2532.0,
+      2664.0
+     ],
+     [
+      2672.0,
+      2720.0
+     ]
+    ]
+   }
+  },
+  "y800_eastch_x2726_2920": {
+   "Metal2": {
+    "segment_um": 193.9,
+    "blocked_union_um": 0.0,
+    "free_um": 193.9,
+    "free_tracks": 346.25,
+    "free_tracks_derated_grt": 294.31,
+    "largest_free_gap_um": 193.9,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 193.9,
+    "free_gaps": [
+     [
+      2726.1,
+      2920.0
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 193.9,
+    "blocked_union_um": 0.0,
+    "free_um": 193.9,
+    "free_tracks": 346.25,
+    "free_tracks_derated_grt": 225.06,
+    "largest_free_gap_um": 193.9,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 193.9,
+    "free_gaps": [
+     [
+      2726.1,
+      2920.0
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 193.9,
+    "blocked_union_um": 0.0,
+    "free_um": 193.9,
+    "free_tracks": 346.25,
+    "free_tracks_derated_grt": 346.25,
+    "largest_free_gap_um": 193.9,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 193.9,
+    "free_gaps": [
+     [
+      2726.1,
+      2920.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 193.9,
+    "blocked_union_um": 0.0,
+    "free_um": 193.9,
+    "free_tracks": 215.44,
+    "free_tracks_derated_grt": 215.44,
+    "largest_free_gap_um": 193.9,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 193.9,
+    "free_gaps": [
+     [
+      2726.1,
+      2920.0
+     ]
+    ]
+   }
+  },
+  "y1190_eastch_x2726_2920": {
+   "Metal2": {
+    "segment_um": 193.9,
+    "blocked_union_um": 0.0,
+    "free_um": 193.9,
+    "free_tracks": 346.25,
+    "free_tracks_derated_grt": 294.31,
+    "largest_free_gap_um": 193.9,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 193.9,
+    "free_gaps": [
+     [
+      2726.1,
+      2920.0
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 193.9,
+    "blocked_union_um": 0.0,
+    "free_um": 193.9,
+    "free_tracks": 346.25,
+    "free_tracks_derated_grt": 225.06,
+    "largest_free_gap_um": 193.9,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 193.9,
+    "free_gaps": [
+     [
+      2726.1,
+      2920.0
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 193.9,
+    "blocked_union_um": 1.9,
+    "free_um": 192.0,
+    "free_tracks": 342.86,
+    "free_tracks_derated_grt": 342.86,
+    "largest_free_gap_um": 192.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 192.0,
+    "free_gaps": [
+     [
+      2728.0,
+      2920.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 193.9,
+    "blocked_union_um": 1.9,
+    "free_um": 192.0,
+    "free_tracks": 213.33,
+    "free_tracks_derated_grt": 213.33,
+    "largest_free_gap_um": 192.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 192.0,
+    "free_gaps": [
+     [
+      2728.0,
+      2920.0
+     ]
+    ]
+   }
+  },
+  "x2726_just_inside_2725p9_y380_1190": {
+   "Metal2": {
+    "segment_um": 810.0,
+    "blocked_union_um": 810.0,
+    "free_um": 0.0,
+    "free_tracks": 0.0,
+    "free_tracks_derated_grt": 0.0,
+    "largest_free_gap_um": 0.0,
+    "free_gaps_ge_2p8um": 0,
+    "free_len_in_gaps_ge_2p8um": 0.0,
+    "free_gaps": []
+   },
+   "Metal3": {
+    "segment_um": 810.0,
+    "blocked_union_um": 810.0,
+    "free_um": 0.0,
+    "free_tracks": 0.0,
+    "free_tracks_derated_grt": 0.0,
+    "largest_free_gap_um": 0.0,
+    "free_gaps_ge_2p8um": 0,
+    "free_len_in_gaps_ge_2p8um": 0.0,
+    "free_gaps": []
+   },
+   "Metal4": {
+    "segment_um": 810.0,
+    "blocked_union_um": 34.0,
+    "free_um": 776.0,
+    "free_tracks": 1385.71,
+    "free_tracks_derated_grt": 1385.71,
+    "largest_free_gap_um": 312.0,
+    "free_gaps_ge_2p8um": 3,
+    "free_len_in_gaps_ge_2p8um": 776.0,
+    "free_gaps": [
+     [
+      388.0,
+      700.0
+     ],
+     [
+      708.0,
+      952.0
+     ],
+     [
+      960.0,
+      1180.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 810.0,
+    "blocked_union_um": 810.0,
+    "free_um": 0.0,
+    "free_tracks": 0.0,
+    "free_tracks_derated_grt": 0.0,
+    "largest_free_gap_um": 0.0,
+    "free_gaps_ge_2p8um": 0,
+    "free_len_in_gaps_ge_2p8um": 0.0,
+    "free_gaps": []
+   }
+  },
+  "x2726_just_east_2726p2_y380_1190": {
+   "Metal2": {
+    "segment_um": 810.0,
+    "blocked_union_um": 0.0,
+    "free_um": 810.0,
+    "free_tracks": 1446.43,
+    "free_tracks_derated_grt": 1229.46,
+    "largest_free_gap_um": 810.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 810.0,
+    "free_gaps": [
+     [
+      380.0,
+      1190.0
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 810.0,
+    "blocked_union_um": 0.0,
+    "free_um": 810.0,
+    "free_tracks": 1446.43,
+    "free_tracks_derated_grt": 940.18,
+    "largest_free_gap_um": 810.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 810.0,
+    "free_gaps": [
+     [
+      380.0,
+      1190.0
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 810.0,
+    "blocked_union_um": 34.0,
+    "free_um": 776.0,
+    "free_tracks": 1385.71,
+    "free_tracks_derated_grt": 1385.71,
+    "largest_free_gap_um": 312.0,
+    "free_gaps_ge_2p8um": 3,
+    "free_len_in_gaps_ge_2p8um": 776.0,
+    "free_gaps": [
+     [
+      388.0,
+      700.0
+     ],
+     [
+      708.0,
+      952.0
+     ],
+     [
+      960.0,
+      1180.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 810.0,
+    "blocked_union_um": 810.0,
+    "free_um": 0.0,
+    "free_tracks": 0.0,
+    "free_tracks_derated_grt": 0.0,
+    "largest_free_gap_um": 0.0,
+    "free_gaps_ge_2p8um": 0,
+    "free_len_in_gaps_ge_2p8um": 0.0,
+    "free_gaps": []
+   }
+  },
+  "x1810_y380_1190": {
+   "Metal2": {
+    "segment_um": 810.0,
+    "blocked_union_um": 0.0,
+    "free_um": 810.0,
+    "free_tracks": 1446.43,
+    "free_tracks_derated_grt": 1229.46,
+    "largest_free_gap_um": 810.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 810.0,
+    "free_gaps": [
+     [
+      380.0,
+      1190.0
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 810.0,
+    "blocked_union_um": 0.0,
+    "free_um": 810.0,
+    "free_tracks": 1446.43,
+    "free_tracks_derated_grt": 940.18,
+    "largest_free_gap_um": 810.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 810.0,
+    "free_gaps": [
+     [
+      380.0,
+      1190.0
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 810.0,
+    "blocked_union_um": 662.0,
+    "free_um": 148.0,
+    "free_tracks": 264.29,
+    "free_tracks_derated_grt": 264.29,
+    "largest_free_gap_um": 124.0,
+    "free_gaps_ge_2p8um": 3,
+    "free_len_in_gaps_ge_2p8um": 148.0,
+    "free_gaps": [
+     [
+      708.0,
+      712.0
+     ],
+     [
+      732.0,
+      752.0
+     ],
+     [
+      824.0,
+      948.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 810.0,
+    "blocked_union_um": 140.0,
+    "free_um": 670.0,
+    "free_tracks": 744.44,
+    "free_tracks_derated_grt": 744.44,
+    "largest_free_gap_um": 272.0,
+    "free_gaps_ge_2p8um": 11,
+    "free_len_in_gaps_ge_2p8um": 670.0,
+    "free_gaps": [
+     [
+      380.0,
+      384.0
+     ],
+     [
+      420.0,
+      692.0
+     ],
+     [
+      720.0,
+      752.0
+     ],
+     [
+      756.0,
+      760.0
+     ],
+     [
+      768.0,
+      800.0
+     ],
+     [
+      812.0,
+      816.0
+     ],
+     [
+      824.0,
+      916.0
+     ],
+     [
+      924.0,
+      944.0
+     ],
+     [
+      960.0,
+      964.0
+     ],
+     [
+      972.0,
+      1144.0
+     ],
+     [
+      1156.0,
+      1190.0
+     ]
+    ]
+   }
+  },
+  "x2200_fence16_y364_380": {
+   "Metal2": {
+    "segment_um": 16.0,
+    "blocked_union_um": 0.0,
+    "free_um": 16.0,
+    "free_tracks": 28.57,
+    "free_tracks_derated_grt": 24.29,
+    "largest_free_gap_um": 16.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 16.0,
+    "free_gaps": [
+     [
+      364.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 16.0,
+    "blocked_union_um": 0.0,
+    "free_um": 16.0,
+    "free_tracks": 28.57,
+    "free_tracks_derated_grt": 18.57,
+    "largest_free_gap_um": 16.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 16.0,
+    "free_gaps": [
+     [
+      364.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 16.0,
+    "blocked_union_um": 0.0,
+    "free_um": 16.0,
+    "free_tracks": 28.57,
+    "free_tracks_derated_grt": 28.57,
+    "largest_free_gap_um": 16.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 16.0,
+    "free_gaps": [
+     [
+      364.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 16.0,
+    "blocked_union_um": 4.0,
+    "free_um": 12.0,
+    "free_tracks": 13.33,
+    "free_tracks_derated_grt": 13.33,
+    "largest_free_gap_um": 12.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 12.0,
+    "free_gaps": [
+     [
+      368.0,
+      380.0
+     ]
+    ]
+   }
+  },
+  "x2200_fence36_y344_380": {
+   "Metal2": {
+    "segment_um": 36.0,
+    "blocked_union_um": 0.0,
+    "free_um": 36.0,
+    "free_tracks": 64.29,
+    "free_tracks_derated_grt": 54.64,
+    "largest_free_gap_um": 36.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 36.0,
+    "free_gaps": [
+     [
+      344.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 36.0,
+    "blocked_union_um": 0.0,
+    "free_um": 36.0,
+    "free_tracks": 64.29,
+    "free_tracks_derated_grt": 41.79,
+    "largest_free_gap_um": 36.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 36.0,
+    "free_gaps": [
+     [
+      344.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 36.0,
+    "blocked_union_um": 0.0,
+    "free_um": 36.0,
+    "free_tracks": 64.29,
+    "free_tracks_derated_grt": 64.29,
+    "largest_free_gap_um": 36.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 36.0,
+    "free_gaps": [
+     [
+      344.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 36.0,
+    "blocked_union_um": 4.0,
+    "free_um": 32.0,
+    "free_tracks": 35.56,
+    "free_tracks_derated_grt": 35.56,
+    "largest_free_gap_um": 20.0,
+    "free_gaps_ge_2p8um": 2,
+    "free_len_in_gaps_ge_2p8um": 32.0,
+    "free_gaps": [
+     [
+      344.0,
+      364.0
+     ],
+     [
+      368.0,
+      380.0
+     ]
+    ]
+   }
+  },
+  "x2600_fence16_y364_380": {
+   "Metal2": {
+    "segment_um": 16.0,
+    "blocked_union_um": 0.0,
+    "free_um": 16.0,
+    "free_tracks": 28.57,
+    "free_tracks_derated_grt": 24.29,
+    "largest_free_gap_um": 16.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 16.0,
+    "free_gaps": [
+     [
+      364.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal3": {
+    "segment_um": 16.0,
+    "blocked_union_um": 0.0,
+    "free_um": 16.0,
+    "free_tracks": 28.57,
+    "free_tracks_derated_grt": 18.57,
+    "largest_free_gap_um": 16.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 16.0,
+    "free_gaps": [
+     [
+      364.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal4": {
+    "segment_um": 16.0,
+    "blocked_union_um": 0.0,
+    "free_um": 16.0,
+    "free_tracks": 28.57,
+    "free_tracks_derated_grt": 28.57,
+    "largest_free_gap_um": 16.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 16.0,
+    "free_gaps": [
+     [
+      364.0,
+      380.0
+     ]
+    ]
+   },
+   "Metal5": {
+    "segment_um": 16.0,
+    "blocked_union_um": 8.0,
+    "free_um": 8.0,
+    "free_tracks": 8.89,
+    "free_tracks_derated_grt": 8.89,
+    "largest_free_gap_um": 8.0,
+    "free_gaps_ge_2p8um": 1,
+    "free_len_in_gaps_ge_2p8um": 8.0,
+    "free_gaps": [
+     [
+      368.0,
+      376.0
+     ]
+    ]
+   }
+  }
+ },
+ "track_capacity_band_sampled_M_E": {
+  "H_y402_to_1182_step20_analog_x380_2726": {
+   "Metal2": {
+    "mean_free_tracks": 510.56,
+    "min_free_tracks": 0.0,
+    "samples": 40
+   },
+   "Metal3": {
+    "mean_free_tracks": 510.56,
+    "min_free_tracks": 0.0,
+    "samples": 40
+   },
+   "Metal4": {
+    "mean_free_tracks": 3063.38,
+    "min_free_tracks": 1889.46,
+    "samples": 40
+   },
+   "Metal5": {
+    "mean_free_tracks": 1907.11,
+    "min_free_tracks": 937.78,
+    "samples": 40
+   }
+  },
+  "H_y402_to_1182_step20_bg_x1810_2726": {
+   "Metal2": {
+    "mean_free_tracks": 0.0,
+    "min_free_tracks": 0.0,
+    "samples": 40
+   },
+   "Metal3": {
+    "mean_free_tracks": 0.0,
+    "min_free_tracks": 0.0,
+    "samples": 40
+   },
+   "Metal4": {
+    "mean_free_tracks": 1131.33,
+    "min_free_tracks": 35.71,
+    "samples": 40
+   },
+   "Metal5": {
+    "mean_free_tracks": 712.0,
+    "min_free_tracks": 153.33,
+    "samples": 40
+   }
+  },
+  "H_y402_to_1182_step20_eastch_x2726_2920": {
+   "Metal2": {
+    "mean_free_tracks": 346.25,
+    "min_free_tracks": 346.25,
+    "samples": 40
+   },
+   "Metal3": {
+    "mean_free_tracks": 346.25,
+    "min_free_tracks": 346.25,
+    "samples": 40
+   },
+   "Metal4": {
+    "mean_free_tracks": 345.37,
+    "min_free_tracks": 339.11,
+    "samples": 40
+   },
+   "Metal5": {
+    "mean_free_tracks": 213.33,
+    "min_free_tracks": 213.33,
+    "samples": 40
+   }
+  },
+  "V_x402_to_2702_step20_y380_1190": {
+   "Metal2": {
+    "mean_free_tracks": 173.77,
+    "min_free_tracks": 0.0,
+    "samples": 116
+   },
+   "Metal3": {
+    "mean_free_tracks": 173.77,
+    "min_free_tracks": 0.0,
+    "samples": 116
+   },
+   "Metal4": {
+    "mean_free_tracks": 1065.46,
+    "min_free_tracks": 14.29,
+    "samples": 116
+   },
+   "Metal5": {
+    "mean_free_tracks": 669.69,
+    "min_free_tracks": 204.44,
+    "samples": 116
+   }
+  },
+  "V_x1902_to_2902_step20_fence_y364_380": {
+   "Metal2": {
+    "mean_free_tracks": 28.57,
+    "min_free_tracks": 28.57,
+    "samples": 51
+   },
+   "Metal3": {
+    "mean_free_tracks": 28.57,
+    "min_free_tracks": 28.57,
+    "samples": 51
+   },
+   "Metal4": {
+    "mean_free_tracks": 28.29,
+    "min_free_tracks": 21.43,
+    "samples": 51
+   },
+   "Metal5": {
+    "mean_free_tracks": 10.81,
+    "min_free_tracks": 0.0,
+    "samples": 51
+   }
+  }
+ },
+ "cells_north_channel_y1190_1230": {
+  "total_by_origin": 1946,
+  "by_class": {
+   "antenna_diode": 23,
+   "filler_tap_endcap": 652,
+   "logic": 1243,
+   "tie": 28
+  },
+  "by_status": {
+   "PLACED": 1294,
+   "FIXED": 652
+  },
+  "logic_excl_pad_sram": 1946
+ },
+ "cells_south_fence_y344_380": {
+  "total_by_origin": 0,
+  "by_class": {},
+  "by_status": {},
+  "logic_excl_pad_sram": 0
+ },
+ "required_tracks_E": {
+  "assumptions": {
+   "pitch_um": {
+    "Metal2": 0.56,
+    "Metal3": 0.56,
+    "Metal4": 0.56,
+    "Metal5": 0.9
+   },
+   "grt_derate": {
+    "Metal2": 0.85,
+    "Metal3": 0.65,
+    "Metal4": 1.0,
+    "Metal5": 1.0
+   },
+   "shield_allowance": "1 guard track per bundle side + 1 spare per 8 signal tracks [E]",
+   "interface_split": {
+    "south_fence_48": "32 BG s/sb trim + 16 BG ctrl (bch/bchb, ckq x6, cks x8)",
+    "north_fence_43": "24 BG t/tb trim + 9 BG ctrl (sch/schb, st/stb x4, ph1-3) + 10 data"
+   }
+  },
+  "bg_fence_eastbound_horizontal_48": {
+   "nets": 48,
+   "width_if_all_M3_um": 26.88,
+   "width_if_all_M5_um": 43.2,
+   "split_M3_32_M5_16_um": {
+    "Metal3": 17.92,
+    "Metal5": 14.4
+   },
+   "plus_4_southpad_clock_if_east_detour_nets": 52,
+   "fence_corridor_capacity": {
+    "height_16um": {
+     "Metal3_tracks": 28.57,
+     "Metal5_tracks": 17.78,
+     "Metal5_tracks_after_PDN_AVSS_5um": 12.22,
+     "M3_plus_M5net_tracks": 40.79
+    },
+    "height_32um": {
+     "Metal3_tracks": 57.14,
+     "Metal5_tracks": 35.56,
+     "Metal5_tracks_after_PDN_AVSS_5um": 30.0,
+     "M3_plus_M5net_tracks": 87.14
+    },
+    "height_36um": {
+     "Metal3_tracks": 64.29,
+     "Metal5_tracks": 40.0,
+     "Metal5_tracks_after_PDN_AVSS_5um": 34.44,
+     "M3_plus_M5net_tracks": 98.73
+    },
+    "height_40um": {
+     "Metal3_tracks": 71.43,
+     "Metal5_tracks": 44.44,
+     "Metal5_tracks_after_PDN_AVSS_5um": 38.89,
+     "M3_plus_M5net_tracks": 110.32
+    }
+   }
+  },
+  "east_channel_northbound_vertical": {
+   "bg_fence_48_width_M2_or_M4_um": 26.88,
+   "bg_split_M2_24_M4_24_um_each": 13.44,
+   "pdn_east_riser_2rails_12um_each_um": 24,
+   "southpad_clock_4_plus_2shield_width_um": 3.36,
+   "channel_width_um": 193.9,
+   "existing_guide_nets_crossing_y800_eastch_M": 156
+  },
+  "north_interface_northbound_43": {
+   "nets": 43,
+   "width_M2_or_M4_um": 24.08,
+   "existing_guide_nets_crossing_y1190_analog_M": 594,
+   "pdn_north_2rails_8um_each_horizontal_um": 16,
+   "north_channel_height_um": 40
+  },
+  "pdn_strap_widths_in_tracks": {
+   "south_AVDD_M4_8um": 14.29,
+   "south_AVSS_M5_5um": 5.56,
+   "east_riser_each_rail_12um_M4tracks": 21.43,
+   "east_riser_each_rail_12um_M5tracks": 13.33,
+   "north_each_rail_8um_M4tracks": 14.29,
+   "north_each_rail_8um_M5tracks": 8.89
+  },
+  "sense_fanout_6": {
+   "nets": 6,
+   "pairs": 3,
+   "width_per_pair_with_2_guards_M3_um": 2.24,
+   "note": "vertical crossing at y380 is 6 nets; horizontal fanout length is pad-label dx, see south_pads + Mission171 labels"
+  },
+  "south_pad_digital_4": {
+   "nets": [
+    "pad_rtc_clk",
+    "pad_clk",
+    "pad_mclk",
+    "pad_rst_n"
+   ],
+   "width_M2_or_M4_um": 2.24,
+   "width_with_shields_6tracks_um": 3.36
+  }
+ },
+ "required_vs_free": [
+  {
+   "cut": "south fence eastbound, height 16um (y364-380) at x2200",
+   "required_tracks": 48,
+   "free_tracks_M3plusM5net_E": 40.79,
+   "verdict": "BINDING: 48 (+4 clock detour =52) > M3+M5(net of PDN) capacity of 16um fence; needs corridor widening or M4 horizontal use"
+  },
+  {
+   "cut": "south fence eastbound, height 32um (y364-396, +16 analog south strip)",
+   "required_tracks": 52,
+   "free_tracks_M3plusM5net_E": 87.14,
+   "verdict": "fits with shield/spare margin if analog-side strip agreed"
+  },
+  {
+   "cut": "y1190 north crossing x380-2726, vertical M2+M4 free just north",
+   "required_tracks": 43,
+   "free_tracks_M2": 4189.46,
+   "free_tracks_M4": 2492.86,
+   "existing_guide_nets_M": 594,
+   "verdict": "track count ample north of envelope; constraint is north-channel PDN/stub layer sharing, not raw tracks"
+  },
+  {
+   "cut": "y800 inside analog x380-2726, vertical M2+M4 free",
+   "required_tracks": "existing digital only (interface must NOT cross here)",
+   "free_tracks_M2": 0.0,
+   "free_tracks_M4": 4189.46,
+   "existing_guide_nets_M": 42,
+   "verdict": "M2/M3 band-blocked over analog; existing traffic forced into M4/M5 tile gaps + voids = DRC source"
+  },
+  {
+   "cut": "east channel y800 x2726-2920, vertical M2+M4 free",
+   "required_tracks": "48 BG + 4 clock + PDN 24um + existing digital",
+   "free_tracks_M2": 346.25,
+   "free_tracks_M4": 346.25,
+   "existing_guide_nets_M": 156,
+   "verdict": "width ample (194um); allocation/shielding discipline is the issue, not raw tracks"
+  },
+  {
+   "cut": "x1810 BG west edge y380-1190, horizontal M3+M5 free just at edge",
+   "required_tracks": "existing digital only",
+   "free_tracks_M3": 1446.43,
+   "free_tracks_M5": 744.44,
+   "existing_guide_nets_M": 47,
+   "verdict": "BG interior must stay closed to digital horizontal traffic; route around via fence/east/north"
+  }
+ ],
+ "reserve_proposal_E": [
+  {
+   "name": "R1 BG fence east run (widened corridor)",
+   "rect_die_um": [
+    2050,
+    364,
+    2790,
+    397
+   ],
+   "layers": "Metal3 (32 nets, y364-382) + Metal5 (16 nets, y382-397); AVSS shield Metal4 y380-388 under M5 subset",
+   "justification_E": "48 nets = 17.9um on M3 + 14.4um on M5; 33um corridor incl. guards/spare. Needs analog-side keepout strip y380-397 over BG south edge (static trim only, no clocks, coupling PEX owed) OR south expansion over pad tops y344-364 pending pad-LEF top-metal check [U]. 16um fence alone is short (see comparison)."
+  },
+  {
+   "name": "R2 East riser BG bundle",
+   "rect_die_um": [
+    2786,
+    364,
+    2846,
+    1230
+   ],
+   "layers": "Metal2+Metal4 vertical (24+24 nets = 13.4um/layer) + guard tracks both sides",
+   "justification_E": "60um wide: bundle + via farms + shield separation from PDN pair (west) and clock slot (east); spare absorbs jogs. Static trim/ctrl only beside BG. Requires placement blockage: east channel currently holds 1879 logic cells by origin [M]."
+  },
+  {
+   "name": "R3 PDN east riser pair",
+   "rect_die_um": [
+    2746,
+    364,
+    2774,
+    1230
+   ],
+   "layers": "AVSS Metal4+Metal5 x2746-2758 (inboard shield, 20um from BG edge 2726), AVDD Metal4+Metal5 x2762-2774",
+   "justification_E": "12um/rail per Mission171 sizing; DC only beside BG."
+  },
+  {
+   "name": "R4 PDN south pair",
+   "rect_die_um": [
+    440,
+    364,
+    2790,
+    372
+   ],
+   "layers": "AVDD Metal4 8um y364-372; AVSS Metal5 5um y364-369 (stacked, offset)",
+   "justification_E": "Mission171 south stack; sense/clock crossings vertical on Metal2/Metal4 jogs clear of AVDD band; taps at avdd/avss pads + east stubs."
+  },
+  {
+   "name": "R5 South-pad clock escape (fence + east slot)",
+   "rect_die_um": [
+    1880,
+    374,
+    2878,
+    380
+   ],
+   "layers": "Metal4 eastbound y374-380 (clk/mclk/rtc_clk/rst_n + AVSS guards, clk/mclk guard-separated), then east riser slot x2854-2878 y364-1230 Metal2/Metal4",
+   "justification_E": "4 nets + 2 shields = 3.4um; 6um fence band + 24um riser slot gives shield/spacing. Avoids clock routes over BG interior (M2/M3 blocked, M4/M5 tile gaps) - the current DRC/coupling path."
+  },
+  {
+   "name": "R6 Sense fanout",
+   "rect_die_um": [
+    440,
+    344,
+    1620,
+    384
+   ],
+   "layers": "Metal2 vertical crossings + Metal3/Metal5 pair fanout, AVSS guard both sides of each pair",
+   "justification_E": "6 nets/3 pairs; pair+2 guards = 2.2um on M3 per pair, width is for fanout dx (label-to-pad, up to ~400um with DEF pad pitch - see report) and pair spacing, not track count. Cross PDN south pair on Metal2 under AVSS shield."
+  },
+  {
+   "name": "R7 Interface north escape",
+   "rect_die_um": [
+    1100,
+    1190,
+    2726,
+    1230
+   ],
+   "layers": "Metal2/Metal4 vertical crossings (43 nets = 24.1um one layer, split); COMP/CLK/POR sub-band x1100-1900, BG t-trim sub-band x2050-2726",
+   "justification_E": "North channel 40um tall (SRAM south row y1230); crossings share channel with R8 PDN north pair on M4/M5 horizontal - cross PDN on Metal2, via north of strap. No digital cells in channel (currently 1243 logic cells by origin y1190-1230 [M] - placement relief required)."
+  },
+  {
+   "name": "R8 PDN north pair",
+   "rect_die_um": [
+    380,
+    1196,
+    2790,
+    1216
+   ],
+   "layers": "AVSS Metal5 8um y1196-1204; AVDD Metal4 8um y1208-1216",
+   "justification_E": "8um/rail Mission171; 20um of 40um channel incl. spacing, leaving stub/crossing room; closes south+east+north ring."
+  },
+  {
+   "name": "R9 Digital spare east channel",
+   "rect_die_um": [
+    2886,
+    380,
+    2916,
+    1190
+   ],
+   "layers": "Metal2-Metal5",
+   "justification_E": "Preserves existing south-east digital escape so R2/R3/R5 reservation does not seal it (Mission172 notch-seal lesson); 30um + R2 spare."
+  },
+  {
+   "name": "R10 Analog interior closure (keep)",
+   "rect_die_um": [
+    380,
+    380,
+    2726,
+    1190
+   ],
+   "layers": "Keep Metal2/Metal3 band blockage + Metal4/Metal5 tile blockage; no new digital cells in voids adjacent to BG/PGA inputs",
+   "justification_E": "Existing void cells/traffic are the DRC source; corridor reservation only works if interior stays closed except R1 strip."
+  }
+ ]
+}
