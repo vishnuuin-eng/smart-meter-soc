@@ -1,0 +1,845 @@
+[20:09:23] INFO     Using existing run at 'RUN173B' with the 'Chip'  flow.py:604
+                    flow.                                                       
+[20:09:24] VERBOSE  Using state at                                   flow.py:643
+                    '/home/hatch/workspace/goals/edge-ai-sensor-chip            
+                    -on-ihp-sg13g2/project/meter/recovery/mission173            
+                    _placement_reroute/candidate/runs/RUN173B/38-ope            
+                    nroad-stamidpnr-3/state_out.json'.                          
+[20:09:24] INFO     Starting…                                  sequential.py:339
+[20:09:24] INFO     Skipping step 'Verilator Lint'…            sequential.py:370
+[20:09:24] INFO     Skipping step 'Lint Timing Error Checker'… sequential.py:370
+[20:09:24] INFO     Skipping step 'Lint Errors Checker'…       sequential.py:370
+[20:09:24] INFO     Skipping step 'Lint Warnings Checker'…     sequential.py:370
+[20:09:24] INFO     Skipping step 'Generate JSON Header'…      sequential.py:370
+[20:09:24] INFO     Skipping step 'Synthesis'…                 sequential.py:370
+[20:09:24] INFO     Skipping step 'Unmapped Cells Checker'…    sequential.py:370
+[20:09:24] INFO     Skipping step 'Yosys Synth Checks'…        sequential.py:370
+[20:09:24] INFO     Skipping step 'Netlist Assign Statement    sequential.py:370
+                    Checker'…                                                   
+[20:09:24] INFO     Skipping step 'Check SDC Files'…           sequential.py:370
+[20:09:24] INFO     Skipping step 'Check Macro Instances'…     sequential.py:370
+[20:09:24] INFO     Skipping step 'STA (Pre-PnR)'…             sequential.py:370
+[20:09:24] INFO     Skipping step 'Floorplan Init'…            sequential.py:370
+[20:09:24] INFO     Skipping step 'Dump RC Values'…            sequential.py:370
+[20:09:24] INFO     Skipping step 'Check Antenna Properties of sequential.py:370
+                    Macros Pins in Their LEF Views'…                            
+[20:09:24] INFO     Skipping step 'Set Power Connections'…     sequential.py:370
+[20:09:24] INFO     Skipping step 'Pad Ring Generation'…       sequential.py:370
+[20:09:24] INFO     Skipping step 'Manual Macro Placement'…    sequential.py:370
+[20:09:24] INFO     Skipping step 'Cut Rows'…                  sequential.py:370
+[20:09:24] INFO     Skipping step 'Tap/Decap Insertion'…       sequential.py:370
+[20:09:24] INFO     Skipping step 'Add PDN obstructions'…      sequential.py:370
+[20:09:24] INFO     Skipping step 'Generate PDN'…              sequential.py:370
+[20:09:24] INFO     Skipping step 'Remove PDN obstructions'…   sequential.py:370
+[20:09:25] INFO     Skipping step 'Add Obstructions'…          sequential.py:370
+[20:09:25] INFO     Skipping step 'Global Placement Skip IO'…  sequential.py:370
+[20:09:25] INFO     Skipping step 'Apply DEF Template'…        sequential.py:370
+[20:09:25] INFO     Skipping step 'Global Placement'…          sequential.py:370
+[20:09:25] INFO     Skipping step 'Write Verilog Header'…      sequential.py:370
+[20:09:25] INFO     Skipping step 'Power Grid Violation        sequential.py:370
+                    Checker'…                                                   
+[20:09:25] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[20:09:25] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Placement)'…                                                
+[20:09:25] INFO     Skipping step 'Manual Global Placement'…   sequential.py:370
+[20:09:25] INFO     Skipping step 'Detailed Placement'…        sequential.py:370
+[20:09:25] INFO     Skipping step 'Clock Tree Synthesis'…      sequential.py:370
+[20:09:25] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+[20:09:25] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Clock Tree                              
+                    Synthesis)'…                                                
+[20:09:25] INFO     Skipping step 'STA (Mid-PnR)'…             sequential.py:370
+──────────────────────────────── Global Routing ────────────────────────────────
+[20:09:25] VERBOSE  Running 'OpenROAD.GlobalRouting' at             step.py:1138
+                    'runs/RUN173B/40-openroad-globalrouting'…                   
+[20:09:25] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN173B/40-openroad-globalrouting/openroa             
+                    d-globalrouting.log'…                                       
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/37-openroad-repairante
+nnas/1-openroad-diodeinsertion/chip_pads.odb'…                                  
+[20:09:25] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/chip_pads.sdc'…                    
+[20:09:25] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[20:09:25] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+[INFO] Setting signal min routing layer to: Metal2 and clock min routing layer  
+to Metal2.                                                                      
+[INFO] Setting signal max routing layer to: Metal5 and clock max routing layer  
+to Metal5.                                                                      
++ global_route -congestion_iterations 10 -verbose -allow_congestion             
+[INFO GRT-0020] Min routing layer: Metal2                                       
+[INFO GRT-0021] Max routing layer: Metal5                                       
+[INFO GRT-0022] Global adjustment: 30%                                          
+[INFO GRT-0023] Grid origin: (0, 0)                                             
+[INFO GRT-0088] Layer Metal1  Track-Pitch = 0.5600  line-2-Via Pitch: 0.4750    
+[INFO GRT-0088] Layer Metal2  Track-Pitch = 0.5600  line-2-Via Pitch: 0.5600    
+[INFO GRT-0088] Layer Metal3  Track-Pitch = 0.5600  line-2-Via Pitch: 0.5600    
+[INFO GRT-0088] Layer Metal4  Track-Pitch = 0.5600  line-2-Via Pitch: 0.5600    
+[INFO GRT-0088] Layer Metal5  Track-Pitch = 0.9000  line-2-Via Pitch: 0.8200    
+[INFO GRT-0003] Macros: 12                                                      
+[INFO GRT-0004] Blockages: 51369                                                
+[INFO GRT-0019] Found 558 clock nets.                                           
+[INFO GRT-0001] Minimum degree: 2                                               
+[INFO GRT-0002] Maximum degree: 25                                              
+                                                                                
+[INFO GRT-0053] Routing resources analysis:                                     
+          Routing      Original      Derated      Resource                      
+Layer     Direction    Resources     Resources    Reduction (%)                 
+---------------------------------------------------------------                 
+Metal1     Horizontal          0             0          0.00%                   
+Metal2     Vertical       712177         94111          86.79%                  
+Metal3     Horizontal     787480        259197          67.09%                  
+Metal4     Vertical      1431164        952687          33.43%                  
+Metal5     Horizontal     901868        609217          32.45%                  
+---------------------------------------------------------------                 
+                                                                                
+[INFO GRT-0101] Running extra iterations to remove congestion.                  
+[INFO GRT-0102] Start extra iteration 1/10                                      
+[INFO GRT-0102] Start extra iteration 2/10                                      
+[INFO GRT-0102] Start extra iteration 3/10                                      
+[INFO GRT-0102] Start extra iteration 4/10                                      
+[INFO GRT-0102] Start extra iteration 5/10                                      
+[INFO GRT-0102] Start extra iteration 6/10                                      
+[INFO GRT-0102] Start extra iteration 7/10                                      
+[INFO GRT-0102] Start extra iteration 8/10                                      
+[INFO GRT-0102] Start extra iteration 9/10                                      
+[INFO GRT-0102] Start extra iteration 10/10                                     
+[20:09:47] WARNING  [GRT-0297] Disabling NDR for 3 congested     openroad.py:314
+                    nets                                                        
+[20:09:47] WARNING  [GRT-0273] Disabled NDR (to reduce           openroad.py:314
+                    congestion) for net: delaynet_21_clk                        
+[20:09:47] WARNING  [GRT-0273] Disabled NDR (to reduce           openroad.py:314
+                    congestion) for net: clk                                    
+[20:09:47] WARNING  [GRT-0273] Disabled NDR (to reduce           openroad.py:314
+                    congestion) for net: mclk                                   
+[INFO GRT-0197] Via related to pin nodes: 309020                                
+[INFO GRT-0198] Via related Steiner nodes: 8536                                 
+[INFO GRT-0199] Via filling finished.                                           
+[INFO GRT-0111] Final number of vias: 420734                                    
+[INFO GRT-0112] Final usage 3D: 1647482                                         
+                                                                                
+[INFO GRT-0096] Final congestion report:                                        
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total  
+Congestion                                                                      
+--------------------------------------------------------------------------------
+-------                                                                         
+Metal1               0             0            0.00%             0 /  0 /  0   
+Metal2           94111         37263           39.59%             0 /  3 / 191  
+Metal3          259197        106948           41.26%             4 /  1 / 40   
+Metal4          952687        158811           16.67%             1 /  4 / 385  
+Metal5          609217         82258           13.50%             5 /  0 / 218  
+--------------------------------------------------------------------------------
+-------                                                                         
+Total          1915212        385280           20.12%            10 /  8 / 834  
+                                                                                
+[INFO GRT-0018] Total wirelength: 4281219 um                                    
+[INFO GRT-0014] Routed nets: 37839                                              
+[20:09:47] WARNING  [GRT-0115] Global routing finished with      openroad.py:314
+                    congestion. Check the congestion regions in                 
+                    the DRC Viewer.                                             
+[INFO GRT-0303] Global routing runtime = 00:00:21                               
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[1\].u_lane_3340      
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[2\].u_lane_3341      
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[3\].u_lane_3342      
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b0_3343        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b1_3344        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b0_3345        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b1_3346        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b0_3347        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b1_3348        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b0_3349        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b1_3350        
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[0\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[1\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[2\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[3\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[0\].u_lane_3339      
+[INFO ODB-0403] 0 connections made, 26 conflicts skipped, use -force to connect.
+Updating metrics…                                                               
+Cell type report:                       Count         Area                      
+  Macro                                    12   1864962.64                      
+  Input pad                                11    288750.00                      
+  Input/output pad                         58   1522500.00                      
+  Power pad                                18    472500.00                      
+  Pad spacer                              507   1395475.00                      
+  Tap cell                              17941     78768.17                      
+  Antenna cell                            148       649.78                      
+  Tie cell                                626      5496.78                      
+  Clock buffer                            766     37559.87                      
+  Timing Repair Buffer                   3416     53202.87                      
+  Inverter                                926      8131.02                      
+  Clock inverter                          179      3850.38                      
+  Sequential cell                        6339    379517.15                      
+  Multi-Input combinational cell        25875    613701.09                      
+  Total                                 56822   6725064.74                      
+Writing OpenROAD database to                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/40-openroad-globalrout
+ing/chip_pads.odb'…                                                             
+Writing layout to                                                               
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/40-openroad-globalrout
+ing/chip_pads.def'…                                                             
+──────────────────────────────── Check Antennas ────────────────────────────────
+[20:09:49] VERBOSE  Running 'OpenROAD.CheckAntennas' at             step.py:1138
+                    'runs/RUN173B/41-openroad-checkantennas'…                   
+[20:09:49] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN173B/41-openroad-checkantennas/openroa             
+                    d-checkantennas.log'…                                       
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/40-openroad-globalrout
+ing/chip_pads.odb'…                                                             
+[20:09:50] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/chip_pads.sdc'…                    
+[20:09:50] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[20:09:50] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━┓
+┃ P / R ┃ Partial ┃ Required ┃ Net                ┃ Pin               ┃ Layer  ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━┩
+│ 5.29  │ 2117.61 │ 400.00   │ net3983            │ hold3971/A        │ Metal4 │
+│ 5.21  │ 2085.32 │ 400.00   │ net419             │ fanout416/A       │ Metal4 │
+│ 4.94  │ 1975.18 │ 400.00   │ u_core.u_soc.boot… │ _34317_/B         │ Metal4 │
+│ 4.56  │ 1825.43 │ 400.00   │ net449             │ fanout448/A       │ Metal4 │
+│ 4.50  │ 1798.21 │ 400.00   │ net405             │ fanout401/A       │ Metal4 │
+│ 4.46  │ 1784.59 │ 400.00   │ _24082_            │ _41135_/C         │ Metal4 │
+│ 3.82  │ 1526.10 │ 400.00   │ net466             │ _29913_/A         │ Metal4 │
+│ 3.58  │ 1431.88 │ 400.00   │ _15730_            │ _28230_/A         │ Metal4 │
+│ 3.37  │ 1349.12 │ 400.00   │ _15702_            │ _28374_/A         │ Metal4 │
+│ 2.90  │ 1159.61 │ 400.00   │ _07809_            │ _31490_/A         │ Metal4 │
+│ 2.90  │ 1159.44 │ 400.00   │ u_core.u_soc.u_rt… │ _41461_/A         │ Metal4 │
+│ 2.86  │ 1145.99 │ 400.00   │ net419             │ fanout418/A       │ Metal4 │
+│ 2.69  │ 1076.86 │ 400.00   │ net1510            │ fanout1414/A      │ Metal4 │
+│ 2.66  │ 1064.47 │ 400.00   │ _23826_            │ _42469_/A         │ Metal4 │
+│ 2.66  │ 1063.08 │ 400.00   │ net463             │ fanout462/A       │ Metal4 │
+│ 2.59  │ 1035.85 │ 400.00   │ net1142            │ fanout1140/A      │ Metal4 │
+│ 2.49  │ 996.24  │ 400.00   │ u_core.u_soc.u_me… │ _41333_/D         │ Metal4 │
+│ 2.42  │ 967.79  │ 400.00   │ _08529_            │ _31448_/C         │ Metal4 │
+│ 2.32  │ 926.95  │ 400.00   │ _24162_            │ _41226_/A         │ Metal4 │
+│ 2.25  │ 899.72  │ 400.00   │ net762             │ _29401_/B         │ Metal4 │
+│ 2.22  │ 886.27  │ 400.00   │ _17445_            │ _40859_/B         │ Metal4 │
+│ 2.22  │ 886.11  │ 400.00   │ _09308_            │ fanout360/A       │ Metal4 │
+│ 2.18  │ 872.65  │ 400.00   │ _09944_            │ _47324_/B         │ Metal4 │
+│ 2.15  │ 859.04  │ 400.00   │ u_core.u_soc.u_me… │ _43637_/A         │ Metal4 │
+│ 2.15  │ 858.88  │ 400.00   │ u_core.u_soc.u_im… │ _47146_/A         │ Metal4 │
+│ 2.11  │ 845.27  │ 400.00   │ u_core.u_soc.u_im… │ _47079_/A         │ Metal4 │
+│ 2.05  │ 818.04  │ 400.00   │ net1153            │ _47078_/A         │ Metal4 │
+│ 2.01  │ 804.42  │ 400.00   │ u_core.u_soc.dmem… │ _47089_/A         │ Metal4 │
+│ 2.01  │ 804.42  │ 400.00   │ u_core.u_soc.u_im… │ _47154_/A         │ Metal4 │
+│ 1.98  │ 790.81  │ 400.00   │ u_core.u_soc.u_im… │ _47143_/A         │ Metal4 │
+│ 1.98  │ 790.81  │ 400.00   │ u_core.u_soc.u_im… │ _47074_/A         │ Metal4 │
+│ 1.96  │ 782.83  │ 400.00   │ _10373_            │ _47795_/B         │ Metal4 │
+│ 1.94  │ 777.91  │ 400.00   │ net453             │ u_core.u_soc.u_d… │ Metal4 │
+│ 1.94  │ 777.20  │ 400.00   │ _23961_            │ _41004_/B         │ Metal4 │
+│ 1.91  │ 764.82  │ 400.00   │ _10377_            │ _29404_/B         │ Metal4 │
+│ 1.91  │ 764.82  │ 400.00   │ net437             │ _50348_/B         │ Metal4 │
+│ 1.91  │ 763.58  │ 400.00   │ _25139_            │ _42319_/C         │ Metal4 │
+│ 1.91  │ 763.58  │ 400.00   │ u_core.u_soc.u_im… │ _47217_/A         │ Metal4 │
+│ 1.91  │ 763.58  │ 400.00   │ net295             │ _41186_/D         │ Metal4 │
+│ 1.84  │ 736.36  │ 400.00   │ net1151            │ _47248_/A         │ Metal4 │
+│ 1.81  │ 722.91  │ 400.00   │ _06631_            │ fanout977/A       │ Metal4 │
+│ 1.81  │ 722.74  │ 400.00   │ net1152            │ _47070_/A         │ Metal4 │
+│ 1.74  │ 696.58  │ 400.00   │ _09937_            │ _47281_/A         │ Metal3 │
+│ 1.74  │ 695.52  │ 400.00   │ u_core.u_soc.u_ua… │ _28912_/A         │ Metal4 │
+│ 1.70  │ 681.90  │ 400.00   │ net424             │ _49959_/B         │ Metal4 │
+│ 1.67  │ 668.45  │ 400.00   │ _26088_            │ fanout108/A       │ Metal4 │
+│ 1.67  │ 668.29  │ 400.00   │ u_core.u_soc.u_me… │ _52962_/A         │ Metal4 │
+│ 1.65  │ 660.12  │ 400.00   │ _26043_            │ _43342_/D         │ Metal5 │
+│ 1.64  │ 655.91  │ 400.00   │ u_core.u_soc.u_me… │ _53680_/D         │ Metal4 │
+│ 1.57  │ 628.68  │ 400.00   │ u_core.u_soc.u_me… │ _53673_/D         │ Metal4 │
+│ 1.55  │ 618.43  │ 400.00   │ net420             │ _28023_/A         │ Metal4 │
+│ 1.55  │ 618.43  │ 400.00   │ net420             │ _29147_/B         │ Metal4 │
+│ 1.55  │ 618.43  │ 400.00   │ net420             │ _35428_/A         │ Metal4 │
+│ 1.51  │ 605.62  │ 400.00   │ u_core.u_soc.bus_… │ u_core.u_soc.u_d… │ Metal4 │
+│ 1.49  │ 595.74  │ 400.00   │ mclk               │ clkbuf_0_mclk/A   │ Metal4 │
+│ 1.49  │ 595.33  │ 400.00   │ _08537_            │ _33856_/B         │ Metal4 │
+│ 1.49  │ 595.33  │ 400.00   │ _08537_            │ _33858_/B         │ Metal4 │
+│ 1.48  │ 592.77  │ 400.00   │ _15612_            │ _27958_/A         │ Metal4 │
+│ 1.48  │ 591.26  │ 400.00   │ net460             │ _29124_/A         │ Metal4 │
+│ 1.48  │ 591.26  │ 400.00   │ net460             │ _30019_/A         │ Metal4 │
+│ 1.48  │ 591.26  │ 400.00   │ net460             │ _36251_/A         │ Metal4 │
+│ 1.44  │ 574.97  │ 400.00   │ _09757_            │ _47077_/A         │ Metal3 │
+│ 1.43  │ 573.89  │ 400.00   │ net1143            │ fanout1137/A      │ Metal4 │
+│ 1.43  │ 573.00  │ 400.00   │ net463             │ fanout461/A       │ Metal4 │
+│ 1.41  │ 565.74  │ 400.00   │ _07805_            │ _32338_/B         │ Metal4 │
+│ 1.41  │ 565.74  │ 400.00   │ _07805_            │ _46388_/A         │ Metal4 │
+│ 1.40  │ 560.61  │ 400.00   │ _13526_            │ _51898_/B         │ Metal4 │
+│ 1.35  │ 538.88  │ 400.00   │ net444             │ _36162_/A         │ Metal4 │
+│ 1.35  │ 538.88  │ 400.00   │ net444             │ fanout443/A       │ Metal4 │
+│ 1.34  │ 535.49  │ 400.00   │ _26140_            │ _43451_/C         │ Metal4 │
+│ 1.33  │ 532.16  │ 400.00   │ net417             │ _28036_/A         │ Metal4 │
+│ 1.31  │ 524.90  │ 400.00   │ _06874_            │ _48783_/A         │ Metal4 │
+│ 1.30  │ 519.45  │ 400.00   │ _09492_            │ _31654_/B         │ Metal3 │
+│ 1.30  │ 518.54  │ 400.00   │ _17444_            │ _43781_/A         │ Metal4 │
+│ 1.29  │ 514.06  │ 400.00   │ net384             │ _41457_/B         │ Metal4 │
+│ 1.29  │ 514.06  │ 400.00   │ net384             │ _43892_/C         │ Metal4 │
+│ 1.28  │ 513.76  │ 400.00   │ net467             │ _28032_/A         │ Metal4 │
+│ 1.28  │ 513.76  │ 400.00   │ net467             │ _35175_/A         │ Metal4 │
+│ 1.28  │ 513.76  │ 400.00   │ net467             │ _37271_/A         │ Metal4 │
+│ 1.28  │ 510.42  │ 400.00   │ _24436_            │ _41528_/D         │ Metal5 │
+│ 1.24  │ 496.68  │ 400.00   │ net640             │ u_pad_lcd_seg16/A │ Metal4 │
+│ 1.23  │ 491.32  │ 400.00   │ net1146            │ _47142_/A         │ Metal4 │
+│ 1.21  │ 483.89  │ 400.00   │ _26532_            │ _43890_/B         │ Metal4 │
+│ 1.21  │ 482.19  │ 400.00   │ net583             │ u_pad_lcd_seg21/A │ Metal4 │
+│ 1.20  │ 480.85  │ 400.00   │ _15979_            │ _28540_/B         │ Metal5 │
+│ 1.20  │ 480.85  │ 400.00   │ _15979_            │ _45966_/B         │ Metal5 │
+│ 1.20  │ 478.93  │ 400.00   │ _07829_            │ _28251_/A         │ Metal4 │
+│ 1.19  │ 477.70  │ 400.00   │ _26576_            │ fanout44/A        │ Metal4 │
+│ 1.19  │ 477.13  │ 400.00   │ _08531_            │ _30455_/C         │ Metal4 │
+│ 1.19  │ 477.13  │ 400.00   │ _08531_            │ _41538_/C         │ Metal4 │
+│ 1.19  │ 477.13  │ 400.00   │ _08531_            │ _46804_/B         │ Metal4 │
+│ 1.19  │ 474.94  │ 400.00   │ net582             │ u_pad_lcd_seg20/A │ Metal4 │
+│ 1.18  │ 473.60  │ 400.00   │ _12367_            │ _40566_/C         │ Metal5 │
+│ 1.18  │ 473.60  │ 400.00   │ _12367_            │ _50267_/B         │ Metal5 │
+│ 1.16  │ 465.32  │ 400.00   │ _07582_            │ _30072_/A         │ Metal4 │
+│ 1.16  │ 464.09  │ 400.00   │ rtc_clk            │ _28426_/B         │ Metal4 │
+│ 1.16  │ 463.68  │ 400.00   │ _15735_            │ _28399_/A         │ Metal4 │
+│ 1.16  │ 463.68  │ 400.00   │ _15735_            │ _34049_/A         │ Metal4 │
+│ 1.16  │ 463.68  │ 400.00   │ _15735_            │ _34544_/B         │ Metal4 │
+│ 1.14  │ 456.67  │ 400.00   │ u_core.u_soc.u_me… │ _52692_/C         │ Metal4 │
+│ 1.13  │ 451.71  │ 400.00   │ _26118_            │ _43426_/D         │ Metal4 │
+│ 1.13  │ 450.48  │ 400.00   │ u_core.cic_i.samp… │ _30875_/D         │ Metal4 │
+│ 1.13  │ 450.48  │ 400.00   │ net410             │ _39045_/A         │ Metal4 │
+│ 1.12  │ 449.86  │ 400.00   │ net399             │ _49261_/A         │ Metal4 │
+│ 1.11  │ 442.10  │ 400.00   │ _08061_            │ _35194_/B         │ Metal5 │
+│ 1.11  │ 442.10  │ 400.00   │ _08061_            │ _40640_/B         │ Metal5 │
+│ 1.10  │ 441.76  │ 400.00   │ _19889_            │ _35074_/C         │ Metal5 │
+│ 1.10  │ 441.07  │ 400.00   │ _00033_            │ u_core.u_soc.u_d… │ Metal4 │
+│ 1.10  │ 440.42  │ 400.00   │ _25471_            │ _42707_/B         │ Metal5 │
+│ 1.10  │ 440.11  │ 400.00   │ clknet_1_1_0_clk_… │ clkbuf_2_3_0_clk… │ Metal4 │
+│ 1.10  │ 438.09  │ 400.00   │ net399             │ _28191_/A         │ Metal4 │
+│ 1.09  │ 435.93  │ 400.00   │ net3971            │ u_core.u_soc.u_i… │ Metal4 │
+│ 1.09  │ 434.81  │ 400.00   │ u_core.u_soc.spi_… │ _29762_/B         │ Metal5 │
+│ 1.09  │ 434.81  │ 400.00   │ u_core.u_soc.spi_… │ _32780_/B         │ Metal5 │
+│ 1.09  │ 434.81  │ 400.00   │ u_core.u_soc.spi_… │ _34789_/A         │ Metal5 │
+│ 1.09  │ 434.06  │ 400.00   │ _23965_            │ _41004_/C         │ Metal5 │
+│ 1.08  │ 431.60  │ 400.00   │ _08667_            │ _40598_/C         │ Metal5 │
+│ 1.08  │ 431.60  │ 400.00   │ _08667_            │ _42871_/B         │ Metal5 │
+│ 1.07  │ 426.94  │ 400.00   │ u_core.u_soc.u_me… │ _53674_/D         │ Metal4 │
+│ 1.06  │ 424.48  │ 400.00   │ _12118_            │ _49897_/B         │ Metal4 │
+│ 1.06  │ 424.48  │ 400.00   │ _18367_            │ _32650_/D         │ Metal4 │
+│ 1.06  │ 423.25  │ 400.00   │ net391             │ _49671_/B         │ Metal4 │
+│ 1.06  │ 422.71  │ 400.00   │ net464             │ _28025_/A         │ Metal4 │
+│ 1.06  │ 422.71  │ 400.00   │ net464             │ _35430_/A         │ Metal4 │
+│ 1.06  │ 422.71  │ 400.00   │ net464             │ _37271_/D         │ Metal4 │
+│ 1.06  │ 422.71  │ 400.00   │ net464             │ _50487_/A         │ Metal4 │
+│ 1.04  │ 414.97  │ 400.00   │ _25366_            │ _42584_/B         │ Metal5 │
+│ 1.03  │ 413.59  │ 400.00   │ net643             │ u_pad_lcd_seg0/A  │ Metal3 │
+│ 1.03  │ 413.35  │ 400.00   │ net584             │ u_pad_lcd_seg22/A │ Metal4 │
+│ 1.03  │ 410.54  │ 400.00   │ _25632_            │ _42887_/D         │ Metal3 │
+│ 1.02  │ 409.64  │ 400.00   │ _08626_            │ _42416_/B         │ Metal4 │
+│ 1.02  │ 407.94  │ 400.00   │ _25131_            │ _42319_/B         │ Metal5 │
+│ 1.01  │ 405.35  │ 400.00   │ _24999_            │ fanout17/A        │ Metal5 │
+│ 1.01  │ 405.35  │ 400.00   │ _24999_            │ fanout18/A        │ Metal5 │
+│ 1.01  │ 402.75  │ 400.00   │ _09858_            │ _47189_/A         │ Metal4 │
+└───────┴─────────┴──────────┴────────────────────┴───────────────────┴────────┘
+[20:10:16] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.RepairDesignPostGRT' set to                       
+                    'False'- the step will be skipped.                          
+[20:10:16] INFO     Skipping step 'Repair Design (Post-Global  sequential.py:370
+                    Routing)'…                                                  
+────────────────────── Diodes on Ports Protection Routine ──────────────────────
+[20:10:16] VERBOSE  Running 'Odb.DiodesOnPorts' at                  step.py:1138
+                    'runs/RUN173B/42-odb-diodesonports'…                        
+[20:10:16] INFO     'DIODE_ON_PORTS' is set to 'none': skipping       odb.py:820
+                    'Odb.DiodesOnPorts'…                                        
+[20:10:16] INFO     Gating variable for step                   sequential.py:362
+                    'Odb.HeuristicDiodeInsertion' set to                        
+                    'False'- the step will be skipped.                          
+[20:10:16] INFO     Skipping step 'Heuristic Diode Insertion'… sequential.py:370
+──────────────────────────────── Antenna Repair ────────────────────────────────
+[20:10:16] VERBOSE  Running 'OpenROAD.RepairAntennas' at            step.py:1138
+                    'runs/RUN173B/43-openroad-repairantennas'…                  
+─────────────────────────────── Diode Insertion ────────────────────────────────
+[20:10:16] VERBOSE  Running 'OpenROAD.DiodeInsertion' at            step.py:1138
+                    'runs/RUN173B/43-openroad-repairantennas/1-open             
+                    road-diodeinsertion'…                                       
+[20:10:16] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN173B/43-openroad-repairantennas/1-open             
+                    road-diodeinsertion/openroad-diodeinsertion.log             
+                    '…                                                          
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/40-openroad-globalrout
+ing/chip_pads.odb'…                                                             
+[20:10:16] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/chip_pads.sdc'…                    
+[20:10:16] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[20:10:16] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
++ repair_antennas gf180mcu_as_sc_mcu7t3v3__diode_2 -iterations 3 -ratio_margin  
+10 -allow_congestion                                                            
+[20:10:18] WARNING  [GRT-0296] Disabled NDR (to reduce           openroad.py:314
+                    congestion) for net: clk                                    
+[20:10:18] WARNING  [GRT-0296] Disabled NDR (to reduce           openroad.py:314
+                    congestion) for net: mclk                                   
+[20:10:18] WARNING  [GRT-0296] Disabled NDR (to reduce           openroad.py:314
+                    congestion) for net: delaynet_21_clk                        
+[INFO GRT-0012] Found 139 antenna violations.                                   
+[INFO GRT-0302] Inserted 7 jumpers for 7 nets.                                  
+[INFO GRT-0012] Found 132 antenna violations.                                   
+[20:11:10] WARNING  [GRT-0243] Unable to repair antennas on net  openroad.py:314
+                    with diodes.                                                
+[INFO DPL-0501] Legalized with 14 moves: displacement total 417.7 u, max 29.6 u;
+HPWL 2652951.7 -> 2652994.8 u (+0.0 %).                                         
+[INFO DPL-0500] Runtime: 0.62s                                                  
+[INFO GRT-0015] Inserted 222 diodes.                                            
+[INFO GRT-0012] Found 11 antenna violations.                                    
+[INFO GRT-0302] Inserted 0 jumpers for 0 nets.                                  
+[INFO GRT-0012] Found 11 antenna violations.                                    
+[INFO DPL-0501] Legalized with 12 moves: displacement total 376.9 u, max 34.4 u;
+HPWL 2653017.9 -> 2653023.6 u (+0.0 %).                                         
+[INFO DPL-0500] Runtime: 0.40s                                                  
+[INFO GRT-0015] Inserted 20 diodes.                                             
+[INFO GRT-0012] Found 2 antenna violations.                                     
+[INFO GRT-0302] Inserted 0 jumpers for 0 nets.                                  
+[INFO GRT-0012] Found 2 antenna violations.                                     
+[INFO DPL-0501] Legalized with 0 moves: displacement total 15.1 u, max 15.1 u;  
+HPWL 2653027.8 -> 2653032.9 u (+0.0 %).                                         
+[INFO DPL-0500] Runtime: 0.32s                                                  
+[INFO GRT-0015] Inserted 2 diodes.                                              
+Setting global connections for newly added cells…                               
+[INFO] Setting global connections...                                            
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[1\].u_lane_3340      
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[2\].u_lane_3341      
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[3\].u_lane_3342      
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b0_3343        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b1_3344        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b0_3345        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b1_3346        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b0_3347        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b1_3348        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b0_3349        
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b1_3350        
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[0\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[1\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[2\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[3\].u_lane           
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[0\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[1\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[2\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b0             
+u_core\.u_soc\..* matched with u_core.u_soc.u_imem.g_lane\[3\].u_b1             
+u_core\.u_soc\..* matched with u_core.u_soc.u_dmem.g_lane\[0\].u_lane_3339      
+[INFO ODB-0403] 976 connections made, 26 conflicts skipped, use -force to       
+connect.                                                                        
+Updating metrics…                                                               
+Cell type report:                       Count         Area                      
+  Macro                                    12   1864962.64                      
+  Input pad                                11    288750.00                      
+  Input/output pad                         58   1522500.00                      
+  Power pad                                18    472500.00                      
+  Pad spacer                              507   1395475.00                      
+  Tap cell                              17941     78768.17                      
+  Antenna cell                            392      1721.04                      
+  Tie cell                                626      5496.78                      
+  Clock buffer                            766     37559.87                      
+  Timing Repair Buffer                   3416     53202.87                      
+  Inverter                                926      8131.02                      
+  Clock inverter                          179      3850.38                      
+  Sequential cell                        6339    379517.15                      
+  Multi-Input combinational cell        25875    613701.09                      
+  Total                                 57066   6726136.00                      
+Writing OpenROAD database to                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/43-openroad-repairante
+nnas/1-openroad-diodeinsertion/chip_pads.odb'…                                  
+Writing layout to                                                               
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/43-openroad-repairante
+nnas/1-openroad-diodeinsertion/chip_pads.def'…                                  
+──────────────────────────────── Check Antennas ────────────────────────────────
+[20:11:23] VERBOSE  Running 'OpenROAD.CheckAntennas' at             step.py:1138
+                    'runs/RUN173B/43-openroad-repairantennas/2-open             
+                    road-checkantennas'…                                        
+[20:11:23] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN173B/43-openroad-repairantennas/2-open             
+                    road-checkantennas/openroad-checkantennas.log'…             
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/43-openroad-repairante
+nnas/1-openroad-diodeinsertion/chip_pads.odb'…                                  
+[20:11:23] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/chip_pads.sdc'…                    
+[20:11:23] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[20:11:23] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+┏━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┳━━━━━━━━┓
+┃ P / R ┃ Partial ┃ Required ┃ Net                     ┃ Pin       ┃ Layer  ┃
+┡━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━╇━━━━━━━━┩
+│ 1.16  │ 464.09  │ 400.00   │ u_core.u_soc.irq_window │ _41494_/D │ Metal4 │
+└───────┴─────────┴──────────┴─────────────────────────┴───────────┴────────┘
+[20:11:49] INFO     Gating variable for step                   sequential.py:362
+                    'OpenROAD.ResizerTimingPostGRT' set to                      
+                    'False'- the step will be skipped.                          
+[20:11:49] INFO     Skipping step 'Resizer Timing              sequential.py:370
+                    Optimizations (Post-Global Routing)'…                       
+─────────────────────── Static Timing Analysis (Mid-PnR) ───────────────────────
+[20:11:49] VERBOSE  Running 'OpenROAD.STAMidPNR-3' at               step.py:1138
+                    'runs/RUN173B/44-openroad-stamidpnr-3'…                     
+[20:11:49] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN173B/44-openroad-stamidpnr-3/openroad-             
+                    stamidpnr-3.log'…                                           
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/43-openroad-repairante
+nnas/1-openroad-diodeinsertion/chip_pads.odb'…                                  
+[20:11:49] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/chip_pads.sdc'…                    
+[20:11:49] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[20:11:49] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+─────────────────────────────── Detailed Routing ───────────────────────────────
+[20:12:14] VERBOSE  Running 'OpenROAD.DetailedRouting' at           step.py:1138
+                    'runs/RUN173B/45-openroad-detailedrouting'…                 
+[20:12:14] INFO     Running TritonRoute with 4 threads…         openroad.py:2004
+[20:12:14] VERBOSE  Logging subprocess to                           step.py:1338
+                    'runs/RUN173B/45-openroad-detailedrouting/openr             
+                    oad-detailedrouting.log'…                                   
+Reading timing models for corner nom_tt_025C_3v30…                              
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_as_sc_mcu7t3v3/lib/gf180m
+cu_as_sc_mcu7t3v3__tt_025C_3v30.lib'…                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_io/lib/gf180mcu_ocd_i
+o__tt_025C_3v30.lib'…                                                           
+Reading timing library for the 'nom_tt_025C_3v30' corner at                     
+'/home/hatch/workspace/pdk/gf180mcuD/libs.ref/gf180mcu_ocd_ip_sram/lib/gf180mcu_
+ocd_ip_sram__sram1024x8m8wm1__tt_025C_3v30.lib'…                                
+Reading OpenROAD database at                                                    
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/runs/RUN173B/43-openroad-repairante
+nnas/1-openroad-diodeinsertion/chip_pads.odb'…                                  
+[20:12:15] WARNING  [ORD-2001] LEF macro gf180mcu_ocd_io__bi_a   openroad.py:314
+                    pin ANA missing from liberty cell.                          
+Reading design constraints file at                                              
+'/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/rec
+overy/mission173_placement_reroute/candidate/chip_pads.sdc'…                    
+[20:12:15] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[20:12:15] WARNING  [STA-0441] set_input_delay relative to a     openroad.py:314
+                    clock defined on the same port/pin not                      
+                    allowed.                                                    
+[INFO] No information on clock propagation in input SDC file-- propagating all  
+clocks.                                                                         
+[INFO ORD-0030] Using 4 thread(s).                                              
++ detailed_route -droute_end_iter 9 -or_seed 42 -verbose 1 -drc_report_iter_step
+1 -output_drc                                                                   
+/home/hatch/workspace/goals/edge-ai-sensor-chip-on-ihp-sg13g2/project/meter/reco
+very/mission173_placement_reroute/candidate/runs/RUN173B/45-openroad-detailedrou
+ting/drt-run-0/chip_pads.drc                                                    
+[INFO DRT-0149] Reading tech and libs.                                          
+[20:12:15] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:314
+                    is not supported. Skipping for layer Via1                   
+[20:12:15] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:314
+                    is not supported. Skipping for layer Via1                   
+[20:12:15] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:314
+                    is not supported. Skipping for layer Via2                   
+[20:12:15] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:314
+                    is not supported. Skipping for layer Via2                   
+[20:12:15] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:314
+                    is not supported. Skipping for layer Via3                   
+[20:12:15] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:314
+                    is not supported. Skipping for layer Via3                   
+[20:12:15] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:314
+                    is not supported. Skipping for layer Via4                   
+[20:12:15] WARNING  [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS  openroad.py:314
+                    is not supported. Skipping for layer Via4                   
+                                                                                
+Units:                2000                                                      
+Number of layers:     11                                                        
+Number of macros:     131                                                       
+Number of vias:       103                                                       
+Number of viarulegen: 16                                                        
+                                                                                
+[INFO DRT-0150] Reading design.                                                 
+                                                                                
+Design:                   chip_pads                                             
+Die area:                 ( 0 0 ) ( 6600000 6600000 )                           
+Number of track patterns: 10                                                    
+Number of DEF vias:       0                                                     
+Number of components:     57066                                                 
+Number of terminals:      79                                                    
+Number of snets:          84                                                    
+Number of nets:           37839                                                 
+                                                                                
+[INFO DRT-0167] List of default vias:                                           
+  Layer Via2                                                                    
+    default via: Via2_VH                                                        
+  Layer Via3                                                                    
+    default via: Via3_HV                                                        
+  Layer Via4                                                                    
+    default via: Via4_VH                                                        
+[INFO DRT-0162] Library cell analysis.                                          
+[INFO DRT-0163] Instance analysis.                                              
+[INFO DRT-0164] Number of unique instances = 344.                               
+[INFO DRT-0168] Init region query.                                              
+[INFO DRT-0024]   Complete Poly2.                                               
+[INFO DRT-0024]   Complete CON.                                                 
+[INFO DRT-0024]   Complete Metal1.                                              
+[INFO DRT-0024]   Complete Via1.                                                
+[INFO DRT-0024]   Complete Metal2.                                              
+[INFO DRT-0024]   Complete Via2.                                                
+[INFO DRT-0024]   Complete Metal3.                                              
+[INFO DRT-0024]   Complete Via3.                                                
+[INFO DRT-0024]   Complete Metal4.                                              
+[INFO DRT-0024]   Complete Via4.                                                
+[INFO DRT-0024]   Complete Metal5.                                              
+[INFO DRT-0033] Poly2 shape region query size = 0.                              
+[INFO DRT-0033] CON shape region query size = 0.                                
+[INFO DRT-0033] Metal1 shape region query size = 1191966.                       
+[INFO DRT-0033] Via1 shape region query size = 57395.                           
+[INFO DRT-0033] Metal2 shape region query size = 67126.                         
+[INFO DRT-0033] Via2 shape region query size = 21590.                           
+[INFO DRT-0033] Metal3 shape region query size = 26437.                         
+[INFO DRT-0033] Via3 shape region query size = 38464.                           
+[INFO DRT-0033] Metal4 shape region query size = 21409.                         
+[INFO DRT-0033] Via4 shape region query size = 11470.                           
+[INFO DRT-0033] Metal5 shape region query size = 25971.                         
+[INFO DRT-0165] Start pin access.                                               
+[INFO DRT-0076]   Complete 1000 pins.                                           
+[INFO DRT-0076]   Complete 2000 pins.                                           
+[INFO DRT-0078]   Complete 2836 pins.                                           
+[INFO DRT-0079]   Complete 100 unique inst patterns.                            
+[INFO DRT-0079]   Complete 200 unique inst patterns.                            
+[INFO DRT-0081]   Complete 238 unique inst patterns.                            
+[INFO DRT-0082]   Complete 10000 groups.                                        
+[INFO DRT-0082]   Complete 20000 groups.                                        
+[INFO DRT-0084]   Complete 29858 groups.                                        
+#scanned instances     = 57066                                                  
+#unique  instances     = 321                                                    
+#stdCellGenAp          = 6716                                                   
+#stdCellValidPlanarAp  = 162                                                    
+#stdCellValidViaAp     = 4272                                                   
+#stdCellPinNoAp        = 0                                                      
+#stdCellPinCnt         = 135333                                                 
+#instTermValidViaApCnt = 0                                                      
+#macroGenAp            = 29632                                                  
+#macroValidPlanarAp    = 3778                                                   
+#macroValidViaAp       = 1299                                                   
+#macroNoAp             = 0                                                      
+[INFO DRT-0166] Complete pin access.                                            
+[INFO DRT-0267] cpu time = 00:02:16, elapsed time = 00:01:33, memory = 326.72   
+(MB), peak = 357.82 (MB)                                                        
+[INFO DRT-0156] guideIn read 100000 guides.                                     
+[INFO DRT-0156] guideIn read 200000 guides.                                     
+[INFO DRT-0156] guideIn read 300000 guides.                                     
+[INFO DRT-0156] guideIn read 400000 guides.                                     
+                                                                                
+[INFO DRT-0157] Number of guides:     427919                                    
+                                                                                
+[INFO DRT-0169] Post process guides.                                            
+[INFO DRT-0176] GCELLGRID X 0 DO 392 STEP 16800 ;                               
+[INFO DRT-0177] GCELLGRID Y 0 DO 392 STEP 16800 ;                               
+[INFO DRT-0026]   Complete 100000 origin guides.                                
+[INFO DRT-0026]   Complete 200000 origin guides.                                
+[INFO DRT-0026]   Complete 300000 origin guides.                                
+[INFO DRT-0026]   Complete 400000 origin guides.                                
+[INFO DRT-0028]   Complete Poly2.                                               
+[INFO DRT-0028]   Complete CON.                                                 
+[INFO DRT-0028]   Complete Metal1.                                              
+[INFO DRT-0028]   Complete Via1.                                                
+[INFO DRT-0028]   Complete Metal2.                                              
+[INFO DRT-0028]   Complete Via2.                                                
+[INFO DRT-0028]   Complete Metal3.                                              
+[INFO DRT-0028]   Complete Via3.                                                
+[INFO DRT-0028]   Complete Metal4.                                              
+[INFO DRT-0028]   Complete Via4.                                                
+[INFO DRT-0028]   Complete Metal5.                                              
+[INFO DRT-0178] Init guide query.                                               
+[INFO DRT-0035]   Complete Poly2 (guide).                                       
+[INFO DRT-0035]   Complete CON (guide).                                         
+[INFO DRT-0035]   Complete Metal1 (guide).                                      
+[INFO DRT-0035]   Complete Via1 (guide).                                        
+[INFO DRT-0035]   Complete Metal2 (guide).                                      
+[INFO DRT-0035]   Complete Via2 (guide).                                        
+[INFO DRT-0035]   Complete Metal3 (guide).                                      
+[INFO DRT-0035]   Complete Via3 (guide).                                        
+[INFO DRT-0035]   Complete Metal4 (guide).                                      
+[INFO DRT-0035]   Complete Via4 (guide).                                        
+[INFO DRT-0035]   Complete Metal5 (guide).                                      
+[INFO DRT-0036] Poly2 guide region query size = 0.                              
+[INFO DRT-0036] CON guide region query size = 0.                                
+[INFO DRT-0036] Metal1 guide region query size = 116140.                        
+[INFO DRT-0036] Via1 guide region query size = 0.                               
+[INFO DRT-0036] Metal2 guide region query size = 105771.                        
+[INFO DRT-0036] Via2 guide region query size = 0.                               
+[INFO DRT-0036] Metal3 guide region query size = 79507.                         
+[INFO DRT-0036] Via3 guide region query size = 0.                               
+[INFO DRT-0036] Metal4 guide region query size = 36238.                         
+[INFO DRT-0036] Via4 guide region query size = 0.                               
+[INFO DRT-0036] Metal5 guide region query size = 7202.                          
+[INFO DRT-0179] Init gr pin query.                                              
+[INFO DRT-0267] cpu time = 00:00:01, elapsed time = 00:00:01, memory = 487.33   
+(MB), peak = 486.91 (MB)                                                        
+[INFO DRT-0245] skipped writing guide updates to database.                      
+[INFO DRT-0181] Start track assignment.                                         
+[INFO DRT-0184] Done with 142009 vertical wires in 8 frboxes and 202849         
+horizontal wires in 8 frboxes.                                                  
+[INFO DRT-0186] Done with 23386 vertical wires in 8 frboxes and 23835 horizontal
+wires in 8 frboxes.                                                             
+[INFO DRT-0182] Complete track assignment.                                      
+[INFO DRT-0267] cpu time = 00:00:30, elapsed time = 00:00:21, memory = 774.21   
+(MB), peak = 1247.69 (MB)                                                       
+[INFO DRT-0187] Start routing data preparation.                                 
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 774.83   
+(MB), peak = 1247.69 (MB)                                                       
+[INFO DRT-0194] Start detail routing.                                           
+[INFO DRT-0195] Start 0th optimization iteration.                               
+    Completing 10% with 0 violations.                                           
+    elapsed time = 00:01:05, memory = 869.82 (MB).                              
+    Completing 20% with 0 violations.                                           
+    elapsed time = 00:02:58, memory = 1191.31 (MB).                             
+    Completing 30% with 935 violations.                                         
+    elapsed time = 00:03:54, memory = 1251.09 (MB).                             
+    Completing 40% with 935 violations.                                         
+    elapsed time = 00:05:28, memory = 1260.88 (MB).                             
+    Completing 50% with 935 violations.                                         
+    elapsed time = 00:07:29, memory = 1398.42 (MB).                             
+    Completing 60% with 2054 violations.                                        
+    elapsed time = 00:08:47, memory = 1343.65 (MB).                             
+    Completing 70% with 2054 violations.                                        
+    elapsed time = 00:10:44, memory = 1355.92 (MB).                             
+    Completing 80% with 3055 violations.                                        
+    elapsed time = 00:11:27, memory = 1396.36 (MB).                             
+    Completing 90% with 3055 violations.                                        
+    elapsed time = 00:13:12, memory = 1395.96 (MB).                             
+    Completing 100% with 4084 violations.                                       
+    elapsed time = 00:14:48, memory = 1375.84 (MB).                             
+[INFO DRT-0199]   Number of violations = 5966.                                  
+Viol/Layer      Metal1   Via1 Metal2   Via2 Metal3   Via3 Metal4   Via4 Metal5  
+Cut Spacing          0     11      0      0      0      3      0      2      0  
+Metal Spacing       18      0   1542      0     41      0     35      0     60  
+NS Metal             0      0      8      0      0      0      0      0      0  
+Recheck             27      0    719      0    697      0    371      0     68  
+Short                0     13    936      1    176      5    946     36    247  
+SpacingRange         0      0      0      0      4      0      0      0      0  
+[INFO DRT-0267] cpu time = 00:21:34, elapsed time = 00:14:50, memory = 1301.50  
+(MB), peak = 1450.49 (MB)                                                       
+Total wire length = 3284568 um.                                                 
+Total wire length on LAYER Metal1 = 0 um.                                       
+Total wire length on LAYER Metal2 = 456286 um.                                  
+Total wire length on LAYER Metal3 = 885974 um.                                  
+Total wire length on LAYER Metal4 = 1264183 um.                                 
+Total wire length on LAYER Metal5 = 678123 um.                                  
+Total number of vias = 314348.                                                  
+Up-via summary (total 314348):                                                  
+                                                                                
+-----------------                                                               
+  Poly2         0                                                               
+ Metal1    133574                                                               
+ Metal2    114206                                                               
+ Metal3     53251                                                               
+ Metal4     13317                                                               
+-----------------                                                               
+       314348                                                                   
+                                                                                
+                                                                                
+[INFO DRT-0195] Start 1st optimization iteration.                               
